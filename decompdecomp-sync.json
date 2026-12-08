@@ -1056,7 +1056,8 @@
     "src/code_8026C95C_1E771E8/func_80287C74.c": "e04e7129a05377c17e59c7169d848059b5d566c92ae07eccdcc635599db7cdb6",
     "src/code_80255E40/func_802579CC.c": "29a991f67235be0aa99faeef9dbd7608c0d5ec18d6d858e7d32225a653c48f19",
     "src/code_802BF468/func_802C8D44.c": "1a8bc8677745d7998ee9d070650b186f513ddab3cc2d3adbceeb5c05eb5334d1",
-    "src/code_80255E40/func_8025D79C.c": "e79eab6c6f97c3e61b84fa43619e701e56badc58b8d0a1516b26b253d6b11a0d"
+    "src/code_80255E40/func_8025D79C.c": "e79eab6c6f97c3e61b84fa43619e701e56badc58b8d0a1516b26b253d6b11a0d",
+    "src/code_80103060_0080D8/func_801074D8.c": "8ac88b14d61c72394e51d12630b50a6bb0f63d44b553392fe5959b3d67bf5823"
   },
   "accepted": [
     "__allocParam",
@@ -1106,6 +1107,7 @@
     "func_801071CC",
     "func_801073F4",
     "func_80107424",
+    "func_801074D8",
     "func_8010830C",
     "func_801088D4",
     "func_80108AAC",
@@ -2125,12 +2127,84 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8027E380",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8027E3DC",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8027ED20",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_8027EEAC",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_802886B8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80288E2C",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80288ED8",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80288F24",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
+      "function": "func_80289624",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_80119FE4",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
     {
+      "function": "func_80243050",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_802430C4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_80243130",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_80243780",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_80244B78",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_80261CFC",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_80267AF4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "func_8026F8E8",
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
+    },
+    {
+      "function": "func_802D9EC4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_802D9F5C",
+      "reason": "Function is not yet byte-identical."
     },
     {
       "function": "func_80113200",
@@ -2149,50 +2223,14 @@
       "reason": "func_80117370: not identical yet"
     },
     {
-      "function": "func_80243050",
-      "reason": "func_80243050: not identical yet\n  - unverified constant at 0x002027F8 (24 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_802430C4",
-      "reason": "func_802430C4: not identical yet\n  - unverified constant at 0x00202810 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_80243130",
-      "reason": "func_80243130: not identical yet\n  - unverified constant at 0x00202828 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_80243780",
-      "reason": "func_80243780: not identical yet\n  - unverified constant at 0x00202840 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_80244B78",
-      "reason": "func_80244B78: not identical yet\n  - unverified constant at 0x00202908 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_80261CFC",
-      "reason": "func_80261CFC: not identical yet\n  - unverified constant at 0x0020DC68 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_80267AF4",
-      "reason": "func_80267AF4: not identical yet\n  - unverified constant at 0x0020DF50 (20 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_802D9EC4",
-      "reason": "func_802D9EC4: not identical yet\n  - unverified constant at 0x002D6E30 (44 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_802D9F5C",
-      "reason": "func_802D9F5C: not identical yet\n  - unverified constant at 0x002D6E60 (264 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "func_802DED94",
       "reason": "func_802DED94: not identical yet"
     }
   ],
   "verified_build": true,
-  "matched_app": 1073,
+  "matched_app": 1083,
   "build_tools": {
-    "build.py": "f4069ec9fa425fbfdd4a39612a555020fe1a14158697b05d09451705a48f9aae",
-    "export_entry.py": "02f20397c18eba64a610d8b23ef0c263490c79842b725de4e2e214cbb1c342f5"
+    "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
+    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }
