@@ -19,6 +19,7 @@ extern f32 m2c_fbits;
 extern void *D_80061A10;
 
 s32 func_802BA800(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
+    void *p80061A10;
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_2;
@@ -33,7 +34,7 @@ s32 func_802BA800(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
     f32 temp_f9;
     f32 temp_f9_2;
     f32 temp_f9_3;
-    f32 var_f12;
+    
     f32 var_f14;
     s32 temp_a0;
     s32 temp_v0;
@@ -51,14 +52,14 @@ s32 func_802BA800(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
     u16 *var_v1_2;
     u16 *var_v1_3;
     void *temp_v1;
-
-    var_f12 = arg0;
     var_f14 = arg1;
     var_t1 = 0;
     var_t2 = 0;
     var_a1 = 0;
-    temp_a0 = M2C_FIELD(D_80061A10, s32 *, 0x18);
-    temp_v1 = M2C_FIELD(D_80061A10, s32 *, 0x1C) + (M2C_FIELD(arg3, u16 *, 8) * 0x10);
+    p80061A10 = D_80061A10;
+    temp_a0 = M2C_FIELD(p80061A10, s32 *, 0x18);
+    p80061A10 = D_80061A10;
+    temp_v1 = M2C_FIELD(p80061A10, s32 *, 0x1C) + (M2C_FIELD(arg3, u16 *, 8) * 0x10);
     temp_f9 = M2C_FIELD(temp_v1, f32 *, 0);
     temp_f4 = M2C_FIELD(temp_v1, f32 *, 4);
     temp_f1 = M2C_FIELD(temp_v1, f32 *, 8);
@@ -87,36 +88,39 @@ s32 func_802BA800(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
     }
     switch (var_v1) {
         case 0:
-            var_f12 = var_f14;
+            arg0 = var_f14;
             var_f14 = arg2;
             var_t1 = temp_a0 + 2;
             var_t2 = temp_a0 + 4;
             break;
         case 1:
             var_f14 = arg2;
-            var_t1 = temp_a0;
             var_t2 = var_t1 + 4;
+            var_t1 = temp_a0;
             break;
         case 2:
-            var_t1 = temp_a0;
             var_t2 = var_t1 + 2;
+            var_t1 = temp_a0;
             break;
     }
     var_t0 = M2C_FIELD(arg3, u8 *, 0) - 1;
     if (var_a1 == 0) {
-        var_a2 = M2C_FIELD(D_80061A10, s32 *, 0x20) + (M2C_FIELD(arg3, u16 *, 6) * 6);
-        var_v1_2 = var_a2 + ((M2C_FIELD(arg3, u8 *, 0) * 6) - 6);
+        do {
+            p80061A10 = D_80061A10;
+            var_a2 = M2C_FIELD(p80061A10, s32 *, 0x20) + (M2C_FIELD(arg3, u16 *, 6) * 6);
+            do { var_v1_2 = var_a2 + ((M2C_FIELD(arg3, u8 *, 0) * 6) - 6); } while (0);
+        } while (0);
         if (var_t0 != -1) {
 for (;;)
 {
             temp_v0 = *(u16 *)var_a2 * 6;
             temp_v1_2 = *var_v1_2 * 6;
             temp_f1_2 = *(f32 *)(s32 *)(temp_v1_2 + var_t2);
-            temp_f6 = temp_f1_2 - *(f32 *)(s32 *)(temp_v0 + var_t2);
+            do { temp_f6 = temp_f1_2 - *(f32 *)(s32 *)(temp_v0 + var_t2); } while (0);
             temp_f9_2 = *(f32 *)(s32 *)(temp_v1_2 + var_t1);
-            temp_f4_2 = *(f32 *)(s32 *)(temp_v0 + var_t1) - temp_f9_2;
-            var_v1_2 = var_a2;
-            if (!(((temp_f9_2 * temp_f6) + (temp_f1_2 * temp_f4_2)) < ((var_f12 * temp_f6) + (var_f14 * temp_f4_2)))) {
+            do { temp_f4_2 = *(f32 *)(s32 *)(temp_v0 + var_t1) - temp_f9_2; } while (0);
+            do { var_v1_2 = var_a2; } while (0);
+            if (!(((temp_f9_2 * temp_f6) + (temp_f1_2 * temp_f4_2)) < ((arg0 * temp_f6) + (var_f14 * temp_f4_2)))) {
                 var_t0 -= 1;
                 var_a2 += 6;
                 if (var_t0 == -1) {
@@ -132,7 +136,8 @@ break;
         /* Duplicate return node #32. Try simplifying control flow for better match */
         return 1;
     }
-    var_v1_3 = M2C_FIELD(D_80061A10, s32 *, 0x20) + (M2C_FIELD(arg3, u16 *, 6) * 6);
+    p80061A10 = D_80061A10;
+    var_v1_3 = M2C_FIELD(p80061A10, s32 *, 0x20) + (M2C_FIELD(arg3, u16 *, 6) * 6);
     var_a2_2 = var_v1_3 + ((M2C_FIELD(arg3, u8 *, 0) * 6) - 6);
     if (var_t0 != -1) {
 for (;;)
@@ -144,7 +149,7 @@ for (;;)
         temp_f9_3 = *(f32 *)(s32 *)(temp_v1_3 + var_t1);
         do { temp_f4_3 = *(f32 *)(s32 *)(temp_v0_2 + var_t1) - temp_f9_3; } while (0);
         var_v1_3 = var_a2_2;
-        if (!(((temp_f9_3 * temp_f6_2) + (temp_f1_3 * temp_f4_3)) < ((var_f12 * temp_f6_2) + (var_f14 * temp_f4_3)))) {
+        if (!(((temp_f9_3 * temp_f6_2) + (temp_f1_3 * temp_f4_3)) < ((arg0 * temp_f6_2) + (var_f14 * temp_f4_3)))) {
             var_t0 -= 1;
             var_a2_2 -= 6;
             if (var_t0 == -1) {

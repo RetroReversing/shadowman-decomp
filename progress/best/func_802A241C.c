@@ -1,173 +1,132 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-extern float D_8007DB8C;
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+typedef struct {
+    f32 x, y, z;
+} RandVec802A241C;
 
-s32 func_80113AD0();
-f32 func_8022EBE8(f32);                             /* extern */
-f32 func_8022EC3C();
-s32 func_8023E724();
-void *func_802978E4();
-s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32); /* extern */
-s32 func_8029B14C(f32 *, f32 *, s32, f32, s32); /* extern */
+s32 func_80113AD0(void);
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
+void func_8023E724(void *, u32, void *, RandVec802A241C *);
+void *func_802978E4(RandVec802A241C *, RandVec802A241C *, s32);
+void func_80299D50(s32, RandVec802A241C *, RandVec802A241C *, f32, f32, s32);
+void func_8029B14C(RandVec802A241C *, RandVec802A241C *, s32, f32, s32);
+
 extern char D_80036B1C[];
-extern u32 D_80036B2C;
+extern u32 D_80036B2C[];
 extern s32 D_8005E6E8[];
 extern char D_80075518[];
-extern s16 D_80075556[];
+extern s16 D_80075556;
 extern s32 D_8007BAB8;
-extern s32 D_8007BABC[];
-extern f32 D_8007BAD0[];
-extern char D_8007DB88[];
+extern s32 D_8007BABC;
+extern f32 D_8007BAD0;
+extern f32 D_8007DB8C;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x68, 0x78, 0x7c, 0x80, 0x84], gap at: 0x6c. */
-typedef struct { f32 x, y, z; } F32x3;
 void func_802A241C(void) {
-    f32 held_D_8007BAD0;
-    s32 *__base_D_8007BAB8;
-    f32 sp18[3];
-    f32 sp28[3];
-    f32 sp38[3];
-    s32 var_s0;
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_fs0f_2;
-    f32 temp_fs1;
-    f32 temp_fs1_2;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    f32 temp_fv0f_4;
-    f32 temp_fv1;
-    f32 var_fs0;
-    f32 var_fv0;
-    s32 temp_s2;
-    s32 *var_v0;
-    s32 temp_a0;
-    s32 temp_ret;
-    s32 var_s2;
-    u32 var_s1;
-    void *temp_v0;
-    float temp;
+    RandVec802A241C offset;
+    RandVec802A241C origin;
+    RandVec802A241C velocity;
+    u32 count, i;
+    f32 radius, speed, x, y, n, limit, z, cap;
+    u32 *entry;
+    s32 effect;
+    char *particle;
+    f32 zero;
+    f32 *amount;
 
-    if (D_8007BABC[0] != 9) {
-        if (D_8007BABC[0] < 0xA) {
-            if (D_8007BABC[0] != 3) {
-                return;
-            }
-            goto block_7;
+    switch (D_8007BABC) {
+    case 3:
+    case 9:
+        n = D_8007BAD0 * *(f32 *)0x216008;
+        limit = *(f32 *)0x21600C;
+        if (!(limit <= n)) {
+            count = (s32)n;
+        } else {
+            count = (s32)(n - limit);
+            count |= 0x80000000;
         }
-        if (D_8007BABC[0] != 0xA) {
-            return;
-        }
-        temp_s2 = D_80075556[0];
-        var_s1 = 0;
-        if (temp_s2 != 0) {
-            temp_fs1 = *(f32 *)0x216044;
-            temp_fs0f = *(f32 *)0x216048;
-            __repair_rows: {
-                if (!(temp_fs1 < func_8022EC3C(*(f32 *)0x21604C))) {
-                    var_s1 += 1;
+        i = 0;
+        if (count != 0) {
+            entry = D_80036B2C;
+            radius = *(f32 *)0x216010;
+            speed = *(f32 *)0x216014;
+            do {
+                func_8023E724(D_80075518, *entry, D_80036B1C, &origin);
+                offset = origin;
+                offset.x += func_8022EBE8(radius);
+                offset.y += func_8022EBE8(radius);
+                z = offset.z + func_8022EBE8(radius);
+                velocity.z = 0.0f;
+                velocity.x = 0.0f;
+                offset.z = z;
+                velocity.y = func_8022EC3C(*(f32 *)0x216018) + *(f32 *)0x21601C;
+                if (func_80113AD0() % 10 >= 5) {
+                    func_8029B14C(&origin, &velocity, 0x3F666666, radius, 2);
                 } else {
-                    func_8023E724(D_80075518, var_s1, D_80036B1C, sp28);
-                    *(F32x3 *)&sp18[0] = *(F32x3 *)&sp28[0];
-                    sp18[0] += func_8022EBE8(temp_fs0f);
-                    sp18[1] += func_8022EBE8(temp_fs0f);
-                    temp_fv0f = sp18[2] + func_8022EBE8(temp_fs0f);
-                    temp = 0.0f;
-                    sp38[2] = temp;
-                    sp38[0] = temp;
-                    sp18[2] = temp_fv0f;
-                    sp38[1] = func_8022EC3C(*(f32 *)0x216050) + *(f32 *)0x216054;
-                    temp_v0 = func_802978E4(sp28, sp38, D_8005E6E8[0]);
-                    var_s1 += 1;
-                    if (temp_v0 != NULL) {
-                        (*(f32 *)((s8 *)temp_v0 + 0x58)) = 0.0f;
-                        (*(f32 *)((s8 *)temp_v0 + 0x54)) = *(f32 *)(f32 *)0x216058;
+                    effect = 0xF;
+                    if (D_8007BAB8 == 1) {
+                        effect = 0x2C;
+                    }
+                    x = func_8022EC3C(*(f32 *)0x216020) + speed;
+                    func_80299D50(effect, &origin, &velocity, x, func_8022EC3C(*(f32 *)0x216024) + speed, 1);
+                }
+                if (func_80113AD0() % 10 >= 9) {
+                    if (D_8007BAB8 == 1) {
+                        x = func_8022EC3C(*(f32 *)0x216028) + *(f32 *)0x21602C;
+                        func_80299D50(0x2B, &origin, &velocity, x, func_8022EC3C(*(f32 *)0x216030) + *(f32 *)0x216040, 1);
+                    } else {
+                        x = func_8022EC3C(*(f32 *)0x216034) + *(f32 *)0x216038;
+                        func_80299D50(3, &origin, &velocity, x, func_8022EC3C(*(f32 *)0x21603C) + *(f32 *)0x216040, 1);
                     }
                 }
-            }
-if (var_s1 < (u32) temp_s2) goto __repair_rows;
+                ++i;
+                ++entry;
+            } while (i < count);
         }
-        goto block_34;
-    }
-held_D_8007BAD0 = D_8007BAD0[0];
-    block_7:
-    temp_fv0 = held_D_8007BAD0 * *(f32 *)0x216008;
-    temp_fv0f_2 = *(f32 *)0x21600C;
-    if (temp_fv0f_2 <= temp_fv0) {
-        var_s2 = (s32) (temp_fv0 - temp_fv0f_2) | 0x80000000;
-        var_s1 = 0;
-    } else {
-        var_s2 = (s32) temp_fv0;
-        var_s1 = 0;
-    }
-    if (var_s2 != 0) {
-        temp_fs0f_2 = *(f32 *)0x216010;
-        temp_fs1_2 = *(f32 *)0x216014;
-        do {
-            func_8023E724(D_80075518, *(u32 *)((char *)(&D_80036B2C + var_s1)), D_80036B1C, sp28);
-            *(F32x3 *)&sp18[0] = *(F32x3 *)&sp28[0];
-            sp18[0] += func_8022EBE8(temp_fs0f_2);
-            sp18[1] += func_8022EBE8(temp_fs0f_2);
-            temp_fv0f_3 = sp18[2] + func_8022EBE8(temp_fs0f_2);
-            sp38[2] = 0.0f;
-            sp38[0] = 0.0f;
-            sp18[2] = temp_fv0f_3;
-            sp38[1] = func_8022EC3C(*(f32 *)0x216018) + *(f32 *)0x21601C;
-            if ((func_80113AD0() % 10) >= 5) {
-                func_8029B14C(sp28, sp38, 0x3F666666, temp_fs0f_2, 2);
-            } else {
-                var_s0 = 0xF;
-                __base_D_8007BAB8 = &D_8007BAB8;
-                if ((*__base_D_8007BAB8) == 1) {
-                    var_s0 = 0x2C;
-                }
-                temp_fs0 = func_8022EC3C(*(f32 *)0x216020) + temp_fs1_2;
-                func_80299D50(var_s0, sp28, sp38, temp_fs0, func_8022EC3C(*(f32 *)0x216024) + temp_fs1_2, 1);
-            }
-            temp_ret = func_80113AD0();
-            temp_a0 = temp_ret / 10;
-            if ((temp_ret % 10) >= 9) {
-                if ((*__base_D_8007BAB8) == 1) {
-                    var_fs0 = func_8022EC3C(*(f32 *)0x216028, (f32 *) temp_a0) + *(f32 *)0x21602C;
-                    var_fv0 = func_8022EC3C(*(f32 *)0x216030);
-                    func_80299D50(0x2B, sp28, sp38, var_fs0, var_fv0 + *(f32 *)0x216040, 1);
+        break;
+    case 0xA:
+        count = D_80075556;
+        i = 0;
+        if (count != 0) {
+            speed = *(f32 *)0x216044;
+            radius = *(f32 *)0x216048;
+            zero = 0.0f;
+            do {
+                if (speed < func_8022EC3C(*(f32 *)0x21604C)) {
+                    func_8023E724(D_80075518, i, D_80036B1C, &origin);
+                    offset = origin;
+                    offset.x += func_8022EBE8(radius);
+                    offset.y += func_8022EBE8(radius);
+                    z = offset.z + func_8022EBE8(radius);
+                    velocity.z = zero;
+                    velocity.x = zero;
+                    offset.z = z;
+                    velocity.y = func_8022EC3C(*(f32 *)0x216050) + *(f32 *)0x216054;
+                    particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+                    ++i;
+                    if (particle != NULL) {
+                        *(f32 *)(particle + 0x58) = zero;
+                        *(f32 *)(particle + 0x54) = *(f32 *)0x216058;
+                    }
                 } else {
-                    var_fs0 = func_8022EC3C(*(f32 *)0x216034, (f32 *) temp_a0) + *(f32 *)0x216038;
-                    var_fv0 = func_8022EC3C(*(f32 *)0x21603C);
-                    func_80299D50(3, sp28, sp38, var_fs0, var_fv0 + *(f32 *)0x216040, 1);
+                    ++i;
                 }
-            }
-            var_s1 += 1;
-        } while (var_s1 < (u32) var_s2);
-        var_v0 = (s32 *)0x80080000;
-    } else {
-block_34:
-        var_v0 = __base_D_8007BAB8;
+            } while (i < count);
+        }
+        break;
+    default:
+        return;
     }
-    temp_fv0f_4 = (*(f32 *)((s8 *)var_v0 + 0x18));
-    temp_fv1 = *(f32 *)0x21605C;
-    if (temp_fv0f_4 < temp_fv1) {
-        (*(f32 *)((s8 *)var_v0 + 0x18)) = (f32) (temp_fv0f_4 + D_8007DB8C);
+    {
+        struct { s32 state; u8 pad[20]; f32 amount; } *state;
+        f32 current;
+        state = (void *)&D_8007BAB8;
+        amount = &state->amount;
+        current = state->amount;
+        cap = *(f32 *)0x21605C;
+        if (current < cap) {
+            state->amount = current + D_8007DB8C;
+        }
     }
-    if (temp_fv1 < (*(f32 *)((s8 *)var_v0 + 0x18))) {
-        (*(f32 *)((s8 *)var_v0 + 0x18)) = temp_fv1;
+    if (cap < *amount) {
+        *amount = cap;
     }
 }

@@ -108,9 +108,7 @@ typedef struct {
 s32 func_802869DC(void) {
     M2C_UNK *sp10;
     M2C_UNK *sp14;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
+    s32 sp18[3];
     M2C_UNK *temp_v0_4;
     s16 temp_v0_3;
     s32 temp_v1_3;
@@ -125,9 +123,9 @@ s32 func_802869DC(void) {
     void *temp_v0;
     void *temp_v0_2;
 
-    sp18 = M2C_FIELD(&D_00214F90, s32 *, 0);
-    sp1C = M2C_FIELD(&D_00214F90, s32 *, 4);
-    sp20 = M2C_FIELD(&D_00214F90, s32 *, 8);
+    sp18[0] = M2C_FIELD(&D_00214F90, s32 *, 0);
+    sp18[1] = M2C_FIELD(&D_00214F90, s32 *, 4);
+    sp18[2] = M2C_FIELD(&D_00214F90, s32 *, 8);
     if (func_8026E2F4(0x8A, M2C_FIELD(&D_00214F90, s32 *, 0)) == 0) {
         if (D_800458F0 != 1) {
             return 1;

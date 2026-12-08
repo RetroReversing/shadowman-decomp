@@ -674,7 +674,7 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   s32 temp_v0_2;
   s32 temp_v0_4;
   u8 temp_v0_6;
-  u8 temp_v1;
+  s32 temp_v1;
   s32 temp_v1_3;
   s32 temp_v1_4;
   s32 var_a0;
@@ -705,7 +705,7 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   u8 temp_a0_3;
   u8 temp_a0_5;
   u8 temp_a0_6;
-  s32 temp_t4;
+  u16 temp_t4;
   s32 temp_t4_2;
   s32 temp_t4_3;
   u8 temp_v0;

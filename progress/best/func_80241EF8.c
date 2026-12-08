@@ -42,9 +42,11 @@ void func_80241EF8(void) {
     u8 temp_v0;
     u8 temp_v0_4;
 
+    do {
     var_t1 = &D_8006A920;
     var_t2 = 0;
     var_a2 = &D_8006A920 + 1;
+    } while (0);
     do {
         var_t0 = (*(s32 *)((s8 *)&D_80052770 + 4));
         if (var_t0 != 0) {

@@ -1,84 +1,218 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+#define FIELD(p, T, offset) (*(T *)((u8 *)(p) + (offset)))
 
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_8026F8FC();                                /* extern */
-s32 func_80270E5C();                            /* extern */
-void *func_8027206C(s32, s32);              /* extern */
-s32 func_80272100(u8);                              /* extern */
-s32 func_80272260(void *);                      /* extern */
-s32 func_80273BCC();                            /* extern */
-void *func_80273E28();                              /* extern */
-s32 func_80275B84(s32, f32);                /* extern */
-s32 func_8028633C(f32);                             /* extern */
 extern s32 D_800458F0;
 extern void *D_8006A4FC;
 extern void *D_8007AFF8;
 extern u8 D_8007DC04;
-extern s32 jtbl_214EF8;
+extern s16 D_8007B0A2;
+extern u8 D_80052777;
+extern f32 D_80075568[];
+extern u8 D_212078[][108];
+extern u8 D_80034650[];
 
-struct __rows___base_jtbl_214EF8_4 { struct { s32 m0; } e[1]; };
-void *func_80285D10(void) {
-    f32 temp_fs0;
-    u16 temp_s0;
-    u8 temp_v1;
-    void *var_v0;
-    s32 *__base_jtbl_214EF8;
+void func_80273BCC(void);
+void func_80273E28(void);
+void func_80270E5C(void);
+u8 func_8026F8FC(void);
+u8 func_80272100(s32);
+void func_8027206C(s32, s32);
+void func_80272260(void *);
+void func_80275B84(s32, f32);
+void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void func_802745C4(s32, s32, s32, s32);
+void func_80271F88(s32, s32);
+void func_80270090(s32);
+u8 func_802725CC(s32);
+u8 func_80272354(s32, s32);
+void func_80270430(s32);
+void func_802705B8(s32);
+void func_80277528(s32);
+void func_80275B40(s32, s32, s32, s32);
+void func_80277400(s32);
+void func_802776D8(s32);
+void func_802747B0(void *, s32);
+void func_80275274(s32, s32, s32);
+u8 func_8026F480(s32, s32);
+void func_80271F04(s32, s32, s32);
+void func_80274204(s32);
+void func_80271370(void);
+void func_8026F288(s32, f32);
+u8 func_8028633C(f32);
 
-    __base_jtbl_214EF8 = &jtbl_214EF8;
+void func_80285D10(void) {
+    f32 speed;
+    f32 displacement[3];
+    void *pos;
 
-    if ((D_800458F0 != 0) && (D_8007DC04 != 5)) {
+    if (D_800458F0 && D_8007DC04 != 5) {
         func_80273BCC();
         func_80273E28();
-        var_v0 = D_8006A4FC;
-        if ((*(f32 *)((s8 *)var_v0 + 0x2C)) < *(f32 *)0x214EF0) {
-            (*(f32 *)((s8 *)var_v0 + 0x2C)) = *(f32 *)(f32 *)0x214EF4;
-            return var_v0;
+        pos = D_8006A4FC;
+        if (FIELD(pos, f32, 0x2C) < *(f32 *)0x214EF0) {
+            FIELD(pos, f32, 0x2C) = *(f32 *)0x214EF4;
         }
-        /* Duplicate return node #54. Try simplifying control flow for better match */
-        return var_v0;
+        return;
     }
     func_80273BCC();
     func_80270E5C();
-    var_v0 = (void *) (func_8026F8FC() & 0xFF);
-    if (var_v0 != NULL) {
-        if ((*(u8 *)((s8 *)D_8007AFF8 + 0x38)) == 0xFF) {
-            void *var_v0_a1;
-            var_v0_a1 = (void *) (func_80272100((*(u8 *)((s8 *)D_8007AFF8 + 0x3B))) & 0xFF);
-            if (var_v0_a1 == (void *)1) {
-                return func_8027206C(0xD, 0x64);
-            }
-            /* Duplicate return node #54. Try simplifying control flow for better match */
-            return var_v0_a1;
-        }
-        func_80272260(D_8007AFF8);
-        temp_fs0 = (*(f32 *)((s8 *)D_8007AFF8 + 0x6C));
-        func_80275B84(0x11, temp_fs0);
-        temp_v1 = (*(u8 *)((s8 *)D_8007AFF8 + 0x3B));
-        if (temp_v1 < 0x18U) {
-            return (((struct __rows___base_jtbl_214EF8_4 *)__base_jtbl_214EF8)->e[temp_v1].m0);
-        }
-        temp_s0 = (*(u16 *)((s8 *)D_8007AFF8 + 0x92));
-        if ((temp_s0 != 1) || (var_v0 = (void *) (func_8028633C(temp_fs0) & 0xFF), (var_v0 != temp_s0))) {
-            var_v0 = func_80273E28();
-        }
-        /* Duplicate return node #54. Try simplifying control flow for better match */
-        return var_v0;
+    if (!func_8026F8FC()) {
+        return;
     }
-    return var_v0;
+    {
+    void *obj = D_8007AFF8;
+    if (FIELD(obj, u8, 0x38) == 0xFF) {
+        if (func_80272100(FIELD(obj, u8, 0x3B)) == 1) {
+            func_8027206C(13, 100);
+        }
+        return;
+    }
+    func_80272260(obj);
+    }
+    speed = FIELD(D_8007AFF8, f32, 0x6C);
+    func_80275B84(17, speed);
+    /* Case numbers provisionally follow the physical arm order. Verify jtbl_214EF8. */
+    switch (FIELD(D_8007AFF8, u8, 0x3B)) {
+    case 0:
+        if (func_80272100(FIELD(D_8007AFF8, u8, 0x3B)) == 1) {
+            f32 x, y;
+            func_8023A0DC(0.0f, 0.0f, 200.0f, displacement, (u8 *)D_8006A4FC + 0x34);
+            pos = D_8006A4FC;
+            x = FIELD(pos, f32, 0x24) + displacement[0];
+            y = FIELD(pos, f32, 0x28) - *(f32 *)0x214F58;
+            FIELD(pos, f32, 0x24) = x;
+            FIELD(pos, f32, 0x28) = y;
+            FIELD(pos, f32, 0x2C) += displacement[2];
+        }
+        func_802745C4(-1, -1, 10, 75);
+        return;
+    case 1:
+        func_80271F88(13, 100);
+        func_80270090(18);
+        return;
+    case 2:
+        FIELD(D_8007AFF8, u32, 0x44) &= ~0x8000;
+        func_80271F88(9, 75);
+        if (func_802725CC(6) != 1) {
+            if (func_80272354(7, FIELD(D_212078[FIELD(D_8007AFF8, u8, 0x40)], s32, 0x10)) != 1) {
+                func_80270430(4);
+            }
+        }
+        break;
+    case 3:
+        if (!(FIELD(D_8007AFF8, u32, 0x44) & 0x8000)) {
+            func_8027206C(13, 100);
+            FIELD(D_8007AFF8, u32, 0x44) |= 0x8000;
+        }
+        func_80272100(2);
+        break;
+    case 4:
+        func_802705B8(5);
+        break;
+    case 5:
+        func_80277528(5);
+        return;
+    case 6: {
+        void *obj;
+        func_80275B40(9, 9, 9, 75);
+        func_80277400(2);
+        obj = D_8007AFF8;
+        if (FIELD(obj, u8, 0x3B) == 2 && FIELD(obj, s16, 0x16) == D_8007B0A2) {
+            FIELD(obj, u16, 0x94) = 0;
+            FIELD(obj, f32, 0x70) = D_80075568[9];
+            FIELD(obj, f32, 0x74) = D_80075568[10];
+            FIELD(obj, f32, 0x78) = D_80075568[11];
+            FIELD(obj, u32, 0x44) |= 0x40;
+            func_802776D8(22);
+            return;
+        }
+        obj = D_8007AFF8;
+        if (FIELD(obj, u16, 0x94) == 1 || FIELD(obj, u8, 0x3C) == 3) {
+            return;
+        }
+        break;
+    }
+    case 7:
+        func_802747B0(D_80034650, 3);
+        break;
+    case 8:
+        func_80277400(23);
+        break;
+    case 9:
+        func_80271F88(5, 0);
+        func_80272100(4);
+        break;
+    case 10:
+        func_80275274(17, 75, 21);
+        break;
+    case 11: {
+        void *obj = D_8007AFF8;
+        if (FIELD(obj, u32, 0x44) & 0x20000) {
+            FIELD(obj, u32, 0x44) &= ~0x20000;
+            FIELD(obj, s8, 0x54) = 75;
+        }
+        func_80271F88(9, 75);
+        FIELD(D_8007AFF8, s8, 0x54) -= D_80052777;
+        obj = D_8007AFF8;
+        if (FIELD(obj, s8, 0x54) < 0) {
+            FIELD(obj, u16, 0x92) = 1;
+            goto next_state;
+        }
+        break;
+    }
+    case 12: {
+        void *obj;
+        u8 result;
+        s32 action;
+        obj = D_8007AFF8;
+        action = FIELD(D_212078[FIELD(obj, u8, 0x40)], s32, 0x10);
+        FIELD(obj, u32, 0x48) &= ~0x1000;
+        result = func_8026F480(9, action);
+        obj = D_8007AFF8;
+        FIELD(obj, u16, 0x90) = result;
+        FIELD(obj, u32, 0x48) |= 0x1000;
+        if (func_80272100(7) == 1 && FIELD(D_8007AFF8, u16, 0x90) == 1) {
+next_state:
+            FIELD(D_8007AFF8, s8, 0x54) = 10;
+            func_80270090(2);
+        }
+        break;
+    }
+    case 13: {
+        void *obj = D_8007AFF8;
+        if (FIELD(FIELD(obj, void *, 0x10C), s16, 4) == 18) {
+            FIELD(obj, u16, 0x5A) = 1;
+            FIELD(obj, u32, 0x44) &= ~0x2000;
+        }
+        func_80271F04(14, 18, 10);
+        func_80272100(13);
+        break;
+    }
+    case 14:
+        func_80271F88(16, 75);
+        func_80274204(2);
+        break;
+    case 15:
+        func_80271370();
+        return;
+    case 16:
+        func_80271F88(9, 0);
+        FIELD(D_8007AFF8, s8, 0x54) = 40;
+        func_80277400(2);
+        return;
+    case 17:
+        func_80277400(10);
+        return;
+    case 23:
+        func_8026F288(2, speed);
+        func_80271F88(11, 100);
+        func_80272100(2);
+        if (FIELD(D_8007AFF8, u8, 0x3B) != 2) {
+            return;
+        }
+        func_8027206C(9, 75);
+        break;
+    }
+    if (FIELD(D_8007AFF8, u16, 0x92) != 1 || func_8028633C(speed) != 1) {
+        func_80273E28();
+    }
 }

@@ -12,6 +12,7 @@ extern u32 m2c_bits;
 #define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
 extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
+#define M2C_UNALIGNED32(x) (x)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
@@ -35,6 +36,7 @@ extern s16 D_8007C32A;
 extern u8 D_8007C340;
 extern char D_8007DB78[];
 
+typedef struct { s32 w[4]; } __repair_words4;
 s32 func_802D2FC0(void) {
     char *__base_D_21A15C;
     s32 *var_v1;
@@ -49,7 +51,7 @@ s32 func_802D2FC0(void) {
     s32 var_a0_2;
     s32 var_v0_2;
     s32 var_v0_3;
-    s8 temp_a2;
+    s32 temp_a2;
     char *var_a0;
     char *var_s2;
     u8 *var_v0;
@@ -69,10 +71,7 @@ s32 func_802D2FC0(void) {
         var_v0 = (u8 *)0x80080000;
     } else {
         do {
-            M2C_FIELD(var_a0, s32 *, 0) = (s32) M2C_FIELD(var_v1, s32 *, 0);
-            M2C_FIELD(var_a0, s32 *, 4) = (s32) M2C_FIELD(var_v1, s32 *, 4);
-            M2C_FIELD(var_a0, s32 *, 8) = (s32) M2C_FIELD(var_v1, s32 *, 8);
-            M2C_FIELD(var_a0, s32 *, 0xC) = (s32) M2C_FIELD(var_v1, s32 *, 0xC);
+            M2C_FIELD(var_a0, __repair_words4 *, 0x0) = *(__repair_words4 *) ((s8 *) var_v1 + 0x0);
             var_v1 += 0x10;
             var_a0 += 0x10;
         } while (var_v1 != (D_21A030 + 0x20));

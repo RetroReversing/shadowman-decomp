@@ -62,6 +62,7 @@ void *func_80220028(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     void *temp_a0_3;
     void *temp_a0_4;
     f32 temp;
+    f32 temp2;
 
     var_fs0f = 0.0f;
     var_fs1f = arg6;
@@ -81,7 +82,8 @@ void *func_80220028(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         temp_fv0_2 = var_fs1 - var_fs2;
         temp_fv0f_2 = -var_fs2;
         var_fs2 = 0.0f;
-        var_fs0f = (f32) (s16) arg5 * (temp_fv0f_2 / temp_fv0_2);
+        temp2 = temp_fv0f_2 / temp_fv0_2;
+        var_fs0f = (f32) (s16) arg5 * temp2;
     }
     temp_fv0_3 = (f32) D_8002C110;
     if (temp_fv0_3 < var_fs0) {

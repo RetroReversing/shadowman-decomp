@@ -1,39 +1,76 @@
-void func_802A7CD4(void);
+typedef struct { f32 x; f32 y; f32 z; } Vec3_982C;
+typedef struct { char *unk0; char *unk4; } Sub982C;
+typedef struct {
+  s32 unk0;
+  s32 unk4;
+  u8 pad8[0x18];
+  Sub982C *unk20;
+  u8 pad24[4];
+  Sub982C sub;
+} Node982C;
+typedef struct { u8 pad0[0x24]; Vec3_982C vel; } Data982C;
+typedef struct {
+  u8 pad0[0xC];
+  Node982C *node;
+  u8 pad10[0xC];
+  s32 sound;
+  u8 pad20[0x30];
+  u8 flags;
+  u8 pad51[3];
+  u8 pos[0xC];
+  Vec3_982C vel;
+  u8 pad6C[0x1C];
+  f32 angle;
+  u8 pad8C[4];
+  f32 unk90;
+  f32 unk94;
+  f32 unk98;
+} Obj982C;
+void func_802A7CD4(Obj982C *);
 s32 func_80113AD0(void);
-void *func_80103878(s32, s32, s32);
-f32 func_8022EC3C(void);
+Node982C *func_80103878(s32, s32, s32);
+f32 func_8022EC3C(f32);
 s32 func_80109918(void *, s32, s16);
-extern s32 D_80075568;
+extern Data982C D_80075568;
 
-void func_802A982C(void *arg0) {
-    s32 *__base_D_80075568;
-    char *c = (char *)arg0;
-    s32 t;
-    char *p;
-    f32 z;
+static inline Node982C *alloc982C(void)
+{
+  Node982C *p = func_80103878(0xA8, 2, 0);
+  if (p != 0)
+  {
+    p->unk20 = &p->sub;
+    p->unk20->unk0 = (char *)p + 0x30;
+    p->unk20->unk4 = (char *)p + 0x6C;
+    p->unk4 = 0;
+    p->unk0 = 0;
+  }
+  return p;
+}
 
-    do { func_802A7CD4();
-    z = 0.0f;
-    *(f32 *)(c + 0x98) = z;
-    *(f32 *)(c + 0x90) = z;
-    *(f32 *)(c + 0x60) = z;
-    t = func_80113AD0();
-    *(f32 *)(c + 0x88) = (f32)(t % 360);
-    *(f32 *)(c + 0x94) = func_8022EC3C() + *(f32 *)0x216438;
-    p = func_80103878(0xA8, 2, 0);
-    *(char **)(c + 0xC) = p; } while (0);
-    if (p != NULL) {
-        do { *(char **)(p + 0x20) = p + 0x28;
-        *(char **)(p + 0x28) = p + 0x30; } while (0);
-        *(char **)(*(char **)(p + 0x20) + 4) = p + 0x6C;
-        *(s32 *)(p + 4) = 0;
-        *(s32 *)(p + 0) = 0;
+void func_802A982C(Obj982C *c)
+{
+  func_802A7CD4(c);
+  c->vel.x = c->unk90 = c->unk98 = 0.0f;
+  c->angle = func_80113AD0() % 360;
+  c->unk94 = func_8022EC3C(*(f32 *)0x216434) + *(f32 *)0x216438;
+  {
+    Node982C *p;
+    Sub982C *sub;
+    { p = func_80103878(0xA8, 2, 0); }
+    c->node = p;
+    if (p != 0)
+    {
+      p->unk20 = &p->sub;
+      sub = *(volatile __typeof__ (p->unk20) *) &(p->unk20);
+      sub->unk0 = (char *)p + 0x30;
+      do { p->unk20->unk4 = (char *)p + 0x6C; } while (0);
+      do { p->unk4 = 0; } while (0);
+      do { p->unk0 = 0; } while (0);
     }
-    if (*(u8 *)(c + 0x50) & 2) {
-        do { do { do { do { __base_D_80075568 = &D_80075568; } while (0); } while (0); } while (0); } while (0);
-        *(s32 *)(c + 0x60) = *(s32 *)((char *)__base_D_80075568 + 0x24);
-        *(s32 *)(c + 0x64) = *(s32 *)((char *)__base_D_80075568 + 0x28);
-        *(s32 *)(c + 0x68) = *(s32 *)((char *)__base_D_80075568 + 0x2C);
-    }
-    *(s32 *)(c + 0x1C) = func_80109918(c + 0x54, 0x7F, *(s16 *)0x216C26);
+  }
+  if (c->flags & 2)
+  {
+    c->vel = D_80075568.vel;
+  }
+  c->sound = func_80109918(c->pos, 0x7F, *(s16 *)0x216C26);
 }

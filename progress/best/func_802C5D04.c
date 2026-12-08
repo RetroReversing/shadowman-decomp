@@ -1,201 +1,173 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } SwingVec;
+typedef struct {
+    u8 pad0[0xC];
+    SwingVec velocity;
+    u8 pad18[4];
+    f32 angle;
+    u8 pad20[4];
+    SwingVec position;
+    u8 pad30[4];
+    f32 matrix[3][3];
+} SwingActor;
+typedef struct {
+    u8 pad0[0x78];
+    s32 active;
+    u8 pad7C[0x14];
+    u8 *target;
+} SwingState;
 
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_802BAAF8(); /* extern */
-M2C_UNK func_802C5290();                            /* extern */
-M2C_UNK func_802C651C();                            /* extern */
-f32 func_802C880C(void *);                          /* extern */
-extern M2C_UNK D_218414;
+extern SwingVec D_218414, D_8007BE68;
+extern SwingActor D_80075568;
+extern u8 D_80075518[];
+extern f32 D_8007559C[3][3];
+extern SwingState D_8006A510;
 extern s32 D_8002D420;
-extern M2C_UNK D_8006A510;
-extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
-extern M2C_UNK D_80075598;
-extern M2C_UNK D_8007BE68;
+
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void func_802BAAF8(SwingVec *, SwingVec *, f32);
+void func_802C5290(void);
+void func_802C651C(void);
+f32 func_802C880C(void *);
+f32 fabsf(f32);
+
+static inline void swingRotateYZ(SwingVec *out, SwingVec *in, f32 m[3][3]) {
+    f32 y = ((volatile SwingVec *)in)->y;
+    f32 z = ((volatile SwingVec *)in)->z;
+    out->x = y * m[0][1] + z * m[0][2];
+    out->y = y * m[1][1] + z * m[1][2];
+    out->z = y * m[2][1] + z * m[2][2];
+}
+
+static inline void swingRotate(SwingVec *out, SwingVec *in, f32 m[3][3]) {
+    out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
+    out->y = in->x * m[1][0] + in->y * m[1][1] + in->z * m[1][2];
+    out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
+}
+
+static inline void swingRotatePoint(SwingVec *out, SwingVec *in, f32 m[3][3]) {
+    f32 x = in->x;
+    f32 y = ((volatile SwingVec *)in)->y;
+    f32 z = ((volatile SwingVec *)in)->z;
+    out->x = m[0][0] * x + y * m[0][1] + z * m[0][2];
+    out->y = m[1][0] * x + y * m[1][1] + z * m[1][2];
+    out->z = m[2][0] * x + y * m[2][1] + z * m[2][2];
+}
+
+static inline void swingOffset(SwingVec *out, SwingActor *actor) {
+    out->x += actor->position.x;
+    out->y += actor->position.y;
+    out->z += actor->position.z;
+}
 
 void func_802C5D04(void) {
-    f32 sp18[3];
-    f32 sp28[3];
-    f32 sp38[3];
-    f32 sp48[3];
-    M2C_UNK *temp_s0_2;
-    M2C_UNK *temp_s1;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f0_5;
-    f32 temp_f10;
-    f32 temp_f10_2;
-    f32 temp_f11;
-    f32 temp_f11_2;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f12_3;
-    f32 temp_f12_4;
-    f32 temp_f13;
-    f32 temp_f14;
-    f32 temp_f14_2;
-    f32 temp_f15;
-    f32 temp_f15_2;
-    f32 temp_f17;
-    f32 temp_f17_2;
-    f32 temp_f17_3;
-    f32 temp_f17_4;
-    f32 temp_f17_5;
-    f32 temp_f17_6;
-    f32 temp_f17_7;
-    f32 temp_f17_8;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f2_6;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f3_3;
-    f32 temp_f3_4;
-    f32 temp_f3_5;
-    f32 temp_f3_6;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f4_4;
-    f32 temp_f5;
-    f32 temp_f5_2;
-    f32 temp_f5_3;
-    f32 temp_f5_4;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f6_3;
-    f32 temp_f6_4;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    f32 temp_f7_3;
-    f32 temp_f7_4;
-    f32 temp_f7_5;
-    f32 temp_f8;
-    f32 temp_f9;
-    f32 temp_f9_2;
-    f32 var_f17;
-    f32 var_f17_2;
-    void *temp_s0;
-    void *temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
+    SwingVec v;
+    SwingVec start;
+    SwingVec end;
+    SwingVec axis;
+    SwingActor *actor_1;
+    SwingActor *actor_2;
+    SwingActor *actor_3;
+    f32 zero;
+    f32 angle_1;
+    f32 angle_2;
+    f32 wrap_1;
+    f32 wrap_2;
+    f32 height;
+    u8 *target_1;
+    u8 *target_2;
+    u8 *target_3;
+    u8 *target_4;
 
-    sp48[0] = M2C_FIELD(&D_218414, f32 *, 0);
-    sp48[1] = M2C_FIELD(&D_218414, f32 *, 4);
-    sp48[2] = M2C_FIELD(&D_218414, f32 *, 8);
-    M2C_FIELD(&D_80075568, s32 *, 0xC) = 0;
-    M2C_FIELD(&D_80075568, s32 *, 0x10) = 0;
-    M2C_FIELD(&D_80075568, s32 *, 0x14) = 0;
+    axis = D_218414;
+    actor_1 = &D_80075568;
+    actor_1->velocity.x = 0.0f;
+    actor_1->velocity.y = 0.0f;
+    actor_1->velocity.z = 0.0f;
     if (D_8002D420 & 1) {
-        temp_f7 = *(f32 *)0x2184CC;
-        temp_v0 = &D_80075568 + 0x34;
-        sp18[0] = 0.0f;
-        sp18[1] = temp_f7;
-        sp18[2] = *(f32 *)0x2184D0;
-        temp_f17 = M2C_FIELD(sp18, f32 *, 4);
-        temp_f4 = M2C_FIELD(sp18, f32 *, 8);
-        temp_f3 = (temp_f17 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 8));
-        temp_f5 = (temp_f17 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 0x14));
-        temp_f17_2 = (temp_f17 * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 0x20));
-        sp28[0] = temp_f3;
-        sp28[1] = temp_f5;
-        sp28[2] = temp_f17_2;
-        sp28[0] = temp_f3 + M2C_FIELD(&D_80075568, f32 *, 0x24);
-        sp28[1] = temp_f5 + M2C_FIELD(&D_80075568, f32 *, 0x28);
-        sp28[2] = temp_f17_2 + M2C_FIELD(&D_80075568, f32 *, 0x2C);
-        sp18[0] = M2C_FIELD(&D_80075568, f32 *, 0x24);
-        sp18[1] = M2C_FIELD(&D_80075568, f32 *, 0x28);
-        sp18[2] = M2C_FIELD(&D_80075568, f32 *, 0x2C);
-        sp18[1] += temp_f7;
-        func_802BAAF8(sp18, sp28, (f32 *)0x3F800000);
-        if ((M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90) != NULL) && (M2C_FIELD(&D_8006A510, s32 *, 0x78) != 0) && (M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90), u8 *, 1) & 8)) {
-            func_8023DF7C(&D_80075568, &D_80075518, 0x34, 0xA, 0x1E, 2);
+        height = *(f32 *)0x2184CC;
+        v.x = 0.0f;
+        v.y = height;
+        v.z = *(f32 *)0x2184D0;
+        swingRotateYZ(&start, &v, actor_1->matrix);
+        swingOffset(&start, actor_1);
+        v = actor_1->position;
+        v.y += height;
+        func_802BAAF8(&v, &start, 1.0f);
+        target_1 = D_8006A510.target;
+        if (target_1 && D_8006A510.active && (target_1[1] & 8)) {
+            func_8023DF7C(actor_1, D_80075518, 0x34, 0xA, 0x1E, 2);
         }
     } else {
-        if ((D_8002D420 & 4) && (temp_f17_3 = *(f32 *)0x2184D4, sp18[1] = 0.0f, sp18[2] = 0.0f, sp18[0] = temp_f17_3, temp_f7_2 = M2C_FIELD(&D_80075568, f32 *, 0x34) * temp_f17_3, temp_s0 = &D_80075568 + 0x34, temp_f0 = M2C_FIELD(sp18, f32 *, 4), temp_f12 = M2C_FIELD(temp_s0, f32 *, 4), temp_f6 = M2C_FIELD(sp18, f32 *, 8), temp_f11 = M2C_FIELD(temp_s0, f32 *, 8), temp_f5_2 = M2C_FIELD(temp_s0, f32 *, 0xC) * temp_f17_3, temp_f9 = M2C_FIELD(temp_s0, f32 *, 0x10), temp_f10 = M2C_FIELD(temp_s0, f32 *, 0x14), temp_f3_2 = M2C_FIELD(temp_s0, f32 *, 0x18) * temp_f17_3, temp_f15 = M2C_FIELD(temp_s0, f32 *, 0x1C), temp_f14 = M2C_FIELD(temp_s0, f32 *, 0x20), temp_f2 = temp_f7_2 + (temp_f0 * temp_f12) + (temp_f6 * temp_f11), sp18[1] = 0.0f, temp_f4_2 = temp_f5_2 + (temp_f0 * temp_f9) + (temp_f6 * temp_f10), temp_f0_2 = temp_f3_2 + (temp_f0 * temp_f15) + (temp_f6 * temp_f14), sp18[2] = *(f32 *)0x2184D8, sp28[0] = temp_f2, sp28[1] = temp_f4_2, sp28[2] = temp_f0_2, sp28[0] = temp_f2 + M2C_FIELD(&D_80075568, f32 *, 0x24), sp28[1] = temp_f4_2 + M2C_FIELD(&D_80075568, f32 *, 0x28), sp28[2] = temp_f0_2 + M2C_FIELD(&D_80075568, f32 *, 0x2C), temp_f0_3 = M2C_FIELD(sp18, f32 *, 4), temp_f12_2 = temp_f0_3 * temp_f12, temp_f17_4 = M2C_FIELD(sp18, f32 *, 8), temp_f7_3 = temp_f7_2 + temp_f12_2 + (temp_f17_4 * temp_f11), temp_f5_3 = temp_f5_2 + (temp_f0_3 * temp_f9) + (temp_f17_4 * temp_f10), temp_f3_3 = temp_f3_2 + (temp_f0_3 * temp_f15) + (temp_f17_4 * temp_f14), sp38[0] = temp_f7_3, sp38[1] = temp_f5_3, sp38[2] = temp_f3_3, sp38[0] = temp_f7_3 + M2C_FIELD(&D_80075568, f32 *, 0x24), sp38[1] = temp_f5_3 + M2C_FIELD(&D_80075568, f32 *, 0x28), sp38[2] = temp_f3_3 + M2C_FIELD(&D_80075568, f32 *, 0x2C), func_802BAAF8(M2C_PTR_FROM_F32(f32 *, temp_f12_2), M2C_PTR_FROM_F32(f32 *, temp_f14), sp28, sp38, 0x3F800000), (M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90) != NULL))) {
-            if ((M2C_FIELD(&D_8006A510, s32 *, 0x78) != 0) && (M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90), u8 *, 1) & 8)) {
-                temp_f2_2 = *(f32 *)0x2184DC;
-                var_f17 = fabsf(func_802C880C(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90)) - M2C_FIELD(&D_80075568, f32 *, 0x1C));
-                if (temp_f2_2 < var_f17) {
-                    var_f17 -= temp_f2_2;
+        if (D_8002D420 & 4) {
+            v.x = *(f32 *)0x2184D4;
+            v.y = 0.0f;
+            v.z = 0.0f;
+            swingRotatePoint(&start, &v, actor_1->matrix);
+            v.y = 0.0f;
+            v.z = *(f32 *)0x2184D8;
+            swingOffset(&start, actor_1);
+            swingRotatePoint(&end, &v, actor_1->matrix);
+            swingOffset(&end, actor_1);
+            func_802BAAF8(&start, &end, 1.0f);
+            target_2 = D_8006A510.target;
+            if (target_2 && D_8006A510.active && (target_2[1] & 8)) {
+                angle_1 = fabsf(func_802C880C(target_2) - actor_1->angle);
+                wrap_1 = *(f32 *)0x2184DC;
+                if (wrap_1 < angle_1) {
+                    angle_1 -= wrap_1;
                 }
-                if ((var_f17 < *(f32 *)0x2184E0) || (*(f32 *)0x2184E4 < var_f17)) {
-                    M2C_FIELD(&D_8007BE68, f32 *, 0) = (f32) ((sp48[0] * M2C_FIELD(&D_80075568, f32 *, 0x34)) + (sp48[1] * M2C_FIELD(temp_s0, f32 *, 4)) + (sp48[2] * M2C_FIELD(temp_s0, f32 *, 8)));
-                    M2C_FIELD(&D_8007BE68, f32 *, 4) = (f32) ((sp48[0] * M2C_FIELD(temp_s0, f32 *, 0xC)) + (sp48[1] * M2C_FIELD(temp_s0, f32 *, 0x10)) + (sp48[2] * M2C_FIELD(temp_s0, f32 *, 0x14)));
-                    M2C_FIELD(&D_8007BE68, f32 *, 8) = (f32) ((sp48[0] * M2C_FIELD(temp_s0, f32 *, 0x18)) + (sp48[1] * M2C_FIELD(temp_s0, f32 *, 0x1C)) + (sp48[2] * M2C_FIELD(temp_s0, f32 *, 0x20)));
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x9F, 0xA, 0x1E, 2);
+                if (angle_1 < *(f32 *)0x2184E0 || *(f32 *)0x2184E4 < angle_1) {
+                    swingRotate(&D_8007BE68, &axis, actor_1->matrix);
+                    func_8023DF7C(actor_1, D_80075518, 0x9F, 0xA, 0x1E, 2);
                 }
             }
         }
-        temp_s2 = &D_80075598 + 4;
-        if ((D_8002D420 & 8) && (temp_f0_4 = *(f32 *)0x2184E8, sp18[1] = 0.0f, sp18[2] = 0.0f, temp_f7_4 = M2C_FIELD(&D_80075598, f32 *, 4) * temp_f0_4, sp18[0] = temp_f0_4, temp_f17_5 = M2C_FIELD(sp18, f32 *, 4), temp_f12_3 = M2C_FIELD(temp_s2, f32 *, 4), temp_f6_2 = M2C_FIELD(sp18, f32 *, 8), temp_f11_2 = M2C_FIELD(temp_s2, f32 *, 8), temp_f4_3 = M2C_FIELD(temp_s2, f32 *, 0xC) * temp_f0_4, temp_f9_2 = M2C_FIELD(temp_s2, f32 *, 0x10), temp_f10_2 = M2C_FIELD(temp_s2, f32 *, 0x14), temp_f3_4 = M2C_FIELD(temp_s2, f32 *, 0x18) * temp_f0_4, temp_f15_2 = M2C_FIELD(temp_s2, f32 *, 0x1C), temp_f14_2 = M2C_FIELD(temp_s2, f32 *, 0x20), temp_f2_3 = temp_f7_4 + (temp_f17_5 * temp_f12_3) + (temp_f6_2 * temp_f11_2), temp_s1 = temp_s2 - 0x34, sp18[1] = 0.0f, temp_f5_4 = temp_f4_3 + (temp_f17_5 * temp_f9_2) + (temp_f6_2 * temp_f10_2), temp_f8 = M2C_FIELD(temp_s1, f32 *, 0x24), temp_f17_6 = temp_f3_4 + (temp_f17_5 * temp_f15_2) + (temp_f6_2 * temp_f14_2), sp18[2] = *(f32 *)0x2184EC, sp28[0] = temp_f2_3, temp_f6_3 = M2C_FIELD(temp_s1, f32 *, 0x28), temp_f13 = M2C_FIELD(temp_s1, f32 *, 0x2C), sp28[1] = temp_f5_4, sp28[2] = temp_f17_6, sp28[0] = temp_f2_3 + temp_f8, sp28[1] = temp_f5_4 + temp_f6_3, sp28[2] = temp_f17_6 + temp_f13, temp_f0_5 = M2C_FIELD(sp18, f32 *, 4), temp_f12_4 = temp_f0_5 * temp_f12_3, temp_f17_7 = M2C_FIELD(sp18, f32 *, 8), temp_f7_5 = temp_f7_4 + temp_f12_4 + (temp_f17_7 * temp_f11_2), temp_f4_4 = temp_f4_3 + (temp_f0_5 * temp_f9_2) + (temp_f17_7 * temp_f10_2), temp_f3_5 = temp_f3_4 + (temp_f0_5 * temp_f15_2) + (temp_f17_7 * temp_f14_2), sp38[0] = temp_f7_5, sp38[1] = temp_f4_4, sp38[2] = temp_f3_5, sp38[0] = temp_f7_5 + temp_f8, sp38[1] = temp_f4_4 + temp_f6_3, sp38[2] = temp_f3_5 + temp_f13, func_802BAAF8(M2C_PTR_FROM_F32(f32 *, temp_f12_4), M2C_PTR_FROM_F32(f32 *, temp_f14_2), sp28, sp38, 0x3F800000), (M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90) != NULL))) {
-            if ((M2C_FIELD(&D_8006A510, s32 *, 0x78) != 0) && (M2C_FIELD(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90), u8 *, 1) & 8)) {
-                temp_f2_4 = *(f32 *)0x2184F0;
-                var_f17_2 = fabsf(func_802C880C(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90)) - M2C_FIELD(temp_s1, f32 *, 0x1C));
-                if (temp_f2_4 < var_f17_2) {
-                    var_f17_2 -= temp_f2_4;
+        if (D_8002D420 & 8) {
+            f32 (*matrix)[3] = D_8007559C;
+            v.x = *(f32 *)0x2184E8;
+            v.y = 0.0f;
+            v.z = 0.0f;
+            swingRotatePoint(&start, &v, matrix);
+            actor_2 = (SwingActor *)((u32)matrix - 0x34);
+            v.y = 0.0f;
+            v.z = *(f32 *)0x2184EC;
+            swingOffset(&start, actor_2);
+            swingRotatePoint(&end, &v, matrix);
+            swingOffset(&end, actor_2);
+            func_802BAAF8(&start, &end, 1.0f);
+            target_3 = D_8006A510.target;
+            if (target_3 && D_8006A510.active && (target_3[1] & 8)) {
+                angle_2 = fabsf(func_802C880C(target_3) - actor_2->angle);
+                wrap_2 = *(f32 *)0x2184F0;
+                if (wrap_2 < angle_2) {
+                    angle_2 -= wrap_2;
                 }
-                if ((var_f17_2 < *(f32 *)0x2184F4) || (*(f32 *)0x2184F8 < var_f17_2)) {
-                    M2C_FIELD(&D_8007BE68, f32 *, 0) = (f32) ((sp48[0] * M2C_FIELD(&D_80075598, f32 *, 4)) + (sp48[1] * M2C_FIELD(temp_s2, f32 *, 4)) + (sp48[2] * M2C_FIELD(temp_s2, f32 *, 8)));
-                    M2C_FIELD(&D_8007BE68, f32 *, 4) = (f32) ((sp48[0] * M2C_FIELD(temp_s2, f32 *, 0xC)) + (sp48[1] * M2C_FIELD(temp_s2, f32 *, 0x10)) + (sp48[2] * M2C_FIELD(temp_s2, f32 *, 0x14)));
-                    M2C_FIELD(&D_8007BE68, f32 *, 8) = (f32) ((sp48[0] * M2C_FIELD(temp_s2, f32 *, 0x18)) + (sp48[1] * M2C_FIELD(temp_s2, f32 *, 0x1C)) + (sp48[2] * M2C_FIELD(temp_s2, f32 *, 0x20)));
-                    func_8023DF7C(temp_s1, &D_80075518, 0xA0, 0xA, 0x1E, 2);
+                if (angle_2 < *(f32 *)0x2184F4 || *(f32 *)0x2184F8 < angle_2) {
+                    swingRotate(&D_8007BE68, &axis, matrix);
+                    func_8023DF7C(actor_2, D_80075518, 0xA0, 0xA, 0x1E, 2);
                 }
             }
         }
         if (D_8002D420 & 2) {
-            func_8023DF7C(&D_80075568, &D_80075518, 0xA1, 0xA, 0x1E, 2);
+            func_8023DF7C(&D_80075568, D_80075518, 0xA1, 0xA, 0x1E, 2);
         }
-        temp_v0_2 = &D_80075598 + 4;
-        sp18[0] = 0.0f;
-        sp18[1] = 0.0f;
-        sp18[2] = *(f32 *)0x2184FC;
-        temp_f2_5 = M2C_FIELD(sp18, f32 *, 4);
-        temp_f6_4 = M2C_FIELD(sp18, f32 *, 8);
-        temp_f3_6 = (temp_f2_5 * M2C_FIELD(temp_v0_2, f32 *, 4)) + (temp_f6_4 * M2C_FIELD(temp_v0_2, f32 *, 8));
-        temp_f17_8 = (temp_f2_5 * M2C_FIELD(temp_v0_2, f32 *, 0x10)) + (temp_f6_4 * M2C_FIELD(temp_v0_2, f32 *, 0x14));
-        temp_s0_2 = temp_v0_2 - 0x34;
-        temp_f2_6 = (temp_f2_5 * M2C_FIELD(temp_v0_2, f32 *, 0x1C)) + (temp_f6_4 * M2C_FIELD(temp_v0_2, f32 *, 0x20));
-        sp28[0] = temp_f3_6;
-        sp28[1] = temp_f17_8;
-        sp28[2] = temp_f2_6;
-        temp_f20 = sp18[0];
-        sp28[1] = temp_f17_8 + M2C_FIELD(temp_s0_2, f32 *, 0x28);
-        sp28[0] = temp_f3_6 + M2C_FIELD(temp_s0_2, f32 *, 0x24);
-        sp28[2] = temp_f2_6 + M2C_FIELD(temp_s0_2, f32 *, 0x2C);
-        sp18[0] = M2C_FIELD(temp_v0_2, f32 *, -0x10);
-        sp18[1] = M2C_FIELD(temp_v0_2, f32 *, -0xC);
-        sp18[2] = M2C_FIELD(temp_v0_2, f32 *, -8);
-        func_802BAAF8(sp18, sp28, (f32 *)0x3F800000);
-        if ((M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90) == NULL) || (M2C_FIELD(&D_8006A510, s32 *, 0x78) == 0)) {
-            M2C_FIELD(temp_s0_2, f32 *, 0xC) = temp_f20;
-            M2C_FIELD(temp_s0_2, f32 *, 0x10) = temp_f20;
-            M2C_FIELD(temp_s0_2, f32 *, 0x14) = temp_f20;
-            func_8023DF7C(temp_s0_2, &D_80075518, 0x12, 0xA, 0x28, 2);
+        v.x = 0.0f;
+        v.y = 0.0f;
+        v.z = *(f32 *)0x2184FC;
+        swingRotateYZ(&start, &v, D_8007559C);
+        actor_3 = (SwingActor *)((u32)D_8007559C - 0x34);
+        zero = ((volatile SwingVec *)&v)->x;
+        swingOffset(&start, actor_3);
+        v = *(SwingVec *)((u8 *)D_8007559C - 0x10);
+        func_802BAAF8(&v, &start, 1.0f);
+        target_4 = D_8006A510.target;
+        if (!target_4 || !D_8006A510.active) {
+            actor_3->velocity.x = zero;
+            actor_3->velocity.y = zero;
+            actor_3->velocity.z = zero;
+            func_8023DF7C(actor_3, D_80075518, 0x12, 0xA, 0x28, 2);
         } else {
-            M2C_FIELD(temp_s0_2, f32 *, 0x1C) = func_802C880C(M2C_FIELD(&D_8006A510, M2C_UNK **, 0x90));
+            actor_3->angle = func_802C880C(target_4);
         }
         func_802C651C();
         func_802C5290();

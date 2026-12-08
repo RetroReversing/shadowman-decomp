@@ -1,156 +1,160 @@
-static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef union {
+    s32 word;
+    struct { s16 hi, lo; } halves;
+} MotionWord;
 
-extern unsigned char D_8002758B;
-extern unsigned int D_8002758C;
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-void *func_8010EED0();
-s32 func_80112120();
-extern char D_112530[];
-extern char D_1128D4[];
-extern char D_112E18[];
-extern char D_80027588[];
+typedef struct {
+    s16 angle, complement;
+    s16 coefficients[18];
+    void *buffer;
+    s32 active;
+} MotionCurve;
 
-typedef struct { unsigned char pad_0[4]; void * field_4; unsigned char pad_8[12]; void * field_14; void * field_18; unsigned int field_1C; void * field_20; unsigned char field_24; unsigned char pad_25[3]; void * field_28; } __repair_record_arg0;
-s32 func_80110C50(void *arg0, void *arg1, s32 arg2) {
-    char *__base_D_80027588;
-    f64 temp_f20;
-    f64 temp_f2;
-    f64 var_f2;
-    f64 var_f6;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    short temp_v1_2;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s4;
-    u16 var_v0_2;
-    u32 temp_v1;
-    u8 var_v0;
-    void *temp_a0_3;
-    void *temp_s0;
-    void *temp_v0;
-    void *var_a2;
-    void *var_v1;
+typedef struct {
+    u8 pad00[0x14];
+    void *buffer;
+    u8 pad18[8];
+    s32 cursor, active;
+    u8 pad28[0xC];
+} MotionBuffer;
 
-    func_80112120(arg0, 0, D_112E18, 5);
-    ((__repair_record_arg0*)arg0)->field_4 = D_112530;
-    ((__repair_record_arg0*)arg0)->field_28 = D_1128D4;
-    temp_v1 = (*(u8 *)((s8 *)arg1 + 0x1C)) - 1;
-    if (temp_v1 < 6U) {
-        return (*(s32 *)((s8 *)(temp_v1 * 4) + 0x102180));
+typedef struct {
+    s32 start, end;
+    s16 field08, field0A, field0C, pad0E;
+    f32 rate, field14;
+    s32 field18;
+    f32 field1C;
+    MotionCurve *curve;
+    MotionBuffer *buffer;
+} MotionRow;
+
+typedef struct {
+    s32 field00;
+    char *field04;
+    u8 pad08[0xC];
+    s16 *values, *baseValues;
+    u32 valueCount;
+    MotionRow *rows;
+    u8 rowCount;
+    char *field28;
+} MotionState;
+
+typedef struct {
+    u8 pad00[0x18];
+    s32 divisor;
+    u8 type;
+    MotionWord *words;
+} MotionInput;
+
+extern MotionWord D_80027420[], D_80027488[], D_80027510[];
+extern MotionWord D_80027538[], D_80027560[], D_80027588[];
+extern char D_112530[], D_1128D4[], D_112E18[];
+u32 func_8010EED0(s32, s32, void *, s32, s32);
+void func_80112120(void *, s32, s32, s32);
+
+void func_80110C50(MotionState *state, MotionInput *input, void *heap) {
+    MotionWord *words;
+    MotionRow *row;
+    MotionCurve *curve;
+    s32 index, i, k, j, next, rateIndex;
+    s32 span;
+    s16 half;
+    f32 rate, factor;
+    f64 length, scale, base, power;
+    s16 *coef;
+    u8 count;
+    s16 *values;
+
+    func_80112120(state, 0, (s32)D_112E18, 5);
+    state->field04 = D_112530;
+    state->field28 = D_1128D4;
+    switch (input->type) {
+    case 1: words = D_80027420; index = 2; break;
+    case 2: words = D_80027488; index = 2; break;
+    case 3: words = D_80027510; index = 2; break;
+    case 4: words = D_80027538; index = 2; break;
+    case 5: words = D_80027560; index = 2; break;
+    case 6: words = input->words; index = 2; break;
+    default: words = D_80027588; index = 2; break;
     }
-    var_s1 = 2;
-    ((__repair_record_arg0*)arg0)->field_24 = (u8) D_8002758B;
-    ((__repair_record_arg0*)arg0)->field_1C = (u32) D_8002758C;
-    ((__repair_record_arg0*)arg0)->field_20 = func_8010EED0(0, 0, arg2, D_8002758B & 0xFF, 0x28);
-    temp_v0 = func_8010EED0(0, 0, arg2, ((__repair_record_arg0*)arg0)->field_1C, 2);
-    var_a0 = 0;
-    ((__repair_record_arg0*)arg0)->field_14 = temp_v0;
-    ((__repair_record_arg0*)arg0)->field_18 = temp_v0;
-    if (((__repair_record_arg0*)arg0)->field_1C != 0) {
-        var_v0_2 = 0;
-        loop_goto_1:
-        {
-            var_a0 += 1;
-            *(s16 *)((var_v0_2 * 2) + ((__repair_record_arg0*)arg0)->field_14) = 0;
-            var_v0_2 = var_a0;
-        }
-        if ((u32) (var_a0 & 0xFFFF) < (u32) ((__repair_record_arg0*)arg0)->field_1C)
-        {
-            goto loop_goto_1;
-        }
+
+    count = state->rowCount = (u8)words[0].halves.lo;
+    state->valueCount = words[1].word;
+    state->rows = (MotionRow *)func_8010EED0(0, 0, heap, count, sizeof(MotionRow));
+    values = (s16 *)func_8010EED0(0, 0, heap, state->valueCount, sizeof(s16));
+    state->values = values;
+    state->baseValues = values;
+    k = 0;
+    if (state->valueCount != 0) {
+        do {
+            state->values[(u16)k++] = 0;
+        } while ((u16)k < state->valueCount);
     }
-    var_v0 = ((__repair_record_arg0*)arg0)->field_24;
-    var_s4 = 0;
-    if (var_v0 != 0) {
-        temp_f20 = *(f64 *)0x102198;
-        var_v0 = 0 & 0xFFFF;
-        __repair_rows: {
-            temp_a1 = var_s1 + 1;
-            temp_s0 = ((__repair_record_arg0*)arg0)->field_20 + (var_v0 * 0x28);
-            __base_D_80027588 = D_80027588;
-            var_s1 &= 0xFFFF;
-            (*(s32 *)((s8 *)temp_s0 + 0)) = (s32) *(s32 *)(((var_s1) * 4) + __base_D_80027588);
-            (*(s32 *)((s8 *)temp_s0 + 4)) = (s32) *(s32 *)(((temp_a1 & 0xFFFF) * 4) + __base_D_80027588);
-            (*(u16 *)((s8 *)temp_s0 + 0xA)) = (u16) (*(u16 *)((s8 *)((((temp_a1 + 1) & 0xFFFF) * 4) + __base_D_80027588) + 2));
-            (*(u16 *)((s8 *)temp_s0 + 8)) = (u16) (*(u16 *)((s8 *)((((temp_a1 + 2) & 0xFFFF) * 4) + __base_D_80027588) + 2));
-            temp_v1 = temp_a1 + 4;
-            (*(u16 *)((s8 *)temp_s0 + 0xC)) = (u16) (*(u16 *)((s8 *)((((temp_a1 + 3) & 0xFFFF) * 4) + __base_D_80027588) + 2));
-            if (*(s32 *)(((temp_v1 & 0xFFFF) * 4) + __base_D_80027588) != 0) {
-                temp_a0_2 = (*(s32 *)((s8 *)temp_s0 + 4)) - (*(s32 *)((s8 *)temp_s0 + 0));
-                var_f2 = (f64) temp_a0_2;
-                (*(f32 *)((s8 *)temp_s0 + 0x10)) = (f32) ((2.0f * (*(f32 *)(s32 *)(((temp_v1 & 0xFFFF) * 4) + __base_D_80027588) * *(f32 *)0x1021A0)) / (f32) (*(s32 *)((s8 *)arg1 + 0x18)));{ s32 __repair_value; __repair_value = temp_a1 + 6; var_s1_2 = __repair_value; }
-                if (__repair_inline(0, temp_a0_2)) {
-                    var_f2 += *(f64 *)0x1021A8;
+
+    i = 0;
+    if (state->rowCount != 0) {
+        scale = *(f64 *)0x102198;
+        do {
+            row = &state->rows[(u16)i];
+            row->start = words[(u16)index].word;
+            next = index + 1;
+            row->end = words[(u16)next].word;
+            row->field0A = words[(u16)(next + 1)].halves.lo;
+            row->field08 = words[(u16)(next + 2)].halves.lo;
+            row->field0C = words[(u16)(next + 3)].halves.lo;
+            rateIndex = next + 4;
+            if (words[(u16)rateIndex].word != 0) {
+                rate = (f32)words[(u16)rateIndex].word * *(f32 *)0x1021A0;
+                span = row->end - row->start;
+                length = span;
+                row->rate = (rate + rate) / (f32)input->divisor;
+                factor = (f32)words[(u16)(next + 5)].word;
+                index = next + 6;
+                if (span < 0) {
+                    length += *(f64 *)0x1021A8;
                 }
-                (*(s32 *)((s8 *)temp_s0 + 0x18)) = 0;
-                (*(f32 *)((s8 *)temp_s0 + 0x14)) = *(f32 *)(f32 *)0x1021B4;
-                (*(f32 *)((s8 *)temp_s0 + 0x1C)) = (f32) (*(f32 *)(s32 *)((((temp_a1 + 5) & 0xFFFF) * 4) + __base_D_80027588) * ((f32) var_f2 * *(f32 *)0x1021B0));
-                (*(s32 **)((s8 *)temp_s0 + 0x24)) = func_8010EED0(0, 0, arg2, 1U, 0x34);
-                (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_s0 + 0x24)) + 0x14)) = func_8010EED0(0, 0, arg2, 1U, 0x20);
-                (*(s32 *)((s8 *)(*(s32 **)((s8 *)temp_s0 + 0x24)) + 0x20)) = 0;
-                (*(s32 *)((s8 *)(*(s32 **)((s8 *)temp_s0 + 0x24)) + 0x24)) = 1;
+                factor *= (f32)length * *(f32 *)0x1021B0;
+                row->field18 = 0;
+                row->field14 = *(f32 *)0x1021B4;
+                row->field1C = factor;
+                row->buffer = (MotionBuffer *)func_8010EED0(0, 0, heap, 1, sizeof(MotionBuffer));
+                row->buffer->buffer = (void *)func_8010EED0(0, 0, heap, 1, 0x20);
+                row->buffer->cursor = 0;
+                row->buffer->active = 1;
             } else {
-                (*(s32 **)((s8 *)temp_s0 + 0x24)) = NULL;
-                var_s1_2 = temp_a1 + 6;
+                row->buffer = NULL;
+                index = next + 6;
             }
-            if (*(s32 *)(((var_s1_2 & 0xFFFF) * 4) + __base_D_80027588) != 0) {
-                s32 var_s1;
-                (*(s32 **)((s8 *)temp_s0 + 0x20)) = func_8010EED0(0, 0, arg2, 1U, 0x30);
-                var_a1 = 7;
-                (*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_s0 + 0x20)) + 0x28)) = func_8010EED0(0, 0, arg2, 1U, 8);
-                var_s1 = var_s1_2 + 1;
-                do { (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s0 + 0x20)) + 0)) = (u16) (*(u16 *)((s8 *)(((var_s1_2 & 0xFFFF) * 4) + __base_D_80027588) + 2)); } while (0);
-                temp_a0_3 = (*(s32 **)((s8 *)temp_s0 + 0x20));
-                var_a2 = temp_a0_3 + 0xE;
-                (*(s32 *)((s8 *)temp_a0_3 + 0x2C)) = 1;
-                temp_v1_2 = (s16) (*(u16 *)((s8 *)temp_a0_3 + 0)) >> 1;
-                (*(s16 *)((s8 *)temp_a0_3 + 2)) = (s16) (0x4000 - temp_v1_2);
+            if (words[(u16)index].word != 0) {
+                row->curve = (MotionCurve *)func_8010EED0(0, 0, heap, 1, sizeof(MotionCurve));
+                row->curve->buffer = (void *)func_8010EED0(0, 0, heap, 1, 8);
+                j = 7;
+                row->curve->angle = words[(u16)index++].halves.lo;
+                curve = row->curve;
+                coef = &curve->coefficients[5];
+                curve->active = 1;
+                half = *(volatile s16 *)&curve->angle >> 1;
+                curve->complement = 0x4000 - half;
                 do {
-                    (*(s16 *)((s8 *)var_a2 + 8)) = 0;
-                    var_a1 -= 1;
-                    var_a2 -= 2;
-                } while (var_a1 >= 0);
-                var_f6 = (f64) (s16) temp_v1_2 * *(f64 *)0x1021B8;
-                var_a1_2 = 9;
-                var_v1 = temp_a0_3 + 0x12;
-                (*(s16 *)((s8 *)temp_a0_3 + 0x18)) = (s16) temp_v1_2;
-                temp_f2 = var_f6;
+                    coef[4] = 0;
+                    coef--;
+                } while (--j >= 0);
+                power = (f64)half * *(f64 *)0x1021B8;
+                j = 9;
+                coef = &curve->coefficients[7];
+                curve->coefficients[10] = half;
+                base = power;
                 do {
-                    var_f6 *= temp_f2;
-                    var_a1_2 += 1;
-                    (*(s16 *)((s8 *)var_v1 + 8)) = (s16) (s32) (var_f6 * temp_f20);
-                    var_v1 += 2;
-                } while (__repair_inline(0x10, var_a1_2));
-                var_s4 += 1;
+                    power *= base;
+                    j++;
+                    coef[4] = (s16)(s32)(power * scale);
+                    coef++;
+                } while (j != 16);
             } else {
-                (*(s32 **)((s8 *)temp_s0 + 0x20)) = NULL;
-                var_s1 = var_s1_2 + 1;
-                var_s4 += 1;
+                row->curve = NULL;
+                index++;
             }
-            var_v0 = var_s4 & 0xFFFF;
-        }
-if ((u32) (var_s4 & 0xFFFF) < (u8) ((__repair_record_arg0*)arg0)->field_24) goto __repair_rows;
+            i++;
+        } while ((u16)i < state->rowCount);
     }
-    return (s32) var_v0;
 }

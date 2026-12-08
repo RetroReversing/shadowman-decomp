@@ -1,81 +1,107 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_80270090();
-f32 func_80271DE0(f32, s32);
-s32 func_80280FB4();
-extern char D_212078[];
+typedef struct 
+{
+  u8 pad0[0x40];
+  u8 type;
+  u8 pad41[0x2F];
+  f32 pos[3];
+  u8 pad7C[0x16];
+  u16 unk92;
+  u8 pad94[8];
+  u16 timer;
+  u8 pad9E[0x12];
+  f32 target[3];
+  f32 vel;
+} P_810D0;
+typedef struct 
+{
+  u8 pad0[0x30];
+  f32 height;
+  u8 pad34[0x38];
+} T_810D0;
+typedef struct 
+{
+  u8 pad0[0x1C];
+  f32 y;
+} O_810D0;
+extern P_810D0 *D_8007AFF8;
 extern u16 D_80052776;
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c, 0x38, 0x3c], gap at: 0x1c. */
-typedef struct { unsigned char pad_0[64]; unsigned char field_40; unsigned char pad_41[47]; float field_70; float field_74; float field_78; unsigned char pad_7C[22]; unsigned short field_92; unsigned char pad_94[8]; unsigned short field_9C; unsigned char pad_9E[18]; float field_B0; float field_B4; float field_B8; float field_BC; } __repair_record_D_8007AFF8;
-void func_802810D0(void) {
-    char *__base_D_212078;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv1;
-    f32 var_fs0f;
-    f32 var_fv0f;
-f32 __repair_var_fv0f_1;
-    u16 temp_v1;
-    void *temp_fs1f;
-    f32 temp;
-
-    temp_v1 = ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_9C - D_80052776;
-    ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_9C = temp_v1;
-    if ((temp_v1 << 0x10) <= 0) {
-        temp_fs1f = *(void **)0x214ADC;
-        temp = *(f32 *)0x214AE0;
-        temp = temp;
-        ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_9C = 6U;
-        __base_D_212078 = D_212078;
-        var_fs0f = func_80271DE0(*(f32 *)0x214AD8, M2C_FIELD(((((__repair_record_D_8007AFF8*)D_8007AFF8)->field_40 * 0x6C) + __base_D_212078), f32 *, 0x30) + temp);
-        if (var_fs0f == 0.0f) {
-            var_fs0f = *(f32 *)0x214AE4;
-        }
-        temp_fs0_2 = *(f32 *)0x214AE8;
-        var_fv0f = func_80271DE0(temp_fs0_2, M2C_FIELD(((((__repair_record_D_8007AFF8*)D_8007AFF8)->field_40 * 0x6C) + __base_D_212078), f32 *, 0x30) + temp);
-        if (var_fv0f == 0.0f) {
-            __repair_var_fv0f_1 = temp_fs0_2;
-        }
-        if ((var_fs0f < temp_fs0_2) || (__repair_var_fv0f_1 < temp_fs0_2)) {
-            temp_fv1 = fabsf(var_fs0f - __repair_var_fv0f_1);
-            if (temp_fs0_2 < temp_fv1) {
-                if (var_fs0f < __repair_var_fv0f_1) {
-                    if (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_BC != *(f32 *)0x214AEC) {
-                        ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_92 -= 1;
-                    }
-                    ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_BC = *(f32 *)(f32 *)0x214AF0;
-                } else {
-                    if (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_BC != *(f32 *)0x214AF4) {
-                        ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_92 -= 1;
-                    }
-                    ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_BC = *(f32 *)(f32 *)0x214AF8;
-                }
-            }
-            if (temp_fv1 < *(f32 *)0x214AFC) {
-                ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_70 = (f32) ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_B0;
-                ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_74 = (f32) ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_B4;
-                ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_78 = (f32) ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_B8;
-                func_80280FB4(0x18);
-                return;
-            }
-            M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_BC;
-            func_80270090(2);
-        }
-    }
+extern O_810D0 *D_8006A4FC;
+extern T_810D0 D_212078[];
+f32 func_80271DE0(f32, f32, f32);
+void func_80270090(s32);
+void func_80280FB4(s32);
+inline static float inline_fn(float arg0)
+{
+  return arg0;
 }
+
+void func_802810D0(void)
+{
+  f32 a;
+  f32 b;
+  f32 range;
+  f32 offset;
+  f32 limit;
+  f32 diff;
+  f32 dist;
+  D_8007AFF8->timer -= D_80052776;
+  if (((s16) D_8007AFF8->timer) <= 0)
+  {
+    range = *((f32 *) 0x214ADC);
+    offset = *((f32 *) 0x214AE0);
+    D_8007AFF8->timer = 6;
+    a = func_80271DE0(*((f32 *) 0x214AD8), D_212078[D_8007AFF8->type].height + offset, range);
+    if (a == 0.0f)
+    {
+      a = *((f32 *) 0x214AE4);
+    }
+    offset = inline_fn(D_212078[D_8007AFF8->type].height + offset);
+    limit = *((f32 *) 0x214AE8);
+    b = func_80271DE0(limit, offset, range);
+    if (b == 0.0f)
+    {
+      b = limit;
+    }
+    if ((a < limit) || (b < limit))
+    {
+      diff = a - b;
+      dist = __builtin_fabsf(diff);
+      if (limit < dist)
+      {
+        if (a < b)
+        {
+          if (D_8007AFF8->vel != (*((f32 *) 0x214AEC)))
+          {
+            D_8007AFF8->unk92--;
+          }
+          D_8007AFF8->vel = *((f32 *) 0x214AF0);
+        }
+        else
+        {
+          if (D_8007AFF8->vel != (*((f32 *) 0x214AF4)))
+          {
+            D_8007AFF8->unk92--;
+          }
+          D_8007AFF8->vel = *((f32 *) 0x214AF8);
+        }
+      }
+      if (dist < (*((f32 *) 0x214AFC)))
+      {
+        P_810D0 *p = D_8007AFF8;
+        f32 x = p->target[0];
+        f32 y = p->target[1];
+        f32 z = p->target[2];
+        p->pos[0] = x;
+        p->pos[1] = y;
+        p->pos[2] = z;
+        func_80280FB4(0x18);
+      }
+      else
+      {
+        D_8006A4FC->y += D_8007AFF8->vel;
+        func_80270090(2);
+      }
+    }
+  }
+}
+

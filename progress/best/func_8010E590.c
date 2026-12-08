@@ -1,59 +1,60 @@
+typedef struct { f32 x, y, z; } V8010E590;
+typedef struct {
+    V8010E590 pos;
+    V8010E590 dir;
+    s32 bone;
+    f32 angle;
+    s32 type;
+    f32 len;
+    s32 fx;
+    f32 a;
+    f32 b;
+    f32 c;
+} A8010E590;
+typedef struct { u8 pad[0x40]; u8 *mtx; } M8010E590;
+typedef struct { u8 pad[0x40]; u8 unk40; u8 pad41[0xCB]; M8010E590 *model; } G8010E590;
 f64 func_8011B910(f64);
-s32 func_80234B70();
-s32 func_8023E724();
-s32 func_802A1A98();
-s32 func_802A5EC4();
-extern char D_2177EC[];
-extern void *D_8007AFF8;
-void func_8010E590(void *arg0, void *arg1)
-{
-  f32 sp20[3];
-  f32 sp30[3];
-  s32 sp40[3];
-  f32 sp50[3];
-  f32 *var_a1;
-  f32 temp_f3;
-  f32 temp_f4;
-  volatile unsigned short pad;
-  f32 temp_f5;
-  void *temp_v0;
-  void *temp_v1;
-  func_8023E724(*((s32 **) (((s8 *) D_8007AFF8) + 0x10C)), *((s32 *) (((s8 *) arg0) + 0x18)), arg0, sp20);
-  temp_f3 = *((f32 *) (((s8 *) arg0) + 0xC));
-  temp_v0 = ((*((s32 *) (((s8 *) arg0) + 0x18))) << 6) + (*((s32 *) (((s8 *) (*((s32 **) (((s8 *) D_8007AFF8) + 0x10C)))) + 0x40)));
-  temp_v1 = arg0 + 0xC;
-  temp_f4 = *((f32 *) (((s8 *) temp_v1) + 4));
-  temp_f5 = *((f32 *) (((s8 *) temp_v1) + 8));
-  sp30[1] = ((temp_f3 * (*((f32 *) (((s8 *) temp_v0) + 0xC)))) + (temp_f4 * (*((f32 *) (((s8 *) temp_v0) + 0x10))))) + (temp_f5 * (*((f32 *) (((s8 *) temp_v0) + 0x14))));
-  sp30[2] = ((temp_f3 * (*((f32 *) (((s8 *) temp_v0) + 0x18)))) + (temp_f4 * (*((f32 *) (((s8 *) temp_v0) + 0x1C))))) + (temp_f5 * (*((f32 *) (((s8 *) temp_v0) + 0x20))));
-  sp30[0] = ((temp_f3 * (*((f32 *) (((s8 *) temp_v0) + 0)))) + (temp_f4 * (*((f32 *) (((s8 *) temp_v0) + 4))))) + ((*((f32 *) (((s8 *) temp_v0) + 8))) * temp_f5);
-  sp50[2] = (*((f32 *) (((s8 *) arg1) + 8))) - sp20[2];
-  sp50[0] = (*((f32 *) (((s8 *) arg1) + 0))) - sp20[0];
-  sp50[1] = (*((f32 *) (((s8 *) arg1) + 4))) - sp20[1];
-  do
-  {
-    func_80234B70(sp50);
-  }
-  while (0);
-  if (((f64) ((f32) func_8011B910((f64) ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (*((f32 *) 0x1020D0)))))) <= fabs((f64) (((sp50[0] * sp30[0]) + (sp50[1] * sp30[1])) + (sp50[2] * sp30[2]))))
-  {
-    var_a1 = sp50;
-    func_802A5EC4(sp20, var_a1, ((*((s32 *) (((s8 *) arg0) + 0x20))) << 5) + D_2177EC, 0, 1, (s32) (*((u8 *) (((s8 *) D_8007AFF8) + 0x40))));
-  }
-  else
-  {
-    var_a1 = sp30;
-    func_802A5EC4(sp20, var_a1, ((*((s32 *) (((s8 *) arg0) + 0x20))) << 5) + D_2177EC, 0, 1, (s32) (*((u8 *) (((s8 *) D_8007AFF8) + 0x40))));
-  }
-  sp40[2] = 0;
-  sp40[1] = *((f32 *) (((s8 *) arg0) + 0x24));
-  sp40[0] = 0;
-  if ((*((s32 *) (((s8 *) arg0) + 0x28))) != (-1))
-  {
-    if (!((*((f32 *) 0x1020D4)) <= (*((f32 *) (((s8 *) arg0) + 0x34)))))
-    {
-    }
-    func_802A1A98(sp20, sp30, sp40, *((s32 *) (((s8 *) arg0) + 0x28)));
-  }
+void func_80234B70(V8010E590 *);
+void func_8023E724(M8010E590 *, s32, A8010E590 *, V8010E590 *);
+void func_802A1A98(V8010E590 *, V8010E590 *, V8010E590 *, s32, f32, f32, u32);
+void func_802A5EC4(V8010E590 *, V8010E590 *, void *, s32, s32, s32);
+extern u8 D_2177EC[][0x20];
+extern G8010E590 *D_8007AFF8;
+
+static inline void rot(V8010E590 *out, V8010E590 *in, f32 (*m)[3]) {
+    f32 x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
+    f32 y = in->x * m[1][0] + in->y * m[1][1] + in->z * m[1][2];
+    out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
+    out->x = x;
+    out->y = y;
 }
 
+void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
+{
+    V8010E590 pos;
+    V8010E590 axis;
+    V8010E590 vel;
+    V8010E590 d;
+    V8010E590 *dir;
+
+    func_8023E724(D_8007AFF8->model, arg0->bone, arg0, &pos);
+    rot(&axis, &arg0->dir, (f32 (*)[3])(D_8007AFF8->model->mtx + (arg0->bone << 6)));
+    d.z = arg1->z - pos.z;
+    d.x = arg1->x - pos.x;
+    d.y = arg1->y - pos.y;
+    func_80234B70(&d);
+    if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
+        dir = &d;
+      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
+    } else {
+        dir = &axis;
+      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
+    }
+    vel.x = 0.0f;
+    vel.y = arg0->len;
+    vel.z = 0.0f;
+    if (arg0->fx != -1) {
+        func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
+                      !(*(f32 *)0x1020D4 <= arg0->c) ? (s32)arg0->c : (s32)(arg0->c - *(f32 *)0x1020D4) | 0x80000000);
+    }
+}

@@ -1,121 +1,132 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
-#define M2C_FIELD_PTR(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-f32 func_8011BA50(f32, f32, s16);                   /* extern */
-M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
-M2C_UNK func_802399E4(void);                         /* extern */
-M2C_UNK func_80239A3C(void);                         /* extern */
-M2C_UNK func_8023A0DC(f32, f32, s32, f32 *, M2C_UNK *); /* extern */
-extern M2C_UNK D_8002D360;
-extern M2C_UNK D_8002D390;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec3_673F0;
+typedef struct 
+{
+  u8 pad0[0xC];
+  f32 unkC;
+  f32 unk10;
+  f32 unk14;
+  u8 pad18[0xC];
+  f32 unk24;
+  u8 pad28[0x10];
+} Row_673F0;
+typedef struct 
+{
+  u8 pad0[4];
+  s16 unk4;
+  u8 pad6[0x2A];
+  Row_673F0 *unk30;
+} S75518_673F0;
+typedef struct 
+{
+  u8 pad0[0x18];
+  f32 unk18;
+  f32 unk1C;
+} S75568_673F0;
+typedef struct 
+{
+  u8 pad0[0x1C];
+  Vec3_673F0 unk1C;
+} S453D8_673F0;
+typedef struct 
+{
+  u8 pad0[0xC];
+  Vec3_673F0 vel;
+} Obj_673F0;
+typedef struct 
+{
+  u8 pad[0x10];
+  f32 dt;
+} S74BB0_673F0;
+extern S74BB0_673F0 D_80074BB0;
+extern S75518_673F0 D_80075518;
+extern S75568_673F0 D_80075568;
+extern S453D8_673F0 D_800453D8;
+extern Vec3_673F0 D_8007BE68;
+extern Vec3_673F0 D_8007BEB8;
+extern f32 D_8002D390[];
+extern f32 D_8002D360[];
 extern s32 D_80030E40;
-extern M2C_UNK D_800453D8;
-extern f32 D_80074BC0;
-extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
-extern M2C_UNK D_8007BE68;
-extern M2C_UNK D_8007BEB8;
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x58, 0x5c, 0x60, 0x64, 0x70, 0x74, 0x80, 0x84], gap at: 0x68. */
-void func_802673F0(void *arg0) {
-    M2C_UNK *hoist_D_800453D8;
-    union {
-        unsigned char bytes[64];
-        struct { f32 value; } view_sp18;
-        struct { unsigned char pad[4]; f32 value; } view_sp1C;
-        struct { unsigned char pad[8]; f32 value; } view_sp20;
-        struct { unsigned char pad[16]; M2C_UNK value; } view_sp28;
-    } m2c_initial_frame;
-
-             
-                 
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_fs1;
-    f32 temp_fs1_2;
-    f32 temp_fs1f;
-    f32 temp_ft0;
-    f32 temp_ft0_2;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    f32 var_ft1;
-    void *temp_s1;
-    s32 index;
-    s32 *base;
-
-    temp_fs1 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fs1f = M2C_FIELD(arg0, f32 *, 0x10);
-    do { } while (0);
-    index = M2C_FIELD(&D_80075518, s16 *, 0);
-    base = (s32 *)M2C_FIELD(&D_80075518, s32 *, 0x30);
-    temp_s1 = (void *) ((index * 14) + (s32) base);
-    temp_fs0f = M2C_FIELD(arg0, f32 *, 0x14);
-    temp_fs0 = func_8011BA50(M2C_FIELD(temp_s1, f32 *, 0x24), D_80074BC0, M2C_FIELD(&D_80075518, s16 *, 0));
-    func_802399E4();
-    func_80239A3C();
-    func_802398C8(&D_8002D390, (&D_8002D360), &m2c_initial_frame.view_sp28.value);
-    func_8023A0DC(M2C_FIELD(temp_s1, f32 *, 0xC), M2C_FIELD(temp_s1, f32 *, 0x10), M2C_FIELD(temp_s1, s32 *, 0x14), &m2c_initial_frame.view_sp18.value, &m2c_initial_frame.view_sp28.value);
-    temp_fv1f = M2C_FIELD(temp_s1, f32 *, 0x24);
-    do { do { temp_fv0f = *(f32 *)0x20DF28; } while (0); } while (0);
-    var_ft1 = temp_fv0f;
-    if (temp_fv1f != temp_fv0f) {
-        var_ft1 = (temp_fv1f * (temp_fv0f - temp_fs0));
-        var_ft1 /= ((temp_fv0f - temp_fv1f));
-    }
-    D_80030E40 = 0;
-    { temp_fs1_2 = (temp_fs1 * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp18.value); }
-    M2C_FIELD(arg0, f32 *, 0xC) = temp_fs1_2;
-    temp_fv1 = temp_fs1_2 * D_80074BC0;
-    M2C_FIELD_PTR(arg0, f32 *, 0x10) = (f32) ((temp_fs1f * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp1C.value));
-    M2C_FIELD(arg0, f32 *, 0x14) = (f32) ((temp_fs0f * temp_fs0) + (var_ft1 * m2c_initial_frame.view_sp20.value));
-    hoist_D_800453D8 = &D_800453D8;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x1C) = temp_fv1;
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 0x10) * D_80074BC0;
-    temp_fv0 = *(f32 *)0x20DF2C;
-    temp_fv1f_2 = M2C_FIELD(&D_8007BE68, f32 *, 0) * temp_fv0;
-    temp_ft0f = M2C_FIELD(&D_8007BE68, f32 *, 4) * temp_fv0;
-    temp_fv0f_2 = M2C_FIELD(&D_8007BE68, f32 *, 8) * temp_fv0;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_ft0;
-    do { temp_fv1_2 = temp_fv1 + temp_fv1f_2; } while (0);
-    M2C_FIELD(&D_8007BE68, f32 *, 0) = temp_fv1f_2;
-    M2C_FIELD(&D_8007BE68, f32 *, 4) = temp_ft0f;
-    M2C_FIELD(&D_8007BE68, f32 *, 8) = temp_fv0f_2;
-    temp_ft1 = M2C_FIELD(arg0, f32 *, 0x14) * D_80074BC0;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x1C) = temp_fv1_2;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x1C) = (f32) (temp_fv1_2 + M2C_FIELD(&D_8007BEB8, f32 *, 0));
-    M2C_FIELD(&D_8007BEB8, f32 *, 0) = 0.0f;
-    temp_fv1_3 = M2C_FIELD(&D_8007BEB8, f32 *, 8);
-    temp_ft0_2 = temp_ft0 + temp_ft0f;
-    temp_fv0_2 = temp_ft0_2 + M2C_FIELD(&D_8007BEB8, f32 *, 4);
-    M2C_FIELD(&D_8007BEB8, f32 *, 4) = 0.0f;
-    M2C_FIELD(&D_8007BEB8, f32 *, 8) = 0.0f;
-    temp_fv0f_3 = temp_ft1 + temp_fv0f_2;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_ft0_2;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = temp_ft1;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x20) = temp_fv0_2;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = temp_fv0f_3;
-    M2C_FIELD(hoist_D_800453D8, f32 *, 0x24) = (f32) (temp_fv0f_3 + temp_fv1_3);
+f32 func_8011BA50(f32, f32);
+void func_802399E4(f32);
+void func_80239A3C(f32);
+void func_802398C8(f32 *, f32 *, f32 *);
+void func_8023A0DC(f32, f32, f32, Vec3_673F0 *, f32 *);
+inline static void scale673F0(Vec3_673F0 *v, f32 s)
+{
+  v->x *= s;
+  v->y *= s;
+  v->z *= s;
 }
+
+inline static void add673F0(Vec3_673F0 *v)
+{
+  D_800453D8.unk1C.x += v->x;
+  D_800453D8.unk1C.y += v->y;
+  D_800453D8.unk1C.z += v->z;
+}
+
+inline static f32 weight673F0(f32 t, f32 decay)
+{
+  if (t == (*((f32 *) 0x20DF28)))
+  {
+    return *((f32 *) 0x20DF28);
+  }
+  return (t * ((*((f32 *) 0x20DF28)) - decay)) / ((*((f32 *) 0x20DF28)) - t);
+}
+
+void func_802673F0(Obj_673F0 *obj)
+{
+  Vec3_673F0 dir;
+  f32 mtx[12];
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 az;
+  f32 dx;
+  f32 dy;
+  f32 dz;
+  Row_673F0 *row;
+  f32 decay;
+  f32 s;
+  x = obj->vel.x;
+  y = obj->vel.y;
+  row = &D_80075518.unk30[D_80075518.unk4];
+  z = obj->vel.z;
+  decay = func_8011BA50(row->unk24, D_80074BB0.dt);
+  func_802399E4(D_80075568.unk18);
+  func_80239A3C(D_80075568.unk1C);
+  func_802398C8(D_8002D390, D_8002D360, mtx);
+  do
+  {
+    func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
+    s = weight673F0(row->unk24, decay);
+    az = z * decay;
+    dx = dir.x;
+    dx *= s;
+    z = x * decay;
+    x = y * decay;
+    dy = dir.y;
+    dy *= s;
+    dz = s * dir.z;
+  }
+  while (0);
+  D_80030E40 = 0;
+  obj->vel.x = z + dx;
+  obj->vel.y = x + dy;
+  obj->vel.z = dz + az;
+  D_800453D8.unk1C.x = obj->vel.x * D_80074BC0;
+  D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
+  D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;
+  scale673F0(&D_8007BE68, *((f32 *) 0x20DF2C));
+  add673F0(&D_8007BE68);
+  add673F0(&D_8007BEB8);
+  D_8007BEB8.x = 0.0f;
+  D_8007BEB8.y = 0.0f;
+  D_8007BEB8.z = 0.0f;
+}
+

@@ -23,8 +23,9 @@ void func_8027F9B0(void) {
     func_8023A0DC(0, 0, (f32) (func_80113AD0() % (s16) M2C_FIELD(D_8007AFF8, s16 *, 0x9C)), &m2c_initial_frame.view_sp48.value, &m2c_initial_frame.view_sp18.value);
     M2C_FIELD(D_8007AFF8, f32 *, 0xC8) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB0) + m2c_initial_frame.view_sp48.value);
     M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB4) + m2c_initial_frame.view_sp4C.value);
+    M2C_FIELD(D_8007AFF8, f32 *, 0xD0) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB8) + m2c_initial_frame.view_sp50.value);
     M2C_FIELD(D_8007AFF8, s16 *, 0x90) = 2;
     M2C_FIELD(D_8007AFF8, u16 *, 0xA0) = 0x4BU;
-    M2C_FIELD(D_8007AFF8, f32 *, 0xD0) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB8) + m2c_initial_frame.view_sp50.value);
     M2C_FIELD(D_8007AFF8, u16 *, 0xA0) = (u16) (M2C_FIELD(D_8007AFF8, u16 *, 0xA0) + (func_80113AD0() & 0xF));
 }
+

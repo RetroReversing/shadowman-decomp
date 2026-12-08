@@ -154,13 +154,10 @@ s32 func_802250C4(s32 arg0, void *arg1, u16 *arg2, s32 arg3, s32 arg4, u8 arg5)
   {
     if (var_s1 != 0)
     {
-      do
       {
         var_a3_2 = var_s0 + 6;
       }
-      while (0);
-      do
-      {
+      loop_2: {
         if (!((*((u8 *) (((char *) var_a3_2) + (-5)))) & 4))
         {
           var_a1_2 = 0xFF;
@@ -195,8 +192,7 @@ s32 func_802250C4(s32 arg0, void *arg1, u16 *arg2, s32 arg3, s32 arg4, u8 arg5)
         }
         while (0);
         var_s0 += 0x12;
-      }
-      while (var_s1 != 0);
+      } if (var_s1 != 0) { goto loop_2; }
       return var_s2;
     }
     goto block_45;

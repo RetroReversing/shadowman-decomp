@@ -1,44 +1,55 @@
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s32 func_80113AD0(); s32 func_8023A0DC(s32,s32,f32,s32,s32); s32 func_8023B714(); s32 func_8027003C(); s32 func_8027006C(); s32 func_80272830(); s32 func_80284A00();
-extern void *D_8006A4FC; extern void *D_8007AFF8;
-typedef struct { unsigned char pad_0[56]; unsigned char field_38; unsigned char pad_39[11]; int field_44; unsigned char pad_48[84]; short field_9C; short field_9E; unsigned char pad_A0[2]; short field_A2; unsigned char pad_A4[4]; short field_A8; unsigned char pad_AA[6]; float field_B0; float field_B4; float field_B8; float field_BC; float field_C0; float field_C4; } R;
+typedef struct { f32 x, y, z; } Vec802847D0;
+typedef struct { u8 pad0[0x18]; Vec802847D0 rot; Vec802847D0 pos; } Actor802847D0;
+typedef struct { u8 pad0[0x38]; u8 unk38; u8 pad39[0xB]; s32 flags; u8 pad48[0x54]; s16 unk9C; s16 unk9E; u8 padA0[2]; s16 unkA2; u8 padA4[4]; s16 unkA8; u8 padAA[6]; Vec802847D0 unkB0; Vec802847D0 unkBC; } State802847D0;
+extern Actor802847D0 *D_8006A4FC;
+extern State802847D0 *D_8007AFF8;
+u32 func_80113AD0(void);
+void func_8027003C(void);
+void func_8027006C(void);
+void func_80284A00(void);
+void func_8023B714(void *, void *, void *);
+void func_8023A0DC(f32, f32, f32, void *, void *);
+void func_80272830(void *, void *, s32, s32, s32, s32);
+
 void func_802847D0(void) {
- void *p8006A4FC_2;
- void *p8006A4FC;
- char sp18[0x30]; char sp48[0x10]; s32 temp_a3,temp_hi,temp_v0,temp_v1; u32 var_s0; void *temp_s3,*temp_s4; s64 temp;
- do {
-     func_8027003C(); ((R*)D_8007AFF8)->field_44|=4;
-     p8006A4FC_2 = D_8006A4FC;
-     p8006A4FC = p8006A4FC_2;
- } while (0);
- ((R*)D_8007AFF8)->field_B0=(f32)M2C_FIELD(p8006A4FC,f32*,0x24);
- p8006A4FC_2 = D_8006A4FC;
- p8006A4FC = p8006A4FC_2;
- ((R*)D_8007AFF8)->field_B4=(f32)M2C_FIELD(p8006A4FC,f32*,0x28);
- ((R*)D_8007AFF8)->field_9C=0x1F4;
- p8006A4FC_2 = D_8006A4FC;
- p8006A4FC = p8006A4FC_2;
- ((R*)D_8007AFF8)->field_B8=(f32)M2C_FIELD(p8006A4FC,f32*,0x2C);
- do {
-     p8006A4FC_2 = D_8006A4FC;
-     p8006A4FC = p8006A4FC_2;
-     ((R*)D_8007AFF8)->field_BC=(f32)M2C_FIELD(p8006A4FC,f32*,0x24);
- } while (0);
- ((R*)D_8007AFF8)->field_C0=(f32)M2C_FIELD(D_8006A4FC,f32*,0x28);
- ((R*)D_8007AFF8)->field_9E=0x320;
- M2C_FIELD(D_8006A4FC,s32*,0x18)=0;
- ((R*)D_8007AFF8)->field_C4=(f32)M2C_FIELD(D_8006A4FC,f32*,0x2C);
- temp_v0=func_80113AD0(D_8006A4FC);
- temp=(((s64)temp_v0)*((s64)(s32)0xB60B60B7))>>32; temp_hi=(s32)temp; temp_a3=temp_v0>>0x1F;
- M2C_FIELD(D_8006A4FC,s32*,0x20)=0; temp_v1=((s32)(temp_hi+temp_v0)>>8)-temp_a3;
- do { M2C_FIELD(D_8006A4FC,f32*,0x1C)=(f32)(temp_v0-(temp_v1*0x168));
- func_8023B714(D_8006A4FC+0x18,sp18,D_8006A4FC+0x24,temp_v1*3);
- func_8023A0DC(0,0,(f32)(func_80113AD0()%(s16)((R*)D_8007AFF8)->field_9C),sp48,sp18); } while (0);
- ((R*)D_8007AFF8)->field_A2=1; ((R*)D_8007AFF8)->field_A8=1;
- M2C_FIELD(D_8006A4FC,f32*,0x1C)=(f32)(func_80113AD0()%360);
- ((R*)D_8007AFF8)->field_44&=~2;
- ((R*)D_8007AFF8)->field_A2=(s16)((func_80113AD0(D_8007AFF8)&0x1F)+0x1F);
- func_80284A00(); temp_s4=D_8007AFF8;
- if(((R*)D_8007AFF8)->field_38!=0){temp_s3=D_8006A4FC;var_s0=0;do{func_80272830(D_8006A4FC+0x24,D_8006A4FC+0x18,0x1C,0,0,0);var_s0++;}while((u8)((R*)D_8007AFF8)->field_38>=var_s0);((R*)D_8007AFF8)->field_38=1;D_8006A4FC=temp_s3;D_8007AFF8=temp_s4;}
- func_8027006C();
+    f32 mtx[12];
+    Vec802847D0 v;
+    State802847D0 *state;
+    Actor802847D0 *actor;
+    u32 i;
+
+    func_8027003C();
+    D_8007AFF8->flags |= 4;
+    D_8007AFF8->unkB0.x = D_8006A4FC->pos.x;
+    D_8007AFF8->unkB0.y = D_8006A4FC->pos.y;
+    D_8007AFF8->unkB0.z = D_8006A4FC->pos.z;
+    D_8007AFF8->unk9C = 500;
+    D_8007AFF8->unkBC.x = D_8006A4FC->pos.x;
+    D_8007AFF8->unkBC.y = D_8006A4FC->pos.y;
+    D_8007AFF8->unkBC.z = D_8006A4FC->pos.z;
+    D_8007AFF8->unk9E = 800;
+    D_8006A4FC->rot.x = 0.0f;
+    D_8006A4FC->rot.y = (s32)func_80113AD0() % 360;
+    D_8006A4FC->rot.z = 0.0f;
+    func_8023B714(&D_8006A4FC->rot, mtx, &D_8006A4FC->pos);
+    func_8023A0DC(0.0f, 0.0f, (s32)func_80113AD0() % D_8007AFF8->unk9C, &v, mtx);
+    D_8007AFF8->unkA2 = 1;
+    D_8007AFF8->unkA8 = 1;
+    D_8006A4FC->rot.y = (s32)func_80113AD0() % 360;
+    D_8007AFF8->flags &= ~2;
+    D_8007AFF8->unkA2 = (func_80113AD0() & 0x1F) + 0x1F;
+    func_80284A00();
+    state = D_8007AFF8;
+    if (state->unk38 != 0) {
+        actor = D_8006A4FC;
+        i = 0;
+        do {
+            func_80272830(&D_8006A4FC->pos, &D_8006A4FC->rot, 0x1C, 0, 0, 0);
+            i++;
+        } while (D_8007AFF8->unk38 >= i);
+        D_8007AFF8->unk38 = 1;
+        D_8006A4FC = actor;
+        D_8007AFF8 = state;
+    }
+    func_8027006C();
 }

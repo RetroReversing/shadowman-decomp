@@ -16,6 +16,7 @@ s32 func_8011A160();
 extern u16 D_8002882A;
 extern u16 D_8002882C;
 
+struct __rows_temp_a1_2_4 { char pad[0xa0]; struct { char p0[0x2]; u16 m2; } e[1]; };
 s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
     s16 sp18;
     u16 *sp20;
@@ -104,13 +105,13 @@ s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
                     var_a2 = 0; if (temp_a0 == 0xA00) {
                         temp_a1_2 = ((temp_s0 & 0xFF) * 0x1B8) + (*(s32 *)((s8 *)var_s3 + 0x1C));
                         if ((*(s32 *)((s8 *)temp_a1_2 + 0x1A0)) > 0) {
-                            var_v0_2 = 0;
+                            do { var_v0_2 = 0; } while (0);
                             do {
                                 temp_v1_2 = var_a2 + 1;
                                 var_a2 = temp_v1_2;
                                 temp_v0 = var_v0_2;
-                                *(s16 *)((temp_v0 * 2) + (((s32) (var_s1 << 0x10) >> 0xF) + arg1)) = (*(u16 *)((s8 *)(temp_a1_2 + (temp_v0 * 4)) + 0xA2));
-                                var_v0_2 = var_a2;
+                                *(s16 *)((temp_v0 * 2) + (((s32) (var_s1 << 0x10) >> 0xF) + arg1)) = ((((struct __rows_temp_a1_2_4 *)temp_a1_2)->e[temp_v0].m2));
+                                do { var_v0_2 = var_a2; } while (0);
                             } while (temp_v1_2 < (*(s32 *)((s8 *)temp_a1_2 + 0x1A0)));
                         }
                         var_s1 += var_a2;

@@ -1,98 +1,240 @@
-/* machine draft (m2c) for gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_80110964();
-s32 func_801119BC();
-s32 func_80116750();
+typedef struct EnvParam EnvParam;
+typedef struct EnvFilter EnvFilter;
+struct EnvParam
+{
+  EnvParam *next;
+  s32 time;
+  s16 type;
+  s16 unityPitch;
+  union 
+  {
+    s32 value;
+    void *pointer;
+    struct 
+    {
+      s16 high;
+      s16 low;
+    } halves;
+  } arg;
+  union 
+  {
+    s32 duration;
+    struct 
+    {
+      s16 volume;
+      u8 pan;
+      u8 mix;
+    } start;
+  } payload;
+  s32 startDuration;
+  s32 wave;
+};
+struct EnvFilter
+{
+  EnvFilter *source;
+  s32 unk04;
+  void (*setParam)(EnvFilter *, s32, s32);
+  u8 pad0C[12];
+  s16 pan;
+  s16 volume;
+  s16 left;
+  s16 right;
+  u16 dry;
+  u16 wet;
+  u16 leftFrac;
+  s16 leftRate;
+  s16 leftTarget;
+  u16 rightFrac;
+  s16 rightRate;
+  s16 rightTarget;
+  s32 elapsed;
+  s32 duration;
+  s32 needsUpdate;
+  EnvParam *head;
+  EnvParam *tail;
+};
 extern char D_001021E0[];
 extern char D_001021E4[];
-
-s32 func_80111470(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s32 * __repair_hoisted;
-
-int *__repair_home3 = &arg3;
-
-    s16 sp18;
-    u16 sp1A;
-    s32 temp_v1;
-    
-    s32 temp_fp;
-    s32 temp_s2;
-    
-    s32 var_s3;
-    s32 var_s6;
-    s32 var_v0;
-    s32 var_v1;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_v1_2;
-
-    var_s3 = arg4;
-    var_s6 = arg2;
-    sp1A = 0;
-    sp18 = 0;
-    __repair_hoisted = M2C_FIELD(arg0, s32 **, 0x3C);
-    if (M2C_FIELD(arg0, s32 **, 0x3C) != NULL) {
-        var_v1 = (*__repair_home3);
-loop_2:
-        temp_fp = M2C_FIELD(__repair_hoisted, s32 *, 4);
-        temp_s2 = temp_fp - var_v1;
-        if (var_s6 >= temp_s2) {
-            var_v0 = temp_s2 < 0xA1;
-            if (temp_s2 < 0) {
-                func_80116750(D_001021E0, D_001021E4, 0x67);
-                var_v0 = temp_s2 < 0xA1;
-            }
-            if (var_v0 == 0) {
-                func_80116750(D_001021E0, D_001021E4, 0x68);
-            }
-            temp_v1 = M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x3C), s16 *, 8);
-            if ((u32) temp_v1 < 0x11U) {
-                return M2C_FIELD((temp_v1 * 4), s32 *, 0x1021F0);
-            }
-            var_s3 = func_801119BC(arg0, &sp18, &sp1A, temp_s2, (*__repair_home3), var_s3);
-            temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x3C);
-            M2C_FIELD(arg0, s32 (**)(void *, s16, s32), 8)(arg0, M2C_FIELD(temp_v1_2, s16 *, 8), M2C_FIELD(temp_v1_2, s32 *, 0xC));
-            var_s6 -= temp_s2;
-            temp_a1 = M2C_FIELD(arg0, s32 **, 0x3C);
-            temp_a0 = M2C_FIELD(temp_a1, s32 **, 0);
-            sp1A += temp_s2 * 2;
-            M2C_FIELD(arg0, s32 **, 0x3C) = temp_a0;
-            if (temp_a0 == NULL) {
-                M2C_FIELD(arg0, s32 *, 0x40) = 0;
-            }
-            func_80110964(temp_a1, temp_a1);
-            var_v1 = temp_fp;
-            if (M2C_FIELD(arg0, s32 **, 0x3C) == NULL) {
-                goto block_42;
-            }
-            goto loop_2;
+extern s16 D_800275B0[];
+extern void *D_80027410;
+void func_80116750(char *, char *, s32);
+void func_80110964(EnvParam *);
+void _freePVoice(void *, void *);
+s32 func_801119BC(EnvFilter *, s16 *, u16 *, s32, s32, s32);
+f32 func_80111FC8(f32, s32, s32, s32);
+s32 func_80111470(EnvFilter *env, volatile unsigned int unused, s32 count, s32 offset, s32 cmd)
+{
+  s16 first;
+  u16 buf;
+  s32 lastTime = offset;
+  s32 delta;
+  s32 v;
+  EnvParam *param_1;
+  EnvParam *param_2;
+  EnvParam *param_3;
+  EnvParam *param_4;
+  EnvParam *param_5;
+  EnvFilter *source;
+  buf = 0;
+  first = 0;
+  if (env->head != NULL)
+  {
+    do
+    {
+      s32 oldTime = lastTime;
+      lastTime = env->head->time;
+      delta = lastTime - oldTime;
+      if (count < delta)
+      {
+        break;
+      }
+      if (delta < 0)
+      {
+        func_80116750(D_001021E0, D_001021E4, 0x67);
+      }
+      if (delta > 160)
+      {
+        func_80116750(D_001021E0, D_001021E4, 0x68);
+      }
+      switch (env->head->type)
+      {
+        case 13:
+          param_1 = env->head;
+          if (param_1->unityPitch)
+        {
+          env->setParam(env, 8, 0);
         }
-        goto block_43;
+          env->setParam(env, 5, param_1->wave);
+          env->setParam(env, 9, 0);
+          env->needsUpdate = 1;
+          env->elapsed = 0;
+          env->duration = param_1->startDuration;
+          v = param_1->payload.start.volume;
+          env->volume = (v * v) >> 15;
+          env->pan = param_1->payload.start.pan;
+          env->dry = D_800275B0[param_1->payload.start.mix];
+          env->wet = D_800275B0[127 - param_1->payload.start.mix];
+          if (param_1->startDuration != 0)
+        {
+          env->left = 1;
+          env->right = 1;
+        }
+        else
+        {
+          env->left = (env->volume * D_800275B0[env->pan]) >> 15;
+          env->right = (env->volume * D_800275B0[127 - env->pan]) >> 15;
+        }
+          source = env->source;
+          if (source != NULL)
+        {
+          source->setParam(source, 7, param_1->arg.value);
+        }
+          break;
+
+        case 11:
+
+        case 12:
+
+        case 16:
+          cmd = func_801119BC(env, &first, &buf, delta, offset, cmd);
+          if (env->elapsed >= env->duration)
+        {
+          env->leftTarget = (env->volume * D_800275B0[env->pan]) >> 15;
+          env->rightTarget = (env->volume * D_800275B0[127 - env->pan]) >> 15;
+          env->left = env->leftTarget;
+          env->elapsed = env->duration;
+          env->right = env->rightTarget;
+        }
+        else
+        {
+          env->left = (s16) func_80111FC8(env->left, env->elapsed, env->leftRate, env->leftFrac);
+          env->right = (s16) func_80111FC8(env->right, env->elapsed, env->rightRate, env->rightFrac);
+        }
+          if (env->left == 0)
+        {
+          env->left = 1;
+        }
+          if (env->right == 0)
+        {
+          env->right = 1;
+        }
+        {
+          EnvParam *panParam = env->head;
+          if (panParam->type == 12)
+          {
+            env->pan = panParam->arg.halves.low;
+          }
+        }
+          if (env->head->type == 11)
+        {
+          EnvParam *volumeParam = *((EnvParam * volatile *) (&env->head));
+          s32 volume;
+          env->elapsed = 0;
+          volume = volumeParam->arg.value;
+          env->volume = (volume * volume) >> 15;
+          env->duration = volumeParam->payload.duration;
+        }
+        {
+          EnvParam *mixParam = env->head;
+          if (mixParam->type == 16)
+          {
+            env->dry = D_800275B0[mixParam->arg.value];
+            env->wet = D_800275B0[127 - mixParam->arg.value];
+          }
+        }
+          env->needsUpdate = 1;
+          break;
+
+        case 14:
+          param_2 = env->head;
+          if (param_2->unityPitch)
+        {
+          env->setParam(env, 8, 0);
+        }
+          env->setParam(env, 5, param_2->arg.value);
+          env->setParam(env, 9, 0);
+          break;
+
+        case 15:
+          do
+        {
+          cmd = func_801119BC(env, &first, &buf, delta, offset, cmd);
+          env->setParam(env, 4, 0);
+        }
+        while (0);
+          break;
+
+        case 0:
+          param_3 = env->head;
+          *((s32 *) (((u8 *) param_3->arg.pointer) + 0xD8)) = 0;
+          _freePVoice(D_80027410, param_3->arg.pointer);
+          break;
+
+        default:
+          cmd = func_801119BC(env, &first, &buf, delta, offset, cmd);
+          param_4 = env->head;
+          env->setParam(env, param_4->type, param_4->arg.value);
+          break;
+
+      }
+
+      count -= delta;
+      param_5 = env->head;
+      buf += 2 * delta;
+      env->head = param_5->next;
+      if (env->head == NULL)
+      {
+        env->tail = NULL;
+      }
+      func_80110964(param_5);
     }
-block_42:
-block_43:
-    var_v1 = M2C_FIELD(arg0, s32 *, 0x34);
-    temp_fp = func_801119BC(arg0, &sp18, &sp1A, var_s6, (*__repair_home3), var_s3);
-    if (var_v1 >= M2C_FIELD(arg0, s32 *, 0x30)) {
-        return temp_fp;
-    }
-    M2C_FIELD(arg0, s32 *, 0x30) = var_v1;
-    return temp_fp;
+    while (env->head != NULL);
+  }
+  cmd = func_801119BC(env, &first, &buf, count, offset, cmd);
+  if (env->elapsed > env->duration)
+  {
+    env->elapsed = env->duration;
+  }
+  return cmd;
 }
+

@@ -44,8 +44,9 @@ void func_80116010(void *arg) {
         switch (*mb) {
         case 0xD:
             func_80116410();
-            (*__base_D_8004F0E0)--;
-            if (*retrace == 0) {
+            { u16 remaining = *__base_D_8004F0E0 - 1;
+            *__base_D_8004F0E0 = remaining;
+            { if (remaining == 0) {
                 vc = func_80116190();
                 if (vc->msgq != 0) {
                     func_80116EB0(vc->msgq, vc->msg, 0);
@@ -61,7 +62,7 @@ void func_80116010(void *arg) {
             count = *base;
             *base = osGetCount();
             count = *base - count;
-            *time = *time + count;
+            *time = *time + count; } }
             break;
         case 0xE:
             func_801173B0();

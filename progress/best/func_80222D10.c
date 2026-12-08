@@ -13,6 +13,11 @@ extern char D_80058EA8[];
 extern void *D_8005EA2C;
 void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
 {
+  typedef struct { u32 w0, w1; } Command;
+  Command *dl, *cmd;
+  u8 *tex = arg3;
+  u32 *texWords = arg3;
+  s32 width, dxtDivisor, dxtNumerator, count;
   s32 sp10[16];
   f32 sp50[3];
   f32 sp60[3];
@@ -139,131 +144,58 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
         block_14:
         func_8011365C(var_a0_3, temp_v0_2);
 
-        *((s32 *) (((s8 *) temp_v0) + 0)) = 0xDA380000;
-        *((s32 *) (((s8 *) temp_v0) + 4)) = temp_v0_2;
-        temp_s0 = temp_v0 + 8;
-        if ((*((u8 *) (((s8 *) arg3) + 0))) == 1)
+        dl = temp_v0;
+
+#define EMIT(a, b) do { cmd = dl++; cmd->w0 = (a); cmd->w1 = (b); } while (0)
+#define TILE_FLAGS (((tex[7] & 15) << 14) | ((texWords[1] >> 4) & 0xF0))
+#define TILE_SIZE ((((tex[4] - 1) * 4 & 0xFFF) << 12) | ((tex[5] - 1) * 4 & 0xFFF))
+
+        EMIT(0xDA380000, temp_v0_2);
+        if (tex[0] == 1)
         {
-          temp_s0_2 = temp_s0 + 8;
-          temp_s0_3 = temp_s0_2 + 8;
-          *((s32 *) (((s8 *) temp_v0) + 8)) = 0xF5180000;
-          *((s32 *) (((s8 *) temp_s0) + 4)) = (s32) ((((*((u8 *) (((s8 *) arg3) + 7))) & 0xF) << 0xE) | (((((u32) (*((u32 *) (((s8 *) arg3) + 4)))) >> 4) & 0xF0) | 0x07000000));
-          temp_s0_4 = temp_s0_3 + 8;
-          temp_s0_5 = temp_s0_4 + 8;
-          temp_s0_6 = temp_s0_5 + 8;
-          *((s32 *) (((s8 *) temp_s0) + 8)) = (s32) (((((u32) ((((u8) (*((u32 *) (((s8 *) arg3) + 4)))) * 2) + 7)) >> 3) << 9) | 0xF5180000);
-          *((s32 *) (((s8 *) temp_s0_2) + 4)) = (s32) ((((*((u8 *) (((s8 *) arg3) + 7))) & 0xF) << 0xE) | ((((u32) (*((u32 *) (((s8 *) arg3) + 4)))) >> 4) & 0xF0));
-          var_a2 = temp_s0_6;
-          *((s32 *) (((s8 *) temp_s0_2) + 8)) = 0xF2000000;
-          *((s32 *) (((s8 *) temp_s0_3) + 4)) = (s32) (((((((u8) (*((u32 *) (((s8 *) arg3) + 4)))) - 1) * 4) & 0xFFF) << 0xC) | ((((*((u8 *) (((s8 *) arg3) + 5))) - 1) * 4) & 0xFFF));
-          *((s32 *) (((s8 *) temp_s0_3) + 8)) = 0xFD180000;
-          var_s0 = temp_s0_6 + 8;
-          *((s32 *) (((s8 *) temp_s0_4) + 4)) = (s32) (*((s32 *) (((s8 *) arg3) + 0xC)));
-          *((s32 *) (((s8 *) temp_s0_4) + 8)) = 0xE6000000;
-          *((s32 *) (((s8 *) temp_s0_5) + 4)) = 0;
-          *((s32 *) (((s8 *) temp_s0_5) + 8)) = 0xF3000000;
-          temp_a0_2 = (u8) (*((u32 *) (((s8 *) arg3) + 4)));
-          var_a1 = temp_a0_2 >> 1;
-          var_v1 = 0x800;
-          if (((s32) var_a1) > 0)
-          {
-            var_v1 = var_a1 + 0x7FF;
-          }
-          var_a0_4 = (temp_a0_2 * (*((u8 *) (((s8 *) arg3) + 5)))) - 1;
-          if (var_a0_4 >= 0x800)
-          {
-            var_a0_4 = 0x7FF;
-          }
-          temp_a0_3 = ((var_a0_4 & 0xFFF) << 0xC) | 0x07000000;
-          if (((s32) var_a1) > 0)
-          {
-            var_v0 = temp_a0_3 | (var_v1 / ((s32) var_a1));
-          }
-          else
-          {
-            var_v0 = temp_a0_3 | var_v1;
-          }
-          *((s32 *) (((s8 *) var_a2) + 4)) = var_v0;
+          EMIT(0xF5180000, TILE_FLAGS | 0x07000000);
+          EMIT(0xF5180000 | (((u32)(tex[4] * 2 + 7) >> 3) << 9), TILE_FLAGS);
+          EMIT(0xF2000000, TILE_SIZE);
+          EMIT(0xFD180000, texWords[3]);
+          EMIT(0xE6000000, 0);
+          cmd = dl++;
+          cmd->w0 = 0xF3000000;
+          width = tex[4];
+          dxtDivisor = (u32)width >> 1;
+          dxtNumerator = dxtDivisor > 0 ? dxtDivisor + 0x7FF : 0x800;
+          count = width * tex[5] - 1;
+          if (count >= 0x800) count = 0x7FF;
+          cmd->w1 = ((count & 0xFFF) << 12) | 0x07000000 |
+            (dxtDivisor > 0 ? dxtNumerator / dxtDivisor : dxtNumerator);
         }
         else
         {
-          temp_s0_7 = temp_s0 + 8;
-          temp_s0_8 = temp_s0_7 + 8;
-          temp_s0_9 = temp_s0_8 + 8;
-          temp_s0_10 = temp_s0_9 + 8;
-          temp_s0_11 = temp_s0_10 + 8;
-          *((s32 *) (((s8 *) temp_v0) + 8)) = 0xF5100000;
-          *((s32 *) (((s8 *) temp_s0) + 4)) = (s32) ((((*((u8 *) (((s8 *) arg3) + 7))) & 0xF) << 0xE) | (((((u32) (*((u32 *) (((s8 *) arg3) + 4)))) >> 4) & 0xF0) | 0x07000000));
-          temp_s0_12 = temp_s0_11 + 8;
-          do
-          {
-            *((s32 *) (((s8 *) temp_s0) + 8)) = (s32) (((((u32) ((((u8) (*((u32 *) (((s8 *) arg3) + 4)))) >> 1) + 7)) >> 3) << 9) | 0xF5000000);
-            *((s32 *) (((s8 *) temp_s0_7) + 4)) = (s32) ((((*((u8 *) (((s8 *) arg3) + 7))) & 0xF) << 0xE) | ((((u32) (*((u32 *) (((s8 *) arg3) + 4)))) >> 4) & 0xF0));
-          }
-          while (0);
-          *((s32 *) (((s8 *) temp_s0_7) + 8)) = 0xF2000000;
-          *((s32 *) (((s8 *) temp_s0_8) + 4)) = (s32) (((((((u8) (*((u32 *) (((s8 *) arg3) + 4)))) - 1) * 4) & 0xFFF) << 0xC) | ((((*((u8 *) (((s8 *) arg3) + 5))) - 1) * 4) & 0xFFF));
-          *((s32 *) (((s8 *) temp_s0_9) + 4)) = 0x06000000;
-          *((s32 *) (((s8 *) temp_s0_8) + 8)) = 0xF5000100;
-          *((s32 *) (((s8 *) temp_s0_9) + 8)) = 0xFD100000;
-          temp_s0_13 = temp_s0_12 + 8;
-          do
-          {
-            do
-            {
-              *((s32 *) (((s8 *) temp_s0_10) + 4)) = (s32) (*((s32 *) (((s8 *) arg3) + 0xC)));
-            }
-            while (0);
-          }
-          while (0);
-          *((s32 *) (((s8 *) temp_s0_10) + 8)) = 0xE6000000;
-          *((s32 *) (((s8 *) (temp_s0_10 + 8)) + 4)) = 0;
-          *((s32 *) (((s8 *) temp_s0_11) + 8)) = 0xF3000000;
-          temp_a0_4 = (u8) (*((u32 *) (((s8 *) arg3) + 4)));
-          temp_a1_2 = temp_a0_4 >> 4;
-          var_v1_2 = 0x800;
-          if (temp_a1_2 != 0)
-          {
-            var_v1_2 = temp_a1_2 + 0x7FF;
-          }
-          var_a0_5 = (((s32) ((temp_a0_4 * (*((u8 *) (((s8 *) arg3) + 5)))) + 3)) >> 2) - 1;
-          if (var_a0_5 >= 0x800)
-          {
-            var_a0_5 = 0x7FF;
-          }
-          temp_a0_6 = ((var_a0_5 & 0xFFF) << 0xC) | 0x07000000;
-          if (temp_a1_2 != 0)
-          {
-            var_v0_2 = temp_a0_6 | (var_v1_2 / ((s32) temp_a1_2));
-          }
-          else
-          {
-            var_v0_2 = temp_a0_6 | var_v1_2;
-          }
-          temp_s0_14 = temp_s0_13 + 8;
-          temp_s0_15 = temp_s0_14 + 8;
-          var_a1 = (u32) temp_s0_15;
-          temp_s0_16 = temp_s0_15 + 8;
-          var_a2 = temp_s0_16;
-          var_s0 = temp_s0_16 + 8;
-          *((s32 *) (((s8 *) temp_s0_12) + 4)) = var_v0_2;
-          *((s32 *) (((s8 *) temp_s0_12) + 8)) = 0xE7000000;
-          *((s32 *) (((s8 *) temp_s0_13) + 4)) = 0;
-          *((s32 *) (((s8 *) temp_s0_13) + 8)) = 0xFD100000;
-          do
-          {
-            do
-            {
-              *((s32 *) (((s8 *) temp_s0_14) + 4)) = (s32) (*((s32 *) (((s8 *) arg3) + 8)));
-            }
-            while (0);
-          }
-          while (0);
-          *((s32 *) (((s8 *) var_a1) + 0)) = 0xE6000000;
-          *((s32 *) (((s8 *) var_a1) + 4)) = 0;
-          *((s32 *) (((s8 *) temp_s0_15) + 8)) = 0xF0000000;
-          *((s32 *) (((s8 *) var_a2) + 4)) = 0x0603C000;
+          EMIT(0xF5100000, TILE_FLAGS | 0x07000000);
+          EMIT(0xF5000000 | (((u32)((tex[4] >> 1) + 7) >> 3) << 9), TILE_FLAGS);
+          EMIT(0xF2000000, TILE_SIZE);
+          cmd = dl++;
+          cmd->w1 = 0x06000000;
+          cmd->w0 = 0xF5000100;
+          EMIT(0xFD100000, texWords[3]);
+          EMIT(0xE6000000, 0);
+          cmd = dl++;
+          cmd->w0 = 0xF3000000;
+          width = tex[4];
+          dxtDivisor = (u32)width >> 4;
+          dxtNumerator = dxtDivisor != 0 ? dxtDivisor + 0x7FF : 0x800;
+          count = ((width * tex[5] + 3) >> 2) - 1;
+          if (count >= 0x800) count = 0x7FF;
+          cmd->w1 = ((count & 0xFFF) << 12) | 0x07000000 |
+            (dxtDivisor != 0 ? dxtNumerator / dxtDivisor : dxtNumerator);
+          EMIT(0xE7000000, 0);
+          EMIT(0xFD100000, texWords[2]);
+          EMIT(0xE6000000, 0);
+          EMIT(0xF0000000, 0x0603C000);
         }
+        var_s0 = dl;
+#undef TILE_SIZE
+#undef TILE_FLAGS
+#undef EMIT
         var_t1 = temp_lo_2;
         var_s5 = temp_lo - 1;
         if (temp_lo != 0)
@@ -280,7 +212,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
               {
                 var_a3 += 8;
                 var_s0 += 8;
-                *((s32 *) (((s8 *) var_a3) + (-4))) = (s32) (((var_s3 & 0xFF) << 0xC) | (((var_s3 & 0x7F) * 2) | 0x01000000));
+                *((s32 *) (((s8 *) var_a3) + (-4))) = (s32) ((((var_s3 & 0xFF) << 0xC) | 0x01000000) | ((var_s3 & 0x7F) * 2));
               }
               else
               {
@@ -330,33 +262,26 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
         *((s32 *) (((s8 *) var_s0) + 4)) = 0x40;
         *((s32 *) (((s8 *) var_s0) + 8)) = 0xDF000000;
         *((s32 *) (((s8 *) (var_s0 + 8)) + 4)) = 0;
-        temp_a3 = *((u8 *) (((s8 *) arg3) + 0));
-        if (temp_a3 != 1)
+        switch (*(u8 *)arg3)
         {
-          if (((s32) temp_a3) >= 2)
-          {
-            if (temp_a3 != 2)
-            {
-              return;
-            }
+          case 0:
+            func_80225910(9);
+            var_a0_6 = D_8005387C;
+            D_8005387C += 8;
+            break;
+          case 1:
+            func_802259B0(0x12);
+            var_a0_6 = D_80056998;
+            D_80056998 += 8;
+            break;
+          case 2:
             func_80225A50(0x24);
             var_a0_6 = D_800569A4;
             D_800569A4 += 8;
-            goto block_55;
-          }
-          if (temp_a3 != 0)
-          {
+            break;
+          default:
             return;
-          }
-          func_80225910(9, (void *) var_a1, (s32) var_a2, temp_a3);
-          var_a0_6 = D_8005387C;
-          D_8005387C += 8;
-          goto block_55;
         }
-        func_802259B0(0x12);
-        var_a0_6 = D_80056998;
-        D_80056998 += 8;
-        block_55:
         *((s32 *) (((s8 *) var_a0_6) + 0)) = 0xDE000000;
 
         *((s32 **) (((s8 *) var_a0_6) + 4)) = sp70;
@@ -364,4 +289,5 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
     }
   }
 }
+
 

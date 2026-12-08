@@ -9,7 +9,7 @@ inline static int inline_fn(u32 arg0)
 
 inline static u8 *inline_fn2(int arg0)
 {
-  return ((u8 *) D_80036944) + arg0;
+  return (u8 *)(arg0 + (s32) D_80036944);
 }
 
 s32 func_80292344(s32 arg0)
@@ -35,7 +35,7 @@ s32 func_80292344(s32 arg0)
   var_fs1 = *((f32 *) 0x2157E0);
   if (var_s0 != (-1))
   {
-    temp_fs0f = *((f32 *) 0x2157E4);
+    temp_fs0f = *((f32 *) 0x2157E0 + 1);
     key = temp_a0;
     do
     {
@@ -84,4 +84,3 @@ s32 func_80292344(s32 arg0)
   }
   return var_s2;
 }
-

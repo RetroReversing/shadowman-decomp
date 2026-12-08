@@ -49,13 +49,12 @@ s32 func_802BAC20(f32 arg0, f32 arg1)
   temp_s3 = temp;
   __base_D_8003A4F4 = &D_8003A4F4;
   __repair_addr = (char *) ((D_8007551C * 0x38) + (__base_D_8003A4F4));
-  temp2 = *((f32 *) (((char *) sp) + 0x10));
-  do { if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < temp2)
+  temp2 = *((f32 *) (((char *) sp) + 0x14));
+  do { if ((*((f32 *) (((char *) __repair_addr) + 0x14))) < (temp2 = *((f32 *) (((char *) sp) + 0x10))))
   {
     *((f32 *) (((char *) sp) + 0x18)) = -arg1;
   } } while (0);
   func_80239A3C();
-  temp2 = *((f32 *) (((char *) sp) + 0x14));
   temp_ft2f = *((f32 *) (((char *) sp) + 0x18));
   temp_ft0f = *((f32 *) 0x217F54);
   temp_ft0 = (-((((*((f32 *) (((char *) sp) + 0x10))) * (*((f32 *) (((char *) (&D_8002D390)) + 0)))) + (temp2 * (*((f32 *) (((char *) (&D_8002D390)) + 4))))) + (temp_ft2f * (*((f32 *) (((char *) (&D_8002D390)) + 8)))))) * temp_ft0f;

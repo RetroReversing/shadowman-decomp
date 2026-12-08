@@ -19,7 +19,7 @@ typedef struct
   f32 y;
   f32 z;
 } F32x3;
-s32 func_802973F4(void *arg0, f32 arg1)
+volatile unsigned char func_802973F4(void *arg0, f32 arg1)
 {
   f32 sp20[3];
   f32 sp40[3];
@@ -136,10 +136,10 @@ s32 func_802973F4(void *arg0, f32 arg1)
   if ((*((f32 *) (((s8 *) arg0) + 0x54))) != 0.0f)
   {
     *((f32 *) (((s8 *) arg0) + 0)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0))) + ((*((f32 *) (((s8 *) arg0) + 0x18))) * (*((f32 *) (((s8 *) (&D_8007DB88)) + 4)))));
+    var_v0 = var_s3;
   }
 
   *((f32 *) (((s8 *) arg0) + 4)) = (f32) ((*((f32 *) (((s8 *) arg0) + 4))) + ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (*((f32 *) (((s8 *) (&D_8007DB78)) + 0x14)))));
-  var_v0 = var_s3;
   do
   {
     do

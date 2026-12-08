@@ -1,76 +1,121 @@
-extern s32 D_8005E9EC;
-extern char D_8005EA80[];
+typedef struct 
+{
+  s16 x;
+  s16 y;
+  s16 z;
+  u16 r;
+} Obj4F44;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 r;
+} Sph4F44;
+typedef struct 
+{
+  u8 pad0;
+  u8 flags;
+  u8 pad2[6];
+  u16 plane;
+  s16 x;
+  s16 y;
+  s16 z;
+  u16 r;
+} Face4F44;
+typedef struct 
+{
+  f32 a;
+  f32 b;
+  f32 c;
+  f32 d;
+} Plane4F44;
+typedef struct 
+{
+  u8 pad[0x14];
+  Face4F44 *faces;
+  u8 pad18[4];
+  Plane4F44 *planes;
+} Model4F44;
+typedef struct 
+{
+  Model4F44 *model;
+  void *obj;
+  Face4F44 *face;
+} Hit4F44;
+extern void *D_8005E9EC;
+extern Hit4F44 D_8005EA80[];
 extern s32 D_8006196C;
-extern void *D_80061A10;
-
-void func_80234F44(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_v1;
-    void **var_t1;
-    void *temp_v0;
-    void *var_a0;
-    void *var_a1;
-
-    temp_ft0 = *(f32 *)((char *)arg1 + 0xC);
-    temp_fv1f = (f32) *(u16 *)((char *)arg0 + 6);
-    temp_ft2 = temp_ft0 * temp_ft0 * *(f32 *)0x2023A4;
-    temp_ft1f = *(f32 *)((char *)arg1 + 0);
-    temp_fv0f = (f32) *(s16 *)((char *)arg0 + 0) - temp_ft1f;
-    temp_ft1 = *(f32 *)((char *)arg1 + 4);
-    temp_fv1 = (f32) *(s16 *)((char *)arg0 + 2) - temp_ft1;
-    temp_ft0f = *(f32 *)((char *)arg1 + 8);
-    temp_fv0 = (f32) *(s16 *)((char *)arg0 + 4) - temp_ft0f;
-    var_a3 = arg3 - 1;
-    if (((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < ((temp_fv1f * temp_fv1f) + temp_ft2)) {
-        var_t0 = D_8006196C;
-        var_t1 = (void **)(D_8005EA80 + var_t0 * 0xC);
-        var_v1 = *(s32 *)((char *)D_80061A10 + 0x14) + (arg2 * 0x12);
-        if (var_a3 != -1) {
-            var_a0 = (char *)var_v1 + 0xE;
-            var_a1 = (char *)var_t1 + 4;
-loop_3:
-            if (!(*(u8 *)((char *)var_a0 - 0xD) & 1)) {
-                temp_v0 = (char *)*(s32 *)((char *)D_80061A10 + 0x1C) + (*(u16 *)((char *)var_a0 - 6) * 0x10);
-                if (fabsf((*(f32 *)temp_v0 * temp_ft1f) + (*(f32 *)((char *)temp_v0 + 4) * temp_ft1) + (*(f32 *)((char *)temp_v0 + 8) * temp_ft0f) + *(f32 *)((char *)temp_v0 + 0xC)) < temp_ft0) {
-                    temp_fv1f_2 = (f32) *(u16 *)((char *)var_a0 + 2);
-                    temp_fv0f_2 = temp_ft1f - (f32) *(s16 *)((char *)var_a0 - 4);
-                    temp_fv1_2 = temp_ft1 - (f32) *(s16 *)((char *)var_a0 - 2);
-                    temp_fv0_2 = temp_ft0f - (f32) *(s16 *)((char *)var_a0 + 0);
-                    if (((temp_fv0f_2 * temp_fv0f_2) + (temp_fv1_2 * temp_fv1_2) + (temp_fv0_2 * temp_fv0_2)) < ((temp_fv1f_2 * temp_fv1f_2) + temp_ft2)) {
-                        if (var_t0 < 0x3E8) {
-                            *var_t1 = D_80061A10;
-                            *(s32 *)((char *)var_a1 + 4) = var_v1;
-                            *(s32 *)((char *)var_a1 + 0) = D_8005E9EC;
-                            var_a1 = (char *)var_a1 + 0xC;
-                            var_t1 += 3;
-                            var_t0 += 1;
-                            goto block_8;
-                        }
-                    }
-                }
+extern Model4F44 *D_80061A10;
+void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
+{
+  f32 radius;
+  f32 k;
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 dx;
+  f32 dy;
+  f32 __repair_phase_dy;
+  f32 dz;
+  s32 count;
+  Hit4F44 *hit;
+  Face4F44 *face;
+  Plane4F44 *planes;
+  Plane4F44 *p;
+  f32 dx2;
+  radius = s->r;
+  k = radius * radius;
+  dx2 = obj->r;
+  dy = ((float) dx2) * dx2;
+  k = k * (*((f32 *) 0x2023A4));
+  dx = obj->x - (x = s->x);
+  dz = dy;
+  {
+    f32 ey = obj->y - (y = s->y);
+    f32 ez = obj->z - (z = s->z);
+    dy = ((dx * dx) + (ey * ey)) + (ez * ez);
+  }
+  if (dy < (dz + k))
+  {
+    num--;
+    count = D_8006196C;
+    hit = &D_8005EA80[count];
+    face = D_80061A10->faces + first;
+    planes = D_80061A10->planes;
+    if (num != (-1))
+    {
+      do
+      {
+        if (!(face->flags & 1))
+        {
+          p = &planes[face->plane];
+          if (__builtin_fabsf(p->d + (((p->a * x) + (p->b * y)) + (p->c * z))) < radius)
+          {
+            f32 fr = face->r;
+            f32 fr2 = fr * fr;
+            dx = x - face->x;
+            __repair_phase_dy = y - face->y;
+            dz = z - face->z;
+            if ((((dx * dx) + (__repair_phase_dy * __repair_phase_dy)) + (dz * dz)) < (fr2 + k))
+            {
+              if (count >= 1000)
+              {
+                break;
+              }
+              hit->model = D_80061A10;
+              hit->face = face;
+              hit->obj = D_8005E9EC;
+              hit++;
+              count++;
             }
-block_8:
-            var_a0 = (char *)var_a0 + 0x12;
-            var_a3 -= 1;
-            var_v1 += 0x12;
-            if (var_a3 != -1) {
-                goto loop_3;
-            }
+          }
         }
-        D_8006196C = var_t0;
+        face++;
+      }
+      while ((--num) != (-1));
     }
+    D_8006196C = count;
+  }
 }
+

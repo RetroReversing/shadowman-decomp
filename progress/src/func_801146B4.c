@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_801144F0 (matched), with its names changed by decompdecomp */
+/* identical to func_801144F0 (matched), with its names changed by decompdecomp */
 extern s32 D_80027700[];
 extern u8 D_8004EE40[];
 extern u8 D_8007E680[];

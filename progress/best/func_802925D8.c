@@ -1,138 +1,101 @@
-s32 func_80103B98(s32 *);
-s32 *func_801043F8(s32, s32, s32);
-s32 func_80104C50(s32, s16);
+typedef struct 
+{
+  s32 magic;
+  s32 version;
+  u32 count;
+  s32 unkC;
+  u32 unk10;
+} Hdr_925D8;
+typedef struct 
+{
+  u32 flags;
+  u8 pad4[0x20];
+  s32 ids[4];
+} Ent_925D8;
+extern Hdr_925D8 D_80036920;
+extern Ent_925D8 *D_80036944;
+extern u8 D_002157EC[];
+s32 func_80104C50(s32 *, s32);
+u32 func_80104EC4(void *, s32, u32, s32);
+s32 func_8011C020(void *, void *, s32);
 s32 func_80104DE0(s32);
-s32 func_80104EC4(s32 *, s32, u32, s32);
-s32 func_8011C020(s32 *, s32 *, s32);
-s32 func_80292830(s32, u32);
-extern s32 D_2157EC;
-extern s32 D_80036920;
-extern s32 *D_80036944;
-inline static int inline_fn(s32 arg0, s32 arg1)
+s32 func_801043F8(s32, s32, s32);
+s32 func_80103B98(s32);
+void func_80292830(s32, u32);
+s32 func_802925D8(s32 *arg0, s16 arg1)
 {
-  return arg0 & arg1;
-}
-
-s32 func_802925D8(s32 arg0, s16 arg1)
-{
-  s32 *__base_D_80036920;
-  s32 *temp_v0_3;
-  s32 *var_t0;
-  s32 *var_t1;
-  s32 temp_a0_2;
-  s32 temp_a2;
-  s32 temp_v0;
-  s32 __repair_phase_temp_v0;
-  s32 temp_v0_5;
-  s32 temp_v1;
-  s32 temp_v1_2;
-  s32 var_a3;
-  s32 var_s0;
-  s32 var_t2;
-  s32 var_t3;
-  s32 var_v0;
-  s32 __repair_phase_var_v0;
-  u32 var_s1;
-  void *temp_a0;
-  u32 temp;
-  temp_v0 = func_80104C50(arg0, arg1);
-  var_v0 = 0;
-  if (temp_v0 != 0)
+  s32 file;
+  u32 i;
+  s32 j;
+  s32 swapped;
+  s32 tmp;
+  Ent_925D8 *e;
+  file = func_80104C50(arg0, arg1);
+  if (file == 0)
   {
-    __base_D_80036920 = &D_80036920;
-    var_s0 = func_80104EC4(__base_D_80036920, 0x14, 1U, temp_v0);
-    if (((var_s0 != 1) || (func_8011C020(__base_D_80036920, &D_2157EC, 4) != 0)) || ((*((s32 *) (((char *) __base_D_80036920) + 4))) != var_s0))
+    return 0;
+  }
+  {
+    j = func_80104EC4(&D_80036920, 0x14, 1, file);
+    if (((j != 1) || (func_8011C020(&D_80036920, D_002157EC, 4) != 0)) || (D_80036920.version != 1))
     {
-      func_80104DE0(temp_v0);
+      func_80104DE0(file);
       return 0;
     }
-    *((u32 *) (((char *) __base_D_80036920) + 0x10)) = (u32) (*((u32 *) (((char *) __base_D_80036920) + 8)));
-    temp_v0_3 = func_801043F8((*((u32 *) (((char *) __base_D_80036920) + 8))) * 0x34, 2, 0);
-    D_80036944 = temp_v0_3;
-    if (func_80104EC4(temp_v0_3, 0x34, *((u32 *) (((char *) __base_D_80036920) + 8)), temp_v0) != (*((u32 *) (((char *) __base_D_80036920) + 8))))
+    D_80036920.unk10 = D_80036920.count;
+    D_80036944 = (Ent_925D8 *) func_801043F8(D_80036920.count * 0x34, 2, 0);
+    if (func_80104EC4(D_80036944, 0x34, D_80036920.count, file) != D_80036920.count)
     {
-      func_80104DE0(temp_v0);
-      func_80103B98(D_80036944);
+      do
+      {
+        func_80104DE0(file);
+      }
+      while (0);
+      func_80103B98((s32) D_80036944);
       D_80036944 = NULL;
       return 0;
     }
-    func_80104DE0(temp_v0);
-    temp_v0 = 0;
-    if ((*((u32 *) (((char *) __base_D_80036920) + 8))) > temp_v0)
+    func_80104DE0(file);
+    for (i = 0; i < D_80036920.count; i++)
     {
-      var_t1 = D_80036944;
+      e = &D_80036944[i];
       do
       {
-        loop_9:
-        var_t0 = var_t1;
-
-        var_a3 = 0;
-        var_t2 = 4;
-        var_t3 = 0;
-        loop_10:
-        temp_v1 = *((s32 *) (((char *) var_t0) + 0x24));
-
-        if (temp_v1 == (-1))
+        swapped = 0;
+        for (j = 0; j < 3; j++)
         {
-          temp_a0 = (void *) (var_t2 + ((s32) var_t1));
-          __repair_phase_temp_v0 = *((s32 *) (((char *) temp_a0) + 0x24));
-          if (__repair_phase_temp_v0 != temp_v1)
+          if ((e->ids[j] == (-1)) && (e->ids[j + 1] != e->ids[j]))
           {
-            var_t3 = 1;
-            temp_a2 = 1 << var_a3;
-            *((s32 *) (((char *) var_t0) + 0x24)) = __repair_phase_temp_v0;
-            *((s32 *) (((char *) temp_a0) + 0x24)) = temp_v1;
-            temp_v0_5 = *var_t1;
-            temp_v1_2 = 1 << (var_a3 + 1);
-            temp = (u32) inline_fn(temp_v0_5, temp_v1_2);
-            *var_t1 = ((temp_v0_5 & (~(temp_v1_2 | temp_a2))) | (inline_fn(temp_v0_5, temp_a2) * 2)) | (temp >> 1);
+            swapped = 1;
+            tmp = e->ids[j];
+            e->ids[j] = e->ids[j + 1];
+            e->ids[j + 1] = tmp;
+            {
+              u32 b = e->flags & (1 << (j + 1));
+              u32 a = e->flags & (1 << j);
+              e->flags = (((~((1 << (j + 1)) | (1 << j))) & e->flags) | (a << 1)) | (b >> 1);
+            }
           }
         }
-        var_t2 += 4;
-        var_a3 += 1;
-        var_t0 += 1;
-        if (var_a3 < 3)
-        {
-          goto loop_10;
-        }
-        if (var_t3 == 1)
-        {
-          goto loop_9;
-        }
-        var_t1 += 13;
-        temp_v0 += 1;
+
       }
-      while (temp_v0 < ((u32) (*((u32 *) (((char *) __base_D_80036920) + 8)))));
+      while (swapped == 1);
     }
-    var_s1 = 0;
-    if ((*((u32 *) (((char *) __base_D_80036920) + 8))) != 0)
+
+    for (i = 0; i < D_80036920.count; i++)
     {
-      do
+      for (j = 0; j < 4; j++)
       {
-        var_s0 = 0;
-        loop_19:
-        temp_a0_2 = *((s32 *) (((char *) (((var_s1 * 0x34) + D_80036944) + (var_s0 * 4))) + 0x24));
-
-        do
+        if (D_80036944[i].ids[j] != (-1))
         {
-          if (temp_a0_2 != (-1))
-          {
-            func_80292830(temp_a0_2, var_s1);
-          }
+          func_80292830(D_80036944[i].ids[j], i);
         }
-        while (0);
-        var_s0 += 1;
-        if (var_s0 < 4)
-        {
-          goto loop_19;
-        }
-        var_s1 += 1;
       }
-      while (var_s1 < ((u32) (*((u32 *) (((char *) __base_D_80036920) + 8)))));
+
     }
-    __repair_phase_var_v0 = 1;
-    return __repair_phase_var_v0;
+
+    return 1;
   }
-  return var_v0;
+  return 0;
 }
 

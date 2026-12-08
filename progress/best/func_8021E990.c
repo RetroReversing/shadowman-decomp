@@ -62,9 +62,9 @@ void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
                 p8005EA2C = D_8005EA2C;
                 temp_ft3f = (s32) (((((((*(f32 *)((s8 *)D_80058E20 + 4)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x14)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x24)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x34))) / temp_ft2) * (*(f32 *)((s8 *)p8005EA2C + 0xD4))) + (*(f32 *)((s8 *)p8005EA2C + 0xE4))) * temp_ft1);
                 temp_ft3f_2 = (s32) (arg3 * temp_fv1f * temp_ft1f_2 * arg5 * temp_ft1);
-                temp_a1 = temp_ft3f_2 << 0x10;
                 p8005EA2C = D_8005EA2C;
                 temp_ft3f_3 = (s32) (arg4 * (*(f32 *)((s8 *)p8005EA2C + 0xD0)) * temp_ft1f_2 * arg5 * temp_ft1);
+                temp_a1 = temp_ft3f_2 << 0x10;
                 if (((s16) temp_ft3f_2 >= 4) && ((s16) temp_ft3f_3 >= 4)) {
                     f32 temp_ft0;
                     temp_ft0 = temp_ft1f / temp_ft2;

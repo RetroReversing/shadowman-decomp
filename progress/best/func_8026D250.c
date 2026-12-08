@@ -1,250 +1,184 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 x, y, z;
+} RibbonPoint;
 
-extern unsigned char D_8007DB83;
-extern float D_8007DB8C;
-s32 func_8021E37C();
-s32 func_8021E81C();
-s32 func_80222BA8(s32, s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_80296738();
-extern char D_20E514[];
-extern char D_20E524[];
-extern char D_20E528[];
-extern s32 D_8002C1B0;
-extern s32 D_80030F74;
-extern char D_80075B48[];
-extern char D_8007DB78[];
+typedef struct {
+    RibbonPoint point;
+    f32 intensity;
+} RibbonEdge;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0xe0, 0xe4, 0xe8, 0xec, 0xf0, 0xf4, 0xf8, 0xfc, 0x100, 0x104, 0x110, 0x114, 0x120, 0x124, 0x130, 0x134, 0x140, 0x144, 0x150, 0x154], gap at: 0x108. */
-#define sp30 (*(s32 *)(sp + 0x30))
-#define unksp33 (*(s32 *)(sp + 0x33))
-#define sp40 (*(s32 *)(sp + 0x40))
-#define sp44 (*(s32 *)(sp + 0x44))
-#define sp48 (*(s32 *)(sp + 0x48))
-#define sp4C (*(s32 *)(sp + 0x4C))
-#define sp50 (*(s32 *)(sp + 0x50))
-#define sp54 (*(s32 *)(sp + 0x54))
-#define sp58 (*(s32 *)(sp + 0x58))
-#define sp5C (*(s32 *)(sp + 0x5C))
-#define sp60 (*(s32 *)(sp + 0x60))
-#define sp64 (*(s32 *)(sp + 0x64))
-#define sp68 (*(s32 *)(sp + 0x68))
-#define sp6C (*(s32 *)(sp + 0x6C))
-#define sp70 (*(u8 *)(sp + 0x70))
-#define sp71 (*(u8 *)(sp + 0x71))
-#define sp72 (*(u8 *)(sp + 0x72))
-#define sp74 (*(s32 *)(sp + 0x74))
-#define sp78 (*(s32 *)(sp + 0x78))
-#define sp7C (*(u8 *)(sp + 0x7C))
-#define sp7D (*(u8 *)(sp + 0x7D))
-#define sp7E (*(u8 *)(sp + 0x7E))
-#define sp80 (*(f32 *)(sp + 0x80))
-#define sp84 (*(f32 *)(sp + 0x84))
-#define sp88 (*(f32 *)(sp + 0x88))
-#define sp8C (*(f32 *)(sp + 0x8C))
-#define sp90 (*(s32 *)(sp + 0x90))
-#define sp94 (*(s32 *)(sp + 0x94))
-#define sp98 (*(s32 *)(sp + 0x98))
-#define sp9C (*(s32 *)(sp + 0x9C))
-#define spA0 (*(u8 *)(sp + 0xA0))
-#define spA1 (*(s32 *)(sp + 0xA1))
-#define spA2 (*(s32 *)(sp + 0xA2))
-#define spA8 (*(u8 *)(sp + 0xA8))
-#define spA9 (*(s32 *)(sp + 0xA9))
-#define spAA (*(s32 *)(sp + 0xAA))
-#define spB0 (*(s32 *)(sp + 0xB0))
-#define spB4 (*(s32 *)(sp + 0xB4))
-#define spB8 (*(s32 *)(sp + 0xB8))
-#define spBC (*(u32 *)(sp + 0xBC))
-#define spC0 (*(u8 *)(sp + 0xC0))
-#define spC4 (*(s32 * *)(sp + 0xC4))
-#define spC8 (*(s32 * *)(sp + 0xC8))
-#define spCC (*(s32 * *)(sp + 0xCC))
-#define spD0 (*(s32 * *)(sp + 0xD0))
-#define spD4 (*(f32 * *)(sp + 0xD4))
-#define spD8 (*(s32 * *)(sp + 0xD8))
-void func_8026D250(void) {
-    u8 sp[344];
-    s32 *var_s6;
-    s32 *var_s4;
-    char *var_s3;
-    f32 temp_fs2f;
-    f32 temp_fs3;
-    f32 temp_fs3f;
-    f32 temp_fs4;
-    f32 temp_fs4f;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1f;
-    f32 var_fs0f;
-    f32 var_fs1;
-    f32 var_fs1f;
-    f32 var_fs2;
-    char *var_s1;
-    s32 *var_t0;
-    s32 temp_a1;
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 var_a0;
-    s32 var_fp;
-    s32 var_s2;
-    u32 var_s5;
-    char *var_s0;
-    u8 temp_v0_4;
-    void *temp_v0_2;
+typedef struct {
+    u8 r, g, b, a;
+} RibbonColor;
 
-    var_fs0f = 0.0f;
-    spC0 = 0;
-    sp90 = M2C_FIELD(D_20E514, s32 *, 0);
-    sp94 = M2C_FIELD(D_20E514, s32 *, 4);
-    sp98 = M2C_FIELD(D_20E514, s32 *, 8);
-    sp9C = M2C_FIELD(D_20E514, s32 *, 0xC);
-    spA0 = M2C_UNALIGNED32(D_20E524);
-    spA8 = M2C_UNALIGNED32(D_20E528);
-    var_fs1 = (f32) spA0;
-    var_fs1f = (f32) spA1;
-    var_fs2 = (f32) spA2;
-    if (D_80030F74 != 0) {
-        temp_v0 = func_80296738(0xC);
-        spC4 = &spB0;
-        var_s6 = D_80075B48;
-        temp_fs4f = *(f32 *)0x20E52C;
-        temp_fv0f = *(f32 *)0x20E530;
-        temp_fs2f = *(f32 *)0x20E534;
-        var_fp = 0x10;
-        spBC = 0;
-        spC8 = &spB4;
-        spCC = &spB8;
-        temp_fs4 = (f32) (spA8 - spA0) * temp_fv0f;
-        spD0 = &sp40;
-        spD4 = &sp80;
-        temp_fs3f = (f32) (spA9 - spA1) * temp_fv0f;
-        D_8002C1B0 = temp_v0;
-        temp_fs3 = (f32) (spAA - spA2) * temp_fv0f;
-loop_2:
-        if (spBC >= (u32) (D_80030F74 - 1)) {
-            spC0 = 1;
-            goto block_23;
-        }
-        temp_fv1f = M2C_FIELD(var_s6, f32 *, 0xC);
-        if (!(temp_fv1f <= 0.0f) || !(M2C_FIELD((var_fp + D_80075B48), f32 *, 0xC) <= 0.0f)) {
-            spB0 = (s32) var_fs1;
-            spB4 = (s32) var_fs1f;
-            spB8 = (s32) var_fs2;
-            sp40 = M2C_FIELD(var_s6, s32 *, 0);
-            sp44 = M2C_FIELD(var_s6, s32 *, 4);
-            sp48 = M2C_FIELD(var_s6, s32 *, 8);
-            sp4C = M2C_FIELD(var_s6, s32 *, 0x1E0);
-            sp50 = M2C_FIELD(var_s6, s32 *, 0x1E4);
-            sp54 = M2C_FIELD(var_s6, s32 *, 0x1E8);
-            temp_v0_2 = var_fp + D_80075B48;
-            temp_fv1 = var_fs0f + temp_fs4f;
-            sp58 = M2C_FIELD(temp_v0_2, s32 *, 0x1E0);
-            sp5C = M2C_FIELD(temp_v0_2, s32 *, 0x1E4);
-            sp60 = M2C_FIELD(temp_v0_2, s32 *, 0x1E8);
-            sp64 = M2C_FIELD(temp_v0_2, s32 *, 0);
-            sp68 = M2C_FIELD(temp_v0_2, s32 *, 4);
-            sp6C = M2C_FIELD(temp_v0_2, s32 *, 8);
-            temp_fv0f_2 = var_fs2 + temp_fs3;
-            sp80 = var_fs0f;
-            sp84 = var_fs0f;
-            var_fs1 += temp_fs4;
-            sp88 = temp_fv1;
-            sp8C = temp_fv1;
-            sp70 = M2C_FIELD(spC4, u8 *, 3);
-            var_fs1f += temp_fs3f;
-            sp71 = M2C_FIELD(spC8, u8 *, 3);
-            spB0 = (s32) var_fs1;
-            spB4 = (s32) var_fs1f;
-            spB8 = (s32) temp_fv0f_2;
-            sp72 = M2C_FIELD(spCC, u8 *, 3);
-            var_fs2 = temp_fv0f_2;
-            sp7C = M2C_FIELD(spC4, u8 *, 3);
-            temp_fv0 = temp_fv1f * *(f32 *)0x20E538;
-            sp7D = M2C_FIELD(spC8, u8 *, 3);
-            sp7E = M2C_FIELD(spCC, u8 *, 3);
-            sp74 = M2C_UNALIGNED32(sp70);
-            sp78 = M2C_UNALIGNED32(sp7C);
-            var_fs0f = temp_fv1;
-            if (!(temp_fs2f <= temp_fv0)) {
-                sp30 = (s32) temp_fv0;
-            } else {
-                sp30 = (s32) (temp_fv0 - temp_fs2f) | 0x80000000;
-            }
-            temp_v0_3 = func_8021E37C(4);
-            var_s5 = 0;
-            if (temp_v0_3 != 0) {
-                var_t0 = &D_8002C1B0;
-                var_s0 = &sp70;
-                var_s4 = &sp90;
-                var_s2 = temp_v0_3;
-                var_s1 = spD0;
-                var_s3 = spD4;
-                var_a0 = var_s2;
-                do {
-                    temp_fv0_2 = *(f32 *)var_s3;
-                    var_s3 += 4;
-                    var_s2 += 0x10;
-                    var_s5 += 1;
-                    var_s4 += 4;
-                    temp_v0 = (u8)(M2C_FIELD(var_s0, u8 *, 2));
-                    var_s0 += 4;
-                    temp_a1 = M2C_FIELD(var_s1, s32 *, 0);
-                    temp_a2 = M2C_FIELD(var_s1, s32 *, 4);
-                    temp_a3 = M2C_FIELD(var_s1, s32 *, 8);
-                    var_s1 += 0xC;
-                    spD8 = var_t0;
-                    func_80222BA8(var_a0, temp_a1, temp_a2, temp_a3, 0, temp_fv0_2, *var_s4, (s32) M2C_FIELD(var_s0, u8 *, 0), (s32) M2C_FIELD(var_s0, u8 *, 1), (s32) temp_v0, (s32) unksp33, *var_t0 + 0x10);
-                    var_a0 = var_s2;
-                } while (var_s5 < 4U);
-                if (D_8002C1B0 != 0) {
-                    func_8021E81C(temp_v0_3, 0, 0, 4, 0, D_8002C1B0 + 0x10);
-                }
-                if (D_8007DB83 == 0) {
-                    temp_fv1_2 = M2C_FIELD(var_s6, f32 *, 0xC);
-                    if (temp_fv1_2 > 0.0f) {
-                        M2C_FIELD(var_s6, f32 *, 0xC) = (f32) (temp_fv1_2 - (D_8007DB8C * *(f32 *)0x20E53C));
-                    }
-                    temp_fv1_3 = M2C_FIELD(var_s6, f32 *, 0x1EC);
-                    if (temp_fv1_3 > 0.0f) {
-                        M2C_FIELD(var_s6, f32 *, 0x1EC) = (f32) (temp_fv1_3 - (D_8007DB8C * *(f32 *)0x20E540));
-                    }
-                    if (M2C_FIELD(var_s6, f32 *, 0xC) < 0.0f) {
-                        M2C_FIELD(var_s6, f32 *, 0xC) = 0.0f;
-                    }
-                    if (M2C_FIELD(var_s6, f32 *, 0x1EC) < 0.0f) {
-                        M2C_FIELD(var_s6, f32 *, 0x1EC) = 0.0f;
-                    }
-                }
-                goto block_23;
-            }
+typedef union {
+    s32 word;
+    u8 bytes[4];
+} RibbonShade;
+
+typedef struct {
+    u8 pad[0xB];
+    u8 paused;
+    u8 pad2[8];
+    f32 dt;
+} RibbonState;
+
+extern f32 D_20E514[4];
+extern RibbonColor D_20E524;
+extern RibbonColor D_20E528;
+extern u8 *D_8002C1B0;
+extern u32 D_80030F74;
+extern RibbonEdge D_80075B48[60];
+extern RibbonState D_8007DB78;
+void *func_8021E37C(s32);
+void func_8021E81C(void *, s32, s32, u8, u8, u32 *);
+void func_80222BA8(void *, s32, s32, s32, s32, f32, f32, s32, s32, s32, s32, u8 *);
+u8 *func_80296738(s32);
+
+void func_8026D250(void)
+{
+    struct {
+        volatile RibbonShade shade;
+        u8 pad34[12];
+        RibbonPoint points[4];
+        RibbonColor colors[4];
+        f32 u[4], v[4];
+        RibbonColor start;
+        u8 padA4[4];
+        RibbonColor end;
+        u8 padAC[4];
+        RibbonShade r, g, b;
+        u32 i;
+        u8 done;
+        u8 padC1[3];
+        RibbonShade * volatile rPtr;
+        RibbonShade * volatile gPtr;
+        RibbonShade * volatile bPtr;
+        RibbonPoint * volatile pointsPtr;
+        f32 * volatile uPtr;
+    } frame;
+    typedef struct { f32 value[4]; } Float4;
+    u8 *vertices;
+    u8 *cursor;
+    s32 nextOffset;
+    f32 zero = 0.0f;
+    f32 tex = 0.0f;
+    f32 red, green, blue;
+    f32 du, dr, dg, db;
+    f32 bias, scale;
+
+
+    frame.done = 0;
+    *(Float4 *)frame.v = *(Float4 *)D_20E514;
+    frame.start = D_20E524;
+    frame.end = D_20E528;
+    red = frame.start.r;
+    green = frame.start.g;
+    blue = frame.start.b;
+    if (D_80030F74 == 0)
+        return;
+
+    vertices = func_80296738(12);
+    zero = tex;
+    frame.rPtr = &frame.r;
+    frame.gPtr = &frame.g;
+    frame.bPtr = &frame.b;
+    frame.pointsPtr = frame.points;
+    frame.uPtr = frame.u;
+    cursor = (u8 *)D_80075B48;
+    nextOffset = sizeof(RibbonEdge);
+    frame.i = 0;
+    du = *(f32 *)0x20E52C;
+    scale = *(f32 *)0x20E530;
+    bias = *(f32 *)0x20E534;
+    dr = (frame.end.r - frame.start.r) * scale;
+    dg = (frame.end.g - frame.start.g) * scale;
+    D_8002C1B0 = vertices;
+    db = (frame.end.b - frame.start.b) * scale;
+    do {
+        if (frame.i >= D_80030F74 - 1) {
+            frame.done = 1;
         } else {
-block_23:
-            var_s6 += 0x10;
-            var_fp += 0x10;
-            spBC += 1;
-            if (spC0 == 0) {
-                goto loop_2;
+            RibbonEdge *edge = (RibbonEdge *)cursor;
+            f32 intensity = edge->intensity;
+            RibbonEdge *next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset);
+            if (!(intensity <= zero) || !(next->intensity <= zero)) {
+                f32 nextTex;
+                f32 alpha;
+                u8 *output;
+                RibbonShade *rp, *gp, *bp;
+                frame.r.word = (s32)red;
+                frame.g.word = (s32)green;
+                frame.b.word = (s32)blue;
+                frame.points[0] = edge->point;
+                frame.points[1] = ((RibbonEdge *)(cursor + 0x1E0))->point;
+                frame.points[2] = next[30].point;
+                frame.points[3] = next->point;
+                nextTex = tex + du;
+                rp = frame.rPtr;
+                gp = frame.gPtr;
+                bp = frame.bPtr;
+                frame.u[0] = tex;
+                frame.u[1] = tex;
+                red += dr;
+                frame.u[2] = nextTex;
+                frame.u[3] = nextTex;
+                frame.colors[0].r = rp->bytes[3];
+                green += dg;
+                frame.colors[0].g = gp->bytes[3];
+                blue += db;
+                frame.colors[0].b = bp->bytes[3];
+                frame.r.word = (s32)red;
+                frame.g.word = (s32)green;
+                frame.b.word = (s32)blue;
+                frame.colors[3].r = rp->bytes[3];
+                alpha = intensity * *(f32 *)0x20E538;
+                frame.colors[3].g = gp->bytes[3];
+                frame.colors[3].b = bp->bytes[3];
+                frame.colors[1] = frame.colors[0];
+                frame.colors[2] = frame.colors[3];
+                tex = nextTex;
+                if (!(bias <= alpha))
+                    frame.shade.word = (s32)alpha;
+                else
+                    frame.shade.word = (s32)(alpha - bias) | 0x80000000;
+                output = func_8021E37C(4);
+                if (output != 0) {
+                    u32 j = 0;
+                    RibbonPoint *p = frame.pointsPtr;
+                    RibbonColor *c = frame.colors;
+                    f32 *s = frame.uPtr;
+                    f32 *t = frame.v;
+                    u8 *out = output;
+                    do {
+                        func_80222BA8(out, p->x, p->y, p->z, 0, *s++, *t++, c->r, c->g, c->b, frame.shade.bytes[3], D_8002C1B0 + 0x10);
+                        c++;
+                        p++;
+                        out += 0x10;
+                        j++;
+                    } while (j < 4);
+                    if (D_8002C1B0 != 0)
+                        func_8021E81C(output, 0, 0, 4, 0, (u32 *)(D_8002C1B0 + 0x10));
+                    if (D_8007DB78.paused == 0) {
+                        f32 intensity0 = edge->intensity;
+                        f32 intensity1;
+                        if (intensity0 > zero)
+                            edge->intensity = intensity0 - D_8007DB78.dt * *(f32 *)0x20E53C;
+                        intensity1 = ((RibbonEdge *)(cursor + 0x1E0))->intensity;
+                        if (intensity1 > zero)
+                            ((RibbonEdge *)(cursor + 0x1E0))->intensity = intensity1 - D_8007DB78.dt * *(f32 *)0x20E540;
+                        if (edge->intensity < zero)
+                            edge->intensity = zero;
+                        if (((RibbonEdge *)(cursor + 0x1E0))->intensity < zero)
+                            ((RibbonEdge *)(cursor + 0x1E0))->intensity = zero;
+                    }
+                } else {
+                    break;
+                }
             }
         }
-    }
+        cursor += sizeof(RibbonEdge);
+        nextOffset += sizeof(RibbonEdge);
+        frame.i++;
+    } while (frame.done == 0);
 }

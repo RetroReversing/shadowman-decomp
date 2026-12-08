@@ -1,83 +1,83 @@
 extern u8 D_8002BF81[];
 extern u8 D_8002C0C0[];
-s32 func_80118778(u8 *, s32);
-u32 func_8011C8B0(u8 *arg0, u8 **arg1, s32 arg2)
+u8 *func_80118778(u8 *, s32);
+u32 func_8011C8B0(u8 *s, u8 **end, s32 base)
 {
-  u32 val;
-  u32 __repair_val_1;
+  u32 result;
   u8 d;
+  u8 *p;
+  while (D_8002BF81[*s] & 0x20)
   {
-    while (D_8002BF81[*arg0] & 0x20)
-    {
-      arg0++;
-    }
-
-    val = 0;
-    if ((*arg0) == 0)
-    {
-      return val;
-    }
-    if ((*arg0) == '+')
-    {
-      arg0++;
-    }
-    if ((*arg0) == '-')
-    {
-      return 0;
-    }
-    __repair_val_1 = 0;
+    s++;
   }
-  if (arg2 == 0)
+
+  if ((*s) == 0)
   {
-    if (!((*arg0) != '0'))
+    return 0;
+  }
+  if ((*s) == '+')
+  {
+    s++;
+  }
+  if ((*s) == '-')
+  {
+    return 0;
+  }
+  result = 0;
+  if (base == 0)
+  {
+    if ((*s) == '0')
     {
-      arg0++;
-      if (((*arg0) == 'x') || ((*arg0) == 'X'))
+      s++;
+      if (((*s) == 'x') || ((*s) == 'X'))
       {
-        arg2 = 16;
-        arg0++;
+        base = 16;
+        s++;
       }
       else
       {
-        arg2 = 8;
+        base = 8;
       }
     }
     else
     {
-      arg2 = 10;
+      base = 10;
     }
   }
-  while (((*arg0) != 0) && (D_8002BF81[*arg0] & 0xE))
+  while ((*s) != 0)
   {
-    d = *arg0;
+    if (!(D_8002BF81[*s] & 0xE))
+    {
+      break;
+    }
+    d = *(s++);
     if ((d >= 'A') && (d <= 'Z'))
     {
       d += 0x20;
     }
-    d = func_80118778(D_8002C0C0, d);
-    arg0++;
-    if (d == 0)
+    p = func_80118778(D_8002C0C0, d);
+    if (p == NULL)
     {
-      arg0--;
+      s--;
       break;
     }
+    d = p - D_8002C0C0;
+    if (d >= base)
     {
-      d -= (s32) D_8002C0C0;
-    }
-    if (((u32) d) >= ((u32) arg2))
-    {
-      {
-        arg0--;
-      }
+      s--;
       break;
     }
-    __repair_val_1 = __repair_val_1 * arg2; __repair_val_1 += d;
+    if ((((u32) (~d)) / base) < result)
+    {
+      return -1;
+    }
+    result = (base * result); result += d;
   }
 
-  if (arg1 != NULL)
+  if (end != NULL)
   {
-    *arg1 = arg0;
+    *end = s;
   }
-  return __repair_val_1;
+  return result;
 }
 

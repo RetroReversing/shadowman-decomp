@@ -6,43 +6,51 @@ extern s32 D_8005E9D4;
 extern s32 D_8005EA14;
 
 s32 *func_80260B50(void) {
+char *out;
+
+    char *base;
+    int __repair_literal;
     s32 n;
-    s32 i;
     s32 j;
     s32 k;
     s32 cnt;
     s32 found;
-    char *base;
-    char *out;
     void *rec;
     void *tbl;
 
     if (D_80030C54 == NULL) {
-        k = 0;
         n = D_8005E9D4 + 1;
-        base = (char *)func_801043F8(n << 5, 2, 0);
+        {
+            s32 zero = 0;
+            base = (char *)func_801043F8(n << 5, 2, zero);
+            k = zero;
+        }
         D_80030C54 = (s32 *)base;
         if (n > 0) {
             do {
                 rec = func_80233CD8(D_8005EA14, k);
-                if (rec != NULL) {
+                if (rec == NULL) goto next_record;
+                {
                     tbl = *(void **)((char *)rec + 0x6C);
                     func_8011BA20(base, -1, 0x20);
                     if (tbl != NULL) {
                         cnt = 0;
                         j = 0;
-                        if (*(s16 *)((char *)tbl + 0x22) > 0) {
-                            i = 0;
+__repair_literal = 0;
+
+                        if (*(s16 *)((char *)tbl + 0x22) > __repair_literal) {
                             out = base;
                             do {
-                                s16 *e = (s16 *)(i + *(s32 *)((char *)tbl + 0xC));
+                                s16 *e = (s16 *)(j * 0x1C + *(s32 *)((char *)tbl + 0xC));
                                 if (e[0] == 0) {
-                                    s32 f = 0;
-                                    s32 q = 0;
+                                    s32 f;
+                                    s32 q;
+                                    f = q = 0;
                                     if (cnt > 0) {
+                                        s32 value = e[1];
                                         char *p = base;
                                         do {
-                                            if (*(s32 *)p == e[1]) {
+                                            if (*(s32 *)p == value) {
                                                 f = 1;
                                             }
                                             q += 1;
@@ -50,7 +58,7 @@ s32 *func_80260B50(void) {
                                         } while (q < cnt);
                                     }
                                     if (f == 0) {
-                                        s16 v = *(s16 *)(i + *(s32 *)((char *)tbl + 0xC) + 2);
+                                        s16 v = *(s16 *)(j * 0x1C + *(s32 *)((char *)tbl + 0xC) + 2);
                                         if (v < n) {
                                             *(s32 *)out = v;
                                             out += 4;
@@ -59,11 +67,11 @@ s32 *func_80260B50(void) {
                                     }
                                 }
                                 j += 1;
-                                i += 0x1C;
                             } while (j < *(s16 *)((char *)tbl + 0x22));
                         }
                     }
                 }
+next_record:
                 k += 1;
                 base += 0x20;
             } while (k < n);

@@ -28,7 +28,8 @@ s32 func_8029297C(unsigned int arg0, s32 arg1)
   }
   else
   {
-    bin = ((s32) (dist - limit)) | 0x80000000;
+    bin = (s32)(dist - limit);
+    bin |= 0x80000000;
   }
   if (bin == 0)
   {
@@ -39,10 +40,12 @@ s32 func_8029297C(unsigned int arg0, s32 arg1)
   {
     bin = D_8003692C - 1;
   }
-  bin = (D_80036948 + bin) % D_80036920.capacity; count = *((s32 *) (((char *) D_80036940) + (bin * 4)));
-  *((s32 *) (((char *) D_80036940) + (bin * 4))) = count + 1;
+  { u32 slot = (D_80036948 + bin) % D_80036920.capacity;
+  count = *((s32 *) (((char *) D_80036940) + (slot * 4)));
+  *((s32 *) (((char *) D_80036940) + (slot * 4))) = count + 1;
   D_80036950++;
-  *((s32 *) (((char *) D_80036934) + (((bin * D_80036920.stride) + count) * 4))) = arg1;
+  *((s32 *) (((char *) D_80036934) + (((slot * D_80036920.stride) + count) * 4))) = arg1;
+  }
   return 1;
 }
 

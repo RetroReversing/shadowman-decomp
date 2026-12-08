@@ -108,7 +108,11 @@ extern char D_8007BA28[];
 #define sp108 (*(char * *)(sp + 0xd8))
 #define sp10C (*(s32 *)(sp + 0xdc))
 void func_80293208(void *arg0) {
-    u8 sp[224];
+    union {
+        f32 words[54];
+        u8 bytes[216];
+    } scratch;
+#define sp scratch.bytes
     char *temp_s0;
     char *var_a0_3;
     char *var_s0_2;
@@ -233,7 +237,7 @@ void func_80293208(void *arg0) {
         if (D_8007B2D0 != NULL) {
             temp_s0 = D_80075598 + 4;
             var_s4 = 0;
-            M2C_FIELD(M2C_FIELD(D_8007B2D0, void **, 0x64), s16 *, 0x3C) = 0xFFF7;
+            M2C_FIELD(M2C_FIELD(D_8007B2D0, void **, 0x64), u16 *, 0x3C) = 0xFFF7;
             func_80239F50(&D_80036968, &spF8, temp_s0);
             var_s1 = D_8007BA28;
             temp_s0_2 = temp_s0 - 0x34;

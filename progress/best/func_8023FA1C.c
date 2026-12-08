@@ -1,139 +1,65 @@
-typedef struct 
+typedef struct { f32 x, y, z; } Vec3f;
+typedef struct { f32 w, x, y, z; } Quatf;
+
+#define sqrtf(v) __builtin_fabsf(v) /* diagnostic stand-in for sqrt.s */
+void func_8023FA1C(Vec3f *a, Vec3f *b, Quatf *q)
 {
-  f32 m0;
-  f32 m4;
-  f32 m8;
-} Rec_func_8023FA1C_arg0;
-typedef struct 
-{
-  f32 m0;
-  f32 m4;
-  f32 m8;
-} Rec_func_8023FA1C_arg1;
-typedef struct 
-{
-  f32 m0;
-  f32 m4;
-  f32 m8;
-  f32 mC;
-} Rec_func_8023FA1C_arg2;
-void func_8023FA1C(void *arg0, void *arg1, void *arg2)
-{
-  f32 temp_f0;
-  f32 temp_f10;
-  f32 temp_f10_2;
-  f32 temp_f11;
-  f32 temp_f11_2;
-  f32 temp_f12;
-  f32 temp_f13;
-  f32 temp_f14;
-  f32 temp_f15;
-  f32 temp_f17;
-  f32 temp_f17_2;
-  f32 temp_f1;
-  f32 temp_f2;
-  f32 temp_f3;
-  f32 temp_f4;
-  f32 temp_f4_2;
-  f32 temp_f4_3;
-  f32 temp_f6;
-  f32 temp_f7;
-  f32 temp_f8;
-  f32 temp_f9;
-  f32 var_f1;
-  s32 var_v1;
-  do
-  {
-    temp_f11 = ((Rec_func_8023FA1C_arg0 *) arg0)->m0; temp_f10 = ((Rec_func_8023FA1C_arg0 *) arg0)->m4; temp_f4 = ((Rec_func_8023FA1C_arg0 *) arg0)->m8; temp_f15 = temp_f11 * temp_f11; temp_f13 = temp_f10 * temp_f10; temp_f17 = temp_f4 * temp_f4; temp_f8 = ((Rec_func_8023FA1C_arg1 *) arg1)->m0; temp_f7 = ((Rec_func_8023FA1C_arg1 *) arg1)->m4; temp_f6 = ((Rec_func_8023FA1C_arg1 *) arg1)->m8; temp_f14 = (temp_f15 + temp_f13) + temp_f17; temp_f12 = temp_f14 * (((temp_f8 * temp_f8) + (temp_f7 * temp_f7)) + (temp_f6 * temp_f6)); temp_f9 = ((temp_f11 * temp_f8) + (temp_f10 * temp_f7)) + (temp_f4 * temp_f6);
-  }
-  while (0);
-  if ((temp_f9 * temp_f9) < temp_f12)
-  {
-    temp_f2 = sqrtf(temp_f12) + temp_f9;
-    temp_f4_2 = (temp_f4 * temp_f8) - (temp_f6 * temp_f11);
-    temp_f17_2 = (temp_f10 * temp_f6) - (temp_f4 * temp_f7);
-    temp_f3 = (temp_f11 * temp_f7) - (temp_f8 * temp_f10);
-    ;
-    temp_f1 = (*((f32 *) 0x2026C8)) / sqrtf((((temp_f2 * temp_f2) + (temp_f17_2 * temp_f17_2)) + (temp_f4_2 * temp_f4_2)) + (temp_f3 * temp_f3));
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = (f32) (temp_f2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = (f32) (temp_f17_2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = (f32) (temp_f4_2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->mC = (f32) (temp_f3 * temp_f1);
-    return;
-  }
-  if (temp_f9 < 0.0f)
-  {
-    var_f1 = temp_f15;
-    var_v1 = 0;
-    if (temp_f13 < var_f1)
-    {
-      var_f1 = temp_f13;
-      var_v1 = 1;
-    }
-    do { if (temp_f17 < var_f1)
-    {
-      var_v1 = 2;
-    } } while (0);
-    temp_f0 = (*((f32 *) 0x2026CC)) / sqrtf(temp_f14);
-    temp_f11_2 = temp_f11 * temp_f0;
-    temp_f10_2 = temp_f10 * temp_f0;
-    temp_f4_3 = temp_f4 * temp_f0;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = 0.0f;
-    switch (var_v1)
-    {
-      case 0:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f11_2;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = -temp_f4_3;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f10_2;
-        return;
+    f32 xx = a->x * a->x;
+    f32 yy = a->y * a->y;
+    f32 zz = a->z * a->z;
+    f32 lenA = xx + yy + zz;
+    f32 k = lenA * (b->x * b->x + b->y * b->y + b->z * b->z);
+    f32 d = a->x * b->x + a->y * b->y + a->z * b->z;
+    f32 temp;
 
-      case 1:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f4_3;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f10_2;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = -temp_f11_2;
-        return;
-
-      case 2:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = -temp_f10_2;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f11_2;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f4_3;
-        return;
-
-      default:
-        return;
-
-    }
-
-    if (var_v1 != 1)
-    {
-      if (var_v1 >= 2)
-      {
-        if (var_v1 == 2)
-        {
-          ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = (f32) (-temp_f10_2);
-          ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f11_2;
-          ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f4_3;
-          return;
+    if (d * d < k) {
+        f32 cx = a->y * b->z - b->y * a->z;
+        f32 cy = a->z * b->x - b->z * a->x;
+        f32 cz = a->x * b->y - b->x * a->y;
+        f32 s = sqrtf(k) + d;
+        f32 f = *(f32 *)0x2026C8 / sqrtf(s * s + cx * cx + cy * cy + cz * cz);
+        q->w = s * f;
+        q->x = cx * f;
+        q->y = cy * f;
+        q->z = cz * f;
+    } else if (d < 0.0f) {
+        f32 min = xx;
+        s32 axis = 0;
+        f32 f, x, y, z;
+        if (yy < min) {
+            min = yy;
+            axis = 1;
         }
-        return;
-      }
-      if (var_v1 == 0)
-      {
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f11_2;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = (f32) (-temp_f4_3);
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f10_2;
-        return;
-      }
-      return;
+        if (zz < min) {
+            axis = 2;
+        }
+        f = *(f32 *)0x2026CC / sqrtf(lenA);
+        temp = a->y * f;
+        x = a->x * f;
+        y = temp;
+        z = a->z * f;
+        q->w = 0.0f;
+        switch (axis) {
+        case 0:
+            q->x = x;
+            q->y = -z;
+            q->z = y;
+            break;
+        case 1:
+            q->x = z;
+            q->y = y;
+            q->z = -x;
+            break;
+        case 2:
+            q->x = -y;
+            q->y = x;
+            q->z = z;
+            break;
+        }
+    } else {
+        q->x = 0.0f;
+        q->y = 0.0f;
+        q->z = 0.0f;
+        q->w = *(f32 *)0x2026D0;
     }
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f4_3;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f10_2;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->mC = (f32) (-temp_f11_2);
-    return;
-  }
-  (*((Rec_func_8023FA1C_arg2 *) arg2)).m4 = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->mC = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = *((f32 *) ((f32 *) 0x2026D0));
 }
-

@@ -1,33 +1,139 @@
-extern s32 D_8002DC48;
-extern s32 D_80052770[];
-extern u16 D_80072D18[];
-extern f32 D_80073390[];
-extern s32 D_80074BF4;
-extern f32 D_80074BC0;
-extern void func_8025B6C0(void *, s32, s32, s32);
-extern void func_8025BF10(void *);
+typedef struct { s16 x, y, z; } FragVertex;
+typedef struct { u16 vertex; u8 pad[4]; } FragIndex;
+typedef struct { u8 count; u8 pad0[5]; u16 index; u8 pad1[10]; } FragFace;
+typedef struct {
+    u8 pad0[0x14];
+    FragFace *faces;
+    FragVertex *vertices;
+    u8 pad1[4];
+    FragIndex *indices;
+    u8 pad2[0xC];
+    u16 count;
+} FragMesh;
+typedef struct { u8 pad[0x64]; FragMesh *mesh; } FragModel;
+typedef struct { u8 pad[8]; FragModel *model; } FragObject;
+typedef struct { f32 x, y, z; } FragVec;
+typedef struct { f32 m[3][3]; u8 pad[12]; } FragRotation;
+extern s32 D_8002DC48, D_80052770[], D_80074BF4;
+extern FragVec D_80072D18[];
+extern FragRotation D_80073390[];
+extern f32 D_202C7C, D_202C80;
+void func_8025B6C0(void *);
+void func_8025BF10(void *);
 
-void func_80247A20(void *arg0, u16 *arg1, s32 arg2) {
-    s32 i, j;
-    s32 count;
-    u8 *hdr;
-    u8 *rec;
-    s16 *verts;
-    s32 *cnt;
-    f32 cx, cy, cz;
-    f32 dx, dy, dz;
-    f32 r;
+void func_80247A20(FragObject *obj) {
+    volatile FragVec center, rotated, offset;
+    FragModel *model;
+    FragMesh *mesh;
+    FragFace *face;
+    FragVertex *verts;
+    FragVec *velocity;
+    s32 rotationOffset;
+    s32 i;
 
     if (D_80074BF4 & 2) {
-        hdr = *(u8 **)((u8 *)arg0 + 8);
-        rec = *(u8 **)(hdr + 0x64);
-        verts = (s16 *)*(s32 *)(rec + 0x18);
-        for (i = 0; i < 0; i++) {}
-        func_8025B6C0(arg0, (s32)arg1, arg2, (s32)verts);
-        D_8002DC48 -= *(cnt = &D_80052770[1]);
+        model = obj->model;
+        mesh = model->mesh;
+        face = mesh->faces;
+        verts = mesh->vertices;
+        i = 0;
+        if (mesh->count) {
+            f32 scale = D_80074BC0;
+            velocity = D_80072D18;
+            rotationOffset = i;
+            do {
+                FragIndex *start = &mesh->indices[face->index];
+                volatile FragIndex *idx;
+                s32 j;
+                j = 0;
+                if (face->count) {
+                    FragVec *velf = velocity;
+                    idx = start;
+                    do {
+                      if (i < 128) {
+                        FragVertex *v;
+                        v = &verts[idx->vertex];
+                        v->x = (s16)(v->x + velf->x * scale);
+                        v = &verts[idx->vertex];
+                        v->y = (s16)(v->y + velf->y * scale);
+                        v = &verts[idx->vertex];
+                        v->z = (s16)(v->z + velf->z * scale);
+                      }
+                      j++;
+                      idx++;
+                    } while (j < face->count);
+                }
+                if (i < 128) {
+                    f32 zero = 0.0f;
+                    center.z = zero;
+                    center.y = zero;
+                    center.x = zero;
+                    j = 0;
+                    if (face->count) {
+                      idx = start;
+                      do {
+                        center.x += verts[idx->vertex].x;
+                        center.y += verts[idx->vertex].y;
+                        center.z += verts[idx->vertex].z;
+                        j++;
+                        idx++;
+                      } while (j < face->count);
+                    }
+                    if (face->count) {
+                        center.x /= face->count;
+                        center.y /= face->count;
+                        center.z /= face->count;
+                    }
+                    j = 0;
+                    if (face->count) {
+                      FragRotation *rotation = (FragRotation *)((u8 *)D_80073390 + rotationOffset);
+                      idx = start;
+                      do {
+                        f32 x, y, z, rx;
+                        offset.x = x = verts[idx->vertex].x - center.x;
+                        offset.y = y = verts[idx->vertex].y - center.y;
+                        offset.z = z = verts[idx->vertex].z - center.z;
+                        rotated.x = rx = x * rotation->m[0][0] + y * rotation->m[0][1] + z * rotation->m[0][2];
+                        rotated.y = x * rotation->m[1][0] + y * rotation->m[1][1] + z * rotation->m[1][2];
+                        rotated.z = x * rotation->m[2][0] + y * rotation->m[2][1] + z * rotation->m[2][2];
+                        verts[idx->vertex].x = (s16)(rx + center.x);
+                        verts[idx->vertex].y = (s16)(rotated.y + center.y);
+                        verts[idx->vertex].z = (s16)(rotated.z + center.z);
+                        j++;
+                        idx++;
+                      } while (j < face->count);
+                    }
+                    {
+                        s32 steps = *(s32 *)0x80052774;
+                        j = 0;
+                        if (steps > 0) {
+                            FragVec *velf = velocity;
+                            f32 drag = *(const f32 *)0x202C7C;
+                            f32 gravity = *(const f32 *)0x202C80;
+                            do {
+                                f32 x = velf->x * drag;
+                                f32 z = velf->z * drag;
+                                f32 y = velf->y - gravity;
+                                j++;
+                                velf->y = y;
+                                velf->x = x;
+                                velf->z = z;
+                            } while (j < steps);
+                        }
+                    }
+                }
+                velocity++;
+                rotationOffset += sizeof(FragRotation);
+                i++;
+                face++;
+                mesh = model->mesh;
+            } while (i < mesh->count);
+        }
+        func_8025B6C0(obj);
+        D_8002DC48 -= D_80052770[1];
         if (D_8002DC48 <= 0) {
             D_8002DC48 = 0;
-            func_8025BF10(arg0);
+            func_8025BF10(obj);
         }
     }
 }

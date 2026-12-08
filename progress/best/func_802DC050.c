@@ -4,7 +4,7 @@ s32 func_802DCD30();
 s32 func_802DE1B0();
 s32 func_802DE974();
 s32 func_802DECCC();
-s32 func_802DC050(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, void *arg6)
+s32 func_802DC050(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, void *arg6)
 {
   void *sp244_arg;
   s32 sentinel_neg0 = -1;
@@ -51,8 +51,8 @@ s32 func_802DC050(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
   var_s7 = arg4;
   var_s6 = arg3;
   var_fp = 0;
-  sp250 = arg1;
-  temp_v0_2 = arg1 & 0xFFFF;
+  sp250 = (arg1 & 0xFFFF);
+  temp_v0_2 = (arg1 & 0xFFFF) & 0xFFFF;
   if (temp_v0_2 != 0)
   {
     var_a2 = arg5 + 0xFF;
@@ -100,7 +100,7 @@ s32 func_802DC050(void *arg0, u16 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
                           var_v1 = func_802DC3F4(arg0, (u16 *) (&sp20[0]), var_s2, sp244_arg, temp_s0_2, &sp248, &sp24C);
                           if (var_v1 == 0)
                           {
-                            if (sp244 != sentinel_neg0)
+                            if (sp244 != (-1))
                             {
                               if (var_fp != 0)
                               {

@@ -23,7 +23,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   f32 sp28[3];
   f32 sp38[3];
   f32 sp48[4];
-  char sp58[0x30];
+  char sp58[0x38];
   f32 sp88[3];
   f32 sp98;
   f32 temp_f0;
@@ -65,10 +65,6 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
       temp_f20_2 = *((f32 *) 0x21632C);
       func_8029CFA0(sp88, &D_80036B1C, temp_f21, func_8022EC3C(temp_f20_2) + temp_f20_2);
       *((s32 *) (((char *) arg0) + 0x30)) = 0;
-      do
-      {
-      }
-      while (0);
       return;
     }
     temp_f20_3 = *((f32 *) 0x216330);
@@ -133,4 +129,3 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   }
   *((s32 *) (((char *) arg0) + 0x30)) = 0;
 }
-

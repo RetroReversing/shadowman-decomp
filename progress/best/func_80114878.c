@@ -1,248 +1,165 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 pad0C[0x59];
+    u8 activeBank;
+} Pak;
 
-s32 func_80114D60();
-s32 func_80115120();
-s32 func_801154E0();
-extern char D_80027700[];
-extern char D_8004EE40[];
-extern u8 D_8004EF40;
-extern char D_8004EF60[];
-extern u8 D_8004F060;
+typedef struct {
+    u8 dummy, txsize, rxsize, command;
+    u16 address;
+    u8 data[32];
+    u8 dataCrc;
+} MotorPacket;
 
-s32 func_80114878(s32 arg0, void *arg1, s32 arg2) {
-    u8 sp18[0x1F];
-    u8 sp37;
-    s8 sp38;
-    s16 sp3C;
-    u8 sp58[0x8];
-    char *var_v0_3;
-    char *var_v1_2;
-    s32 var_a0;
-    s32 var_a0_10;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    s32 var_a0_4;
-    s32 var_a0_5;
-    s32 var_a0_6;
-    s32 var_a0_7;
-    s32 var_a0_8;
-    s32 var_v0;
-    s8 *temp_v0_2;
-    char *var_a1;
-    char *var_a2;
-    char *var_s2;
-    char *var_v1_3;
-    u8 *temp_v0;
-    u8 *temp_v1;
-    char *var_a0_9;
-    char *var_s1;
-    char *var_s3;
-    char *var_s4;
-    char *var_v0_2;
-    char *var_v1;
-    void *temp_v0_3;
+s32 func_80114D60(void *, s32, u16, u8 *);
+s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 func_801154E0(u32);
 
-    var_a0 = 0x1F;
-    var_v1 = &sp37;
-    M2C_FIELD(arg1, s32 *, 4) = arg0;
-    M2C_FIELD(arg1, s32 *, 8) = arg2;
-    M2C_FIELD(arg1, s32 *, 0) = 0;
-    M2C_FIELD(arg1, u8 *, 0x65) = 0x80;
+extern s32 D_80027700[];
+extern u32 D_8004EE40[][16];
+extern u32 D_8004EF60[][16];
+extern u8 D_8004EF40[];
+extern u8 D_8004F060[];
+
+s32 func_80114878(void *queue, Pak *pak, s32 channel)
+{
+    u8 probe[32];
+    MotorPacket packet;
+    s32 ret, i;
+    u8 *bytes, *fill;
+    u32 *words;
+    u8 *start, *stop;
+
+    pak->queue = queue;
+    pak->channel = channel;
+    pak->status = 0;
+    pak->activeBank = 0x80;
+    i = 31;
+    bytes = &probe[31];
     do {
-        *(u8 *)var_v1 = 0xFE;
-        var_a0 -= 1;
-        var_v1 -= 1;
-    } while (var_a0 >= 0);
-    var_v0 = func_80115120(arg0, arg2, 0x400, sp18, 0);
-    if (var_v0 == 2) {
-        var_v0 = func_80115120(arg0, arg2, 0x400, sp18, 0);
+        *bytes = 0xFE;
+        --i;
+        --bytes;
+    } while (i >= 0);
+
+    ret = func_80115120(queue, channel, 0x400, probe, 0);
+    if (ret == 2) {
+        ret = func_80115120(queue, channel, 0x400, probe, 0);
     }
-    if (var_v0 == 0) {
-        var_v0 = func_80114D60(arg0, arg2, 0x400, sp18);
-        if (var_v0 == 2) {
-            var_v0 = 4;
-        }
-        if (var_v0 == 0) {
-            if (sp37 != 0xFE) {
-                var_a0_2 = 0x1F;
-                var_v0_2 = &sp37;
-                do {
-                    *(u8 *)var_v0_2 = 0x80;
-                    var_a0_2 -= 1;
-                    var_v0_2 -= 1;
-                } while (var_a0_2 >= 0);
-                var_v0 = func_80115120(arg0, arg2, 0x400, sp18, 0);
-                if (var_v0 == 2) {
-                    var_v0 = func_80115120(arg0, arg2, 0x400, sp18, 0);
-                }
-                if (var_v0 == 0) {
-                    var_v0 = func_80114D60(arg0, arg2, 0x400, sp18);
-                    if (var_v0 == 2) {
-                        var_v0 = 4;
-                    }
-                    if (var_v0 == 0) {
-                        if (sp37 != 0x80) {
-                            goto block_18;
-                        }
-                        var_v0 = 0;
-                        if (*(D_80027700 + (arg2 * 4)) == 0) {
-                            var_a0_3 = 0;
-                            do {
-                                temp_v0 = &(&D_8004EF40)[var_a0_3];
-                                temp_v1 = &(&D_8004F060)[var_a0_3];
-                                var_a0_3 += 1;
-                                *temp_v0 = 1;
-                                *temp_v1 = 0;
-                            } while (var_a0_3 < 0x20);
-                            var_s3 = &D_8004EF40;
-                            var_s2 = (arg2 << 6) + D_8004EE40;
-                            var_a0_4 = 0xE;
-                            var_v0_3 = var_s2 + 0x38;
-                            do {
-                                *(s32 *)var_v0_3 = 0;
-                                var_a0_4 -= 1;
-                                var_v0_3 -= 4;
-                            } while (var_a0_4 >= 0);
-                            M2C_FIELD(var_s2, s32 *, 0x3C) = 1;
-                            M2C_FIELD(&sp38, s8 *, 1) = 0x23;
-                            M2C_FIELD(&sp38, u8 *, 0) = 0xFF;
-                            M2C_FIELD(&sp38, s8 *, 2) = 1;
-                            M2C_FIELD(&sp38, s8 *, 3) = 3;
-                            var_a0_5 = 0;
-                            sp3C = (func_801154E0(0x600, var_s2, (s8 *)1, &D_8004EF40) & 0xFF) | (0x600 << 5);
-                            M2C_FIELD(&sp38, u8 *, 0x26) = 0xFF;
-                            do {
-                                temp_v0_2 = &(&sp38)[var_a0_5];
-                                var_a0_5 += 1;
-                                M2C_FIELD(temp_v0_2, u8 *, 6) = (u8) *(u8 *)var_s3;
-                                var_s3 += 1;
-                            } while (var_a0_5 < 0x20);
-                            var_a2 = var_s2;
-                            if (arg2 != 0) {
-                                var_a0_6 = 0;
-                                if (arg2 > 0) {
-                                    do {
-                                        *(s8 *)var_s2 = 0;
-                                        var_a0_6 += 1;
-                                        var_s2 += 1;
-                                    } while (var_a0_6 < arg2);
-                                    var_a2 = var_s2;
-                                }
-                            }
-                            var_a1 = &sp38;
-                            if ((s32) var_s2 & 3) {
-                                do {
-                                    M2C_FIELD(var_a2, s8 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s8 *, 0));
-                                    M2C_FIELD(var_a2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));
-                                    M2C_FIELD(var_a2, s32 *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 8));
-                                    M2C_FIELD(var_a2, s32 *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0xC));
-                                    var_a1 += 0x10;
-                                    var_a2 += 0x10;
-                                } while (var_a1 != sp58);
-                            } else {
-                                do {
-                                    M2C_FIELD(var_a2, s32 *, 0) = (s32) M2C_FIELD(var_a1, s32 *, 0);
-                                    M2C_FIELD(var_a2, s32 *, 4) = (s32) M2C_FIELD(var_a1, s32 *, 4);
-                                    M2C_FIELD(var_a2, s32 *, 8) = (s32) M2C_FIELD(var_a1, s32 *, 8);
-                                    M2C_FIELD(var_a2, s32 *, 0xC) = (s32) M2C_FIELD(var_a1, s32 *, 0xC);
-                                    var_a1 += 0x10;
-                                    var_a2 += 0x10;
-                                } while (var_a1 != sp58);
-                            }
-                            var_s4 = &D_8004F060;
-                            var_s1 = (arg2 << 6) + D_8004EF60;
-                            var_a0_7 = 0xE;
-                            var_v1_2 = var_s1 + 0x38;
-                            M2C_FIELD(var_a2, s8 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s8 *, 0));
-                            M2C_FIELD(var_a2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));
-                            M2C_FIELD(var_s2, u8 *, 0x28) = 0xFE;
-                            do {
-                                *(s32 *)var_v1_2 = 0;
-                                var_a0_7 -= 1;
-                                var_v1_2 -= 4;
-                            } while (var_a0_7 >= 0);
-                            M2C_FIELD(var_s1, s32 *, 0x3C) = 1;
-                            M2C_FIELD(&sp38, s8 *, 1) = 0x23;
-                            M2C_FIELD(&sp38, u8 *, 0) = 0xFF;
-                            M2C_FIELD(&sp38, s8 *, 2) = 1;
-                            M2C_FIELD(&sp38, s8 *, 3) = 3;
-                            var_a0_8 = 0;
-                            sp3C = (func_801154E0(0x600, var_a1, var_a2, var_s1) & 0xFF) | (0x600 << 5);
-                            M2C_FIELD(&sp38, u8 *, 0x26) = 0xFF;
-                            do {
-                                temp_v0_3 = &sp38 + var_a0_8;
-                                var_a0_8 += 1;
-                                M2C_FIELD(temp_v0_3, u8 *, 6) = (u8) *(u8 *)var_s4;
-                                var_s4 += 1;
-                            } while (var_a0_8 < 0x20);
-                            var_a0_9 = var_s1;
-                            if (arg2 != 0) {
-                                var_a0_10 = 0;
-                                if (arg2 > 0) {
-                                    do {
-                                        *(u8 *)var_s1 = 0;
-                                        var_a0_10 += 1;
-                                        var_s1 += 1;
-                                    } while (var_a0_10 < arg2);
-                                }
-                                var_a0_9 = var_s1;
-                            }
-                            var_v1_3 = &sp38;
-                            if ((s32) var_s1 & 3) {
-                                do {
-                                    M2C_FIELD(var_a0_9, u8 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s8 *, 0));
-                                    M2C_FIELD(var_a0_9, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s32 *, 4));
-                                    M2C_FIELD(var_a0_9, s32 *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s32 *, 8));
-                                    M2C_FIELD(var_a0_9, s32 *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s32 *, 0xC));
-                                    var_v1_3 += 0x10;
-                                    var_a0_9 += 0x10;
-                                } while (var_v1_3 != sp58);
-                            } else {
-                                do {
-                                    M2C_FIELD(var_a0_9, s32 *, 0) = (s32) M2C_FIELD(var_v1_3, s32 *, 0);
-                                    M2C_FIELD(var_a0_9, s32 *, 4) = (s32) M2C_FIELD(var_v1_3, s32 *, 4);
-                                    M2C_FIELD(var_a0_9, s32 *, 8) = (s32) M2C_FIELD(var_v1_3, s32 *, 8);
-                                    M2C_FIELD(var_a0_9, s32 *, 0xC) = (s32) M2C_FIELD(var_v1_3, s32 *, 0xC);
-                                    var_v1_3 += 0x10;
-                                    var_a0_9 += 0x10;
-                                } while (var_v1_3 != sp58);
-                            }
-                            M2C_FIELD(var_a0_9, u8 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s8 *, 0));
-                            M2C_FIELD(var_a0_9, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_v1_3, s32 *, 4));
-                            M2C_FIELD(var_s1, u8 *, 0x28) = 0xFE;
-                            *(D_80027700 + (arg2 * 4)) = 1;
-                            var_v0 = 0;
-                        }
-                        /* Duplicate return node #53. Try simplifying control flow for better match */
-                        return var_v0;
-                    }
-                    /* Duplicate return node #53. Try simplifying control flow for better match */
-                    return var_v0;
-                }
-                /* Duplicate return node #53. Try simplifying control flow for better match */
-                return var_v0;
-            }
-block_18:
-            return 0xB;
-        }
-        /* Duplicate return node #53. Try simplifying control flow for better match */
-        return var_v0;
+    if (ret != 0) {
+        return ret;
     }
-    return var_v0;
+    ret = func_80114D60(queue, channel, 0x400, probe);
+    if (ret == 2) {
+        ret = 4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (probe[31] == 0xFE) {
+        return 11;
+    }
+
+    i = 31;
+    bytes = &probe[31];
+    do {
+        *bytes = 0x80;
+        --i;
+        --bytes;
+    } while (i >= 0);
+
+    ret = func_80115120(queue, channel, 0x400, probe, 0);
+    if (ret == 2) {
+        ret = func_80115120(queue, channel, 0x400, probe, 0);
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    ret = func_80114D60(queue, channel, 0x400, probe);
+    if (ret == 2) {
+        ret = 4;
+    }
+    if (ret != 0) {
+        return ret;
+    }
+    if (probe[31] != 0x80) {
+        return 11;
+    }
+    if (D_80027700[channel] != 0) {
+        return 0;
+    }
+
+    i = 0;
+    loop_goto_1:
+    {
+        D_8004EF40[i] = 1;
+        D_8004F060[i] = 0;
+        i++;
+    }
+    if (i < 32)
+    {
+        goto loop_goto_1;
+    }
+
+    fill = D_8004EF40;
+    start = (u8 *)D_8004EE40[channel];
+    words = &D_8004EE40[channel][14];
+    i = 14;
+    do {
+        *words = 0;
+        --i;
+        --words;
+    } while (i >= 0);
+    D_8004EE40[channel][15] = 1;
+    packet.txsize = 0x23;
+    packet.dummy = 0xFF;
+    packet.rxsize = 1;
+    packet.command = 3;
+    packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
+    packet.dataCrc = 0xFF;
+    i = 0;
+    do {
+        packet.data[i] = *fill++;
+        i++;
+    } while (i < 32);
+    if (channel != 0) {
+        for (i = 0; i < channel; i++) {
+            *start++ = 0;
+        }
+    }
+    *(MotorPacket *)start = packet;
+    start[40] = 0xFE;
+
+    fill = D_8004F060;
+    stop = (u8 *)D_8004EF60[channel];
+    words = &D_8004EF60[channel][14];
+    i = 14;
+    do {
+        *words = 0;
+        --i;
+        --words;
+    } while (i >= 0);
+    D_8004EF60[channel][15] = 1;
+    packet.txsize = 0x23;
+    packet.dummy = 0xFF;
+    packet.rxsize = 1;
+    packet.command = 3;
+    packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
+    packet.dataCrc = 0xFF;
+    i = 0;
+    do {
+        packet.data[i] = *fill++;
+        i++;
+    } while (i < 32);
+    if (channel != 0) {
+        for (i = 0; i < channel; i++) {
+            *stop++ = 0;
+        }
+    }
+    *(MotorPacket *)stop = packet;
+    stop[40] = 0xFE;
+    D_80027700[channel] = 1;
+    return 0;
 }

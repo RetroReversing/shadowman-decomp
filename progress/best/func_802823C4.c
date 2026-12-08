@@ -1,78 +1,41 @@
-s32 func_80113AD0();
-s32 func_8023A0DC();
+u32 func_80113AD0(void);
+void func_8023A0DC(f32, f32, f32, void *, void *);
 f32 func_802759C4(f32);
-s32 func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
-s32 func_802A5EC4(f32 *, f32 *, s32 *, s32, s32, s32);
+s32 func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
+s32 func_802A5EC4(void *, void *, void *, s32, s32, s32);
+typedef struct { f32 x, y, z; } V823;
+typedef struct { u8 pad0[0x1C]; f32 height; u8 pad20[4]; V823 pos; u8 pad30[4]; f32 mtx[9]; } O823;
+typedef struct { u8 pad0[0x24]; V823 pos; } P823;
 extern s32 D_217B6C;
-extern void *D_8006A4FC;
-extern s32 D_80075568;
-extern void *D_8007AFF8;
-void func_802823C4(f32 arg0_in, f32 arg1, void *arg2)
-{
-  s32 *__base_D_80075568;
-  f32 sp20[3];
-  f32 sp30[3];
-  f32 sp40[3];
-  f32 sp50[3];
-  f32 temp_fv0f;
-  s32 temp_v1;
-  f32 temp;
-  volatile int pad;
-  sp40[0] = 0.0f;
-  sp40[2] = 0;
-  sp40[1] = (*((f32 *) (((s8 *) D_8006A4FC) + 0x1C))) - (*((f32 *) 0x214BCC));
-  func_8023A0DC(sp40[0], sp20, D_8006A4FC + 0x34);
-  sp20[0] += *((f32 *) (((s8 *) D_8006A4FC) + 0x24));
-  sp20[1] += (*((f32 *) (((s8 *) D_8006A4FC) + 0x28))) - arg1;
-  do
-  {
-    temp_fv0f = *((f32 *) 0x214BD0);
-  }
-  while (0);
-  sp30[0] = sp40[0];
-  sp30[1] = sp40[0];
-  sp30[2] = sp40[0];
-  temp = *((f32 *) (((s8 *) D_8006A4FC) + 0x2C));
-  sp20[2] += temp;
-  do
-  {
-    func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0);
-  }
-  while (0);
-  if (sp40[0] < arg0_in)
-  {
-    if (arg0_in < (*((f32 *) 0x214BD4)))
-    {
-      f32 temp_fv0f_a1;
-      do
-      {
-        temp_fv0f_a1 = (f32) ((func_80113AD0() % 60) + 1);
-      }
-      while (0);
-      do
-      {
-        temp_v1 = func_80113AD0() % 60;
-      }
-      while (0);
-      __base_D_80075568 = &D_80075568;
-      temp = *((f32 *) 0x214BD8);
-      temp_fv0f = temp_fv0f_a1 - temp;
-      sp50[0] = ((*((f32 *) (((s8 *) __base_D_80075568) + 0x24))) - (*((f32 *) (((s8 *) D_8006A4FC) + 0x24)))) + temp_fv0f;
-      sp50[1] = (((*((f32 *) (((s8 *) __base_D_80075568) + 0x28))) - (*((f32 *) (((s8 *) D_8006A4FC) + 0x28)))) - (*((f32 *) 0x214BDC))) + (((f32) (temp_v1 + 1)) - temp);
-      sp50[2] = ((*((f32 *) (((s8 *) __base_D_80075568) + 0x2C))) - (*((f32 *) (((s8 *) D_8006A4FC) + 0x2C)))) - temp_fv0f;
+extern O823 *D_8006A4FC;
+extern P823 D_80075568;
+extern u8 *D_8007AFF8;
+static inline s32 rnd823(s32 n) { return (s32)func_80113AD0() % n; }
+void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
+    V823 pos; V823 vel; V823 off; V823 dir; f32 zero; f32 rad;
+    *(s32 *)&off.x = 0;
+    off.y = D_8006A4FC->height - *(f32 *)0x214BCC;
+    off.z = 0.0f;
+    zero = off.x;
+    func_8023A0DC(arg0, zero, arg2, &pos, D_8006A4FC->mtx);
+    pos.x += D_8006A4FC->pos.x;
+    pos.y += D_8006A4FC->pos.y - arg1;
+    pos.z += D_8006A4FC->pos.z;
+    vel.x = zero; vel.y = zero; vel.z = zero;
+    rad = *(f32 *)0x214BD0;
+    func_802A1A98(&pos, &vel, &off, 0x14, rad, rad, 0);
+    if (zero < arg0 && arg0 < *(f32 *)0x214BD4) {
+        f32 a; s32 b; f32 half;
+        a = (f32)(rnd823(60) + 1);
+        b = rnd823(60);
+        half = *(f32 *)0x214BD8;
+        a -= half;
+        dir.x = (D_80075568.pos.x - D_8006A4FC->pos.x) + a;
+        { f32 bf; bf = (f32)(b + 1) - half; dir.y = (D_80075568.pos.y - D_8006A4FC->pos.y - *(f32 *)0x214BDC) + bf; }
+        dir.z = (D_80075568.pos.z - D_8006A4FC->pos.z) - a;
+    } else {
+        func_8023A0DC(arg0, 0.0f, arg2, &dir, D_8006A4FC->mtx);
     }
-    else
-    {
-      goto block_4;
-    }
-  }
-  else
-  {
-    block_4:
-    func_8023A0DC(arg0_in, NULL, arg2, sp50, D_8006A4FC + 0x34);
-
-  }
-  sp50[1] = func_802759C4(sp50[1]);
-  func_802A5EC4(sp20, sp50, &D_217B6C, 0, 1, (s32) (*((u8 *) (((s8 *) D_8007AFF8) + 0x40))));
+    dir.y = func_802759C4(dir.y);
+    func_802A5EC4(&pos, &dir, &D_217B6C, 0, 1, D_8007AFF8[0x40]);
 }
-

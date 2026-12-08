@@ -1,0 +1,80 @@
+typedef struct { f32 x, y, z; } Vec53F08;
+typedef struct { u8 p0[0xC]; s16 x, y, z; u16 h; } Info53F08;
+typedef struct { u8 p0[8]; s32 count; } Anim53F08;
+typedef struct { s32 frame; u8 p4[8]; s32 mode; Anim53F08 *anim; } Child53F08;
+typedef struct { s32 state; Vec53F08 pos; Vec53F08 a; Vec53F08 b; s32 down; s32 up; } State53F08;
+typedef struct { u8 p0[0x24]; Vec53F08 home; u8 p30[4]; u8 unk34[0x24]; Vec53F08 vel; Info53F08 *info; Child53F08 *child; State53F08 *state; u8 p70[0xA]; s16 unk7A; } Obj53F08;
+typedef struct { u8 p0[8]; Obj53F08 *obj; } Arg53F08;
+void func_80254840(Obj53F08 *, f32);
+void func_8023A0DC(f32, f32, f32, Vec53F08 *, void *);
+f32 func_802369D8(void *, Vec53F08 *);
+extern char D_8007558C[];
+
+void func_80253F08(Arg53F08 *arg0) {
+    Obj53F08 *obj = arg0->obj;
+    State53F08 *s = obj->state;
+    Child53F08 *c;
+
+    if (s->state >= 4 && s->state <= 6) {
+        func_80254840(obj, 40000.0f);
+    }
+    switch ((u32)s->state) {
+    case 0:
+        func_8023A0DC(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
+        s->pos.x += obj->vel.x;
+        s->pos.y += obj->vel.y;
+        s->pos.z += obj->vel.z;
+        s->a = obj->home;
+        s->b = obj->home;
+        s->a.y -= obj->info->h << 1;
+        s->down = (s->b.y - s->a.y) * *(f32 *)0x2033F4;
+        s->up = (s->b.y - s->a.y) * *(f32 *)0x2033F4;
+        s->state = 1;
+        break;
+    case 1:
+        if (obj->unk7A == 1) {
+            s->state = 2;
+        }
+        break;
+    case 2:
+        c = obj->child;
+        if (c != 0) {
+            if (c->frame == 0) {
+                c->mode = 2;
+            } else if (c->frame >= c->anim->count - 1) {
+                s->state = 3;
+            }
+        } else {
+            s->state = 3;
+        }
+        break;
+    case 3:
+        if (func_802369D8(D_8007558C, &s->pos) < *(f32 *)0x2033F8) {
+            s->state = 4;
+        }
+        break;
+    case 4:
+        obj->home.y -= s->down * D_80074BC0;
+        if (obj->home.y <= s->a.y) {
+            obj->home.y = s->a.y;
+            s->state = 5;
+        }
+        break;
+    case 5:
+        if (func_802369D8(D_8007558C, &s->pos) > *(f32 *)0x2033FC) {
+            s->state = 6;
+        }
+        break;
+    case 6:
+        if (func_802369D8(D_8007558C, &s->pos) > *(f32 *)0x203400) {
+            obj->home.y += s->up * D_80074BC0;
+            if (s->b.y <= obj->home.y) {
+                obj->home.y = s->b.y;
+                s->state = 3;
+            }
+        } else {
+            s->state = 4;
+        }
+        break;
+    }
+}

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,7 +21,7 @@ extern M2C_UNK D_8006A510;
 extern s32 D_8006A5B4;
 
 void func_802416BC(s32 arg0, s32 arg1) {
-    f32 temp_f0;
+    f32 temp_f0[4];
     volatile f64 force_frame;
     s32 var_s2;
     s32 var_s3;
@@ -37,8 +36,8 @@ for (;;)
 {
         if ((!(M2C_FIELD(var_s0, u8 *, -7) & 1) || (D_8006A5B4 & 4)) && (func_80241070(var_s2, &D_8006A510, M2C_FIELD(&D_8006A510, f32 *, 0x18)) != 0)) {
             do { temp_v1 = M2C_FIELD(D_80061A10, s32 *, 0x1C) + (M2C_FIELD(var_s0, u16 *, 0) * 0x10); } while (0);
-            temp_f0 = (M2C_FIELD(&D_8006A510, f32 *, 0) * M2C_FIELD(temp_v1, f32 *, 0)) + (M2C_FIELD(&D_8006A510, f32 *, 4) * M2C_FIELD(temp_v1, f32 *, 4)) + (M2C_FIELD(&D_8006A510, f32 *, 8) * M2C_FIELD(temp_v1, f32 *, 8)) + M2C_FIELD(temp_v1, f32 *, 0xC);
-            if ((temp_f0 < 0.0f) && (-temp_f0 < M2C_FIELD(&D_8006A510, f32 *, 0x18))) {
+            temp_f0[0] = (M2C_FIELD(&D_8006A510, f32 *, 0) * M2C_FIELD(temp_v1, f32 *, 0)) + (M2C_FIELD(&D_8006A510, f32 *, 4) * M2C_FIELD(temp_v1, f32 *, 4)) + (M2C_FIELD(&D_8006A510, f32 *, 8) * M2C_FIELD(temp_v1, f32 *, 8)) + M2C_FIELD(temp_v1, f32 *, 0xC);
+            if ((temp_f0[0] < 0.0f) && (-temp_f0[0] < M2C_FIELD(&D_8006A510, f32 *, 0x18))) {
                 M2C_FIELD(&D_8006A510, s32 *, 0x78) = 1;
                 M2C_FIELD(&D_8006A510, f32 *, 0x80) = (f32) M2C_FIELD(&D_8006A510, f32 *, 0);
                 M2C_FIELD(&D_8006A510, f32 *, 0x84) = (f32) M2C_FIELD(&D_8006A510, f32 *, 4);

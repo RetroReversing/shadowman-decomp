@@ -1,46 +1,53 @@
-s32 func_8011A160(s32, s32, s32, s32, s32);
-s16 func_8011A334();
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} Entry;
+s16 func_8011A160(void *, s32, s32, s32, void *);
+s16 func_8011A334(Entry *, void *, s32, s16 *, void *);
 extern s16 D_8002882E;
-extern s32 D_800288D4;
-extern s16 D_800506B0[];
-s32 func_8011A738(s32 arg0) {
-char *__repair_addr;
+extern Entry D_800288D4[];
+extern u16 D_800506B0[];
 
-int __repair_constant = -1;
+s32 func_8011A738(u8 *arg0) {
+    s16 index;
+    s16 i;
+    s16 *flag;
+    Entry *entry;
+    flag = &D_8002882E;
+    do { do { entry = D_800288D4; } while (0); } while (0);
 
- s16 sp18; s16 a,b; s32 *s0; s32 result; s32 i, offset; u16 *p; u16 x;
- s0=&D_800288D4;
- if(D_8002882E==0) {
-   D_8002882E=1;
-   a=0;
-   if((func_8011A160(arg0+0x18,6,0x10,0,arg0)<<16)>0) {
-__repair_addr = (char *)((u8 *)&D_800288D4+0xc);
-
-      *(s32 *)(__repair_addr)+=0x60;
-      do {
-        offset=(a<<16)>>15; b=a+1; a=b;
-        do { D_800506B0[offset/2]=*(u16 *)((u8 *)arg0+0x18+offset); } while (0);
-      } while(b<16);
-      if(*(s32 *)s0) do { /*__repair_update_run*/do { s0+=5; } while (0); } while(*s0!=0);
-      goto block11;
-   }
-   goto block12;
- }
- result=__repair_constant;
- if(func_8011A334(&D_800288D4,arg0+0x18,0x10,&sp18,arg0)==0x10) {
-   a=0;
-   s0=(s32 *)((u8 *)&D_800288D4+sp18*0x14);
-   do {
-      offset=(a<<16)>>15; p=(u16 *)((u8 *)D_800506B0+offset);
-      __repair_addr = (void *) (*(u16 *)((u8 *)arg0+0x18+offset)); x= (*p) + (u32) __repair_addr;
-      *(u16 *)((u8 *)arg0+0x18+offset)=x; *p=x;
-      b=a+1; a=b;
-   } while(b<16);
-block11:
-   result=1;
-   if(func_8011A334(s0,arg0+0xB8,0x100,&sp18)!=0x100) {
-block12: result=__repair_constant;
-   }
- }
- return result;
+    if (*flag == 0) {
+        *flag = 1;
+        if (func_8011A160(arg0 + 0x18, 6, 0x10, 0, arg0) <= 0) {
+            goto fail;
+        }
+        do { do { entry->unkC += 0x60; } while (0); } while (0);
+        for (i = 0; i < 16; i++) {
+            D_800506B0[i] = ((u16 *)(arg0 + 0x18))[i];
+        }
+        while (entry->unk0 != 0) {
+            do { entry++; } while (0);
+        }
+    } else {
+        if (func_8011A334(entry, arg0 + 0x18, 0x10, &index, arg0) != 0x10) {
+            return -1;
+        }
+        entry = &D_800288D4[index];
+        for (i = 0; i < 16; i++) {
+            u16 sum;
+            u16 temp;
+            temp = D_800506B0[i];
+            sum = ((u16 *)(arg0 + 0x18))[i] + temp;
+            D_800506B0[i] = ((u16 *)(arg0 + 0x18))[i] = sum;
+        }
+    }
+    if (func_8011A334(entry, arg0 + 0xB8, 0x100, &index, arg0) != 0x100)
+    {
+fail:
+    return -1;
+    }
+    return 1;
 }

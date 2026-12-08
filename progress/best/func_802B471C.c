@@ -23,7 +23,7 @@ void func_802B471C(void *arg0)
   s32 sp90;
   s32 __repair_phase_sp90;
   s32 __repair_phase_sp90_b1;
-  f32 spA0[3];
+  
   u8 frame_padding[0x18];
   f32 temp_f0;
   f32 temp_f7;
@@ -44,6 +44,7 @@ void func_802B471C(void *arg0)
     func_802A5D00(arg0 + 0x6C, sp44);
     if (__repair_phase_sp90 != 0)
     {
+    f32 spA0[3];
       f32 spB0[3];
       func_8025DD7C(sp10, 2, 6, -1);
       spA0[0] = (*((f32 *) (((char *) arg0) + 0x54))) - (2.0f * (*((f32 *) (((char *) arg0) + 0x6C))));

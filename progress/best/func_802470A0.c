@@ -1,71 +1,59 @@
-typedef struct { void *obj; s32 id; } Rec;
-
-s32 func_802393D4();
-void *func_8026A828();
-void func_8026B618();
-void func_8026B718();
-extern u8 D_203A10[];
-extern u8 D_2473F0[];
-extern u8 D_8002DBD0[];
-extern s32 D_80075510;
+typedef struct { u8 pad0[0x3C]; u16 flags; } Model;
+typedef struct { u8 pad0[0x18]; f32 v18, v1C, v20, v24, v28, v2C; u8 pad30[0x34]; Model *model; } Ent;
+typedef struct { u8 pad0[8]; Ent *ent; u8 padC[4]; void *func; s16 id; } Obj;
+typedef struct { Obj *obj; s32 id; s32 unk8; s32 unkC; } Rec;
+typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x14]; } Info;
+typedef struct { u8 pad0[0x2C]; u8 flags[4]; } S8007DB78;
+extern Rec D_8002DBD0[];
+extern const Info D_00203A10[];
+extern u8 D_002473F0[];
+extern void **D_80075510;
 extern u8 D_8007558C[];
-extern u8 D_8007DB78[];
+extern S8007DB78 D_8007DB78;
+Obj *func_8026A828();
+void func_802393D4(void *arg0, void **arg1);
+void func_8026B618(s32 arg0, s32 arg1);
+void func_8026B718(s32 a, s32 b);
 
 void func_802470A0(s32 arg0, s32 arg1) {
-    Rec *rec;
-    void *ent;
-    
-    f32 c;
-    f32 d;
-    f32 e;
-    void *temp;
+    Ent *ent;
 
-    (rec = (Rec *)(D_8002DBD0 + arg1 * 0x10))->obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
-    func_802393D4(rec->obj, D_80075510);
-    *(void **)((u8 *)rec->obj + 0x10) = D_2473F0;
-    *(s16 *)((u8 *)rec->obj + 0x14) = arg1;
-    rec->id = arg0;
-    ent = *(void **)((u8 *)rec->obj + 8);
-    *(u16 *)((u8 *)*(void **)((u8 *)ent + 0x64) + 0x3C) &= 0xFFFB;
-
+    D_8002DBD0[arg1].obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
+    func_802393D4(D_8002DBD0[arg1].obj, D_80075510);
+    D_8002DBD0[arg1].obj->func = D_002473F0;
+    D_8002DBD0[arg1].obj->id = arg1;
+    D_8002DBD0[arg1].id = arg0;
+    ent = D_8002DBD0[arg1].obj->ent;
+    ent->model->flags &= ~4;
     if (arg1 == 1) {
-u8 *p;
-
-        temp = (void *)(D_203A10);
-        p = temp; p = (void *)((char *)p + (s32)(arg0 * 0x2C));
-        do { c = *(f32 *)0x202C50;
-        *(f32 *)((u8 *)ent + 0x18) = c;
-        *(f32 *)((u8 *)ent + 0x24) = *(f32 *)(p + 0xC);
-        *(s32 *)((u8 *)ent + 0x1C) = 0;
-        *(s32 *)((u8 *)ent + 0x20) = 0;
-        *(f32 *)((u8 *)ent + 0x28) = -*(f32 *)(p + 0x10);
-        *(f32 *)((u8 *)ent + 0x2C) = -*(f32 *)(p + 0x14);
-        do { if (arg0 == 6) {
-            *(f32 *)((u8 *)ent + 0x28) = *(f32 *)0x202C54;
-        } } while (0);
+        ent->v18 = *(f32 *)0x202C50;
+        ent->v1C = 0;
+        ent->v20 = 0;
+        ent->v24 = D_00203A10[arg0].x;
+        ent->v28 = -D_00203A10[arg0].y;
+        ent->v2C = -D_00203A10[arg0].z;
+        if (arg0 == 6) {
+            ent->v28 = *(f32 *)0x202C54;
+        }
         if (arg0 == 0x14) {
-            *(f32 *)((u8 *)ent + 0x28) = *(f32 *)0x202C58;
+            ent->v28 = *(f32 *)0x202C58;
         }
         if (arg0 == 0x1D) {
-            *(f32 *)((u8 *)ent + 0x28) = *(f32 *)0x202C5C;
-        } } while (0);
+            ent->v28 = *(f32 *)0x202C5C;
+        }
     } else {
-u8 *p;
-
-        p = (void *)(D_203A10); do { p = (void *)((char *)p + (s32)(arg0 * 0x2C)); } while (0);
-        d = *(f32 *)0x202C60;
-        *(s32 *)((u8 *)ent + 0x18) = 0;
-        *(s32 *)((u8 *)ent + 0x20) = 0;
-        *(f32 *)((u8 *)ent + 0x1C) = d;
-        *(f32 *)((u8 *)ent + 0x24) = -*(f32 *)(p + 0xC);
-        *(f32 *)((u8 *)ent + 0x28) = *(f32 *)(p + 0x10);
-        *(f32 *)((u8 *)ent + 0x2C) = -*(f32 *)(p + 0x14);
+        f32 c = *(f32 *)0x202C60;
+        ent->v18 = 0;
+        ent->v20 = 0;
+        ent->v24 = -D_00203A10[arg0].x;
+        ent->v1C = c;
+        ent->v28 = D_00203A10[arg0].y;
+        ent->v2C = -D_00203A10[arg0].z;
         if (arg0 == 8) {
-            e = *(f32 *)0x202C64;
-            *(f32 *)((u8 *)ent + 0x18) = e;
+            ent->v18 = *(f32 *)0x202C64;
         }
     }
-    if (D_8007DB78[arg1 + 0x2C] & 1) {
+    if (D_8007DB78.flags[arg1] & 1) {
         func_8026B618(arg1, 0);
         func_8026B718(arg1, -1);
     }

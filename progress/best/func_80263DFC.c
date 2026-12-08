@@ -49,7 +49,6 @@ void func_80263DFC(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0f;
-    f32 temp_fv1;
     f32 temp_fv1_2;
     f32 temp_fv1f;
     f32 var_fv0f;
@@ -98,7 +97,7 @@ block_8:
     sp14 = 0;
     do
     {
-      temp_fv1 = (*(f32 *)((s8 *)&sp10 + 4));
+      var_fv0f = (*(f32 *)((s8 *)&sp10 + 4));
     }
     while (0);
     sp18 = *(f32 *)0x20DDD8;
@@ -109,8 +108,8 @@ block_8:
     while (0);
     __base_D_8002D390 = &D_8002D390;
     sp10 = 0;
-    sp30 = (temp_fv1 * (*(f32 *)((s8 *)__base_D_8002D390 + 4))) + (temp_ft0 * (*(f32 *)((s8 *)__base_D_8002D390 + 8)));
-    sp34 = M2C_BITWISE(f64, ((temp_fv1 * (*(f32 *)((s8 *)__base_D_8002D390 + 0x1C))) + (temp_ft0 * (*(f32 *)((s8 *)__base_D_8002D390 + 0x20)))));
+    sp30 = (var_fv0f * (*(f32 *)((s8 *)__base_D_8002D390 + 4))) + (temp_ft0 * (*(f32 *)((s8 *)__base_D_8002D390 + 8)));
+    sp34 = M2C_BITWISE(f64, ((var_fv0f * (*(f32 *)((s8 *)__base_D_8002D390 + 0x1C))) + (temp_ft0 * (*(f32 *)((s8 *)__base_D_8002D390 + 0x20)))));
     (*(__repair_vec3 *) ((s8 *) (arg0) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (hoist_D_80075568) + 0x24));
     do { (*(f32 *)((s8 *)arg0 + 0x10)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x10)) + (sp24 - (*(f32 *)((s8 *)hoist_D_80075568 + 4)))); } while (0);
     (*(f32 *)((s8 *)arg0 + 0xC)) = (f32) ((*(f32 *)((s8 *)arg0 + 0xC)) + sp30);

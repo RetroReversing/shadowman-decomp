@@ -1,5 +1,82 @@
-extern void func_8010B470(f32); extern void func_8010C170(void *,s16); extern s16 func_8010C8C8(s32 *,f32); extern s32 D_80036944; extern void *D_8006A4FC; extern s32 D_8007558C; extern s16 D_8007B0A2; extern f32 sqrt(f64);
-#define F(p,o) (*(f32 *)((u8 *)(p)+(o)))
-#define H(p,o) (*(s16 *)((u8 *)(p)+(o)))
-s32 func_8010C35C(void *arg0) { s16 id,cur,other; void *p; f32 dx,dz,dy,d2,inv,nx,nz,dot,lim,t,v,st[14]; if(H(arg0,0x2c)==-2){D_8007B0A2=func_8010C8C8(&D_8007558C,3192.0f);H(arg0,0x2c)=D_8007B0A2;} id=H(arg0,0x2c);if(id<0)goto __shared_return_0;func_8010C170(arg0,id);cur=H(arg0,0x2c);if(H(arg0,0x28)==cur)return 1;other=H(arg0,0x2a);p = (void *)((u8 *)&D_80036944); p = (void *)((char *)p + (s32)(other*0x34));dx=F(p,4)-F(D_8006A4FC,0x24);dy=F(p,8)-F(D_8006A4FC,0x28);dz=F(p,0xc)-F(D_8006A4FC,0x2c);if(dx*dx+dy*dy+dz*dz<*(f32 *)0x101f80){if(other==cur)return 1;H(arg0,0x28)=other;func_8010C170(arg0,cur);}dx=F(arg0,0x30)-F(D_8006A4FC,0x24);dz=F(arg0,0x38)-F(D_8006A4FC,0x2c);d2=dx*dx+dz*dz;if(d2!=0){inv=(f32)(*(f64 *)0x101f88/(f64)sqrt((f64)d2));nx=dx*inv;nz=dz*inv;dot=F(arg0,4)*nx+F(arg0,0xc)*nz;lim=*(f32 *)0x101f90;t=*(f32 *)0x101f94;v=2.0f*(*(f32 *)0x101f98-(dot+lim)*t);if(v>*(f32 *)0x101f98)v=*(f32 *)0x101f98;if(v<lim)v=lim;else if(v<t)v=t;F(arg0,0x20)=(dot+*(f32 *)0x101fa0)*(lim**(f32 *)0x101f9c);if(*(f32 *)0x101fa4<F(arg0,0x20))F(arg0,0x20)=*(f32 *)0x101fa4;t=F(arg0,0x10)*nx+F(arg0,0x18)*nz;if(t>*(f32 *)0x101fa8)func_8010B470(v);else if(t<*(f32 *)0x101fac)func_8010B470(-v);}__shared_return_0:
-    return 0;}
+typedef struct { f32 x, y, z; } V3_C35C;
+typedef struct {
+    s32 pad0; f32 m4; s32 pad8; f32 mC; f32 m10; s32 pad14; f32 m18; s32 pad1C; f32 m20; s32 pad24;
+    s16 m28; s16 m2A; s16 m2C; s16 pad2E; f32 m30; f32 m34; f32 m38;
+} R_C35C;
+extern void func_8010B470(f32);
+s32 func_8010C170(void *, s32);
+s16 func_8010C8C8(s32 *, f32);
+extern char *D_80036944;
+extern char *D_8006A4FC;
+extern s32 D_8007558C;
+extern s16 D_8007B0A2;
+f64 __builtin_sqrtf(f64);
+#define sqrt __builtin_sqrtf
+
+s32 func_8010C35C(R_C35C *r) {
+    if (r->m2C == -2) {
+        D_8007B0A2 = func_8010C8C8(&D_8007558C, 2000.0f);
+        r->m2C = D_8007B0A2;
+    }
+    if (r->m2C >= 0) {
+        func_8010C170(r, r->m2C);
+        if (r->m28 == r->m2C) {
+            return 1;
+        } else {
+            s16 other = r->m2A;
+            s16 cur = r->m2C;
+            char *p = D_80036944 + other * 0x34;
+            f32 dx = *(f32 *)(p + 4) - *(f32 *)(D_8006A4FC + 0x24);
+            f32 dy = *(f32 *)(p + 8) - *(f32 *)(D_8006A4FC + 0x28);
+            f32 dz = *(f32 *)(p + 0xC) - *(f32 *)(D_8006A4FC + 0x2C);
+            V3_C35C d;
+            f32 d2;
+
+            if (dx * dx + dy * dy + dz * dz < *(f32 *)0x101F80) {
+                if (other == cur) {
+                    return 1;
+                }
+                r->m28 = r->m2A;
+                func_8010C170(r, cur);
+            }
+            d.x = r->m30 - *(f32 *)(D_8006A4FC + 0x24);
+            d.y = 0.0f;
+            d.z = r->m38 - *(f32 *)(D_8006A4FC + 0x2C);
+            d2 = d.x * d.x + d.z * d.z;
+            if (d2 != 0.0f) {
+                V3_C35C n;
+                V3_C35C zero;
+                f32 inv, dot, v, t, lim, k;
+
+                inv = *(f64 *)0x101F88 / sqrt(d2);
+                n.x = d.x * inv;
+                n.y = 0.0f;
+                n.z = d.z * inv;
+                dot = r->m4 * n.x + r->mC * n.z;
+                v = 2.0f * (*(f32 *)0x101F98 - (dot + *(f32 *)0x101F90) * *(f32 *)0x101F94);
+                if (v > *(f32 *)0x101F98) {
+                    v = *(f32 *)0x101F98;
+                }
+                if (!(v < *(f32 *)0x101F90) && v < *(f32 *)0x101F94) {
+                    v = *(f32 *)0x101F94;
+                }
+                r->m20 = (dot + *(f32 *)0x101FA0) * (*(f32 *)0x101F90 * *(f32 *)0x101F9C);
+                if (r->m20 > *(f32 *)0x101FA4) {
+                    r->m20 = *(f32 *)0x101FA4;
+                }
+                r->m20 = *(f32 *)0x101FA4;
+                zero.x = 0.0f;
+                t = r->m10 * n.x + r->m18 * n.z;
+                zero.y = 0.0f;
+                zero.z = 0.0f;
+                if (t > *(f32 *)0x101FA8) {
+                    func_8010B470(v);
+                } else if (t < *(f32 *)0x101FAC) {
+                    func_8010B470(-v);
+                }
+            }
+            return 0;
+        }
+    }
+    return 0;
+}

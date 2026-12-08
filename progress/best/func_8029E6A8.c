@@ -17,8 +17,8 @@ inline static f32 inline_fn(int arg0)
 void func_8029E6A8(void *arg0)
 {
   s32 unksp50;
-  u8 frame_padding[0x10];
-  s32 sp41;
+  u8 frame_padding[0x18];
+  
   u8 sp40;
   f32 temp_f0;
   f32 temp_f0_2;
@@ -161,7 +161,7 @@ void func_8029E6A8(void *arg0)
     while ((((u32) var_v1_3) - 1) < (((u32) (&unksp50)) - 1));
     if (D_8002C1B0 != 0)
     {
-      func_8021E990(*((f32 *) (((char *) arg0) + 0)), *((f32 *) (((char *) arg0) + 4)), *((f32 *) (((char *) arg0) + 8)), temp_f9_4, temp_f9_4, inline_fn(0x215DAC), (s32) sp40, (s32) sp41, (s32) sp41, (s32) sp41, D_8002C1B0);
+      func_8021E990(*((f32 *) (((char *) arg0) + 0)), *((f32 *) (((char *) arg0) + 4)), *((f32 *) (((char *) arg0) + 8)), temp_f9_4, temp_f9_4, inline_fn(0x215DAC), (s32) sp40, (s32) var_t0, (s32) var_t0, (s32) var_t0, D_8002C1B0);
     }
   }
 }

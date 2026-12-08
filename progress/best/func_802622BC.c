@@ -1,31 +1,163 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct {
+    s32 unk00;
+    Vec3 pos;
+    s32 angleX, angleY, color;
+    s32 unk1C;
+    s32 unk20;
+    s16 id;
+} EffectInput;
+typedef struct {
+    u8 pad[0x70];
+    u16 id;
+} Effect;
+typedef struct {
+    u16 size;
+    u8 r, g, b, pad;
+} EffectColor;
+typedef f32 Matrix[4][3];
 
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-M2C_UNK func_802D0B28(s32, s16, M2C_UNK);           /* extern */
 extern s32 D_8005EA14;
-extern M2C_UNK jtbl_20DCC8;
+extern Vec3 D_80036974;
+extern u32 D_80074CF0;
+extern EffectColor D_80074E18[];
+extern const Vec3 D_20DCB8;
 
-s32 func_802622BC(void *arg0, u32 arg1) {
-    func_802D0B28(D_8005EA14, M2C_FIELD(arg0, s16 *, 0x24), 1);
-    if (arg1 >= 0xEU) {
+void func_802D0B28(s32, s16, s32);
+s8 *func_8011BA20(s8 *, s8, s32);
+f32 func_8022EC3C(f32);
+void func_80239C38(Vec3 *, Matrix);
+s32 func_8026E230(s32);
+Effect *func_8029EB04(Vec3 *, f32);
+Effect *func_8029D29C(Vec3 *);
+Effect *func_802A0AA8(Vec3 *, Vec3 *);
+Effect *func_8029F644(Vec3 *, f32, u8, u8, u8, s32);
+Effect *func_802A0548(Vec3 *);
+Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
+Effect *func_8029DEF4(Vec3 *, f32, s32);
+Effect *func_802A51A8(Vec3 *, Vec3 *);
+
+static inline void transform(Vec3 *out, const Vec3 *in, Matrix matrix)
+{
+    out->x = in->x * matrix[0][0] + in->y * matrix[0][1] + in->z * matrix[0][2];
+    out->y = in->x * matrix[1][0] + in->y * matrix[1][1] + in->z * matrix[1][2];
+    out->z = in->x * matrix[2][0] + in->y * matrix[2][1] + in->z * matrix[2][2];
+}
+
+static inline void scale(Vec3 *v, f32 amount)
+{
+    v->x *= amount;
+    v->y *= amount;
+    v->z *= amount;
+}
+
+s32 func_802622BC(EffectInput *input, u32 kind)
+{
+    Vec3 pos, angles;
+    Effect *effect;
+
+    func_802D0B28(D_8005EA14, input->id, 1);
+    pos.x = input->pos.x;
+    pos.y = input->pos.y;
+    pos.z = input->pos.z;
+    angles.x = input->angleX;
+    angles.y = input->angleY;
+    angles.z = 0;
+    switch (kind) {
+    case 0:
+        effect = func_8029EB04(&pos, 0.9f);
+        break;
+    case 1:
+        effect = func_8029EB04(&pos, 1.0f);
+        break;
+    case 2:
+        effect = func_8029EB04(&pos, 2.5f);
+        break;
+    case 3:
+        effect = func_8029D29C(&pos);
+        break;
+    case 4: {
+        Vec3 v;
+
+        v.x = v.z = 0.0f;
+        v.y = *(const f32 *)0x20DD00;
+        effect = func_802A0AA8(&pos, &v);
+        break;
+    }
+    case 5: {
+        u32 index = input->color % 10;
+
+        if (index >= D_80074CF0) {
+            effect = func_8029F644(&pos, 64.0f, 255, 255, 255, 0);
+        } else {
+            EffectColor *color = &D_80074E18[index];
+
+            effect = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0);
+        }
+        break;
+    }
+    case 6:
+        D_80036974 = pos;
+        return 1;
+    case 7:
+        effect = func_802A0548(&pos);
+        break;
+    case 8: {
+        Vec3 v;
+
+        func_8011BA20((s8 *)&v, 0, sizeof(v));
+        v.y = func_8022EC3C(*(const f32 *)0x20DD04) + *(const f32 *)0x20DD08;
+        effect = func_802A07D0(&pos, &v, 7.0f, 60.0f);
+        break;
+    }
+    case 9: {
+        Vec3 in = D_20DCB8;
+        Vec3 out;
+        Matrix matrix;
+
+        func_80239C38(&angles, matrix);
+        transform(&out, &in, matrix);
+        scale(&out, *(const f32 *)0x20DD0C);
+        effect = func_802A07D0(&pos, &out, 7.0f, 60.0f);
+        break;
+    }
+    case 10: {
+        Vec3 v;
+        Matrix matrix;
+
+        func_8011BA20((s8 *)&v, 0, sizeof(v));
+        func_80239C38(&angles, matrix);
+        {
+            f32 x = v.x, y = v.y, z = v.z;
+            v.x = x * matrix[0][0] + y * matrix[0][1] + z * matrix[0][2];
+            v.y = x * matrix[1][0] + y * matrix[1][1] + z * matrix[1][2];
+            v.z = x * matrix[2][0] + y * matrix[2][1] + z * matrix[2][2];
+        }
+        effect = func_802A07D0(&pos, &v, 16.0f, 5.0f);
+        break;
+    }
+    case 11:
+        if (func_8026E230(input->unk1C) != 0) {
+            return 1;
+        }
+        effect = func_8029DEF4(&pos, 100.0f, input->unk1C);
+        break;
+    case 13: {
+        Vec3 in = D_20DCB8;
+        Vec3 out;
+        Matrix matrix;
+
+        func_80239C38(&angles, matrix);
+        transform(&out, &in, matrix);
+        scale(&out, *(const f32 *)0x20DD10);
+        effect = func_802A51A8(&pos, &out);
+        break;
+    }
+    default:
         return 1;
     }
-    return *(s32 *)((arg1 * 4) + &jtbl_20DCC8);
+    if (effect != NULL) {
+        effect->id = input->id;
+    }
     return 1;
 }

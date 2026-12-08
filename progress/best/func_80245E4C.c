@@ -75,7 +75,7 @@ s32 __repair_phase___index_D_8002D4CC;
             temp = var_s1 * 0x50;
             __index_D_8002D4CC = temp;
             var_s0 = __index_D_8002D4CC + D_8006A9D8;
-            do { var_s2 = __index_D_8002D4CC + (D_8006A9D8 + 0xC); } while (0);
+            do { do { var_s2 = __index_D_8002D4CC + (D_8006A9D8 + 0xC); } while (0); } while (0);
             do {
                 do { func_80246168(&sp10, temp_v0);
                 func_8011BA20(var_s0, 0, 0x50); } while (0);
@@ -144,7 +144,7 @@ block_17:
                     }
                 }
                 var_s0 += 0x50;
-                do { var_s2 += 0x50; } while (0);
+                do { do { do { var_s2 += 0x50; } while (0); } while (0); } while (0);
                 var_s1 += 1;
             } while (var_s1 < D_8002D484);
         }

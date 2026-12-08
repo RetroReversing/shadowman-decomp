@@ -1,11 +1,11 @@
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 s32 func_8025DCDC(s32, s32, s32, s32);
-s32 func_8025DD7C(s32 *, s32, s32, s32);
-void *func_80296738(s32);
-s32 func_802968C0(s32, s32);
-s32 func_802A5D00(void *, s32 *);
-f32 func_802A65D0(void *, s32, s32);
+void func_8025DD7C(void *, s32, s32, s32);
+s32 func_80296738(s32);
+s32 func_802968C0(s32, f32);
+s32 func_802A5D00(void *, void *);
+f32 func_802A65D0(void *, f32, f32);
 extern void *D_8002C1B0;
 extern s32 D_8002C7A4;
 typedef struct 
@@ -108,19 +108,35 @@ typedef struct
   s8 mE;
   s8 mF;
 } Rec_func_802A9D24_temp_a0;
+typedef struct { f32 x, y, z; } TrailOrigin;
+
+typedef struct {
+  s16 x, y, z;
+  u16 flag;
+  s16 s, t;
+  u8 r, g, b, a;
+} TrailVertex;
+
+typedef struct {
+  u8 pad00[0x18];
+  f32 zeroX, height, zeroZ;
+  TrailOrigin origin;
+  f32 scale;
+  u8 transform[0x30];
+  s32 texture, zero68, zero6C;
+  u8 alpha;
+  u8 pad71[0xF];
+  s32 displayList;
+} TrailDraw;
+
 void func_802A9D24(void *arg0)
 {
-  char sp18[0x18];
-  f32 sp30[7];
-  s32 sp4C;
-  s32 sp7C[3];
-  s8 sp88;
-  void *sp98;
-  f32 spA8[3];
-  f32 spB8[3];
-  u8 spCF;
-  u8 spD7;
-  u8 spDF;
+  TrailDraw draw;
+  volatile f32 spA8[3];
+  volatile f32 spB8[3];
+  volatile u8 spCF;
+  volatile u8 spD7;
+  volatile u8 spDF;
   f32 temp_f0;
   f32 temp_f0_2;
   f32 temp_f0_3;
@@ -134,13 +150,13 @@ void func_802A9D24(void *arg0)
   f32 temp_f7_2;
   f32 temp_f7_3;
   f32 temp_f7_4;
-  f32 var_f3;
+  f32 var_f3, step;
   s32 temp_a3;
   s32 var_a0;
   s32 var_a0_3;
   s32 var_a0_4;
   s32 var_a1;
-  s32 var_a2;
+  u32 var_a2;
   s32 var_a3;
   s32 var_t2;
   s32 var_t3;
@@ -152,10 +168,9 @@ void func_802A9D24(void *arg0)
   s32 var_v1;
   u32 var_s1;
   u32 var_t0;
-  u32 var_t0_2;
   void *temp_a0;
   void *temp_t1;
-  void *temp_v0;
+  s32 temp_v0;
   void *temp_v0_2;
   void *temp_v0_3;
   void *temp_v1;
@@ -163,31 +178,29 @@ void func_802A9D24(void *arg0)
   void *temp_v1_3;
   void *temp_v1_4;
   void *temp_v1_5;
-  void *var_a0_2;
+  TrailVertex *var_a0_2;
   void *var_a2_2;
   float temp;
   int late_zero;
   s32 __repair_narrow_var_t8;
-  temp_v0 = func_80296738(D_8002C7A4);
-  sp98 = temp_v0;
-  if (temp_v0 != NULL)
+ do { temp_v0 = func_80296738(D_8002C7A4); } while (0);
+  draw.displayList = temp_v0;
+  if (temp_v0 != 0)
   {
     temp_v0_2 = func_8021E37C(0x258);
     if (temp_v0_2 != NULL)
     {
-      sp30[3] = ((Rec_func_802A9D24_arg0 *) arg0)->m54;
-      sp30[4] = ((Rec_func_802A9D24_arg0 *) arg0)->m58;
-      sp30[5] = ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
-      sp7C[0] = func_802968C0(0x16, 0);
+      draw.origin = *(TrailOrigin *)((u8 *)arg0 + 0x54);
       temp = 0.0f;
-      sp30[2] = temp;
-      sp30[0] = temp;
-      sp7C[2] = 0;
-      sp7C[1] = 0;
-      sp88 = 0xFF;
-      sp30[1] = ((Rec_func_802A9D24_arg0 *) arg0)->m88;
-      sp30[6] = func_802A65D0(arg0, 0x3F800000, 0x3F733333);
-      func_802A5D00(arg0 + 0x6C, &sp4C);
+      draw.texture = func_802968C0(0x16, temp);
+      draw.zeroZ = temp;
+      draw.zeroX = temp;
+      draw.zero6C = 0;
+      draw.zero68 = 0;
+      draw.alpha = 0xFF;
+      draw.height = ((Rec_func_802A9D24_arg0 *) arg0)->m88;
+      draw.scale = func_802A65D0(arg0, 1.0f, 0.95f);
+      func_802A5D00(arg0 + 0x6C, draw.transform);
       temp_f0 = (((Rec_func_802A9D24_arg0 *) arg0)->m30 / ((Rec_func_802A9D24_arg0 *) arg0)->m2C) * (*((f32 *) 0x216444));
       temp_f7 = *((f32 *) 0x216448);
       if (!(temp_f7 <= temp_f0))
@@ -201,9 +214,9 @@ void func_802A9D24(void *arg0)
       if (var_a0 != 0)
       {
         func_8025DCDC(var_a0, var_a0, var_a0, var_a0);
-        func_8025DD7C(sp18, 6, 0x46, -1);
+        func_8025DD7C(&draw, 6, 0x46, -1);
       }
-      temp_v0_3 = func_80296738(0xC);
+      temp_v0_3 = (void *)func_80296738(0xC);
       D_8002C1B0 = temp_v0_3;
       if (temp_v0_3 != NULL)
       {
@@ -228,43 +241,53 @@ void func_802A9D24(void *arg0)
               var_a1 = 0;
               do
               {
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m0 = (s16) ((s32) spA8[0]);
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m2 = (s16) ((s32) spA8[1]);
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m4 = (s16) ((s32) spA8[2]);
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m10 = (s16) ((s32) spB8[0]);
-                temp_v1 = var_a0_2 + 0x10;
-                ((Rec_func_802A9D24_temp_v1 *) temp_v1)->m2 = (s16) ((s32) spB8[1]);
-                ((Rec_func_802A9D24_temp_v1 *) temp_v1)->m4 = (s16) ((s32) spB8[2]);
-                temp_f0_2 = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0xC))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
-                spA8[0] = temp_f0_2;
-                temp_f0_3 = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0x10))) - ((Rec_func_802A9D24_arg0 *) arg0)->m58;
+                var_a0_2[0].x = (s16) ((s32) spA8[0]);
+                var_a0_2[0].y = (s16) ((s32) spA8[1]);
+                var_a0_2[0].z = (s16) ((s32) spA8[2]);
+                var_a0_2[1].x = (s16) ((s32) spB8[0]);
+                temp_v1 = var_a0_2 + 1;
+                ((TrailVertex *)temp_v1)->y = (s16) ((s32) spB8[1]);
+                ((TrailVertex *)temp_v1)->z = (s16) ((s32) spB8[2]);
+                temp_f0_2 = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0xC))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
+                do
+                {
+                  spA8[0] = temp_f0_2;
+                }
+                while (0);
+                temp_f0_3 = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0x10))) - ((Rec_func_802A9D24_arg0 *) arg0)->m58;
                 spA8[1] = temp_f0_3;
-                temp_f0_4 = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0x14))) - ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
+                temp_f0_4 = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0))))) + 0x14))) - ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
                 spA8[2] = temp_f0_4;
-                temp_f2 = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0xC))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
+                temp_f2 = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0xC))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
                 spB8[0] = temp_f2;
-                temp_f0_5 = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0x10))) - ((Rec_func_802A9D24_arg0 *) arg0)->m58;
+                temp_f0_5 = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0x10))) - ((Rec_func_802A9D24_arg0 *) arg0)->m58;
                 spB8[1] = temp_f0_5;
                 var_t0 += 1;
-                spB8[2] = (*((f32 *) (((char *) (var_a1 + (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0x14))) - ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m20 = (s16) ((s32) temp_f2);
-                temp_v1_2 = var_a0_2 + 0x20;
-                ((Rec_func_802A9D24_temp_v1_2 *) temp_v1_2)->m2 = (s16) ((s32) temp_f0_5);
+                spB8[2] = (*((f32 *) (((char *) (var_a1 + (char *)(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4))))) + 0x14))) - ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
+                var_a0_2[2].x = (s16) ((s32) temp_f2);
+                temp_v1_2 = var_a0_2 + 2;
+                ((TrailVertex *)temp_v1_2)->y = (s16) ((s32) spB8[1]);
                 var_s1 += 4;
-                ((Rec_func_802A9D24_temp_v1_2 *) temp_v1_2)->m4 = (s16) ((s32) spB8[2]);
+                ((TrailVertex *)temp_v1_2)->z = (s16) ((s32) spB8[2]);
                 var_a1 += 0xC;
-                ((Rec_func_802A9D24_var_a0_2 *) var_a0_2)->m30 = (s16) ((s32) temp_f0_2);
-                temp_v1_3 = var_a0_2 + 0x30;
-                ((Rec_func_802A9D24_temp_v1_3 *) temp_v1_3)->m2 = (s16) ((s32) temp_f0_3);
-                ((Rec_func_802A9D24_temp_v1_3 *) temp_v1_3)->m4 = (s16) ((s32) temp_f0_4);
-                var_a0_2 += 0x40;
+                var_a0_2[3].x = (s16) ((s32) spA8[0]);
+                temp_v1_3 = var_a0_2 + 3;
+                ((TrailVertex *)temp_v1_3)->y = (s16) ((s32) spA8[1]);
+                ((TrailVertex *)temp_v1_3)->z = (s16) ((s32) spA8[2]);
+                var_a0_2 += 4;
               }
               while (var_t0 < ((u32) temp_a3));
             }
             temp_f0_6 = (((Rec_func_802A9D24_arg0 *) arg0)->m30 / ((Rec_func_802A9D24_arg0 *) arg0)->m2C) * (*((f32 *) 0x21644C));
             var_f3 = 0.0f;
+            step = *(const f32 *)0x216454;
             temp_f7_2 = *((f32 *) 0x216450);
-            var_a0_3 = (u32) temp_f0_6;
+            if (!(temp_f7_2 <= temp_f0_6))
+              var_a0_3 = (s32)temp_f0_6;
+            else {
+              var_a0_3 = (s32)(temp_f0_6 - temp_f7_2);
+              var_a0_3 |= 0x80000000;
+            }
             temp_f0_7 = (((Rec_func_802A9D24_arg0 *) arg0)->m30 / ((Rec_func_802A9D24_arg0 *) arg0)->m2C) * (*((f32 *) 0x216458));
             temp_f7_3 = *((f32 *) 0x21645C);
             var_t4 = var_a0_3;
@@ -294,17 +317,16 @@ void func_802A9D24(void *arg0)
             var_a3 = var_a2;
             var_t9 = 0;
             var_t8 = 0;
-            var_t0_2 = 0;
+            var_a2 = 0;
             spDF = (u8) (var_a0_4 / temp_a3);
             spD7 = (u8) (((s32) (var_t3 & 0xFF)) / temp_a3);
             var_t7 = var_t3;
             spCF = (u8) (((s32) (var_t2 & 0xFF)) / temp_a3);
-            if (var_s1 != 0)
+            if (var_a2 < var_s1)
             {
               var_a2_2 = temp_v0_2;
-              do
-              {
-                if (var_t0_2 == 1)
+              loop_1: {
+                if (var_a2 == 1)
                 {
                   var_t9 = var_t3;
                   var_t8 = var_t4;
@@ -317,7 +339,7 @@ void func_802A9D24(void *arg0)
                 __repair_narrow_var_t8 = (s8) var_t8;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mD = __repair_narrow_var_t8;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mE = (s8) var_t9;
-                ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mF = (s8) var_a3;
+                ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mF = (s8) var_t2;
                 ((Rec_func_802A9D24_var_a2_2 *) var_a2_2)->mA = (s16) (((s32) (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35))) << 6);
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->m6 = 0;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->m8 = (s16) (((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m34 << 6);
@@ -326,8 +348,8 @@ void func_802A9D24(void *arg0)
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mE = (s8) var_t9;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mF = (s8) var_a3;
                 ((Rec_func_802A9D24_temp_v1_4 *) temp_v1_4)->mA = (s16) (((s32) (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35))) << 6);
-                var_f3 += *((f32 *) 0x216454);
-                if (var_t0_2 == (((Rec_func_802A9D24_temp_t1 *) temp_t1)->m0 - 2))
+                var_f3 += step;
+                if (var_a2 == (((Rec_func_802A9D24_temp_t1 *) temp_t1)->m0 - 2))
                 {
                   var_t7 = 0;
                   var_t6 = 0;
@@ -336,7 +358,7 @@ void func_802A9D24(void *arg0)
                 temp_v1_5 = var_a2_2 + 0x20;
                 temp_a0 = var_a2_2 + 0x30;
                 var_a2_2 += 0x40;
-                var_t0_2 += 4;
+                var_a2 += 4;
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->m6 = 0;
                 var_t4 -= spDF;
                 ((Rec_func_802A9D24_temp_v1_5 *) temp_v1_5)->m8 = (s16) (((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m34 << 6);
@@ -354,8 +376,7 @@ void func_802A9D24(void *arg0)
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mF = (s8) var_a3;
                 ((Rec_func_802A9D24_temp_a0 *) temp_a0)->mA = (s16) (((s32) (var_f3 * ((f32) ((Rec_func_802A9D24_D_8002C1B0 *) D_8002C1B0)->m35))) << 6);
                 var_t2 -= spCF;
-              }
-              while (var_t0_2 < var_s1);
+              } if (var_a2 < var_s1) { goto loop_1; }
             }
             func_80222D10(temp_v0_2, var_s1, 4, D_8002C1B0 + 0x30, arg0 + 0x54);
           }
@@ -364,4 +385,3 @@ void func_802A9D24(void *arg0)
     }
   }
 }
-

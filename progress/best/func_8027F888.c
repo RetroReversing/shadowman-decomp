@@ -62,10 +62,11 @@ void func_8027F888(void)
     f32 a = *((f32 *) (((char *) (*base)) + 0xc0));
     f32 c = *((f32 *) (((char *) (*base)) + 0xc4));
     f32 b = m.v4c.x;
-    *((f32 *) (((char *) (*base)) + 0xcc)) = c + b;
-    *((f32 *) (((char *) (*base)) + 0xd0)) = a + m.v50.x;
+    *((f32 *) (((char *) (*base)) + 0xcc)) = a + b;
+    *((f32 *) (((char *) (*base)) + 0xd0)) = c + m.v50.x;
     *((s16 *) (((char *) (*base)) + 0x90)) = 1;
   }
   *((s16 *) (((char *) (*base)) + 0xa0)) = (func_80113AD0() & 255) + 127;
 }
+
 

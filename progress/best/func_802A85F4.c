@@ -119,7 +119,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp58[3] = temp_f2_2;
     sp28[0] = (*((f32 *) (inline_fn(&D_8006A510) + 0x80))) - ((*((f32 *) (((char *) temp_s0_2) + 0))) * temp_f1_2);
     sp28[1] = (*((f32 *) (((char *) (&D_8006A510)) + 0x84))) - ((*((f32 *) (inline_fn(temp_s0_2) + 4))) * temp_f1_2);
-    temp_f21_2 = *((f32 *) 0x21637C);
+    do { temp_f21_2 = *((f32 *) 0x21637C);
     spA8 = temp_f1_2;
     temp = 0.0f;
     sp38[2] = temp;
@@ -134,7 +134,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     {
       func_802B6E54(arg0);
       *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
-    } } while (0);
+    } } while (0); } while (0);
   }
   *((s32 *) (((char *) arg0) + 0x30)) = 0;
 }

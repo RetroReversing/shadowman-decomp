@@ -32,7 +32,7 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   s32 temp_v1_2;
   s32 temp_v1_3;
   s32 var_v0;
-  s32 var_v0_2;
+  u16 var_v0_2;
   s32 var_v0_3;
   s32 var_v0_4;
   s32 var_v1;

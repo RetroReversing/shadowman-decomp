@@ -1,149 +1,150 @@
-s32 func_80109918(f32 *, s32, s16);
-s32 func_80109A1C(s32);
+typedef struct {
+    f32 pos[3];
+    u8 pad0C[0x40];
+    f32 strength;
+    u8 pad50[4];
+    f32 timer;
+    u8 pad58[0x1A];
+    u8 index;
+    s8 mode;
+} EmitterBF94;
+
+typedef struct {
+    u8 pad00[9];
+    u8 active;
+    u8 pad0A[0xA];
+    f32 step;
+    u8 pad18[0x30];
+    u8 activeByIndex[1];
+} EmitterStateBF94;
+
+typedef union {
+    s32 word;
+    u16 half[2];
+} SavedStateBF94;
+
+extern SavedStateBF94 D_8005EA0C;
+extern EmitterStateBF94 D_8007DB78;
+extern u8 D_80036AF0;
+extern void *D_80036B10[];
+extern s32 D_800752D0;
+
+void *func_80109918(EmitterBF94 *, s32, s16);
+void func_80109A1C(void *);
 s32 func_80113AD0(void);
 f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32, f32 *);
+f32 func_8022EC3C(f32);
 s32 func_80268E6C(s32, s32);
-s32 func_8029706C(u8, f32 *);
-s32 func_8029B14C(f32 *, f32 *, s32, s32, s32);
-s32 func_8029FB2C(f32 *,f32, f32, s32, s32, s32);
-extern u8 D_80036AF0;
-extern s32 D_80036B10[];
-extern s32 D_8005EA0C;
-extern s32 D_800752D0;
-extern u8 D_8007DB78[];
+void func_8029706C(s32, f32 *);
+void func_8029B14C(f32 *, f32 *, f32, f32, s32);
+void *func_8029FB2C(EmitterBF94 *, f32, f32, u8, u8, u8);
 
-void func_8029BF94(f32 *arg0) {
-    f32 sp18[3];
-    f32 sp28[3];
-    s32 var_a2;
-    s32 var_a3;
-    f32 *var_a0;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs0_3;
-    f32 temp_fs0_4;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    s32 *var_v1;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    u16 var_v0;
-    s8 temp_v1;
-    u32 var_s0;
-    s8 *temp;
-    f32 temp2;
+void func_8029BF94(EmitterBF94 *emitter) {
+    f32 velocity[3];
+    f32 pos[3];
+    EmitterStateBF94 *state;
+    void **sounds;
+    void *sound;
+    f32 input;
+    f32 limit;
+    f32 stopLimit;
+    f32 timer;
+    s32 mode;
+    u32 i;
+    u16 saved = D_8005EA0C.half[1];
 
-    var_v0 = *(u16 *)&D_8005EA0C;
-    *(s32 *)&D_8005EA0C = -1;
-    func_8029706C(*(u8 *)((s8 *)arg0 + 0x72), arg0);
-    temp_v1 = *(s8 *)((s8 *)arg0 + 0x73);
-    if (temp_v1 == 0) {
-        temp_fv0_2 = arg0[0x54 / 4] - ((S_func_8011393C_arg0*)D_8007DB78)->unk_14;
-        arg0[0x54 / 4] = temp_fv0_2;
-        if (temp_fv0_2 <= 0.0f) {
-            arg0[0x54 / 4] = 0.0f;
-        }
-        temp2 = arg0[0x54 / 4];
-        temp_fs0 = *(f32 *)0x215BE4;
-        if (temp2 <= temp_fs0) {
-            if ((func_80268E6C(5, -0x64) == -0x64) || (D_8007DB78[9] == 1)) {
-                D_80036AF0 = 1;
-                if (D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)] == 0) {
-                    D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)] = func_80109918(arg0, 0x7F, *(s16 *)0x216BDC);
-                }
-                arg0[0x54 / 4] = *(f32 *)0x215BE8;
-            } else {
-                D_80036AF0 = 0;
-                temp_a0_2 = D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)];
-                if (temp_a0_2 != 0) {
-                    func_80109A1C(temp_a0_2);
-                    D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)] = 0;
-                }
-                D_8007DB78[*(u8 *)((s8 *)arg0 + 0x72) + 0x48] = 0;
-                arg0[0x54 / 4] = temp_fs0;
+    D_8005EA0C.word = -1;
+    func_8029706C(emitter->index, emitter->pos);
+    mode = emitter->mode;
+    if (mode == 0)
+        goto modeZero;
+    if (mode == 1)
+        goto modeOne;
+    goto restore;
+
+modeZero:
+    state = &D_8007DB78;
+    emitter->timer -= state->step;
+    if (emitter->timer <= 0.0f)
+        emitter->timer = 0.0f;
+    timer = emitter->timer;
+    limit = *(f32 *)0x215BE4;
+    if (timer <= limit) {
+        if (func_80268E6C(5, -100) == -100 || state->active == 1) {
+            D_80036AF0 = 1;
+            sounds = D_80036B10;
+            if (sounds[emitter->index] == NULL) {
+                s32 soundId = *(s16 *)0x216BDC;
+                sounds[emitter->index] = func_80109918(emitter, 127, soundId);
             }
-        }
-        if (D_80036AF0 != 0) {
-            do {
-                var_s0 = 0;
-            } while (0);
-            if (D_800752D0 == 0) {
-                temp_fv0f_3 = arg0[0x4C / 4];
-                if (temp_fv0f_3 < *(f32 *)0x215BEC) {
-                    arg0[0x4C / 4] = temp_fv0f_3 + *(f32 *)0x215BF0;
-                    temp_fs0_2 = func_8022EC3C(*(f32 *)0x215BF4, arg0) + (arg0[0x4C / 4] * *(f32 *)0x215BF8);
-                    sp18[0] = func_8022EBE8(temp_fs0_2);
-                    sp18[1] = func_8022EBE8(temp_fs0_2);
-                    var_a0 = arg0;
-                    var_a2 = 0x3F7D70A4;
-                    var_a3 = 0x40A00000;
-                    sp18[2] = func_8022EBE8(temp_fs0_2);
-                    goto block_22;
-                }
-                temp_fs0_3 = *(f32 *)0x215BFC;
-                do {
-                    sp18[0] = func_8022EBE8(temp_fs0_3);
-                    sp18[1] = func_8022EBE8(temp_fs0_3);
-                    var_s0 += 1;
-                    sp18[2] = func_8022EBE8(temp_fs0_3);
-                    func_8029B14C(arg0, sp18, 0x3F666666, 0x41700000, 2);
-                } while (var_s0 < 3U);
-                if ((func_80113AD0() % 10) >= 8) {
-                    sp18[2] = 0.0f;
-                    sp18[0] = 0.0f;
-                    temp_fs0_4 = *(f32 *)0x215C08;
-                    sp18[1] = func_8022EC3C(*(f32 *)0x215C00, arg0) + *(f32 *)0x215C04;
-                    sp28[0] = arg0[0] + func_8022EBE8(temp_fs0_4);
-                    sp28[1] = arg0[1];
-                    var_a0 = sp28;
-                    var_a2 = 0x3F666666;
-                    var_a3 = 0x41700000;
-                    sp28[2] = arg0[2] + func_8022EBE8(temp_fs0_4);
-block_22:
-                    func_8029B14C(var_a0, sp18, var_a2, var_a3, 2);
-                }
-            }
-            func_8029FB2C(arg0,2.0f, arg0[0x4C / 4] * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
-            var_v1 = (s32 *)0x80060000;
+            emitter->timer = *(f32 *)0x215BE8;
         } else {
-block_32:
-            var_v1 = &D_8005EA0C;
+            D_80036AF0 = 0;
+            sounds = D_80036B10;
+            sound = sounds[emitter->index];
+            if (sound != NULL) {
+                func_80109A1C(sound);
+                sounds[emitter->index] = NULL;
+            }
+            state->activeByIndex[emitter->index] = 0;
+            emitter->timer = limit;
         }
-block_33:
-        var_v0 = var_v0 << 0x10;
-    } else {
-        var_v1 = (s32 *)0x80060000;
-        if (temp_v1 == 1) {
-            temp_fv0f = arg0[0x4C / 4];
-            if (temp_fv0f > 0.0f) {
-                arg0[0x4C / 4] = temp_fv0f - *(f32 *)0x215C10;
-            }
-            temp = (s8 *)D_8007DB78;
-            temp_fv0 = arg0[0x54 / 4] - *(f32 *)(temp + 0x14);
-            arg0[0x54 / 4] = temp_fv0;
-            if (temp_fv0 <= 0.0f) {
-                arg0[0x54 / 4] = 0.0f;
-            }
-            temp_a0 = D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)];
-            if (temp_a0 != 0) {
-                func_80109A1C(temp_a0);
-                D_80036B10[*(u8 *)((s8 *)arg0 + 0x72)] = 0;
-            }
-            temp_fv0f_2 = *(f32 *)0x215C14;
-            var_v1 = &D_8005EA0C;
-            if (arg0[0x54 / 4] <= temp_fv0f_2) {
-                D_8007DB78[*(u8 *)((s8 *)arg0 + 0x72) + 0x48] = 0;
-                arg0[0x54 / 4] = temp_fv0f_2;
-                *(s8 *)((s8 *)arg0 + 0x73) = 0;
-                goto block_32;
-            }
-            goto block_33;
-        } else {
-            goto block_33;}
     }
-    *var_v1 = var_v0 >> 0x10;
+    if (D_80036AF0 == 0)
+        goto restore;
+    if (D_800752D0 == 0) {
+        if (emitter->strength < *(f32 *)0x215BEC) {
+            emitter->strength += *(f32 *)0x215BF0;
+            input = func_8022EC3C(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;
+            velocity[0] = func_8022EBE8(input);
+            velocity[1] = func_8022EBE8(input);
+            velocity[2] = func_8022EBE8(input);
+            func_8029B14C(emitter->pos, velocity, 0.99f, 5.0f, 2);
+        } else {
+            input = *(f32 *)0x215BFC;
+            i = 0;
+            do {
+                velocity[0] = func_8022EBE8(input);
+                velocity[1] = func_8022EBE8(input);
+                velocity[2] = func_8022EBE8(input);
+                func_8029B14C(emitter->pos, velocity, 0.9f, 15.0f, 2);
+                i++;
+            } while (i < 3);
+            if (func_80113AD0() % 10 >= 8) {
+                velocity[0] = velocity[2] = 0.0f;
+                velocity[1] = func_8022EC3C(*(f32 *)0x215C00) + *(f32 *)0x215C04;
+                input = *(f32 *)0x215C08;
+                pos[0] = emitter->pos[0] + func_8022EBE8(input);
+                pos[1] = emitter->pos[1];
+                pos[2] = emitter->pos[2] + func_8022EBE8(input);
+                func_8029B14C(pos, velocity, 0.9f, 15.0f, 2);
+            }
+        }
+    }
+    func_8029FB2C(emitter, 2.0f, emitter->strength * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
+    goto restore;
+
+modeOne:
+    if (emitter->strength > 0.0f)
+        emitter->strength -= *(f32 *)0x215C10;
+    state = &D_8007DB78;
+    emitter->timer -= state->step;
+    if (emitter->timer <= 0.0f)
+        emitter->timer = 0.0f;
+    sounds = D_80036B10;
+    sound = sounds[emitter->index];
+    if (sound != NULL) {
+        func_80109A1C(sound);
+        sounds[emitter->index] = NULL;
+    }
+    timer = emitter->timer;
+    stopLimit = *(f32 *)0x215C14;
+    if (timer <= stopLimit) {
+        state->activeByIndex[emitter->index] = 0;
+        emitter->timer = stopLimit;
+        emitter->mode = 0;
+    }
+
+restore:
+    D_8005EA0C.word = (s16)saved;
 }

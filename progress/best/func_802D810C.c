@@ -55,7 +55,7 @@ inline static char *inline_fn2(void **arg0)
 void func_802D810C(void)
 {
   s32 sp18[4];
-  volatile long sp28;
+  long sp28;
   s32 *var_v1;
   s32 *var_a0;
   s32 *var_v0;

@@ -1,45 +1,38 @@
-extern int func_80113AD0(void);
-extern int func_8010B530(float, float, float);
-extern int func_8010D958(void);
-extern unsigned char *D_8007AFF8;
-extern unsigned char *D_8006A4FC;
+typedef struct { s32 pad0; f32 minR; f32 maxR; u8 mC; u8 lo; u8 hi; u8 padF; u16 a10; u16 a12; } E_D6F8;
+typedef struct { u8 pad0[0x5A]; s16 m5A; u8 pad5C[0x24]; f32 m80; u8 pad84[0x1A]; s16 m9E; } G_D6F8;
+s32 func_80113AD0(void);
+u8 func_8010B530(f32, f32, f32);
+extern G_D6F8 *D_8007AFF8;
+extern u8 *D_8006A4FC;
 
-#define ELEM(e) ( (*(float *)((e) + 4)) * (*(float *)((e) + 4)) <= *(float *)(D_8007AFF8 + 0x80) \
-    && *(float *)(D_8007AFF8 + 0x80) <= (*(float *)((e) + 8)) * (*(float *)((e) + 8)) \
-    && (float)((e)[0xD]) <= fs0 && fs0 <= (float)((e)[0xE]) \
-    && (func_8010B530(*(float *)(D_8006A4FC + 0x1C), (float)*(unsigned short *)((e) + 0x10), (float)*(unsigned short *)((e) + 0x12)) & 0xFF) )
+#define OK_D6F8(e) ((e)->minR * (e)->minR <= D_8007AFF8->m80 && D_8007AFF8->m80 <= (e)->maxR * (e)->maxR \
+    && (e)->lo <= t && t <= (e)->hi \
+    && func_8010B530(*(f32 *)(D_8006A4FC + 0x1C), (e)->a10, (e)->a12))
 
-int func_8010D6F8(unsigned char *arg0, unsigned char **arr, unsigned int n) {
-    float fs0;
-    unsigned int start;
-    unsigned int i;
-    unsigned char **p;
-    unsigned char *e;
+E_D6F8 *func_8010D6F8(u8 *arg0, E_D6F8 **arr, s32 n) {
+    f32 t;
+    u32 start;
+    u32 i;
+    E_D6F8 *e;
 
-    fs0 = (float)*(short *)(D_8007AFF8 + 0x5A) * *(float *)0x102040 / (float)*(short *)(D_8007AFF8 + 0x9E);
-    do { do { do { do { start = (unsigned int)func_80113AD0() % n; } while (0); } while (0); } while (0); } while (0);
-    if (start < n) {
-        for (i = start, p = arr + start; i < n; i++, p++) {
-            e = *p;
-            if (arg0[1] == 0 && e[0xC] == 0) {
-                continue;
-            }
-            if (ELEM(e)) {
-                return func_8010D958();
+    t = (f32)D_8007AFF8->m5A * *(f32 *)0x102040 / (f32)D_8007AFF8->m9E;
+    start = (u32)func_80113AD0() % (u32)n;
+    for (i = start; i < n; i++) {
+        if (arg0[1] != 0 || arr[i]->mC != 0) {
+            e = arr[i];
+            if (OK_D6F8(e)) {
+                return arr[i];
             }
         }
     }
-    if (start != 0) {
-        p = arr + start;
-        do {
-            e = *(p - 1);
-            p--;
-            if (arg0[1] != 0 || e[0xC] != 0) {
-                if (ELEM(e)) {
-                    return func_8010D958();
-                }
+    for (i = start; i != 0;) {
+        i--;
+        if (arg0[1] != 0 || arr[i]->mC != 0) {
+            e = arr[i];
+            if (OK_D6F8(e)) {
+                return arr[i];
             }
-        } while (p != arr);
+        }
     }
-    return 0;
+    return NULL;
 }

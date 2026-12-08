@@ -1,39 +1,32 @@
 extern void func_80109318(s32, void *, s32);
 extern f32 func_80113BE0(f32);
-extern s32 D_8002DC50;
-extern f32 D_8002DC54;
+typedef struct { s32 a; f32 b; } S8002DC50_A454;
+extern S8002DC50_A454 D_8002DC50;
 extern s32 D_80052768;
+typedef struct { s32 init; f32 x; f32 y; f32 z; s32 dir; } State8024A454;
+typedef struct { u8 pad0[0x18]; f32 x; f32 y; f32 z; u8 pos[0x48]; State8024A454 *state; u8 pad70[0xA]; s16 phase; } Obj8024A454;
 void func_8024A454(u8 *arg0) {
-    u8 *s1 = *(u8 **)(arg0 + 8);
-    u8 *s0 = *(u8 **)(s1 + 0x6C);
+    Obj8024A454 *obj = *(Obj8024A454 **)(arg0 + 8);
+    State8024A454 *st = obj->state;
     s32 d = 450;
-    f32 r;
-    f32 f;
-    s16 v;
-    s32 m;
-    if (*(s32 *)s0 == 0) {
-        *(f32 *)(s0 + 4) = *(f32 *)(s1 + 0x18);
-        *(f32 *)(s0 + 8) = *(f32 *)(s1 + 0x1C);
-        *(f32 *)(s0 + 0xC) = *(f32 *)(s1 + 0x20);
-        *(s32 *)s0 = 1;
+    f32 y;
+    if (st->init == 0) {
+        st->x = obj->x;
+        st->y = obj->y;
+        st->z = obj->z;
+        st->init = 1;
     }
-    v = *(s16 *)(s1 + 0x7A);
-    if (v == 0) {
-        m = D_80052768 % d;
-        r = func_80113BE0((f32)m / (f32)d * *(f32 *)0x202E10);
-        f = D_8002DC54;
+    if (obj->phase == 0) {
+        y = st->y + func_80113BE0((f32)(s32)((u32)D_80052768 % (u32)d) / (f32)d * *(f32 *)0x202E10) * D_8002DC50.b;
     } else {
-        m = (D_80052768 + v) % d;
-        r = func_80113BE0((f32)m / (f32)d * *(f32 *)0x202E14);
-        f = (f32)v;
+        y = st->y + func_80113BE0((f32)(s32)((u32)(D_80052768 + obj->phase) % (u32)d) / (f32)d * *(f32 *)0x202E14) * (f32)obj->phase;
     }
-    f = *(f32 *)(s0 + 8) + r * f;
-    if (*(f32 *)(s1 + 0x1C) < f) {
-        if (*(s32 *)(s0 + 0x10) == -1) func_80109318(0x18E, s1 + 0x24, 0);
-        *(s32 *)(s0 + 0x10) = 1;
+    if (obj->y < y) {
+        if (st->dir == -1) func_80109318(0x18E, obj->pos, 0);
+        st->dir = 1;
     } else {
-        if (*(s32 *)(s0 + 0x10) == 1) func_80109318(0x18E, s1 + 0x24, 0);
-        *(s32 *)(s0 + 0x10) = -1;
+        if (st->dir == 1) func_80109318(0x18E, obj->pos, 0);
+        st->dir = -1;
     }
-    *(f32 *)(s1 + 0x1C) = f;
+    obj->y = y;
 }

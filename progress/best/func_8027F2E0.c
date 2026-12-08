@@ -1,216 +1,171 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec;
+typedef struct {
+    u8 pad0[0x39], request;
+    u8 pad3A[0x56];
+    u16 phase, direction;
+    u8 pad94[0xC];
+    s16 timer;
+    u8 padA2[0x26];
+    Vec target;
+} Actor;
+typedef struct {
+    u8 pad0[0x18];
+    f32 pitch, yaw;
+    u8 pad20[4];
+    Vec pos;
+} Camera;
 
-f32 func_80236880();           /* extern */
-f32 func_802368F0(void *, f32 *);                   /* extern */
-s32 func_80270090(s32);                     /* extern */
-f32 func_802701A4(f32, f32, u16, s32, s32, f32, f32, f32); /* extern */
-s32 func_80270E0C(f32, s32);                /* extern */
-s32 func_80271F88(s32, s32);            /* extern */
-s32 func_80271FAC(s32, s32, s32);       /* extern */
-s32 func_8027F9B0();                            /* extern */
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern Actor *D_8007AFF8;
+extern Camera *D_8006A4FC;
+extern f64 fabs(f64);
 
-void func_8027F2E0(s32 arg0, s32 arg1, s32 arg2) {
-    f32 sp20[3];
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 var_f12;
-    f32 var_f12_2;
-    f32 var_f20;
-    f32 var_f20_2;
-    f32 var_f20_3;
-    f64 temp_f2;
-    f64 temp_f2_2;
-    f64 temp_f2_3;
-    s16 var_v0;
-    s32 var_condition_bit;
-    u16 temp_a0;
-    u16 temp_v0;
-    u16 temp_v0_2;
-    u16 temp_v1;
-    void *var_v1;
-    void *join_arg;
+f32 func_80236880(Vec *, Vec *);
+f32 func_802368F0(Vec *, Vec *);
+void func_80270090(u8);
+f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+void func_80270E0C(f32);
+void func_80271F88(s32, s32);
+s32 func_80271FAC(s32, s32, s32);
+void func_8027F9B0(void);
 
-    temp_a0 = (*(u16 *)((s8 *)D_8007AFF8 + 0x90));
-    if (temp_a0 == 1) {
-        if (func_802701A4((*(f32 *)((s8 *)D_8007AFF8 + 0xC8)), (*(f32 *)((s8 *)D_8007AFF8 + 0xCC)), temp_a0, (*(s32 *)((s8 *)D_8007AFF8 + 0xD0)), (*(s32 *)((s8 *)D_8006A4FC + 0x24)), (*(f32 *)((s8 *)D_8006A4FC + 0x28)), (*(f32 *)((s8 *)D_8006A4FC + 0x2C)), *(f32 *)0x2148DC) != *(f32 *)0x2148E0) {
+#define CF(addr) (*(f32 *)(addr))
+#define CD(addr) (*(f64 *)(addr))
+#define ACT D_8007AFF8
+#define CAM D_8006A4FC
+
+void func_8027F2E0(s32 left, s32 center, s32 right) {
+    Vec target;
+    f32 yaw, pitch, delta, step;
+    f64 magnitude;
+    u16 direction;
+
+    if (ACT->phase == 1) {
+        if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, CF(0x2148DC)) != CF(0x2148E0)) {
             func_80270090(3);
             return;
         }
-        temp_v0 = (*(u16 *)((s8 *)D_8007AFF8 + 0xA0)) - 1;
-        (*(u16 *)((s8 *)D_8007AFF8 + 0xA0)) = temp_v0;
-        if ((temp_v0 << 0x10) <= 0) {
-            (*(u16 *)((s8 *)D_8007AFF8 + 0x90)) = 2U;
-            goto block_8;
+        if (--ACT->timer <= 0) {
+            ACT->phase = 2;
+            goto reset;
         }
-        goto block_9;
-    }
-    if (temp_a0 == 2) {
-        temp_v0_2 = (*(u16 *)((s8 *)D_8007AFF8 + 0xA0)) - 1;
-        (*(u16 *)((s8 *)D_8007AFF8 + 0xA0)) = temp_v0_2;
-        if ((temp_v0_2 << 0x10) <= 0) {
+    } else if (ACT->phase == 2) {
+        if (--ACT->timer <= 0) {
             func_80271F88(4, 0x96);
-            (*(f32 *)((s8 *)D_8006A4FC + 0x18)) = 0.0f;
+            CAM->pitch = 0.0f;
             func_80270090(0x14);
-block_8:
+reset:
             func_8027F9B0();
         }
     }
-block_9:
-    if ((*(u8 *)((s8 *)D_8007AFF8 + 0x39)) != 0) {
+
+    if (ACT->request)
         func_80270090(3);
-    }
-    temp_v1 = (*(u16 *)((s8 *)D_8007AFF8 + 0x92));
-    if (temp_v1 == 2) {
-        sp20[0] = (*(f32 *)((s8 *)D_8007AFF8 + 0xC8));
-        sp20[1] = (*(f32 *)((s8 *)D_8007AFF8 + 0xCC));
-        sp20[2] = (*(s32 *)((s8 *)D_8007AFF8 + 0xD0));
-        var_f20_3 = func_80236880(D_8006A4FC + 0x24, sp20, D_8007AFF8);
-        temp_f6_2 = func_802368F0(D_8006A4FC + 0x24, sp20);
-        if (var_f20_3 < 0.0f) {
-            var_f20_3 += *(f32 *)0x2148E4;
-        }
-        if (*(f32 *)0x2148E8 < var_f20_3) {
+    direction = ACT->direction;
 
+    if (direction == 2) {
+        target.x = ACT->target.x;
+        target.y = ACT->target.y;
+        target.z = ACT->target.z;
+        yaw = func_80236880(&CAM->pos, &target);
+        pitch = func_802368F0(&CAM->pos, &target);
+        if (yaw < 0.0f)
+            yaw += CF(0x2148E4);
+        if (CF(0x2148E8) < yaw)
+            yaw -= CF(0x2148E8);
+        delta = CAM->yaw - yaw;
+        CAM->pitch = pitch;
+        magnitude = fabs((f64)delta);
+        if (CD(0x2148F0) < magnitude) {
+            if (CD(0x214900) < CD(0x2148F8) - magnitude) {
+                if (delta < 0.0f)
+                    goto turnLeft;
+                func_80271FAC(right, -1, 50);
+                ACT->direction = 3;
+                return;
+            }
+        } else if (CD(0x214908) < magnitude) {
+            if (delta < 0.0f) {
+                func_80271FAC(right, -1, 50);
+                ACT->direction = 3;
+                return;
+            }
+            goto turnLeft;
         }
-        (*(f32 *)((s8 *)D_8006A4FC + 0x18)) = temp_f6_2;
-        temp_f2_3 = fabs((f64) 0.0);
-        if (*(f64 *)0x2148F0 < temp_f2_3) {
-            if (*(f64 *)0x214900 < (*(f64 *)0x2148F8 - temp_f2_3)) {
-                if (!(0.0 < 0.0f)) {
-                    var_v0 = 3;
-                    func_80271FAC(arg2, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    join_arg = var_v1;
-                } else {
-                    goto block_57;
-                }
-                goto block_58;
+    } else if (direction == 1) {
+        step = CF(0x214910);
+        if (ACT->phase == 1)
+            step = CF(0x214914);
+        func_80270E0C(step);
+        target.x = ACT->target.x;
+        target.y = ACT->target.y;
+        target.z = ACT->target.z;
+        yaw = func_80236880(&CAM->pos, &target);
+        pitch = func_802368F0(&CAM->pos, &target);
+        if (yaw < 0.0f)
+            yaw += CF(0x214918);
+        if (CF(0x21491C) < yaw)
+            yaw -= CF(0x21491C);
+        delta = CAM->yaw - yaw;
+        CAM->pitch = pitch;
+        magnitude = fabs((f64)delta);
+        if (CD(0x214920) < magnitude) {
+            if (CD(0x214928) - magnitude < CD(0x214930)) {
+                func_80271FAC(center, -1, 50);
+                ACT->direction = 2;
+                return;
             }
-        } else if (*(f64 *)0x214908 < temp_f2_3) {
-            if (0.0 < 0.0f) {
-                func_80271FAC(arg2, -1, 0x32);
-                var_v1 = D_8007AFF8;
-                var_v0 = 3;
-            } else {
-block_56:
-block_57:
-                func_80271FAC(arg0, -1, 0x32);
-                var_v1 = D_8007AFF8;
-                join_arg = var_v1;
-                var_v0 = 1;
+            if (0.0f <= delta) {
+                func_80271FAC(right, -1, 50);
+                ACT->direction = 3;
+                return;
             }
-block_58:
-            (*(s16 *)((s8 *)join_arg + 0x92)) = var_v0;
+        } else {
+            if (magnitude < CD(0x214938)) {
+                func_80271FAC(center, -1, 50);
+                ACT->direction = 2;
+                return;
+            }
+            if (delta < 0.0f) {
+                func_80271FAC(right, -1, 50);
+                ACT->direction = 3;
+                return;
+            }
         }
-    } else {
-        if (temp_v1 == 1) {
-            var_f12 = *(f32 *)0x214910;
-            if ((*(u16 *)((s8 *)D_8007AFF8 + 0x90)) == 1) {
-                var_f12 = *(f32 *)0x214914;
+    } else if (direction == 3) {
+        step = CF(0x214940);
+        if (ACT->phase == 1)
+            step = CF(0x214944);
+        func_80270E0C(step);
+        target.x = ACT->target.x;
+        target.y = ACT->target.y;
+        target.z = ACT->target.z;
+        yaw = func_80236880(&CAM->pos, &target);
+        CAM->pitch = func_802368F0(&CAM->pos, &target);
+        if (yaw < 0.0f)
+            yaw += CF(0x214948);
+        if (CF(0x21494C) < yaw)
+            yaw -= CF(0x21494C);
+        delta = CAM->yaw - yaw;
+        magnitude = fabs((f64)delta);
+        if (CD(0x214950) < magnitude) {
+            if (CD(0x214958) - magnitude < CD(0x214960)) {
+                func_80271FAC(center, -1, 50);
+                ACT->direction = 2;
+                return;
             }
-            func_80270E0C(var_f12, 1);
-            sp20[0] = (*(f32 *)((s8 *)D_8007AFF8 + 0xC8));
-            sp20[1] = (*(f32 *)((s8 *)D_8007AFF8 + 0xCC));
-            sp20[2] = (*(s32 *)((s8 *)D_8007AFF8 + 0xD0));
-            var_f20 = func_80236880(D_8006A4FC + 0x24, sp20);
-            temp_f6 = func_802368F0(D_8006A4FC + 0x24, sp20);
-            if (var_f20 < 0.0f) {
-                var_f20 += *(f32 *)0x214918;
+            if (delta < 0.0f)
+                goto turnLeft;
+        } else {
+            if (magnitude < CD(0x214968)) {
+                func_80271FAC(center, -1, 50);
+                ACT->direction = 2;
+                return;
             }
-            if (*(f32 *)0x21491C < var_f20) {
-
-            }
-            (*(f32 *)((s8 *)D_8006A4FC + 0x18)) = temp_f6;
-            temp_f2 = fabs((f64) 0.0);
-            if (*(f64 *)0x214920 < temp_f2) {
-                if ((*(f64 *)0x214928 - temp_f2) < *(f64 *)0x214930) {
-                    func_80271FAC(arg1, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    join_arg = var_v1;
-                    join_arg = var_v1;
-                    join_arg = var_v1;
-                    join_arg = var_v1;
-                    join_arg = var_v1;
-                    join_arg = var_v1;
-                    var_v0 = 2;
-                    goto block_58;
-                }
-                if (0.0 >= 0.0f) {
-                    func_80271FAC(arg2, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    var_v0 = 3;
-                    goto block_58;
-                }
-            } else {
-                if (temp_f2 < *(f64 *)0x214938) {
-                    func_80271FAC(arg1, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    var_v0 = 2;
-                    goto block_58;
-                }
-                if (0.0 < 0.0f) {
-                    func_80271FAC(arg2, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    var_v0 = 3;
-                    goto block_58;
-                }
-            }
-        } else if (temp_v1 == 3) {
-            var_f12_2 = *(f32 *)0x214940;
-            if ((*(u16 *)((s8 *)D_8007AFF8 + 0x90)) == 1) {
-                var_f12_2 = *(f32 *)0x214944;
-            }
-            func_80270E0C(var_f12_2, 1);
-            sp20[0] = (*(f32 *)((s8 *)D_8007AFF8 + 0xC8));
-            sp20[1] = (*(f32 *)((s8 *)D_8007AFF8 + 0xCC));
-            sp20[2] = (*(s32 *)((s8 *)D_8007AFF8 + 0xD0));
-            var_f20_2 = func_80236880(D_8006A4FC + 0x24, sp20);
-            (*(f32 *)((s8 *)D_8006A4FC + 0x18)) = func_802368F0(D_8006A4FC + 0x24, sp20);
-            if (var_f20_2 < 0.0f) {
-                var_f20_2 += *(f32 *)0x214948;
-            }
-            if (*(f32 *)0x21494C < var_f20_2) {
-
-            }
-            temp_f2_2 = fabs((f64) 0.0);
-            if (*(f64 *)0x214950 < temp_f2_2) {
-                if ((*(f64 *)0x214958 - temp_f2_2) < *(f64 *)0x214960) {
-                    var_v0 = 2;
-                    func_80271FAC(arg1, -1, 0x32);
-                    var_v1 = D_8007AFF8;
-                    goto block_58;
-                }
-                var_condition_bit = 0.0 < 0.0f;
-                goto block_55;
-            }
-            if (temp_f2_2 < *(f64 *)0x214968) {
-                func_80271FAC(arg1, -1, 0x32);
-                var_v1 = D_8007AFF8;
-                var_v0 = 2;
-                goto block_58;
-            }
-            var_condition_bit = 0.0 >= 0.0f;
-block_55:
-            if (var_condition_bit) {
-                goto block_56;
+            if (0.0f <= delta) {
+turnLeft:
+                func_80271FAC(left, -1, 50);
+                ACT->direction = 1;
+                return;
             }
         }
     }

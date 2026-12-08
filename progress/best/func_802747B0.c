@@ -17,10 +17,10 @@ void func_802747B0(s32 arg0, s32 arg1)
     return;
   }
   *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x54)) = 0xA;
-  if (((func_8026F480(2, *((s32 *) (((char *) ((((*((u8 *) (((char *) (*__base_D_8007AFF8)) + 0x40))) * 0x6C) + D_212078) - 0x10)) + 0x10))) & 0xFF) != 1) && (!((*((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44))) & 0x400)))
+  if (((func_8026F480(2, ((struct { char pad[0x10]; s32 value; char rest[0x58]; } *)D_212078)[(*(u8 *)((char *)*__base_D_8007AFF8 + 0x40))].value) & 0xFF) != 1) && (!((*((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44))) & 0x400)))
   {
     var_v1 = 0;
-    if (((u32) (arg1 & 0xFF)) >= 2U)
+    if ((u8)arg1 > 1)
     {
       temp = (arg1 & 0xFF) * 0x64;
       var_v1 = ((func_80113AD0() % ((s32) (temp - 1))) & 0xFFFF) / 100;

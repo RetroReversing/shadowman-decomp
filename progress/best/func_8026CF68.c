@@ -78,7 +78,7 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
       temp_a0_2 = *((s16 *) (((s8 *) temp_a0) + 2));
       temp_fs1f = (f32) temp_a0_2;
       *((s8 *) (((s8 *) temp_v1) + 4)) = 0x14;
-      temp_fv0_2 = (((func_80113BE0(temp_fa0, temp_a0_2) * temp_fs3f) + temp_fs3f) * ((f32) (*((f32 *) 0x20E504)))) + ((f32) (*((f32 *) 0x20E504)));
+      temp_fv0_2 = (((func_80113BE0(temp_fa0) * temp_fs3f) + temp_fs3f) * ((f32) (*((f32 *) 0x20E504)))) + ((f32) (*((f32 *) 0x20E504)));
       if (temp_fs2f <= temp_fv0_2)
       {
         key = (s32) (temp_fv0_2 - temp_fs2f);

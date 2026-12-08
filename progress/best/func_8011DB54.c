@@ -57,7 +57,7 @@ u32 func_8011DB54(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     u32 var_a3;
     u32 var_t0;
     u32 var_t2;
-    u32 var_t2_2;
+    u16 var_t2_2;
     u32 var_t3;
     u32 var_t6;
     u32 var_t7;

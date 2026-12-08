@@ -39,11 +39,12 @@ void func_80233B0C(s32 arg0)
     var_a2 = (*((char **) (((char *) D_80061A10) + 0x14))) + ((*((u16 *) temp_t2)) * 0x12);
     if (temp_a0 != 0)
     {
+      char *entries = *((char **) (((char *) D_80061A10) + 0x20));
       key = temp_a0;
       do
       {
         var_a1 = 0;
-        var_a0 = (*((char **) (((char *) D_80061A10) + 0x20))) + ((*((u16 *) (var_a2 + 6))) * 6);
+        var_a0 = entries + ((*((u16 *) (var_a2 + 6))) * 6);
         if ((*((u8 *) var_a2)) != 0)
         {
           __repair_entry_var_a2 = var_a2;
@@ -77,7 +78,7 @@ void func_80233B0C(s32 arg0)
     *((u16 *) (temp_t2 + 4)) = var_t1;
     *((u16 *) (temp_t2 + 6)) = (u16) ((var_t0_1 - var_t1) + 1);
     *((s16 *) (temp_t2 + 8)) = var_t4;
-    if (var_t1 < D_8005EA00)
+    if ((var_t1 + 1) <= D_8005EA00)
     {
       D_8005EA00 = var_t1;
     }

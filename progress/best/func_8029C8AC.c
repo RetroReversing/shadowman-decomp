@@ -18,9 +18,9 @@ void func_8029C8AC(void *arg0) {
     char sp10[0x18];
     f32 sp28[7];
     s32 sp44[4];
-    f32 sp68[3];
+    
     void *sp74;
-    s32 sp78[2];
+    
     u8 sp80;
     s32 sp90;
     f32 spA0[3];
@@ -63,6 +63,8 @@ void func_8029C8AC(void *arg0) {
         temp_v0_2 = func_80296738(*(s32 *)(__base_D_8002C63C + *(s32 *)((u8 *)arg0 + 0x6C) * 0x10 + 8));
         D_8002C1B0 = temp_v0_2;
         if (temp_v0_2 != 0) {
+      f32 sp68[3];
+      s32 sp78[2];
             *(F32x3 *)&sp28[3] = *(F32x3 *)&fp[0];
             sp74 = temp_v0;
             sp78[1] = 0;
@@ -101,8 +103,8 @@ void func_8029C8AC(void *arg0) {
                 loop_1: {
                     temp_v0_2 = sp80;
                     var_a0_2 += 1;
-                    var_v1_2[0] = temp_v0_2;
                     var_v1_2[3] = temp_v0_2;
+                    var_v1_2[0] = temp_v0_2;
                     var_v1_2[2] = temp_v0_2;
                     var_v1_2[1] = temp_v0_2;
                 } do { var_v1_2 += 8; if (var_a0_2 < temp_a1) { goto loop_1; } } while (0);

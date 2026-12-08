@@ -3,6 +3,7 @@ extern s16 *D_800619D4;
 extern f32 *D_800619D8;
 
 s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void *p8005EA2C;
     f32 *var_a0;
     f32 *var_a0_2;
     f32 *var_t1;
@@ -18,10 +19,13 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *var_a1, *var_a1_2;
 
     var_t1 = D_800619D8;
-    temp_v0 = (u8 *)D_8005EA2C + 0x3C;
+    p8005EA2C = D_8005EA2C;
+    temp_v0 = (u8 *)p8005EA2C + 0x3C;
     var_v1 = *(s16 **)((u8 *)arg0 + 0x18) + ((arg1 & 0xFFFF) * 3);
-    temp_fs1 = *(f32 *)((u8 *)D_8005EA2C + 0x104);
-    temp_fs0f = *(f32 *)((u8 *)D_8005EA2C + 0x3C);
+    p8005EA2C = D_8005EA2C;
+    temp_fs1 = *(f32 *)((u8 *)p8005EA2C + 0x104);
+    p8005EA2C = D_8005EA2C;
+    temp_fs0f = *(f32 *)((u8 *)p8005EA2C + 0x3C);
     temp_fs0 = *(f32 *)((u8 *)temp_v0 + 4);
     temp_ft5f = *(f32 *)((u8 *)temp_v0 + 8);
     temp_ft5 = *(f32 *)((u8 *)temp_v0 + 0x24);
@@ -70,17 +74,18 @@ s32 func_802249B0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 *(f32 *)((u8 *)var_a0 - 4) = temp_ft0f;
                 *(f32 *)var_a0 = (f32) var_v0_2;
                 *(f32 *)((u8 *)var_a0 - 8) = temp_fv1_2;
-                if (temp_ft0f >= temp_ft2) {
-                    var_ft0f = temp_ft2 / temp_ft0f;
-                } else {
+                if (temp_ft0f < temp_ft2) {
                     var_ft0f = 0.0f;
+                } else {
+                    var_ft0f = temp_ft2 / temp_ft0f;
                 }
                 var_a3 += 1;
                 var_a1 += 6;
                 var_v1 += 6;
                 var_a0 += 0x10;
                 var_t1 += 0x10;
-                *var_t2 = (s16) (s32) ((temp_fv1f * *(f32 *)((u8 *)D_8005EA2C + 0xCC) * var_ft0f) + *(f32 *)((u8 *)D_8005EA2C + 0xE0));
+                p8005EA2C = D_8005EA2C;
+                *var_t2 = (s16) (s32) ((temp_fv1f * *(f32 *)((u8 *)p8005EA2C + 0xCC) * var_ft0f) + *(f32 *)((u8 *)p8005EA2C + 0xE0));
                 *(s16 *)((u8 *)var_t0 - 2) = (s16) (s32) ((temp_fv1_2 * *(f32 *)((u8 *)D_8005EA2C + 0xD4) * var_ft0f) + *(f32 *)((u8 *)D_8005EA2C + 0xE4));
                 *(s16 *)var_t0 = (s16) (s32) var_ft0f;
                 var_t0 += 6;

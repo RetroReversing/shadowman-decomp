@@ -1,126 +1,81 @@
-s32 func_80240418(void *, f32 *, f32, s32);
-s32 func_80270238(s32, s32 *);
-s32 func_8029224C();
-extern s32 D_80036944;
-extern s32 D_8006A510;
-s16 func_802761B0(void *arg0, f32 arg1)
-{
-  s32 sp10;
-  s32 sp18;
-  s32 sp268;
-  f32 sp270[3];
-  s32 *temp_s4;
-  s32 *var_s0;
-  f32 temp_fs0;
-  f32 temp_fv0;
-  f32 temp_fv1;
-  f32 temp_fv1_2;
-  f32 temp_fv1f;
-  s32 temp_v0;
-  s16 var_a0;
-  s16 var_v0;
-  s32 temp_a0;
-  s32 var_s0_2;
-  u32 var_s1;
-  u32 var_v0_2;
-  void *temp_v1;
-  void *var_v1;
-  if (D_80036944 != 0)
-  {
-    var_s0 = &sp18;
-    temp_v0 = func_8029224C();
-    do
-    {
-      var_v0 = temp_v0;
-    }
-    while (0);
-    temp_s4 = var_s0;
-    if (temp_v0 != 0)
-    {
-      var_v1 = (D_80036944 + ((temp_v0 * 0x34) - 0x34)) + 0xC;
-      loop_3:
-      temp_fv1f = ((*((f32 *) (((char *) arg0) + 4))) - (*((f32 *) (((char *) var_v1) + (-4))))) + (*((f32 *) 0x214294));
+typedef struct { f32 x, y, z; } Vec761;
+typedef struct { s32 unk0; Vec761 pos; u8 pad10[0x24]; } Rec761;
+typedef struct { f32 key; s16 val; } Item761;
+typedef struct { char pad[0x78]; s32 unk78; } State761;
+extern Rec761 *D_80036944;
+extern State761 D_8006A510;
+s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
+void func_80270238(u32, Item761 *);
+s32 func_8029224C(void);
 
-      do
-      {
-        var_v0 -= 1;
-      }
-      while (0);
-      if ((((*((f32 *) 0x214298)) < temp_fv1f) && (temp_fv1f < (*((f32 *) 0x21429C)))) && ((temp_fv1 = (*((f32 *) (((char *) arg0) + 0))) - (*((f32 *) (((char *) var_v1) + (-8)))), temp_fv0 = (*((f32 *) (((char *) arg0) + 8))) - (*((f32 *) (((char *) var_v1) + 0))), temp_fv1_2 = ((temp_fv1 * temp_fv1) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0), temp_fv1_2 < (arg1 * arg1))))
-      {
-        var_v0_2 = var_s0 - temp_s4;
-        if (((u32) (&sp268)) >= ((u32) var_s0))
-        {
-          *((f32 *) (((char *) var_s0) + 0)) = temp_fv1_2;
-          do
-          {
-            *((s16 *) (((char *) var_s0) + 4)) = var_v0;
-          }
-          while (0);
-          var_s0 += 2;
-          goto block_8;
+s32 func_802761B0(Vec761 *arg0, f32 arg1) {
+    Item761 items[76];
+    Vec761 target;
+    Item761 *p;
+    Item761 *first;
+    Item761 *last;
+    Rec761 *rec;
+    s32 n;
+    s32 i;
+    u16 count;
+    f32 dx, dy, dz, dist;
+
+    if (D_80036944 != 0) {
+        arg1 *= arg1;
+        p = &items[1];
+        n = func_8029224C();
+        i = n;
+        rec = &D_80036944[n - 1];
+        first = p;
+        last = &items[75];
+        if (i != 0) {
+            f32 k1 = *(f32 *)0x214294;
+            f32 k2 = *(f32 *)0x214298;
+            f32 k3 = *(f32 *)0x21429C;
+            do {
+                f32 temp;
+                i--;
+                dy = arg0->y;
+                dy -= (rec->pos.y);
+                dy += k1;
+                if (dy > k2 && dy < k3) {
+                    do { dy *= dy;
+                    dx = arg0->x - rec->pos.x;
+                    dx *= dx;
+                    dz = arg0->z - rec->pos.z;
+                    dz *= dz; } while (0);
+                    dist = dx + dy + dz;
+                    if (dist < arg1) {
+                        if (p > last) break;
+                        p->key = dist;
+                        p->val = i;
+                        p++;
+                    }
+                }
+                rec--;
+            } while (i != 0);
         }
-      }
-      else
-      {
-        block_8:
-        var_v1 -= 0x34;
-
-        if (var_v0 == 0)
-        {
-          goto block_9;
+        count = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
+        if (count != 0) {
+            func_80270238(count - 1, items);
+            {
+                f32 k4 = *(f32 *)0x2142A0;
+                p = first;
+                do {
+                    rec = &D_80036944[p->val];
+                    target.x = rec->pos.x;
+                    target.y = rec->pos.y + k4;
+                    target.z = rec->pos.z;
+                    func_80240418(arg0, &target, 10.0f, 3);
+                    count--;
+                    if (D_8006A510.unk78 == 0) {
+                        if (p->val > n) return -1;
+                        return p->val;
+                    }
+                    p++;
+                } while (count != 0);
+            }
         }
-        goto loop_3;
-      }
     }
-    else
-    {
-      block_9:
-      var_v0_2 = var_s0 - temp_s4;
-
-    }
-    var_s1 = var_v0_2 >> 3;
-    temp_a0 = var_s1 & 0xFFFF;
-    if (temp_a0 != 0)
-    {
-      do
-      {
-        func_80270238(temp_a0 - 1, &sp10);
-      }
-      while (0);
-      temp_fs0 = *((f32 *) 0x2142A0);
-      var_s0_2 = ((s32) temp_s4) | 4;
-      for (;;)
-      {
-        temp_v1 = D_80036944 + ((*((s32 *) var_s0_2)) * 0x34);
-        sp270[0] = *((f32 *) (((char *) temp_v1) + 4));
-        sp270[1] = (*((f32 *) (((char *) temp_v1) + 8))) + temp_fs0;
-        sp270[2] = *((f32 *) (((char *) temp_v1) + 0xC));
-        func_80240418(arg0, sp270, 10.0f, 3);
-        var_s1 -= 1;
-        if ((*((s32 *) (((char *) (&D_8006A510)) + 0x78))) == 0)
-        {
-          var_v0 = *((s16 *) var_s0_2);
-          if (temp_v0 < var_v0)
-          {
-            return -1;
-          }
-          return var_v0;
-        }
-        var_s0_2 += 8;
-        if (!(var_s1 & 0xFFFF))
-        {
- do { goto block_16; } while (0);
-        }
-        continue;
-        break;
-      }
-
-    }
-    goto block_16;
-  }
-  block_16:
-  var_v0 = -1;
-
-  return var_v0;
+    return -1;
 }

@@ -20,42 +20,60 @@ s32 func_8023EE74();
 s32 func_8023EF3C();
 s32 func_8023F364(f32 *, f32 *, f32 *, f32);    /* extern */
 s32 func_8023F678(f32 *, f32 *, f32);           /* extern */
-extern char D_2025F0[];
+typedef struct { s32 indices[3]; } ChannelOrder;
+extern ChannelOrder D_2025F0;
 extern char D_8002D444[];
 extern s32 D_8006A504;
 extern f32 D_80074BC0;
 
-#define sp10 (*(f32 *)(sp + 0x10))
-#define sp40 (*(s32 *)(sp + 0x40))
-#define sp44 (*(s32 *)(sp + 0x44))
-#define sp48 (*(s32 *)(sp + 0x48))
-#define sp50 (*(f32 *)(sp + 0x50))
-#define sp54 (*(f32 *)(sp + 0x54))
-#define sp58 (*(f32 *)(sp + 0x58))
-#define sp5C (*(f32 *)(sp + 0x5C))
-#define sp60 (*(s32 *)(sp + 0x60))
-#define sp64 (*(s32 *)(sp + 0x64))
-#define sp68 (*(void * *)(sp + 0x68))
-#define sp6C (*(s32 *)(sp + 0x6C))
-#define sp70 (*(s16 *)(sp + 0x70))
-#define sp72 (*(s16 *)(sp + 0x72))
-#define sp78 (*(f32 *)(sp + 0x78))
-#define sp9C (*(f32 *)(sp + 0x9C))
-#define spA0 (*(f32 *)(sp + 0xA0))
-#define spA4 (*(f32 *)(sp + 0xA4))
-#define spA8 (*(f32 *)(sp + 0xA8))
-#define spAC (*(f32 *)(sp + 0xAC))
-#define spB0 (*(f32 *)(sp + 0xB0))
-#define spB4 (*(f32 *)(sp + 0xB4))
-#define spB8 (*(f32 *)(sp + 0xB8))
-#define spBC (*(f32 *)(sp + 0xBC))
-#define spC0 (*(f32 *)(sp + 0xC0))
-#define spC4 (*(f32 *)(sp + 0xC4))
-#define spC8 (*(f32 *)(sp + 0xC8))
-#define spD8 (*(s32 *)(sp + 0xD8))
+typedef struct {
+    f32 matrixA[12];
+    ChannelOrder order;
+    u32 pad4C;
+    f32 quat[4];
+    s32 rotationFrom;
+    s32 rotationTo;
+    void *positionFrom;
+    s32 positionTo;
+    s16 keyStart;
+    s16 keyEnd;
+    u32 pad74;
+    f32 matrixB[9];
+    f32 position[3];
+    f32 quatA[4];
+    f32 quatB[4];
+    f32 quatResult[4];
+    s32 duration;
+} AnimScratch;
+
+#define sp10 (scratch.matrixA[0])
+#define sp50 (scratch.quat[0])
+#define sp54 (scratch.quat[1])
+#define sp58 (scratch.quat[2])
+#define sp5C (scratch.quat[3])
+#define sp60 (scratch.rotationFrom)
+#define sp64 (scratch.rotationTo)
+#define sp68 (scratch.positionFrom)
+#define sp6C (scratch.positionTo)
+#define sp70 (scratch.keyStart)
+#define sp72 (scratch.keyEnd)
+#define sp78 (scratch.matrixB[0])
+#define sp9C (scratch.position[0])
+#define spA0 (scratch.position[1])
+#define spA4 (scratch.position[2])
+#define spA8 (scratch.quatA[0])
+#define spAC (scratch.quatA[1])
+#define spB0 (scratch.quatA[2])
+#define spB4 (scratch.quatA[3])
+#define spB8 (scratch.quatB[0])
+#define spBC (scratch.quatB[1])
+#define spC0 (scratch.quatB[2])
+#define spC4 (scratch.quatB[3])
+#define spC8 (scratch.quatResult[0])
+#define spD8 (scratch.duration)
 void func_8023D030(s32 arg0, void *arg1, f32 *arg2, void *arg3, f32 *arg4, void *arg5) {
   f32 lit_0p0;
-    u8 sp[272];
+    AnimScratch scratch;
     char *var_s0;
     f32 temp_fs0;
     f32 temp_fv0f;
@@ -144,15 +162,14 @@ s32 __repair_phase_temp_v0_10;
     var_s5 = 0;
     var_s7 = 0;
     var_s2 = NULL;
-    /*__repair_loop_weight*/do {do {do { var_s1 = 0; } while (0);} while (0);} while (0);
+    /*__repair_loop_weight*/__repair_rows_: {do {do { var_s1 = 0; } while (0);} while (0);}
+if (0) goto __repair_rows_;
     spD8 = 0;
-    sp40 = M2C_FIELD(D_2025F0, s32 *, 0);
-    sp44 = M2C_FIELD(D_2025F0, s32 *, 4);
-    sp48 = M2C_FIELD(D_2025F0, s32 *, 8);
+    scratch.order = D_2025F0;
 for (;;)
 {
     if (*(arg0 + D_8002D444) != 0) {
-        var_v0 = M2C_FIELD((sp + (var_s1 * 4)), s32 *, 0x40) * 2;
+        var_v0 = scratch.order.indices[var_s1] * 2;
     } else {
         var_v0 = var_s1 * 2;
     }
@@ -392,7 +409,7 @@ block_72:
             if (sp68 != 0) {
                 sp6C = temp_a0_3;
             } else {
-                sp68 = temp_a0_3;
+                sp68 = (void *)temp_a0_3;
             }
         } else if (var_s5 == M2C_FIELD(var_s2, s16 *, 0)) {
             var_a0_4 = arg0 + 1;

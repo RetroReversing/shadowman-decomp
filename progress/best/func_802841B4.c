@@ -1,5 +1,5 @@
 void func_8023E724(s32, s32, s32 *, s32 *, f32, f32, s32);
-void func_80267F78(s32, s32, s32, s32);
+void func_80267F78(f32, s32, s32, s32);
 void func_80298994(s32 *, s32 *);
 extern s32 D_212078;
 extern s32 D_80033A00;
@@ -21,8 +21,7 @@ void func_802841B4(void)
   temp = (u8 *) (&D_212078);
   temp_v1 = (u8 *) ((D_8007AFF8[0x40] * 0x6C) + temp);
   temp_fa0 = (f32) (temp_v1[0x24] * 0x64);
-  temp_fv0f = ((*((f32 *) (temp_v1 + 0x34))) * temp_fa0) * (*((f32 *) 0x214D90));
+  temp_fv0f = (temp_fa0 * (*((f32 *) (temp_v1 + 0x34)))) * (*((f32 *) 0x214D90));
   D_8007AFF8[0x41] = (unsigned short) ((u8) (D_8007AFF8[0x41] + (((s32) temp_fv0f) / 100)));
-  func_80267F78(((s32) temp_fv0f) >> 0x1F, D_8006A4FC + 0x24, 4, -1);
+  func_80267F78(temp_fa0, D_8006A4FC + 0x24, 4, -1);
 }
-

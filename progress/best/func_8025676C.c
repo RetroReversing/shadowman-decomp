@@ -1,127 +1,351 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct PuzzleModel PuzzleModel;
+typedef struct PuzzleObject PuzzleObject;
+typedef struct PuzzleState PuzzleState;
 
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_80237428();
-s32 *func_80237470();
-extern s32 D_8002D2B4;
-extern char D_80052770[];
-extern void *D_8005E9F0;
-extern s32 D_80069738;
-extern s32 D_800698A0;
-extern s32 jtbl_2036B0;
+typedef struct {
+    f32 x, y, z;
+} PuzzleVec;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x70, 0x74, 0x78, 0x7c], gap at: 0x68. */
-typedef struct { int value; } __repair_field_0;
-s32 *func_8025676C(void *arg0) {
-int __repair_constant = 0xFF;
+typedef struct {
+    s32 flag[7];
+} PuzzleFlags;
 
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_4;
-    f32 temp_f1;
-    f32 temp_f1_3;
-    f32 temp_f1_4;
-    s32 *var_v0;
-    s32 temp_v0;
-    s32 var_v1;
-    u32 temp_v1;
-    void *temp_s0;
-    void *temp_s5;
-    void *temp_v1_2;
-    void *var_s1;
+typedef struct {
+    s16 type;
+    s16 pad02;
+    PuzzleVec pos;
+    f32 unk10, unk14, unk18;
+    u8 red, green, blue, pad1f;
+    PuzzleVec oldPos;
+    PuzzleObject *owner;
+    s32 stamp;
+    u8 pad34[0x14];
+    f32 unk48;
+    u8 pad4c[0x10];
+} PuzzleEffect;
 
-    temp_s5 = (*(s32 **)((s8 *)arg0 + 8));
-    temp_s0 = (*(s32 **)((s8 *)temp_s5 + 0x6C));
-    temp_v1 = ((__repair_field_0 *)temp_s0)->value;
-    if (temp_v1 < 7U) {
-        return *(s32 *)((temp_v1 * 4) + &jtbl_2036B0);
-    }
-    var_v0 = &D_8002D2B4;
-    if ((temp_v1 == 3) || ((temp_f0_2 = (*(f32 *)((s8 *)temp_s0 + 0x40))) > 0.0f)) {
-        var_s1 = (*(s32 **)((s8 *)temp_s0 + 0x2C));
-        if (((*(s8 *)((s8 *)temp_s5 + 0x71)) == D_8002D2B4) && (D_800698A0 == (*(s32 *)((s8 *)D_8005E9F0 + 0x10))) && ((var_s1 == NULL) || ((*(s32 *)((s8 *)var_s1 + 0x2C)) != arg0))) {
-            temp_v0 = func_80237428();
-            if (temp_v0 != -1) {
-do {
-                temp_f0 = *(f32 *)0x203738;
-                var_s1 = D_800698A0 + (temp_v0 * 0x5C);
-                (*(s32 **)((s8 *)temp_s0 + 0x2C)) = var_s1;
-                (*(s32 **)((s8 *)var_s1 + 0x2C)) = arg0;
-                (*(f32 *)((s8 *)var_s1 + 0x18)) = temp_f0;
-                (*(f32 *)((s8 *)var_s1 + 0x48)) = temp_f0;
-                (*(f32 *)((s8 *)var_s1 + 0x20)) = (f32) (*(f32 *)((s8 *)var_s1 + 4));
-                (*(f32 *)((s8 *)var_s1 + 0x24)) = (f32) (*(f32 *)((s8 *)var_s1 + 8));
-                (*(f32 *)((s8 *)var_s1 + 0x28)) = (f32) (*(f32 *)((s8 *)var_s1 + 0xC));
-                (*(f32 *)((s8 *)var_s1 + 4)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x30));
-                (*(f32 *)((s8 *)var_s1 + 8)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x34));
-                ((__repair_field_0 *)var_s1)->value = 6;
-                (*(f32 *)((s8 *)var_s1 + 0x14)) = *(f32 *)(f32 *)0x20373C;
-                (*(u8 *)((s8 *)var_s1 + 0x1C)) = __repair_constant;
-                (*(u8 *)((s8 *)var_s1 + 0x1D)) = __repair_constant;
-                (*(u8 *)((s8 *)var_s1 + 0x1E)) = __repair_constant;
-                (*(f32 *)((s8 *)var_s1 + 0x10)) = *(f32 *)(f32 *)0x203740;
-                (*(f32 *)((s8 *)var_s1 + 0xC)) = (f32) (*(f32 *)((s8 *)temp_s0 + 0x38));
-} while (0);
+typedef struct {
+    u8 pad00[0x10];
+    PuzzleEffect *effects;
+} PuzzleRoom;
+
+struct PuzzleState {
+    s32 mode, index;
+    PuzzleModel *parts[3];
+    PuzzleModel *platform, *arm1, *lever, *arm2;
+    s8 *sound1, *sound2;
+    PuzzleEffect *effect;
+    PuzzleVec pos;
+    PuzzleModel *emitter;
+    f32 brightness, angle, speed;
+};
+
+struct PuzzleModel {
+    u8 pad00[0x24];
+    PuzzleVec pos;
+    u8 pad30[4];
+    f32 matrix[3][3];
+    u8 pad58[0x10];
+    s32 *platformState;
+    void *state;
+    u8 pad70;
+    s8 room;
+    u8 pad72[8];
+    s16 command, group;
+    u16 flags;
+};
+
+struct PuzzleObject {
+    PuzzleObject *next;
+    s32 pad04;
+    PuzzleModel *model;
+    u8 pad0c[8];
+    u16 id;
+    u16 pad16;
+    s32 type;
+};
+
+typedef struct {
+    s32 mode, index, group;
+    u8 ready;
+    u8 pad0d[7];
+    s32 goal, current;
+} PuzzlePart;
+
+extern const PuzzleFlags D_203688;
+extern const PuzzleVec D_2036A4;
+extern s32 D_80052770[];
+extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, D_80069738;
+extern PuzzleObject ***D_80030C58;
+extern PuzzleRoom *D_8005E9F0;
+extern PuzzleEffect *D_800698A0;
+
+extern s32 func_80237428(void);
+extern void func_80237470(void *);
+extern void func_80256178(void *);
+extern void func_8023B094(void *);
+extern s32 func_80109318(s16, s32, s32);
+extern s8 *func_80109918(s32, s32, u16);
+extern void func_80109A1C(s8 *);
+extern s32 func_8026E2F4(s32);
+extern void func_8026E26C(s32);
+
+#define PUZZLE_FLOAT(addr) (*(const f32 *)(addr))
+
+static __inline__ void puzzleTransform(PuzzleVec *out, const PuzzleVec *in, f32 m[3][3]) {
+    const f32 x = in->x;
+    const f32 y = in->y;
+    const f32 z = in->z;
+    out->x = x * m[0][0] + y * m[0][1] + z * m[0][2];
+    out->y = x * m[1][0] + y * m[1][1] + z * m[1][2];
+    out->z = x * m[2][0] + y * m[2][1] + z * m[2][2];
 }
-        }
-        var_v0 = &D_80069738;
-        if (var_s1 != NULL) {
-            (*(f32 *)((s8 *)var_s1 + 0x30)) = (s32) (D_80069738 + 1);
-            var_v0 = (s32 *)3;
-            if (((__repair_field_0 *)temp_s0)->value != 3) {
-                temp_f0_2 = (*(f32 *)((s8 *)temp_s0 + 0x40));
-                temp_f1 = *(f32 *)0x203744;
-                if (temp_f1 <= temp_f0_2) {
-                    (*(s8 *)((s8 *)var_s1 + 0x1C)) = (s8) ((s32) (temp_f0_2 - temp_f1) | 0x80000000);
-                } else {
-                    (*(s8 *)((s8 *)var_s1 + 0x1C)) = (s8) (s32) temp_f0_2;
-                }
-                temp_f0_2 = (*(f32 *)((s8 *)temp_s0 + 0x40));
-                temp_f1 = *(f32 *)0x203748;
-                if (temp_f1 <= temp_f0_2) {
-                    (*(s8 *)((s8 *)var_s1 + 0x1D)) = (s8) ((s32) (temp_f0_2 - temp_f1) | 0x80000000);
-                } else {
-                    (*(s8 *)((s8 *)var_s1 + 0x1D)) = (s8) (s32) temp_f0_2;
-                }
-                temp_f0_4 = (*(f32 *)((s8 *)temp_s0 + 0x40));
-                temp_f1_3 = *(f32 *)0x20374C;
-                if (temp_f1_3 <= temp_f0_4) {
-                    var_v1 = (s32) (temp_f0_4 - temp_f1_3) | 0x80000000;
-                    var_v0 = D_80052770 + 4;
-                } else {
-                    var_v1 = (s32) temp_f0_4;
-                    var_v0 = (s32 *)0x80050000;
-                }
-                (*(s8 *)((s8 *)var_s1 + 0x1E)) = (s8) var_v1;
-                temp_f1_4 = (*(f32 *)((s8 *)temp_s0 + 0x40)) - (f32) *var_v0;
-                (*(f32 *)((s8 *)temp_s0 + 0x40)) = temp_f1_4;
-                if (temp_f1_4 <= 0.0f) {
-                    var_v0 = func_80237470((*(s32 **)((s8 *)temp_s0 + 0x2C)));
-                    temp_v1_2 = (*(s32 **)((s8 *)temp_s0 + 0x3C));
-                    if (temp_v1_2 != NULL) {
-                        var_v0 = (s32 *) ((*(u16 *)((s8 *)temp_v1_2 + 0x7E)) | 4);
-                        (*(u16 *)((s8 *)temp_v1_2 + 0x7E)) = (u16) var_v0;
+
+static __inline__ u32 puzzleByte(f32 value, f32 limit) {
+    if (limit <= value) {
+        return (s32)(value - limit) | 0x80000000U;
+    }
+    return (s32)value;
+}
+
+void func_8025676C(PuzzleObject *object) {
+    const PuzzleFlags flags = D_203688;
+    PuzzleModel *model = object->model;
+    PuzzleState *state = model->state;
+    PuzzleObject *node;
+    PuzzleModel *partModel;
+    PuzzlePart *part;
+    PuzzlePart * part_c;
+    PuzzleEffect *effect;
+    s32 i;
+s32 __repair_phase_i;
+    s32 room;
+    s32 ticks;
+    s32 slot;
+    f32 angle;
+    f32 prevAngle;
+    f32 speed;
+    f32 initial;
+    f32 minSpeed;
+    f32 slowDown;
+    f32 period;
+
+    PuzzleModel *keepPlatform;
+    switch (state->mode) {
+    case 0:
+        state->index = model->command;
+        state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
+        state->mode = 1;
+        state->speed = PUZZLE_FLOAT(0x2036D0);
+        break;
+    case 1:
+        node = *D_80030C58[model->room];
+        room = D_8005EA0C;
+        i = 0;
+        while (node != NULL) {
+            if (node->type == 2) {
+                partModel = node->model;
+                switch ((s16)(node->id - 0x130)) {
+                case 0:
+                    partModel = node->model;
+                    part = partModel->state;
+                    if (part->group == state->index) {
+                        const PuzzleVec offset = D_2036A4;
+                        state->parts[part->index] = partModel;
+                        puzzleTransform(&state->pos, &offset, partModel->matrix);
+                        state->pos.x += partModel->pos.x;
+                        state->pos.y += partModel->pos.y;
+                        state->pos.z += partModel->pos.z;
                     }
+                    break;
+                case 2:
+                    if (partModel->group == state->index) {
+                        state->platform = partModel;
+                        i++;
+                    }
+                    break;
+                case 3:
+                    if (partModel->group == state->index) {
+                        D_8005EA0C = partModel->room;
+                        state->arm1 = partModel;
+                        i++;
+                        state->sound1 = func_80109918((s32)&partModel->pos, 0x7F, 0x19D);
+                    }
+                    break;
+                case 4:
+                    if (partModel->group == state->index) {
+                        state->lever = partModel;
+                        i++;
+                    }
+                    break;
+                case 5:
+                    if (partModel->group == state->index) {
+                        D_8005EA0C = partModel->room;
+                        state->arm2 = partModel;
+                        i++;
+                        state->sound2 = func_80109918((s32)&partModel->pos, 0x7F, 0x19E);
+                    }
+                    break;
+                case 14:
+                    if (partModel->command == state->index) {
+                        state->effect = NULL;
+                        state->emitter = partModel;
+                        state->brightness = PUZZLE_FLOAT(0x203714);
+                    }
+                    break;
+                }
+            }
+            node = node->next;
+        }
+        D_8005EA0C = room;
+        if (i != 4 || !state->parts[0] || !state->parts[1] || !state->parts[2]) {
+            state->mode = 6;
+        } else if (func_8026E2F4(flags.flag[state->index])) {
+            for (i = 0; i < 3; i++) {
+                part_c = state->parts[i]->state;
+                part_c->current = part_c->goal;
+            }
+            state->mode = 5;
+            state->brightness = 0.0f;
+            state->angle = PUZZLE_FLOAT(0x203718);
+            func_80109A1C(state->sound1);
+            func_80109A1C(state->sound2);
+            *state->platform->platformState = 1;
+            func_80256178(state);
+            func_8023B094(state->platform);
+        } else {
+            state->mode = 3;
+        }
+        break;
+    case 3:
+        if (model->command == 3) {
+            __repair_phase_i = D_8002D4B4 - 1;
+            if ((u32)__repair_phase_i < 3U) {
+                state->parts[__repair_phase_i]->command = 1;
+            }
+            model->command = 0;
+        }
+        if (state->speed < PUZZLE_FLOAT(0x20371C)) {
+            state->speed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
+            if (PUZZLE_FLOAT(0x20371C) < state->speed) {
+                state->speed = PUZZLE_FLOAT(0x20371C);
+            }
+        }
+        state->angle += state->speed * D_80074BC0;
+        if (PUZZLE_FLOAT(0x203724) <= state->angle) {
+            state->angle -= PUZZLE_FLOAT(0x203724);
+        }
+        func_80256178(state);
+        if (((PuzzlePart *)state->parts[0]->state)->ready &&
+            ((PuzzlePart *)state->parts[1]->state)->ready &&
+            ((PuzzlePart *)state->parts[2]->state)->ready) {
+            state->mode = 4;
+            func_80109318(-1, (s32)&state->arm1->pos, 0);
+            func_80109318(0x1A5, (s32)&state->arm1->pos, 0);
+            func_80109A1C(state->sound1);
+            func_80109A1C(state->sound2);
+            func_8026E26C(flags.flag[state->index]);
+        }
+        break;
+    case 4:
+        ticks = D_80052770[1];
+        if (ticks != 0) {
+            minSpeed = PUZZLE_FLOAT(0x203728);
+            slowDown = PUZZLE_FLOAT(0x20372C);
+            period = PUZZLE_FLOAT(0x203730);
+            do {
+                speed = state->speed;
+                if (minSpeed < speed) {
+                    speed -= slowDown;
+                    angle = state->angle + speed;
+                    state->speed = speed;
+                    state->angle = angle;
+                    if (period <= angle) {
+                        state->angle = angle - period;
+                    }
+                } else {
+                    prevAngle = state->angle;
+                    state->angle = prevAngle + minSpeed;
+                    if (period <= state->angle) {
+                        state->angle -= period;
+                    }
+                    if (prevAngle < PUZZLE_FLOAT(0x203734) && PUZZLE_FLOAT(0x203734) <= state->angle) {
+                        state->mode = 5;
+                        if (state->effect && state->effect->owner == object) {
+                            func_80237470(state->effect);
+                            if (state->emitter) {
+                                state->emitter->flags |= 4;
+                            }
+                        }
+                        *state->platform->platformState = 1;
+                    }
+                }
+            } while (--ticks != 0);
+        }
+        func_80256178(state);
+        break;
+    case 2:
+    case 5:
+    case 6:
+        break;
+    }
+
+    if (state->mode != 3 && !(0.0f < state->brightness)) {
+        return;
+    }
+    effect = state->effect;
+    if (model->room == D_8002D2B4 && D_800698A0 == D_8005E9F0->effects &&
+        (!effect || effect->owner != object)) {
+        slot = func_80237428();
+        if (slot != -1) {
+            initial = PUZZLE_FLOAT(0x203738);
+            effect = &D_800698A0[slot];
+            state->effect = effect;
+            effect->owner = object;
+            effect->unk18 = initial;
+            effect->unk48 = initial;
+            effect->oldPos.x = effect->pos.x;
+            effect->oldPos.y = effect->pos.y;
+            effect->oldPos.z = effect->pos.z;
+            effect->pos.x = state->pos.x;
+            effect->pos.y = state->pos.y;
+            effect->type = 6;
+            effect->unk14 = PUZZLE_FLOAT(0x20373C);
+            effect->red = 255;
+            effect->green = 255;
+            effect->blue = 255;
+            effect->unk10 = PUZZLE_FLOAT(0x203740);
+            effect->pos.z = state->pos.z;
+        }
+    }
+    if (effect != NULL) {
+        effect->stamp = D_80069738 + 1;
+        if (state->mode != 3) {
+            {
+                u32 t;
+                if (!(PUZZLE_FLOAT(0x203744) <= state->brightness)) t = (s32)state->brightness;
+                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203744)) | 0x80000000;
+                effect->red = t;
+            }
+            {
+                u32 t;
+                if (!(PUZZLE_FLOAT(0x203748) <= state->brightness)) t = (s32)state->brightness;
+                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203748)) | 0x80000000;
+                effect->green = t;
+            }
+            {
+                u32 t;
+                if (!(PUZZLE_FLOAT(0x20374C) <= state->brightness)) t = (s32)state->brightness;
+                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x20374C)) | 0x80000000;
+                effect->blue = t;
+            }
+            state->brightness -= (f32)D_80052770[1];
+            if (state->brightness <= 0.0f) {
+                func_80237470(state->effect);
+                if (state->emitter) {
+                    state->emitter->flags |= 4;
                 }
             }
         }
     }
-    return var_v0;
 }

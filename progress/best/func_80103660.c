@@ -1,139 +1,67 @@
-s32 func_80103848();
-s32 func_80103BD8();
-void *func_80103E10();
-s32 func_80103FA8();
-s32 func_8010400C();
-extern char D_8004AD78[];
-extern void *D_8004AD84;
-extern void *D_8004AD88;
-typedef struct 
-{
-  unsigned char pad[4];
-  void *value;
-} __repair_field_4;
-inline static int inline_fn(int arg0, s32 arg1)
-{
-  return arg0 + arg1;
-}
+typedef struct Blk103660 {
+    struct Blk103660 *next;
+    struct Blk103660 *unk_04;
+    u32 addr;
+    u32 flags : 8;
+    u32 size : 24;
+} Blk103660;
+typedef struct { Blk103660 *head; Blk103660 *used; } List103660;
+extern List103660 D_8004AD78;
+extern Blk103660 *D_8004AD84;
+extern Blk103660 *D_8004AD88;
+void func_80103BD8(void);
+Blk103660 *func_80103E10(void);
+void func_80103FA8(Blk103660 *);
+void func_8010400C(Blk103660 *, Blk103660 *);
 
-s32 func_80103660(u32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-  void *__repair_entry_var_s0_2;
-  void **__base_D_8004AD88;
-  void **__base_D_8004AD84;
-  s32 temp_a2;
-  s32 temp_s3;
-  s32 temp_s3_entry;
-  s32 temp_s6;
-  s32 __repair_phase_temp_s6;
-  s32 temp_v0;
-  u32 temp_a0;
-  u32 __repair_phase_temp_a0;
-  u32 temp_a0_3;
-  u32 temp_v0_2;
-  void *temp_s1;
-  void *var_s0_2;
-  temp_s6 = 1 << arg1;
-  if (arg3 & 8)
-  {
-    temp_s1 = *((void **) (((char *) D_8004AD78) + 0));
-    if (temp_s1 != NULL)
-    {
-      temp_a2 = -temp_s6;
-      loop_3:
-      temp_a0 = (*((s32 *) (((char *) temp_s1) + 0xC))) & 0xFFFFFF;
+u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
+    Blk103660 *block;
+    Blk103660 *node;
+    u32 align = 1 << shift;
+    u32 aligned;
+    u32 need;
 
-      if ((temp_a0 < arg0) || ((temp_s3_entry = *((s32 *) (((char *) temp_s1) + 8)), temp_a0_3 = arg0 + ((((temp_s3_entry - 1) + ((s32) temp_s6)) & temp_a2) - temp_s3_entry), (temp_a0 < temp_a0_3) != 0)))
-      {
-        temp_s1 = *((void **) (((char *) temp_s1) + 0));
-        if (temp_s1 == NULL)
-        {
-          return func_80103848(temp_a0, 0xFFFFFF, temp_a2);
+    if (flags & 8) {
+        for (block = D_8004AD78.head; block != NULL; block = block->next) {
+            if (block->size >= size) {
+                aligned = block->addr - 1; aligned += align; aligned &= -align;
+                need = size + (aligned - block->addr);
+                if (block->size >= need) {
+                    block->addr += need;
+                    D_8004AD88 = NULL;
+                    D_8004AD84 = NULL;
+                    block->size -= need;
+                    func_80103BD8();
+                    return aligned;
+                }
+            }
         }
-        goto loop_3;
-      }
-      *((s32 *) (((char *) temp_s1) + 8)) = (s32) (temp_s3_entry + temp_a0_3);
-      __base_D_8004AD88 = &D_8004AD88;
-      *__base_D_8004AD88 = NULL;
-      __base_D_8004AD84 = &D_8004AD84;
-      *__base_D_8004AD84 = NULL;
-      __repair_phase_temp_s6 = *((s32 *) (((char *) temp_s1) + 0xC));
-      *((s32 *) (((char *) temp_s1) + 0xC)) = (s32) ((__repair_phase_temp_s6 & 0xFF000000) | (((__repair_phase_temp_s6 & 0xFFFFFF) - temp_a0_3) & 0xFFFFFF));
-      do
-      {
-        func_80103BD8(temp_a0, 0xFFFFFF, temp_a2);
-      }
-      while (0);
-      return func_80103848();
+    } else {
+        block = D_8004AD78.head;
+        node = func_80103E10();
+        for (; block != NULL; block = block->next) {
+            if (block->size >= size) {
+                aligned = (block->addr + align - 1) & -align;
+                need = size + (aligned - block->addr);
+                if (block->size >= need) {
+                    if (D_8004AD78.used != NULL) {
+                        func_8010400C(node, D_8004AD78.used);
+                    } else {
+                        D_8004AD78.used = node;
+                    }
+                    node->addr = aligned;
+                    node->size = size;
+                    node->flags |= flags;
+                    D_8004AD88 = node;
+                    D_8004AD84 = block;
+                    block->addr += need;
+                    block->size -= need;
+                    func_80103BD8();
+                    return node->addr;
+                }
+            }
+        }
+        func_80103FA8(node);
     }
     return 0;
-  }
-  var_s0_2 = *((void **) (((char *) D_8004AD78) + 0));
-  temp_s1 = func_80103E10();
-  if (var_s0_2 != NULL)
-  {
-    loop_12:
-    __repair_phase_temp_a0 = (*((u32 *) (((char *) var_s0_2) + 0xC))) & 0xFFFFFF;
-
-    if (__repair_phase_temp_a0 >= arg0)
-    {
-      __repair_entry_var_s0_2 = var_s0_2;
-      temp_a2 = *((s32 *) (((char *) var_s0_2) + 8));
-      temp_s3 = inline_fn(temp_a2 - 1, temp_s6) & (-temp_s6);
-      do
-      {
-        temp_a0 = arg0 + (temp_s3 - temp_a2);
-        do
-        {
-          do
-          {
-            if (__repair_phase_temp_a0 >= temp_a0)
-            {
-              do
-              {
-                if (((__repair_field_4 *) D_8004AD78)->value == NULL)
-                {
-                  ((__repair_field_4 *) D_8004AD78)->value = temp_s1;
-                }
-                else
-                {
-                  func_8010400C(temp_s1, ((__repair_field_4 *) D_8004AD78)->value, D_8004AD78);
-                }
-              }
-              while (0);
-              *((s32 *) (((char *) temp_s1) + 8)) = temp_s3;
-              *((s32 *) (((char *) temp_s1) + 0xC)) = (s32) (((*((s32 *) (((char *) temp_s1) + 0xC))) & 0xFF000000) | (arg0 & 0xFFFFFF));
-              *((s8 *) (((char *) temp_s1) + 0xC)) = (((u8) (*((s32 *) (((char *) temp_s1) + 0xC)))) | arg3);
-              *__base_D_8004AD88 = temp_s1;
-              temp_v0_2 = *((u32 *) (((char *) __repair_entry_var_s0_2) + 0xC));
-              *__base_D_8004AD84 = __repair_entry_var_s0_2;
-              temp_a0_3 = (temp_v0_2 & 0xFF000000) | (((temp_v0_2 & 0xFFFFFF) - temp_a0) & 0xFFFFFF);
-              *((s32 *) (((char *) __repair_entry_var_s0_2) + 8)) += temp_a0;
-              *((u32 *) (((char *) __repair_entry_var_s0_2) + 0xC)) = temp_a0_3;
-              do
-              {
-                func_80103BD8(temp_a0_3);
-              }
-              while (0);
-              return func_80103848();
-            }
-          }
-          while (0);
-        }
-        while (0);
-      }
-      while (0);
-    }
-    var_s0_2 = *((void **) (((char *) var_s0_2) + 0));
-    if (var_s0_2 == ((u32) NULL))
-    {
-      goto block_21;
-    }
-    goto loop_12;
-  }
-  block_21:
-  func_80103FA8(temp_s1);
-
-  return 0;
 }
-

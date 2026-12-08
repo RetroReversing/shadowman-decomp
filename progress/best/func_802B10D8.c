@@ -96,11 +96,18 @@ __repair_addr = (char *)((s8 *)D_8006A510 + 0x88);
         sp18[2] = (*(f32 *)(__repair_addr)) + func_8022EBE8(temp_fs0_5);
         temp_fs1f = *(f32 *)0x216940;
         temp_fs0_6 = func_8022EC3C(temp_fs2) + temp_fs1f;
-        temp_fs0f_2 = *(f32 *)0x216944;
         temp_fs1 = *(f32 *)0x21693C;
-        func_80299D50(3, sp18, &D_80036DE4, temp_fs0_6, func_8022EC3C(temp_fs1) + temp_fs0f_2, 1);
+        temp_fs0f_2 = *(f32 *)0x216944;
+        do { do { func_80299D50(3, sp18, &D_80036DE4, temp_fs0_6, func_8022EC3C(temp_fs1) + temp_fs0f_2, 1); } while (0); } while (0);
         temp_fs0_7 = func_8022EC3C(temp_fs2) + temp_fs1f;
-        do { func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_7, func_8022EC3C(temp_fs1) + temp_fs0f_2, 3); } while (0);
+        loop_goto_1:
+        {
+ func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_7, func_8022EC3C(temp_fs1) + temp_fs0f_2, 3);
+        }
+        if (0)
+        {
+            goto loop_goto_1;
+        }
         (*(s32 *)((s8 *)arg0 + 0x30)) = 0;
         return;
     }

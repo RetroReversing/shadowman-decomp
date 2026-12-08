@@ -1,31 +1,60 @@
-extern u16 D_8002C110;
-extern u16 D_8002C112;
-extern void *D_8002D210;
-typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; s16 f10; } Cfg;
+extern u16 D_8002C110, D_8002C112;
+extern s32 *D_8002D210;
+typedef struct { s16 pad[5]; s16 x, y, z, w; } Cfg;
 extern Cfg D_800597B0;
-void func_8022D91C(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+typedef union { s32 word; struct { u16 hi, lo; } half; } Pair;
+
+void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
 {
-  volatile s32 *p = D_8002D210;
-  u16 tmp[4];
-  s32 x = -(arg0 + D_800597B0.fA);
-  s32 y = -(arg1 + D_800597B0.fC);
-  s32 z = -(arg2 + D_800597B0.fE);
-  s32 w = -(arg3 + D_800597B0.f10);
-  s32 oldx = p[7];
-  s32 oldy = p[12];
-  s32 oldz = p[17];
-  s32 nx = ((((oldx >> 16) + (z / 2)) - x) << 16) | (((oldx + (z * 2)) - x) & 0xffff);
-  s16 left = (((u16) oldy) + (w / 2)) - y;
-  s16 right = (((u16) oldy) + (w * 2)) - y;
-  s16 top = (((u16) oldz) + (w / 2)) - y;
-  s16 bottom = (((u16) oldz) + (w * 2)) - y;
-  s32 width = (((((s32) (D_8002C112 - 6)) << 11) / ((s16) (right - left))) & 0xffff) | (p[11] & 0xffff0000);
-  s32 height = ((s32) (D_8002C110 << 10)) / ((s16) (nx - (nx >> 16)));
-  s16 a = right - 3;
-  s16 b = bottom - 3;
-  tmp[0] = left; tmp[1] = right; tmp[2] = top; tmp[3] = bottom;
-  if (right < a) { right = (u16) oldy; }
-  if (top < b) { bottom = (u16) oldz; }
-  if (((s16) ((char) oldx)) < ((s16) nx)) { nx &= 0xffff0000; nx = nx | (oldx & 0xffff); }
-  p[11] = width; p[16] = width; p[12] = left; p[10] = 0; p[15] = D_8002C110 * 2; p[2] = D_8002C110; p[8] = height; p[7] = nx; p[17] = top;
+    volatile Pair outY, outZ, oldY, oldZ;
+    u16 origY, origZ;
+    volatile s32 *p = D_8002D210;
+    s32 oldX, newX, halfW, left, right, top, bottom, width, height, screenHeight;
+    x = -(x + D_800597B0.x);
+    oldX = p[7];
+    left = p[12];
+    outY.word = left;
+    oldY.word = left;
+    y = -(y + D_800597B0.y);
+    w = -(w + D_800597B0.w);
+    halfW = w / 2;
+    left = oldY.half.hi + halfW - y;
+    w *= 2;
+    origY = oldY.half.lo;
+    right = origY - w - y;
+    width = ((D_8002C112 - 6) << 11) / ((s16)right - (s16)left);
+    z = -(z + D_800597B0.z);
+    newX = (((oldX >> 16) + z / 2 - x) << 16) | ((oldX - z * 2 - x) & 0xffff);
+    top = p[17];
+    outZ.word = top;
+    oldZ.word = top;
+    top = oldZ.half.hi + halfW - y;
+    outY.half.lo = right;
+    right -= 3;
+    outY.half.hi = left;
+    outY.half.lo = right;
+    origZ = oldZ.half.lo;
+    bottom = origZ - w - y;
+    outZ.half.lo = bottom;
+    bottom -= 3;
+    outZ.half.hi = top;
+    screenHeight = D_8002C110;
+    width = (p[11] & 0xffff0000) | (width & 0xffff);
+    height = (screenHeight << 10) / ((s16)newX - (newX >> 16));
+    outZ.half.lo = bottom;
+    if ((s16)origY < (s16)right)
+        outY.half.lo = origY;
+    if ((s16)origZ < (s16)bottom)
+        outZ.half.lo = origZ;
+    if ((s16)oldX < (s16)newX)
+        newX = (newX & 0xffff0000) | (oldX & 0xffff);
+    p[11] = width;
+    p[16] = width;
+    p[12] = outY.word;
+    p[10] = 0;
+    p[15] = screenHeight * 2;
+    p[2] = screenHeight;
+    p[8] = height;
+    p[7] = newX;
+    p[17] = outZ.word;
 }

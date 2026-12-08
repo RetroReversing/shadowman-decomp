@@ -81,7 +81,6 @@ void func_802BC4F0(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void 
     f32 temp_fv0f_2;
     f32 temp_fv0f_3;
     f32 temp_fv1;
-    f32 var_fv0;
     f32 var_fv0_2;
     s32 temp_a0;
     s32 temp_a1;
@@ -123,11 +122,10 @@ void func_802BC4F0(s32 arg0, s32 arg1, void *arg2, void *arg3, void *arg4, void 
         if ((arg3 == NULL) || ((((Rec_func_802BC4F0_arg2 *) arg2)->m1C) & 0x100)) {
             sp10[1] = (((Rec_func_802BC4F0_arg4 *) arg4)->m4);
             if (((((Rec_func_802BC4F0_arg2 *) arg2)->m1C) & 0x100) && (D_800755F8 != 0)) {
-                var_fv0 = (((Rec_func_802BC4F0_arg4 *) arg4)->m0) - *(f32 *)0x218038;
+                sp10[0] = ((((Rec_func_802BC4F0_arg4 *) arg4)->m0) - *(f32 *)0x218038);
             } else {
-                var_fv0 = (((Rec_func_802BC4F0_arg4 *) arg4)->m0);
+                sp10[0] = ((((Rec_func_802BC4F0_arg4 *) arg4)->m0));
             }
-            sp10[0] = var_fv0;
             if (sp10[1] < *(f32 *)0x21803C) {
                 sp10[1] += *(f32 *)0x218040;
             }

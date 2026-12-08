@@ -13,10 +13,11 @@ f64 func_8011B670(f64 arg0, f64 arg1) {
         return z;
     }
     if (arg1 == *(f64 *)0x1028D8) {
-        if (!(*(f64 *)0x1028D8 < arg0)) {
-            return *(f64 *)0x1028E8;
+        f64 t = *(f64 *)0x1028E0;
+        if (*(f64 *)0x1028D8 < arg0) {
+            return t;
         }
-        return *(f64 *)0x1028E0;
+        return *(f64 *)0x1028E8;
     }
     q = arg0 / arg1;
     x = q;

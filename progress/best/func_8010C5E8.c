@@ -1,3 +1,5 @@
+extern double __sqrt(double);
+#define __builtin_sqrt __sqrt
 void func_8010B470(f32);
 extern void *D_8006A4FC;
 
@@ -15,10 +17,7 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     f32 temp_f5;
     f32 temp_f8;
     f32 temp_f8_2;
-    f32 temp_f8_3;
-    f32 temp_f8_4;
-    f32 temp_f8_5;
-    f32 var_f12;
+                f32 var_f12;
 
     temp_f5 = *(f32 *)((u8 *)arg1 + 0) - *(f32 *)((u8 *)D_8006A4FC + 0x24);
     temp_f0 = *(f32 *)((u8 *)arg1 + 4) - *(f32 *)((u8 *)D_8006A4FC + 0x28);
@@ -36,11 +35,11 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     sp20[1] = 0;
     sp20[0] = temp_f0_2;
     sp20[2] = temp_f2;
-    temp_f8_3 = (*(f32 *)((u8 *)arg0 + 4) * temp_f0_2) + (*(f32 *)((u8 *)arg0 + 0xC) * temp_f2);
+    temp_f8_2 = (*(f32 *)((u8 *)arg0 + 4) * temp_f0_2) + (*(f32 *)((u8 *)arg0 + 0xC) * temp_f2);
     temp_f4_2 = *(f32 *)0x101FB8;
     temp_f3 = *(f32 *)0x101FBC;
     temp_f2_2 = *(f32 *)0x101FC0;
-    var_f12 = temp_f2_2 - ((temp_f8_3 + temp_f4_2) * temp_f3);
+    var_f12 = temp_f2_2 - ((temp_f8_2 + temp_f4_2) * temp_f3);
     if (temp_f2_2 < var_f12) {
         var_f12 = temp_f2_2;
     }
@@ -49,15 +48,15 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     } else if (var_f12 < temp_f3) {
         var_f12 = temp_f3;
     }
-    temp_f0_3 = (temp_f8_3 + *(f32 *)0x101FC4) * *(f32 *)0x101FC8;
-    temp_f8_4 = *(f32 *)0x101FCC;
+    temp_f0_3 = (temp_f8_2 + *(f32 *)0x101FC4) * *(f32 *)0x101FC8;
+    temp_f8_2 = *(f32 *)0x101FCC;
     *(f32 *)((u8 *)arg0 + 0x20) = temp_f0_3;
-    if (temp_f8_4 < temp_f0_3) {
-        *(f32 *)((u8 *)arg0 + 0x20) = temp_f8_4;
+    if (temp_f8_2 < temp_f0_3) {
+        *(f32 *)((u8 *)arg0 + 0x20) = temp_f8_2;
     }
-    temp_f8_5 = (*(f32 *)((u8 *)arg0 + 0x10) * sp20[0]) + (*(f32 *)((u8 *)arg0 + 0x18) * sp20[2]);
-    if (!(*(f32 *)0x101FD0 < temp_f8_5)) {
-        if (temp_f8_5 < *(f32 *)0x101FD4) {
+    temp_f8_2 = (*(f32 *)((u8 *)arg0 + 0x10) * sp20[0]) + (*(f32 *)((u8 *)arg0 + 0x18) * sp20[2]);
+    if (!(*(f32 *)0x101FD0 < temp_f8_2)) {
+        if (temp_f8_2 < *(f32 *)0x101FD4) {
             var_f12 = -var_f12;
             func_8010B470(var_f12);
         }

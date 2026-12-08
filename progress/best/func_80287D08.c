@@ -1,68 +1,50 @@
-volatile unsigned short func_80113AD0();
-s32 func_8023A0DC(s32, s32, s32, f32 *, void *);
-f32 func_802759C4(f32, void *);
-s32 func_802A1A98(f32 *, s32 *, s32 *, s32, f32, f32, s32);
-s32 func_802A5EC4(f32 *, f32 *, s32 *, s32, s32, s32);
-extern s32 D_217AAC;
-extern void *D_8006A4FC;
-extern s32 D_80075568;
-extern void *D_8007AFF8;
+u32 func_80113AD0(void);
+void func_8023A0DC(f32, f32, f32, f32 *, void *);
+f32 func_802759C4(f32);
+void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
+void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
+extern u8 D_217AAC[];
+extern u8 *D_8006A4FC;
+extern u8 *D_8007AFF8;
+
+typedef struct { f32 x, y, z; } V287D08;
+typedef struct { u8 pad[0x24]; V287D08 pos; } O287D08;
+extern O287D08 D_80075568;
+
+static inline s32 rnd287D08(u32 n)
+{
+    return (s32)func_80113AD0() % n + 1;
+}
+
 void func_80287D08(void)
 {
-  s32 *__base_D_80075568;
-  f32 sp20[3];
-  s32 sp30[3];
-  s32 sp40[3];
-  f32 sp50[3];
-  f32 temp_fa0;
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fv0f;
-  f32 temp_fv1;
-  s32 temp_v1;
-  f32 temp;
-  sp40[0] = 0;
-  sp40[2] = 0;
-  func_8023A0DC(sp40[0], sp40[0], 0x42DC0000, sp20, D_8006A4FC + 0x34);
-  sp40[1] = (*((f32 *) (((char *) D_8006A4FC) + 0x1C))) - (*((f32 *) 0x215050));
-  sp20[0] += *((f32 *) (((char *) D_8006A4FC) + 0x24));
-  temp_fv0f = *((f32 *) 0x215058);
-  sp20[1] += (*((f32 *) (((char *) D_8006A4FC) + 0x28))) + (*((f32 *) 0x215054));
- sp30[0] = sp40[0]; sp30[1] = sp40[0]; sp30[2] = sp40[0];
-  temp = *((f32 *) (((char *) D_8006A4FC) + 0x2C));
- do { } while (0);
-  sp20[2] += temp;
-  do
-  {
-    func_802A1A98(sp20, sp30, sp40, 0x14, temp_fv0f, temp_fv0f, 0);
-  }
-  while (0);
-  if (temp_fa0)
-  {
-    temp_fs0 = (f32) ((func_80113AD0() % 60) + 1);
-    temp_v1 = func_80113AD0() % 60;
-    temp_fv1 = *((f32 *) 0x21505C);
-    temp_fs0_2 = temp_fs0 - temp_fv1;
-    __base_D_80075568 = &D_80075568;
-    sp50[0] = ((*((f32 *) (((char *) __base_D_80075568) + 0x24))) - (*((f32 *) (((char *) D_8006A4FC) + 0x24)))) + temp_fs0_2;
-    temp_fa0 = (((*((f32 *) (((char *) __base_D_80075568) + 0x28))) - (*((f32 *) (((char *) D_8006A4FC) + 0x28)))) - (*((f32 *) 0x215060))) + (((f32) (temp_v1 + 1)) - temp_fv1);
-    sp50[1] = temp_fa0;
-    sp50[2] = ((*((f32 *) (((char *) __base_D_80075568) + 0x2C))) - (*((f32 *) (((char *) D_8006A4FC) + 0x2C)))) - temp_fs0_2;
-    sp50[1] = func_802759C4(temp_fa0, D_8006A4FC);
-    func_802A5EC4(sp20, sp50, &D_217AAC, 0, 1, (s32) (*((u8 *) (((char *) D_8007AFF8) + 0x40))));
-  }
-  else
-  {
-    temp_fs0 = (f32) ((func_80113AD0() % 60) + 1);
-    temp_v1 = func_80113AD0() % 60;
-    temp_fv1 = *((f32 *) 0x21505C);
-    temp_fs0_2 = temp_fs0 - temp_fv1;
-    __base_D_80075568 = &D_80075568;
-    sp50[0] = ((*((f32 *) (((char *) __base_D_80075568) + 0x24))) - (*((f32 *) (((char *) D_8006A4FC) + 0x24)))) + temp_fs0_2;
-    temp_fa0 = (((*((f32 *) (((char *) __base_D_80075568) + 0x28))) - (*((f32 *) (((char *) D_8006A4FC) + 0x28)))) - (*((f32 *) 0x215060))) + (((f32) (temp_v1 + 1)) - temp_fv1);
-    sp50[1] = temp_fa0;
-    sp50[2] = ((*((f32 *) (((char *) __base_D_80075568) + 0x2C))) - (*((f32 *) (((char *) D_8006A4FC) + 0x2C)))) - temp_fs0_2;
-    sp50[1] = func_802759C4(temp_fa0, D_8006A4FC);
-    func_802A5EC4(sp20, sp50, &D_217AAC, 0, 1, (s32) (*((u8 *) (((char *) D_8007AFF8) + 0x40))));
-  }
+    V287D08 pos;
+    V287D08 vel;
+    V287D08 off;
+    V287D08 dir;
+    f32 zero;
+    f32 a;
+    f32 b;
+
+    off.x = 0.0f;
+    zero = off.x;
+    off.y = *(f32 *)(D_8006A4FC + 0x1C) - *(f32 *)0x215050;
+    *(s32 *)&off.z = 0;
+    func_8023A0DC(zero, zero, 110.0f, &pos.x, D_8006A4FC + 0x34);
+    pos.x += *(f32 *)(D_8006A4FC + 0x24);
+    pos.y += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x215054;
+    pos.z += *(f32 *)(D_8006A4FC + 0x2C);
+    vel.x = zero;
+    vel.y = zero;
+    vel.z = zero;
+    func_802A1A98(&pos.x, &vel.x, &off.x, 0x14, *(f32 *)0x215058, *(f32 *)0x215058, 0);
+    a = rnd287D08(60);
+    b = rnd287D08(60);
+    a -= *(f32 *)0x21505C;
+    b -= *(f32 *)0x21505C;
+    dir.x = (D_80075568.pos.x - ((O287D08 *)D_8006A4FC)->pos.x) + a;
+    dir.y = (D_80075568.pos.y - ((O287D08 *)D_8006A4FC)->pos.y - *(f32 *)0x215060) + b;
+    dir.z = (D_80075568.pos.z - ((O287D08 *)D_8006A4FC)->pos.z) - a;
+    dir.y = func_802759C4(dir.y);
+    func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, D_8007AFF8[0x40]);
 }

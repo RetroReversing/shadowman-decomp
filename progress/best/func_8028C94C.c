@@ -21,7 +21,9 @@ extern u16 D_80036270;
 extern void *D_8007AFF8;
 extern s32 jtbl_2153C0;
 
+struct __rows___base_jtbl_2153C0_4 { struct { s32 m0; } e[1]; };
 s32 func_8028C94C(void) {
+    s32 *__base_jtbl_2153C0;
     s32 temp_a1;
     s32 temp_v0;
     u16 temp_v0_2;
@@ -41,7 +43,8 @@ if (0) { do { goto __repair_rows; } while (0); }
     temp_v0 = (u32) temp_a1 < 6U;
     (*(u16 *)((s8 *)D_8007AFF8 + 0xA2)) = (u16) (*(u16 *)((s8 *)((temp_v1 + (temp_v1 * 5)) + &D_80036270) + 4));
     if (temp_v0 != 0) {
-        return *(s32 *)((temp_a1 * 4) + &jtbl_2153C0);
+        __base_jtbl_2153C0 = &jtbl_2153C0;
+        return (((struct __rows___base_jtbl_2153C0_4 *)__base_jtbl_2153C0)->e[temp_a1].m0);
     }
     return temp_v0;
 }

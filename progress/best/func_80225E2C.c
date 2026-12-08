@@ -1,177 +1,170 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u16 faceStart;
+    u16 faceCount;
+    u16 vertexStart;
+    u16 vertexCount;
+    u8 pad08[2];
+    u8 countA;
+    u8 countB;
+    u8 pad0C[0x18];
+    u8 countC;
+} Region80225;
 
-s32 func_80224820();
-extern s32 D_8002C1B0;
-extern u16 D_800591F0;
-extern u16 D_800591F2;
-extern u16 D_800591F4;
-extern char D_80059200[];
-extern u16 D_80059400;
-extern u16 D_80059402;
-extern u16 D_80059404;
-extern u16 D_8005941C;
-extern void *D_8005EA2C;
-extern s32 D_800619D8;
-extern void *D_80061A10;
+typedef struct {
+    u8 count;
+    u8 flags;
+    u8 material;
+    u8 pad03;
+    u16 previous;
+    u16 indexStart;
+    u16 plane;
+    u8 pad0A[8];
+} Face80225;
 
-void func_80225E2C(void *arg0, s32 arg1) {
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f25;
-    s32 temp_v0;
-    s32 var_a1;
-    s32 var_s0;
-    s32 var_t3;
-    char *var_v1;
-    u16 *var_v1_2;
-    u16 temp_a0;
-    u16 temp_v0_3;
-    u16 temp_v1_2;
-    s32 var_t1;
-    s32 var_t1_2;
-    u16 var_t2;
-    u16 var_t2_2;
-    char *var_t0;
-    u8 temp_v1_3;
-    u8 temp_v1_5;
-    s32 var_a0;
-    void *temp_a0_2;
-    void *temp_a0_3;
-    void *temp_s1;
-    
-    void *temp_v1_4;
-    void *var_a1_2;
-    void *var_a3;
+typedef struct { u16 vertex; u16 pad02[2]; } Index80225;
+typedef struct { f32 x, y, z, d; } Plane80225;
+typedef struct { u8 pad00[0xC]; s32 flags; } Clip80225;
+typedef struct { u8 type; u8 pad01; u16 previous; u8 pad04[0xC]; } Material80225;
 
-    D_800591F0 += (*(u8 *)((s8 *)arg0 + 0xA));
-    D_800591F2 += (*(u8 *)((s8 *)arg0 + 0xB));
-    var_s0 = arg1;
-    D_800591F4 += (*(u8 *)((s8 *)arg0 + 0x24));
-    temp_s1 = D_80061A10;
-    temp_f22 = (*(f32 *)((s8 *)D_8005EA2C + 0x30));
-    temp_f25 = (*(f32 *)((s8 *)D_8005EA2C + 0x34));
-    temp_f20 = (*(f32 *)((s8 *)D_8005EA2C + 0x38));
-    if (var_s0 & 0xFF) {
-        temp_v0 = func_80224820(temp_s1, (*(u16 *)((s8 *)arg0 + 4)), (*(u16 *)((s8 *)arg0 + 6)));
-        if (temp_v0 != 0) {
-            if (temp_v0 == 1) {
-                var_s0 = 0;
-            }
-            goto block_4;
+typedef struct {
+    u8 pad00[0x14];
+    Face80225 *faces;
+    void *vertices;
+    Plane80225 *planes;
+    Index80225 *indices;
+} Model80225;
+
+typedef struct {
+    u8 pad00[0x30];
+    f32 x, y, z;
+} View80225;
+
+extern Material80225 *D_8002C1B0;
+extern u16 D_800591F0, D_800591F2, D_800591F4;
+extern u16 D_80059200[];
+extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
+extern View80225 *D_8005EA2C;
+extern Clip80225 *D_800619D8;
+extern Model80225 *D_80061A10;
+s32 func_80224820(Model80225 *, u16, u16);
+
+static inline void updateFace80225(Face80225 *face, s32 index)
+{
+    u16 prev = D_80059200[face->material];
+    Material80225 *material;
+    s32 nextCount;
+    s32 materialIndex;
+
+    face->previous = prev;
+    if ((s16)prev == -1) {
+        material = &D_8002C1B0[face->material];
+        switch (material->type) {
+        case 0:
+            material->previous = D_80059400;
+            nextCount = D_800591F0;
+            materialIndex = face->material;
+            D_800591F0 = nextCount + 13;
+            D_80059400 = materialIndex;
+            break;
+        case 1:
+            material->previous = D_80059402;
+            nextCount = D_800591F2;
+            materialIndex = face->material;
+            D_800591F2 = nextCount + 7;
+            D_80059402 = materialIndex;
+            break;
+        case 2:
+            material->previous = D_80059404;
+            nextCount = D_800591F4;
+            materialIndex = face->material;
+            D_800591F4 = nextCount + 13;
+            D_80059404 = materialIndex;
+            break;
         }
-    } else {
-block_4:
-        temp_a0 = (*(u16 *)((s8 *)arg0 + 0));
-        var_t0 = (*(s32 *)((s8 *)temp_s1 + 0x14)) + (temp_a0 * 0x12);
-        var_t3 = 0;
-        if (var_s0 & 0xFF) {
-            var_t1 = (*(u16 *)((s8 *)arg0 + 2));
-            var_t2 = temp_a0;
-            if (var_t1 != 0) {
-                do {
-                    if (!((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + (-1))) & 4)) {
-                        temp_a0_2 = (*(s32 *)((s8 *)temp_s1 + 0x1C)) + ((*(u16 *)((s8 *)((void *) (var_t0 + 2)) + 6)) * 0x10);
-                        if (!((((*(f32 *)((s8 *)temp_a0_2 + 0)) * temp_f22) + ((*(f32 *)((s8 *)temp_a0_2 + 4)) * temp_f25) + ((*(f32 *)((s8 *)temp_a0_2 + 8)) * temp_f20) + (*(f32 *)((s8 *)temp_a0_2 + 0xC))) >= 0.0f)) {
-                            var_a1 = 0xFF;
-                            var_a0 = *(u8 *)var_t0;
-                            var_v1 = (*(s32 *)((s8 *)temp_s1 + 0x20)) + ((*(u16 *)((s8 *)((void *) (var_t0 + 2)) + 4)) * 6);
-                            if (var_a0 != 0) {
-                                do {
-                                    var_a0 -= 1;
-                                    temp_v0 = (*(s32 *)((s8 *)(((*(u16 *)var_v1 - (*(u16 *)((s8 *)arg0 + 4))) * 0x10) + D_800619D8) + 0xC));
-                                    var_v1 += 6;
-                                    var_a1 &= temp_v0;
-                                } while (var_a0 != 0);
-                            }
-                            if (var_a1 == 0) {
-                                var_t3 += *(u8 *)var_t0;
-                                temp_v1_2 = *(((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 2) + D_80059200);
-                                (*(u16 *)((s8 *)((void *) (var_t0 + 2)) + 2)) = temp_v1_2;
-                                if ((s16) temp_v1_2 == -1) {
-                                    
-                                    temp_v1_3 = (*(u8 *)((s8 *)(((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 0x10) + D_8002C1B0) + 0));
-                                    switch (temp_v1_3) { /* switch 1; irregular */
-                                        (*(u16 *)((s8 *)temp_a0_2 + 2)) = (u16) D_80059400;
-                                        D_800591F0 += 0xD;
-                                        D_80059400 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                        break;
-                                        (*(u16 *)((s8 *)temp_a0_2 + 2)) = (u16) D_80059402;
-                                        D_800591F2 += 7;
-                                        D_80059402 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                        break;
-                                        (*(u16 *)((s8 *)temp_a0_2 + 2)) = (u16) D_80059404;
-                                        D_800591F4 += 0xD;
-                                        D_80059404 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                        break;
-                                    }
-                                }
-                                *(((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 2) + D_80059200) = var_t2;
-                            }
+    }
+    D_80059200[face->material] = index;
+}
+
+void func_80225E2C(Region80225 *region, u8 checkClip)
+{
+    Model80225 *model;
+    View80225 *view;
+    f32 x, y, z;
+    s32 clipResult;
+    s32 start;
+    s32 remaining;
+    s32 faceIndex;
+    s32 total;
+    Face80225 *face;
+    Plane80225 *plane;
+    Index80225 *entry;
+    s32 count;
+    s32 mask;
+
+    D_800591F0 += region->countA;
+    D_800591F2 += region->countB;
+    D_800591F4 += region->countC;
+
+    model = D_80061A10;
+    view = D_8005EA2C;
+    x = view->x;
+    y = view->y;
+    z = view->z;
+    if (checkClip) {
+        clipResult = func_80224820(model, region->vertexStart, region->vertexCount);
+        if (clipResult == 0) {
+            return;
+        }
+        if (clipResult == 1) {
+            checkClip = 0;
+        }
+    }
+    start = region->faceStart;
+    face = &model->faces[start];
+    total = 0;
+    if (checkClip) {
+        remaining = region->faceCount;
+        faceIndex = start;
+        if (remaining != 0) {
+            do {
+                if (!(face->flags & 4)) {
+                    plane = &model->planes[face->plane];
+                    if (!(plane->x*x + plane->y*y + plane->z*z + plane->d >= 0.0f)) {
+                        mask = 0xFF;
+                        entry = &model->indices[face->indexStart];
+                        count = face->count;
+                        if (count != 0) {
+                            do {
+                                mask &= D_800619D8[entry->vertex - region->vertexStart].flags;
+                                entry++;
+                            } while (--count != 0);
+                        }
+                        if (mask == 0) {
+                            total += face->count;
+                            updateFace80225(face, faceIndex);
                         }
                     }
-                    var_t2 += 1;
-                    do { do { do { var_t1 -= 1; } while (0); } while (0); } while (0);
-                    var_t0 += 0x12;
-                } while (var_t1 != 0);
-                var_v1_2 = (u16 *)0x80060000;
-            } else {
-                goto block_42;
-            }
-        } else {
-            var_t1_2 = (*(u16 *)((s8 *)arg0 + 2));
-            var_t2_2 = temp_a0;
-            if (var_t1_2 != 0) {
-                do {
-                    if (!((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + (-1))) & 4)) {
-                        temp_v1_4 = (*(s32 *)((s8 *)temp_s1 + 0x1C)) + ((*(u16 *)((s8 *)((void *) (var_t0 + 2)) + 6)) * 0x10);
-                        if (!((((*(f32 *)((s8 *)temp_v1_4 + 0)) * temp_f22) + ((*(f32 *)((s8 *)temp_v1_4 + 4)) * temp_f25) + ((*(f32 *)((s8 *)temp_v1_4 + 8)) * temp_f20) + (*(f32 *)((s8 *)temp_v1_4 + 0xC))) >= 0.0f)) {
-                            var_t3 += *(u8 *)var_t0;
-                            temp_v0_3 = *(((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 2) + D_80059200);
-                            (*(u16 *)((s8 *)((void *) (var_t0 + 2)) + 2)) = temp_v0_3;
-                            if ((s16) temp_v0_3 == -1) {
-                                temp_a0_3 = ((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 0x10) + D_8002C1B0;
-                                temp_v1_5 = (*(u8 *)((s8 *)temp_a0_3 + 0));
-                                switch (temp_v1_5) { /* switch 2; irregular */
-                                    (*(u16 *)((s8 *)temp_a0_3 + 2)) = (u16) D_80059400;
-                                    D_800591F0 += 0xD;
-                                    D_80059400 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                    break;
-                                    (*(u16 *)((s8 *)temp_a0_3 + 2)) = (u16) D_80059402;
-                                    D_800591F2 += 7;
-                                    D_80059402 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                    break;
-                                    (*(u16 *)((s8 *)temp_a0_3 + 2)) = (u16) D_80059404;
-                                    D_800591F4 += 0xD;
-                                    D_80059404 = (u16) (*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0));
-                                    break;
-                                }
-                            }
-                            *(((*(u8 *)((s8 *)((void *) (var_t0 + 2)) + 0)) * 2) + D_80059200) = var_t2_2;
-                        }
-                    var_t2_2 += 1; } else { var_t2_2 += 1; }
-                    var_t1_2 -= 1;
-                    var_t0 += 0x12;
-                } while (var_t1_2 != 0);
-            }
-block_42:
-            var_v1_2 = &D_8005941C;
+                }
+                faceIndex++;
+                face++;
+            } while (--remaining != 0);
         }
-        *var_v1_2 += var_t3;
+    } else {
+        remaining = region->faceCount;
+        faceIndex = start;
+        if (remaining != 0) {
+            do {
+                if (!(face->flags & 4)) {
+                    plane = &model->planes[face->plane];
+                    if (!(plane->x*x + plane->y*y + plane->z*z + plane->d >= 0.0f)) {
+                        total += face->count;
+                        updateFace80225(face, faceIndex);
+                    }
+                }
+                faceIndex++;
+                face++;
+            } while (--remaining != 0);
+        }
     }
+    D_8005941C += total;
 }

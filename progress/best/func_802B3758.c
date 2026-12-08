@@ -368,7 +368,7 @@ loop_30:
                 var_a1 = 0;
                 if (temp_fv0_10 > (__repair_pin_0 = 0.0f)) {
                     var_a2 = temp_v0;
-                    __repair_rows: {
+                    do {
                         (*(s16 *)((s8 *)var_a2 + 6)) = 0;
                         (*(s16 *)((s8 *)var_a2 + 8)) = 0;
                         temp_v1_4 = var_a2 + 0x10;
@@ -395,8 +395,7 @@ loop_30:
                         var_a2 += 0x40;
                         (*(s32 *)((s8 *)temp_v1_6 + 0xC)) = temp_a0_2;
                         (*(s16 *)((s8 *)temp_v1_6 + 0xA)) = (s16) ((s32) (var_fv1 * (f32) (*(u8 *)((s8 *)D_8002C1B0 + 0x35))) << 6);
-                    }
-if ((f32) var_s1_2 < temp_fv0_10) goto __repair_rows;
+                    } while ((f32) var_s1_2 < temp_fv0_10);
                 }
                 if (var_a1 > 0) {
                     func_80222D10(var_fa0, temp_v0, var_a1, 4, D_8002C1B0, arg0 + 0x54);

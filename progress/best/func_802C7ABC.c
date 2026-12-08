@@ -1,238 +1,167 @@
-s32 func_80108B30(void);
-s32 func_80109DB4(f32, s32);
-s32 func_8023DF7C(s32 *, s32 *, s32, s16, s32, s32);
-s32 func_802401D0(void *, f32 *, f32);
-s32 func_80268E6C(s32, s32);
-s32 func_802A1FCC(f32, s32 *, s32, s32);
-s32 func_802A52E4(s32, s32);
-s32 func_802C77B4();
-s32 func_802C7A50();
-s32 func_802C7FF4();
-f32 func_802C9F60(s32 *);
-f32 func_802CA1E4(s32 *);
+typedef struct {
+    u8 pad0[4];
+    s16 state;
+    u8 pad6[0x10];
+    s16 frame;
+    u8 pad18[0x16];
+    s16 duration;
+} C7ABC_State;
+
+typedef struct {
+    s32 id;
+    s32 unk4;
+    u8 *object;
+} C7ABC_Entry;
+
+typedef struct {
+    f32 x, y, z;
+} C7ABC_Vec;
+
 extern s32 D_8002D420;
-extern s32 D_8002DBD0;
-extern s32 D_80030E40;
-extern s32 D_80044EB0;
+extern u8 D_8002DBD0[];
+extern u8 D_80030E40[];
+extern u8 D_80044EB0[];
 extern s32 D_8006A588;
 extern s32 D_8006A5B4;
-extern s32 D_80075518;
-extern s32 D_80075568;
-extern s32 D_8007558C;
-extern s32 D_80075598;
+extern C7ABC_State D_80075518;
+extern u8 D_80075568[];
+extern u8 D_8007558C[];
+extern f32 D_8007559C[][3];
 extern s32 D_800755F8;
-unsigned int func_802C7ABC(void)
+
+s32 func_80108B30(void);
+void func_80109DB4(s32);
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void func_802401D0(void *, C7ABC_Vec *, f32);
+void func_80268E6C(s32, s32);
+void func_802A1FCC(f32, C7ABC_State *, s32, s32);
+void func_802A52E4(s32, s32);
+void func_802C77B4(void);
+s32 func_802C7A50(void);
+s32 func_802C7FF4(void);
+f32 func_802C9F60(void *);
+f32 func_802CA1E4(void *);
+
+void func_802C7ABC(void)
 {
-  s32 *__base_D_80044EB0;
-  s32 *__base_D_80030E40;
-  s32 *__base_D_8002DBD0;
-  s32 sp18;
-  s32 sp1C;
-  f32 sp20;
-  f32 sp28[3];
-  s32 *temp_a0;
-  s32 *temp_s0;
-  s32 *var_a0;
-  s32 *var_a0_entry;
-  s32 var_a2;
-  s32 var_a2_2;
-  f32 temp_fs0;
-  f32 temp_fs0f;
-  f32 temp_ft0f;
-  f32 temp_ft1;
-  f32 temp_fv0f;
-  f32 temp_fv0f_2;
-  f32 temp_fv1;
-  s32 var_s1;
-  s32 var_s1_2;
-  s32 var_s2;
-  s32 var_v0;
-  void *temp_v0;
-  void *temp_v0_2;
-  void *var_s0;
-  var_s2 = (s32) func_802C9F60(&D_8007558C);
-  var_s1 = (s32) func_802CA1E4(&D_8007558C);
-  __base_D_8002DBD0 = &D_8002DBD0;
-  if ((*((s32 *) (((char *) __base_D_8002DBD0) + 8))) != 0)
-  {
-    var_s2 = 0;
-  }
-  if ((*((s32 *) (((char *) __base_D_8002DBD0) + 0x18))) != 0)
-  {
-    var_s1 = 0;
-  }
-  temp_a0 = (&D_8007558C) - 0x24;
-  if (((*((f32 *) (((char *) temp_a0) + 0x10))) < 0.0f) && (D_800755F8 != 0))
-  {
-    func_8023DF7C(temp_a0, &D_80075518, 0x2B, 0xA, 0x32, 2);
-  }
-  if ((*((s16 *) (((char *) (&D_80075518)) + 0x2E))) >= 0x10)
-  {
-    volatile unsigned int var_v0_arm;
-    if ((var_s2 == 0) && (var_s1 == 0))
-    {
-      var_a2 = 0x12;
-      var_a0_entry = &D_80075568;
-      var_v0_arm = 0x28;
-      goto block_53;
-    }
-    if ((*((s16 *) (((char *) (&D_80075518)) + 4))) != 0x17)
-    {
-      if ((*((s16 *) (((char *) (&D_80075518)) + 4))) == 0x18)
-      {
-        if (var_s2 == 0)
-        {
-          var_a2 = 0x12;
-          var_a0_entry = &D_80075568;
-          var_v0_arm = 0x28;
-          goto block_53;
+    s32 horiz, vert, i;
+    s16 state;
+    u8 *actor;
+    u8 *inputFlags, *loopFlags, *exitFlags;
+    u8 *entryTable;
+    u8 *initialActor;
+    C7ABC_State *earlyAnim, *loopAnim, *exitAnim;
+    u8 *entry;
+    C7ABC_Vec input, output;
+    f32 (*matrix)[3];
+    f32 y, z;
+    f32 pitch, blend;
+
+    horiz = (s32)func_802C9F60(D_8007558C);
+    vert = (s32)func_802CA1E4(D_8007558C);
+    inputFlags = D_8002DBD0;
+    if (*(s32 *)(inputFlags + 8) != 0)
+        horiz = 0;
+    if (*(s32 *)(inputFlags + 0x18) != 0)
+        vert = 0;
+    initialActor = D_8007558C - 0x24;
+    if (*(f32 *)(initialActor + 0x10) < 0.0f && D_800755F8 != 0)
+        func_8023DF7C(initialActor, &D_80075518, 0x2B, 0xA, 0x32, 2);
+
+    earlyAnim = &D_80075518;
+    if (earlyAnim->duration >= 0x10) {
+        if (horiz == 0 && vert == 0) {
+            func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+            return;
         }
-        goto block_25;
-      }
-      if (((*((s16 *) (((char *) (&D_80075518)) + 4))) == 0x19) && (var_s1 == 0))
-      {
-        var_a0_entry = &D_80075568;
-        var_a2 = 0x12;
-        var_v0_arm = 0x28;
-        goto block_53;
-      }
-      goto block_25;
-    }
-    if (var_s2 == 0)
-    {
-      var_a2_2 = 0x19;
-      goto block_18;
-    }
-    if (var_s1 == 0)
-    {
-      var_a2_2 = 0x18;
-      block_18:
-      func_8023DF7C(&D_80075568, &D_80075518, var_a2_2, *((s16 *) (((char *) (&D_80075518)) + 0x16)), 0x28, 2);
-
-    }
-    block_25:
-    func_802C77B4();
-
-    __base_D_80044EB0 = &D_80044EB0;
-    if ((*((s16 *) (((char *) __base_D_80044EB0) + 0x11E))) != 0)
-    {
-      var_s1_2 = 0;
-      var_s0 = (void *) ((0x108) + (s32) __base_D_80044EB0);
-      temp_fs0 = *((f32 *) 0x21855C);
-      temp_fs0f = *((f32 *) 0x218560);
-      for (;;)
-      {
-        if ((*((s32 *) (((char *) var_s0) + 0x1C))) != (-1))
-        {
-          temp_v0 = *((s32 **) (((char *) var_s0) + 0x24));
-          if (temp_v0 != NULL)
-          {
-            if (!((*((u8 *) (((char *) temp_v0) + 1))) & 0x20))
-            {
-              var_s0 += 0xC;
-              goto block_37;
+        earlyAnim = &D_80075518;
+        state = earlyAnim->state;
+        if (state == 0x17) {
+            if (horiz == 0) {
+                func_8023DF7C(D_80075568, earlyAnim, 0x19, earlyAnim->frame, 0x28, 2);
+            } else if (vert == 0) {
+                func_8023DF7C(D_80075568, earlyAnim, 0x18, earlyAnim->frame, 0x28, 2);
             }
-            __base_D_80030E40 = &D_80030E40;
-            if ((*((s32 *) (((char *) __base_D_80030E40) + 0x14))) & 1)
-            {
-              func_802A52E4(1, 9);
-              func_802A52E4(1, 0xD);
-              func_802A52E4(1, 7);
-              func_802A52E4(1, 0xB);
-              var_s0 += 0xC;
-              block_37:
-              var_s1_2 += 1;
-
-              if (var_s1_2 >= 5)
-              {
-                goto block_38;
-              }
-              continue;
+        } else if (state == 0x18) {
+            if (horiz == 0) {
+                func_8023DF7C(D_80075568, earlyAnim, 0x12, 0xA, 0x28, 2);
+                return;
             }
-            if (func_80108B30() == 0)
-            {
-              func_80109DB4(temp_fs0, 0);
-              func_80268E6C(1, -0x3E8);
+        } else if (state == 0x19) {
+            if (vert == 0) {
+                func_8023DF7C(D_80075568, earlyAnim, 0x12, 0xA, 0x28, 2);
+                return;
             }
-            func_802A1FCC(temp_fs0, &D_80075518, 9, 0);
-            func_802A1FCC(temp_fs0, &D_80075518, 0xD, 0);
-            func_802A1FCC(temp_fs0f, &D_80075518, 7, 0);
-            func_802A1FCC(temp_fs0f, &D_80075518, 0xB, 0);
-            var_a0 = &D_80075568;
-            var_a2 = 0x12;
-            var_v0_arm = 0x28;
-            goto block_53;
-          }
-          goto block_38;
         }
-        break;
-      }
-
-      goto block_39;
-    }
-    goto block_38;
-  }
-  block_38:
-  block_39:
-  if ((D_8002D420 & 1) && ((*((s16 *) (((char *) (&D_80075518)) + 0x2E))) >= 2))
-  {
-    temp_v0_2 = (&D_80075598) + 4;
-    sp18 = 0;
-    sp1C = 0;
-    sp20 = *((f32 *) 0x218564);
-    temp_fv0f = *((f32 *) (((char *) (&sp18)) + 4));
-    temp_ft0f = *((f32 *) (((char *) (&sp18)) + 8));
-    temp_s0 = temp_v0_2 - 0x34;
-    temp_fv1 = (temp_fv0f * (*((f32 *) (((char *) temp_v0_2) + 4)))) + (temp_ft0f * (*((f32 *) (((char *) temp_v0_2) + 8))));
-    temp_ft1 = (temp_fv0f * (*((f32 *) (((char *) temp_v0_2) + 0x10)))) + (temp_ft0f * (*((f32 *) (((char *) temp_v0_2) + 0x14))));
-    temp_fv0f_2 = (temp_fv0f * (*((f32 *) (((char *) temp_v0_2) + 0x1C)))) + (temp_ft0f * (*((f32 *) (((char *) temp_v0_2) + 0x20))));
-    D_8006A5B4 = 3;
-    sp28[0] = temp_fv1;
-    sp28[1] = temp_ft1;
-    sp28[2] = temp_fv0f_2;
-    sp28[0] = temp_fv1 + (*((f32 *) (((char *) temp_s0) + 0x24)));
-    sp28[1] = temp_ft1 + (*((f32 *) (((char *) temp_s0) + 0x28)));
-    sp28[2] = temp_fv0f_2 + (*((f32 *) (((char *) temp_s0) + 0x2C)));
-    func_802401D0(temp_v0_2 - 0x10, sp28, 1.0f);
-    if (D_8006A588 == 0)
-    {
-      if (func_802C7FF4() != 0)
-      {
-        var_a0 = temp_s0;
-        if (func_802C7A50() != 0)
-        {
-          var_a2 = 0x21;
-          goto block_52;
+        func_802C77B4();
+        entryTable = D_80044EB0;
+        i = 0;
+        if (*(s16 *)(entryTable + 0x11E) != 0) {
+            loopFlags = D_80030E40;
+            loopAnim = &D_80075518;
+            entry = entryTable + 0x108;
+            pitch = *(f32 *)0x21855C;
+            blend = *(f32 *)0x218560;
+            do {
+                C7ABC_Entry *slot = (C7ABC_Entry *)(entry + 0x1C);
+                if (slot->id == -1 || slot->object == NULL)
+                    break;
+                if (slot->object[1] & 0x20) {
+                    if (*(s32 *)(loopFlags + 0x14) & 1) {
+                        func_802A52E4(1, 9);
+                        func_802A52E4(1, 0xD);
+                        func_802A52E4(1, 7);
+                        func_802A52E4(1, 0xB);
+                    } else {
+                        if (func_80108B30() == 0) {
+                            func_80109DB4(0);
+                            func_80268E6C(1, -1000);
+                        }
+                        func_802A1FCC(pitch, loopAnim, 9, 0);
+                        func_802A1FCC(pitch, loopAnim, 0xD, 0);
+                        func_802A1FCC(blend, loopAnim, 7, 0);
+                        func_802A1FCC(blend, loopAnim, 0xB, 0);
+                        func_8023DF7C(D_80075568, loopAnim, 0x12, 0xA, 0x28, 2);
+                        return;
+                    }
+                }
+                entry += sizeof(C7ABC_Entry);
+                i++;
+            } while (i < 5);
         }
-      }
     }
-    else
-      if ((func_802C7FF4() != 0) && (func_802C7A50() != 0))
-    {
-      var_a0 = temp_s0;
-      if ((*((s32 *) (((char *) __base_D_8002DBD0) + 8))) != 0)
-      {
-        var_a2 = 0x4C;
-      }
-      else
-        if ((*((s32 *) (((char *) __base_D_8002DBD0) + 0x18))) != 0)
-      {
-        var_a2 = 0x4B;
-      }
-      else
-      {
-        var_a0 = temp_s0;
-        var_a2 = 0x1B;
-      }
-      block_52:
-      var_v0 = 0x1E;
 
-      block_53:
-      func_8023DF7C(var_a0, &D_80075518, var_a2, 0xA, var_v0, 2);
-
+    if (D_8002D420 & 1) {
+        exitAnim = &D_80075518;
+        if (exitAnim->duration >= 2) {
+            volatile C7ABC_Vec *v = &input;
+            matrix = D_8007559C;
+            input.x = 0.0f;
+            input.y = 0.0f;
+            input.z = *(f32 *)0x218564;
+            y = v->y;
+            z = v->z;
+            output.x = y * matrix[0][1] + z * matrix[0][2];
+            output.y = y * matrix[1][1] + z * matrix[1][2];
+            output.z = y * matrix[2][1] + z * matrix[2][2];
+            actor = (u8 *)matrix - 0x34;
+            D_8006A5B4 = 3;
+            output.x += *(f32 *)(actor + 0x24);
+            output.y += *(f32 *)(actor + 0x28);
+            output.z += *(f32 *)(actor + 0x2C);
+            func_802401D0((u8 *)matrix - 0x10, &output, 1.0f);
+            if (D_8006A588 == 0) {
+                if (func_802C7FF4() && func_802C7A50())
+                    func_8023DF7C(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
+            } else if (func_802C7FF4() && func_802C7A50()) {
+                exitFlags = D_8002DBD0;
+                if (*(s32 *)(exitFlags + 8) != 0)
+                    func_8023DF7C(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
+                else if (*(s32 *)(exitFlags + 0x18) != 0)
+                    func_8023DF7C(actor, exitAnim, 0x4B, 0xA, 0x1E, 2);
+                else
+                    func_8023DF7C(actor, exitAnim, 0x1B, 0xA, 0x1E, 2);
+            }
+        }
     }
-  }
-
-
 }
-

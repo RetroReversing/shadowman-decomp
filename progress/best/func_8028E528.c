@@ -23,7 +23,7 @@ void func_8028E528(void) {
     sp18[0] += *(f32 *)(D_8006A4FC + 0x24);
     sp18[1] += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x215528;
     sp18[2] += *(f32 *)(D_8006A4FC + 0x2C);
-    temp_fs0 = (f32)(((s32)func_80113AD0() % (s32)sixty) + 1);
+    temp_fs0 = (f32)(((s32)((u32)func_80113AD0() % sixty)) + 1);
     temp_v1 = func_80113AD0() % sixty;
     temp_fv1 = *(f32 *)0x21552C;
     temp_fs0_2 = temp_fs0 - temp_fv1;
@@ -35,3 +35,4 @@ void func_8028E528(void) {
     sp28[1] = func_802759C4(sp28[1]);
     func_802A5EC4(sp18, sp28, &D_217B0C, 0, 1, D_8007AFF8[0x40]);
 }
+

@@ -102,7 +102,7 @@ loop_6:
                             sp20 = temp_f0_6 / temp_f13_2;
                         }
                         temp = *(f32 *)0x202414;
-                        temp_f11_5 = temp - (temp_f13_2 / temp_f5);
+                        do { temp_f11_5 = temp - (temp_f13_2 / temp_f5); } while (0);
                         temp_f11_6 = temp_f11_5 * temp_f11_5 * sp20;
                         if ((u32) D_80069720 < 0xFA0U) {
                             if (M2C_FIELD(temp_a2, u8 *, 3) == 0) {

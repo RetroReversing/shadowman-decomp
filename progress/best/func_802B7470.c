@@ -24,6 +24,7 @@ extern s32 D_8007BD8C;
 
 typedef struct { void * f0; s32 f4; s32 f8; s32 fC; s32 f10; s8 f14; u8 pad_15[0x1]; s8 f16; s8 f17; s8 f18; s8 f19; u8 pad_1A[0x2]; f32 f1C; s32 f20; void * f24; void * f28; s32 f2C; } PtrRec_var_s0;
 s32 func_802B7470(void *arg0, void *arg1, s32 arg2) {
+  u32 guard_value;
     f32 temp_fv0;
     s32 temp_v0_2;
     s32 temp_v0_3;
@@ -61,17 +62,19 @@ s32 func_802B7470(void *arg0, void *arg1, s32 arg2) {
     var_v0 = 1;
     if (var_s4 == 1) {
         var_s0 = var_a1;
-        if (var_a1 != NULL) {
-            var_v1_2 = var_s4 & 0xFF;
-            goto block_31;
-        }
+        if (var_a1 == NULL) {
         /* Duplicate return node #47. Try simplifying control flow for better match */
         return var_v0;
     }
+        else {
+            var_v1_2 = var_s4 & 0xFF;
+            goto block_31;
+        }}
     if (temp_s2 != (void *)1) {
         s32 var_a2_arm;
-        if ((temp_s2 != NULL) && ((u32) temp_s2 < 9U)) {
-            var_a2_arm = 0;
+        guard_value = ((temp_s2 != NULL) && ((u32) temp_s2 < 9U));
+        var_a2_arm = 0;
+        if (guard_value) {
             if ((u32) temp_s2 >= 6U) {
                 var_v0 = 0;
                 if (*(s32 *)0x8007BD80 != 0) {
@@ -80,7 +83,7 @@ s32 func_802B7470(void *arg0, void *arg1, s32 arg2) {
                     ((PtrRec_var_s0 *) var_s0)->f0 = arg1;
                     ((PtrRec_var_s0 *) var_s0)->f8 = arg2;
                     ((PtrRec_var_s0 *) var_s0)->f20 = 0;
-                    ((PtrRec_var_s0 *) var_s0)->f16 = 0;
+                    ((PtrRec_var_s0 *) var_s0)->f16 = 2;
                     ((PtrRec_var_s0 *) var_s0)->f18 = 0;
                     ((PtrRec_var_s0 *) var_s0)->f14 = 0;
                     (*(s8 *)((s8 *)var_s0 + 0x15)) = 0;
@@ -89,10 +92,7 @@ s32 func_802B7470(void *arg0, void *arg1, s32 arg2) {
                     if (temp_s2 == (void *)6) {
                         var_v0_2 = 1;
                     } else {
-                        var_v0_2 = 3;
-                        if (temp_s2 == (void *)7) {
-                            var_v0_2 = 2;
-                        }
+                        var_v0_2 = (temp_s2 == (void *)7) ? 2 : 3;
                     }
                     ((PtrRec_var_s0 *) var_s0)->f10 = var_v0_2;
                     do { temp_v0 = func_80103878(8, 2, 0); } while (0);

@@ -47,8 +47,8 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2_in) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);
         temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
         temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8);
-        sp30[0] = sqrtf(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
-        sp30[1] = sqrtf(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
+        sp30[0] = ((f32 (*)(f32, f32))sqrtf)(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
+        sp30[1] = ((f32 (*)(f32, f32))sqrtf)(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
         sp30[2] = 0;
         func_8025DAB8(sp30, sp40);
         temp_fv0_2 = *(f32 *)0x216854;

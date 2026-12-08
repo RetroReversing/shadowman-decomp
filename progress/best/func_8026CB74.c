@@ -96,6 +96,7 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     void *temp_v1;
     void *temp_v1_2;
     void *var_s2;
+    s8 *temp;
 
     temp_v0 = (((Rec_func_8026CB74_arg0 *) arg0)->m64);
     var_s3 = (((Rec_func_8026CB74_temp_v0 *) temp_v0)->m20);
@@ -115,11 +116,13 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
             temp_fs3f = (f32) (((Rec_func_8026CB74_temp_v0_2 *) temp_v0_2)->m4);
             temp_s0 = (((Rec_func_8026CB74_var_s2 *) var_s2)->m2);
             temp_s5 = (((Rec_func_8026CB74_var_s2 *) var_s2)->m0);
+            temp = (s8 *)((s8 *)((temp_s0 * 8) + temp_s1) + 4);
             temp_fs3 = -sqrtf((temp_fs2f * temp_fs2f) + (temp_fs3f * temp_fs3f));
-            (*(s8 *)((s8 *)((temp_s0 * 8) + temp_s1) + 4)) = (s8) (!(temp_fs4 <= temp_fs4f)) ? (s32) ((s32) temp_fs4f) : (s32) ((s32) (temp_fs4f - temp_fs4) | 0x80000000);
+            (*temp) = (s8) (!(temp_fs4 <= temp_fs4f)) ? (s32) ((s32) temp_fs4f) : (s32) ((s32) (temp_fs4f - temp_fs4) | 0x80000000);
             temp_fv0 = (arg4 * *(f32 *)0x20E4B0) + *(f32 *)0x20E4B4;
             if (temp_fs4 <= temp_fv0) {
-                var_v1_2 = (s32) (temp_fv0 - temp_fs4) | 0x80000000;
+                var_v1_2 = (s32) (temp_fv0 - temp_fs4);
+var_v1_2 = var_v1_2 | 0x80000000;
             } else {
                 var_v1_2 = (s32) temp_fv0;
             }
@@ -144,14 +147,17 @@ void func_8026CB74(void *arg0, s8 arg1, f32 arg2, f32 arg3, f32 arg4) {
             (((Rec_func_8026CB74_temp_v1 *) temp_v1)->m0) = (s16) (s32) (temp_fs0_2 * temp_fv0f);
             (((Rec_func_8026CB74_temp_v1 *) temp_v1)->m2) = (s16) (s32) temp_fs0f_3;
             if ((*(f32 *)0x20E4E0 < temp_fs3) && (temp_fs3 < *(f32 *)0x20E4E4)) {
+do {
                 temp_v1_2 = (temp_s0 * 8) + temp_s1;
                 (((Rec_func_8026CB74_temp_v1_2 *) temp_v1_2)->m7) = arg1;
                 (((Rec_func_8026CB74_temp_v1_2 *) temp_v1_2)->m4) = 0xFF;
                 (((Rec_func_8026CB74_temp_v1_2 *) temp_v1_2)->m5) = 0xFF;
                 (((Rec_func_8026CB74_temp_v1_2 *) temp_v1_2)->m6) = 0xFF;
-            } else {
+} while (0);
+} else {
                 temp_fv0f_2 = (f32) (arg1 & 0xFF);
-                temp_fv0_3 = temp_fv0f_2 - (-temp_fs3 * temp_fv0f_2 * *(f32 *)0x20E4E8);
+                temp_fv0_3 = temp_fv0f_2;
+                temp_fv0_3 -= ((-temp_fs3 * temp_fv0f_2 * *(f32 *)0x20E4E8));
                 temp_v0_3 = (temp_s0 * 8) + temp_s1;
                 if (!(temp_fs4 <= temp_fv0_3)) {
                     (((Rec_func_8026CB74_temp_v0_3 *) temp_v0_3)->m7) = (s8) (s32) temp_fv0_3;

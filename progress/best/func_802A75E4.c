@@ -34,7 +34,7 @@ extern char D_8007DB88[];
  * Saved: [0x40, 0x44, 0x50, 0x54, 0x58, 0x5c], gap at: 0x48. */
 typedef struct { unsigned char pad_0[68]; int field_44; unsigned char pad_48[8]; unsigned char field_50; unsigned char pad_51[3]; float field_54; float field_58; float field_5C; unsigned char pad_60[12]; float field_6C; float field_70; float field_74; } __repair_record_arg0;
 void func_802A75E4(void *arg0, void *arg1) {
-    f32 sp20[3];
+    f32 sp20[4];
     f32 sp30[3];
     f32 *var_v0;
     f32 temp_a3;
@@ -64,16 +64,16 @@ void func_802A75E4(void *arg0, void *arg1) {
         temp_a3 = ((__repair_record_arg0*)arg0)->field_54;
         temp_t0 = ((__repair_record_arg0*)arg0)->field_58;
         temp_t1 = ((__repair_record_arg0*)arg0)->field_5C;
-        sp20[0] = temp_a3;
-        sp20[1] = temp_t0;
-        sp20[2] = temp_t1;
+        sp20[1] = temp_a3;
+        sp20[2] = temp_t0;
+        sp20[3] = temp_t1;
         temp_fv0 = *var_v0;
         temp_ft0 = ((__repair_record_arg0*)arg0)->field_6C * temp_fv0;
         temp_fv0f = ((__repair_record_arg0*)arg0)->field_70 * temp_fv0;
         temp_fv1 = ((__repair_record_arg0*)arg0)->field_74 * temp_fv0;
-        sp20[1] += temp_fv0f;
-        sp20[0] += temp_ft0;
-        sp20[2] += temp_fv1;
+        sp20[2] += temp_fv0f;
+        sp20[1] += temp_ft0;
+        sp20[3] += temp_fv1;
         temp_fs0 = sqrtf((temp_ft0 * temp_ft0) + (temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1));
         temp_fv0f = ((__repair_record_arg0*)arg0)->field_6C / temp_fs0;
         sp30[0] = temp_fv0f;
@@ -96,8 +96,8 @@ void func_802A75E4(void *arg0, void *arg1) {
          temp_fv1f = (sp30[1] * D_8005EA48) + (temp_fv0f_3 * D_8005EA40); 
         temp_fv0_4 = (temp_fv1_2 * temp_fv0_3) + (temp_fv1f * D_8005EA40);
         temp_fa0 = (temp_fv1_2 * D_8005EA40) + (temp_fv1f * D_8005EA48);
-        temp_fv0f_4 = (temp_ft2 * D_8005EA44) + (temp_fv0_4 * D_8005EA4C);
         temp_fv0_5 = (temp_ft2 * temp_ft3) + (temp_fv0_4 * D_8005EA44);
+        temp_fv0f_4 = (temp_ft2 * D_8005EA44) + (temp_fv0_4 * D_8005EA4C);
         ((__repair_record_arg0*)arg0)->field_58 += (temp_fa0 * temp_fs0f_2 * temp_fs1);
         ((__repair_record_arg0*)arg0)->field_70 = (f32) (temp_fa0 * temp_fs0 * temp_fs1);
         ((__repair_record_arg0*)arg0)->field_6C = (f32) (temp_fv0f_4 * temp_fs0 * temp_fs1);

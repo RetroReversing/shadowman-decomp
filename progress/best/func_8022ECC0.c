@@ -1,101 +1,57 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern float D_8002D204;
-s32 func_8022EEB8();
-extern char D_8002C100[];
+typedef struct { u32 w0; u32 w1; } GfxCmd;
+typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
+extern GfxCmd *D_8005387C;
+extern GfxCmd *D_80056998;
+extern GfxCmd *D_800569A4;
+extern f32 D_8002D204;
 extern u16 D_8002C110;
-extern s16 D_8002C112;
+extern u16 D_8002C112;
 extern s32 D_8002C240;
-extern char D_8002D200[];
-extern void *D_8005387C;
-extern void *D_80056998;
-extern void *volatile D_800569A4;
-extern char D_80059820[];
+extern ViewportData D_8002C100;
+extern ViewportData D_80059820[];
+
+#define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define SCALE (*(f32 *)0x20214C)
+#define SCISSOR(pkt, ulx, uly, lrx, lry) { GfxCmd *_s = (GfxCmd *)(pkt); \
+    _s->w0 = 0xED000000 | (((s32)((f32)(ulx) * SCALE) & 0xFFF) << 12) | ((s32)((f32)(uly) * SCALE) & 0xFFF); \
+    _s->w1 = (((s32)((f32)(lrx) * SCALE) & 0xFFF) << 12) | ((s32)((f32)(lry) * SCALE) & 0xFFF); }
 
 void func_8022ECC0(s16 arg0, s16 arg1) {
-    char *__base_D_80059820;
-    s32 *temp_v0;
-    f32 temp_fv1;
-    s16 temp_v1_2;
-    s16 temp_v1_3;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_fv1f;
-    s32 temp_fv1f_2;
-    s32 temp_v1;
-    void *temp_a2;
-    void *temp_a3;
-    void *temp_t0;
-    void *temp_t1;
-    void *temp_t2;
-    void *temp_t3;
-    void *__fence_temp_a2;
+    GfxCmd *a, *b, *c;
+    s16 x, y;
+    s16 top, bottom;
+    u32 cmd;
+    u32 w0, w1;
+    ViewportData *vp;
 
-    temp_t1 = (void *)(D_8005387C);
-    temp_a3 = D_8005387C; temp_t1 = (void *)((char *)temp_t1 + (s32)(8));
-    temp_t0 = D_80056998;
-    temp_t2 = (void *)(D_80056998); temp_t2 = (void *)((char *)temp_t2 + (s32)(8));
-    temp_fv1 = *(f32 *)0x20214C;
-    temp_t3 = (void *)(D_800569A4);
-    temp_a2 = D_800569A4; temp_t3 = (void *)((char *)temp_t3 + (s32)(8));
-    D_8005387C = temp_t1;
-    D_80056998 = temp_t2;
-    D_800569A4 = temp_t3;
-    temp_fv1f = (s32) ((f32) arg0 * D_8002D204);
-    temp_fv1f_2 = (s32) ((f32) arg1 * D_8002D204);
-    temp_a1 = temp_fv1f << 0x10;
-    temp_a0 = ((s32) ((f32) (s16) (temp_fv1f - temp_fv1f_2) * temp_fv1) & 0xFFF) | 0xED000000;
-    M2C_FIELD(temp_a3, s32 *, 0) = temp_a0;
-    temp_v1 = (((s32) ((f32) D_8002C110 * temp_fv1) & 0xFFF) << 0xC) | ((s32) ((f32) (s16) (D_8002C112 - (temp_fv1f + temp_fv1f_2)) * temp_fv1) & 0xFFF);
-    M2C_FIELD(temp_a3, s32 *, 4) = temp_v1;
-    M2C_FIELD(temp_t0, s32 *, 0) = temp_a0;
-    M2C_FIELD(temp_t0, s32 *, 4) = temp_v1;
-    M2C_FIELD(temp_a2, s32 *, 0) = temp_a0;
-    M2C_FIELD(temp_a2, s32 *, 4) = temp_v1;
-    if (temp_a1 == 0) {
-void *__repair_cached_pointer = D_8005387C;
-
-        D_8005387C = temp_t1 + 8;
-        M2C_FIELD(__repair_cached_pointer, s32 *, 8) = 0xDC080008;
-        M2C_FIELD(temp_t1, s32 **, 4) = D_8002C100;
-        D_80056998 = temp_t2 + 8;
-        M2C_FIELD(D_80056998, s32 *, 8) = 0xDC080008;
-        M2C_FIELD(temp_t2, s32 **, 4) = D_8002C100;
-        D_800569A4 = temp_t3 + 8;
-        M2C_FIELD(D_800569A4, s32 *, 8) = 0xDC080008;
-        return;
+    x = arg0 * D_8002D204;
+    y = arg1 * D_8002D204;
+    top = x - y;
+    bottom = D_8002C112 - (x + y);
+    a = D_8005387C++;
+    b = D_80056998++;
+    c = D_800569A4++;
+    w0 = 0xED000000 | ((s32)(top * SCALE) & 0xFFF);
+    w1 = (((s32)(D_8002C110 * SCALE) & 0xFFF) << 12) | ((s32)(bottom * SCALE) & 0xFFF);
+    GCMD(a, w0, w1);
+    GCMD(b, w0, w1);
+    do { GCMD(c, w0, w1); } while (0);
+    if (x == 0) {
+        GCMD(D_8005387C++, 0xDC080008, &D_8002C100);
+        GCMD(D_80056998++, 0xDC080008, &D_8002C100);
+        GCMD(D_800569A4++, 0xDC080008, &D_8002C100);
+    } else {
+        vp = &D_80059820[D_8002C240];
+        vp->vscale[2] = 0x3FF;
+        vp->vscale[0] = D_8002C110 * 2;
+        vp->vtrans[0] = D_8002C110 * 2;
+        vp->vscale[1] = D_8002C112 * 2;
+        vp->vtrans[3] = 0;
+        vp->vtrans[2] = 0;
+        vp->vscale[3] = 0;
+        vp->vtrans[1] = D_8002C112 * 2 - y * 2;
+        GCMD(D_8005387C++, 0xDC080008, vp);
+        GCMD(D_80056998++, 0xDC080008, vp);
+        GCMD(D_800569A4++, 0xDC080008, vp);
     }
-    D_80056998 = temp_t2 + 8;
-    D_8005387C = temp_t1 + 8;
-    D_800569A4 = temp_t3 + 8;
-    __base_D_80059820 = D_80059820;
-    temp_v0 = (D_8002C240 * 0x10) + __base_D_80059820;
-    M2C_FIELD(temp_v0, s16 *, 4) = 0x3FF;
-    temp_v1_2 = D_8002C110 * 2;
-    M2C_FIELD(temp_v0, s16 *, 0) = temp_v1_2;
-    M2C_FIELD(temp_v0, s16 *, 8) = temp_v1_2;
-    temp_v1_3 = D_8002C112 + (D_8002C112 * 1);
-    M2C_FIELD(temp_v0, s16 *, 2) = temp_v1_3;
-    M2C_FIELD(temp_v0, s16 *, 0xE) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
-    M2C_FIELD(temp_v0, s16 *, 6) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0xA) = (s16) (temp_v1_3 - (temp_fv1f_2 * 2));
-    M2C_FIELD(D_8005387C, s32 *, 8) = 0xDC080008;
-    M2C_FIELD(temp_t1, s32 **, 4) = temp_v0;
-    M2C_FIELD(D_80056998, s32 *, 8) = 0xDC080008;
-    M2C_FIELD(temp_t2, s32 **, 4) = temp_v0;
-    M2C_FIELD(D_800569A4, s32 *, 8) = 0xDC080008;
-    M2C_FIELD(temp_t3, s32 **, 4) = temp_v0;
 }

@@ -61,6 +61,7 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void *var_t4;
     void *var_t5;
     void *var_t6;
+    void *var_t6_entry;
     s32 temp;
 
     temp = arg1 & 0xFF;
@@ -77,7 +78,7 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
             temp_t6_4 = temp_t6_3 + 8;
             temp_t6_5 = temp_t6_4 + 8;
             temp_t6_6 = temp_t6_5 + 8;
-            var_t6 = temp_t6_6 + 8;
+            var_t6_entry = temp_t6_6 + 8;
             temp_a3 = (arg2 & 7) << 0x15;
             temp_a1_2 = (s32) (arg4 << 0x10) >> 0x11;
             temp_a1_3 = (((s32) (temp_a1_2 + 7) >> 3) & 0x1FF) << 9;
@@ -145,9 +146,9 @@ void *func_8021E3F0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         goto block_11;
     }
     temp_t6_19 = arg0 + 8;
-    var_t0 = temp_t6_19;
     temp_t6_20 = temp_t6_19 + 8;
     var_t1 = temp_t6_20;
+    var_t0 = temp_t6_19;
     temp_t6_21 = temp_t6_20 + 8;
     var_t2 = temp_t6_21;
     temp_t6_22 = temp_t6_21 + 8;

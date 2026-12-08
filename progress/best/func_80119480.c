@@ -31,7 +31,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
   sp20 = 0;
   if (var_s5 != 0)
   {
-    do
+    loop_goto_1:
     {
       do
       {
@@ -39,7 +39,10 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       }
       while (0);
     }
-    while (0);
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     var_a0 = 0;
     var_s2_3 = var_s2_2 + 8;
     *((s32 *) (((char *) var_s2_2) + 4)) = func_80108BB4((*((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x28)))) + 0x10))) + 8, *((s32 *) (((char *) arg0) + 0x2C)));
@@ -81,10 +84,10 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       {
         *arg1 = ((u16) (*arg1)) + 0x20;
       }
-      __repair_phase_temp_a1 = *((u32 *) (((char *) arg0) + 0x1C));
+      __repair_phase_temp_a1 = *((volatile u32 *) (((char *) arg0) + 0x1C));
       do
       {
-        *((s32 *) (((char *) arg0) + 0x3C)) = (s32) ((*((u32 *) (((char *) arg0) + 0x1C))) & 0xF);
+        *((s32 *) (((char *) arg0) + 0x3C)) = (s32) ((*((volatile u32 *) (((char *) arg0) + 0x1C))) & 0xF);
       }
       while (0);
       *((s32 *) (((char *) arg0) + 0x44)) = (s32) ((*((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x28)))) + 0))) + (((__repair_phase_temp_a1 >> 4) + 1) * 9));

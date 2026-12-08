@@ -17,7 +17,7 @@ s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32); /* extern */
 s32 func_8024D390();                            /* extern */
 s32 func_802C0C1C(s32);                     /* extern */
 extern s32 D_80044EB0;
-extern s32 D_8005EA80;
+extern u8 D_8005EA80[];
 extern s32 D_80061A10;
 extern s32 D_80075518;
 extern s32 D_80075568;
@@ -56,7 +56,7 @@ void func_8024D0B0(void *arg0) {
     temp_s2 = (((__repair_record_temp_s1*)temp_s1)->field_6C);
     temp_v1 = (*(s32 *)((s8 *)temp_s2 + 0));
     __base_D_80044EB0 = &D_80044EB0;
-    if (((temp_v1 == 0) || (temp_v1 == 7)) && (temp_fv1 = (((__repair_record_temp_s1*)temp_s1)->field_4) - (*(f32 *)((s8 *)&D_80075568 + 0x28)), temp_fv0 = (((__repair_record_temp_s1*)temp_s1)->field_8) - (*(f32 *)((s8 *)&D_80075568 + 0x2C)), (((((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24))) * ((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24)))) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < *(f32 *)0x202FD4)) && ((*(s32 *)((s8 *)__base_D_80044EB0 + 0x160)) != 0) && ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x176)) != 0) && (temp_v0 = ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x178)) * 0xC) + &D_8005EA80, temp_a0 = (*(s32 *)((s8 *)temp_v0 + 4)), D_80061A10 = (*(s32 *)((s8 *)temp_v0 + 0)), (temp_a0 == temp_s1))) {
+    if (((temp_v1 == 0) || (temp_v1 == 7)) && (temp_fv1 = (((__repair_record_temp_s1*)temp_s1)->field_4) - (*(f32 *)((s8 *)&D_80075568 + 0x28)), temp_fv0 = (((__repair_record_temp_s1*)temp_s1)->field_8) - (*(f32 *)((s8 *)&D_80075568 + 0x2C)), (((((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24))) * ((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24)))) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < *(f32 *)0x202FD4)) && ((*(s32 *)((s8 *)__base_D_80044EB0 + 0x160)) != 0) && ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x176)) != 0) && (temp_v0 = ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x178)) * 0xC) + D_8005EA80, temp_a0 = (*(s32 *)((s8 *)temp_v0 + 4)), D_80061A10 = (*(s32 *)((s8 *)temp_v0 + 0)), (temp_a0 == temp_s1))) {
         temp_fa0 = (((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24));
         sp48 = temp_fa0;
         temp_fa1 = (((__repair_record_temp_s1*)temp_s1)->field_8) - (*(f32 *)((s8 *)&D_80075568 + 0x2C));

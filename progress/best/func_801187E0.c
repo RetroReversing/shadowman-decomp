@@ -49,12 +49,13 @@ s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
     u8 *var_a1;
     u8 *var_s2;
     u8 var_s1;
-    u8 var_v0;
+    u8 var_v0_entry;
 
     var_s3 = arg1;
     var_a1 = arg2;
     sp10.unk_2C = 0;
-loop_1:
+for (;;)
+{
     var_s1 = *var_a1;
     var_s2 = var_a1;
     if (var_s1 != 0) {
@@ -82,7 +83,7 @@ block_5:
 block_9:
         var_s2 += 1;
         if (var_s1 != 0) {
-            var_v0 = 0;
+            var_v0_entry = 0;
             sp10.unk_30 = 0;
 __base_D_102690 = &D_102690;
     for (;;)
@@ -131,22 +132,20 @@ do {
                     arg3 = temp_v0_3 + 4;
                 } else {
                     sp10.unk_24 = 0;
-loop_32:
-                    if ((u32) (*var_s2 - 0x30) < 0xAU) {
+                    while ((u32) (*var_s2 - 0x30) < 0xAU) {
                         var_s2 += 1;
                         if (sp10.unk_24 < 0x3E7) {
                             sp10.unk_24 = ((sp10.unk_24 * 0xA) + var_s2[-1]) - 0x30;
                         }
-                        goto loop_32;
                     }
                 }
             }
             if (func_80118778(&D_1026B0, *var_s2) != 0) {
                 var_s2 += 1;
-                var_v0 = var_s2[-1];
+                var_v0_2 = var_s2[-1];
             }
-            sp10.unk_34 = var_v0;
-            var_v0_2 = var_v0 & 0xFF;
+            sp10.unk_34 = var_v0_2;
+            var_v0_2 = var_v0_2 & 0xFF;
     temp_v1 = var_v0_2;
             if (temp_v1 == 0x6C) {
                 if (*var_s2 == temp_v1) {
@@ -257,21 +256,22 @@ block_76:
                                 } else {
 block_79:
                                     if (sp10.unk_20 > 0) {
+                                        s32 var_s0_a1;
                                         var_s1_5 = sp10.unk_20;
                                         var_v0_5 = (u32) var_s1_5 < 0x21U;
 loop_81:
-                                        var_s0 = 0x20;
+                                        var_s0_a1 = 0x20;
                                         if (var_v0_5 != 0) {
-                                            var_s0 = var_s1_5;
+                                            var_s0_a1 = var_s1_5;
                                         }
-                                        if (var_s0 <= 0) {
-                                            var_s1_5 -= var_s0;
+                                        if (var_s0_a1 <= 0) {
+                                            var_s1_5 -= var_s0_a1;
                                             goto block_88;
                                         }
-                                        var_s3 = arg0(var_s3, &D_80028644, var_s0);
-                                        var_s1_5 -= var_s0;
+                                        var_s3 = arg0(var_s3, &D_80028644, var_s0_a1);
+                                        var_s1_5 -= var_s0_a1;
                                         if (var_s3 != 0) {
-                                            sp10.unk_2C += var_s0;
+                                            sp10.unk_2C += var_s0_a1;
 block_88:
                                             var_v0_5 = (u32) var_s1_5 < 0x21U;
                                             if (var_s1_5 <= 0) {
@@ -301,12 +301,12 @@ block_99:
                                                 var_v0_6 = (u32) var_s1_6 < 0x21U;
                                                 if (var_s1_6 <= 0) {
                                                     var_a1 = var_s2 + 1;
-                                                    goto loop_1;
+                                                    continue;
                                                 }
                                                 goto loop_92;
                                             }
                                         } else {
-                                            goto loop_1;
+                                            continue;
                                         }
                                     }
                                 }
@@ -317,5 +317,7 @@ block_99:
             }
         }
     }
+break;
+}
     return sp10.unk_2C;
 }

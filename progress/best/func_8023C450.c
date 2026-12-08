@@ -1,200 +1,144 @@
-extern float D_8002D418;
-extern float D_8002D41C;
-extern float D_8002D410;
-extern float D_8002D414;
-extern unsigned short D_8006A4DA;
-extern unsigned short D_8006A4D8;
-extern unsigned short D_8006A4DC;
-extern unsigned short D_8006A4DE;
-extern unsigned short D_8006A4D2;
-extern unsigned short D_8006A4D4;
-extern unsigned short D_8006A4D6;
-extern unsigned short D_8006A4E0;
-extern unsigned short D_8006A4E2;
-extern unsigned short D_8006A4D0;
-extern unsigned short D_8006A4E8;
-extern unsigned short D_8006A4EA;
-extern unsigned short D_8006A4E4;
-extern unsigned short D_8006A4E6;
-extern unsigned short D_8006A4EC;
-extern char D_25D6EC[];
-extern s32 D_8002D420;
-extern s32 D_8002D424;
-extern s32 D_80052778[3];
-extern char D_80058F08[];
-extern s32 D_800753E4[3];
-struct __rows_D_80058F08_4
+#define CF(addr) (*(f32 *)(addr))
+typedef struct 
 {
-  char pad[0x1a8];
-  struct 
-  {
-    s32 m0;
-  } e[1];
-};
-inline static char *inline_fn(char *arg0)
+  s8 x;
+  s8 y;
+  u8 pad2[4];
+} InputAxes;
+typedef struct 
 {
-  return (char *) arg0;
-}
-
-inline static s8 *inline_fn2(char *arg0, int arg1)
-{
-  return (s8 *) (((char *) arg0) + arg1);
-}
-
+  u8 pad0[0x190];
+  InputAxes axes[4];
+  volatile u32 buttons[4];
+} InputState;
+extern InputState D_80058F08;
+extern u8 D_25D6EC[];
+extern u8 *D_80052778[];
+extern s32 D_800753E4[];
+extern volatile u16 D_8006A4D0[];
+extern volatile f32 D_8002D410;
+extern volatile f32 D_8002D414;
+extern volatile f32 D_8002D418;
+extern volatile f32 D_8002D41C;
+extern u32 D_8002D420;
+extern u32 D_8002D424;
 void func_8023C450(void)
 {
-  f32 temp_fv0;
-  s32 temp_v1_5;
-  s32 var_a1;
-  s32 var_a2;
-  s8 temp_v1;
-  s8 temp_v1_2;
-  s8 temp_v1_3;
-  s8 temp_v1_4;
-  float *__base_D_8002D41C;
-  float *__base_D_8002D41C_b1;
-  float *__base_D_8002D410;
-  float *__base_D_8002D410_b1;
-  float *__base_D_8002D418;
-  __base_D_8002D418 = &D_8002D418;
-  __base_D_8002D410 = &D_8002D410;
-  do { __base_D_8002D41C = &D_8002D41C;
-  var_a2 = 0;
-  var_a1 = 0;
+  short index = 0;
+  u32 flags = 0;
+  s8 value;
+  f32 zero;
+  u32 previous;
   if (D_800753E4[0] == 2)
   {
-    var_a2 = D_80052778[0] == ((s32) (&D_25D6EC));
+    index = D_80052778[0] == D_25D6EC;
   }
-  temp_v1 = *((s8 *) (inline_fn(((var_a2 & 0xFF) * 6) + D_80058F08) + 0x191));
-  do { if (temp_v1 >= 0x1F)
+  value = D_80058F08.axes[(u8) index].y;
+  if (value >= 31)
   {
-    var_a1 = 1;
-    if (temp_v1 < 0x4B)
-    {
-      *__base_D_8002D418 = ((f32) temp_v1) - (*((f32 *) 0x2025BC));
-    }
-    else
-    {
-      *__base_D_8002D418 = *((f32 *) 0x2025C0);
-    }
-    *__base_D_8002D418 = (f32) ((*__base_D_8002D418) * (*((f32 *) 0x2025C4)));
-  } } while (0);
-  temp_v1_2 = *inline_fn2(((var_a2 & 0xFF) * 6) + D_80058F08, 0x191);
-  if (temp_v1_2 < (-0x1E))
-  {
-    var_a1 |= 2;
-    if (temp_v1_2 >= (-0x4A))
-    {
-      *__base_D_8002D41C = ((f32) temp_v1_2) + (*((f32 *) 0x2025C8));
-    }
-    else
-    {
-      *__base_D_8002D41C = *((f32 *) 0x2025CC);
-    }
-    *__base_D_8002D41C = (f32) ((*__base_D_8002D41C) * (*((f32 *) 0x2025D0)));
+    volatile f32 *axis = &D_8002D418;
+    flags = 1;
+    *axis = (value < 75) ? (((f32) value) - CF(0x2025bc)) : (CF(0x2025c0));
+    D_8002D418 *= CF(0x2025c4);
   }
-  temp_v1_3 = *inline_fn2(((var_a2 & 0xFF) * 6) + D_80058F08, 0x190);
-  if (temp_v1_3 < (-0x1E))
+  value = D_80058F08.axes[(u8) index].y;
+  if (value < (-30))
   {
-    var_a1 |= 4;
-    if (temp_v1_3 >= (-0x4A))
-    {
-      *__base_D_8002D410 = ((f32) temp_v1_3) + (*((f32 *) 0x2025D4));
-    }
-    else
-    {
-      *__base_D_8002D410 = *((f32 *) 0x2025D8);
-    }
-    *__base_D_8002D410 = (f32) ((*__base_D_8002D410) * (*((f32 *) 0x2025DC)));
-  } } while (0);
-  temp_v1_4 = *inline_fn2(((var_a2 & 0xFF) * 6) + D_80058F08, 0x190);
-  if (temp_v1_4 >= 0x1F)
-  {
-    var_a1 |= 8;
-    if (temp_v1_4 < 0x4B)
-    {
-      D_8002D414 = ((f32) temp_v1_4) - (*((f32 *) 0x2025E0));
-    }
-    else
-    {
-      D_8002D414 = *((f32 *) 0x2025E4);
-    }
-    D_8002D414 = (f32) (D_8002D414 * (*((f32 *) 0x2025E8)));
+    volatile f32 *axis = &D_8002D41C;
+    flags |= 2;
+    *axis = (value >= (-74)) ? (((f32) value) + CF(0x2025c8)) : (CF(0x2025cc));
+    D_8002D41C *= CF(0x2025d0);
   }
-  if ((D_8006A4DA != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4DA))
+  value = D_80058F08.axes[(u8) index].x;
+  if (value < (-30))
   {
-    var_a1 |= 0x8000;
+    volatile f32 *axis = &D_8002D410;
+    flags |= 4;
+    *axis = (value >= (-74)) ? (((f32) value) + CF(0x2025d4)) : (CF(0x2025d8));
+    D_8002D410 *= CF(0x2025dc);
   }
-  if ((D_8006A4D8 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4D8))
+  value = D_80058F08.axes[(u8) index].x;
+  if (value >= 31)
   {
-    var_a1 |= 0x40;
+    volatile f32 *axis = &D_8002D414;
+    flags |= 8;
+    *axis = (value < 75) ? (((f32) value) - CF(0x2025e0)) : (CF(0x2025e4));
+    D_8002D414 *= CF(0x2025e8);
   }
-  if ((D_8006A4DC != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4DC))
+  if ((D_8006A4D0[5] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[5]))
   {
-    var_a1 |= 0x400;
+    flags |= 0x8000;
   }
-  if ((D_8006A4DE != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4DE))
+  if ((D_8006A4D0[4] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[4]))
   {
-    var_a1 |= 0x2000;
+    flags |= 0x40;
   }
-  if ((D_8006A4D2 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4D2))
+  if ((D_8006A4D0[6] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[6]))
   {
-    var_a1 |= 0x20;
+    flags |= 0x400;
   }
-  if ((D_8006A4D4 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4D4))
+  if ((D_8006A4D0[7] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[7]))
   {
-    var_a1 |= 0x800000;
+    flags |= 0x2000;
   }
-  if ((D_8006A4D6 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4D6))
+  if ((D_8006A4D0[1] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[1]))
   {
-    var_a1 |= 0x01000000;
+    flags |= 0x20;
   }
-  if ((D_8006A4E0 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4E0))
+  if ((D_8006A4D0[2] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[2]))
   {
-    var_a1 |= 0x100;
+    flags |= 0x800000;
   }
-  if ((D_8006A4E2 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4E2))
+  if ((D_8006A4D0[3] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[3]))
   {
-    var_a1 |= 0x200;
+    flags |= 0x1000000;
   }
-  if ((D_8006A4D0 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4D0))
+  if ((D_8006A4D0[8] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[8]))
   {
-    var_a1 |= 0x80;
+    flags |= 0x100;
   }
-  if ((D_8006A4E8 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4E8))
+  if ((D_8006A4D0[9] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[9]))
   {
-    var_a1 |= 0x40000;
+    flags |= 0x200;
   }
-  if ((D_8006A4EA != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4EA))
+  if ((D_8006A4D0[0] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[0]))
   {
-    var_a1 |= 0x80000;
+    flags |= 0x80;
   }
-  if ((D_8006A4E4 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4E4))
+  if ((D_8006A4D0[12] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[12]))
   {
-    var_a1 |= 0x10000;
+    flags |= 0x40000;
   }
-  if ((D_8006A4E6 != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4E6))
+  if ((D_8006A4D0[13] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[13]))
   {
-    var_a1 = var_a1 | 0x20000;
+    flags |= 0x80000;
   }
-  if ((D_8006A4EC != 0) && (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & D_8006A4EC))
+  if ((D_8006A4D0[10] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[10]))
   {
-    var_a1 |= 0x100000;
+    flags |= 0x10000;
   }
-  if (((struct __rows_D_80058F08_4 *) D_80058F08)->e[var_a2].m0 & 0x1000)
+  if ((D_8006A4D0[11] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[11]))
   {
-    var_a1 |= 0x4000;
+    flags |= 0x20000;
+  }
+  if ((D_8006A4D0[14] != 0) && (D_80058F08.buttons[index] & D_8006A4D0[14]))
+  {
+    flags |= 0x100000;
+  }
+  if (D_80058F08.buttons[index] & 0x1000)
+  {
+    flags |= 0x4000;
   }
   if (D_80052778[0] != D_25D6EC)
   {
-    temp_fv0 = *((f32 *) 0x2025EC);
-    D_8002D414 = temp_fv0;
-    *__base_D_8002D410_b1 = temp_fv0;
-    *__base_D_8002D41C_b1 = temp_fv0;
-    *__base_D_8002D41C_b1 = temp_fv0;
+    zero = CF(0x2025EC);
+    D_8002D41C = zero;
+    D_8002D418 = zero;
+    D_8002D414 = zero;
+    D_8002D410 = zero;
   }
-  temp_v1_5 = D_8002D420;
-  D_8002D420 = var_a1;
-  D_8002D424 = var_a1 ^ (temp_v1_5 & var_a1);
+  previous = D_8002D420;
+  D_8002D420 = flags;
+  D_8002D424 = flags ^ (previous & flags);
 }
 

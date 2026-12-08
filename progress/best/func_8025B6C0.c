@@ -1,30 +1,14 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-u16 func_80231A5C(void *);                          /* extern */
-s32 func_80232BD8(void *, f32, s32);            /* extern */
-s32 func_80239C38(void *, void *);              /* extern */
-s32 func_8023AF20(void *);                      /* extern */
-s32 func_8023AFD0(void *);                      /* extern */
-s32 func_8025B40C(void *);                      /* extern */
-s32 func_802D0B28(s32, s8, s32);                /* extern */
+u16 func_80231A5C(void *);
+s32 func_80232BD8(void *, f32, s32);
+s32 func_80239C38(void *, void *);
+s32 func_8023AF20(void *);
+s32 func_8023AFD0(void *);
+s32 func_8025B40C(void *);
+s32 func_802D0B28(s32, s8, s32);
 extern s32 D_8002D2B4;
 extern s32 D_8005EA14;
 extern s32 D_80074BF4;
 extern u8 D_8007DB98;
-static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
-
 
 void func_8025B6C0(void *arg0) {
     s32 (*temp_v0)(void *);
@@ -117,7 +101,7 @@ block_21:
             (*(f32 *)((s8 *)temp_s0 + 8)) = (f32) ((temp_fv1f * (*(f32 *)((s8 *)temp_v0_4 + 0x18))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_4 + 0x1C))) + (temp_ft0 * (*(f32 *)((s8 *)temp_v0_4 + 0x20))) + (*(f32 *)((s8 *)temp_v0_4 + 0x2C)));
             if (!((*(u16 *)((s8 *)temp_s0 + 0x7E)) & 0x400) || !((*(u16 *)((s8 *)temp_s0 + 0x78)) & 1)) {
                 temp_v0_5 = func_80231A5C(temp_s0);
-                (*(u16 *)((s8 *)temp_s0 + 0x78)) = __repair_store_halfword(temp_v0_5);
+                (*(u16 *)((s8 *)temp_s0 + 0x78)) = temp_v0_5;
                 if (!(temp_v0_5 & 1) && ((var_v0_2 = ((*(s16 *)((s8 *)arg0 + 0x14))) - 0xB0, (((s16) (*(u16 *)((s8 *)temp_s0 + 0x7E)) & 0x8000) != 0)) || (var_v0_2 = ((*(s16 *)((s8 *)arg0 + 0x14))) - 0xB0, (func_80232BD8(temp_s0, (f32) (*(u16 *)((s8 *)(*(void **)((s8 *)temp_s0 + 0x64)) + 0x12)), 5) != 0)))) {
                     if (var_v0_2 < 0xBU) {
                         func_8025B40C(arg0);

@@ -28,9 +28,7 @@ void func_8024EB78(void *arg0) {
                 ((__repair_record_temp_s0*)temp_s0)->field_8 = func_80109918((s8 *)temp_s2 + 0x24, 0x7F, 0x17B);
                 return;
             case 2:
-                func_8026E4CC(temp_s2, 0x7F, temp_a2);
-                *(s16 *)((s8 *)temp_s2 + 0x7A) = (s16)temp_s1;
-                break;
+                goto state_two;
             }
         } else {
             temp_v1_2 = ((__repair_record_temp_s0*)temp_s0)->field_4 - *(s32 *)((s8 *)&D_80052770 + 4);
@@ -46,4 +44,8 @@ void func_8024EB78(void *arg0) {
             }
         }
     }
+    return;
+state_two:
+    func_8026E4CC(temp_s2, 0x7F, temp_a2);
+    *(s16 *)((s8 *)temp_s2 + 0x7A) = (s16)temp_s1;
 }

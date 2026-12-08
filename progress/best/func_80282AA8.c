@@ -110,7 +110,7 @@ M2C_UNK *func_80282AA8(void) {
             M2C_FIELD(D_8007B1A0, u32 *, 0x12C) = 0x4B0U;
             M2C_FIELD(&D_8004EC80, u8 *, 3) = 1U;
             func_8010D13C(D_8007B1A0, D_8007B1A0 + 0x74, &D_800331B8, &D_8004EC80);
-            M2C_FIELD(D_8007B1A0, s16 *, 0x28) = func_8010C8C8(D_8006A4FC + 0x24, 0x44FA0000);
+            M2C_FIELD(D_8007B1A0, s16 *, 0x28) = func_8010C8C8((s8 *) D_8006A4FC + 0x24, 0x44FA0000);
             M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0xFFFBFFFF);
             func_80270090(2, D_8007AFF8, 0xFFFBFFFF);
             func_80283994();

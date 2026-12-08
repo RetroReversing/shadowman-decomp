@@ -117,7 +117,8 @@ void func_8029FE00(void *arg0)
     }
     else
     {
-      var_f5 = temp_f23 + 0.0f;
+      var_f5 = 0.0f;
+      var_f5 += temp_f23;
       var_f0_3 = 0.0f;
     }
     p8002C1B0_2_4 = D_8002C1B0;

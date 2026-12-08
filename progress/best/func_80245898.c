@@ -94,7 +94,7 @@ do {
         *arg1 = var_a3;
         return 1;
     }
-    var_v0 = **(void ***)((s8 *)D_80030C5C + 0);
+    var_v0 = ((void ***)D_80030C5C)[*(s32 *)((s8 *)arg0 + 0x2C)][0];
     if (var_v0 != NULL) {
         temp_fv1_4 = *(f32 *)0x202958;
 do {
@@ -140,3 +140,4 @@ do {
     }
     return 0;
 }
+

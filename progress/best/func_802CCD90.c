@@ -129,8 +129,7 @@ block_8:
     temp_f21 = *(f32 *)0x2187A8;
     temp_f20 = sp18[0];
     temp_f7 = (*(f32 *)((s8 *)temp_s1 + 0x2C));
-    temp_f9 = (var_f0 * (*(f32 *)((s8 *)temp_v0 + 8)));
-    temp_f9 += ((temp_f1 * (*(f32 *)((s8 *)temp_v0 + 4))));
+    temp_f9 = ((var_f0 * (*(f32 *)((s8 *)temp_v0 + 8)))) + ((temp_f1 * (*(f32 *)((s8 *)temp_v0 + 4))));
     temp_f4 = (*(f32 *)((s8 *)temp_s1 + 0x24));
     temp_f2 = D_8005E6E8 + *(f32 *)0x2187AC;
     sp18[2] = temp_f7;
@@ -142,8 +141,8 @@ block_8:
     sp28[2] = temp_f1_2;
     sp18[1] = temp_f2;
     sp28[1] = temp_f2;
-    sp28[0] = temp_f9 + temp_f4;
     sp28[2] = temp_f1_2 + temp_f7;
+    sp28[0] = temp_f9 + temp_f4;
     func_802BAAF8(sp18, sp28, temp_f21);
     hoist_D_8006A510 = D_8006A510;
     if (((((__repair_field_78 *)hoist_D_8006A510)->value) != 0) && (D_80061A10 = (*(s32 **)((s8 *)hoist_D_8006A510 + 0x8C)), (fabsf((*(f32 *)((s8 *)((*(s32 *)((s8 *)(*(s32 **)((s8 *)hoist_D_8006A510 + 0x8C)) + 0x1C)) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)hoist_D_8006A510 + 0x90)) + 8)) + ((*(u16 *)((s8 *)(*(s32 **)((s8 *)hoist_D_8006A510 + 0x90)) + 8)) * 0xF))) + 4))) < *(f32 *)0x2187B0))) {

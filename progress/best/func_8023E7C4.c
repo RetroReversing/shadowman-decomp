@@ -22,8 +22,9 @@ void func_8023E7C4(u8 *arg0, u8 *arg1) {
         minY = maxY = v->y;
         minZ = maxZ = v->z;
         if (i < n) {
+            f32 *p = &v[1].z;
             do {
-                t = v[i].x;
+                t = p[-2];
                 if (t < minX) minX = t;
                 if (maxX < t) maxX = t;
                 t = v[i].y;

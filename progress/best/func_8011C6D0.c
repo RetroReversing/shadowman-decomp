@@ -1,122 +1,93 @@
 u8 *func_80118778(u8 *, s32);
-extern u8 D_8002BF81[256];
-extern u8 D_8002C090[256];
-s32 func_8011C6D0(u8 *arg0, u8 **arg1, s32 arg2)
+extern u8 D_8002BF81[];
+extern u8 D_8002C090[];
+s32 func_8011C6D0(u8 *s, u8 **end, s32 base)
 {
-  s32 temp_v0;
-  s32 temp_a1;
-  s32 var_s1;
-  s32 var_s2;
-  s32 var_s4;
-  s32 var_v0;
-  s32 __repair_phase_var_v0;
-  u8 *var_s0;
-  u8 temp_v1;
-  u8 temp_v1_2;
-  u8 temp_v1_3;
-  u8 var_a1;
-  var_s0 = arg0; var_s2 = arg2; var_s4 = 1;
-  if (D_8002BF81[*var_s0] & 0x20)
+  s32 sign = 1;
+  s32 acc;
+  s32 c;
+  char lower;
+  u8 *p;
+  while (D_8002BF81[*s] & 0x20)
   {
-    do
-    {
-      var_s0++;
-    }
-    while (D_8002BF81[*var_s0] & 0x20);
+    s++;
   }
-  temp_v1 = *var_s0; var_v0 = 0;
-  if (temp_v1)
+
+  if ((*s) == 0)
   {
-    if (temp_v1 == 0x2b)
+    return 0;
+  }
+  if ((*s) == '+')
+  {
+    s++;
+  }
+  if ((*s) == '-')
+  {
+    s++;
+    sign = -1;
+  }
+  acc = 0;
+  if (base == 0)
+  {
+    if ((*s) == '0')
     {
-      var_s0++;
-    }
-    if ((*var_s0) == 0x2d)
-    {
-      var_s0++;
-      var_s4 = -1;
-    }
-    var_s1 = 0;
-    if (var_s2 == 0)
-    {
-      if (!((*var_s0) != 0x30))
+      s++;
+      if (((*s) == 'x') || ((*s) == 'X'))
       {
-        var_s0++;
-        temp_v1_2 = *var_s0;
-        if ((temp_v1_2 == 0x78) || ((var_s2 = 8, temp_v1_2 == 0x58)))
-        {
-          var_s2 = 16;
-          var_s0++;
-        }
+        base = 16;
+        s++;
       }
       else
       {
-        var_s2 = 10;
+        base = 8;
       }
     }
-    if (*var_s0)
+    else
     {
-      for (;;)
-      {
-        temp_v1_3 = *var_s0;
-        if (D_8002BF81[temp_v1_3] & 0xE)
-        {
-          {
-            var_a1 = temp_v1_3; temp_v1_3 = var_a1;
-            var_s0++;
-            if (((u32) (temp_v1_3 - 0x41)) < 0x1a)
-            {
-              var_a1 = temp_v1_3 + 0x20;
-            }
-            temp_v0 = func_80118778(&D_8002C090, var_a1 & 0xff);
-          }
-          if (temp_v0)
-          {
-            temp_a1 = (temp_v0 - ((s32) (&D_8002C090))) & 0xff;
-            if (temp_a1 < var_s2)
-            {
-              if ((((s32) (0x7fffffff - temp_a1)) / var_s2) < var_s1)
-              {
-                var_v0 = 0x7fffffff;
-                if (var_s4 != 1)
-                {
-                  return 0x7fffffff;
-                }
-                return var_v0;
-              }
-              var_s1 = var_s1 * var_s2; var_s1 += temp_a1;
-              if ((*var_s0) == 0)
-              {
-                goto block_27;
-              }
-              continue;
-            }
-          }
-          {
-            u8 *__fence_var_s0;
-            do
-            {
-              __fence_var_s0 = var_s0;
-            }
-            while (0);
-            __fence_var_s0--;
-          }
-          goto block_27;
-        }
-        break;
-      }
-
-      goto block_27;
+      base = 10;
     }
-    block_27:
-    if (arg1)
-    {
-      *arg1 = var_s0;
-    }
-
-    __repair_phase_var_v0 = var_s1 * var_s4;
-    return __repair_phase_var_v0;
   }
-  return var_v0;
+  while ((*s) != 0)
+  {
+    c = *s;
+    if (!(D_8002BF81[c] & 0xE))
+    {
+      break;
+    }
+    lower = c;
+    s++;
+    if (((u32) (c - 'A')) < 26)
+    {
+      lower = c + 0x20;
+    }
+    p = func_80118778(D_8002C090, lower & 0xFF);
+    if (p == 0)
+    {
+      s--;
+      break;
+    }
+    lower = (u8) (p - D_8002C090);
+    if (lower >= base)
+    {
+      s--;
+      break;
+    }
+    if (((s32) (((u32) (0x7FFFFFFF - lower)) / ((u32) base))) < acc)
+    {
+      if (sign == 1)
+      {
+        return 0x7FFFFFFF;
+      }
+      return 0x80000000;
+    }
+    acc = acc * base; acc += lower;
+  }
+
+  acc *= sign;
+  if (end != 0)
+  {
+    *end = s;
+  }
+  return acc;
 }
 

@@ -28,10 +28,13 @@ void func_802A290C(void *arg0) {
                     D_80036B18 = 1;
                     return;
                 }
-                i = 0;
-                if (*(s16 *)((char *)temp_s2 + 0x3E) > 0) {
+                {
+                    s16 count = *(s16 *)((char *)temp_s2 + 0x3E);
+                    u8 *base = *(u8 **)((char *)temp_s2 + 0x40);
+                    i = 0;
+                    if (count <= 0) return;
                     fk = *(f32 *)0x216060;
-                    { void *__fence_temp_s2; do { __fence_temp_s2 = temp_s2; } while (0); p = *(u8 **)((char *)__fence_temp_s2 + 0x40) + 0x2C; }
+                    p = base + 0x2C;
                     do {
                         sp18[0] = *(f32 *)(p - 8);
                         do { sp18[1] = *(f32 *)(p - 4);
@@ -51,3 +54,4 @@ do {
         }
     }
 }
+

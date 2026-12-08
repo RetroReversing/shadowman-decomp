@@ -54,6 +54,10 @@ void func_8022DAF0(s32 arg0) {
     void *temp_a0_2;
     void *temp_v1_3;
     void *var_v1;
+    s32 w0;
+    s32 w1;
+    s32 w2;
+    s32 w3;
 
     var_a0 = arg0;
     temp_s0 = var_a0;
@@ -79,29 +83,33 @@ void func_8022DAF0(s32 arg0) {
     var_a1 = (s32 *)D_800597C8;
     __base_D_2020CC = D_2020CC;
     __base_D_800278A0 = D_800278A0;
-    var_v1 = (void *)((*(s32 *)(temp_v0 + __base_D_2020CC) * 0x50) + __base_D_800278A0);
+    var_v1 = (void *)((*(u8 *)(temp_v0 + __base_D_2020CC) * 0x50) + __base_D_800278A0);
     D_800597B8 = temp_v0;
     temp_a0_2 = (u8 *)var_v1 + 0x50;
     D_8002D210 = var_v1;
     loop_0: {
-        var_a1[0] = *(s32 *)var_v1;
-        var_a1[3] = *((s32 *)var_v1 + 3);
-        var_a1[1] = *((s32 *)var_v1 + 1);
-        var_a1[2] = *((s32 *)var_v1 + 2);
+        w0 = *(s32 *)var_v1;
+        w1 = *((s32 *)var_v1 + 1);
+        w2 = *((s32 *)var_v1 + 2);
+        w3 = *((s32 *)var_v1 + 3);
+        var_a1[0] = w0;
+        var_a1[1] = w1;
+        var_a1[2] = w2;
+        var_a1[3] = w3;
         var_v1 = (u8 *)var_v1 + 0x10;
         var_a1 += 4;
     } if (var_v1 != temp_a0_2) { goto loop_0; }
     __base_D_8002D214 = D_8002D214;
     func_8022D6A8(*(s32 *)((D_800597B8 * 4) + __base_D_8002D214), D_8002C110, D_8002C112);
-    func_8022D91C(0,  0);
+    do { func_8022D91C(0,  0);
     func_8022D538();
     temp_a0_3 = D_8002C110 * 2;
     D_8002C100 = temp_a0_3;
     temp_v0_2 = D_8002C112 * 2;
-    D_8002C10A = temp_v0_2;
     D_8002C108 = temp_a0_3;
+    D_8002C10A = temp_v0_2;
     D_8002C102 = temp_v0_2;
-    temp_fv0f = (f32) D_8002C110 * *(f32 *)0x2020F4;
+    temp_fv0f = (f32) D_8002C110 * *(f32 *)0x2020F4; } while (0);
     temp_fv1 = (f32) D_8002C112 * *(f32 *)0x2020F8;
     temp_fv0 = *(f32 *)0x2020FC;
     D_8002D200 = temp_fv0f;

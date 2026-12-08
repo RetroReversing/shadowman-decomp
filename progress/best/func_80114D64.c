@@ -9,6 +9,7 @@ extern u8 D_8004EE30;
 extern u8 D_8007E680[];
 
 u32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
+  u8 *__repair_entry_src;
     u8 hdr[0x28];
     s32 retries = 2;
     u8 *src;
@@ -22,6 +23,7 @@ u32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     __osSiRawStartDma(1, D_8007E680);
     func_80116D80(arg0, 0, 1);
     for (;;) {
+        __repair_entry_src = src;
         __osSiRawStartDma(0, D_8007E680);
         func_80116D80(arg0, 0, 1);
         src = D_8007E680;
@@ -29,7 +31,7 @@ u32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             src++;
         }
         for (i = 0; i < 0x28; i++) {
-            hdr[i] = src[i];
+            hdr[i] = __repair_entry_src[i];
         }
         ret = (hdr[2] & 0xC0) >> 4;
         if (ret != 0) {

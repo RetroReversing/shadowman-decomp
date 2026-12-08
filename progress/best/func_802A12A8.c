@@ -41,7 +41,6 @@ void func_802A12A8(void *arg0)
   s32 var_a3;
   s32 var_v1;
   u8 var_a0;
-  u8 var_t0;
   u8 var_v1_2;
   void *temp_a2;
   void *temp_v0_2;
@@ -105,6 +104,7 @@ void func_802A12A8(void *arg0)
       temp_v0_2 = func_8021E37C(4);
       if (temp_v0_2 != NULL)
       {
+    u8 var_t0;
         temp_f21 = *((f32 *) 0x215F80);
         temp_f20 = *((f32 *) 0x215F7C);
         temp_f20_2 = (*((f32 *) (inline_fn(arg0) + 0x4C))) * (func_801132A0() * temp_f21);

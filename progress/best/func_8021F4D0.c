@@ -53,8 +53,8 @@ void func_8021F4D0(void)
         func_8011365C(&D_80058EA8, temp_v0, temp_a2);
         var_s0 = temp_a1_entry + 8;
         var_s1 = D_80058E04;
-        D_80058E60 = 0;
         *((s32 *) (((s8 *) temp_v0_2) + 8)) = 0xDA380000;
+        D_80058E60 = 0;
         *((s32 *) (((s8 *) temp_a1_entry) + 4)) = temp_v0;
         if (var_s1 != NULL)
         {

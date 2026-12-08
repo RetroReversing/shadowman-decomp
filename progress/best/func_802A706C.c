@@ -67,11 +67,11 @@ void func_802A706C(s32 arg0, s32 *arg1) {
         temp_fv0f = sp38[2] + ((*(f32 *)((char *)(temp_s3) + 0x74)) * (*(f32 *)((char *)(&D_8007DB88) + 4)));
         D_8007AFF8 = temp_s2;
         sp38[2] = temp_fv0f;
-        if (temp_fv1f == temp_t0) {
+        do { if (temp_fv1f == temp_t0) {
             if ((temp_fv1f == sp2C) && (temp_fv0f == sp30)) {
                 sp38[1] = temp_ft0 + *(f32 *)0x2162F8;
             }
-        }
+        } } while (0);
         if (((*(s32 *)((char *)(D_8007AFF8) + 0x44)) & 0x08000000) && (func_80241504(&temp_t0, sp38, (*(s32 *)((char *)((((*(s32 *)((char *)(temp_s3) + 0x44)) * 0x50) + (*(s32 *)((char *)(temp_s4) + 8)))) + 8)), arg1, (f32) (*(u16 *)((char *)((((Rec_func_802A706C_arg1 *) arg1)->m64)) + 0x12))) != 0)) {
             temp_s2_2 = (*(s32 **)((char *)(temp_s2) + 0x10C));
             if (temp_s2_2 == NULL) {

@@ -75,8 +75,8 @@ void func_8029D5E0(s32 arg0, s32 arg1, f32 arg2, f32 arg3)
   f32 var_f0_2;
   f32 var_f0_3;
   f32 var_f9;
-  s32 *temp_v0_2;
-  s32 *temp_v1;
+  void *temp_v0_2;
+  void *temp_v1;
   char *var_s0;
   s32 *var_s2;
   char *var_v0;
@@ -106,9 +106,9 @@ void func_8029D5E0(s32 arg0, s32 arg1, f32 arg2, f32 arg3)
       var_s2 = ((s8 *) D_8007BB24) + 8;
     }
     var_s3 = 0;
+    temp_f24 = *((f32 *) 0x215CD8);
     temp_f23 = *((f32 *) 0x215CDC);
     temp_f20 = *((f32 *) 0x215CE0);
-    temp_f24 = *((f32 *) 0x215CD8);
     temp_f21 = *((f32 *) 0x215CE4);
     do
     {
@@ -140,17 +140,17 @@ void func_8029D5E0(s32 arg0, s32 arg1, f32 arg2, f32 arg3)
           ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D0 = temp_f0 + temp_f20;
         }
         temp_f0_2 = ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D4;
-        if (!(temp_f0_2 < 0.0f))
-        {
-          f32 var_f0_2_1;
-          var_f0_2_1 = temp_f0_2 + temp_f20;
-          ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D4 = var_f0_2_1;
-        }
-        else
+        if (temp_f0_2 < 0.0f)
         {
           f32 var_f0_2_2;
           var_f0_2_2 = temp_f0_2 - temp_f20;
           ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D4 = var_f0_2_2;
+        }
+        else
+        {
+          f32 var_f0_2_1;
+          var_f0_2_1 = temp_f0_2 + temp_f20;
+          ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D4 = var_f0_2_1;
         }
         temp_f0_3 = ((Rec_func_8029D5E0_var_s0 *) ((char *) (var_s2) + var_s3 * 0x300))->m2D8;
         if (!(temp_f0_3 < 0.0f))

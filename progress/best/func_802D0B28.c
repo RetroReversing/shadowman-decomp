@@ -68,11 +68,40 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
     temp = arg2;
     temp_s3 = D_8005E9EC;
     temp_a2 = temp;
-    if (temp_a2 != 1) {
-        if (temp_a2 < 2) {
-            if (temp_a2 != 0) {
-                return 0;
+    if (temp_a2 == 1) goto mode_one;
+    if (temp_a2 < 2) {
+        if (temp_a2 == 0) goto mode_zero;
+        return 0;
+    }
+    if (temp_a2 != 2) return 0;
+            temp_v0_3 = M2C_FIELD(((arg1 * 0x28) + D_8007BEF0), void **, 0x20);
+            if (temp_v0_3 != NULL) {
+                temp_v1_2 = M2C_FIELD(temp_v0_3, u8 *, 0x3E);
+                temp3 = (s32) temp_v1_2;
+                if (temp3 < 3) {
+                    if (temp_v1_2 == 0) {
+                        goto block_9;
+                    }
+                    goto block_26;
+                }
             }
+block_9:
+            temp_v0_4 = func_80233CD8(arg0, arg1, temp_a2);
+            D_8005E9EC = temp_v0_4;
+            if (temp_v0_4 == NULL) {
+                {D_8005E9EC = temp_s3;
+        goto block_32;}
+            }
+            D_80061A10 = NULL;
+            D_8005EA0C = arg1;
+            D_8005E9C8 = 0;
+            D_8005EA08 = 0;
+            D_8005E9F8 = 0;
+            D_8005E9DC = 0;
+            D_8005E9F0 = M2C_FIELD(temp_v0_4, void **, 0x6C);
+            return 1;
+
+mode_zero:
             temp_v0 = M2C_FIELD(((arg1 * 0x28) + D_8007BEF0), void **, 0x20);
             if (temp_v0 != NULL) {
                 temp_v1 = M2C_FIELD(temp_v0, u8 *, 0x3E);
@@ -106,7 +135,7 @@ s32 func_802D0B28(s32 arg0, s32 arg1, u8 arg2) {
                         D_8005E9F8 = ((PtrRec_D_80061A10 *) D_80061A10)->f28;
                         D_8005E9DC = (s32) ((PtrRec_D_80061A10 *) D_80061A10)->f3A;
                         if (((PtrRec_D_80061A10 *) D_80061A10)->f12 == 0) {
-                            func_80231380(D_80061A10, D_80061A10 + 0xC, temp_a2_2);
+                            do { func_80231380(D_80061A10, D_80061A10 + 0xC, temp_a2_2); } while (0);
                             {
 func_802315A0(D_80061A10, D_80061A10);
 func_802339EC();
@@ -121,39 +150,8 @@ return 1;
                 return var_v0;
             }
             goto block_32;
-        }
-        var_v0 = 0;
-        if (temp_a2 == 2) {
-            temp_v0_3 = M2C_FIELD(((arg1 * 0x28) + D_8007BEF0), void **, 0x20);
-            if (temp_v0_3 != NULL) {
-                temp_v1_2 = M2C_FIELD(temp_v0_3, u8 *, 0x3E);
-                temp3 = (s32) temp_v1_2;
-                if (temp3 < 3) {
-                    if (temp_v1_2 == 0) {
-                        goto block_9;
-                    }
-                    goto block_26;
-                }
-            }
-block_9:
-            temp_v0_4 = func_80233CD8(arg0, arg1, temp_a2);
-            D_8005E9EC = temp_v0_4;
-            if (temp_v0_4 == NULL) {
-                {D_8005E9EC = temp_s3;
-        goto block_32;}
-            }
-            D_80061A10 = NULL;
-            D_8005EA0C = arg1;
-            D_8005E9C8 = 0;
-            D_8005EA08 = 0;
-            D_8005E9F8 = 0;
-            D_8005E9DC = 0;
-            D_8005E9F0 = M2C_FIELD(temp_v0_4, void **, 0x6C);
-            return 1;
-        }
-        /* Duplicate return node #33. Try simplifying control flow for better match */
-        return var_v0;
-    }
+
+mode_one:
     var_a0 = arg1 * 0x28;
     temp_v0_5 = M2C_FIELD((var_a0 + D_8007BEF0), void **, 0x20);
     if (temp_v0_5 != NULL) {
@@ -164,7 +162,7 @@ block_9:
                 temp_s0 = var_a0;
                 if (temp_v1_3 == 3) {
                     do {
-                        func_8022265C(var_a0);
+                        do { func_8022265C(var_a0); } while (0);
                         var_a0 = arg0;
                     } while (M2C_FIELD(M2C_FIELD((temp_s0 + D_8007BEF0), void **, 0x20), u8 *, 0x3E) == 3);
                     goto block_25;

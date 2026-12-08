@@ -1,49 +1,64 @@
-s32 func_80113AD0();
-s32 func_8023A0DC(s32, s32, f32, void *, void *);
-s32 func_8023B714();
-s32 func_8027003C();
-s32 func_8027006C();
-s32 func_8027206C();
-extern char D_800321A8[];
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+typedef struct { f32 x, y, z; } V7FAD0;
+typedef struct { u8 pad0[0x18]; V7FAD0 unk18; V7FAD0 unk24; } O7FAD0;
+typedef struct {
+    u8 pad0[0x44];
+    s32 unk44;
+    s32 unk48;
+    u8 pad4C[0x90 - 0x4C];
+    s16 unk90;
+    u8 pad92[0xA];
+    s16 unk9C;
+    s16 unk9E;
+    u8 padA0[2];
+    s16 unkA2;
+    u8 padA4[0xC];
+    V7FAD0 unkB0;
+    V7FAD0 unkBC;
+    u8 padC8[0x114 - 0xC8];
+    void *unk114;
+} S7FAD0;
+extern u8 D_800321A8[];
+extern O7FAD0 *D_8006A4FC;
+extern S7FAD0 *D_8007AFF8;
 extern s32 D_8007B110;
-extern f32 D_80214980;
+extern s32 func_80113AD0(void);
+extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void func_8023B714(void *, void *, void *);
+extern void func_8027003C(void);
+extern void func_8027006C(void);
+extern void func_8027206C(s32, s32);
 
-typedef struct { f32 v; } Field_f32;
-typedef struct { s16 v; } Field_s16;
-typedef struct { s32 v; } Field_s32;
 void func_8027FAD0(void) {
-    void *__repair_gptr1;
-    s32 sp18[14], sp48;
-    s32 temp_v0;
-    s32 temp_v1;
+    f32 sp18[12];
+    f32 sp48[4];
 
     D_8007B110 = 0x4B0;
     func_8027003C();
-    __repair_gptr1 = D_8006A4FC;
-    ((char **)D_8007AFF8)[0x114 / 4] = D_800321A8;
-    (((Field_s32 *) ((char *)D_8007AFF8 + 0x44))->v) |= 4;
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xB0))->v) = *(f32 *)((char *)__repair_gptr1 + 0x24);
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xB4))->v) = *(f32 *)((char *)__repair_gptr1 + 0x28);
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xB8))->v) = *(f32 *)((char *)__repair_gptr1 + 0x2C);
-    (((Field_s16 *) ((char *)D_8007AFF8 + 0x9C))->v) = 0x12C;
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xBC))->v) = *(f32 *)((char *)__repair_gptr1 + 0x24);
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xC0))->v) = *(f32 *)((char *)__repair_gptr1 + 0x28) + D_80214980;
-    (((Field_f32 *) ((char *)D_8007AFF8 + 0xC4))->v) = *(f32 *)((char *)__repair_gptr1 + 0x2C);
-    (((Field_s16 *) ((char *)D_8007AFF8 + 0x9E))->v) = 0x320;
-    (((Field_s32 *) ((char *)D_8007AFF8 + 0x48))->v) &= ~0x40;
-    (((Field_s32 *) ((char *)__repair_gptr1 + 0x18))->v) = 0;
-    temp_v0 = func_80113AD0();
-    (((Field_s32 *) ((char *)D_8006A4FC + 0x20))->v) = 0;
-    temp_v1 = temp_v0 / 360;
-    (((Field_f32 *) ((char *)D_8006A4FC + 0x1C))->v) = (f32)(temp_v0 - temp_v1 * 360);
-    func_8023B714((char *)D_8006A4FC + 0x18, &sp18, (char *)D_8006A4FC + 0x24, temp_v1 * 3);
-    func_8023A0DC(0, 0, (f32)(func_80113AD0() % *(s16 *)((char *)D_8007AFF8 + 0x9C)), &sp48, &sp18);
-    (((Field_s16 *) ((char *)D_8007AFF8 + 0xA2))->v) = (s16)((func_80113AD0() & 0x3F) + 0x3F);
-    (((Field_f32 *) ((char *)D_8006A4FC + 0x1C))->v) = (f32)(func_80113AD0() % 360);
-    (((Field_s16 *) ((char *)D_8007AFF8 + 0x90))->v) = 0;
+    D_8007AFF8->unk114 = D_800321A8;
+    D_8007AFF8->unk44 |= 4;
+    D_8007AFF8->unkB0.x = D_8006A4FC->unk24.x;
+    D_8007AFF8->unkB0.y = D_8006A4FC->unk24.y;
+    D_8007AFF8->unkB0.z = D_8006A4FC->unk24.z;
+    D_8007AFF8->unk9C = 0x12C;
+    D_8007AFF8->unkBC.x = D_8006A4FC->unk24.x;
+    {
+        D_8007AFF8->unkBC.y = D_8006A4FC->unk24.y + *(f32 *)0x21497C;
+    }
+    D_8007AFF8->unkBC.z = D_8006A4FC->unk24.z;
+    D_8007AFF8->unk9E = 0x320;
+    D_8007AFF8->unk48 &= ~0x40;
+    D_8006A4FC->unk18.x = 0.0f;
+    {
+        s32 r = func_80113AD0();
+        D_8006A4FC->unk18.z = 0.0f;
+        D_8006A4FC->unk18.y = r % 360;
+    }
+    func_8023B714(&D_8006A4FC->unk18, sp18, &D_8006A4FC->unk24);
+    func_8023A0DC(0.0f, 0.0f, func_80113AD0() % D_8007AFF8->unk9C, sp48, sp18);
+    D_8007AFF8->unkA2 = (func_80113AD0() & 0x3F) + 0x3F;
+    D_8006A4FC->unk18.y = func_80113AD0() % 360;
+    D_8007AFF8->unk90 = 0;
     func_8027206C(0, 0);
-    (((Field_s32 *) ((char *)D_8007AFF8 + 0x44))->v) = (*(s32 *)((char *)D_8007AFF8 + 0x44) & ~2) | 0x100000;
+    D_8007AFF8->unk44 = (D_8007AFF8->unk44 & ~2) | 0x100000;
     func_8027006C();
 }

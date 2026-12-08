@@ -11,13 +11,13 @@ s32 func_802DED94();
 
 #define sp18 ((s32 *)(sp + 0x18))
 #define sp118 ((s32 *)(sp + 0x118))
-#define sp218 (*(s32 *)(sp + 0x218))
-#define sp21C (*(u16 *)(sp + 0x21C))
-#define sp21E (*(u16 *)(sp + 0x21E))
-#define sp220 (*(s8 *)(sp + 0x220))
-#define sp222 (*(s16 *)(sp + 0x222))
-#define sp238 (*(u16 *)(sp + 0x238))
-#define sp258 (*(s32 *)(sp + 0x258))
+#define sp218 (*(s32 *)(sp + 0x200))
+#define sp21C (*(u16 *)(sp + 0x204))
+#define sp21E (*(u16 *)(sp + 0x206))
+#define sp220 (*(s8 *)(sp + 0x208))
+#define sp222 (*(s16 *)(sp + 0x20A))
+#define sp238 (*(u16 *)(sp + 0x220))
+#define sp258 (*(s32 *)(sp + 0x240))
 s32 func_802DD200(void *arg0) {
   s32 sentinel_const0 = 3;
   s32 sentinel_const1 = 3;

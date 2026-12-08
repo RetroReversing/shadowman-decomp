@@ -1,56 +1,67 @@
-f32 func_80236880(void *);
-s32 func_8025DCDC(s32, s32, s32, s32);
-s32 func_8025DD7C(s32 *, s32, s32, s32);
-s32 func_80296738(s32);
-s32 func_802968C0(s32, s32);
+extern float D_8007DB88[2];
 extern s32 D_8005EA2C;
-extern s32 D_8007DB88;
-inline static f32 inline_fn(f32 *arg0)
+f32 func_80236880(void *, s32);
+s32 func_8025DCDC();
+s32 func_8025DD7C();
+s32 func_80296738();
+s32 func_802968C0(s32, f32);
+typedef struct 
 {
-  return *arg0;
-}
-
-void func_802A06B8(void *arg0)
+  s32 a;
+  s32 b;
+  s32 c;
+} Words3;
+typedef struct 
 {
-  char sp10[0x18];
-  s32 sp28[7];
-  s32 sp74[3];
-  s8 sp80;
-  s32 sp90;
-  f32 temp_fv0;
-  f32 temp_fv0f;
-  s32 temp_s0;
-  s32 temp_v0;
-  s32 temp;
-  temp_fv0 = inline_fn((f32 *) (((char *) arg0) + 0x58)) + (inline_fn((f32 *) (((char *) arg0) + 0x5C)) * (*((f32 *) (((char *) (&D_8007DB88)) + 4))));
-  temp_fv0f = inline_fn((f32 *) 0x215EBC);
-  *((f32 *) (((char *) arg0) + 0x58)) = temp_fv0;
-  if (temp_fv0f < temp_fv0)
+  s8 p[0x18];
+  f32 f18;
+  f32 f1C;
+  f32 f20;
+  Words3 w24;
+  f32 f30;
+  s32 x34;
+  s8 pad38[0x2C];
+  s32 x64;
+  s32 x68;
+  s32 x6C;
+  u8 x70;
+  s8 pad71[0xF];
+  s32 x80;
+  s8 pad84[0xC];
+} Frame;
+void func_802A06B8(char *arg0)
+{
+  Frame sp10;
+  f32 zero;
+  s32 t;
+  f32 v = ((*((f32 *) (arg0 + 0x5C))) * D_8007DB88[1]) + (*((f32 *) (arg0 + 0x58)));
+  f32 lim = *((f32 *) 0x215EBC);
+  *((f32 *) (arg0 + 0x58)) = v;
+  if (lim < v)
   {
-    *((f32 *) (((char *) arg0) + 0x58)) = temp_fv0f;
-    *((f32 *) (((char *) arg0) + 0x54)) = 0.0f;
+    *((f32 *) (arg0 + 0x58)) = *((f32 *) 0x215EBC);
+    *((f32 *) (arg0 + 0x54)) = 0.0f;
   }
-  if (!(inline_fn((f32 *) (((char *) arg0) + 0x54)) <= 0.0f))
+  v = *((f32 *) (arg0 + 0x54));
+  zero = 0.0f;
+  if (!(v <= zero))
   {
-    temp_v0 = func_80296738(0x25);
-    sp90 = temp_v0;
-    if (temp_v0 != 0)
+    sp10.x80 = func_80296738(0x25);
+    if (sp10.x80 != 0)
     {
-      temp = *((s32 *) (((char *) arg0) + 8));
-      sp28[3] = *((s32 *) (((char *) arg0) + 0));
-      sp28[4] = *((s32 *) (((char *) arg0) + 4));
-      do { do { sp28[5] = temp; } while (0); } while (0);
-      *((f32 *) &sp28[2]) = 0.0f;
-      *((f32 *) &sp28[0]) = 0.0f;
-      *((f32 *) &sp28[1]) = func_80236880(arg0);
-      sp74[2] = 0;
-      sp74[1] = 0;
-      sp80 = 0xFF;
-      sp28[6] = *((s32 *) (((char *) arg0) + 0x4C));
-      sp74[0] = func_802968C0(0x10, 0);
-      temp_s0 = (s32) inline_fn((f32 *) (((char *) arg0) + 0x58));
+      sp10.w24 = *((Words3 *) arg0);
+      sp10.f20 = zero;
+      sp10.f18 = zero;
+      sp10.f1C = func_80236880(arg0, D_8005EA2C);
+      sp10.x6C = 0;
+      sp10.x68 = 0;
+      sp10.f30 = *((f32 *) (arg0 + 0x4C));
+      sp10.x70 = 0xFF;
+      sp10.x64 = func_802968C0(0x10, zero);
+      t = *((f32 *) (arg0 + 0x58));
       func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
-      func_8025DD7C(sp10, 4, 6, temp_s0);
+      func_8025DD7C(&sp10, 4, 6, t);
     }
   }
 }
+

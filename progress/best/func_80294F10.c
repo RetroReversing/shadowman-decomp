@@ -1,199 +1,141 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-extern unsigned char D_8007B342;
-extern unsigned char D_8007B343;
-extern unsigned char D_8007B340;
-extern unsigned char D_8007B341;
-extern float D_8007558C;
-extern float D_80075594;
-extern float D_80075590;
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct {
+    f32 x, y, z;
+} EffectVec;
 
-s32 func_8021E990(f32, f32, u8, u8, f32, f32, f32, f32, s32, s32, s32, s32); /* extern */
-s32 func_80234B70();
-s32 func_80239AEC();
-s32 func_80296738();
-extern s32 D_8002C1B0;
-extern char D_80075568[];
+typedef struct {
+    s32 phase[256];
+    s32 speed[256];
+    EffectVec velocity[256];
+    EffectVec rotation[256];
+    EffectVec origin;
+    s32 field200C;
+    s32 age;
+    s32 count;
+} EffectState;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0xa0, 0xa4, 0xa8, 0xac, 0xb0, 0xb4, 0xb8, 0xbc, 0xc0, 0xc4, 0xd0, 0xd4], gap at: 0xc8. */
-#define sp30 (*(f32 *)(sp + 0x30))
-#define sp34 (*(f32 *)(sp + 0x34))
-#define sp38 (*(f32 *)(sp + 0x38))
-#define sp40 (*(f32 *)(sp + 0x40))
-#define sp44 (*(f32 *)(sp + 0x44))
-#define sp48 (*(f32 *)(sp + 0x48))
-#define sp50 (*(f32 *)(sp + 0x50))
-#define sp54 (*(f32 *)(sp + 0x54))
-#define sp58 (*(f32 *)(sp + 0x58))
-#define sp60 (*(f32 *)(sp + 0x60))
-#define sp64 (*(f32 *)(sp + 0x64))
-#define sp68 (*(f32 *)(sp + 0x68))
-#define sp70 (*(f32 *)(sp + 0x70))
-#define sp74 (*(s32 *)(sp + 0x74))
-#define sp78 (*(s32 *)(sp + 0x78))
-#define sp7C (*(s32 *)(sp + 0x7C))
-#define sp80 (*(s32 *)(sp + 0x80))
-#define sp84 (*(s32 *)(sp + 0x84))
-#define sp88 (*(s32 *)(sp + 0x88))
-#define sp8C (*(s32 *)(sp + 0x8C))
-#define sp90 (*(s32 *)(sp + 0x90))
-void func_80294F10(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-int *__repair_home3 = &arg3;
+extern u32 *D_8002C1B0;
+extern u8 D_8007B340[];
+extern f32 D_80075568[];
 
-    u8 sp[216];
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs0_3;
-    f32 temp_fs0f;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft2f;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s2_2;
-    void *var_s0;
-    void *var_s0_2;
-    void *var_s0_3;
-    void *var_s2;
-    void *var_s3;
+u32 *func_80296738(s32);
+void func_80234B70(f32 *);
+void func_80239AEC(f32 *, f32 *);
+void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u32 *);
 
-    temp_v0 = func_80296738(0x17);
-    D_8002C1B0 = temp_v0;
-    if (temp_v0 != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2010) < arg2) {
-            var_s2 = arg1;
-            temp_fs0f = *(f32 *)0x215860;
-            temp_fs0 = *(f32 *)0x215864;
-loop_3:
-            sp40 = (M2C_FIELD(arg0, f32 *, 0x2000) - M2C_FIELD(var_s2, f32 *, 0)) * temp_fs0f;
-            sp44 = (M2C_FIELD(arg0, f32 *, 0x2004) - M2C_FIELD(var_s2, f32 *, 4)) * temp_fs0f;
-            sp48 = (M2C_FIELD(arg0, f32 *, 0x2008) - M2C_FIELD(var_s2, f32 *, 8)) * temp_fs0f;
-            sp30 = sp40;
-            sp34 = sp44;
-            sp38 = sp48;
-            func_80234B70(&sp30);
-            sp30 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-            sp34 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-            var_s1 = (*__repair_home3) - 1;
-            sp38 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-            if (var_s1 >= 0) {
-                var_s0 = (var_s1 * 4) + arg0;
+void func_80294F10(EffectState *state, EffectVec *positions, s32 limit, s32 count) {
+    EffectVec offset, delta, point, velocity;
+    f32 matrix[3][3];
+    EffectVec *position;
+    s32 i;
+    s32 *phase;
+    u32 *packet = func_80296738(0x17);
+    D_8002C1B0 = packet;
+    if (packet != 0) {
+        if (state->age < limit) {
+            f32 fraction = *(f32 *)0x215860;
+            f32 size = *(f32 *)0x215864;
+            position = positions;
+first_position:
+            delta.x = (state->origin.x - position->x) * fraction;
+            delta.y = (state->origin.y - position->y) * fraction;
+            delta.z = (state->origin.z - position->z) * fraction;
+            offset = delta;
+            func_80234B70(&offset.x);
+            offset.x *= (f32)state->age;
+            offset.y *= (f32)state->age;
+            offset.z *= (f32)state->age;
+            i = count - 1;
+            if (i >= 0) {
+                EffectVec *start = position;
+                phase = &state->phase[i];
                 do {
-                    sp50 = M2C_FIELD(var_s2, f32 *, 0);
-                    sp54 = M2C_FIELD(var_s2, f32 *, 4);
-                    sp58 = M2C_FIELD(var_s2, f32 *, 8);
-                    sp50 += (sp40 * (f32) M2C_FIELD(var_s0, s32 *, 0)) - sp30;
-                    sp54 += (sp44 * (f32) M2C_FIELD(var_s0, s32 *, 0)) - sp34;
-                    sp58 += (sp48 * (f32) M2C_FIELD(var_s0, s32 *, 0)) - sp38;
-                    M2C_FIELD(var_s0, s32 *, 0) = (s32) ((M2C_FIELD(var_s0, s32 *, 0) + M2C_FIELD(var_s0, s32 *, 0x400)) & 0x1FF);
-                    if (D_8002C1B0 != 0) {
-                        func_8021E990(sp50, sp54, D_8007B342, D_8007B343, sp58, temp_fs0, temp_fs0, *(f32 *)0x215868, (s32) D_8007B340, (s32) D_8007B341, (s32) D_8007B342, (s32) D_8007B343);
+                    point = *start;
+                    point.x += delta.x * (f32)*phase - offset.x;
+                    point.y += delta.y * (f32)*phase - offset.y;
+                    point.z += delta.z * (f32)*phase - offset.z;
+                    *phase = (*phase + phase[256]) & 0x1FF;
+                    packet = D_8002C1B0;
+                    if (packet != 0) {
+                        func_8021E990(point.x, point.y, point.z, size, size, *(f32 *)0x215868,
+                                      D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet);
                     }
-                    var_s1 -= 1;
-                    var_s0 -= 4;
-                } while (var_s1 >= 0);
+                    --i;
+                    --phase;
+                } while (i >= 0);
             }
-            var_s2 += 0xC;
-            if ((s32) var_s2 < (s32) (arg1 + 0x30)) {
-                goto loop_3;
+            ++position;
+            if ((s32)position < (s32)(positions + 4)) {
+                goto first_position;
             }
         } else {
-            temp_v1 = M2C_FIELD(arg0, s32 *, 0x2014);
-            if (temp_v1 >= 0xC1) {
-                temp_fs0_2 = *(f32 *)0x21586C;
-                var_s3 = arg1;
+            s32 remaining = state->count;
+            if (remaining >= 193) {
+                s32 size = (remaining - 192) / 2;
+                f32 fraction = *(f32 *)0x21586C;
+                position = positions;
                 do {
-                    sp40 = (M2C_FIELD(arg0, f32 *, 0x2000) - M2C_FIELD(var_s3, f32 *, 0)) * temp_fs0_2;
-                    sp44 = (M2C_FIELD(arg0, f32 *, 0x2004) - M2C_FIELD(var_s3, f32 *, 4)) * temp_fs0_2;
-                    sp48 = (M2C_FIELD(arg0, f32 *, 0x2008) - M2C_FIELD(var_s3, f32 *, 8)) * temp_fs0_2;
-                    sp30 = sp40;
-                    sp34 = sp44;
-                    sp38 = sp48;
-                    func_80234B70(&sp30);
-                    sp30 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                    sp34 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                    var_s1_2 = (*__repair_home3) - 1;
-                    sp38 *= (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                    if (var_s1_2 >= 0) {
-                        var_s0_2 = (var_s1_2 * 4) + arg0;
+                    delta.x = (state->origin.x - position->x) * fraction;
+                    delta.y = (state->origin.y - position->y) * fraction;
+                    delta.z = (state->origin.z - position->z) * fraction;
+                    offset = delta;
+                    func_80234B70(&offset.x);
+                    offset.x *= (f32)state->age;
+                    offset.y *= (f32)state->age;
+                    offset.z *= (f32)state->age;
+                    i = count - 1;
+                    if (i >= 0) {
+                        EffectVec *start = position;
+                        phase = &state->phase[i];
                         do {
-                            sp50 = (M2C_FIELD(var_s3, f32 *, 0) + (sp40 * (f32) M2C_FIELD(var_s0_2, s32 *, 0))) - sp30;
-                            sp54 = (M2C_FIELD(var_s3, f32 *, 4) + (sp44 * (f32) M2C_FIELD(var_s0_2, s32 *, 0))) - sp34;
-                            sp58 = (M2C_FIELD(var_s3, f32 *, 8) + (sp48 * (f32) M2C_FIELD(var_s0_2, s32 *, 0))) - sp38;
-                            M2C_FIELD(var_s0_2, s32 *, 0) = (s32) ((M2C_FIELD(var_s0_2, s32 *, 0) + M2C_FIELD(var_s0_2, s32 *, 0x400)) & 0x1FF);
-                            if (D_8002C1B0 != 0) {
-                                temp_fv0 = (f32) ((s32) (temp_v1 - 0xC0) / 2);
-                                func_8021E990(sp50, sp54, D_8007B342, D_8007B343, sp58, temp_fv0, temp_fv0, *(f32 *)0x215870, (s32) D_8007B340, (s32) D_8007B341, (s32) D_8007B342, (s32) D_8007B343);
+                            point.x = (start->x + delta.x * (f32)*phase) - offset.x;
+                            point.y = (start->y + delta.y * (f32)*phase) - offset.y;
+                            point.z = (start->z + delta.z * (f32)*phase) - offset.z;
+                            *phase = (*phase + phase[256]) & 0x1FF;
+                            packet = D_8002C1B0;
+                            if (packet != 0) {
+                                f32 extent = (f32)size;
+                                func_8021E990(point.x, point.y, point.z, extent, extent, *(f32 *)0x215870,
+                                              D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet);
                             }
-                            var_s1_2 -= 1;
-                            var_s0_2 -= 4;
-                        } while (var_s1_2 >= 0);
+                            --i;
+                            --phase;
+                        } while (i >= 0);
                     }
-                    var_s3 += 0xC;
-                } while ((s32) var_s3 < (s32) (arg1 + 0x30));
+                    ++position;
+                } while ((s32)position < (s32)(positions + 4));
             }
         }
-        var_s1_3 = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x2014) > 0) {
-            var_s2_2 = 0x1400;
-            temp_fs0_3 = *(f32 *)0x215874;
-            var_s0_3 = arg0;
+        i = 0;
+        if (state->count > 0) {
+            f32 size = *(f32 *)0x215874;
+            EffectVec *angle = state->rotation;
+            EffectVec *motion = state->velocity;
             do {
-                func_80239AEC(arg0 + var_s2_2, &sp70);
-                M2C_FIELD(var_s0_3, f32 *, 0x1400) = M2C_BITWISE(f64, (M2C_FIELD(var_s0_3, f32 *, 0x1404) + *(f32 *)0x21587C));
-                M2C_FIELD(var_s0_3, f32 *, 0x1408) += *(f32 *)0x215880;
-                sp60 = M2C_FIELD(var_s0_3, f32 *, 0x800);
-                sp64 = M2C_FIELD(var_s0_3, f32 *, 0x804);
-                sp68 = M2C_FIELD(var_s0_3, f32 *, 0x808);
-                temp_fv0f = sp60 * (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                sp60 = temp_fv0f;
-                temp_fv1f = sp64 * (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                sp64 = temp_fv1f;
-                temp_ft2f = sp68 * (f32) M2C_FIELD(arg0, s32 *, 0x2010);
-                temp_ft0 = (temp_fv0f * sp70) + (temp_fv1f * sp74) + (temp_ft2f * sp78);
-                temp_fv0f_2 = (temp_fv0f * sp88) + (temp_fv1f * sp8C) + (temp_ft2f * sp90);
-                temp_fv1 = (temp_fv0f * sp7C) + (temp_fv1f * sp80) + (temp_ft2f * sp84);
-                sp68 = temp_ft2f;
-                temp_ft0f = temp_ft0 + D_8007558C;
-                sp50 = temp_ft0;
-                sp54 = temp_fv1;
-                sp58 = temp_fv0f_2;
-                temp_fv0f_3 = temp_fv0f_2 + D_80075594;
-                sp50 = temp_ft0f;
-                sp54 = temp_fv1 + (D_80075590 + *(f32 *)0x215884);
-                sp58 = temp_fv0f_3;
-                if (D_8002C1B0 != 0) {
-                    func_8021E990(temp_ft0f, sp54, D_8007B342, D_8007B343, temp_fv0f_3, temp_fs0_3, temp_fs0_3, *(f32 *)0x215888, (s32) D_8007B340, (s32) D_8007B341, (s32) D_8007B342, (s32) D_8007B343);
+                EffectVec increment;
+                func_80239AEC(&state->rotation[i].x, &matrix[0][0]);
+                increment.x = angle->x + *(f32 *)0x215878;
+                increment.y = angle->y + *(f32 *)0x21587C;
+                increment.z = angle->z + *(f32 *)0x215880;
+                *angle = increment;
+                velocity = *motion;
+                velocity.x *= (f32)state->age;
+                velocity.y *= (f32)state->age;
+                velocity.z *= (f32)state->age;
+                point.x = velocity.x * matrix[0][0] + velocity.y * matrix[0][1] + velocity.z * matrix[0][2];
+                point.y = velocity.x * matrix[1][0] + velocity.y * matrix[1][1] + velocity.z * matrix[1][2];
+                point.z = velocity.x * matrix[2][0] + velocity.y * matrix[2][1] + velocity.z * matrix[2][2];
+                point.x += D_80075568[9];
+                point.y += D_80075568[10] + *(f32 *)0x215884;
+                point.z += D_80075568[11];
+                packet = D_8002C1B0;
+                if (packet != 0) {
+                    func_8021E990(point.x, point.y, point.z, size, size, *(f32 *)0x215888,
+                                  D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], packet);
                 }
-                var_s0_3 += 0xC;
-                var_s1_3 += 1;
-                var_s2_2 += 0xC;
-            } while (var_s1_3 < M2C_FIELD(arg0, s32 *, 0x2014));
+                ++angle;
+                ++motion;
+                ++i;
+            } while (i < state->count);
         }
     }
 }

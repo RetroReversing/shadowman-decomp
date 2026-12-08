@@ -1,116 +1,101 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+f32 func_8022EBE8(f32);
+void *func_80296BC0(s32, s32, void *);
+void *func_80103878(s32, s32, s32);
+void *func_80299248(f32 *);
+extern s32 D_80036CC0;
 
-void *func_80103878();
-f32 func_8022EBE8(f32);                             /* extern */
-void *func_80296BC0();
-s32 func_80299248();
-extern char D_80036CC0[];
+typedef struct {
+    u32 count;
+    void **items;
+} List_8029E4BC;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x20, 0x24, 0x28, 0x2c, 0x30, 0x38, 0x3c, 0x48, 0x4c], gap at: 0x40. */
-void *func_8029E4BC(s32 arg0, f32 arg1_in) {
-  f32 arg1;
-    f32 __repair_fzero = 0.0f;
+typedef struct {
+    u8 pad_0[0xC];
+    f32 unk_0C;
+    u8 pad_10[0x14];
+    f32 unk_24;
+    f32 unk_28;
+    f32 unk_2C;
+    u8 pad_30[0x14];
+    List_8029E4BC *unk_44;
+    u8 pad_48[4];
+    f32 unk_4C;
+    f32 unk_50;
+    f32 unk_54;
+    u8 pad_58[0x1B];
+    s8 unk_73;
+} Obj_8029E4BC;
 
-    f32 __repair_pin_0;
-    f32 sp10[3];
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv1f;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_s1;
-    s32 var_v0;
-    u32 var_s0;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_2_arm;
-  arg1 = arg1_in;
-  arg1_in = 0;
+void *func_8029E4BC(s32 arg0, f32 arg1) {
+    Obj_8029E4BC *obj;
+    List_8029E4BC *list;
+    u32 count;
+    u32 i;
+    f32 vec[3];
+    f32 scale;
+    f32 height;
+    f32 limit;
+    f32 range;
+    f32 offset;
+    f32 zero;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036CC0);
-    if (temp_v0 != NULL) {
-        temp_v0_2 = temp_v0;
-        temp_fv0 = *(f32 *)0x215D60;
-        temp_fv1f = *(f32 *)0x215D68;
-        M2C_FIELD(temp_v0, s8 *, 0x73) = 0;
-        M2C_FIELD(temp_v0, f32 *, 0xC) = arg1;
-        M2C_FIELD(temp_v0, f32 *, 0x50) = temp_fv0;
-        M2C_FIELD(temp_v0, f32 *, 0x54) = temp_fv0;
-        M2C_FIELD(temp_v0, f32 *, 0x4C) = *(f32 *)(f32 *)0x215D64;
-        M2C_FIELD(temp_v0, f32 *, 0x2C) = __repair_fzero;
-        M2C_FIELD(temp_v0, f32 *, 0x28) = __repair_fzero;
-        M2C_FIELD(temp_v0, f32 *, 0x24) = __repair_fzero;
-        if (!(temp_fv1f <= arg1)) {
-do {
-            var_s1 = (s32) arg1;
-            var_v0 = (u32) var_s1 < 0x15U;
-} while (0);
-} else {
-            var_s1 = (s32) (arg1 - temp_fv1f) | 0x80000000;
-            var_v0 = (u32) var_s1 < 0x15U;
+    obj = func_80296BC0(arg0, 0, &D_80036CC0);
+    if (obj != NULL) {
+        scale = *(f32 *)0x215D60;
+        height = *(f32 *)0x215D64;
+        limit = *(f32 *)0x215D68;
+        obj->unk_73 = 0;
+        obj->unk_0C = arg1;
+        obj->unk_50 = scale;
+        obj->unk_54 = scale;
+        obj->unk_4C = height;
+        obj->unk_24 = obj->unk_28 = obj->unk_2C = 0.0f;
+        if (!(limit <= arg1)) {
+            count = (s32)arg1;
+        } else {
+            count = (s32)(arg1 - limit);
+count = count | 0x80000000;
         }
-        var_a0 = var_s1 * 4;
-        if (var_v0 == 0) {
-            var_s1 = 0x14;
-            M2C_FIELD(temp_v0_2, f32 *, 0x4C) = *(f32 *)(f32 *)0x215D6C;
-            var_a0 = 0x14 * 4;
+        if (count > 20) {
+            count = 20;
+            obj->unk_4C = *(f32 *)0x215D6C;
         }
-        temp_v0_2 = func_80103878(var_a0 + 8, 2, 0);
-        M2C_FIELD(temp_v0, void **, 0x44) = temp_v0_2;
-        if (temp_v0_2 != NULL) {
-            temp_v0_2_arm = temp_v0_2;
-            var_s0 = 0;
-            M2C_FIELD(temp_v0_2_arm, void **, 4) = (void *) (temp_v0_2_arm + 8);
-            M2C_FIELD(temp_v0_2_arm, s32 *, 0) = var_s1;
-            if (var_s1 != 0) {
-                f32 temp_fv1f_a1;
-                temp_fv1f_a1 = *(f32 *)0x215D70;
-                temp_fs0 = *(f32 *)0x215D74;
-do { {
-                    sp10[0] = func_8022EBE8(temp_fv1f_a1);
-                    sp10[1] = func_8022EBE8(temp_fv1f_a1);
-                    sp10[2] = func_8022EBE8(temp_fv1f_a1);
-                    if (sp10[0] < (__repair_pin_0 = 0.0f)) {
-                        sp10[0] = sp10[0] - temp_fs0;
+        obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
+        if (obj->unk_44 != NULL) {
+            i = 0;
+            list = obj->unk_44;
+            list->items = (void **)(list + 1);
+            list->count = count;
+            if (count != 0) {
+                range = *(f32 *)0x215D70;
+                zero = 0.0f;
+                offset = *(f32 *)0x215D74;
+                do {
+                    vec[0] = func_8022EBE8(range);
+                    vec[1] = func_8022EBE8(range);
+                    vec[2] = func_8022EBE8(range);
+                    if (vec[0] < zero) {
+                        vec[0] -= offset;
                     } else {
-                        sp10[0] = sp10[0] + temp_fs0;
+                        vec[0] += offset;
                     }
-                    if (!(sp10[1] < (__repair_pin_0 = 0.0f))) {
-                        sp10[1] = sp10[1] + temp_fs0;
+                    if (vec[1] < zero) {
+                        vec[1] -= offset;
                     } else {
-                        sp10[1] = sp10[1] - temp_fs0;
+                        vec[1] += offset;
                     }
-                    if (!(sp10[2] < (__repair_pin_0 = 0.0f))) {
-                        sp10[2] = sp10[2] + temp_fs0;
+                    if (vec[2] < zero) {
+                        vec[2] -= offset;
                     } else {
-                        sp10[2] = sp10[2] - temp_fs0;
+                        vec[2] += offset;
                     }
-                    temp_v1 = var_s0 * 4;
-                    var_s0 += 1;
-                    *(s32 *)(temp_v1 + (s32)M2C_FIELD(temp_v0_2_arm, void **, 4)) = func_80299248(sp10);
-                }
-} while (var_s0 < (u32) var_s1);
-                return temp_v0;
+                    list->items[i] = func_80299248(vec);
+                    i++;
+                } while (i < count);
             }
-            goto block_23;
+        } else {
+            obj->unk_44 = NULL;
         }
-        M2C_FIELD(temp_v0, void **, 0x44) = NULL;
-block_23:
-        /* Duplicate return node #24. Try simplifying control flow for better match */
-        return temp_v0;
     }
-    return temp_v0;
+    return obj;
 }
