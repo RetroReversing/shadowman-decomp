@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796768035.9421089,
- "revision": 2654,
+ "saved_at": 1796768235.5835361,
+ "revision": 2689,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -7190,6 +7190,326 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "31979168:2150169280": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8028FAC0",
+   "vram": 2150169280
+  },
+  "120400:2148649552": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8011CA50",
+   "vram": 2148649552
+  },
+  "31942080:2150132192": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802869E0",
+   "vram": 2150132192
+  },
+  "31949664:2150139776": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80288780",
+   "vram": 2150139776
+  },
+  "31951696:2150141808": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80288F70",
+   "vram": 2150141808
+  },
+  "31826952:2150017064": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8026A828",
+   "vram": 2150017064
+  },
+  "31859728:2150049840": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80272830",
+   "vram": 2150049840
+  },
+  "44124:2148573276": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8010A05C",
+   "vram": 2148573276
+  },
+  "32092260:2150282372": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802AB484",
+   "vram": 2150282372
+  },
+  "31914144:2150104256": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8027FCC0",
+   "vram": 2150104256
+  },
+  "31882512:2150072624": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80278130",
+   "vram": 2150072624
+  },
+  "32200932:2150391044": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802C5D04",
+   "vram": 2150391044
+  },
+  "31925904:2150116016": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80282AB0",
+   "vram": 2150116016
+  },
+  "31609436:2149799548": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8023567C",
+   "vram": 2149799548
+  },
+  "31854416:2150044528": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80271370",
+   "vram": 2150044528
+  },
+  "31744844:2149934956": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8025676C",
+   "vram": 2149934956
+  },
+  "31899216:2150089328": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8027C270",
+   "vram": 2150089328
+  },
+  "31888960:2150079072": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80279A60",
+   "vram": 2150079072
+  },
+  "31686128:2149876240": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80248210",
+   "vram": 2149876240
+  },
+  "31550532:2149740644": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80227064",
+   "vram": 2149740644
   }
  },
  "instructions": "",
@@ -20258,6 +20578,106 @@
    "vram": 2150493588,
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": false
+  },
+  "func_8028FAC0": {
+   "vram": 2150169280,
+   "best_score": 15780,
+   "best_by": "autopilot"
+  },
+  "func_8011CA50": {
+   "vram": 2148649552,
+   "best_score": 12935,
+   "best_by": "autopilot"
+  },
+  "func_802869E0": {
+   "vram": 2150132192,
+   "best_score": 17928,
+   "best_by": "autopilot"
+  },
+  "func_80288780": {
+   "vram": 2150139776,
+   "best_score": 35869,
+   "best_by": "autopilot"
+  },
+  "func_80288F70": {
+   "vram": 2150141808,
+   "best_score": 39469,
+   "best_by": "autopilot"
+  },
+  "func_8026A828": {
+   "vram": 2150017064,
+   "best_score": 35338,
+   "best_by": "autopilot"
+  },
+  "func_80272830": {
+   "vram": 2150049840,
+   "best_score": 24347,
+   "best_by": "autopilot"
+  },
+  "func_8010A05C": {
+   "vram": 2148573276,
+   "best_score": 42525,
+   "best_by": "autopilot"
+  },
+  "func_802AB484": {
+   "vram": 2150282372,
+   "best_score": 33867,
+   "best_by": "autopilot"
+  },
+  "func_8027FCC0": {
+   "vram": 2150104256,
+   "best_score": 44954,
+   "best_by": "autopilot"
+  },
+  "func_80278130": {
+   "vram": 2150072624,
+   "best_score": 24683,
+   "best_by": "autopilot"
+  },
+  "func_802C5D04": {
+   "vram": 2150391044,
+   "best_score": 27298,
+   "best_by": "autopilot"
+  },
+  "func_80282AB0": {
+   "vram": 2150116016,
+   "best_score": 25655,
+   "best_by": "autopilot"
+  },
+  "func_8023567C": {
+   "vram": 2149799548,
+   "best_score": 30384,
+   "best_by": "autopilot"
+  },
+  "func_80271370": {
+   "vram": 2150044528,
+   "best_score": 17754,
+   "best_by": "autopilot"
+  },
+  "func_8025676C": {
+   "vram": 2149934956,
+   "best_score": 46369,
+   "best_by": "autopilot"
+  },
+  "func_8027C270": {
+   "vram": 2150089328,
+   "best_score": 46529,
+   "best_by": "autopilot"
+  },
+  "func_80279A60": {
+   "vram": 2150079072,
+   "best_score": 25975,
+   "best_by": "autopilot"
+  },
+  "func_80248210": {
+   "vram": 2149876240,
+   "best_score": 43531,
+   "best_by": "autopilot"
+  },
+  "func_80227064": {
+   "vram": 2149740644,
+   "best_score": 64864,
+   "best_by": "autopilot"
   }
  },
  "function_headers": {
