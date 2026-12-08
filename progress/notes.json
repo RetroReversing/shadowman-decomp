@@ -12664,15 +12664,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
  },
  {
-  "function": "func_801198C4",
-  "text": "Started from the provided m2c candidate. Three indirect-call pointer types declared as fixed four-argument prototypes caused the `too few arguments` errors; changing all three to unspecified argument lists produced a compiling candidate (score 7363). The explicit backedge local repair improved to 6183. Subsequent `register` qualifiers on var_s3 and var_s6 left the instruction diff unchanged at 6183. Current baseline frame is 0x38 vs target 0x30; target entry maps arg0->s2, arg1->s5, arg2->s6, fifth arg from stack->s3, while current allocation permutes these and saves extra registers. No further local repairs were available.\nChanged the three indirect function pointer casts from four-parameter prototypes to unspecified-argument forms to get a compiling baseline; applied explicit_loop_backedge; tried register qualifiers on var_s3 and var_s6.\nScore moved 7363 to 6183 with the loop-backedge rewrite. Register qualifiers did not change assembly. Remaining mismatch begins with frame 0x38 vs 0x30 and stack argument/register allocation.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795542147.453847,
-  "score_before": 7363,
-  "score_after": 6183,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
- },
- {
   "function": "func_8021E3F0",
   "text": "Compiled a valid candidate (revision b5e10c39628070e53d18) but it scored 0%/24961 due incorrect active compiler/profile and wrong call structure; target has no prologue at all while candidate emits stack frame/calls itself. This claim\u2019s target is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, but compile_and_diff used default SN64 context. Need compile using function-specific profile rather than ordinary judge? Assembly shows target directly constructs commands, helper call occurs only to func_8021E73C for unsupported type; current C\u2019s func_8021E738 / func_8021E6C0 calls are invalid abstractions. At line 20 onward target has t6 pointer stepping sequentially by +8 and stores through a2/t0...; C uses arbitrary s32 pointer arithmetic and emits wrong expression lowering. Also target loop selector args appear register types/arg positions: v1 is arg2, a0 arg4, a1 type. Establish profile and reconstruct callers.",
   "by": "codex-gpt-6-luna-low-1",
@@ -68279,14 +68270,6 @@
   "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
  },
  {
-  "function": "func_801198C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort). The m2c draft does not compile: three indirect-call pointer types with fixed four-argument prototypes give \"too few arguments\" errors. Earlier notes say changing them to unspecified argument lists compiles (score 7363), and an explicit backedge local repair reached 6183. Next step: start from that compiling variant, check the callee at 0x30 (its prototype is still unknown), then work on the row-emit loop.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795869368.7010229,
-  "score_before": 5843,
-  "score_after": 5843
- },
- {
   "function": "func_8011AE5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The saved m2c draft fails to compile: sn-n64-281 errors at the final loop (pointer addition on symbol addresses modeled as integers, then invalid unary '*'). Next step: declare D_800506D0, D_800508D0, D_80050AD0, D_80050CD0, D_80050ED0 as f32 arrays (or f32 pointers) and index them directly (e.g. D_80050ED0[i]), and replace the &sp18 arithmetic with a f32/s32 local array indexed by i*2, then compile_and_diff. The stray m2c_bits/m2c_fbits helpers are unneeded.",
   "by": "claude-haiku-low-1",
@@ -79527,14 +79510,6 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b1f9c3c1d7224b7d3030deeacb43e381d1bbc811dc9fd7eb21cc72e6dbc638c3"
  },
  {
-  "function": "func_801198C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate (revision 89ea39c5813cf4eacc9b) is not usable as-is: it contains a stray __repair_rows label and goto, and an `if (...) goto` with no matching structure, so it will not parse cleanly. Handoff notes say the three indirect-call pointer types compile only with unspecified argument lists (score 7363) and an explicit backedge local repair reached 6183. Next step: start from the 6183 variant, strip the repair label into a plain do/while loop, and compile once before editing further.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795957663.8381393,
-  "score_before": 5843,
-  "score_after": 5843
- },
- {
   "function": "func_80116410",
   "text": "Not matched. Best candidate is saved_best (13774); my attempt scored 14169 and was worse. Target frame is 0x58 with fp/ra/s7..s4 saved and loads D_80027784 into $fp first. My C puts the frame at 0x28 with s0..s3. Mismatch is structural (frame and register allocation), not register-only. Next step: restore saved_best, then rewrite the top so that temp_fp is loaded from D_80027784 before the 0xA4400010 read, and keep more values live across the calls to force the larger frame.",
   "by": "claude-haiku-low-1",
@@ -82072,14 +82047,6 @@
   "score_before": 4030,
   "score_after": 3905,
   "handoff_inputs": "40c7bb28df67c6e2feb253a1efda15d73c2b6c2311b227b86b84534e09dda0f7:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:081809843a0bd2f6cf725d167ddd19fc78ad5b401bd8ac4e78689b83fc38377c"
- },
- {
-  "function": "func_801198C4",
-  "text": "Restored saved best (5843) and confirmed it is currently score 5843. Candidate has malformed __repair_rows compound label/goto and block_36 target. Two repair attempts failed parsing (trying to turn block into while or label). No better compile. Previous note claims 6183 compiling source but no retrieval base exists; current saved candidate not usable.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795965145.8294961,
-  "score_before": 5843,
-  "score_after": 5843
  },
  {
   "function": "func_8023512C",
@@ -92028,15 +91995,6 @@
   "created_at": 1796193734.4785492,
   "score_before": 20,
   "score_after": 10
- },
- {
-  "function": "func_801198C4",
-  "text": "Compiled once this session after removing the m2c labels and goto (rev de12f489a2b1b9c37752): score 4748, which is worse than the saved best 3170. Stack frame is -0x38 vs target -0x30, and the save/restore set differs (target saves s2,s3,s4,s5,s6,ra). Registers are wrong throughout. Next step: restore the saved best (3170) with get_candidate(base=\"saved_best\"), then fix the frame size and the callee-saved set before touching register allocation.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796193951.0959845,
-  "score_before": 4748,
-  "score_after": 4748,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
  },
  {
   "function": "func_802A55DC",
@@ -115639,14 +115597,6 @@
   "score_after": 4380
  },
  {
-  "function": "func_801198C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked. Inherited m2c candidate does not compile (too few arguments at the func.sn.i:237 and :316 call sites, plus repair-label/goto residue). Next step: remove the __repair_rows label and goto, fix the two call argument lists against the callee prototypes, then compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427057.2825053,
-  "score_before": 2850,
-  "score_after": 2850
- },
- {
   "function": "func_8011AE5C",
   "text": "Best candidate revision d9a14657b4cbcc38fce1, score 17021 (158 vs 228 insns). Tried: full-body rewrite with f32 sp418[256]/sp18[256] locals, three loops (copy/reverse pair, complex multiply by D_80050AD0/D_80050CD0, fs0-scaled s16 stores to out[2i] and out[255-2i]). Frame comes out 0x838 vs 0x830 and saved-register set is wrong. Missing: the float->s16 clamp sequences (c.le.s/c.lt.s/bc1tl against constants at 0x10287C/0x102880/0x102884 with trunc.w.s) are not reproduced by plain (s16) casts. Next step: fix the frame first (arg0 as s16* base kept in $s2, frame to 0x830), then replace the (s16) casts with a clamp helper doing c.le.s against 0x10287C, adding it back, and c.lt.s against 0x102880.",
   "by": "claude-haiku-low-38",
@@ -115954,15 +115904,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0ddfb5a4d4c19eb0d92401d63e96c035953b9cb4fc1e487d1d104c9e78ae020d"
  },
  {
-  "function": "func_801198C4",
-  "text": "Releasing: why it can't get closer in this session. Saved best 2850 is the m2c-derived candidate (revision 92efaff0385074e90c78). A clean rewrite (revision 1b6c28da322306276d91) scored 5063, and its frame (-0x38 vs target -0x30) and register assignment diverge from the start, so local changes are unlikely to close a 2213-point gap. Next step: restore saved_best 92efaff0385074e90c78, then reduce the locals to get a -0x30 frame, and identify which pointer lives in $s2 and $s3 before editing loop logic.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796428181.279522,
-  "score_before": 5063,
-  "score_after": 5063,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
- },
- {
   "function": "func_8011AE5C",
   "text": "Released after 2 compiles this session, both 17021, no progress. Renaming sp418/sp18 to buf/work gives identical instructions (revision 9f1f854bb41670fef4ec). The frame mismatch (-0x838 vs -0x830) and the missing float clamp sequences (c.lt.s/bc1tl x4, mov.s x6, sll 16 per index) are structural; the final loop needs rewriting with saturating s16 stores before frame work can help. Next step: rewrite the final loop with explicit clamp branches, then retest the frame.",
   "by": "claude-haiku-low-38",
@@ -116107,14 +116048,6 @@
   "score_before": 19540,
   "score_after": 19540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "func_801198C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort). Inherited m2c draft (rev de12f489a2b1b9c37752) does not compile: 'too few arguments' at the function-pointer calls near func.sn.i:237 and :316 (the `M2C_FIELD(arg0, s32 (**)(), 0x30)(...)` calls). Also has __repair_rows/goto residue. Next step: fix the two call argument lists to match the callee's real arity, delete the repair label/goto, and compile once before judging the score.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429100.0298238,
-  "score_before": 2850,
-  "score_after": 2850
  },
  {
   "function": "func_80220028",
@@ -116312,15 +116245,6 @@
   "created_at": 1796429999.2739432,
   "score_before": 9560,
   "score_after": 9560
- },
- {
-  "function": "func_801198C4",
-  "text": "Compiles now (revision 2706e9ce4bd958b4ab08, score 4788). Fixed the 'too few arguments' errors by making the function-pointer call at 0x30 take three args (dropped the stray 4th arg in the loop). Saved best 4748 is still better. Frame is -0x38 vs target -0x30; the loop register assignment (s5/s6/s7 vs target s2/s4/s6/s1) diverges. Next step: restore saved_best, shrink locals so the frame is -0x30, then match the loop's s-register assignment.\nRemoved stray 4th arg from the loop-body function-pointer call so the source compiles; compile_and_diff.\nScore 4788 (compiles); saved best 4748 is better. Stack frame -0x38 vs target -0x30.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430094.6682518,
-  "score_before": 5063,
-  "score_after": 4788,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
  },
  {
   "function": "func_80220028",
@@ -116525,14 +116449,6 @@
   "score_before": 19540,
   "score_after": 19540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "func_801198C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved best (rev de12f489a2b1b9c37752) at 4748; no new compile this session. Frame is -0x38 vs target -0x30, and the loop register assignment (s5/s6/s7 vs target s2/s4/s6/s1) diverges. Next step: restore the saved best, shrink locals so the frame becomes -0x30, then re-derive the loop register assignment from the target's s2/s4/s6/s1 usage.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431033.517603,
-  "score_before": 2850,
-  "score_after": 2850
  },
  {
   "function": "func_802B10D8",
@@ -128076,15 +127992,6 @@
   "score_after": 3945
  },
  {
-  "function": "func_801198C4",
-  "text": "Not matched. Saved best is 3520 (rev de12f489a2b1b9c37752 per earlier notes); the inherited m2c draft does not compile (\"too few arguments\" at the 0x30 function-pointer calls). My hand-written stub (rev 7fcb63d0df4f3199ec63) scored 20872 and only emits 31 of 225 target instructions, so it is a regression and should not be used as a base. Target frame is -0x30 (saved set includes s0-s6, ra). Next step: restore the saved best (get_candidate base=saved_best), make it compile by declaring the 0x30 callee with a 4-arg prototype, then rebuild the loop body from the target's branch structure (the blocks at 0x80119B08 and 0x80119990) before tuning registers.\nhand-written 4-arg stub rewrite (rev 7fcb63d0df4f3199ec63), which was a regression\n20872 vs saved best 3520; stub emits 31 of 225 target instructions",
-  "by": "@claude-haiku-low-38",
-  "created_at": 1796614699.328175,
-  "score_before": 20872,
-  "score_after": 20872,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
- },
- {
   "function": "func_8010C35C",
   "text": "Best saved is rev 6f9a5cc0758fe20e8b41 at 2887 (169 vs target 163 insns), restored from the better candidate after later experiments regressed. Hard blocker: target does cvt.d.s/sqrt.d inline with no NaN/errno fallback; ordinary sn-n64-281 emits an unresolved/out-of-line __builtin_sqrt and an extra callee-saved $f20/frame (target 0x48, ours 0x50). Declared sqrt(f64) was previously judged worse (fallback call); __builtin_sqrtf and macro variants are also documented failures. This session: lim temporaries improved 3152\u21922887; constant macros kept 0x101Fxx lwc1 forms; changing the other==cur arm order and zero-store order regressed to 3182, so restored 6f9a. Apart from sqrt-call fallout, matching facts are stack vectors d@sp+0x10, n@sp+0x20, zero@sp+0x30 (zero is stored but unused), d2 != 0.0f, and m20 first capped to C1FA4 then overwritten with C1FA4. Next step: assign this address range a -ffast-math/-fno-math-errno profile (as used for func_80234B70/func_8023F678), recompile rev 6f9a unchanged, then fix residual register/branch-delay diffs. Do not retry sqrt spellings under default profile.",
   "by": "@api-us.amazon.ergo-1.0-low-1",
@@ -130272,15 +130179,6 @@
   "score_before": 2040,
   "score_after": 1235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:129d48948f61c242a3cd36f873d41cdb78d9de093350f4553c50b6ca840b238c"
- },
- {
-  "function": "func_801198C4",
-  "text": "Hand-written typed C based on m2c improved score 3520 -> 3295; local repair guard_forward_jump (early return for arg2 == 0) improved to 2440, saved best revision 0f069bddffa48c77d1d6. Remaining mismatch is mostly register assignment/order in the 0x24-active path (target s3=arg4/s5=arg1/s4=avail; candidate s1/s4/s3) plus frame save order, not absent logic. Next step: continue from 0f069... and tune only the loop block, especially the final loop condition `(var_a2 != 0) || (var_a0 != 0)` / trailing `var_s4 < var_s6` placement and var_s3/var_s1 increment scheduling.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796642001.0496514,
-  "score_before": 3520,
-  "score_after": 2440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
  },
  {
   "function": "func_8021E3F0",
@@ -136635,5 +136533,107 @@
   "created_at": 1796771755.034087,
   "score_before": 65,
   "score_after": 65
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Started from the provided m2c candidate. Three indirect-call pointer types declared as fixed four-argument prototypes caused the `too few arguments` errors; changing all three to unspecified argument lists produced a compiling candidate (score 7363). The explicit backedge local repair improved to 6183. Subsequent `register` qualifiers on var_s3 and var_s6 left the instruction diff unchanged at 6183. Current baseline frame is 0x38 vs target 0x30; target entry maps arg0->s2, arg1->s5, arg2->s6, fifth arg from stack->s3, while current allocation permutes these and saves extra registers. No further local repairs were available.\nChanged the three indirect function pointer casts from four-parameter prototypes to unspecified-argument forms to get a compiling baseline; applied explicit_loop_backedge; tried register qualifiers on var_s3 and var_s6.\nScore moved 7363 to 6183 with the loop-backedge rewrite. Register qualifiers did not change assembly. Remaining mismatch begins with frame 0x38 vs 0x30 and stack argument/register allocation.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795542147.453847,
+  "score_before": 7363,
+  "score_after": 6183,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_801198C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort). The m2c draft does not compile: three indirect-call pointer types with fixed four-argument prototypes give \"too few arguments\" errors. Earlier notes say changing them to unspecified argument lists compiles (score 7363), and an explicit backedge local repair reached 6183. Next step: start from that compiling variant, check the callee at 0x30 (its prototype is still unknown), then work on the row-emit loop.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795869368.7010229,
+  "score_before": 5843,
+  "score_after": 5843
+ },
+ {
+  "function": "func_801198C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate (revision 89ea39c5813cf4eacc9b) is not usable as-is: it contains a stray __repair_rows label and goto, and an `if (...) goto` with no matching structure, so it will not parse cleanly. Handoff notes say the three indirect-call pointer types compile only with unspecified argument lists (score 7363) and an explicit backedge local repair reached 6183. Next step: start from the 6183 variant, strip the repair label into a plain do/while loop, and compile once before editing further.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795957663.8381393,
+  "score_before": 5843,
+  "score_after": 5843
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Restored saved best (5843) and confirmed it is currently score 5843. Candidate has malformed __repair_rows compound label/goto and block_36 target. Two repair attempts failed parsing (trying to turn block into while or label). No better compile. Previous note claims 6183 compiling source but no retrieval base exists; current saved candidate not usable.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795965145.8294961,
+  "score_before": 5843,
+  "score_after": 5843
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Compiled once this session after removing the m2c labels and goto (rev de12f489a2b1b9c37752): score 4748, which is worse than the saved best 3170. Stack frame is -0x38 vs target -0x30, and the save/restore set differs (target saves s2,s3,s4,s5,s6,ra). Registers are wrong throughout. Next step: restore the saved best (3170) with get_candidate(base=\"saved_best\"), then fix the frame size and the callee-saved set before touching register allocation.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796193951.0959845,
+  "score_before": 4748,
+  "score_after": 4748,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_801198C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end; not worked. Inherited m2c candidate does not compile (too few arguments at the func.sn.i:237 and :316 call sites, plus repair-label/goto residue). Next step: remove the __repair_rows label and goto, fix the two call argument lists against the callee prototypes, then compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427057.2825053,
+  "score_before": 2850,
+  "score_after": 2850
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Releasing: why it can't get closer in this session. Saved best 2850 is the m2c-derived candidate (revision 92efaff0385074e90c78). A clean rewrite (revision 1b6c28da322306276d91) scored 5063, and its frame (-0x38 vs target -0x30) and register assignment diverge from the start, so local changes are unlikely to close a 2213-point gap. Next step: restore saved_best 92efaff0385074e90c78, then reduce the locals to get a -0x30 frame, and identify which pointer lives in $s2 and $s3 before editing loop logic.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796428181.279522,
+  "score_before": 5063,
+  "score_after": 5063,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_801198C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort). Inherited m2c draft (rev de12f489a2b1b9c37752) does not compile: 'too few arguments' at the function-pointer calls near func.sn.i:237 and :316 (the `M2C_FIELD(arg0, s32 (**)(), 0x30)(...)` calls). Also has __repair_rows/goto residue. Next step: fix the two call argument lists to match the callee's real arity, delete the repair label/goto, and compile once before judging the score.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429100.0298238,
+  "score_before": 2850,
+  "score_after": 2850
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Compiles now (revision 2706e9ce4bd958b4ab08, score 4788). Fixed the 'too few arguments' errors by making the function-pointer call at 0x30 take three args (dropped the stray 4th arg in the loop). Saved best 4748 is still better. Frame is -0x38 vs target -0x30; the loop register assignment (s5/s6/s7 vs target s2/s4/s6/s1) diverges. Next step: restore saved_best, shrink locals so the frame is -0x30, then match the loop's s-register assignment.\nRemoved stray 4th arg from the loop-body function-pointer call so the source compiles; compile_and_diff.\nScore 4788 (compiles); saved best 4748 is better. Stack frame -0x38 vs target -0x30.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430094.6682518,
+  "score_before": 5063,
+  "score_after": 4788,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_801198C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved best (rev de12f489a2b1b9c37752) at 4748; no new compile this session. Frame is -0x38 vs target -0x30, and the loop register assignment (s5/s6/s7 vs target s2/s4/s6/s1) diverges. Next step: restore the saved best, shrink locals so the frame becomes -0x30, then re-derive the loop register assignment from the target's s2/s4/s6/s1 usage.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431033.517603,
+  "score_before": 2850,
+  "score_after": 2850
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Not matched. Saved best is 3520 (rev de12f489a2b1b9c37752 per earlier notes); the inherited m2c draft does not compile (\"too few arguments\" at the 0x30 function-pointer calls). My hand-written stub (rev 7fcb63d0df4f3199ec63) scored 20872 and only emits 31 of 225 target instructions, so it is a regression and should not be used as a base. Target frame is -0x30 (saved set includes s0-s6, ra). Next step: restore the saved best (get_candidate base=saved_best), make it compile by declaring the 0x30 callee with a 4-arg prototype, then rebuild the loop body from the target's branch structure (the blocks at 0x80119B08 and 0x80119990) before tuning registers.\nhand-written 4-arg stub rewrite (rev 7fcb63d0df4f3199ec63), which was a regression\n20872 vs saved best 3520; stub emits 31 of 225 target instructions",
+  "by": "@claude-haiku-low-38",
+  "created_at": 1796614699.328175,
+  "score_before": 20872,
+  "score_after": 20872,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_801198C4",
+  "text": "Hand-written typed C based on m2c improved score 3520 -> 3295; local repair guard_forward_jump (early return for arg2 == 0) improved to 2440, saved best revision 0f069bddffa48c77d1d6. Remaining mismatch is mostly register assignment/order in the 0x24-active path (target s3=arg4/s5=arg1/s4=avail; candidate s1/s4/s3) plus frame save order, not absent logic. Next step: continue from 0f069... and tune only the loop block, especially the final loop condition `(var_a2 != 0) || (var_a0 != 0)` / trailing `var_s4 < var_s6` placement and var_s3/var_s1 increment scheduling.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796642001.0496514,
+  "score_before": 3520,
+  "score_after": 2440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
  }
 ]

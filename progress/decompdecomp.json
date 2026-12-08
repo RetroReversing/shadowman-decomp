@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796771804.801478,
- "revision": 36751,
+ "saved_at": 1796772709.015501,
+ "revision": 36776,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -8417,6 +8417,22 @@
     "-mhard-float",
     "-mfp64"
    ]
+  },
+  "107716:2148636868": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_801198C4",
+   "vram": 2148636868
   }
  },
  "instructions": "",
@@ -9123,7 +9139,8 @@
   "room_verified_42949675673": "common_room_verified_42949675673.h",
   "room_verified_42949675674": "common_room_verified_42949675674.h",
   "room_verified_42949675691": "common_room_verified_42949675691.h",
-  "room_verified_42949675708": "common_room_verified_42949675708.h"
+  "room_verified_42949675708": "common_room_verified_42949675708.h",
+  "exact_header_0a5aa8fa8a3c3aac": "common_exact_header_0a5aa8fa8a3c3aac.h"
  },
  "functions": {
   "func_80103060": {
@@ -11238,8 +11255,8 @@
   },
   "func_801198C4": {
    "vram": 2148636868,
-   "best_score": 1595,
-   "best_by": "permuter"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_80119C48": {
    "vram": 2148637768,
