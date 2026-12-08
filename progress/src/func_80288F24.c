@@ -16,13 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8010F9A4(void *, s16 *, M2C_UNK);      /* extern */
+M2C_UNK func_8026F6BC(M2C_UNK);                     /* extern */
+extern void *D_8007AFF8;
 
-void func_8010FD14(void *arg0, s32 arg1, s16 arg4) {
-    s32 arg5;
-    s32 arg6;
-    arg4 = 4;
-    arg6 = arg1;
-    arg5 = M2C_FIELD(arg0, s32 *, 0x40) + (M2C_FIELD(arg0, s32 *, 0x3C) * 0x30);
-    func_8010F9A4(arg0 + 0x14, &arg4, 0);
+void func_80288F24(void) {
+    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0xFFFEFFFF);
+    func_8026F6BC(0x20);
+    M2C_FIELD(D_8007AFF8, s16 *, 0x90) = 0;
 }

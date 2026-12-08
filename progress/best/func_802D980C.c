@@ -44,8 +44,8 @@ M2C_UNK *func_802D980C(s32 arg0) {
         return (M2C_UNK *)1;
     }
     var_v0 = &jtbl_2D6DF0;
-    if (temp_v1 < 6U) {
-        return (&jtbl_2D6DF0)[temp_v1];
+    if (temp_v1 >= 6U) {
+        return var_v0;
     }
-    return var_v0;
+    return (&jtbl_2D6DF0)[temp_v1];
 }

@@ -6,11 +6,13 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1066 matching function(s), 1455 best attempt(s)
-- **Completion:** 1,066 / 2,610 functions (40.8%). 65 set aside, excluded from completion.
+- **Progress:** 1083 matching function(s), 1500 best attempt(s)
+- **Completion:** 1,083 / 2,629 functions (41.2%). 55 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
-![Decompilation completion and function map](progress/decompdecomp-progress.svg)
+![Decompilation completion treemap](progress/decompdecomp-progress.svg)
+
+![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
@@ -21,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 1,066 of 2,675 functions in C |
+| The game's code in C | ⬜ in progress | 1,083 of 2,684 functions in C |
 | Compiles for a PC | ⬜ in progress | 230 of 236 functions compile |
 | Links for a PC | ⬜ in progress | 114 symbols still undefined |
 | Assets extracted | ⬜ in progress | 45 resources mapped |
@@ -38,7 +40,13 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Build
 
 1. Put your own copy of the game here as `baserom.z64` (it is in `.gitignore`; never commit it).
-2. `python3 build.py` (it uses decompdecomp's period compiler and assembler, so decompdecomp must be installed).
+2. `python3 -m pip install -r requirements.txt` (Python 3.9 or later), unless decompdecomp is installed.
+3. `python3 build.py`. With decompdecomp installed it uses decompdecomp's period compiler and assembler; without it,
+   the first build downloads the same pinned compiler and binutils (checked against their SHA-256) into
+   `~/.cache/decompdecomp-build` (`DECOMP_TOOLS` picks another folder). On macOS the MIPS binutils are built from
+   their pinned source, which needs Xcode's command line tools; on Apple Silicon the Intel compiler runs under Rosetta.
+   A compiler that can't be downloaded (the build names it) still needs decompdecomp, and so does
+   `python3 build.py check NAME`, which uses its matcher.
 
 ## Layout
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alLink(s32, void *);                        /* extern */
 
-void func_8010F890(void *arg0, s32 arg1, s32 arg2) {
+void alEvtqNew(void *arg0, s32 arg1, s32 arg2) {
     s32 var_s0;
     s32 var_s1;
 

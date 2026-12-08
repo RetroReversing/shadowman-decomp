@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8D91958C();                            /* extern */
+/* Warning: missing "jr $ra" in last block of alSndpSetPitch (initial). */
 
-void func_80116404(void) {
-    func_8D91958C();
+void alSndpSetPitch(void) {
+
 }

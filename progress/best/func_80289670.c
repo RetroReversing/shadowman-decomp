@@ -7,17 +7,21 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Warning: missing "jr $ra" in last block of func_80114D58 (func_80114D60). */
+s32 func_8026F760(void); /* matched callee */
+M2C_UNK func_80109318(M2C_UNK, s32, M2C_UNK);       /* extern */
+extern s32 D_8006A4FC;
 
-void func_80114D58(void) {
-    s32 unset_v0;
-    M2C_TRAP_IF(unset_v0 <= 0);
-    if (0 >= 0) {
-
+void func_80289670(void) {
+    if ((func_8026F760() & 0xFF) == 1) {
+        func_80109318(0x43, D_8006A4FC + 0x24, 0);
     }
 }

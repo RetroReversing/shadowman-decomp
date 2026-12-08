@@ -5,7 +5,7 @@ s32 alSndpSetFXMix();
 s32 alSndpSetPan();
 s32 alSndpSetVol();
 s16 func_8010F020();
-s32 func_8010FD10();
+s32 alSndpSetPitch();
 s32 func_8010FD60();
 extern char D_8004DB48[];
 extern f32 D_8004DF10;
@@ -31,7 +31,7 @@ s32 func_8010836C(s32 arg0, void *arg1, s32 arg2, s8 arg3) {
             (*(u16 *)((char *)(__repair_phase_storage.pointer) + 8)) = (u16) (*(s16 *)((char *)(arg1) + 0xC));
             (*(u16 *)((char *)(__repair_phase_storage.pointer) + 0xA)) = (u16) (*(u16 *)((char *)(arg1) + 0xE));
             func_8010FD60(arg0, (*(s16 *)((char *)(__repair_phase_storage.pointer) + 4)));
-            func_8010FD10(arg0, (*(s32 *)((char *)(arg1) + 0x10)));
+            alSndpSetPitch(arg0, (*(s32 *)((char *)(arg1) + 0x10)));
             alSndpSetFXMix(arg0, (*(u8 *)((char *)(arg1) + 9)));
             alSndpSetPan(arg0, (*(u8 *)((char *)(arg1) + 0xA)));
             alSndpSetVol(arg0, (s16) (s32) ((f32) (s16) (*(u16 *)((char *)(arg1) + 0xE)) * D_8004DF10));

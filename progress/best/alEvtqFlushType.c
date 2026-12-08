@@ -3,7 +3,7 @@ s32 func_80118570(s32);
 void func_800382AC(void *, void *);
 void func_800382CC(void *);
 
-void func_8010FB28(void *arg0, s16 arg1) {
+void alEvtqFlushType(void *arg0, s16 arg1) {
     s32 temp_s4;
     void *temp_s1;
     void *var_s0;
