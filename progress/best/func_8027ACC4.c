@@ -1,77 +1,66 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct { f32 x, y, z; } V3;
+typedef struct { u8 pad0[0x1C]; f32 f1C; u8 pad20[4]; V3 pos; u8 pad30[4]; u8 rot[4]; } Obj;
+s32 func_80113AD0();
+f32 func_80236880(V3 *, V3 *);
+void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void func_80270E0C(f32);
+void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
+void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
+extern char D_217B6C[];
+extern Obj *D_8006A4FC;
+extern Obj D_80075568;
+extern u8 *D_8007AFF8;
 
-s32 func_80113AD0();                                /* extern */
-f32 func_80236880(f32 *, void *);                   /* extern */
-s32 func_8023A0DC(f32, f32, s32, f32 *, void *); /* extern */
-s32 func_80270E0C(f32);                         /* extern */
-s32 func_8027AF08();                            /* extern */
-s32 func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32); /* extern */
-s32 func_802A5EC4(f32 *, f32 *, s32 *, s32, s32, s32); /* extern */
-extern s32 D_217B6C;
-extern void *D_8006A4FC;
-extern s32 D_80075568;
-extern void *D_8007AFF8;
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x70, 0x74, 0x78, 0x7c, 0x88, 0x8c, 0x90, 0x94], gap at: 0x80. */
 void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
-    s32 *__base_D_80075568;
-    f32 sp20[2];
-    f32 sp30[3];
-    f32 sp40[3];
-    f32 sp50[3];
-    f32 sp60[3];
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv1f;
-    register f32 var_fv0f;
-    s32 temp_v1;
+    V3 out;
+    V3 pos;
+    V3 zv;
+    V3 off;
+    V3 rot;
+    f32 zero;
+    f32 ang;
+    f32 t;
+    s32 n = 20;
+    s32 a;
+    s32 b;
 
     func_80270E0C(*(f32 *)0x2144D8);
-    sp60[0] = 0.0f;
-    sp60[2] = 0;
-    sp60[1] = (*(f32 *)((char *)(D_8006A4FC) + 0x1C)) - *(f32 *)0x2144DC;
-    func_8023A0DC(arg0, sp60[0], arg2, sp50, D_8006A4FC + 0x34);
-    sp50[0] += (*(f32 *)((char *)(D_8006A4FC) + 0x24));
-    sp50[1] += (*(f32 *)((char *)(D_8006A4FC) + 0x28)) - arg1;
-    temp_fv0f = *(f32 *)0x2144E0;
-    sp40[0] = sp60[0];
-    sp40[1] = sp60[0];
-    sp40[2] = sp60[0];
-    func_802A1A98(sp50, sp40, sp60, 0x14, temp_fv0f, temp_fv0f, 0);
-    sp50[2] += (*(f32 *)((char *)(D_8006A4FC) + 0x2C));
-    __base_D_80075568 = &D_80075568;
-    sp30[0] = (*(f32 *)((char *)(__base_D_80075568) + 0x24));
-    sp30[1] = (*(f32 *)((char *)(__base_D_80075568) + 0x28));
-    sp30[2] = (*(f32 *)((char *)(__base_D_80075568) + 0x2C));
+    *(s32 *)&rot.x = 0;
+    *(s32 *)&rot.z = 0;
+    rot.y = D_8006A4FC->f1C - *(f32 *)0x2144DC;
+    zero = rot.x;
+    func_8023A0DC(arg0, zero, arg2, &off, D_8006A4FC->rot);
+    off.x += D_8006A4FC->pos.x;
+    off.y += D_8006A4FC->pos.y - arg1;
+    off.z += D_8006A4FC->pos.z;
+    zv.x = zero;
+    zv.y = zero;
+    zv.z = zero;
+    func_802A1A98(&off, &zv, &rot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
+    pos.x = D_80075568.pos.x;
+    pos.y = D_80075568.pos.y;
+    pos.z = D_80075568.pos.z;
     func_80113AD0();
     func_80113AD0();
-    var_fv0f = (*(f32 *)((char *)(D_8006A4FC) + 0x1C)) - func_80236880(sp30, D_8006A4FC + 0x24);
-    if (var_fv0f < sp60[0]) {
-        var_fv0f += *(f32 *)0x2144E4;
+    ang = D_8006A4FC->f1C - func_80236880(&pos, &D_8006A4FC->pos);
+    if (ang < zero) {
+        ang += *(f32 *)0x2144E4;
     }
-    temp_fv0 = *(f32 *)0x2144E8;
-    if (var_fv0f > temp_fv0) {
-        var_fv0f -= temp_fv0;
+    if (*(f32 *)0x2144E8 < ang) {
+        ang -= *(f32 *)0x2144E8;
     }
-    if (*(f32 *)0x2144EC < var_fv0f) {
-        if (var_fv0f < *(f32 *)0x2144F0) {
-            temp_fs0 = (f32) ((func_80113AD0() % 20) + 1);
-            temp_v1 = func_80113AD0() % 20;
-            temp_fv1f = *(f32 *)0x2144F4;
-            sp20[0] = ((*(f32 *)((char *)(__base_D_80075568) + 0x24)) - (*(f32 *)((char *)(D_8006A4FC) + 0x24))) + (temp_fs0 - temp_fv1f);
-            sp20[1] = ((*(f32 *)((char *)(__base_D_80075568) + 0x28)) - (*(f32 *)((char *)(D_8006A4FC) + 0x28))) + ((f32) (temp_v1 + 1) - temp_fv1f);
-            func_8027AF08();
-            return;
-        }
-        /* Duplicate return node #9. Try simplifying control flow for better match */
-        func_8023A0DC(0.0f, 0.0f, 0xC3480000, sp20, D_8006A4FC + 0x34);
-        func_802A5EC4(sp50, sp20, &D_217B6C, 0, 1, (s32) (*(u8 *)((char *)(D_8007AFF8) + 0x40)));
-        func_80270E0C(*(f32 *)0x2144F8);
-        return;
+    if (*(f32 *)0x2144EC < ang && ang < *(f32 *)0x2144F0) {
+        s32 n = 20;
+        a = (s32)((u32)func_80113AD0() % (u32)n) + 1;
+        t = a;
+        b = (s32)((u32)func_80113AD0() % (u32)n) + 1;
+        t -= *(f32 *)0x2144F4;
+        out.x = D_80075568.pos.x - D_8006A4FC->pos.x + t;
+        out.y = D_80075568.pos.y - D_8006A4FC->pos.y + (b - *(f32 *)0x2144F4);
+        out.z = D_80075568.pos.z - D_8006A4FC->pos.z - t;
+    } else {
+        func_8023A0DC(0.0f, 0.0f, -200.0f, &out, D_8006A4FC->rot);
     }
-    func_8023A0DC(0.0f, 0.0f, 0xC3480000, sp20, D_8006A4FC + 0x34);
-    func_802A5EC4(sp50, sp20, &D_217B6C, 0, 1, (s32) (*(u8 *)((char *)(D_8007AFF8) + 0x40)));
+    func_802A5EC4(&off, &out, D_217B6C, 0, 1, D_8007AFF8[0x40]);
     func_80270E0C(*(f32 *)0x2144F8);
 }

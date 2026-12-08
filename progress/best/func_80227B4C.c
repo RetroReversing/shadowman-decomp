@@ -1,76 +1,53 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-f32 func_8011BA50(f32, f32);                        /* extern */
+f32 func_8011BA50(f32, f32);
 extern u16 D_80000324;
-extern s8 D_80059540;
+extern u8 D_80059540[];
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x10, 0x14, 0x18, 0x1c, 0x20, 0x30, 0x34, 0x38, 0x3c, 0x40, 0x44, 0x50, 0x54, 0x60, 0x64], gap at: 0x24. */
+static inline f32 utof(u32 u, f64 two32) {
+    f64 d = (s32)u;
+    if ((s32)u < 0) {
+        d += two32;
+    }
+    return d;
+}
+
+static inline u32 ftou(f32 f, f32 two31) {
+    u32 r;
+    if (!(two31 <= f)) {
+        r = (s32)f;
+    } else {
+        r = (s32)(f - two31) | 0x80000000;
+    }
+    return r;
+}
+
 void func_80227B4C(void) {
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f21;
-    f32 temp_f22;
-    f32 temp_f24;
-    f32 temp_f25;
-    f32 temp_f26;
-    f32 temp_f27;
-    f32 var_f0_2;
-    f64 temp_f28;
-    f64 var_f0;
-    f64 var_f12;
-    f64 var_f12_2;
-    s8 *var_s1;
-    s8 var_v0;
-    u32 var_s0;
+    f32 scale = *(f32 *)0x200EA0;
+    u8 *p = D_80059540;
+    f64 two32 = *(f64 *)0x200EA8;
+    u16 level = D_80000324;
+    f32 max = *(f32 *)0x200EB0;
+    f32 k = *(f32 *)0x200EB4;
+    f32 two31 = *(f32 *)0x200EB8;
+    f32 mul = *(f32 *)0x200EBC;
+    f32 sub = *(f32 *)0x200EC0;
+    f32 slope = *(f32 *)0x200EC4 - level * k;
+    u32 i;
 
-    temp_f25 = *(f32 *)0x200EA0;
-    var_s1 = &D_80059540;
-    temp_f28 = *(f64 *)0x200EA8;
-    temp_f21 = *(f32 *)0x200EB0;
-    temp_f22 = *(f32 *)0x200EB8;
-    temp_f27 = *(f32 *)0x200EBC;
-    temp_f26 = *(f32 *)0x200EC0;
-    var_s0 = 0;
-    temp_f24 = *(f32 *)0x200EC4 - ((f32) D_80000324 * *(f32 *)0x200EB4);
-    do {
-        if (var_s0 < 5U) {
-            var_f0 = (f64) var_s0;
-            if ((s32) var_s0 < 0) {
-                var_f0 += temp_f28;
+    for (i = 0; i < 256; i++, p++) {
+        if (i < 5) {
+            u8 *dst = p;
+            f32 a = scale * slope;
+            f32 v = a * utof(i, two32) * max;
+            if (!(v <= max)) {
+                v = max;
             }
-            var_f0_2 = temp_f24 * temp_f25 * (f32) var_f0 * temp_f21;
-            if (!(var_f0_2 <= temp_f21)) {
-                var_f0_2 = temp_f21;
-            }
-            if (temp_f22 <= var_f0_2) {
-                *var_s1 = (s32) (var_f0_2 - temp_f22) | 0x80000000;
-            } else {
-                *var_s1 = (s8) (s32) var_f0_2;
-            }
+            *dst = ftou(v, two31);
         } else {
-            var_f12 = (f64) var_s0;
-            if ((s32) var_s0 < 0) {
-                var_f12 += temp_f28;
-            }
-            temp_f20 = temp_f24 * *(f32 *)0x200EC8;
-            var_v0 = 0xFF;
-            if ((((func_8011BA50((f32) var_f12 * temp_f25, temp_f20) * temp_f27) - temp_f26) * temp_f21) < temp_f21) {
-                var_f12_2 = (f64) var_s0;
-                if ((s32) var_s0 < 0) {
-                    var_f12_2 += temp_f28;
-                }
-                temp_f0 = ((func_8011BA50((f32) var_f12_2 * temp_f25, temp_f20) * temp_f27) - temp_f26) * temp_f21;
-                if (temp_f22 <= temp_f0) {
-                    var_v0 = (s32) (temp_f0 - temp_f22) | 0x80000000;
-                    goto block_21;
-                }
-                *var_s1 = (s8) (s32) temp_f0;
-            } else {
-block_21:
-                *var_s1 = var_v0;
-            }
+            u8 *dst = p;
+            f32 e = slope * *(f32 *)0x200EC8;
+            *dst = ((func_8011BA50(utof(i, two32) * scale, e) * mul - sub) * max < max)
+                ? ftou((func_8011BA50(utof(i, two32) * scale, e) * mul - sub) * max, two31)
+                : 0xFF;
         }
-        var_s0 += 1;
-        var_s1 += 1;
-    } while (var_s0 < 0x100U);
+    }
 }

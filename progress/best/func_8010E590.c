@@ -1,71 +1,60 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } V8010E590;
+typedef struct {
+    V8010E590 pos;
+    V8010E590 dir;
+    s32 bone;
+    f32 angle;
+    s32 type;
+    f32 len;
+    s32 fx;
+    f32 a;
+    f32 b;
+    f32 c;
+} A8010E590;
+typedef struct { u8 pad[0x40]; u8 *mtx; } M8010E590;
+typedef struct { u8 pad[0x40]; u8 unk40; u8 pad41[0xCB]; M8010E590 *model; } G8010E590;
+f64 func_8011B910(f64);
+void func_80234B70(V8010E590 *);
+void func_8023E724(M8010E590 *, s32, A8010E590 *, V8010E590 *);
+void func_802A1A98(V8010E590 *, V8010E590 *, V8010E590 *, s32, f32, f32, u32);
+void func_802A5EC4(V8010E590 *, V8010E590 *, void *, s32, s32, s32);
+extern u8 D_2177EC[][0x20];
+extern G8010E590 *D_8007AFF8;
 
-f64 func_8011B910(f64);                             /* extern */
-s32 func_80234B70();
-s32 func_8023E724();
-s32 func_802A1A98();
-s32 func_802A5EC4();
-extern char D_2177EC[];
-extern void *D_8007AFF8;
+static inline void rot(V8010E590 *out, V8010E590 *in, f32 (*m)[3]) {
+    f32 x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
+    f32 y = in->x * m[1][0] + in->y * m[1][1] + in->z * m[1][2];
+    out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
+    out->x = x;
+    out->y = y;
+}
 
-void func_8010E590(void *arg0, void *arg1) {
-    s32 sp24;
-    s32 sp28;
-    f32 sp20;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    s32 sp40;
-    f32 sp44;
-    s32 sp48;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 *var_a1;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-    void *temp_v0;
-    void *temp_v1;
+void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
+{
+    V8010E590 pos;
+    V8010E590 axis;
+    V8010E590 vel;
+    V8010E590 d;
+    V8010E590 *dir;
 
-    func_8023E724(M2C_FIELD(D_8007AFF8, s32 **, 0x10C), M2C_FIELD(arg0, s32 *, 0x18), arg0, &sp20);
-    temp_f3 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_v0 = (M2C_FIELD(arg0, s32 *, 0x18) << 6) + M2C_FIELD(M2C_FIELD(D_8007AFF8, s32 **, 0x10C), s32 *, 0x40);
-    temp_v1 = arg0 + 0xC;
-    temp_f4 = M2C_FIELD(temp_v1, f32 *, 4);
-    temp_f5 = M2C_FIELD(temp_v1, f32 *, 8);
-    sp34 = (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0xC)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 0x10)) + (temp_f5 * M2C_FIELD(temp_v0, f32 *, 0x14));
-    sp38 = (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0x18)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 0x1C)) + (temp_f5 * M2C_FIELD(temp_v0, f32 *, 0x20));
-    sp50 = M2C_FIELD(arg1, f32 *, 0) - sp20;
-    sp54 = M2C_FIELD(arg1, f32 *, 4) - sp24;
-    sp30 = (temp_f3 * M2C_FIELD(temp_v0, f32 *, 0)) + (temp_f4 * M2C_FIELD(temp_v0, f32 *, 4)) + (temp_f5 * M2C_FIELD(temp_v0, f32 *, 8));
-    sp58 = M2C_FIELD(arg1, f32 *, 8) - sp28;
-    func_80234B70(&sp50);
-    if ((f64) (f32) func_8011B910((f64) (M2C_FIELD(arg0, f32 *, 0x1C) * *(f32 *)0x1020D0)) <= fabs((f64) ((sp50 * sp30) + (sp54 * sp34) + (sp58 * sp38)))) {
-        var_a1 = &sp50;
+    func_8023E724(D_8007AFF8->model, arg0->bone, arg0, &pos);
+    rot(&axis, &arg0->dir, (f32 (*)[3])(D_8007AFF8->model->mtx + (arg0->bone << 6)));
+    d.z = arg1->z - pos.z;
+    d.x = arg1->x - pos.x;
+    d.y = arg1->y - pos.y;
+    func_80234B70(&d);
+    if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
+        dir = &d;
+      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
     } else {
-        var_a1 = &sp30;
+        dir = &axis;
+      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
     }
-    func_802A5EC4(&sp20, var_a1, (M2C_FIELD(arg0, s32 *, 0x20) << 5) + D_2177EC, 0, 1, (s32) M2C_FIELD(D_8007AFF8, u8 *, 0x40));
-    sp40 = 0;
-    sp48 = 0;
-    sp44 = M2C_FIELD(arg0, f32 *, 0x24);
-    if (M2C_FIELD(arg0, s32 *, 0x28) != -1) {
-        if (!(*(f32 *)0x1020D4 <= M2C_FIELD(arg0, f32 *, 0x34))) {
-
-        }
-        func_802A1A98(&sp20, &sp30, &sp40, M2C_FIELD(arg0, s32 *, 0x28));
+    vel.x = 0.0f;
+    vel.y = arg0->len;
+    vel.z = 0.0f;
+    if (arg0->fx != -1) {
+        func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
+                      !(*(f32 *)0x1020D4 <= arg0->c) ? (s32)arg0->c : (s32)(arg0->c - *(f32 *)0x1020D4) | 0x80000000);
     }
 }

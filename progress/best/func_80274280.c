@@ -1,70 +1,68 @@
-s32 func_8023A0DC();
-s32 func_802403D4(f32 *, f32 *, f32);
+void func_8023A0DC(f32, f32, f32, void *, void *);
+void func_802403D4(f32 *, f32 *, f32);
 extern u8 D_212078[];
 extern s32 D_800311F0;
-extern void *D_8006A4FC;
 extern s32 D_8006A588;
+extern void *D_8006A4FC;
 extern void *D_8007AFF8;
 typedef struct 
 {
-  unsigned char pad[68];
-  int value;
-} __repair_field_44;
+  u8 pad[0x44];
+  s32 flags;
+} Obj;
+inline static s32 inline_fn(Obj *arg0)
+{
+  return arg0->flags;
+}
+
 void func_80274280(void)
 {
-  f32 sp18;
-  f32 sp1C;
-  volatile unsigned char pad;
-  f32 sp20;
-  f32 sp28;
-  f32 sp2C;
-  f32 sp30;
-  f32 *temp_a1;
-  f32 temp_fs0;
-  s32 temp_v1;
-  s32 temp_v1_2;
-  s32 *__base_D_800311F0;
-  __base_D_800311F0 = &D_800311F0;
-  if (1)
+  void *p8007AFF8_1;
+  void *p8007AFF8_2;
+  void *p8007AFF8_3;
+  void *p8007AFF8_4;
+  u8 *__base_D_212078;
+  f32 a[3];
+  f32 b[3];
+  f32 scale;
+  u8 *temp;
+  s32 flags = ((Obj *) D_8007AFF8)->flags;
+  if (flags & 0x100000) goto check_special;
+  if (flags & 0x04000000) goto clear_flag;
   {
-    temp_v1 = ((__repair_field_44 *) D_8007AFF8)->value;
-  }
-  if (!(temp_v1 & 0x100000))
-  {
-    if (!(temp_v1 & 0x04000000))
-    {
-      func_8023A0DC(0, 0, NULL, &sp18, D_8006A4FC + 0x34);
-      sp18 += *((f32 *) (((char *) D_8006A4FC) + 0x24));
-      sp20 += *((f32 *) (((char *) D_8006A4FC) + 0x2C));
-      sp1C += (*((f32 *) (((char *) D_8006A4FC) + 0x28))) + (*((f32 *) (((char *) (((*((u8 *) (((char *) D_8007AFF8) + 0x40))) * 0x6C) + D_212078)) + 0x38)));
-      temp_fs0 = (f32) (*((u8 *) (((char *) (((*((u8 *) (((char *) D_8007AFF8) + 0x40))) * 0x6C) + D_212078)) + 0x3C)));
-      temp_a1 = D_8006A4FC + 0x34;
-      func_8023A0DC(0, 0, D_212078, temp_a1, *((void **) (&temp_fs0)), &sp28);
-      *__base_D_800311F0 = 1;
-      sp28 += sp18;
-      sp2C += sp1C;
-      sp30 += sp20;
-      func_802403D4(&sp18, &sp28, temp_fs0);
-      *__base_D_800311F0 = 0;
-      if (D_8006A588 == 1)
+      do { func_8023A0DC(scale = 0.0f, scale, scale, a, (f32 *) (((u8 *) D_8006A4FC) + 0x34)); } while (0);
+      a[0] += *((f32 *) (((u8 *) D_8006A4FC) + 0x24));
+      a[2] += *((f32 *) (((u8 *) D_8006A4FC) + 0x2C));
+      __base_D_212078 = D_212078;
+      p8007AFF8_1 = D_8007AFF8;
+      temp = __base_D_212078 + ((*((u8 *) (((u8 *) p8007AFF8_1) + 0x40))) * 0x6C);
+      a[1] += ((*((f32 *) (temp + 0x38)))) + ((*((f32 *) (((u8 *) D_8006A4FC) + 0x28))));
       {
-        ((__repair_field_44 *) D_8007AFF8)->value = (s32) (((__repair_field_44 *) D_8007AFF8)->value | 0x04000000);
+          f32 zero = scale;
+          p8007AFF8_2 = D_8007AFF8;
+          scale = (f32) (*((u8 *) ((__base_D_212078 + ((*((u8 *) (((u8 *) p8007AFF8_2) + 0x40))) * 0x6C)) + 0x3C)));
+        func_8023A0DC(zero, zero, scale, b, (f32 *) (((u8 *) D_8006A4FC) + 0x34));
       }
-      goto block_5;
+      {
+        D_800311F0 = 1;
+        b[0] += a[0]; b[1] += a[1]; b[2] += a[2];
+        func_802403D4(a, b, scale);
+        D_800311F0 = 0;
+        if (D_8006A588 == 1)
+        {
+          p8007AFF8_3 = D_8007AFF8;
+          ((Obj *) p8007AFF8_3)->flags |= 0x04000000;
+        }
+      }
     }
-    goto block_6;
-  }
-  block_5:
-  if (((__repair_field_44 *) D_8007AFF8)->value & 0x04000000)
-  {
-    block_6:
-    temp_v1 = ((__repair_field_44 *) D_8007AFF8)->value;
-
-    if (temp_v1 & 0x100)
-    {
-      ((__repair_field_44 *) D_8007AFF8)->value = (s32) (temp_v1 & (~0x100));
-    }
-  }
+check_special:
+  if (!(inline_fn((Obj *) D_8007AFF8) & 0x04000000))
+    return;
+clear_flag:
+  p8007AFF8_4 = D_8007AFF8;
+  if (inline_fn((Obj *) p8007AFF8_4) & 0x100)
+    ((Obj *) p8007AFF8_4)->flags &= ~0x100;
 
 }
+
 

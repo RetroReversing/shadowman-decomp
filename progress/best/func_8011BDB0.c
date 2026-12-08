@@ -1,22 +1,65 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-f64 func_8011BDB0(f64 arg0) {
-    f64 temp_f2;
-    f64 var_f0;
-    f64 var_f12;
-    s32 temp_f5;
+extern f64 fabs(f64);
+inline static f64 inline_fn(f64 arg0)
+{
+  return arg0;
+}
 
-    var_f0 = *(f64 *)0x102A70;
-    if (*(f64 *)0x102A60 <= arg0) {
-        var_f0 = *(f64 *)0x102A78;
-    }
-    temp_f5 = (s32) ((arg0 * *(f64 *)0x102A68) + var_f0);
-    var_f12 = arg0 - (f64) ((f32) temp_f5 * *(f32 *)0x102A80);
-    if (*(f64 *)0x102A88 < fabs(var_f12)) {
-        temp_f2 = var_f12 * var_f12;
-        var_f12 += var_f12 * (temp_f2 * ((temp_f2 * ((temp_f2 * ((temp_f2 * ((temp_f2 * ((temp_f2 * ((temp_f2 * ((temp_f2 * *(f64 *)0x102A90) + *(f64 *)0x102A98)) + *(f64 *)0x102AA0)) + *(f64 *)0x102AA8)) + *(f64 *)0x102AB0)) + *(f64 *)0x102AB8)) + *(f64 *)0x102AC0)) + *(f64 *)0x102AC8));
-    }
-    if (temp_f5 & 1) {
-        return -var_f12;
-    }
-    return var_f12;
+f64 func_8011BDB0(f64 arg0)
+{
+  f64 r;
+  f64 x2;
+  f64 p_1;
+  f64 p_2;
+  f64 p_3;
+  f64 p_4;
+  f64 p_5;
+  f64 p_6;
+  f64 p_7;
+  f64 p_8;
+  f64 p_9;
+  f64 p_10;
+  f64 p_11;
+  f64 p_12;
+  s32 n;
+  f64 c;
+  f64 half;
+  f64 scaled;
+  f64 base;
+  c = *((f64 *) 0x102A60);
+  do { half = *((f64 *) 0x102A68); } while (0);
+  scaled = half;
+  scaled *= arg0;
+  base = *((f64 *) 0x102A70);
+  if (c <= arg0)
+  {
+    base = scaled + (*((f64 *) 0x102A78));
+  }
+  else
+  {
+    base = scaled + base;
+  }
+  n = (s32) base;
+  r = arg0 - ((f64) (((f32) n) * (*((f32 *) 0x102A80))));
+  if ((*((f64 *) 0x102A88)) < fabs(r))
+  {
+    x2 = r * r;
+    p_1 = x2 * ((x2 * (*((f64 *) 0x102A90))) + (*((f64 *) 0x102A98)));
+    p_2 = p_1 + (*((f64 *) 0x102AA0));
+    p_3 = x2 * p_2;
+    p_4 = p_3 + (*((f64 *) 0x102AA8));
+    p_5 = x2 * inline_fn(p_4);
+    p_6 = p_5 + (*((f64 *) 0x102AB0));
+    p_7 = x2 * p_6;
+    p_8 = p_7 + (*((f64 *) 0x102AB8));
+    p_9 = x2 * p_8;
+    p_10 = p_9 + (*((f64 *) 0x102AC0));
+    p_11 = x2 * p_10;
+    p_12 = p_11 + (*((f64 *) 0x102AC8));
+    r = r + (r * (x2 * p_12));
+  }
+  if (n & 1)
+  {
+    return -r;
+  }
+  return r;
 }

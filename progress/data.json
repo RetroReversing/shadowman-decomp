@@ -1,0 +1,24 @@
+{
+ "format": 1,
+ "game": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c",
+ "data": {
+  "D_00202A70": {
+   "address": "0x00202A70",
+   "size": 56,
+   "span": 56,
+   "file": "data/D_00202A70.c"
+  },
+  "D_00213F2C": {
+   "address": "0x00213F2C",
+   "size": 196,
+   "span": 196,
+   "file": "data/D_00213F2C.c"
+  },
+  "D_00216C3E": {
+   "address": "0x00216C3E",
+   "size": 2990,
+   "span": 2990,
+   "file": "data/D_00216C3E.c"
+  }
+ }
+}

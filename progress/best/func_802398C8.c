@@ -1,53 +1,32 @@
-void func_802398C8(void *arg0, void *arg1, void *arg2)
-{
-  f32 temp_ft0f;
-  f32 temp_ft0;
-  f32 temp_ft1;
-  f32 temp_fv0;
-  s32 temp_v0;
-  u32 var_a3;
-  u32 var_t0;
-  void *var_a0;
-  void *var_t1;
-  void *var_t2;
-  void *var_v1;
-  do
-  {
-    var_a0 = arg0; var_t0 = 0;
-  }
-  while (0);
-  var_t2 = var_a0;
-  var_t1 = arg2;
-  do
-  {
-    var_a3 = 0;
-    var_v1 = arg1;
-    temp_ft0 = *((f32 *) (((char *) var_a0) + 0));
-    temp_ft1 = *((f32 *) (((char *) var_a0) + 8));
-    temp_ft0f = *((f32 *) (((char *) var_a0) + 4));
-    loop_2:
-    temp_v0 = var_a3 + var_t0;
+void func_802398C8(f32 *arg0, f32 *arg1, f32 *arg2) {
+    u32 j;
+    u32 base;
+    f32 a0;
+    f32 a1;
+    f32 a2;
+    f32 b;
+    f32 *src;
+    f32 *dst;
 
-    var_a3 += 1;
-    *((s32 *) ((temp_v0 * 4) + arg2)) = ((temp_ft0 * (*((f32 *) (((char *) var_v1) + 0)))) + (temp_ft0f * (*((f32 *) (((char *) var_v1) + 0xC))))) + (temp_ft1 * (*((f32 *) (((char *) var_v1) + 0x18))));
- do { var_v1 += 4; } while (0);
-    if (var_a3 < 3U)
-    {
-      if (temp_ft0f)
-      {
-        goto loop_2;
-      }
-      else
-      {
-        goto loop_2;
-      }
+    base = 0;
+    src = arg0;
+    dst = arg2;
+rows: {
+        a0 = arg0[0];
+        a1 = arg0[1];
+        a2 = arg0[2];
+        j = 0;
+        do {
+            b = arg1[j + 6];
+            arg2[j + base] = a0 * arg1[j] + a1 * arg1[j + 3] + a2 * b;
+            j++;
+        } while (j < 3);
+        arg0 += 3;
+        base += 3;
+        b = arg1[11];
+        dst[9] = a0 * arg1[9] + a1 * arg1[10] + a2 * b + src[9];
+        src++;
+        dst++;
     }
-    var_a0 += 0xC;
-    var_t0 += 3;
-    temp_fv0 = ((temp_ft1 * (*((f32 *) (((char *) arg1) + 0x2C)))) + ((temp_ft0 * (*((f32 *) (((char *) arg1) + 0x24)))) + (temp_ft0f * (*((f32 *) (((char *) arg1) + 0x28)))))) + (*((f32 *) (((char *) var_t2) + 0x24)));
-    var_t2 += 4;
-    *((f32 *) (((char *) var_t1) + 0x24)) = temp_fv0;
-    var_t1 += 4;
-  }
-  while (var_t0 < 9U);
+    if (base < 9) goto rows;
 }

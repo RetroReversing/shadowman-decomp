@@ -1,71 +1,45 @@
-s32 func_802776D8();
-extern s32 D_80036944;
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
-typedef struct 
-{
-  unsigned char pad[72];
-  int value;
-} __repair_field_48;
-inline static f32 *inline_fn(f32 *arg0)
-{
-  return arg0;
-}
-
-inline static s32 inline_fn2(u8 arg0)
-{
-  return (s32) arg0;
-}
-
-void func_802759FC(void *arg0, s32 arg1, s16 arg2)
-{
-  void **__base_D_8007AFF8;
-  s32 temp_t0;
-  u8 temp_v1_2;
-  void *temp_s1;
-  void *temp_v0;
-  void *temp_v1;
-  temp_s1 = D_8006A4FC;
-  temp_v1 = *((void **) (((char *) arg0) + 0x6C));
-  D_8006A4FC = arg0;
-  do
-  {
-    __base_D_8007AFF8 = &D_8007AFF8;
-    *__base_D_8007AFF8 = temp_v1;
-  }
-  while (0);
-  temp_v1_2 = *((u8 *) (((char *) temp_v1) + 0x3B));
-  if ((temp_v1_2 != 0) && (((((s32) temp_v1_2) < 0) || ((((s32) temp_v1_2) + 1) > 0xF)) || (inline_fn2(temp_v1_2) < 0xD)))
-  {
-    temp_t0 = ((__repair_field_48 *) (*__base_D_8007AFF8))->value;
-    if ((!(temp_t0 & 0x800)) && ((*((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x20))) == (-1)))
-    {
-      if (arg2 != 0)
-      {
-        *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x69)) = 0x64;
-        ((__repair_field_48 *) (*__base_D_8007AFF8))->value = (s32) (temp_t0 | 0x80000);
-        temp_v0 = ((2 * arg2) * 26) + D_80036944;
-        *((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x16)) = arg2;
-        *((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x1A)) = arg2;
-        *((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x20)) = arg2;
-        *inline_fn((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) temp_v0) + 4)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) temp_v0) + 8)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x78)) = (f32) (*((f32 *) (((char *) temp_v0) + 0xC)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x70)) = (f32) (*((f32 *) (((char *) temp_v0) + 4)));
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x74)) = (f32) (*((f32 *) (((char *) temp_v0) + 8)));
-        ((__repair_field_48 *) (*__base_D_8007AFF8))->value |= 0x200;
-        *((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44)) |= 0x40;
-        *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x3C)) = 3;
-        *((f32 *) (((char *) (*__base_D_8007AFF8)) + 0x78)) = (f32) (*((f32 *) (((char *) temp_v0) + 0xC)));
-        do
-        {
-          func_802776D8(5);
+typedef struct { f32 x, y, z; } V_759FC;
+typedef struct { u8 p0[0x16]; s16 a16; u8 p18[2]; s16 a1A; u8 p1C[4]; s16 a20; u8 p22[0x19]; u8 b3B; u8 b3C; u8 p3D[7]; s32 f44; s32 f48; u8 p4C[8]; u8 b54; u8 p55[0x14]; u8 b69; u8 p6A[6]; V_759FC v; } T_759FC;
+typedef struct { s32 unk0; V_759FC v; u8 p10[0x24]; } E_759FC;
+typedef struct { u8 p0[0x6C]; T_759FC *t; } O_759FC;
+extern O_759FC *D_8006A4FC;
+extern T_759FC *D_8007AFF8;
+extern E_759FC *D_80036944;
+void func_802776D8(s32);
+void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
+    u8 pad[0x50];
+    O_759FC *saved = D_8006A4FC;
+    D_8006A4FC = arg0;
+    D_8007AFF8 = arg0->t;
+    switch (D_8007AFF8->b3B) {
+    case 0:
+    case 13:
+    case 14:
+        break;
+    default:
+        if (!(D_8007AFF8->f48 & 0x800) && D_8007AFF8->a20 == -1) {
+            if (arg2 != 0) {
+                E_759FC *e;
+                D_8007AFF8->f48 |= 0x80000;
+                D_8007AFF8->b69 = 0x64;
+                e = (E_759FC *)(arg2 * sizeof(E_759FC) + (s32)D_80036944);
+                D_8007AFF8->a16 = arg2;
+                D_8007AFF8->a1A = arg2;
+                D_8007AFF8->a20 = arg2;
+                D_8007AFF8->v.x = e->v.x;
+                D_8007AFF8->v.y = e->v.y;
+                D_8007AFF8->v.z = e->v.z;
+                D_8007AFF8->v.x = e->v.x;
+                D_8007AFF8->v.y = e->v.y;
+                D_8007AFF8->v.z = e->v.z;
+                D_8007AFF8->f44 |= 0x40;
+                D_8007AFF8->f48 |= 0x200;
+                D_8007AFF8->b3C = 3;
+                func_802776D8(5);
+                D_8007AFF8->b54 = 1;
+            }
         }
-        while (0);
-        *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x54)) = 1;
-      }
+        D_8006A4FC = saved;
+        break;
     }
-    D_8006A4FC = temp_s1;
-  }
 }
-

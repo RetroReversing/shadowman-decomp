@@ -1,84 +1,122 @@
-extern short D_80075556;
-extern int D_80075558;
-s32 func_80241504();
-extern u32 D_80036E08;
-extern s32 D_800458F0;
-extern char D_80075518[];
-extern char D_80075568[];
-extern char D_8007BBD0[];
-extern void *D_8007BD6C;
-extern void *D_8007BD70;
-extern char D_8007DB88[];
-void func_802A6DF4(void *arg0)
+typedef struct 
 {
-  char *__base_D_8007BBD0;
-  f32 sp28[3];
-  f32 *var_v0;
-  f32 temp_fs0;
-  f32 temp_ft0;
-  f32 temp_fv0f;
-  f32 sp18[3];
-  f32 temp_fv1;
-  f32 temp_fv1f;
-  f32 temp_t1;
-  f32 temp_t2;
-  f32 temp_t3;
-  u32 var_s1;
-  f32 sp38[3];
-  void *temp_s3;
-  void *temp_v0;
-  void *var_s0;
-  __base_D_8007BBD0 = D_80075568;
-  temp_s3 = D_8007BD6C;
-  if (((*((u8 *) (((char *) (((*((s32 *) (((char *) arg0) + 0x44))) * 0x50) + (*((s32 *) (((char *) D_8007BD70) + 8))))) + 0x30))) & 2) && (((var_v0 = D_8007DB88 + 4, (*((s32 *) (((char *) D_8007BD70) + 0))) != 0x1E)) || ((var_v0 = D_8007DB88 + 4, ((unsigned) D_800458F0) == 0))))
+  f32 x;
+  f32 y;
+  f32 z;
+} V6D;
+typedef struct 
+{
+  u8 pad0[0x24];
+  f32 radius;
+  u8 pad28[0x1C];
+  s32 id;
+  u8 pad48[0xC];
+  V6D pos;
+  u8 pad60[0xC];
+  V6D vel;
+} A6D;
+typedef struct 
+{
+  u8 pad0[0x30];
+  u8 flags;
+  u8 pad31[0x1F];
+} I6D;
+typedef struct 
+{
+  s32 unk0;
+  s32 unk4;
+  I6D *items;
+} L6D;
+typedef struct 
+{
+  u8 pad0[0x12];
+  u16 size;
+} O6D;
+typedef struct 
+{
+  u8 pad0[0x24];
+  V6D pos;
+  u8 pad30[0x34];
+  O6D *obj;
+} C6D;
+typedef struct 
+{
+  u8 pad0[0x24];
+  V6D pos;
+  u8 pad30[0x10];
+} P6D;
+typedef struct 
+{
+  u8 pad0[0x3E];
+  s16 count;
+  P6D *items;
+} G6D;
+typedef struct 
+{
+  u8 type;
+  s32 d;
+  s32 e;
+  V6D pos;
+  s32 obj;
+  u32 index;
+  f32 f;
+} E6D;
+extern L6D *D_8007BD70;
+extern A6D *D_8007BD6C;
+extern f32 D_8007DB88[];
+extern s32 D_800458F0;
+extern G6D D_80075518;
+extern C6D D_80075568;
+extern u32 D_80036E08;
+extern E6D D_8007BBD0[];
+s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
+void func_802A6DF4(A6D *arg0)
+{
+  V6D start;
+  V6D end;
+  V6D p;
+  A6D *a = D_8007BD6C;
+  C6D *c = &D_80075568;
+  u32 i;
+  if ((D_8007BD70->items[arg0->id].flags & 2) && ((D_8007BD70->unk0 != 0x1E) || (D_800458F0 == 0)))
   {
-    temp_t1 = *((f32 *) (((char *) temp_s3) + 0x54));
-    temp_t2 = *((f32 *) (((char *) temp_s3) + 0x58));
-    temp_t3 = *((f32 *) (((char *) temp_s3) + 0x5C));
-    sp28[0] = temp_t1;
-    sp28[1] = temp_t2;
-    sp28[2] = temp_t3;
-    sp18[0] = temp_t1;
-    sp18[1] = temp_t2;
-    sp18[2] = temp_t3;
-    temp_fv1 = *var_v0;
-    temp_fv1f = sp28[0] + ((*((f32 *) (((char *) temp_s3) + 0x6C))) * temp_fv1);
-    sp28[0] = temp_fv1f;
-    temp_ft0 = sp28[1] + ((*((f32 *) (((char *) temp_s3) + 0x70))) * temp_fv1);
-    sp28[1] = temp_ft0;
-    temp_fv0f = sp28[2] + ((*((f32 *) (((char *) temp_s3) + 0x74))) * temp_fv1);
-    sp28[2] = temp_fv0f;
-    if (((temp_fv1f == sp18[0]) && (temp_fv1f == sp18[1])) && (temp_fv0f == sp18[2]))
+    end = a->pos;
+    start = end;
+    end.x += a->vel.x * D_8007DB88[1];
+    end.y += a->vel.y * D_8007DB88[1];
+    end.z += a->vel.z * D_8007DB88[1];
+    if (((end.x == start.x) && (end.x == start.y)) && (end.z == start.z))
     {
- do { sp28[1] = temp_ft0 + (*((f32 *) 0x2162F0)); } while (0);
+      end.y += *((f32 *) 0x2162F0);
     }
-    if (func_80241504(sp18, sp28, *((s32 *) (((char *) temp_s3) + 0x24)), __base_D_8007BBD0 + 0x24, (f32) (*((u16 *) (((char *) (*((void **) (((char *) __base_D_8007BBD0) + 0x64)))) + 0x12)))) != 0)
+    if (func_80241504(&start, &end, a->radius, &c->pos, c->obj->size))
     {
-      var_s1 = 0;
-      if (D_80075556 != 0)
+      P6D *q = D_80075518.items;
+      i = 0;
+      if (D_80075518.count != 0)
       {
-        temp_fs0 = *((f32 *) 0x2162F4);
+        f32 r = *((f32 *) 0x2162F4);
         do
         {
-          var_s0 = D_80075558 + 0x2C;
-          do
+          p.x = q->pos.x;
+          p.y = q->pos.y;
+          p.z = q->pos.z;
+          if (func_80241504(&start, &end, a->radius, &p, r))
           {
-            sp38[0] = *((f32 *) (((char *) var_s0) + (-8))); sp38[1] = *((f32 *) (((char *) var_s0) + (-4))); sp38[2] = *((f32 *) (((char *) var_s0) + 0));
-            if ((func_80241504(sp18, sp28, *((s32 *) (((char *) temp_s3) + 0x24)), sp38, temp_fs0) != 0) && (((u32) D_80036E08) < 0xAU))
+            if (D_80036E08 < 10)
             {
-              __base_D_8007BBD0 = D_8007BBD0;
-              *((D_80036E08 * 0x24) + __base_D_8007BBD0) = 3; temp_v0 = (D_80036E08 * 0x24) + __base_D_8007BBD0;
-              *((f32 *) (((char *) temp_v0) + 0xC)) = sp28[0];
-              *((f32 *) (((char *) temp_v0) + 0x10)) = sp28[1];
-              *((f32 *) (((char *) temp_v0) + 0x14)) = sp28[2]; D_80036E08 += 1;
-              *((u32 *) (((char *) ((D_80036E08 * 0x24) + __base_D_8007BBD0)) + 0x1C)) = var_s1;
+              D_8007BBD0[D_80036E08].type = 3;
+              D_8007BBD0[D_80036E08].pos = end;
+              D_8007BBD0[D_80036E08].index = i;
+              D_80036E08++;
             }
-            var_s1 += 1; var_s0 += 0x40;
           }
-          while (var_s1 < ((u32) D_80075556));
+          i++;
+          q++;
         }
-        while (0);
+        while ((i + 1) < (D_80075518.count + 1));
       }
     }
   }
 }
+

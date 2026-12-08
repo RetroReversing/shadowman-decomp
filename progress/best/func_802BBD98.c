@@ -1,196 +1,187 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f32 x, y, z;
+} Vec3;
 
-M2C_UNK func_8023DF7C(f32 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_802403D4(f32 *, f32 *, M2C_UNK);       /* extern */
-M2C_UNK func_802C8DBC();                            /* extern */
-extern M2C_UNK D_8002DBD0;
+typedef struct {
+    u8 pad00[0xC];
+    Vec3 savedMotion;
+    u8 pad18[4];
+    f32 yaw;
+    u8 pad20[4];
+    Vec3 position;
+    u8 pad30[0x58];
+    void *model;
+} Actor;
+
+typedef struct {
+    Actor *actor;
+    s32 active;
+    s32 extra;
+} ActorSlot;
+
+struct S_D_80044EB0 {
+    u8 pad00[0x370];
+    s32 enabled;
+    u8 pad374[0x12];
+    s16 count;
+    u8 pad388[8];
+    ActorSlot slots[5];
+};
+
+extern S_D_80044EB0 D_80044EB0;
 extern s32 D_80044E90;
-extern M2C_UNK D_80044EB0;
-extern M2C_UNK D_8006A510;
-extern M2C_UNK D_80075518;
-extern f32 D_80075568;
-extern f32 D_8007558C;
-extern M2C_UNK D_8007BD90;
-extern M2C_UNK D_8007BE08;
+extern s32 D_8002DBD0[];
+extern u8 D_8006A510[];
+extern u8 D_80075518[];
+extern Actor D_80075568;
+extern Vec3 D_8007558C;
+extern f32 D_8007BD94;
+extern Vec3 D_8007BE08;
 extern s32 D_8007BE30;
-extern void *D_8007BE7C;
+extern Actor *D_8007BE7C;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x78, 0x7c], gap at: 0x70. */
-void func_802BBD98(void) {
-    f32 sp18;
-    f32 sp1C;
-    f32 sp20;
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    s32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    M2C_UNK var_a2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f21;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f7;
-    s32 var_a0;
-    void *temp_v0;
-    void *var_v1;
+extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern void func_802403D4(Vec3 *, Vec3 *, f32);
+extern void func_802C8DBC(void);
+extern double sqrt(double);
 
-    if ((M2C_FIELD(&D_80044EB0, s32 *, 0x370) != 0) && (M2C_FIELD(&D_80044EB0, s16 *, 0x386) != 0) && (D_80044E90 == 0)) {
-        var_a0 = 0;
-        temp_f20 = *(f32 *)0x217FF4;
-        var_v1 = &D_80044EB0 + 0x370;
-loop_4:
-        if (M2C_FIELD(var_v1, s32 *, 0x24) != 0) {
-            temp_v0 = M2C_FIELD(var_v1, M2C_UNK **, 0x20);
-            if (temp_v0 == NULL) {
-                var_a0 += 1;
-                goto block_37;
+#define F32(addr) (*(f32 *)(addr))
+#define S32(base, offset) (*(s32 *)((u8 *)(base) + (offset)))
+
+void func_802BBD98(void)
+{
+    Vec3 originalPosition;
+    Vec3 testPosition;
+    Vec3 originalMotion;
+    ActorSlot *slot;
+    Actor *actor;
+    Actor *player;
+    u8 *anim;
+    s32 *mode;
+    s32 i;
+    s32 duration;
+    s32 flags;
+    f32 turn;
+    f32 angle;
+    f32 radius;
+    f32 originalDistance;
+    f32 dx, dy, dz;
+
+    if (!D_80044EB0.enabled || !D_80044EB0.count || D_80044E90) {
+        return;
+    }
+
+    i = 0;
+    mode = D_8002DBD0;
+    duration = 0x19;
+    flags = 2;
+    turn = F32(0x217FF4);
+    anim = D_80075518;
+    player = &D_80075568;
+    slot = D_80044EB0.slots;
+    do {
+        if (!slot->active) {
+            return;
+        }
+        actor = slot->actor;
+        if (actor != NULL && (*(u16 *)((u8 *)*(void **)((u8 *)actor->model + 0xC) + 0x18) & 2)) {
+            originalMotion = player->savedMotion;
+            player->savedMotion.x = 0;
+            player->savedMotion.y = 0;
+            player->savedMotion.z = 0;
+            if (mode[2] == 0) {
+                func_8023DF7C(player, anim, mode[6] == 0 ? 0x53 : 0x55, 0xA, duration, flags);
+            } else if (mode[6] == 0) {
+                func_8023DF7C(player, anim, 0x54, 0xA, duration, flags);
             }
-            if (!(M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x88), M2C_UNK **, 0xC), u16 *, 0x18) & 2)) {
-                var_a0 += 1;
-block_37:
-                var_v1 += 0xC;
-                if (var_a0 >= 5) {
 
-                } else {
-                    goto loop_4;
-                }
-            } else {
-                sp38 = M2C_FIELD(&D_80075568, s32 *, 0xC);
-                sp3C = M2C_FIELD(&D_80075568, s32 *, 0x10);
-                sp40 = M2C_FIELD(&D_80075568, s32 *, 0x14);
-                M2C_FIELD(&D_80075568, s32 *, 0xC) = 0;
-                M2C_FIELD(&D_80075568, s32 *, 0x10) = 0;
-                M2C_FIELD(&D_80075568, s32 *, 0x14) = 0;
-                if (M2C_FIELD(&D_8002DBD0, s32 *, 8) == 0) {
-                    if (M2C_FIELD(&D_8002DBD0, s32 *, 0x18) == 0) {
-                        var_a2 = 0x53;
-                    } else {
-                        var_a2 = 0x55;
-                    }
-                    goto block_17;
-                }
-                if (M2C_FIELD(&D_8002DBD0, s32 *, 0x18) == 0) {
-                    var_a2 = 0x54;
-block_17:
-                    func_8023DF7C(&D_80075568, &D_80075518, var_a2, 0xA, 0x19, 2);
-                }
-                temp_f0 = M2C_FIELD(&D_80075568, f32 *, 0x24) - M2C_FIELD(temp_v0, f32 *, 0x24);
-                temp_f4 = M2C_FIELD(&D_80075568, f32 *, 0x28) - M2C_FIELD(temp_v0, f32 *, 0x28);
-                temp_f2 = M2C_FIELD(&D_80075568, f32 *, 0x2C) - M2C_FIELD(temp_v0, f32 *, 0x2C);
-                var_f7 = M2C_FIELD(&D_80075568, f32 *, 0x1C) - M2C_FIELD(temp_v0, f32 *, 0x1C);
-                temp_f21 = (f32) sqrt((f64) ((temp_f0 * temp_f0) + (temp_f4 * temp_f4) + (temp_f2 * temp_f2)));
-                if (var_f7 < 0.0f) {
-                    do {
-                        var_f7 += temp_f20;
-                    } while (var_f7 < 0.0f);
-                }
-loop_20:
-                if (temp_f20 <= var_f7) {
-                    var_f7 -= temp_f20;
-                    goto loop_20;
-                }
-                if ((*(f32 *)0x217FF8 < var_f7) && (var_f7 < *(f32 *)0x217FFC)) {
-                    var_f0 = M2C_FIELD(temp_v0, f32 *, 0x1C) + *(f32 *)0x218000;
-                    D_8007BE30 = -1;
-                } else {
-                    var_f0 = M2C_FIELD(temp_v0, f32 *, 0x1C);
-                    D_8007BE30 = 1;
-                }
-                M2C_FIELD(&D_80075568, f32 *, 0x1C) = var_f0;
-                M2C_FIELD(&D_8007BD90, f32 *, 4) = temp_f21;
-                D_8007BE7C = temp_v0;
-                sp18 = M2C_FIELD(&D_80075568, f32 *, 0x24);
-                sp1C = M2C_FIELD(&D_80075568, f32 *, 0x28);
-                sp20 = M2C_FIELD(&D_80075568, f32 *, 0x2C);
+            dx = player->position.x - actor->position.x;
+            dy = player->position.y - actor->position.y;
+            dz = player->position.z - actor->position.z;
+            angle = player->yaw - actor->yaw;
+            radius = (f32)__builtin_sqrtd((f64)(dx * dx + dy * dy + dz * dz));
+            while (angle < 0.0f) {
+                angle += turn;
+            }
+            while (angle >= turn) {
+                angle -= turn;
+            }
+            if (F32(0x217FF8) < angle && angle < F32(0x217FFC)) {
+                angle = actor->yaw + F32(0x218000);
+                D_8007BE30 = -1;
+            
+player->yaw = angle;
+} else {
+                angle = actor->yaw;
+                D_8007BE30 = 1;
+            
+player->yaw = angle;
+}
+            D_8007BD94 = radius;
+            D_8007BE7C = actor;
+            originalPosition = player->position;
+            func_802C8DBC();
+            dx = player->position.x - originalPosition.x;
+            dz = player->position.z - originalPosition.z;
+            dy = player->position.y - originalPosition.y;
+            D_8007BE08.x = dx;
+            originalDistance = dx * dx + dz * dz;
+            D_8007BE08.z = dz;
+            D_8007BE08.y = dy;
+            if (F32(0x218004) < originalDistance) {
+                D_8007BD94 = -radius;
+                D_8007BE7C = actor;
                 func_802C8DBC();
-                temp_f2_2 = M2C_FIELD(&D_80075568, f32 *, 0x24) - sp18;
-                temp_f3 = M2C_FIELD(&D_80075568, f32 *, 0x2C) - sp20;
-                M2C_FIELD(&D_8007BE08, f32 *, 0) = temp_f2_2;
-                temp_f20_2 = (temp_f2_2 * temp_f2_2) + (temp_f3 * temp_f3);
-                M2C_FIELD(&D_8007BE08, f32 *, 8) = temp_f3;
-                M2C_FIELD(&D_8007BE08, f32 *, 4) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) - sp1C);
-                if (*(f32 *)0x218004 < temp_f20_2) {
-                    M2C_FIELD(&D_8007BD90, f32 *, 4) = (f32) -temp_f21;
-                    D_8007BE7C = temp_v0;
+                dx = player->position.x - originalPosition.x;
+                dz = player->position.z - originalPosition.z;
+                dy = player->position.y - originalPosition.y;
+                D_8007BE08.x = dx;
+                D_8007BE08.z = dz;
+                D_8007BE08.y = dy;
+                if (originalDistance < dx * dx + dz * dz) {
+                    D_8007BD94 = radius;
+                    D_8007BE7C = actor;
                     func_802C8DBC();
-                    temp_f3_2 = M2C_FIELD(&D_80075568, f32 *, 0x24) - sp18;
-                    temp_f2_3 = M2C_FIELD(&D_80075568, f32 *, 0x2C) - sp20;
-                    M2C_FIELD(&D_8007BE08, f32 *, 0) = temp_f3_2;
-                    M2C_FIELD(&D_8007BE08, f32 *, 8) = temp_f2_3;
-                    M2C_FIELD(&D_8007BE08, f32 *, 4) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) - sp1C);
-                    if (temp_f20_2 < ((temp_f3_2 * temp_f3_2) + (temp_f2_3 * temp_f2_3))) {
-                        M2C_FIELD(&D_8007BD90, f32 *, 4) = temp_f21;
-                        D_8007BE7C = temp_v0;
-                        func_802C8DBC();
-                        M2C_FIELD(&D_8007BE08, f32 *, 0) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x24) - sp18);
-                        M2C_FIELD(&D_8007BE08, f32 *, 4) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) - sp1C);
-                        M2C_FIELD(&D_8007BE08, f32 *, 8) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x2C) - sp20);
-                    }
-                    if (*(f32 *)0x218008 < ((M2C_FIELD(&D_8007BE08, f32 *, 0) * M2C_FIELD(&D_8007BE08, f32 *, 0)) + (M2C_FIELD(&D_8007BE08, f32 *, 8) * M2C_FIELD(&D_8007BE08, f32 *, 8)))) {
-                        D_8007BE7C = NULL;
-                        func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x19, 2);
-                        M2C_FIELD(&D_80075518, s16 *, 0x22) = 0x4A;
-                        M2C_FIELD(&D_80075568, f32 *, 0x24) = sp18;
-                        M2C_FIELD(&D_80075568, f32 *, 0x28) = sp1C;
-                        M2C_FIELD(&D_80075568, f32 *, 0x2C) = sp20;
-                        M2C_FIELD(&D_80075568, s32 *, 0xC) = sp38;
-                        M2C_FIELD(&D_80075568, s32 *, 0x10) = sp3C;
-                        M2C_FIELD(&D_80075568, s32 *, 0x14) = sp40;
-                        return;
-                    }
-                    goto block_32;
+                    dx = player->position.x - originalPosition.x;
+                    dy = player->position.y - originalPosition.y;
+                    dz = player->position.z - originalPosition.z;
+                    D_8007BE08.x = dx;
+                    D_8007BE08.y = dy;
+                    D_8007BE08.z = dz;
                 }
-block_32:
-                func_802403D4(&sp18, &D_8007558C, 0x3F800000);
-                if (M2C_FIELD(&D_8006A510, s32 *, 0x78) != 0) {
+                if (F32(0x218008) < D_8007BE08.x * D_8007BE08.x + D_8007BE08.z * D_8007BE08.z) {
                     D_8007BE7C = NULL;
-                    func_8023DF7C(&D_8007558C - 0x24, &D_80075518, 0x12, 0xA, 0x19, 2);
-                    M2C_FIELD(&D_80075518, s16 *, 0x22) = 0x4A;
-                    M2C_FIELD(&D_8007558C, f32 *, 0) = sp18;
-                    M2C_FIELD(&D_8007558C, f32 *, 4) = sp1C;
-                    M2C_FIELD(&D_8007558C, f32 *, 8) = sp20;
+                    func_8023DF7C(player, anim, 0x12, 0xA, duration, flags);
+                    *(s16 *)(anim + 0x22) = 0x4A;
+                    player->position = originalPosition;
+                    player->savedMotion = originalMotion;
                     return;
                 }
-                sp28 = M2C_FIELD(&D_8007558C, f32 *, 0);
-                sp2C = M2C_FIELD(&D_8007558C, f32 *, 4);
-                sp30 = M2C_FIELD(&D_8007558C, f32 *, 8);
-                temp_f0_2 = *(f32 *)0x218010;
-                sp28 += temp_f0_2;
-                sp30 += temp_f0_2;
-                sp2C = sp2C + *(f32 *)0x21800C + *(f32 *)0x218014;
-                func_802403D4(&D_8007558C, &sp28, 0x40A00000);
-                if ((M2C_FIELD(&D_8006A510, s32 *, 0x78) == 0) || (M2C_FIELD(&D_8006A510, s32 *, 0x98) != M2C_FIELD(D_8007BE7C, s32 *, 0x88))) {
-                    D_8007BE7C = NULL;
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x19, 2);
-                    M2C_FIELD(&D_80075518, s16 *, 0x22) = 0x4A;
-                    M2C_FIELD(&D_8007558C, f32 *, 0) = sp18;
-                    M2C_FIELD(&D_8007558C, f32 *, 4) = sp1C;
-                    M2C_FIELD(&D_8007558C, f32 *, 8) = sp20;
-                }
             }
+            func_802403D4(&originalPosition, &D_8007558C, 1.0f);
+            if (S32(D_8006A510, 0x78) != 0) {
+                D_8007BE7C = NULL;
+                func_8023DF7C((u8 *)&D_8007558C - 0x24, anim, 0x12, 0xA, duration, flags);
+                *(s16 *)(anim + 0x22) = 0x4A;
+                D_8007558C = originalPosition;
+                return;
+            }
+            testPosition = D_8007558C;
+            testPosition.y += F32(0x21800C);
+            testPosition.x += F32(0x218010);
+            testPosition.z += F32(0x218010);
+            testPosition.y += F32(0x218014);
+            func_802403D4(&D_8007558C, &testPosition, 5.0f);
+            if (S32(D_8006A510, 0x78) == 0 ||
+                *(void **)(D_8006A510 + 0x98) != D_8007BE7C->model) {
+                D_8007BE7C = NULL;
+                func_8023DF7C(player, anim, 0x12, 0xA, duration, flags);
+                *(s16 *)(anim + 0x22) = 0x4A;
+                D_8007558C = originalPosition;
+            }
+            return;
         }
-    }
+        i++;
+        slot++;
+    } while (i < 5);
 }

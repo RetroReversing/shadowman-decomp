@@ -1,200 +1,603 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+#define READ_INPUT() (ch = ((ch = *input++) != 0) ? (++charsRead, ch) : 0)
+#define NEXT_ARG(type) ((type *)(++*args)[-1])
+s32 func_80226F38(s32);
+s32 func_80226F54(s32);
+s32 func_80226FC8(s32);
+s32 func_80226FE0(s32);
+u32 func_80227024(u32);
+u8 *func_80118778(u8 *, s32);
+s32 func_8011C6D0(u8 *, u8 **, s32);
+u32 func_8011C8B0(u8 *, u8 **, s32);
+f64 func_8011C0B0(u8 *, u8 **);
+s32 func_80227064(u8 *input, u8 *format, void ***args)
+{
+  u8 buffer[200];
+  u8 *end;
+  s32 assign;
+  u8 isLong;
+  u8 isLongLong;
+  char isSigned;
+  s32 signedValue;
+  u32 unsignedValue;
+  u8 * volatile out;
+  u8 conversion;
+  s32 ch;
+  s32 width;
+  s32 charsRead;
+  u8 isShort;
+  u8 isShort_1;
+  s32 assigned;
+  s32 base;
+  s32 remaining;
+  u8 seenPoint;
+  f64 realValue;
+  u8 invert;
+  volatile s32 start;
+  charsRead = (assigned = 0);
+  READ_INPUT();
+  while (*format)
+  {
+    if (!func_80227024(*format))
+    {
+      remaining = str_len(format);
+      if (remaining > 0)
+      {
+        while ((remaining--) > 0)
+        {
+          if ((!ch) || (ch != (*(format++))))
+          {
+            return assigned;
+          }
+          READ_INPUT();
+        }
 
-u8 * func_80118778(u8 *, s32); /* matched callee */
-s32 func_80226F38(s32); /* matched callee */
-s32 func_80226F54(s32); /* matched callee */
-s32 func_80226FC8(s32); /* matched callee */
-s32 func_80226FE0(s32); /* matched callee */
-unsigned int func_80227024(unsigned int, unsigned int, unsigned int, unsigned int); /* matched callee */
-s32 str_len(u8 *); /* matched callee */
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-extern M2C_UNK jtbl_2001C0;
-extern M2C_UNK jtbl_200258;
-
-s32 func_80227064(u8 *arg0, u8 *arg1, M2C_UNK arg2) {
-    s32 unset_a1;
-    s32 unset_a2;
-    s32 unset_a3;
-    M2C_UNK sp10;
-    M2C_UNK *spD8;
-    s32 spDC;
-    s8 spE0;
-    s8 spE1;
-    M2C_UNK *spF4;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 temp_v1_5;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v1;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u8 *var_s3;
-    u8 *var_s4;
-    u8 temp_s0;
-    u8 temp_s0_2;
-    u8 temp_s1;
-    u8 temp_s1_2;
-    u8 temp_v0_2;
-    u8 temp_v1_3;
-    u8 temp_v1_4;
-    u8 var_a0;
-    u8 var_a0_2;
-    u8 var_s1;
-
-    var_s4 = arg1;
-    temp_s1 = *arg0;
-    var_s3 = arg0 + 1;
-    if (temp_s1 != 0) {
-        var_a0 = temp_s1;
-    } else {
-        var_a0 = 0;
+        continue;
+      }
     }
-    var_s1 = var_a0;
-    if (*var_s4 != 0) {
-        spF4 = &sp10;
-loop_5:
-        if (func_80227024((u32) *var_s4, unset_a1, unset_a2, unset_a3) == 0) {
-            temp_v0 = str_len(var_s4);
-            var_v1 = temp_v0 - 1;
-            if (temp_v0 > 0) {
-loop_7:
-                if (var_s1 != 0) {
-                    temp_v0_2 = *var_s4;
-                    var_s4 += 1;
-                    if (var_s1 == temp_v0_2) {
-                        var_s1 = *var_s3;
-                        var_s3 += 1;
-                        if (var_s1 != 0) {
+    conversion = *(format++);
+    if (conversion != '%')
+    {
+      if (!ch)
+      {
+        break;
+      }
+      if (func_80226F54(conversion))
+      {
+        while (func_80226F54(ch))
+        {
+          READ_INPUT();
+        }
 
-                        }
-                        temp_v0_3 = var_v1;
-                        var_v1 -= 1;
-                        if (temp_v0_3 <= 0) {
-                            goto block_219;
-                        }
-                        goto loop_7;
-                    }
-                    goto block_220;
-                }
-                /* Duplicate return node #221. Try simplifying control flow for better match */
-                return 0;
-            }
+      }
+      else
+      {
+        if (ch != conversion)
+        {
+          break;
         }
-        temp_s0 = *var_s4;
-        temp_a0 = temp_s0 & 0xFF;
-        var_s4 += 1;
-        if (temp_a0 != 0x25) {
-            if (var_s1 != 0) {
-                if (func_80226F54(temp_a0) != 0) {
-loop_16:
-                    if (func_80226F54((s32) var_s1) != 0) {
-                        temp_s1_2 = *var_s3;
-                        var_s3 += 1;
-                        if (temp_s1_2 != 0) {
-                            var_a0_2 = temp_s1_2;
-                        } else {
-                            var_a0_2 = 0;
-                        }
-                        var_s1 = var_a0_2;
-                        goto loop_16;
-                    }
-                    goto block_219;
-                }
-                if (var_s1 == (temp_s0 & 0xFF)) {
-                    var_s1 = *var_s3;
-                    var_s3 += 1;
-                    if (var_s1 != 0) {
-
-                    }
-                    goto block_219;
-                }
-                /* Duplicate return node #221. Try simplifying control flow for better match */
-                return 0;
-            }
-            /* Duplicate return node #221. Try simplifying control flow for better match */
-            return 0;
-        }
-        if (*var_s4 == 0x2A) {
-            spDC = 0;
-            var_s4 += 1;
-        } else {
-            spDC = 1;
-        }
-        var_s2 = 0;
-loop_28:
-        if (func_80226F38((s32) *var_s4) != 0) {
-            temp_v1_3 = *var_s4;
-            var_s4 += 1;
-            var_s2 = (var_s2 * 0xA) - 0x30 + temp_v1_3;
-            goto loop_28;
-        }
-        if (var_s2 == 0) {
-
-        }
-        spE1 = 0;
-        spE0 = 0;
-loop_40:
-        temp_v1_4 = *var_s4;
-        if ((temp_v1_4 != 0x68) && (temp_v1_4 != 0x6C) && (temp_v1_4 != 0x4C) && (temp_v1_4 != 0x61) && (temp_v1_4 != 0x71)) {
-            if (*var_s4 != 0) {
-                spD8 = spF4;
-                temp_s0_2 = *var_s4;
-                temp_v1_5 = temp_s0_2 & 0xFF;
-                var_s4 += 1;
-                if ((temp_v1_5 != 0x5B) && (temp_v1_5 != 0x63)) {
-                    var_v0 = temp_s0_2 & 0xFF;
-                    if (temp_v1_5 != 0x6E) {
-loop_49:
-                        var_v0 = temp_s0_2 & 0xFF;
-                        if (func_80226F54((s32) var_s1) != 0) {
-                            var_s1 = *var_s3;
-                            var_s3 += 1;
-                            if (var_s1 != 0) {
-
-                            }
-                            goto loop_49;
-                        }
-                    }
-                } else {
-                    var_v0 = temp_s0_2 & 0xFF;
-                }
-                temp_v1_2 = var_v0 - 0x25;
-                if (temp_v1_2 < 0x54U) {
-                    return *(s32 *)((temp_v1_2 * 4) + &jtbl_200258);
-                }
-block_219:
-                if (*var_s4 == 0) {
-                    goto block_220;
-                }
-                goto loop_5;
-            }
-            goto block_220;
-        }
-        temp_v1 = *var_s4 - 0x4C;
-        var_s4 += 1;
-        if (temp_v1 < 0x26U) {
-            return *(s32 *)((temp_v1 * 4) + &jtbl_2001C0);
-        }
-        goto loop_40;
+        READ_INPUT();
+      }
+      continue;
     }
-block_220:
-    return 0;
+    if ((*format) == '*')
+    {
+      assign = 0;
+      ++format;
+    }
+    else
+    {
+      assign = 1;
+    }
+    width = 0;
+    while (func_80226F38(*format))
+    {
+      width *= 10;
+      width += (*(format++)) - '0';
+    }
+
+    if (width == 0)
+    {
+      width = -1;
+    }
+    isShort = 0;
+    isLongLong = 0;
+    isLong = 0;
+    while ((((((*format) == 'h') || ((*format) == 'l')) || ((*format) == 'L')) || ((*format) == 'a')) || ((*format) == 'q'))
+    {
+      switch (*(format++))
+      {
+        case 'h':
+          isShort = 1;
+          break;
+
+        case 'l':
+          if (!isLong)
+        {
+          isLong = 1;
+          break;
+        }
+
+        case 'L':
+
+        case 'a':
+
+        case 'q':
+          isLongLong = 1;
+          break;
+
+      }
+
+    }
+
+    if (!(*format))
+    {
+      break;
+    }
+    end = buffer;
+    conversion = *(format++);
+    if (((conversion != '[') && (conversion != 'c')) && (conversion != 'n'))
+    {
+      while (func_80226F54(ch))
+      {
+        READ_INPUT();
+      }
+
+    }
+    switch (conversion)
+    {
+      case '%':
+        if (ch != conversion)
+      {
+        return assigned;
+      }
+        break;
+
+      case 'n':
+        if (assign)
+      {
+        *((s32 *) (++(*args))[-1]) = charsRead;
+      }
+        break;
+
+      case 'c':
+        if (assign)
+      {
+        if (!(out = (u8 *) (++(*args))[-1]))
+        {
+          return assigned;
+        }
+      }
+        if (!ch)
+      {
+        return assigned;
+      }
+        if (width == (-1))
+      {
+        width = 1;
+      }
+        if (assign)
+      {
+        do
+        {
+          *(out++) = ch;
+          ch = *(input++);
+          if (!ch)
+          {
+            break;
+          }
+          ++charsRead;
+        }
+        while ((--width) > 0);
+      }
+      else
+      {
+        do
+        {
+          ch = *(input++);
+          if (!ch)
+          {
+            break;
+          }
+          if (width <= 0)
+          {
+            break;
+          }
+          ++charsRead;
+          --width;
+        }
+        while (1);
+      }
+        if (assign)
+      {
+        ++assigned;
+      }
+        break;
+
+      case 's':
+        if (assign)
+      {
+        if (!(out = (u8 *) (++(*args))[-1]))
+        {
+          return assigned;
+        }
+      }
+        if (!ch)
+      {
+        return assigned;
+      }
+        while (!func_80226F54(ch))
+      {
+        if (assign)
+        {
+          *(out++) = ch;
+        }
+        ch = *(input++);
+        if (!ch)
+        {
+          break;
+        }
+        ++charsRead;
+        if ((width > 0) && ((--width) <= 0))
+        {
+          break;
+        }
+      }
+
+        if (assign)
+      {
+        *out = 0;
+        ++assigned;
+      }
+        break;
+
+      case 'X':
+
+      case 'x':
+        base = 16;
+        isSigned = 0;
+        goto integer;
+
+      case 'o':
+        base = 8;
+        isSigned = 0;
+        goto integer;
+
+      case 'u':
+        base = 10;
+        isSigned = 0;
+        goto integer;
+
+      case 'd':
+        base = 10;
+        isSigned = 1;
+        goto integer;
+
+      case 'i':
+        base = 0;
+        isSigned = 1;
+        goto integer;
+        integer:
+      if (!ch)
+      {
+        return assigned;
+      }
+
+        if ((ch == '-') || (ch == '+'))
+      {
+        *(end++) = ch;
+        if (width > 0)
+        {
+          --width;
+        }
+        ch = *(input++);
+        if (ch)
+        {
+          ++charsRead;
+        }
+      }
+        if (ch == '0')
+      {
+        if (width > 0)
+        {
+          --width;
+        }
+        *(end++) = ch;
+        ch = *(input++);
+        if (ch)
+        {
+          ++charsRead;
+        }
+        if (func_80226FC8(ch) == 'x')
+        {
+          if (base == 0)
+          {
+            base = 16;
+          }
+          if (base == 16)
+          {
+            if (width > 0)
+            {
+              --width;
+            }
+            ch = *(input++);
+            if (ch)
+            {
+              ++charsRead;
+            }
+          }
+        }
+        else
+          if (base == 0)
+        {
+          base = 8;
+        }
+      }
+        if (base == 0)
+      {
+        base = 10;
+      }
+        do
+      {
+        if (base == 16)
+        {
+          if (!func_80226FE0(ch))
+          {
+            break;
+          }
+        }
+        else
+          if ((!func_80226F38(ch)) || ((ch - '0') >= base))
+        {
+          break;
+        }
+        *(end++) = ch;
+        if (width > 0)
+        {
+          --width;
+        }
+        ch = *(input++);
+        if (!ch)
+        {
+          break;
+        }
+        ++charsRead;
+      }
+      while (width != 0);
+        if ((end == buffer) || (((end - 1) == buffer) && ((buffer[0] == '+') || (buffer[0] == '-'))))
+      {
+        return assigned;
+      }
+        *end = 0;
+        if (isSigned)
+      {
+        signedValue = func_8011C6D0(buffer, &end, base);
+      }
+      else
+      {
+        unsignedValue = func_8011C8B0(buffer, &end, base);
+      }
+        if (end == buffer)
+      {
+        return assigned;
+      }
+        if (assign)
+      {
+        if (!isSigned)
+        {
+          if (isLongLong)
+          {
+            *((u32 *) (++(*args))[-1]) = unsignedValue;
+          }
+          else
+            if (isLong)
+          {
+            *((unsigned long *) (++(*args))[-1]) = unsignedValue;
+          }
+          else
+            if ((u8) isShort)
+          {
+            *((u16 *) (++(*args))[-1]) = unsignedValue;
+          }
+          else
+          {
+            *((u32 *) (++(*args))[-1]) = unsignedValue;
+          }
+        }
+        else
+          if (((!isLongLong) && (!isLong)) && ((u8) isShort))
+        {
+          *((s16 *) (++(*args))[-1]) = signedValue;
+        }
+        else
+        {
+          *((s32 *) (++(*args))[-1]) = signedValue;
+        }
+        ++assigned;
+      }
+        break;
+
+      case 'E':
+
+      case 'F':
+
+      case 'G':
+
+      case 'e':
+
+      case 'f':
+
+      case 'g':
+        if (!ch)
+      {
+        return assigned;
+      }
+        if ((ch == '-') || (ch == '+'))
+      {
+        *(end++) = ch;
+        ch = *(input++);
+        if (!ch)
+        {
+          return assigned;
+        }
+        ++charsRead;
+        if (width > 0)
+        {
+          --width;
+        }
+      }
+        isShort_1 = 0;
+        seenPoint = 0;
+        do
+      {
+        if (func_80226F38(ch))
+        {
+          *(end++) = ch;
+        }
+        else
+          if ((((u8) isShort_1) && (end[-1] == 'e')) && ((ch == '-') || (ch == '+')))
+        {
+          *(end++) = ch;
+        }
+        else
+          if ((!((u8) isShort_1)) && (func_80226FC8(ch) == 'e'))
+        {
+          seenPoint = (isShort_1 = 1);
+          *(end++) = 'e';
+        }
+        else
+          if ((ch == '.') && (!seenPoint))
+        {
+          seenPoint = 1;
+          *(end++) = ch;
+        }
+        else
+        {
+          break;
+        }
+        if (width > 0)
+        {
+          --width;
+        }
+        ch = *(input++);
+        if (!ch)
+        {
+          break;
+        }
+        ++charsRead;
+      }
+      while (width != 0);
+        if ((((end == buffer) || (end[-1] == '-')) || (end[-1] == '+')) || (end[-1] == 'e'))
+      {
+        return assigned;
+      }
+        *end = 0;
+        realValue = func_8011C0B0(buffer, &end);
+        if (end == buffer)
+      {
+        return assigned;
+      }
+        if (assign)
+      {
+        if (isLongLong || isLong)
+        {
+          *((f64 *) (++(*args))[-1]) = realValue;
+        }
+        else
+        {
+          *((f32 *) (++(*args))[-1]) = realValue;
+        }
+        ++assigned;
+      }
+        break;
+
+      case '[':
+        if (assign)
+      {
+        if (!(out = (u8 *) (++(*args))[-1]))
+        {
+          return assigned;
+        }
+      }
+        if (!ch)
+      {
+        return assigned;
+      }
+        invert = 0;
+        if ((*format) == '^')
+      {
+        ++format;
+        invert = 1;
+      }
+        while (((conversion = *(format++)) != 0) && (conversion != ']'))
+      {
+        if (((((conversion == '-') && (*format)) && ((*format) != ']')) && (end > buffer)) && ((*format) >= end[-1]))
+        {
+          for (conversion = end[-1] + 1; conversion < (*format); ++conversion)
+          {
+            *(end++) = conversion;
+          }
+
+        }
+        else
+        {
+          *(end++) = conversion;
+        }
+      }
+
+        if (!conversion)
+      {
+        return assigned;
+      }
+        start = charsRead;
+        *end = 0;
+        do
+      {
+        if ((func_80118778(buffer, (u8) ch) == 0) != invert)
+        {
+          break;
+        }
+        if (assign)
+        {
+          *(out++) = ch;
+        }
+        if (width > 0)
+        {
+          --width;
+        }
+        ch = *(input++);
+        if (!ch)
+        {
+          break;
+        }
+        ++charsRead;
+      }
+      while (width != 0);
+        if (charsRead == start)
+      {
+        return assigned;
+      }
+        if (assign)
+      {
+        *out = 0;
+        ++assigned;
+      }
+        break;
+
+      case 'p':
+        base = 16;
+        isSigned = 0;
+        isLong = 1;
+        goto integer;
+
+      default:
+        break;
+
+    }
+
+  }
+
+  done:
+  return assigned;
+
 }
+

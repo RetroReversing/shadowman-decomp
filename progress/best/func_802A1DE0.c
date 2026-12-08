@@ -1,124 +1,113 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { s32 x, y, z; } Words3_802A1DE0;
+typedef struct {
+    u8 pad_00[0x18];
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    Words3_802A1DE0 pos;
+    f32 unk_30;
+    f32 mtx[12];
+    s32 unk_64;
+    s32 unk_68;
+    s32 unk_6C;
+    u8 unk_70;
+    u8 pad_71[0xF];
+    s32 unk_80;
+    u8 pad_84[0xC];
+} Rec_802A1DE0;
+typedef struct {
+    Words3_802A1DE0 pos;
+    f32 unk_0C;
+    u8 pad_10[0x14];
+    f32 unk_24;
+    u8 pad_28[0x24];
+    f32 unk_4C;
+    u8 pad_50[4];
+    f32 unk_54;
+    s32 unk_58;
+    u8 pad_5C[0x10];
+    s32 unk_6C;
+    u8 pad_70[2];
+    u8 unk_72;
+} Obj_802A1DE0;
+typedef struct {
+    s32 unk_0;
+    s32 unk_4;
+    s32 unk_8;
+    s32 unk_C;
+} Entry_802A1DE0;
+typedef struct {
+    s32 unk_0;
+    f32 unk_4;
+} Time_802A1DE0;
+void func_80239C38(f32 *, f32 *);
+void func_8025DCDC(u8, u8, u8, u8);
+void func_8025DD7C(Rec_802A1DE0 *, s32, s32, s32);
+s32 func_80296738(s32);
+s32 func_802968C0(s32, s32);
+extern Entry_802A1DE0 D_8002C63C[];
+extern Time_802A1DE0 D_8007DB88;
 
-M2C_UNK func_80239C38(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8025DCDC(u8, u8, u8, u8);              /* extern */
-M2C_UNK func_8025DD7C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80296738(s32);                             /* extern */
-s32 func_802968C0(s32, s32);                        /* extern */
-M2C_UNK func_802A1ED4();                            /* extern */
-M2C_UNK func_802A1F30();                            /* extern */
-M2C_UNK func_802A1F8C(s32);                         /* extern */
-M2C_UNK func_802A1FB0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8002C63C;
-extern M2C_UNK D_8007DB88;
+void func_802A1DE0(Obj_802A1DE0 *obj)
+{
+    Rec_802A1DE0 rec;
+    f32 x;
+    f32 limit;
 
-void func_802A1DE0(void *arg0) {
-    M2C_UNK *__base_D_8002C63C;
-    union {
-        unsigned char bytes[152];
-        struct { M2C_UNK value; } view_sp10;
-        struct { unsigned char pad[24]; f32 value; } view_sp28;
-        struct { unsigned char pad[28]; f32 value; } view_sp2C;
-        struct { unsigned char pad[32]; f32 value; } view_sp30;
-        struct { unsigned char pad[36]; s32 value; } view_sp34;
-        struct { unsigned char pad[40]; s32 value; } view_sp38;
-        struct { unsigned char pad[44]; s32 value; } view_sp3C;
-        struct { unsigned char pad[48]; f32 value; } view_sp40;
-        struct { unsigned char pad[52]; M2C_UNK value; } view_sp44;
-        struct { unsigned char pad[100]; s32 value; } view_sp74;
-        struct { unsigned char pad[104]; s32 value; } view_sp78;
-        struct { unsigned char pad[108]; s32 value; } view_sp7C;
-        struct { unsigned char pad[112]; s8 value; } view_sp80;
-        struct { unsigned char pad[128]; s32 value; } view_sp90;
-        struct { unsigned char pad[144]; s32 value; } view_spA0;
-        struct { unsigned char pad[148]; s32 value; } view_spA4;
-        struct { unsigned char pad[151]; u8 value; } view_unkspA7;
-    } m2c_initial_frame;
-
-                 
-             
-             
-             
-             
-             
-             
-             
-                 
-             
-             
-             
-            
-             
-             
-             
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    s32 temp_v0;
-
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(&D_8007DB88, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x54) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
+    obj->unk_54 -= D_8007DB88.unk_4;
+    if (obj->unk_54 <= 0.0f) {
+        obj->unk_54 = 0.0f;
     }
-    __base_D_8002C63C = &D_8002C63C;
-    temp_v0 = func_80296738(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x6C) * 0x10) + __base_D_8002C63C), s32 *, 8));
-    m2c_initial_frame.view_sp90.value = temp_v0;
-    if (temp_v0 != 0) {
-        m2c_initial_frame.view_sp34.value = M2C_FIELD(arg0, s32 *, 0);
-        m2c_initial_frame.view_sp38.value = M2C_FIELD(arg0, s32 *, 4);
-        m2c_initial_frame.view_sp3C.value = M2C_FIELD(arg0, s32 *, 8);
-        m2c_initial_frame.view_sp30.value = 0.0f;
-        m2c_initial_frame.view_sp2C.value = 0.0f;
-        m2c_initial_frame.view_sp28.value = 0.0f;
-        m2c_initial_frame.view_sp80.value = 0xFF;
-        m2c_initial_frame.view_sp40.value = M2C_FIELD(arg0, f32 *, 0x4C);
-        m2c_initial_frame.view_sp74.value = func_802968C0(M2C_FIELD(arg0, s32 *, 0x6C), M2C_FIELD(arg0, s32 *, 0x58));
-        m2c_initial_frame.view_sp7C.value = 0;
-        m2c_initial_frame.view_sp78.value = 0;
-        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0xC);
-        temp_fv0f = *(f32 *)0x215FB0;
-        if (temp_fv0f <= temp_fv0_2) {
-            m2c_initial_frame.view_sp80.value = (s32) (temp_fv0_2 - temp_fv0f) | 0x80000000;
-            func_80239C38(arg0 + 0x24, &m2c_initial_frame.view_sp44.value);
-            if (!(M2C_FIELD(arg0, u8 *, 0x72) & 2)) {
-                temp_fv0_3 = M2C_FIELD(arg0, f32 *, 0xC);
-                temp_fv0f_2 = *(f32 *)0x215FB4;
-                if (temp_fv0f_2 <= temp_fv0_3) {
-                    m2c_initial_frame.view_spA0.value = (s32) (temp_fv0_3 - temp_fv0f_2) | 0x80000000;
-                    func_802A1FB0(&m2c_initial_frame.view_sp10.value, 2, 6, 0);
-                    return;
-                }
-                func_802A1F30();
-                return;
-            }
-            temp_fv0_4 = M2C_FIELD(arg0, f32 *, 0xC);
-            temp_fv0f_3 = *(f32 *)0x215FB8;
-            if (temp_fv0f_3 > temp_fv0_4) {
-                func_802A1F8C((s32) temp_fv0_4);
+    rec.unk_80 = func_80296738(D_8002C63C[obj->unk_6C].unk_8);
+    if (rec.unk_80 != 0) {
+        rec.pos = obj->pos;
+        rec.unk_18 = rec.unk_1C = rec.unk_20 = 0.0f;
+        rec.unk_30 = obj->unk_4C;
+        rec.unk_70 = 0xFF;
+        rec.unk_64 = func_802968C0(obj->unk_6C, obj->unk_58);
+        rec.unk_68 = rec.unk_6C = 0;
+        {
+            u32 first;
+            x = obj->unk_0C;
+            limit = *(f32 *)0x215FB0;
+            if (!(limit <= x)) {
+                first = (s32)x;
             } else {
-                m2c_initial_frame.view_spA4.value = (s32) (temp_fv0_4 - temp_fv0f_3) | 0x80000000;
-                func_8025DCDC(m2c_initial_frame.view_unkspA7.value, m2c_initial_frame.view_unkspA7.value, m2c_initial_frame.view_unkspA7.value, m2c_initial_frame.view_unkspA7.value);
-                func_8025DD7C(&m2c_initial_frame.view_sp10.value, 6, 0x46, 0);
+                first = (s32)(x - limit) | 0x80000000;
             }
+            rec.unk_70 = first;
+        }
+        func_80239C38(&obj->unk_24, rec.mtx);
+        if (!(obj->unk_72 & 2)) {
+            u32 alpha;
+            x = obj->unk_0C;
+            limit = *(f32 *)0x215FB4;
+            {
+                u32 t;
+                if (!(limit <= x)) {
+                    t = (s32)x;
+                } else {
+                    t = (s32)(x - limit) | 0x80000000;
+                }
+                alpha = t;
+            }
+            rec.unk_70 = ((u8 *)&alpha)[3];
+            func_8025DD7C(&rec, 2, 6, 0);
         } else {
-            func_802A1ED4();
+            u32 color;
+            x = obj->unk_0C;
+            limit = *(f32 *)0x215FB8;
+            {
+                u32 t;
+                if (!(limit <= x)) {
+                    t = (s32)x;
+                } else {
+                    t = (s32)(x - limit) | 0x80000000;
+                }
+                color = t;
+            }
+            func_8025DCDC(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
+            func_8025DD7C(&rec, 6, 0x46, 0);
         }
     }
 }

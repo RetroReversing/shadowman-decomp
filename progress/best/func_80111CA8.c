@@ -1,112 +1,84 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f64 v[8]; } LogTable;
+extern LogTable D_00102238;
+#define K_RATE (*(f32 *)0x102278)
+#define K280 (*(f64 *)0x102280)
+#define K288 (*(f64 *)0x102288)
+#define K290 (*(f64 *)0x102290)
+#define K298 (*(f64 *)0x102298)
+#define K2A0 (*(f64 *)0x1022A0)
+#define K2A8 (*(f64 *)0x1022A8)
+#define K2B0 (*(f64 *)0x1022B0)
+#define K2B8 (*(f64 *)0x1022B8)
+#define K2C0 (*(f64 *)0x1022C0)
+#define K2C8 (*(f64 *)0x1022C8)
+#define K2D0 (*(f64 *)0x1022D0)
+#define K2D8 (*(f64 *)0x1022D8)
+#define K2E0 (*(f64 *)0x1022E0)
 
-extern M2C_UNK D_102238;
+static inline f64 frexp_inl(f64 x, s32 *e) {
+    f64 a;
+    *e = 0;
+    if (x == K298) return x;
+    a = __builtin_fabs(x);
+    {
+        f64 hi = K2A0;
+        while (a >= hi) {
+            a *= K2A8;
+            (*e)++;
+        }
+    }
+    {
+        f64 lo = K2B0;
+        while (a < lo) {
+            a += a;
+            (*e)--;
+        }
+    }
+    return (x > K2B8) ? a : -a;
+}
 
-s16 func_80111CA8(f64 arg0, f64 arg1, s32 arg4, s16 *arg5) {
-    u8 sp[256];
-    s32 sp40;
-    M2C_UNK *var_v0;
-    f64 temp_f0;
-    f64 temp_f0_2;
-    f64 temp_f14;
-    f64 temp_f4;
-    f64 temp_f4_2;
-    f64 temp_f4_3;
-    f64 temp_f4_4;
-    f64 var_f0;
-    f64 var_f12;
-    f64 var_f12_2;
-    f64 var_f14;
-    f64 var_f4;
-    f64 var_f4_2;
-    s32 temp_f5;
-    s32 var_a0;
-    s32 var_v0_2;
-    void *var_v1;
+static inline f64 pow_inl(f64 x, s32 n) {
+    f64 r = K2D8;
+    while (n != 0) {
+        if (n & 1) r *= x;
+        x *= x;
+        n >>= 1;
+    }
+    return r;
+}
 
-    var_f12 = arg0;
-    var_f14 = arg1;
-    if (arg4 == 0) {
-        if (var_f12 <= var_f14) {
-            *arg5 = 0xFFFF;
+s16 func_80111CA8(f64 vol, f64 tgt, s32 count, u16 *ratel) {
+    f64 invn = K_RATE / (f32)count;
+    f64 r;
+    s16 s;
+    if (count == 0) {
+        if (vol <= tgt) {
+            *ratel = 0xFFFF;
             return 0x7FFF;
         }
-        *arg5 = 0;
+        *ratel = 0;
         return 0;
     }
-    temp_f4 = *(f64 *)0x102280;
-    if (var_f14 < temp_f4) {
-        var_f14 = temp_f4;
-    }
-    if (var_f12 <= *(f64 *)0x102288) {
-        var_f12 = temp_f4;
-    }
-    var_v1 = sp;
-    var_v0 = &D_102238;
-    __repair_rows: {
-        M2C_FIELD(var_v1, s32 *, 0) = (s32) M2C_FIELD(var_v0, s32 *, 0);
-        M2C_FIELD(var_v1, s32 *, 4) = (s32) M2C_FIELD(var_v0, s32 *, 4);
-        M2C_FIELD(var_v1, s32 *, 8) = (s32) M2C_FIELD(var_v0, s32 *, 8);
-        M2C_FIELD(var_v1, s32 *, 0xC) = (s32) M2C_FIELD(var_v0, s32 *, 0xC);
-        var_v0 += 0x10;
-        var_v1 += 0x10;
-    }
-if (var_v0 != (&D_102238 + 0x40)) goto __repair_rows;
-    temp_f14 = var_f14 / var_f12;
-    var_a0 = (s32) ((f64) (*(f32 *)0x102278 / (f32) arg4) * *(f64 *)0x102290);
-    sp40 = 0;
-    if (temp_f14 == *(f64 *)0x102298) {
-        var_f12_2 = temp_f14;
-    } else {
-        temp_f0 = *(f64 *)0x1022A0;
-        var_f4 = fabs(temp_f14);
-        if (temp_f0 <= var_f4) {
-            do {
-                var_f4 *= *(f64 *)0x1022A8;
-                sp40 += 1;
-            } while (temp_f0 <= var_f4);
-        }
-        temp_f0_2 = *(f64 *)0x1022B0;
-        if (var_f4 < temp_f0_2) {
-            do {
-                var_f4 *= 2.0;
-                sp40 -= 1;
-            } while (var_f4 < temp_f0_2);
-        }
-        var_f12_2 = var_f4;
-        if (!(*(f64 *)0x1022B8 < temp_f14)) {
-            var_f12_2 = -var_f12_2;
+    if (tgt < K280) tgt = K280;
+    if (vol <= K288) vol = K280;
+    {
+        LogTable t = D_00102238;
+        s32 n = (s32)(invn * K290);
+        s32 e;
+        f64 m = frexp_inl(tgt / vol, &e);
+        s32 i = (s32)(m * K2C0) - 8;
+        f64 x = (t.v[i] + (f64)e) * K2C8 / K2D0 + K2D8;
+        r = K2D8;
+        while (n != 0) {
+            if (n & 1) r *= x;
+            x *= x;
+            n >>= 1;
         }
     }
-    var_f4_2 = *(f64 *)0x1022D8;
-    var_f0 = (((*(sp + (((s32) (var_f12_2 * *(f64 *)0x1022C0) - 8) * 8)) + (f64) sp40) * *(f64 *)0x1022C8) / *(f64 *)0x1022D0) + var_f4_2;
-    if (var_a0 != 0) {
-        var_v0_2 = var_a0 & 1;
-        do {
-            var_a0 = var_a0 >> 1;
-            if (var_v0_2 != 0) {
-                var_f4_2 *= var_f0;
-            }
-            var_f0 *= var_f0;
-            var_v0_2 = var_a0 & 1;
-        } while (var_a0 != 0);
-    }
-    temp_f4_2 = var_f4_2 * var_f4_2;
-    temp_f4_3 = temp_f4_2 * temp_f4_2;
-    temp_f4_4 = temp_f4_3 * temp_f4_3;
-    temp_f5 = (s32) temp_f4_4;
-    *arg5 = (s16) (s32) ((temp_f4_4 - (f64) (f32) (s16) temp_f5) * *(f64 *)0x1022E0);
-    return (s16) temp_f5;
+    r *= r;
+    r *= r;
+    r *= r;
+    s = (s32)r;
+    *ratel = (s32)((r - (f64)(f32)s) * K2E0);
+    return s;
 }

@@ -1,91 +1,68 @@
-s32 func_8021E990(f32, f32, u8, u8, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+  u8 padC[0x18 - 0xC];
+  f32 vx;
+  f32 vy;
+  f32 vz;
+  u8 pad24[0x2C - 0x24];
+  f32 unk2C;
+  u8 pad30[0x4C - 0x30];
+  f32 size;
+  f32 unk50;
+  f32 unk54;
+  f32 frame;
+  f32 unk5C;
+} Obj802987DC;
+typedef struct 
+{
+  u8 pad[0x14];
+  f32 dt;
+} Time802987DC;
+typedef struct 
+{
+  u8 r;
+  u8 g;
+  u8 b;
+  u8 a;
+} Rgba802987DC;
+extern Time802987DC D_8007DB78;
+extern Rgba802987DC D_80061A04;
+extern s32 D_8002C1B0;
+void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
 s32 func_80296738(s32);
-extern s32 D_8002C1B0;
-extern s32 D_80061A04;
-extern s32 D_8007DB78;
-inline static char *inline_fn(void *arg0)
+inline static f32 inline_fn(Obj802987DC *arg0)
 {
-  return (char *) arg0;
+  return arg0->z;
 }
 
-inline static char *inline_fn2(void *arg0)
+void func_802987DC(Obj802987DC *obj)
 {
-  return (char *) arg0;
-}
-
-void func_802987DC(void *arg0)
-{
-  s32 *__base_D_8007DB78;
-  s32 *__repair_phase___base_D_8007DB78;
-  f32 __repair_store_0;
-  f32 __repair_store_1;
-  f32 __repair_store_2;
-  f32 __repair_phase___repair_store_2;
-  f32 __repair_store_3;
-  f32 __repair_store_4;
-  f32 temp_fv0;
-  f32 temp_fv0_2;
-  f32 temp_fv0f;
-  s32 temp_v1;
-  s32 __repair_temp_v1_1;
-  if (__repair_store_4)
+  s32 n;
+  f32 s;
+  obj->unk2C += D_8007DB78.dt * (*((f32 *) 0x2159CC));
+  obj->size *= *((f32 *) 0x2159D0);
+  obj->x += obj->vx * D_8007DB78.dt;
+  obj->y += obj->vy * D_8007DB78.dt;
+  obj->z += obj->vz * D_8007DB78.dt;
+  obj->unk54 -= D_8007DB78.dt;
+  if (obj->unk54 <= 0.0f)
   {
-    __repair_store_0 = (f32) ((*((f32 *) (inline_fn(arg0) + 0x4C))) * (*((f32 *) 0x2159D0)));
-    __base_D_8007DB78 = &D_8007DB78;
-    __repair_store_1 = (f32) ((*((f32 *) (inline_fn(arg0) + 0x2C))) + ((*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x2159CC))));
-    __repair_store_2 = (f32) ((*((f32 *) (inline_fn(arg0) + 0))) + ((*((f32 *) (inline_fn(arg0) + 0x18))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)))));
-    __repair_store_3 = (f32) ((*((f32 *) (inline_fn(arg0) + 4))) + ((*((f32 *) (inline_fn(arg0) + 0x1C))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)))));
-    __repair_store_4 = (f32) ((*((f32 *) (inline_fn(arg0) + 8))) + ((*((f32 *) (((char *) arg0) + 0x20))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)))));
-    *((f32 *) (inline_fn(arg0) + 0x4C)) = __repair_store_0;
-    *((f32 *) (((char *) arg0) + 0x2C)) = __repair_store_1;
-    *((f32 *) (inline_fn2(arg0) + 0)) = __repair_store_2;
-    *((f32 *) (inline_fn(arg0) + 4)) = __repair_store_3;
-    *((f32 *) (((char *) arg0) + 8)) = __repair_store_4;
-    temp_fv0 = (*((f32 *) (inline_fn(arg0) + 0x54))) - (*((f32 *) (((char *) __base_D_8007DB78) + 0x14)));
-    *((f32 *) (inline_fn2(arg0) + 0x54)) = temp_fv0;
+    obj->unk54 = 0.0f;
   }
-  else
+  n = func_80296698(2) - 1;
+  obj->frame += obj->unk5C * D_8007DB78.dt;
+  if ((n != 0) && (obj->frame > n))
   {
-    __repair_store_0 = (f32) ((*((f32 *) (((char *) arg0) + 0x4C))) * (*((f32 *) 0x2159D0)));
-    __base_D_8007DB78 = &D_8007DB78;
-    __repair_store_1 = (f32) ((*((f32 *) (inline_fn2(arg0) + 0x2C))) + ((*((f32 *) (inline_fn2(__base_D_8007DB78) + 0x14))) * (*((f32 *) 0x2159CC))));
-    __repair_phase___repair_store_2 = (f32) ((*((f32 *) (inline_fn(arg0) + 0))) + ((*((f32 *) (inline_fn2(arg0) + 0x18))) * (*((f32 *) (inline_fn2(__base_D_8007DB78) + 0x14)))));
-    __repair_store_3 = (f32) ((*((f32 *) (inline_fn(arg0) + 4))) + ((*((f32 *) (((char *) arg0) + 0x1C))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)))));
-    __repair_store_4 = (f32) ((*((f32 *) (inline_fn(arg0) + 8))) + ((*((f32 *) (inline_fn2(arg0) + 0x20))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14)))));
-    *((f32 *) (inline_fn(arg0) + 0x4C)) = __repair_store_0;
-    *((f32 *) (inline_fn(arg0) + 0x2C)) = __repair_store_1;
-    *((f32 *) (inline_fn2(arg0) + 0)) = __repair_phase___repair_store_2;
-    *((f32 *) (inline_fn2(arg0) + 4)) = __repair_store_3;
-    *((f32 *) (inline_fn2(arg0) + 8)) = __repair_store_4;
-    temp_fv0 = (*((f32 *) (inline_fn2(arg0) + 0x54))) - (*((f32 *) (inline_fn2(__base_D_8007DB78) + 0x14)));
-    *((f32 *) (inline_fn(arg0) + 0x54)) = temp_fv0;
+    obj->frame = ((s32) obj->frame) % n;
   }
-  if (temp_fv0 <= 0.0f)
+  D_8002C1B0 = func_80296738(2);
+  if (D_8002C1B0 != 0)
   {
-    *((f32 *) (inline_fn(arg0) + 0x54)) = 0.0f;
-  }
-  temp_fv0f = (*((f32 *) (inline_fn(arg0) + 0x58))) + ((*((f32 *) (inline_fn(arg0) + 0x5C))) * (*((f32 *) (inline_fn(__base_D_8007DB78) + 0x14))));
-  temp_v1 = func_80296698(2) - 1;
-  *((f32 *) (inline_fn(arg0) + 0x58)) = temp_fv0f;
-  if ((temp_v1 != 0) && (((f32) temp_v1) < temp_fv0f))
-  {
-    if (__base_D_8007DB78)
-    {
-      *((f32 *) (inline_fn(arg0) + 0x58)) = (f32) (((s32) temp_fv0f) % temp_v1);
-    }
-    else
-    {
-      *((f32 *) (inline_fn(arg0) + 0x58)) = (f32) (((s32) temp_fv0f) % temp_v1);
-    }
-  }
-  __repair_temp_v1_1 = func_80296738(2);
-  D_8002C1B0 = __repair_temp_v1_1;
-  if (__repair_temp_v1_1 != 0)
-  {
-    temp_fv0_2 = (*((f32 *) (inline_fn(arg0) + 0x4C))) * (*((f32 *) 0x2159D8));
-    __repair_phase___base_D_8007DB78 = &D_80061A04;
-    func_8021E990(*((f32 *) (inline_fn2(arg0) + 0)), *((f32 *) (inline_fn(arg0) + 4)), *((u8 *) (inline_fn(__repair_phase___base_D_8007DB78) + 1)), *((u8 *) (inline_fn(__repair_phase___base_D_8007DB78) + 2)), *((f32 *) (inline_fn(arg0) + 8)), temp_fv0_2, temp_fv0_2, *((f32 *) 0x2159D4), (s32) (*((u8 *) (inline_fn2(__repair_phase___base_D_8007DB78) + 0))), (s32) (*((u8 *) (inline_fn(__repair_phase___base_D_8007DB78) + 1))), (s32) (*((u8 *) (inline_fn2(__repair_phase___base_D_8007DB78) + 2))), (s32) (*((u8 *) (inline_fn(__repair_phase___base_D_8007DB78) + 3))), __repair_temp_v1_1 + (((s32) (*((f32 *) (inline_fn(arg0) + 0x58)))) * 0x10));
+    func_8021E990(obj->x, obj->y, inline_fn(obj), (*((f32 *) 0x2159D8)) * obj->size, (*((f32 *) 0x2159D8)) * obj->size, *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) obj->frame) * 0x10));
   }
 }
 

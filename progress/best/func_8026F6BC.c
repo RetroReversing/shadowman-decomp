@@ -20,20 +20,53 @@ extern char D_212078[];
 extern void *D_8006A4FC;
 extern void *D_8007AFF8;
 
+typedef struct { unsigned char pad_0[100]; int field_64; unsigned char pad_68[24]; int field_80; } __repair_record_D_8006A4FC;
+typedef struct {
+    char pad0[0x10C];
+    void *m10C;
+} Rec_func_8026F6BC_D_8007AFF8;
+typedef struct {
+    char pad0[0x48];
+    s32 m48;
+} Rec_func_8026F6BC_temp_s0_2;
+
+typedef struct {
+    char pad[0x4c];
+    s32 key;
+    s16 first;
+    s16 second;
+    char gap[0x10];
+    s16 third;
+} Input;
 void func_8026F6BC(s32 arg0) {
-    void **__base_D_8006A4FC;
+    void *p8006A4FC;
     char *__base_D_212078;
     s32 temp_v0;
-    void *temp_s0;
+    Input *temp_s0;
     void *temp_s0_2;
+    s32 temp;
+    s32 key;
+    s32 index;
+    __repair_record_D_8006A4FC *out;
+    void *p8006A4FC3;
 
     __base_D_212078 = D_212078;
-    temp_s0 = ((arg0 & 0xFF) * 0x6C) + __base_D_212078;
-    __base_D_8006A4FC = &D_8006A4FC;
-    M2C_FIELD((*__base_D_8006A4FC), s32 *, 0x64) = func_8023A1D0(M2C_FIELD(temp_s0, const s32 *, 0x4C), M2C_FIELD(temp_s0, const s16 *, 0x50));
-    M2C_FIELD((*__base_D_8006A4FC), s32 *, 0x80) = func_8021DD0C(M2C_FIELD(temp_s0, const s32 *, 0x4C), M2C_FIELD(temp_s0, const s16 *, 0x52));
-    temp_s0_2 = M2C_FIELD(D_8007AFF8, void **, 0x10C);
-    temp_v0 = func_8023CA10(M2C_FIELD(temp_s0, const s32 *, 0x4C), M2C_FIELD(temp_s0, const s16 *, 0x64), (*__base_D_8006A4FC));
-    M2C_FIELD(temp_s0_2, s32 *, 0x48) = temp_v0;
-    func_8023CD3C(temp_v0, M2C_FIELD((*__base_D_8006A4FC), s32 *, 0x64));
+    temp = (arg0 & 0xFF) * 0x6C;
+    temp_s0 = (Input *)(temp + __base_D_212078);
+    temp_v0 = func_8023A1D0(temp_s0->key, temp_s0->first);
+    key = temp_s0->key;
+    index = temp_s0->second;
+    out = D_8006A4FC;
+    out->field_64 = temp_v0;
+    temp_v0 = func_8021DD0C(key, index);
+    p8006A4FC = D_8006A4FC;
+    key = temp_s0->key;
+    index = temp_s0->third;
+    ((__repair_record_D_8006A4FC*)p8006A4FC)->field_80 = temp_v0;
+    temp_s0_2 = ((Rec_func_8026F6BC_D_8007AFF8 *) D_8007AFF8)->m10C;
+    temp_v0 = func_8023CA10(key, index);
+    (((Rec_func_8026F6BC_temp_s0_2 *) temp_s0_2)->m48) = temp_v0;
+    p8006A4FC3 = D_8006A4FC;
+    func_8023CD3C(temp_v0, ((__repair_record_D_8006A4FC*)p8006A4FC3)->field_64);
 }
+

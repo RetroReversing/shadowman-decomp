@@ -1,69 +1,64 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void *func_801043F8(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-s32 func_8021DD0C(s32, s16);                        /* extern */
-s32 func_80230EC0(s32, s32);                        /* extern */
-s32 func_8023A1D0(s32, s16);                        /* extern */
+void *func_801043F8(s32, s32, s32);
+s32 func_8021DD0C(s32, s16);
+s32 func_80230EC0(s32, s32);
+s32 func_8023A1D0(s32, s16);
 extern s32 D_8002C1B0;
+typedef struct 
+{
+  unsigned char pad[12];
+  int value;
+} __repair_field_C;
+typedef struct 
+{
+  int field_0;
+  int field_4;
+  short field_8;
+  short field_A;
+} __repair_record_var_s0;
+void *func_8023B104(void *arg0)
+{
+  s32 temp_v0;
+  s32 *globalResult;
+  void *rows;
+  s32 var_s1;
+  s32 var_s1_2;
+  void *temp_a0;
+  void *temp_s2;
+  void *var_s0;
+  void *var_s0_2;
+  temp_s2 = func_801043F8(0x18, 2, 0);
+  if ((*((s32 *) (((s8 *) arg0) + 0))) & 2)
+  {
+    ((__repair_field_C *) temp_s2)->value = (s32) ((__repair_field_C *) arg0)->value;
+    var_s1 = 0;
+    rows = *((void **) (((s8 *) arg0) + 0x10));
+    if ((*((s32 *) (((s8 *) arg0) + 8))) > 0)
+    {
+      globalResult = &D_8002C1B0;
+      var_s0 = rows;
+      __repair_rows:
+      {
+        var_s1 += 1;
+        temp_v0 = func_8021DD0C(((__repair_record_var_s0 *) var_s0)->field_4, ((__repair_record_var_s0 *) var_s0)->field_A);
+        ((__repair_field_C *) var_s0)->value = temp_v0;
+        *globalResult = temp_v0;
+        ((__repair_record_var_s0 *) var_s0)->field_0 = func_8023A1D0(((__repair_record_var_s0 *) var_s0)->field_4, ((__repair_record_var_s0 *) var_s0)->field_8);
+        var_s0 += 0x10;
+      }
 
-typedef struct { unsigned char pad[12]; int value; } __repair_field_C;
-void *func_8023B104(void *arg0) {
-    s32 temp_v0;
-    s32 var_s1;
-    s32 var_s1_2;
-    void *temp_a0;
-    void *temp_s2;
-    void *var_s0;
-    void *var_s0_2;
-
-    temp_s2 = func_801043F8(0x18, 2, 0);
-    if (M2C_FIELD(arg0, s32 *, 0) & 2) {
-        ((__repair_field_C *)temp_s2)->value = (s32) ((__repair_field_C *)arg0)->value;
-        var_s1 = 0;
-        if (M2C_FIELD(arg0, s32 *, 8) > 0) {
-            var_s0 = M2C_FIELD(arg0, void **, 0x10);
-            __repair_rows: {
-                var_s1 += 1;
-                temp_v0 = func_8021DD0C(M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s16 *, 0xA));
-                ((__repair_field_C *)var_s0)->value = temp_v0;
-                D_8002C1B0 = temp_v0;
-                M2C_FIELD(var_s0, s32 *, 0) = func_8023A1D0(M2C_FIELD(var_s0, s32 *, 4), M2C_FIELD(var_s0, s16 *, 8));
-                var_s0 += 0x10;
-            }
-if (var_s1 < M2C_FIELD(arg0, s32 *, 8)) goto __repair_rows;
+      if (var_s1 < (*((s32 *) (((s8 *) arg0) + 8))))
+      {
+        do
+        {
+          goto __repair_rows;
         }
-        M2C_FIELD(temp_s2, s32 *, 0) = 0;
-        M2C_FIELD(temp_s2, s32 *, 4) = 0;
-        M2C_FIELD(temp_s2, s16 *, 0x14) = 0;
+        while (0);
+      }
     }
-    if (M2C_FIELD(arg0, s32 *, 0) & 4) {
-        M2C_FIELD(temp_s2, s32 *, 8) = 0;
-        M2C_FIELD(temp_s2, s16 *, 0x14) = 0;
-        temp_a0 = M2C_FIELD(arg0, void **, 0x24);
-        if (temp_a0 != NULL) {
-            var_s1_2 = 0;
-            if (M2C_FIELD(arg0, s32 *, 0x20) > 0) {
-                var_s0_2 = temp_a0;
-                do {
-                    var_s1_2 += 1;
-                    M2C_FIELD(var_s0_2, s32 *, 0x10) = func_80230EC0(M2C_FIELD(var_s0_2, s32 *, 0), M2C_FIELD(var_s0_2, s32 *, 4));
-                    var_s0_2 += 0x14;
-                } while (var_s1_2 < M2C_FIELD(arg0, s32 *, 0x20));
-            }
-        }
-    }
-    M2C_FIELD(temp_s2, void **, 0x10) = arg0;
-    return temp_s2;
+    *((s32 *) (((s8 *) temp_s2) + 0)) = 0;
+    *((s32 *) (((s8 *) temp_s2) + 4)) = 0;
+    *((s16 *) (((s8 *) temp_s2) + 0x14)) = 0;
+  }
+ do { if ((*((s32 *) (((s8 *) arg0) + 0))) & 4) { *((s32 *) (((s8 *) temp_s2) + 8)) = 0; *((s16 *) (((s8 *) temp_s2) + 0x14)) = 0; temp_a0 = *((void **) (((s8 *) arg0) + 0x24)); if (temp_a0 != NULL) { var_s1_2 = 0; if ((*((s32 *) (((s8 *) arg0) + 0x20))) > 0) { var_s0_2 = temp_a0; __repair_rows_: { var_s1_2 += 1; *((s32 *) (((s8 *) var_s0_2) + 0x10)) = func_80230EC0(*((s32 *) (((s8 *) var_s0_2) + 0)), *((s32 *) (((s8 *) var_s0_2) + 4))); var_s0_2 += 0x14; } if (var_s1_2 < (*((s32 *) (((s8 *) arg0) + 0x20)))) { goto __repair_rows_; } } } } *((void **) (((s8 *) temp_s2) + 0x10)) = arg0; return temp_s2; } while (0);
 }
+

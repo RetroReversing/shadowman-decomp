@@ -24,8 +24,8 @@ void *func_8023904C(void) {
         temp_v0_2 = func_802390CC();
         if (temp_v0_2 != NULL) {
             M2C_FIELD(temp_v0, s32 *, 4) = 0;
-            M2C_FIELD(temp_v0, M2C_UNK **, 0) = temp_v0_2;
-            M2C_FIELD(temp_v0_2, M2C_UNK **, 4) = temp_v0;
+            M2C_FIELD(temp_v0, void **, 0) = temp_v0_2;
+            M2C_FIELD(temp_v0_2, void **, 4) = temp_v0;
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0;
             M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
             M2C_FIELD(temp_v0, s32 *, 8) = 0;

@@ -1,101 +1,65 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3f;
+typedef struct { f32 w, x, y, z; } Quatf;
 
-void func_8023FA1C(void *arg0, void *arg1, void *arg2) {
-    f32 temp_fa0;
-    f32 temp_fa0f;
-    f32 temp_fa1;
-    f32 temp_fa1f;
-    f32 temp_ft0;
-    f32 temp_ft0_2;
-    f32 temp_ft0_3;
-    f32 temp_ft0f;
-    f32 temp_ft0f_2;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_ft2f;
-    f32 temp_ft3;
-    f32 temp_ft3_2;
-    f32 temp_ft3f;
-    f32 temp_ft3f_2;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    f32 var_fv0f;
-    s32 var_v1;
+#define sqrtf(v) __builtin_fabsf(v) /* diagnostic stand-in for sqrt.s */
+void func_8023FA1C(Vec3f *a, Vec3f *b, Quatf *q)
+{
+    f32 xx = a->x * a->x;
+    f32 yy = a->y * a->y;
+    f32 zz = a->z * a->z;
+    f32 lenA = xx + yy + zz;
+    f32 k = lenA * (b->x * b->x + b->y * b->y + b->z * b->z);
+    f32 d = a->x * b->x + a->y * b->y + a->z * b->z;
+    f32 temp;
 
-    temp_ft3f = M2C_FIELD(arg0, f32 *, 0);
-    temp_fa1f = temp_ft3f * temp_ft3f;
-    temp_ft3 = M2C_FIELD(arg0, f32 *, 4);
-    temp_fa0f = temp_ft3 * temp_ft3;
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft0f = temp_ft0 * temp_ft0;
-    temp_ft2 = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft1f = M2C_FIELD(arg1, f32 *, 4);
-    temp_ft1 = M2C_FIELD(arg1, f32 *, 8);
-    temp_fa1 = temp_fa1f + temp_fa0f + temp_ft0f;
-    temp_fa0 = temp_fa1 * ((temp_ft2 * temp_ft2) + (temp_ft1f * temp_ft1f) + (temp_ft1 * temp_ft1));
-    temp_ft2f = (temp_ft3f * temp_ft2) + (temp_ft3 * temp_ft1f) + (temp_ft0 * temp_ft1);
-    if ((temp_ft2f * temp_ft2f) < temp_fa0) {
-        temp_fv1 = sqrtf(temp_fa0) + temp_ft2f;
-        temp_ft0f_2 = (temp_ft3 * temp_ft1) - (temp_ft1f * temp_ft0);
-        temp_ft0_2 = (temp_ft0 * temp_ft2) - (temp_ft1 * temp_ft3f);
-        temp_fv1f = (temp_ft3f * temp_ft1f) - (temp_ft2 * temp_ft3);
-        temp_fv0f = *(f32 *)0x2026C8 / sqrtf((temp_fv1 * temp_fv1) + (temp_ft0f_2 * temp_ft0f_2) + (temp_ft0_2 * temp_ft0_2) + (temp_fv1f * temp_fv1f));
-        M2C_FIELD(arg2, f32 *, 0) = (f32) (temp_fv1 * temp_fv0f);
-        M2C_FIELD(arg2, f64 *, 4) = M2C_BITWISE(f64, (temp_ft0_2 * temp_fv0f));
-        M2C_FIELD(arg2, f32 *, 0xC) = (f32) (temp_fv1f * temp_fv0f);
-        return;
-    }
-    if (temp_ft2f < 0.0f) {
-        var_fv0f = temp_fa1f;
-        var_v1 = 0;
-        if (temp_fa0f < var_fv0f) {
-            var_fv0f = temp_fa0f;
-            var_v1 = 1;
+    if (d * d < k) {
+        f32 cx = a->y * b->z - b->y * a->z;
+        f32 cy = a->z * b->x - b->z * a->x;
+        f32 cz = a->x * b->y - b->x * a->y;
+        f32 s = sqrtf(k) + d;
+        f32 f = *(f32 *)0x2026C8 / sqrtf(s * s + cx * cx + cy * cy + cz * cz);
+        q->w = s * f;
+        q->x = cx * f;
+        q->y = cy * f;
+        q->z = cz * f;
+    } else if (d < 0.0f) {
+        f32 min = xx;
+        s32 axis = 0;
+        f32 f, x, y, z;
+        if (yy < min) {
+            min = yy;
+            axis = 1;
         }
-        if (temp_ft0f < var_fv0f) {
-            var_v1 = 2;
+        if (zz < min) {
+            axis = 2;
         }
-        temp_fv0 = *(f32 *)0x2026CC / sqrtf(temp_fa1);
-        temp_ft3f_2 = temp_ft3f * temp_fv0;
-        temp_ft3_2 = temp_ft3 * temp_fv0;
-        temp_ft0_3 = temp_ft0 * temp_fv0;
-        M2C_FIELD(arg2, f32 *, 0) = 0.0f;
-        switch (var_v1) {                           /* irregular */
+        f = *(f32 *)0x2026CC / sqrtf(lenA);
+        temp = a->y * f;
+        x = a->x * f;
+        y = temp;
+        z = a->z * f;
+        q->w = 0.0f;
+        switch (axis) {
         case 0:
-            M2C_FIELD(arg2, f64 *, 4) = temp_ft3f_2;
-            M2C_FIELD(arg2, f32 *, 8) = (f32) -temp_ft0_3;
-            M2C_FIELD(arg2, f32 *, 0xC) = temp_ft3_2;
-            return;
-        case 2:
-            M2C_FIELD(arg2, f64 *, 4) = (f32) -temp_ft3_2;
-            M2C_FIELD(arg2, f32 *, 8) = temp_ft3f_2;
-            M2C_FIELD(arg2, f32 *, 0xC) = temp_ft0_3;
-            return;
+            q->x = x;
+            q->y = -z;
+            q->z = y;
+            break;
         case 1:
-            M2C_FIELD(arg2, f64 *, 4) = temp_ft0_3;
-            M2C_FIELD(arg2, f32 *, 8) = temp_ft3_2;
-            M2C_FIELD(arg2, f32 *, 0xC) = (f32) -temp_ft3f_2;
-            return;
+            q->x = z;
+            q->y = y;
+            q->z = -x;
+            break;
+        case 2:
+            q->x = -y;
+            q->y = x;
+            q->z = z;
+            break;
         }
     } else {
-        M2C_FIELD(arg2, f64 *, 4) = 0.0f;
-        M2C_FIELD(arg2, f32 *, 8) = 0.0f;
-        M2C_FIELD(arg2, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(arg2, f32 *, 0) = (f32) *(f32 *)0x2026D0;
+        q->x = 0.0f;
+        q->y = 0.0f;
+        q->z = 0.0f;
+        q->w = *(f32 *)0x2026D0;
     }
 }

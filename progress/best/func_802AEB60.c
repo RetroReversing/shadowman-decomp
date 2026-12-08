@@ -1,98 +1,103 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_8022E848(void *, void *, f32, s32, s32, s32, s32, s8 *); /* extern */
-s32 func_80296738(M2C_UNK);                         /* extern */
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec_func_802AEB60;
+typedef struct 
+{
+  u32 count;
+  u32 unk4;
+  Vec_func_802AEB60 pts[1];
+} List_func_802AEB60;
+typedef struct 
+{
+  u8 pad0[0xC];
+  List_func_802AEB60 *list;
+  u8 pad10[0x1C];
+  f32 unk2C;
+  f32 unk30;
+  f32 unk34;
+} Rec_func_802AEB60;
+void func_8022E848(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
+s32 func_80296738(s32);
 extern s32 D_8002C1B0;
-
-void func_802AEB60(void *arg0) {
-    s8 sp20;
-    s8 sp21;
-    s8 sp22;
-    s8 sp23;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 temp_f4;
-    f64 var_f4;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a3;
-    s32 var_a3_2;
-    s32 var_s2;
-    s32 var_s3;
-    s8 var_v1;
-    u32 *temp_s1;
-    u32 var_s0;
-
-    temp_s1 = M2C_FIELD(arg0, u32 **, 0xC);
-    if (temp_s1 != NULL) {
-        temp_v0 = func_80296738(0x26);
-        D_8002C1B0 = temp_v0;
-        if ((temp_v0 != 0) && (*temp_s1 != 0)) {
-            temp_f2 = M2C_FIELD(arg0, f32 *, 0x2C);
-            if (temp_f2 == 0.0f) {
-                sp23 = 0;
-                sp22 = 0;
-                sp21 = 0;
-                sp20 = 0;
-            } else {
-                temp_f0 = (M2C_FIELD(arg0, f32 *, 0x30) / temp_f2) * *(f32 *)0x21675C;
-                temp_f4 = *(f32 *)0x216760;
-                if (temp_f4 <= temp_f0) {
-                    var_v1 = (s32) (temp_f0 - temp_f4) | 0x80000000;
-                    sp23 = var_v1;
-                } else {
-                    var_v1 = (s8) (s32) temp_f0;
-                    sp23 = var_v1;
-                }
-                sp22 = var_v1;
-                sp21 = var_v1;
-                sp20 = var_v1;
-            }
-            var_s0 = 0;
-            if ((*temp_s1 - 1) != 0) {
-                temp_f20 = *(f32 *)0x216764;
-                var_s3 = 0x14;
-                var_s2 = 8;
-                __repair_rows: {
-                    var_a3 = 0;
-                    if (var_s0 != 0) {
-                        var_a3 = 3;
-                        if (var_s0 != (*temp_s1 - 2)) {
-                            temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x34);
-                            if (temp_f20 <= temp_f0_2) {
-                                var_a3_2 = ((s32) (temp_f0_2 - temp_f20) | 0x80000000) + var_s0;
-                            } else {
-                                var_a3_2 = (s32) temp_f0_2 + var_s0;
-                            }
-                            var_a3 = (var_a3_2 & 1) + 1;
-                        }
-                    }
-                    temp_v1 = 0x40 - ((u32) (var_s0 << 6) / (u32) *temp_s1);
-                    var_f4 = (f64) temp_v1;
-                    if (temp_v1 < 0) {
-                        var_f4 += *(f64 *)0x216768;
-                    }
-                    func_8022E848(temp_s1 + var_s2, temp_s1 + var_s3, (f32) var_f4, var_a3, 0xFF, 0x46, 0, &sp20);
-                    var_s3 += 0xC;
-                    var_s0 += 1;
-                    var_s2 += 0xC;
-                }
-if (var_s0 < (u32) (*temp_s1 - 1)) goto __repair_rows;
-            }
+void func_802AEB60(Rec_func_802AEB60 *arg0)
+{
+  u8 color[4];
+  List_func_802AEB60 *list;
+  u32 i;
+  s32 mode;
+  list = arg0->list;
+  if (list != NULL)
+  {
+    D_8002C1B0 = func_80296738(0x26);
+    if ((D_8002C1B0 != 0) && (list->count != 0))
+    {
+      if ((long long) (arg0->unk2C == 0.0f))
+      {
+        color[0] = (color[1] = (color[2] = (color[3] = 0)));
+      }
+      else
+      {
+        f32 v;
+        f32 lim;
+        u32 a;
+        v = (arg0->unk30 / arg0->unk2C) * (*((f32 *) 0x21675C));
+        lim = *((f32 *) 0x216760);
+        if (!(lim <= v))
+        {
+          a = (s32) v;
         }
+        else
+        {
+          a = ((s32) (v - lim)) | 0x80000000;
+        }
+        color[0] = (color[1] = (color[2] = (color[3] = a)));
+      }
+      for (i = 0; i < (list->count - 1); i++)
+      {
+        do
+        {
+          __repair_rows:
+          {
+            do
+            {
+              mode = 0;
+            }
+            while (0);
+          }
+
+          if (0)
+          {
+            goto __repair_rows;
+          }
+        }
+        while (0);
+        if (i != 0)
+        {
+          mode = 3;
+          if (i != (list->count - 2))
+          {
+            f32 w;
+            f32 lim2;
+            do { do { w = arg0->unk34; } while (0); } while (0);
+            lim2 = *((f32 *) 0x216764);
+            if (!((lim2 - 1) <= (w - 1)))
+            {
+              mode = (s32) w; mode += i;
+            }
+            else
+            {
+              mode = (((s32) (w - lim2)) | 0x80000000); mode += i;
+            }
+            mode &= 1; mode = mode + 1;
+          }
+        }
+        func_8022E848(&list->pts[i], &list->pts[i + 1], (f32) ((u32) (0x40 - ((i << 6) / list->count))), mode, 0xFF, 0x46, 0, color);
+      }
+
     }
+  }
 }
+

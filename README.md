@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-281
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1086 matching function(s), 1547 best attempt(s)
-- **Completion:** 1,086 / 2,629 functions (41.3%). 55 set aside, excluded from completion.
+- **Progress:** 2108 matching function(s), 544 best attempt(s)
+- **Completion:** 2,108 / 2,631 functions (80.1%). 72 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)

@@ -1,54 +1,88 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void *func_80112C74();                              /* extern */
-void *func_80112E2C(void *, s32, s32, s32, s32);    /* extern */
-f32 func_80113040(void *, s32);                     /* extern */
-s32 func_801176C0(s32);                             /* extern */
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x18, 0x1c, 0x20, 0x24, 0x28, 0x2c, 0x30, 0x34, 0x40, 0x44], gap at: 0x38. */
-void *func_80112AB0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_fv0;
-    s32 temp_a1;
-    s32 temp_a3;
-    s32 temp_fv1;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    void *temp_v0;
-    void *temp_v0_2;
-
-    if (M2C_FIELD(arg1, void **, 0x24) != NULL) {
-        temp_s0 = M2C_FIELD(arg1, s32 *, 4) - M2C_FIELD(arg1, s32 *, 0);
-        temp_fs0f = *(f32 *)0x1023AC;
-        temp_fs0 = *(f32 *)0x1023B4 - ((f32) (s32) ((func_80113040(arg1, arg3) / (f32) temp_s0) * temp_fs0f) * *(f32 *)0x1023B0);
-        temp_v0 = M2C_FIELD(arg1, void **, 0x24);
-        temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x20) + (temp_fs0 * (f32) arg3);
-        temp_fv1 = (s32) temp_fv0;
-        M2C_FIELD(temp_v0, f32 *, 0x20) = (f32) (temp_fv0 - (f32) temp_fv1);
-        temp_a1 = M2C_FIELD(arg0, s32 *, 0x18) + ((M2C_FIELD(arg1, s32 *, 0x18) - M2C_FIELD(arg1, s32 *, 4)) * 2);
-        temp_a3 = (s32) (temp_a1 & 7) >> 1;
-        temp_s0_2 = temp_a3 * 2;
-        temp_v0_2 = func_80112E2C(arg0, temp_a1 - temp_s0_2, 0x280, temp_fv1 + temp_a3, arg4);
-        M2C_FIELD(temp_v0_2, s32 *, 0) = (s32) (temp_s0_2 | 0x08000280);
-        M2C_FIELD(temp_v0_2, s32 *, 4) = (s32) ((arg2 << 0x10) | ((arg3 * 2) & 0xFFFF));
-        M2C_FIELD(temp_v0_2, s32 *, 8) = (s32) ((M2C_FIELD(M2C_FIELD(arg1, void **, 0x24), u8 *, 0x27) << 0x10) | (((s32) (temp_fs0 * temp_fs0f) & 0xFFFF) | 0x05000000));
-        M2C_FIELD((temp_v0_2 + 8), s32 *, 4) = func_801176C0(M2C_FIELD(M2C_FIELD(arg1, void **, 0x24), s32 *, 0x14));
-        M2C_FIELD(M2C_FIELD(arg1, void **, 0x24), s32 *, 0x24) = 0;
-        return func_80112C74();
-    }
-    return func_80112E2C(arg0, M2C_FIELD(arg0, s32 *, 0x18) - (M2C_FIELD(arg1, s32 *, 4) * 2), arg2, arg3, arg4);
+typedef struct 
+{
+  u32 w0;
+  u32 w1;
+} Cmd_80112AB0;
+typedef struct 
+{
+  u8 pad00[0x14];
+  void *state;
+  f32 ratio;
+  s32 upitch;
+  f32 delta;
+  s32 first;
+} Resampler_80112AB0;
+typedef struct 
+{
+  u32 input;
+  u32 output;
+  s16 ffcoef;
+  s16 fbcoef;
+  s16 gain;
+  f32 rsinc;
+  f32 rsval;
+  s32 rsdelta;
+  f32 rsgain;
+  void *lp;
+  Resampler_80112AB0 *rs;
+} Delay_80112AB0;
+typedef struct 
+{
+  u8 pad00[0x18];
+  s16 *input;
+} Fx_80112AB0;
+Cmd_80112AB0 *func_80112E2C(Fx_80112AB0 *, s16 *, s32, s32, Cmd_80112AB0 *);
+f32 func_80113040(Delay_80112AB0 *, s32);
+u32 func_801176C0(void *);
+inline static s32 inline_fn(f32 arg0)
+{
+  return (s32) arg0;
 }
+
+Cmd_80112AB0 *func_80112AB0(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 incount, Cmd_80112AB0 *p)
+{
+  s32 ramalign;
+  s32 length;
+  s16 *out_ptr;
+  f32 fincount;
+  f32 fratio;
+  f32 fdelta;
+  f32 unity;
+  s32 count;
+  Cmd_80112AB0 *ptr = p;
+  if (d->rs)
+  {
+    length = d->output - d->input;
+    fdelta = func_80113040(d, incount);
+    unity = *((f32 *) 0x1023AC);
+    fdelta /= length;
+    fdelta = (s32) (fdelta * unity);
+    fdelta = fdelta * (*((f32 *) 0x1023B0));
+    fratio = (*((f32 *) 0x1023B4)) - fdelta;
+    fincount = d->rs->delta + (fratio * ((f32) incount));
+    count = inline_fn(fincount);
+    d->rs->delta = fincount - ((f32) count);
+    out_ptr = &r->input[-(d->output - d->rsdelta)];
+    ramalign = (((s32) out_ptr) & 0x7) >> 1;
+    ptr = func_80112E2C(r, out_ptr - ramalign, 0x280, count + ramalign, ptr);
+    {
+      Cmd_80112AB0 *a = ptr++;
+      a->w0 = 0x08000000 | ((0x280 + (ramalign << 1)) & 0xFFFF);
+      a->w1 = (buff << 16) | ((incount << 1) & 0xFFFF);
+    }
+    {
+      Cmd_80112AB0 *a = ptr++;
+      a->w0 = (0x05000000 | ((d->rs->first & 0xFF) << 16)) | (inline_fn(fratio * unity) & 0xFFFF);
+      a->w1 = func_801176C0(d->rs->state);
+    }
+    d->rs->first = 0;
+    d->rsdelta += count - incount;
+  }
+  else
+  {
+    out_ptr = &r->input[-d->output];
+    ptr = func_80112E2C(r, out_ptr, buff, incount, ptr);
+  }
+  return ptr;
+}
+

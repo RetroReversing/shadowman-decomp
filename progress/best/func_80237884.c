@@ -1,114 +1,121 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-s32 func_80237428();                                /* extern */
+typedef struct Glow {
+    s16 type;
+    s16 pad02;
+    f32 x, y, z;
+    f32 radius;
+    f32 radiusSq;
+    f32 unk18;
+    u8 r, g, b, pad1F;
+    f32 unk20, unk24, unk28;
+    s32 pad2C;
+    s32 frame;
+    u8 pad34[0x28];
+} Glow;
+typedef struct ObjA {
+    struct ObjA *next;
+    u8 pad04[0x14];
+    Glow *glow;
+    u8 pad1C[0x1C];
+    f32 radius;
+    u8 pad3C[0xC];
+    u8 r, g, b, pad4B[5];
+    u8 flags;
+    u8 pad51[3];
+    f32 x, y, z;
+} ObjA;
+typedef struct ObjB {
+    f32 x, y, z;
+    u8 pad0C[0x30];
+    struct ObjB *next;
+    u8 pad40[0x20];
+    f32 radius;
+    Glow *glow;
+    u8 r, g, b, pad6B[7];
+    u8 flags;
+} ObjB;
+s32 func_80237428(void);
 extern s32 D_80069738;
-extern s32 D_800698A0;
-extern void *D_8007BAF4;
-extern void *D_8007BD64;
+extern Glow *D_800698A0;
+extern ObjB *D_8007BAF4;
+extern ObjA *D_8007BD64;
 
-typedef struct { unsigned char pad[48]; int value; } __repair_field_30;
 void func_80237884(void) {
-    s32 *__base_D_800698A0;
-    s32 *__base_D_80069738;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *temp_s1;
-    void *temp_s1_2;
-    void *var_s0;
-    void *var_s0_2;
-    void *var_v1;
-    void *var_v1_2;
+    ObjA *a;
+    ObjA *nextA;
+    ObjB *b;
+    ObjB *nextB;
+    Glow *g;
+    s32 idx;
+    f32 f;
 
-    var_s0 = D_8007BD64;
-    __base_D_80069738 = &D_80069738;
-    (*__base_D_80069738) += 1;
-    if (var_s0 != NULL) {
-        temp_fs0 = *(f32 *)0x202444;
-loop_2:
-        temp_s1 = (*(void **)((char *)(var_s0) + 0));
-        if ((*(u8 *)((char *)(var_s0) + 0x50)) & 1) {
-            var_v1 = (*(void **)((char *)(var_s0) + 0x18));
-            if (var_v1 == NULL) {
-                temp_v0 = func_80237428();
-                if (temp_v0 != -1) {
-                    __base_D_800698A0 = &D_800698A0;
-                    var_v1 = ((temp_v0 * 0x5C)) + ((*__base_D_800698A0));
-                    (*(void **)((char *)(var_s0) + 0x18)) = var_v1;
-                    (*(f32 *)((char *)(var_v1) + 0x20)) = temp_fs0;
-                    (*(f32 *)((char *)(var_v1) + 0x24)) = temp_fs0;
-                    (*(f32 *)((char *)(var_v1) + 0x28)) = temp_fs0;
-                    goto block_6;
-                }
-            } else {
-block_6:
-                ((__repair_field_30 *)var_v1)->value = (s32) (*__base_D_80069738);
-                (*(s16 *)((char *)(var_v1) + 0)) = 6;
-                (*(f32 *)((char *)(var_v1) + 0x18)) = (f32) *(f32 *)0x202448;
-                (*(f32 *)((char *)(var_v1) + 4)) = (f32) (*(f32 *)((char *)(var_s0) + 0x54));
-                (*(f32 *)((char *)(var_v1) + 8)) = (f32) (*(f32 *)((char *)(var_s0) + 0x58));
-                (*(f32 *)((char *)(var_v1) + 0xC)) = (f32) (*(f32 *)((char *)(var_s0) + 0x5C));
-                temp_fv0 = (*(f32 *)((char *)(var_s0) + 0x38));
-                (*(f32 *)((char *)(var_v1) + 0x10)) = temp_fv0;
-                (*(f32 *)((char *)(var_v1) + 0x14)) = (f32) (temp_fv0 * temp_fv0);
-                (*(u8 *)((char *)(var_v1) + 0x1C)) = (u8) (*(u8 *)((char *)(var_s0) + 0x48));
-                (*(u8 *)((char *)(var_v1) + 0x1D)) = (u8) (*(u8 *)((char *)(var_s0) + 0x49));
-                (*(u8 *)((char *)(var_v1) + 0x1E)) = (u8) (*(u8 *)((char *)(var_s0) + 0x4A));
-                goto block_7;
-            }
-        } else {
-block_7:
-            var_s0 = temp_s1;
-            if (var_s0 == NULL) {
-                goto block_8;
-            }
-            goto loop_2;
-        }
-    } else {
-block_8:
-        var_s0_2 = D_8007BAF4;
-        if (var_s0_2 != NULL) {
-            temp_fs0_2 = *(f32 *)0x20244C;
-loop_10:
-            temp_s1_2 = (*(void **)((char *)(var_s0_2) + 0x3C));
-            if ((*(u8 *)((char *)(var_s0_2) + 0x72)) & 4) {
-                var_v1_2 = (*(void **)((char *)(var_s0_2) + 0x64));
-                if (var_v1_2 == NULL) {
-                    temp_v0_2 = func_80237428();
-                    if (temp_v0_2 != -1) {
-                        var_v1_2 = (*__base_D_800698A0) + (temp_v0_2 * 0x5C);
-                        (*(void **)((char *)(var_s0_2) + 0x64)) = var_v1_2;
-                        (*(f32 *)((char *)(var_v1_2) + 0x20)) = temp_fs0_2;
-                        (*(f32 *)((char *)(var_v1_2) + 0x24)) = temp_fs0_2;
-                        (*(f32 *)((char *)(var_v1_2) + 0x28)) = temp_fs0_2;
-                        goto block_14;
+    D_80069738++;
+    a = D_8007BD64;
+    if (a != NULL) {
+        f = *(f32 *)0x202444;
+        do {
+            nextA = a->next;
+            if (a->flags & 1) {
+                g = a->glow;
+                if (g == NULL) {
+                    idx = func_80237428();
+                    if (idx == -1) {
+                        return;
                     }
-                } else {
-block_14:
-                    (*(s16 *)((char *)(var_v1_2) + 0)) = 6;
-                    ((__repair_field_30 *)var_v1_2)->value = (s32) (*__base_D_80069738);
-                    (*(f32 *)((char *)(var_v1_2) + 0x18)) = (f32) *(f32 *)0x202450;
-                    (*(f32 *)((char *)(var_v1_2) + 4)) = (f32) (*(f32 *)((char *)(var_s0_2) + 0));
-                    (*(f32 *)((char *)(var_v1_2) + 8)) = (f32) (*(f32 *)((char *)(var_s0_2) + 4));
-                    (*(f32 *)((char *)(var_v1_2) + 0xC)) = (f32) (*(f32 *)((char *)(var_s0_2) + 8));
-                    temp_fv0_2 = (*(f32 *)((char *)(var_s0_2) + 0x60));
-                    (*(f32 *)((char *)(var_v1_2) + 0x10)) = temp_fv0_2;
-                    (*(f32 *)((char *)(var_v1_2) + 0x14)) = (f32) (temp_fv0_2 * temp_fv0_2);
-                    (*(u8 *)((char *)(var_v1_2) + 0x1C)) = (u8) (*(u8 *)((char *)(var_s0_2) + 0x68));
-                    (*(u8 *)((char *)(var_v1_2) + 0x1D)) = (u8) (*(u8 *)((char *)(var_s0_2) + 0x69));
-                    (*(u8 *)((char *)(var_v1_2) + 0x1E)) = (u8) (*(u8 *)((char *)(var_s0_2) + 0x6A));
-                    goto block_15;
+                    g = &D_800698A0[idx];
+                    a->glow = g;
+                    g->unk20 = f;
+                    g->unk24 = f;
+                    g->unk28 = f;
                 }
-            } else {
-block_15:
-                var_s0_2 = temp_s1_2;
-                if (var_s0_2 != NULL) {
-                    goto loop_10;
+                g->frame = D_80069738;
+                g->type = 6;
+                g->unk18 = *(f32 *)0x202448;
+                g->x = a->x;
+                g->y = a->y;
+                g->z = a->z;
+                {
+                    f32 rad = a->radius;
+                    g->radius = rad;
+                    g->radiusSq = rad * rad;
                 }
+                g->r = a->r;
+                g->g = a->g;
+                g->b = a->b;
             }
-        }
+            a = nextA;
+        } while (a != NULL);
+    }
+    b = D_8007BAF4;
+    if (b != NULL) {
+        f = *(f32 *)0x20244C;
+        do {
+            nextB = b->next;
+            if (b->flags & 4) {
+                g = b->glow;
+                if (g == NULL) {
+                    idx = func_80237428();
+                    if (idx == -1) {
+                        return;
+                    }
+                    g = &D_800698A0[idx];
+                    b->glow = g;
+                    g->unk20 = f;
+                    g->unk24 = f;
+                    g->unk28 = f;
+                }
+                g->frame = D_80069738;
+                g->type = 6;
+                g->unk18 = *(f32 *)0x202450;
+                g->x = b->x;
+                g->y = b->y;
+                g->z = b->z;
+                g->radius = b->radius;
+                g->radiusSq = b->radius * b->radius;
+                g->r = b->r;
+                g->g = b->g;
+                g->b = b->b;
+            }
+            b = nextB;
+        } while (b != NULL);
     }
 }

@@ -1,50 +1,48 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
+typedef struct { f32 x, y, z; } V241;
+typedef struct {
+    V241 a;
+    V241 b;
+    f32 r;
+    V241 dir;
+    V241 aMin;
+    V241 aMax;
+    V241 bMin;
+    V241 bMax;
+    f32 f58;
+    u8 p5C[0xC];
+    V241 end;
+    f32 f74;
+    s32 f78;
+    s32 p7C;
+    V241 prev;
+    u8 p8C[0xC];
+    s32 f98;
+} C241;
+typedef struct { u8 p0[0x58]; f32 f58; } A241;
 extern s32 D_8006A5B0;
 
-void func_80241C88(void *arg0, s32 arg1, void *arg2) {
-    f32 __repair_store_0;
-    f32 __repair_store_1;
-    f32 __repair_store_2;
-    f32 __repair_store_3;
-    f32 __repair_store_4;
-    f32 __repair_store_5;
-    f32 temp_ft1;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1f;
-
-    temp_fv1f = (*(f32 *)((char *)(arg2) + 0xC));
-    temp_fv0 = (*(f32 *)((char *)(arg2) + 0x18));
-    temp_ft1 = (*(f32 *)((char *)(arg2) + 0x14));
-    (*(f32 *)((char *)(arg2) + 0x84)) = (f32) (*(f32 *)((char *)(arg2) + 0x10));
-    (*(f32 *)((char *)(arg2) + 0x80)) = temp_fv1f;
-    (*(f32 *)((char *)(arg2) + 0x88)) = temp_ft1;
-    (*(f32 *)((char *)(arg2) + 0x28)) = (f32) ((*(f32 *)((char *)(arg2) + 0)) - temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x2C)) = (f32) ((*(f32 *)((char *)(arg2) + 4)) - temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x30)) = (f32) ((*(f32 *)((char *)(arg2) + 8)) - temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x40)) = (f32) (temp_fv1f - ((*(f32 *)((char *)(arg2) + 0x18))));
-    (*(f32 *)((char *)(arg2) + 0x48)) = (f32) (temp_ft1 - temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x34)) = (f32) ((*(f32 *)((char *)(arg2) + 0)) + temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x44)) = (f32) ((*(f32 *)((char *)(arg2) + 0x10)) - temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x38)) = (f32) ((*(f32 *)((char *)(arg2) + 4)) + temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x3C)) = (f32) ((*(f32 *)((char *)(arg2) + 8)) + temp_fv0);
-    (*(f32 *)((char *)(arg2) + 0x4C)) = (f32) ((*(f32 *)((char *)(arg2) + 0xC)) + temp_fv0);
-    temp_fv0_2 = *(f32 *)0x2027A8;
-    __repair_store_0 = (f32) ((*(f32 *)((char *)(arg2) + 0x10)) + temp_fv0);
-    __repair_store_1 = (f32) ((*(f32 *)((char *)(arg2) + 0x14)) + temp_fv0);
-    __repair_store_2 = (f32) ((*(f32 *)((char *)(arg2) + 0x58)) * temp_fv0_2);
-    __repair_store_3 = (f32) ((*(f32 *)((char *)(arg2) + 0)) + ((*(f32 *)((char *)(arg2) + 0x1C)) * temp_fv0_2));
-    __repair_store_4 = (f32) ((*(f32 *)((char *)(arg2) + 4)) + ((*(f32 *)((char *)(arg2) + 0x20)) * temp_fv0_2));
-    __repair_store_5 = (f32) ((*(f32 *)((char *)(arg2) + 8)) + ((*(f32 *)((char *)(arg2) + 0x24)) * temp_fv0_2));
-    (*(f32 *)((char *)(arg2) + 0x50)) = __repair_store_0;
-    (*(f32 *)((char *)(arg2) + 0x54)) = __repair_store_1;
-    (*(f32 *)((char *)(arg2) + 0x74)) = __repair_store_2;
-    (*(f32 *)((char *)(arg2) + 0x6C)) = __repair_store_4;
-    (*(f32 *)((char *)(arg2) + 0x68)) = __repair_store_3;
-    (*(f32 *)((char *)(arg2) + 0x70)) = __repair_store_5;
+void func_80241C88(A241 *arg0, s32 arg1, C241 *c) {
+    c->prev.x = c->b.x;
+    c->prev.y = c->b.y;
+    c->prev.z = c->b.z;
+    c->aMin.x = c->a.x - c->r;
+    c->aMin.y = c->a.y - c->r;
+    c->aMin.z = c->a.z - c->r;
+    c->bMin.x = c->b.x - c->r;
+    c->bMin.y = c->b.y - c->r;
+    c->bMin.z = c->b.z - c->r;
+    c->aMax.x = c->a.x + c->r;
+    c->aMax.y = c->a.y + c->r;
+    c->aMax.z = c->a.z + c->r;
+    c->bMax.x = c->b.x + c->r;
+    c->bMax.y = c->b.y + c->r;
+    c->bMax.z = c->b.z + c->r;
+    c->end.x = c->a.x + c->dir.x * *(f32 *)0x2027A8;
+    c->end.y = c->a.y + c->dir.y * *(f32 *)0x2027A8;
+    c->end.z = c->a.z + c->dir.z * *(f32 *)0x2027A8;
+    c->f74 = c->f58 * *(f32 *)0x2027A8;
     D_8006A5B0 = 0;
-    (*(s32 *)((char *)(arg2) + 0x78)) = 0;
-    (*(s32 *)((char *)(arg2) + 0x98)) = 0;
-    (*(f32 *)((char *)(arg2) + 0x58)) = (f32) (*(f32 *)((char *)(arg0) + 0x58));
+    c->f98 = 0;
+    c->f58 = arg0->f58;
+    c->f78 = 0;
 }

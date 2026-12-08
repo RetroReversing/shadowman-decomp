@@ -1,203 +1,207 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct MenuItem MenuItem;
+struct MenuItem {
+    s32 text[13];
+    MenuItem *previous;
+    MenuItem *next;
+};
 
-extern unsigned char D_8007E022;
-extern unsigned char D_8007E019;
-extern unsigned short D_8007E02C;
-extern unsigned short D_8007E026;
-extern unsigned char D_8007E018;
-extern unsigned char D_8007E023;
-extern unsigned char D_8007E021;
-extern unsigned char D_8007E020;
-extern unsigned char D_8007E024;
-extern unsigned char D_8007E01D;
-extern int D_8007E014;
-extern unsigned char D_8007E01C;
-extern unsigned char D_8007E01F;
-extern unsigned char D_8007E01E;
-extern unsigned char D_8007DC06;
-s32 func_801186D0();
-s32 func_8022954C();
-u8 func_80229AAC();
-void *func_80229AD8();
-s32 func_802D9400();
-s32 func_802D95CC();
-s32 func_802D980C();
-extern char D_2D6E08[];
-extern char D_2D6E10[];
-extern s32 D_800590C0;
-extern char D_8007DB78[];
+typedef struct {
+    s32 pad[2];
+    MenuItem *selected;
+} MenuList;
+
+typedef struct {
+    u8 pad00[0x28];
+    MenuList *menu;
+    u8 pad2C[0xA];
+    u16 flags;
+} MenuOwner;
+
+typedef struct {
+    u8 rows[0x3E4];
+    s32 mode;
+    u8 active;
+    u8 alternate;
+    u8 pad3EA[2];
+    u8 first;
+    u8 start;
+    u8 tail;
+    u8 skip;
+    u8 selected;
+    u8 option0;
+    u8 option2;
+    u8 option1;
+    u8 cancel;
+    u8 pad3F5;
+    u16 ready;
+    u8 pad3F8[4];
+    u16 timer;
+} MenuState;
+
+extern MenuState D_8007DC30;
 extern u8 D_8007DC29;
-extern char D_8007DC30[];
-extern void *D_8007E074;
+extern u8 D_8007DB78[];
+extern MenuList *D_8007E074;
+extern s32 D_800590C0;
+extern char D_2D6E08[], D_2D6E10[], D_2D6E24[], D_2D6E28[];
 
-void func_802D9924(void *arg0) {
-    s32 temp_v0_2;
-    s32 var_s3;
-    u16 temp_a0_2;
-    u16 var_v0;
-    u8 temp_s2;
-    u8 var_s2;
-    void **var_v0_2;
-    void *temp_a0;
-    void *temp_s0;
-    void *temp_v0;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *var_s0;
-    void *var_s1;
-    void *var_s4;
+void func_802D980C(MenuOwner *);
+void func_802D95CC(MenuOwner *, s32);
+void func_802D9400(MenuOwner *);
+void func_8022954C(MenuOwner *);
+s32 func_80229AAC(MenuList *);
+MenuItem *func_80229AD8(MenuList *, s32);
+s32 func_801186D0(s32, const char *, ...);
 
-    func_802D980C();
-    temp_a0 = M2C_FIELD(arg0, s32 **, 0x28);
-    if (temp_a0 != NULL) {
-        temp_s2 = func_80229AAC(temp_a0);
-        if (D_8007DC29 != 0) {
-            if (D_8007E022 != 0) {
-                temp_v0 = func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), D_8007E022);
-                M2C_FIELD(temp_v0, u16 *, 0x1E) &= 0xFF7F;
-                D_8007E019 = 0U;
-                if (((u16) D_8007E02C < 0x49U) || (D_8007E026 == 0)) {
-                    if (D_8007E018 != 0) {
-                        D_8007E019 = 1U;
-                    } else {
-                        M2C_FIELD(temp_v0, u16 *, 0x1E) |= 0x80;
-                    }
+void func_802D9924(MenuOwner *owner)
+{
+    MenuState *state;
+    MenuState *options;
+    MenuState *loopState;
+    MenuList *list;
+    const char *defaultLabel;
+    s32 one;
+    MenuItem *item;
+    MenuItem *selected;
+    s32 selection;
+    s32 rowIndex, rowNumber;
+    u16 flags;
+    u8 *row;
+    u8 *rowArg;
+
+    func_802D980C(owner);
+    if (owner->menu == NULL) {
+        return;
+    }
+    selection = func_80229AAC(owner->menu);
+    if (D_8007DC29) {
+        options = &D_8007DC30;
+        if (options->option2) {
+            item = func_80229AD8(owner->menu, options->option2);
+            *(u16 *)((u8 *)item + 0x1E) &= 0xFF7F;
+            options->alternate = 0;
+            if (options->timer < 0x49 || !options->ready) {
+                if (options->active) {
+                    options->alternate = (u8)1;
+                } else {
+                    *(u16 *)((u8 *)item + 0x1E) |= 0x80;
                 }
             }
-            if (D_8007E023 != 0) {
-                temp_s0 = func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), D_8007E023);
-                if (D_8007E018 != 0) {
-                    var_v0 = M2C_FIELD(temp_s0, u16 *, 0x1E) & 0xFF7F;
-                } else {
-                    var_v0 = M2C_FIELD(temp_s0, u16 *, 0x1E) | 0x80;
-                }
-                M2C_FIELD(temp_s0, u16 *, 0x1E) = var_v0;
-            }
-            if ((D_800590C0 & 0x9000) && !(M2C_FIELD(arg0, u16 *, 0x36) & 0x80)) {
-                if (temp_s2 == D_8007E021) {
-                    var_v0_2 = &D_8007E074;
-                    if (!(M2C_FIELD(func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), temp_s2), u16 *, 0x1E) & 0x80)) {
-                        D_8007E020 = temp_s2;
-                        func_802D95CC(arg0, 0);
-                        var_v0_2 = (void **)0x80080000;
-                    }
-                } else if (temp_s2 == D_8007E022) {
-                    var_v0_2 = &D_8007E074;
-                    if (!(M2C_FIELD(func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), temp_s2), u16 *, 0x1E) & 0x80)) {
-                        D_8007E020 = temp_s2;
-                        func_802D95CC(arg0, 2);
-                        var_v0_2 = (void **)0x80080000;
-                    }
-                } else if (temp_s2 == D_8007E023) {
-                    var_v0_2 = &D_8007E074;
-                    if (!(M2C_FIELD(func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), temp_s2), u16 *, 0x1E) & 0x80)) {
-                        D_8007E020 = temp_s2;
-                        func_802D95CC(arg0, 1);
-                        var_v0_2 = (void **)0x80080000;
-                    }
-                } else if (temp_s2 != D_8007E024) {
-                    var_v0_2 = &D_8007E074;
-                    if ((s32) temp_s2 >= (s32) D_8007E01D) {
-                        func_802D9400(arg0);
-                        var_v0_2 = (void **)0x80080000;
-                    }
-                } else {
-                    goto block_32;
-                }
-            } else if ((D_800590C0 & 0x4000) && !(M2C_FIELD(arg0, u16 *, 0x36) & 0x80)) {
-                if ((s32) temp_s2 >= (s32) D_8007E01D) {
-                    M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x28), s32 **, 8) = func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), D_8007E020);
-                    D_8007E014 = 3;
-                    goto block_41;
-                }
-block_32:
-                func_8022954C(arg0);
-                var_v0_2 = (void **)0x80080000;
+        }
+        state = &D_8007DC30;
+        if (state->option1) {
+            item = func_80229AD8(owner->menu, state->option1);
+            if (state->active) {
+                flags = *(u16 *)((u8 *)item + 0x1E) & 0xFF7F;
             } else {
-                var_v0_2 = &D_8007E074;
-                if ((s32) temp_s2 >= (s32) D_8007E01D) {
-                    if (D_8007E01C != 0) {
-                        if ((s32) temp_s2 < (D_8007E01D + D_8007E01F)) {
-                            D_8007E01C = (u8) (D_8007E01C - 1);
-                            temp_v1 = M2C_FIELD(arg0, s32 **, 0x28);
-                            M2C_FIELD(temp_v1, s32 **, 8) = (void *) M2C_FIELD(M2C_FIELD(temp_v1, s32 **, 8), s32 **, 0x34);
-                        }
-                    }
-                    var_v0_2 = &D_8007E074;
-                    if ((s32) D_8007E01C < (0x10 - D_8007E01E)) {
-                        if ((D_8007E01D + D_8007E01F) < (s32) temp_s2) {
-                            D_8007E01C = (u8) (D_8007E01C + 1);
-                            temp_v1_2 = M2C_FIELD(arg0, s32 **, 0x28);
-                            M2C_FIELD(temp_v1_2, s32 **, 8) = (void *) M2C_FIELD(M2C_FIELD(temp_v1_2, s32 **, 8), s32 **, 0x38);
-                        }
-block_41:
-                        var_v0_2 = &D_8007E074;
-                    }
-                }
+                flags = *(u16 *)((u8 *)item + 0x1E) | 0x80;
             }
-            var_s0 = func_80229AD8(*var_v0_2, D_8007E01D);
-            var_s2 = D_8007E01C;
-            if (var_s0 != NULL) {
-                temp_v0_2 = var_s2 * 0x3C;
-                var_s1 = temp_v0_2 + D_8007DC30;
-                var_s4 = temp_v0_2 + (D_8007DC30 + 0x20);
-                var_s3 = var_s2 + 1;
-loop_44:
-                if ((s32) var_s2 < 0x10) {
-                    temp_a0_2 = M2C_FIELD(var_s0, u16 *, 0x1E) & 0xFF7F;
-                    M2C_FIELD(var_s0, u16 *, 0x1E) = temp_a0_2;
-                    if (D_8007E014 != 1) {
-                        if (D_8007E014 != 0) {
-                            if ((D_8007E014 == 2) && (D_8007E019 != 0) && (M2C_FIELD(var_s1, u8 *, 0x5B) == 0)) {
-                                M2C_FIELD(var_s0, u16 *, 0x1E) = (u16) (temp_a0_2 | 0x80);
-                            }
-                            goto block_55;
-                        }
-                        if (M2C_FIELD(var_s1, u8 *, 0x5A) != 0) {
-                            M2C_FIELD(var_s0, u16 *, 0x1E) = (u16) (temp_a0_2 | 0x80);
-                            goto block_55;
-                        }
-                        goto block_57;
-                    }
-                    if (M2C_FIELD(var_s1, u8 *, 0x5B) == 0) {
-                        M2C_FIELD(var_s0, u16 *, 0x1E) = (u16) (temp_a0_2 | 0x80);
-                    }
-block_55:
-                    if (M2C_FIELD(var_s1, u8 *, 0x5A) != 0) {
-                        func_801186D0(*(s32 *)(var_s0 + (D_8007DC06 * 4)), D_2D6E08, var_s3, var_s4);
-                    } else {
-block_57:
-                        if (M2C_FIELD(var_s1, s16 *, 0x58) == 1) {
+            *(u16 *)((u8 *)item + 0x1E) = flags;
+        }
 
-                        }
-                        func_801186D0(*(s32 *)(var_s0 + (D_8007DC06 * 4)), D_2D6E10, var_s3, var_s4);
-                    }
-                    var_s0 = M2C_FIELD(var_s0, s32 **, 0x34);
-                    var_s1 += 0x3C;
-                    var_s4 += 0x3C;
-                    var_s3 += 1;
-                    var_s2 += 1;
-                    if (var_s0 == NULL) {
-                        return;
-                    }
-                    goto loop_44;
+        if ((D_800590C0 & 0x9000) && !(owner->flags & 0x80)) {
+            state = &D_8007DC30;
+            if (selection == state->option0) {
+                if (!(*(u16 *)((u8 *)func_80229AD8(owner->menu, selection) + 0x1E) & 0x80)) {
+                    state->selected = selection;
+                    func_802D95CC(owner, 0);
+                }
+            } else if (selection == state->option2) {
+                if (!(*(u16 *)((u8 *)func_80229AD8(owner->menu, selection) + 0x1E) & 0x80)) {
+                    state->selected = selection;
+                    func_802D95CC(owner, 2);
+                }
+            } else if (selection == state->option1) {
+                if (!(*(u16 *)((u8 *)func_80229AD8(owner->menu, selection) + 0x1E) & 0x80)) {
+                    state->selected = selection;
+                    func_802D95CC(owner, 1);
+                }
+            } else if (selection == state->cancel) {
+                goto cancel;
+            } else if (selection >= state->start) {
+                func_802D9400(owner);
+            }
+        } else if ((D_800590C0 & 0x4000) && !(owner->flags & 0x80)) {
+            state = &D_8007DC30;
+            if (selection >= state->start) {
+                selected = func_80229AD8(owner->menu, state->selected);
+                owner->menu->selected = selected;
+                state->mode = 3;
+            } else {
+cancel:
+                func_8022954C(owner);
+            }
+        } else {
+            state = &D_8007DC30;
+            if (selection >= state->start) {
+                if (state->first && selection < state->start + state->skip) {
+                    state->first--;
+                    owner->menu->selected = owner->menu->selected->previous;
+                }
+                state = &D_8007DC30;
+                if (state->first < 16 - state->tail && selection > state->start + state->skip) {
+                    state->first++;
+                    owner->menu->selected = owner->menu->selected->next;
                 }
             }
-        } else if ((s32) temp_s2 >= (s32) D_8007E01D) {
-            M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x28), s32 **, 8) = func_80229AD8(M2C_FIELD(arg0, s32 **, 0x28), D_8007E020);
-            D_8007E014 = 3;
+        }
+
+        list = D_8007E074;
+        loopState = &D_8007DC30;
+        item = func_80229AD8(list, loopState->start);
+        rowIndex = loopState->first;
+        one = 1;
+        if (item != NULL) {
+            defaultLabel = D_2D6E28;
+            row = loopState->rows + rowIndex * 0x3C;
+            rowArg = (loopState->rows + 0x20) + rowIndex * 0x3C;
+            rowNumber = rowIndex + one;
+            do {
+                if (rowIndex >= 16) {
+                    return;
+                }
+                flags = *(u16 *)((u8 *)item + 0x1E) & 0xFF7F;
+                *(u16 *)((u8 *)item + 0x1E) = flags;
+                switch ((u32)(loopState->mode)) {
+                case 2:
+                    if (loopState->alternate && !row[0x5B]) {
+                        *(u16 *)((u8 *)item + 0x1E) = flags | 0x80;
+                    }
+                    break;
+                case 1:
+                    if (!row[0x5B]) {
+                        *(u16 *)((u8 *)item + 0x1E) = flags | 0x80;
+                    }
+                    break;
+                case 0:
+                    if (!row[0x5A]) {
+                        goto unnamed;
+                    }
+                    *(u16 *)((u8 *)item + 0x1E) = flags | 0x80;
+                    break;
+                }
+
+                if (row[0x5A]) {
+                    func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E08, rowNumber, rowArg);
+                } else {
+unnamed:
+                    func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E10, rowNumber, rowArg,
+                                  *(s16 *)(row + 0x58),
+                                  *(s16 *)(row + 0x58) == one ? D_2D6E24 : defaultLabel);
+                }
+                item = item->previous;
+                row += 0x3C;
+                rowArg += 0x3C;
+                rowNumber++;
+                rowIndex++;
+            } while (item != NULL);
+        }
+    } else {
+        state = &D_8007DC30;
+        if (selection >= state->start) {
+            selected = func_80229AD8(owner->menu, state->selected);
+            owner->menu->selected = selected;
+            state->mode = 3;
         }
     }
 }

@@ -1,109 +1,308 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f32 x, y, z;
+} SpawnVector;
 
-extern unsigned char D_8005EA0F;
-extern int D_8005EA0C;
-s32 func_8021DD0C();
-void func_80230D88();
-void func_80239398();
-void * func_8023A1D0();
-char * func_8023C3E0();
-s32 func_80261408();
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_80231380();
-s32 func_8023B094();
-s32 func_8023B104();
-extern char D_200468[];
-extern char D_203A10[];
-extern char D_25B6C0[];
-extern s32 D_8002C1B0;
-extern char D_80075B40[];
-extern char D_8007DB78[];
-extern s32 jtbl_20E290;
+typedef struct {
+    s32 archive;
+    s16 model;
+    s16 resource;
+    s32 effect;
+    u8 pad0C[0xC];
+    u16 flags;
+    u8 pad1A[0x12];
+} SpawnDefinition;
 
-void *func_8026A828(void *arg0, void *arg1, s32 arg2, s16 arg3, s32 arg4) {
-    s32 unset_v0;
-    s32 temp_a0;
-    s32 temp_v0_2;
-    s8 *temp_v0;
-    u16 *temp_s0_3;
-    u16 temp_a1;
-    u16 temp_v0_3;
-    u32 temp_v1;
-    void *temp_a0_2;
-    void *temp_s0;
-    void *temp_s0_2;
-    void *temp_v1_2;
+typedef struct {
+    u16 *ids;
+    u8 pad04[8];
+} SpawnResources;
 
-    temp_v0 = func_8023C3E0();
-    M2C_FIELD(temp_v0, s32 *, 0x84) = 0;
-    M2C_FIELD(temp_v0, f32 *, 0x24) = (f32) M2C_FIELD(arg0, f32 *, 0);
-    M2C_FIELD(temp_v0, f32 *, 0x28) = (f32) M2C_FIELD(arg0, f32 *, 4);
-    M2C_FIELD(temp_v0, f32 *, 0x2C) = (f32) M2C_FIELD(arg0, f32 *, 8);
-    M2C_FIELD(temp_v0, f32 *, 0x18) = (f32) M2C_FIELD(arg1, f32 *, 0);
-    M2C_FIELD(temp_v0, f32 *, 0x1C) = (f32) M2C_FIELD(arg1, f32 *, 4);
-    temp_v1 = arg2 - 2;
-    M2C_FIELD(temp_v0, u8 *, 0x70) = 0xFF;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x68) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x6C) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x72) = 0;
-    M2C_FIELD(temp_v0, f32 *, 0x20) = (f32) M2C_FIELD(arg1, f32 *, 8);
-    if (temp_v1 < 0x1DU) {
-        return *(s32 *)((temp_v1 * 4) + &jtbl_20E290);
+typedef struct {
+    u8 pad00[8];
+    s16 mode;
+    u8 pad0A[0x2A];
+} SpawnMode;
+
+typedef struct {
+    u8 pad00[0x3C];
+    u16 flags;
+} SpawnModel;
+
+typedef struct SpawnObject SpawnObject;
+typedef struct {
+    u8 pad00[8];
+    SpawnObject *owner;
+    SpawnDefinition *definition;
+} SpawnNode;
+
+struct SpawnObject {
+    u8 pad00[0xC];
+    s32 unk0C, unk10, unk14;
+    SpawnVector rotation, position;
+    f32 unk30;
+    u8 pad34[0x30];
+    SpawnModel *model;
+    s32 effect, unk6C;
+    u8 unk70, unk71;
+    s16 unk72;
+    u8 pad74[6];
+    s16 unk7A;
+    u8 pad7C[2];
+    u16 flags;
+    s32 resource, unk84;
+    SpawnNode *node;
+};
+
+typedef union {
+    s32 index;
+    u8 bytes[4];
+} SpawnSelector;
+
+extern SpawnSelector D_8005EA0C;
+extern SpawnResources D_00200468[];
+extern SpawnDefinition D_00203A10[];
+extern SpawnMode D_00209890[];
+extern u32 D_0020E290[];
+extern char D_0025B6C0[];
+extern s32 D_8002C1B0, D_8002C684, D_8002C7C4, D_8002C7D4, D_80074BB0;
+extern u16 D_80075B40[];
+extern u8 D_8007DB78[];
+
+s32 func_8021DD0C(s32, s16);
+void func_80230D88(u16, SpawnModel **);
+void func_80231380(SpawnModel *, void *);
+SpawnNode *func_80239398(s32 *, SpawnObject *, s32, void *, s32);
+void *func_8023A1D0(s32, s32);
+void func_8023B094(SpawnObject *);
+s32 func_8023B104(s32);
+SpawnObject *func_8023C3E0(void);
+s32 **func_80261408(void);
+s32 func_80296738(s32);
+s32 func_802968C0(s32, f32);
+
+typedef struct {
+    u8 pad00[0x2C];
+    u8 active;
+    u8 pad2D[0x1B];
+    u8 unk48, pad49, unk4A;
+} SpawnSlotBytes;
+
+typedef struct {
+    u8 pad00[0x30];
+    s32 mode;
+    u8 pad34[0xC];
+    f32 elapsed;
+} SpawnSlotWords;
+
+typedef struct {
+    u8 pad00[0x6C];
+    f32 vec[4];
+} SpawnSlotVector;
+
+#define SLOT_BYTES ((SpawnSlotBytes *)(D_8007DB78 + slot))
+#define SLOT_WORDS ((SpawnSlotWords *)(D_8007DB78 + slot * 4))
+#define SLOT_VECTOR ((SpawnSlotVector *)(D_8007DB78 + slot * 16))
+
+SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation,
+                        s32 type, s32 tag, s32 slot)
+{
+    SpawnObject *obj;
+    SpawnDefinition *def;
+    s32 resourceIndex = type;
+    s32 resourceId;
+    s32 effect;
+    u16 flags;
+    SpawnModel *model;
+    SpawnNode *node;
+    s32 **nodes;
+    f32 zero;
+    u32 dispatch = 0;
+
+    obj = func_8023C3E0();
+    obj->unk84 = 0;
+    obj->position.x = position->x;
+    obj->position.y = position->y;
+    obj->position.z = position->z;
+    obj->rotation.x = rotation->x;
+    obj->rotation.y = rotation->y;
+    obj->unk70 = 255;
+    obj->unk0C = 0;
+    obj->unk10 = 0;
+    obj->unk14 = 0;
+    obj->effect = 0;
+    obj->unk6C = 0;
+    obj->unk72 = 0;
+    obj->rotation.z = rotation->z;
+
+    /* Resolve the ROM's dispatch labels until the table's case indices are available. */
+    if ((u32)type - 2U < 29U) {
+        dispatch = (D_0020E290[type - 2] - 0x8026A828U) / 4;
     }
-    temp_s0 = (arg2 * 0x2C) + D_203A10;
-    temp_v0_2 = func_8021DD0C(M2C_FIELD(temp_s0, s32 *, 0), M2C_FIELD(temp_s0, s16 *, 6));
-    M2C_FIELD(temp_v0, s32 *, 0x80) = temp_v0_2;
-    D_8002C1B0 = temp_v0_2;
-    M2C_FIELD(temp_v0, s32 **, 0x64) = func_8023A1D0(M2C_FIELD(temp_s0, s32 *, 0), (s32) M2C_FIELD(temp_s0, s16 *, 4));
-    M2C_FIELD((arg4 + D_8007DB78), s8 *, 0x2C) = 0;
-    temp_s0_2 = (arg2 * 0x2C) + D_203A10;
-    temp_a1 = M2C_FIELD(temp_s0_2, u16 *, 0x18);
-    if (!(temp_a1 & 0xC)) {
-        temp_v1_2 = M2C_FIELD(temp_v0, s32 **, 0x64);
-        M2C_FIELD(temp_v1_2, u16 *, 0x3C) &= 0xFFF7;
+    switch (dispatch) {
+    case 0x32:
+        zero = 0.0f;
+        obj->model = (SpawnModel *)func_802968C0(4, zero);
+        resourceIndex = 4;
+        obj->resource = func_80296738(D_8002C684);
+        SLOT_WORDS->elapsed = zero;
+        SLOT_BYTES->active = 1;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = -1;
+        if (D_00209890[D_80074BB0].mode == 1) {
+            SLOT_WORDS->mode = 1;
+        } else {
+            SLOT_WORDS->mode = 0;
+        }
+        break;
+    case 0x57:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 2;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        goto loadDefinition;
+    case 0x6F:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 6;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        goto loadDefinition;
+    case 0x87:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 5;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        SLOT_VECTOR->vec[0] = 0.0f;
+        goto loadDefinition;
+
+    case 0xA2:
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->active = 1;
+        SLOT_BYTES->unk4A = -1;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_WORDS->mode = 3;
+        obj->model = (SpawnModel *)func_802968C0(7, 0.0f);
+        resourceIndex = -1;
+        obj->resource = 0;
+        SLOT_VECTOR->vec[0] = *(f32 *)0x20E304;
+        SLOT_VECTOR->vec[1] = *(f32 *)0x20E308;
+        break;
+    case 0xBE:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 4;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        goto loadDefinition;
+    case 0xD6:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 7;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        SLOT_VECTOR->vec[0] = 0.0f;
+        SLOT_VECTOR->vec[1] = 0.0f;
+        SLOT_VECTOR->vec[2] = 0.0f;
+        SLOT_VECTOR->vec[3] = 0.0f;
+        goto loadDefinition;
+    case 0xF4:
+        resourceIndex = -1;
+        def = &D_00203A10[type];
+        SLOT_WORDS->mode = 8;
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = resourceIndex;
+        SLOT_BYTES->active = 0;
+        SLOT_VECTOR->vec[0] = 0.0f;
+        SLOT_VECTOR->vec[1] = 0.0f;
+        
+    loadDefinition:
+        obj->resource = func_8021DD0C(def->archive, def->resource);
+        D_8002C1B0 = obj->resource;
+        obj->model = func_8023A1D0(def->archive, def->model);
+        break;
+    case 0x119:
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->active = 1;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = -1;
+        SLOT_WORDS->mode = 9;
+        obj->model = (SpawnModel *)func_802968C0(24, 0.0f);
+        resourceIndex = 24;
+        resourceId = D_8002C7C4;
+        goto loadResource;
+    case 0x12E:
+        SLOT_WORDS->elapsed = 0;
+        SLOT_BYTES->active = 1;
+        SLOT_BYTES->unk48 = 0;
+        SLOT_BYTES->unk4A = -1;
+        SLOT_WORDS->mode = 10;
+        obj->model = (SpawnModel *)func_802968C0(25, 0.0f);
+        resourceIndex = 25;
+        resourceId = D_8002C7D4;
+        loadResource:
+        obj->resource = func_80296738(resourceId);
+        break;
+
+    default:
+        def = &D_00203A10[type];
+        resourceIndex = -1;
+        obj->resource = func_8021DD0C(def->archive, def->resource);
+        D_8002C1B0 = obj->resource;
+        obj->model = func_8023A1D0(def->archive, def->model);
+        SLOT_BYTES->active = 0;
+        break;
     }
-    temp_a0 = M2C_FIELD(temp_s0_2, s32 *, 8);
-    M2C_FIELD(temp_v0, s16 *, 0x7E) = (s16) (temp_a1 & 0xFFFE);
-    M2C_FIELD(temp_v0, s16 *, 0x7A) = arg3;
-    M2C_FIELD(temp_v0, f32 *, 0x30) = *(f32 *)(f32 *)0x20E30C;
-    M2C_FIELD(temp_v0, u8 *, 0x71) = (u8) D_8005EA0F;
-    if (temp_a0 != 0) {
-        M2C_FIELD(temp_v0, s32 *, 0x68) = func_8023B104(temp_a0, temp_a1);
+
+    {
+        SpawnDefinition *definitions = D_00203A10;
+        SpawnSelector *selector = &D_8005EA0C;
+        u8 selectorByte;
+        f32 setting;
+        def = &definitions[type];
+        flags = def->flags;
+        if ((flags & 0xC) == 0) {
+            obj->model->flags &= ~8;
+        }
+        setting = *(f32 *)0x20E30C;
+        selectorByte = selector->bytes[3];
+        effect = def->effect;
+        obj->flags = flags & ~1;
+        obj->unk7A = tag;
+        obj->unk30 = setting;
+        obj->unk71 = selectorByte;
     }
-    temp_a0_2 = M2C_FIELD(temp_v0, s32 **, 0x64);
-    func_80231380(temp_a0_2, temp_a0_2 + 0xC);
-    M2C_FIELD(temp_v0, u8 *, 0x71) = (u8) D_8005EA0F;
-    func_8023B094(temp_v0);
-    func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), (s32) temp_v0, arg2, (s32) &D_25B6C0, 2);
-    M2C_FIELD(temp_v0, s32 **, 0x88) = (void *) unset_v0;
-    M2C_FIELD(unset_v0, s32 **, 0xC) = temp_s0_2;
-    if (-1 != -1) {
-        temp_s0_3 = (arg4 * 2) + D_80075B40;
-        temp_v0_3 = *(u16 *)*((-1 * 0xC) + D_200468);
-        *temp_s0_3 = temp_v0_3;
-        func_80230D88(temp_v0_3 & 0xFFFF);
-        func_80230D88((s16) *temp_s0_3);
+    if (effect != 0) {
+        obj->effect = func_8023B104(effect);
+    }
+    model = obj->model;
+    func_80231380(model, (u8 *)model + 0xC);
+    obj->unk71 = D_8005EA0C.bytes[3];
+    func_8023B094(obj);
+    nodes = func_80261408();
+    node = func_80239398(nodes[D_8005EA0C.index], obj, type, D_0025B6C0, 2);
+    obj->node = node;
+    node->definition = def;
+    if (resourceIndex != -1) {
+        u16 *slotId = &D_80075B40[slot];
+        u16 id = *D_00200468[resourceIndex].ids;
+        *slotId = id;
+        func_80230D88(id, &obj->model);
+        func_80230D88(*slotId, &obj->node->owner->model);
     } else {
-        *(s32 *)((arg4 * 2) + D_80075B40) = 0xFFFF;
+        D_80075B40[slot] = 0xFFFF;
     }
-    return M2C_FIELD(temp_v0, s32 **, 0x88);
+    return obj->node;
 }

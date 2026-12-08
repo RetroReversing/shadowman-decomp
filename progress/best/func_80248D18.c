@@ -1,291 +1,265 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f32 x, y, z;
+} Vec48D18;
 
-extern int D_80073330;
-extern int D_80073334;
-extern int D_80073338;
-s32 func_80109318();
-s32 func_80109A78();
-s32 func_80231198(s32, f32, void *);            /* extern */
-s32 func_80231380();
-s32 func_8023B094();
-s32 func_8023DF7C();
-s32 func_80247600();
-s32 func_80248C84();
-s32 func_8026E2F4();
-s32 func_8026E698();
-s32 func_8026E82C();
-s32 func_802D1C9C();
-s32 func_802D2B40();
+typedef struct {
+    s32 mode;
+    u8 pad04[4];
+    void *track;
+    f32 time;
+    Vec48D18 position, previous;
+} TrackPlayer48D18;
+
+typedef struct {
+    u8 pad00[4];
+    f32 y;
+    u8 pad08[0x20];
+    f32 height;
+    u8 pad2C[0x38];
+    u8 *matrix;
+    u8 pad68[4];
+    TrackPlayer48D18 *player;
+    u8 pad70;
+    s8 listIndex;
+    u8 pad72[8];
+    s16 trigger, enabled;
+} Actor48D18;
+
+typedef struct Entry48D18 {
+    struct Entry48D18 *next;
+    u8 pad04[4];
+    Actor48D18 *actor;
+    u8 pad0C[8];
+    s16 id;
+    u8 pad16[2];
+    s32 type;
+} Entry48D18;
+
+typedef struct {
+    s32 mode, active, selection;
+    Actor48D18 *actors[2];
+    Actor48D18 *owner;
+} State48D18;
+
+typedef struct {
+    u8 pad00[8];
+    Actor48D18 *actor;
+} Object48D18;
+
+extern State48D18 D_80073330;
+extern State48D18 *D_80073324;
+extern Entry48D18 ***D_80030C58;
+extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
-extern u8 D_8002DC50;
-extern s32 D_8003001C;
-extern s32 D_80030030;
-extern s32 D_80030C58;
+extern void *D_8003001C, *D_80030030;
 extern s32 D_80072C20;
-extern s32 *D_80073324;
-extern char D_80075518[];
-extern char D_80075568[];
-extern char D_8007558C[];
-extern u8 D_8007DB98;
+extern u8 D_80075518[], D_80075568[], D_8007558C[];
 
-void func_80248D18(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    s32 *temp_s0;
-    s32 *temp_s0_2;
-    s32 *var_a1;
-    s32 *var_a1_2;
-    s32 *var_s0;
-    s32 *var_s0_2;
-    s32 var_a1_3;
-    s32 var_a3;
-    s16 temp_s2;
-    s16 temp_v1;
-    s32 *temp_v1_2;
-    s32 *temp_v1_5;
-    s32 *temp_v1_6;
-    s32 temp_a0;
-    s32 var_a2;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    void *temp_s1;
-    void *temp_s4;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *var_a0;
-    void *var_a0_2;
-    void *var_a1_4;
+s32 func_80109318(s16, s32, s32);
+void func_80109A78(s32);
+void func_80231198(void *, f32, Vec48D18 *);
+void func_80231380(void *, void *);
+void func_8023B094(Actor48D18 *);
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void func_80247600(Object48D18 *);
+void func_80248C84(void);
+s32 func_8026E2F4(s32);
+s32 func_8026E698(void *, Actor48D18 **, s32, s32);
+void func_8026E82C(void *, s32);
+void func_802D1C9C(u8);
+void func_802D2B40(s32);
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a3 = arg3;
-    temp_s4 = M2C_FIELD(var_a0, s32 **, 8);
-    temp_s1 = M2C_FIELD(temp_s4, s32 **, 0x6C);
+#define ACTOR_POS(actor) ((u8 *)(actor) + 0x24)
+
+static inline f32 endTime48D18(void) {
+    u8 *root = *(u8 **)0x2080BC;
+    u8 *data = *(u8 **)(root + 0x24);
+    u8 *track = *(u8 **)(data + 0x10);
+    return (f32)(*(u16 *)(track + 8) - 10);
+}
+
+static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player,
+                                  s32 selection, void *track, Object48D18 *object) {
+    state->selection = selection;
+    D_80073330.mode = 2;
+    player->time = 0.0f;
+    player->mode = 2;
+    player->track = track;
+    func_80231198(track, player->time, &player->position);
+    player->previous = player->position;
+    func_80247600(object);
+}
+
+void func_80248D18(Object48D18 *object) {
+    State48D18 *state = &D_80073330;
+    Actor48D18 *actor = object->actor;
+    TrackPlayer48D18 *player = actor->player;
+    s32 i;
+    s16 trigger;
+    s32 handle;
+    s32 selection;
+    u8 *position;
+    Actor48D18 *other;
+    Entry48D18 *entry;
+    Actor48D18 **out;
+
+    s32 mode;
+
     if (D_8007DB98 != 0) {
-        temp_v1 = M2C_FIELD(temp_s4, s16 *, 0x7A);
-        if (temp_v1 == 1) {
-            if (&D_80073330 != NULL) {
-                D_80073330 = (s32) temp_v1;
-                D_80073334 = (s32) D_80073338;
+        trigger = actor->trigger;
+        if (trigger == 1) {
+            if (state != NULL) {
+                D_80073330.mode = trigger;
+                state->active = state->selection;
             }
-            M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-            if (D_8002DC50 != 0) {
-                goto block_61;
-            }
-            goto block_62;
+            actor->trigger = 0;
+            goto finish;
         }
-    } else if (D_80073330 != 1) {
-        if (D_80073330 != 0) {
-            var_s2 = 0;
-            if (D_80073330 != 2) {
-                return;
-            }
-            var_s0 = &D_80073330;
-            do {
-                temp_v1_2 = M2C_FIELD(M2C_FIELD(var_s0, s32 **, 0xC), s32 **, 0x6C);
-                if ((u32) (*temp_v1_2 - 1) < 2U) {
-                    *temp_v1_2 = 3;
-                    func_80109318(0x15D, M2C_FIELD(var_s0, s32 **, 0xC) + 0x24, 0);
-                    func_8023DF7C(D_80075568, D_80075518, 0, 0xA, 0x28, 2);
-                }
-                var_s2 += 1;
-                var_s0 += 4;
-            } while (var_s2 < 2);
-            if ((f32) (M2C_FIELD(M2C_FIELD(M2C_FIELD(*(void **)0x2080BC, s32 **, 0x24), s32 **, 0x10), u16 *, 8) - 0xA) <= M2C_FIELD(temp_s1, f32 *, 0xC)) {
-                var_a0 = (void *) D_8002DC50;
-                D_80073330 = 1;
-                D_80073334 = (s32) D_80073338;
-                M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                if (var_a0 != NULL) {
-block_61:
-                    func_802D1C9C((u8) var_a0);
-                    D_8002DC50 = 0;
-                }
-block_62:
-                func_80109318(0x163, temp_s4 + 0x24, 0);
-                func_80109A78(D_80072C20);
-            }
-        } else {
-            var_a0_2 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s4, s8 *, 0x71) * 4) + D_80030C58);
-            var_a2 = 0;
-            if (var_a0_2 != NULL) {
-                var_a3 = 1;
-                var_a1 = &D_80073330;
-                var_v0 = 0 < 2;
-loop_12:
-                if (var_v0 != 0) {
-                    if (M2C_FIELD(var_a0_2, s32 *, 0x18) == 2) {
-                        temp_v1_3 = M2C_FIELD(var_a0_2, s32 **, 8);
-                        if ((M2C_FIELD(var_a0_2, s16 *, 0x14) == 0x1B2) && (M2C_FIELD(temp_v1_3, s16 *, 0x7C) == 1)) {
-                            M2C_FIELD(var_a1, s32 **, 0xC) = temp_v1_3;
-                            var_a1 += 4;
-                            var_a2 += 1;
-                        }
-                    }
-                    var_a0_2 = M2C_FIELD(var_a0_2, s32 **, 0);
-                    var_v0 = var_a2 < 2;
-                    if (var_a0_2 != NULL) {
-                        goto loop_12;
-                    }
-                }
-            }
-            temp_v1_4 = *(s32 *)(s32 * *)(D_80073330 + 0xC);
-            if (M2C_FIELD(*(s32 *)(s32 * *)(D_80073330 + 0x10), f32 *, 0x28) < M2C_FIELD(temp_v1_4, f32 *, 0x28)) {
-                *(s32 *)(s32 * *)(D_80073330 + 0xC) = (void *) *(s32 * *)(D_80073330 + 0x10);
-                *(s32 *)(s32 * *)(D_80073330 + 0x10) = temp_v1_4;
-            }
-            if ((u32) (func_8026E698(*(s32 *)(s32 * *)(D_80073330 + 0xC) + 0x24, var_a1, var_a2, var_a3) + 1) < 2U) {
-                D_80073338 = 0;
-                D_80073334 = 0;
-                D_80073330 = 1;
-                func_8026E82C(*(s32 *)(s32 * *)(D_80073330 + 0xC) + 0x24, 0);
-                *(s32 *)(s32 * *)(D_80073330 + 0x14) = temp_s4;
-            } else {
-                M2C_FIELD(temp_s1, f32 *, 0xC) = (f32) (M2C_FIELD(M2C_FIELD(M2C_FIELD(*(s32 *)0x2080BC, s32 **, 0x24), s32 **, 0x10), u16 *, 8) - 0xA);
-                D_80073338 = 1;
-                D_80073334 = 1;
-                D_80073330 = 1;
-                *(s32 *)(s32 * *)(D_80073330 + 0x14) = temp_s4;
-                func_80231198(M2C_FIELD(temp_s1, s32 *, 8), M2C_FIELD(temp_s1, f32 *, 0xC), temp_s1 + 0x10);
-                M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) M2C_FIELD(temp_s1, s32 *, 0x10);
-                M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(temp_s1, f32 *, 0x14);
-                M2C_FIELD(temp_s1, s32 *, 0x24) = (s32) M2C_FIELD(temp_s1, s32 *, 0x18);
-                M2C_FIELD(temp_s4, f32 *, 0x28) += M2C_FIELD(temp_s1, f32 *, 0x14);
-                M2C_FIELD(temp_s4, f32 *, 4) += M2C_FIELD(temp_s1, f32 *, 0x14);
-                func_8023B094(temp_s4);
-                temp_a0 = M2C_FIELD(temp_s4, s32 *, 0x64);
-                func_80231380(temp_a0, temp_a0 + 0xC);
-            }
-            D_80073324 = &D_80073330;
-        }
-    } else {
-        temp_s2 = M2C_FIELD(temp_s4, s16 *, 0x7A);
-        if (temp_s2 == D_80073330) {
-            if (func_8026E2F4(0xA7) == 0) {
-                if ((u32) (D_8002D4B0 - 1) < 2U) {
-                    func_80109318(0x156, D_8007558C, 0);
-                }
-                func_80248C84();
-                M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                return;
-            }
-            if (D_8002D4B0 != 2) {
-                if ((u32) D_8002D4B0 >= 3U) {
-                    if (D_8002D4B0 != 3) {
-                        if (D_8002D4B0 != 4) {
-                            M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                            return;
-                        }
-                        D_80073338 = 0;
-                        D_80073330 = 2;
-                        M2C_FIELD(temp_s1, f32 *, 0xC) = 0.0f;
-                        M2C_FIELD(temp_s1, s32 *, 0) = 2;
-                        M2C_FIELD(temp_s1, s32 *, 8) = (s32) D_80030030;
-                        func_80231198(D_80030030, M2C_FIELD(temp_s1, f32 *, 0xC), temp_s1 + 0x10);
-                        M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) M2C_FIELD(temp_s1, s32 *, 0x10);
-                        M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(temp_s1, f32 *, 0x14);
-                        M2C_FIELD(temp_s1, s32 *, 0x24) = (s32) M2C_FIELD(temp_s1, s32 *, 0x18);
-                        func_80247600(var_a0);
-                        func_802D2B40(6);
-                        var_s0_2 = temp_s4 + 0x24;
-                        var_a1_2 = var_s0_2;
-                        D_8002DC50 = (u8) temp_s2;
-                        goto block_53;
-                    }
-                    D_80073338 = (s32) temp_s2;
-                    D_80073330 = 2;
-                    M2C_FIELD(temp_s1, f32 *, 0xC) = 0.0f;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 2;
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) D_8003001C;
-                    func_80231198(D_8003001C, M2C_FIELD(temp_s1, f32 *, 0xC), temp_s1 + 0x10);
-                    M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) M2C_FIELD(temp_s1, s32 *, 0x10);
-                    M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(temp_s1, f32 *, 0x14);
-                    M2C_FIELD(temp_s1, s32 *, 0x24) = (s32) M2C_FIELD(temp_s1, s32 *, 0x18);
-                    func_80247600(var_a0);
-                    func_802D2B40(5);
-                    temp_s0 = temp_s4 + 0x24;
-                    D_8002DC50 = (u8) temp_s2;
-                    func_80109318(0x162, temp_s0, 0);
-                    var_v0_2 = func_80109318(0x160, temp_s0, 1);
-                    var_a1_3 = 1;
-                    goto block_54;
-                }
-                if (D_8002D4B0 != temp_s2) {
-                    M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                    return;
-                }
-                func_80109318(0x156, D_8007558C, 0);
-                if (D_80073334 == temp_s2) {
-                    D_80073338 = 0;
-                    D_80073330 = 2;
-                    M2C_FIELD(temp_s1, f32 *, 0xC) = 0.0f;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 2;
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) D_80030030;
-                    func_80231198(D_80030030, M2C_FIELD(temp_s1, f32 *, 0xC), temp_s1 + 0x10);
-                    M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) M2C_FIELD(temp_s1, s32 *, 0x10);
-                    M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(temp_s1, f32 *, 0x14);
-                    M2C_FIELD(temp_s1, s32 *, 0x24) = (s32) M2C_FIELD(temp_s1, s32 *, 0x18);
-                    func_80247600(var_a0);
-                    var_s0_2 = temp_s4 + 0x24;
-                    var_a1_2 = var_s0_2;
-block_53:
-                    func_80109318(0x162, var_a1_2, 0);
-                    var_v0_2 = func_80109318(0x160, var_s0_2, 1);
-                    var_a1_3 = 0;
-                    goto block_54;
-                }
-                temp_v1_5 = M2C_FIELD(*(s32 *)(s32 * *)(D_80073330 + 0xC), s32 **, 0x6C);
-                if (*temp_v1_5 != 0) {
-                    M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                    return;
-                }
-                *temp_v1_5 = (s32) temp_s2;
-                var_a1_4 = *(s32 *)(s32 * *)(D_80073330 + 0xC);
-                goto block_50;
-            }
-            func_80109318(0x156, D_8007558C, 0);
-            if (D_80073334 == 0) {
-                D_80073338 = (s32) temp_s2;
-                D_80073330 = 2;
-                M2C_FIELD(temp_s1, f32 *, 0xC) = 0.0f;
-                M2C_FIELD(temp_s1, s32 *, 0) = 2;
-                M2C_FIELD(temp_s1, s32 *, 8) = (s32) D_8003001C;
-                func_80231198(D_8003001C, M2C_FIELD(temp_s1, f32 *, 0xC), temp_s1 + 0x10);
-                M2C_FIELD(temp_s1, s32 *, 0x1C) = (s32) M2C_FIELD(temp_s1, s32 *, 0x10);
-                M2C_FIELD(temp_s1, f32 *, 0x20) = (f32) M2C_FIELD(temp_s1, f32 *, 0x14);
-                M2C_FIELD(temp_s1, s32 *, 0x24) = (s32) M2C_FIELD(temp_s1, s32 *, 0x18);
-                func_80247600(var_a0);
-                temp_s0_2 = temp_s4 + 0x24;
-                func_80109318(0x162, temp_s0_2, 0);
-                var_v0_2 = func_80109318(0x160, temp_s0_2, 1);
-                var_a1_3 = 1;
-block_54:
-                D_80072C20 = var_v0_2;
-                func_8026E82C(*(s32 *)(s32 * *)(D_80073330 + 0xC) + 0x24, var_a1_3);
-                M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                return;
-            }
-            temp_v1_6 = M2C_FIELD(*(s32 *)(s32 * *)(D_80073330 + 0x10), s32 **, 0x6C);
-            if (*temp_v1_6 != 0) {
-                M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-                return;
-            }
-            *temp_v1_6 = (s32) temp_s2;
-            var_a1_4 = *(s32 *)(s32 * *)(D_80073330 + 0x10);
-block_50:
-            func_80109318(0x15E, var_a1_4 + 0x24, 0);
-            M2C_FIELD(temp_s4, s16 *, 0x7A) = 0;
-        }
+        return;
     }
+
+    mode = D_80073330.mode;
+    if (mode == 1) goto modeOne;
+    if (mode == 0) goto modeZero;
+    i = 0;
+    if (mode == 2) goto modeTwo;
+    return;
+modeZero:
+        entry = *D_80030C58[actor->listIndex];
+        i = 0;
+        out = state->actors;
+        while (entry != NULL) {
+            if (i >= 2) {
+                break;
+            }
+            if (entry->type == 2) {
+                other = entry->actor;
+                if (entry->id == 0x1B2 && other->enabled == 1) {
+                    *out++ = other;
+                    i++;
+                }
+            }
+            entry = entry->next;
+        }
+        other = state->actors[0];
+        if (state->actors[1]->height < other->height) {
+            state->actors[0] = state->actors[1];
+            state->actors[1] = other;
+        }
+        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]), out, i, 1) + 1) < 2U) {
+            state->selection = 0;
+            state->active = 0;
+            state->mode = 1;
+            func_8026E82C(ACTOR_POS(state->actors[0]), 0);
+            state->owner = actor;
+        } else {
+            player->time = endTime48D18();
+            state->selection = 1;
+            state->active = 1;
+            state->mode = 1;
+            state->owner = actor;
+            func_80231198(player->track, player->time, &player->position);
+            player->previous = player->position;
+            actor->height += player->position.y;
+            actor->y += player->position.y;
+            func_8023B094(actor);
+            func_80231380(actor->matrix, actor->matrix + 0xC);
+        }
+        D_80073324 = state;
+        return;
+
+modeOne:
+        trigger = actor->trigger;
+        if (trigger != D_80073330.mode) {
+            return;
+        }
+        if (func_8026E2F4(0xA7) == 0) {
+            if (D_8002D4B0 - 1 < 2U) {
+                func_80109318(0x156, (s32)D_8007558C, 0);
+            }
+            func_80248C84();
+            actor->trigger = 0;
+            return;
+        }
+        switch (D_8002D4B0) {
+        case 1:
+            func_80109318(0x156, (s32)D_8007558C, 0);
+            if (state->active == trigger) {
+                startTrack48D18(state, player, 0, D_80030030, object);
+                position = ACTOR_POS(actor);
+                goto playSecond;
+            }
+            if (state->actors[0]->player->mode == 0) {
+                state->actors[0]->player->mode = trigger;
+                func_80109318(0x15E, (s32)ACTOR_POS(state->actors[0]), 0);
+            }
+            break;
+
+        case 2:
+            func_80109318(0x156, (s32)D_8007558C, 0);
+            if (state->active == 0) {
+                startTrack48D18(state, player, trigger, D_8003001C, object);
+                position = ACTOR_POS(actor);
+                func_80109318(0x162, (s32)position, 0);
+                handle = func_80109318(0x160, (s32)position, 1);
+                selection = 1;
+                goto storeHandle;
+            }
+            if (state->actors[1]->player->mode == 0) {
+                state->actors[1]->player->mode = trigger;
+                func_80109318(0x15E, (s32)ACTOR_POS(state->actors[1]), 0);
+            }
+            break;
+
+        case 3:
+            startTrack48D18(state, player, trigger, D_8003001C, object);
+            func_802D2B40(5);
+            position = ACTOR_POS(actor);
+            D_8002DC50 = trigger;
+            func_80109318(0x162, (s32)position, 0);
+            handle = func_80109318(0x160, (s32)position, 1);
+            selection = 1;
+            goto storeHandle;
+
+        case 4:
+            startTrack48D18(state, player, 0, D_80030030, object);
+            func_802D2B40(6);
+            position = ACTOR_POS(actor);
+            D_8002DC50 = trigger;
+playSecond:
+            func_80109318(0x162, (s32)position, 0);
+            handle = func_80109318(0x160, (s32)position, 1);
+            selection = 0;
+storeHandle:
+            D_80072C20 = handle;
+            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            break;
+        }
+        actor->trigger = 0;
+        return;
+
+modeTwo:
+        out = state->actors;
+        do {
+            other = *out;
+            if ((u32)(other->player->mode - 1) < 2U) {
+                other->player->mode = 3;
+                func_80109318(0x15D, (s32)ACTOR_POS(*out), 0);
+                func_8023DF7C(D_80075568, D_80075518, 0, 10, 40, 2);
+            }
+            i++;
+            out++;
+        } while (i < 2);
+        if (endTime48D18() <= player->time) {
+            state->mode = 1;
+            state->active = state->selection;
+            actor->trigger = 0;
+finish:
+            if (D_8002DC50 != 0) {
+                func_802D1C9C(D_8002DC50);
+                D_8002DC50 = 0;
+            }
+            func_80109318(0x163, (s32)ACTOR_POS(actor), 0);
+            func_80109A78(D_80072C20);
+        }
 }

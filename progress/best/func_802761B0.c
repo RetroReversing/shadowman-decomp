@@ -1,107 +1,81 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec761;
+typedef struct { s32 unk0; Vec761 pos; u8 pad10[0x24]; } Rec761;
+typedef struct { f32 key; s16 val; } Item761;
+typedef struct { char pad[0x78]; s32 unk78; } State761;
+extern Rec761 *D_80036944;
+extern State761 D_8006A510;
+s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
+void func_80270238(u32, Item761 *);
+s32 func_8029224C(void);
 
-M2C_UNK func_80240418(void *, f32 *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80270238(s32, M2C_UNK *);              /* extern */
-s16 func_8029224C();                                /* extern */
-extern s32 D_80036944;
-extern M2C_UNK D_8006A510;
-
-s16 func_802761B0(void *arg0, f32 arg1) {
-    M2C_UNK sp10;
-    M2C_UNK sp18;
-    M2C_UNK sp268;
-    f32 sp270;
-    f32 sp274;
-    f32 sp278;
-    M2C_UNK *temp_s4;
-    M2C_UNK *var_s0;
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1f;
-    s16 temp_v0;
-    s16 var_a0;
-    s16 var_v0;
-    s32 temp_a0;
-    s32 var_s0_2;
-    u32 var_s1;
-    u32 var_v0_2;
-    void *temp_v1;
-    void *var_v1;
+s32 func_802761B0(Vec761 *arg0, f32 arg1) {
+    Item761 items[76];
+    Vec761 target;
+    Item761 *p;
+    Item761 *first;
+    Item761 *last;
+    Rec761 *rec;
+    s32 n;
+    s32 i;
+    u16 count;
+    f32 dx, dy, dz, dist;
 
     if (D_80036944 != 0) {
-        var_s0 = &sp18;
-        temp_v0 = func_8029224C();
-        var_a0 = temp_v0;
-        temp_s4 = var_s0;
-        if (temp_v0 != 0) {
-            var_v1 = D_80036944 + ((temp_v0 * 0x34) - 0x34) + 0xC;
-loop_3:
-            temp_fv1f = (M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(var_v1, f32 *, -4)) + *(f32 *)0x214294;
-            var_a0 -= 1;
-            if ((*(f32 *)0x214298 < temp_fv1f) && (temp_fv1f < *(f32 *)0x21429C) && (temp_fv1 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(var_v1, f32 *, -8), temp_fv0 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(var_v1, f32 *, 0), temp_fv1_2 = (temp_fv1 * temp_fv1) + (temp_fv1f * temp_fv1f) + (temp_fv0 * temp_fv0), (temp_fv1_2 < (arg1 * arg1)))) {
-                var_v0_2 = var_s0 - temp_s4;
-                if ((u32) &sp268 >= (u32) var_s0) {
-                    M2C_FIELD(var_s0, f32 *, 0) = temp_fv1_2;
-                    M2C_FIELD(var_s0, s16 *, 4) = var_a0;
-                    var_s0 += 2;
-                    goto block_8;
+        arg1 *= arg1;
+        p = &items[1];
+        n = func_8029224C();
+        i = n;
+        rec = &D_80036944[n - 1];
+        first = p;
+        last = &items[75];
+        if (i != 0) {
+            f32 k1 = *(f32 *)0x214294;
+            f32 k2 = *(f32 *)0x214298;
+            f32 k3 = *(f32 *)0x21429C;
+            do {
+                f32 temp;
+                i--;
+                dy = arg0->y;
+                dy -= (rec->pos.y);
+                dy += k1;
+                if (dy > k2 && dy < k3) {
+                    do { dy *= dy;
+                    dx = arg0->x - rec->pos.x;
+                    dx *= dx;
+                    dz = arg0->z - rec->pos.z;
+                    dz *= dz; } while (0);
+                    dist = dx + dy + dz;
+                    if (dist < arg1) {
+                        if (p > last) break;
+                        p->key = dist;
+                        p->val = i;
+                        p++;
+                    }
                 }
-            } else {
-block_8:
-                var_v1 -= 0x34;
-                if (var_a0 == 0) {
-                    goto block_9;
-                }
-                goto loop_3;
-            }
-        } else {
-block_9:
-            var_v0_2 = var_s0 - temp_s4;
+                rec--;
+            } while (i != 0);
         }
-        var_s1 = var_v0_2 >> 3;
-        temp_a0 = var_s1 & 0xFFFF;
-        if (temp_a0 != 0) {
-            func_80270238(temp_a0 - 1, &sp10);
-            temp_fs0 = *(f32 *)0x2142A0;
-            var_s0_2 = (s32) temp_s4 | 4;
-loop_12:
-            temp_v1 = D_80036944 + (*(s32 *)var_s0_2 * 0x34);
-            sp270 = M2C_FIELD(temp_v1, f32 *, 4);
-            sp274 = M2C_FIELD(temp_v1, f32 *, 8) + temp_fs0;
-            sp278 = M2C_FIELD(temp_v1, f32 *, 0xC);
-            func_80240418(arg0, &sp270, 0x41200000, 3);
-            var_s1 -= 1;
-            if (M2C_FIELD(&D_8006A510, s32 *, 0x78) == 0) {
-                var_v0 = *(s16 *)var_s0_2;
-                if (temp_v0 < var_v0) {
-                    return -1;
-                }
-                /* Duplicate return node #17. Try simplifying control flow for better match */
-                return var_v0;
+        count = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
+        if (count != 0) {
+            func_80270238(count - 1, items);
+            {
+                f32 k4 = *(f32 *)0x2142A0;
+                p = first;
+                do {
+                    rec = &D_80036944[p->val];
+                    target.x = rec->pos.x;
+                    target.y = rec->pos.y + k4;
+                    target.z = rec->pos.z;
+                    func_80240418(arg0, &target, 10.0f, 3);
+                    count--;
+                    if (D_8006A510.unk78 == 0) {
+                        if (p->val > n) return -1;
+                        return p->val;
+                    }
+                    p++;
+                } while (count != 0);
             }
-            var_s0_2 += 8;
-            if (!(var_s1 & 0xFFFF)) {
-                goto block_16;
-            }
-            goto loop_12;
         }
-        goto block_16;
     }
-block_16:
-    var_v0 = -1;
-    return var_v0;
+    return -1;
 }

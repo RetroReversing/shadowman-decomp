@@ -1,110 +1,111 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad0[6];
+    u16 num;
+    u16 verts;
+    u8 padA[2];
+    u8 mtx[0x30];
+} Child8023E2AC;
+typedef struct {
+    u8 pad0[4];
+    u16 num;
+    u16 childCount;
+    u16 verts;
+    u16 childStart;
+} Part8023E2AC;
+typedef struct {
+    u16 count;
+    u8 pad2[6];
+    Part8023E2AC *parts;
+    Child8023E2AC *children;
+} Info8023E2AC;
+typedef struct {
+    u8 pad0[0x3C];
+    u16 flags;
+} Model8023E2AC;
+typedef struct {
+    u8 pad0[0x64];
+    Model8023E2AC *model;
+    u8 pad68[0x10];
+    u16 flags;
+    u8 pad7A[6];
+    s32 visible;
+} Obj8023E2AC;
+typedef struct {
+    u8 pad0[0x40];
+    u8 *matrices;
+    u8 pad44[4];
+    Info8023E2AC *info;
+    s32 extra;
+} Inst8023E2AC;
+typedef struct {
+    u8 pad0[0x3C];
+    f32 mtx[12];
+} View8023E2AC;
 
-M2C_UNK func_80224240(void *, s32);                 /* extern */
-M2C_UNK func_802383C0(void *);                      /* extern */
-M2C_UNK func_802397D0(void *);                      /* extern */
-M2C_UNK func_8023981C(void *);                      /* extern */
-M2C_UNK func_802398C8(void *, s32, M2C_UNK *);      /* extern */
-s32 func_8023E4F8(u16, M2C_UNK *, u16, s16 *);      /* extern */
-M2C_UNK func_8023EB4C(void *, void *);              /* extern */
-M2C_UNK func_802BD278();                            /* extern */
 extern s32 D_8002C1B0;
-extern void *D_8005EA2C;
-extern void *D_80061A10;
-extern M2C_UNK D_80075568;
+extern View8023E2AC *D_8005EA2C;
+extern Model8023E2AC *D_80061A10;
+extern u8 D_80075568[];
 
-void func_8023E2AC(void *arg0, void *arg1) {
-    M2C_UNK sp10;
-    s16 sp40;
-    s32 temp_a1;
-    s32 temp_v1;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_s4;
-    s32 var_s5;
-    s32 var_s5_2;
-    s32 var_s6;
-    u16 temp_a0;
-    u16 temp_a2;
-    u16 var_s4_2;
-    void *temp_s7;
-    void *var_s0;
-    void *var_s3;
-    void *var_v1;
+void func_80224240(void *, s32);
+void func_802383C0(u8 *);
+void func_802397D0(f32 *);
+void func_8023981C(f32 *);
+void func_802398C8(f32 *, void *, void *);
+s32 func_8023E4F8(u16, void *, u16, s16 *);
+void func_8023EB4C(void *, void *);
+void func_802BD278(void);
 
-    D_80061A10 = M2C_FIELD(arg0, void **, 0x64);
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x80);
-    temp_s7 = M2C_FIELD(arg1, void **, 0x48);
-    D_8002C1B0 = temp_v1;
-    if (temp_v1 != 0) {
-        var_s5 = 0;
-        func_802397D0(D_8005EA2C + 0x3C);
-        var_v1 = D_8005EA2C;
-        do {
-            var_s5 += 1;
-            M2C_FIELD(var_v1, f32 *, 0x3C) = (f32) (M2C_FIELD(var_v1, f32 *, 0x3C) * *(f32 *)0x202628);
-            var_v1 += 4;
-        } while (var_s5 < 0xC);
-        var_s4 = 0xFF;
-        var_s6 = M2C_FIELD(arg1, s32 *, 0x40);
-        var_s5_2 = 0;
-        sp40 = 0;
-        if (M2C_FIELD(temp_s7, u16 *, 0) != 0) {
-            var_s3 = M2C_FIELD(temp_s7, s32 *, 8) + 6;
-            __repair_rows: {
-                func_802398C8(D_8005EA2C + 0x3C, var_s6, &sp10);
-                var_s4 &= func_8023E4F8(M2C_FIELD(var_s3, u16 *, 2), &sp10, M2C_FIELD(var_s3, u16 *, -2), &sp40);
-                if (M2C_FIELD(var_s3, u16 *, 0) != 0) {
-                    var_s2 = 0;
-                    var_s1 = M2C_FIELD(temp_s7, s32 *, 0xC) + (M2C_FIELD(var_s3, u16 *, 4) * 0x3C);
-                    if (M2C_FIELD(var_s3, u16 *, 0) != 0) {
-                        var_s0 = var_s1 + 6;
-                        do {
-                            temp_a1 = var_s1 + 0xC;
-                            var_s2 += 1;
-                            var_s1 += 0x3C;
-                            func_802398C8(D_8005EA2C + 0x3C, temp_a1, &sp10);
-                            temp_a0 = M2C_FIELD(var_s0, u16 *, 2);
-                            temp_a2 = M2C_FIELD(var_s0, u16 *, 0);
-                            var_s0 += 0x3C;
-                            var_s4 &= func_8023E4F8(temp_a0, &sp10, temp_a2, &sp40);
-                        } while (var_s2 < (s32) M2C_FIELD(var_s3, u16 *, 0));
-                    }
-                }
-                var_s5_2 += 1;
-                var_s3 += 0xC;
-                var_s6 += 0x40;
-            }
-if (var_s5_2 < (s32) M2C_FIELD(temp_s7, u16 *, 0)) goto __repair_rows;
+void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
+    u8 buf[0x30];
+    s16 flag;
+    s16 mask;
+    s32 i;
+    s32 j;
+    Info8023E2AC *info;
+    Part8023E2AC *part;
+    Child8023E2AC *child;
+    u8 *mtx;
+    u16 flags;
+
+    D_80061A10 = arg0->model;
+    info = arg1->info;
+    if ((D_8002C1B0 = arg0->visible) != 0) {
+        func_802397D0(D_8005EA2C->mtx);
+        for (i = 0; i < 12; i++) {
+            D_8005EA2C->mtx[i] *= *(f32 *) 0x202628;
         }
-        if (arg0 == &D_80075568) {
+        part = info->parts;
+        mask = 0xFF;
+        mtx = arg1->matrices;
+        flag = 0;
+        for (i = 0; i < info->count; i++, part++, mtx += 0x40) {
+            func_802398C8(D_8005EA2C->mtx, mtx, buf);
+            mask &= func_8023E4F8(part->verts, buf, part->num, &flag);
+            if (part->childCount != 0) {
+                child = &info->children[part->childStart];
+                for (j = 0; j < part->childCount; j++, child++) {
+                    func_802398C8(D_8005EA2C->mtx, child->mtx, buf);
+                    mask &= func_8023E4F8(child->verts, buf, child->num, &flag);
+                }
+            }
+        }
+        if (arg0 == (Obj8023E2AC *) D_80075568) {
             func_802BD278();
         }
-        func_8023981C(D_8005EA2C + 0x3C);
-        if ((var_s4 << 0x10) == 0) {
-            var_s4_2 = M2C_FIELD(arg0, u16 *, 0x78);
-            if ((sp40 == 0) && (var_s4_2 & 2)) {
-                var_s4_2 &= 0xFFFD;
+        func_8023981C(D_8005EA2C->mtx);
+        if (mask == 0) {
+            flags = arg0->flags;
+            if (flag == 0 && (flags & 2)) {
+                flags &= 0xFFFD;
             }
-            if (M2C_FIELD(arg1, s32 *, 0x4C) != 0) {
+            if (arg1->extra != 0) {
                 func_8023EB4C(D_80061A10, arg1);
             }
-            if (M2C_FIELD(D_80061A10, u16 *, 0x3C) & 8) {
-                func_802383C0(arg0);
+            if (D_80061A10->flags & 8) {
+                func_802383C0((u8 *) arg0);
             }
-            func_80224240(arg0, (var_s4_2 >> 1) & 1);
+            func_80224240(arg0, (flags >> 1) & 1);
         }
     }
 }

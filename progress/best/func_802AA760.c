@@ -1,134 +1,138 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f32 x, y, z;
+} SmokeVec;
 
-s32 func_80113AD0();                          /* extern */
-f32 func_8022EBE8();                        /* extern */
-f32 func_8022EC3C();                     /* extern */
-M2C_UNK func_80299D50(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
-M2C_UNK func_8029BC3C(f32 *, f32 *, M2C_UNK, f32, f32, s32, f32, f32, s32); /* extern */
-M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A6808(void *);                      /* extern */
-M2C_UNK func_802A7E94(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern M2C_UNK D_80036B1C;
-extern M2C_UNK D_8007DB78;
-extern M2C_UNK D_8007DB88;
+typedef struct SmokeActor SmokeActor;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x48, 0x4c, 0x50, 0x54, 0x60, 0x64, 0x68, 0x6c], gap at: 0x58. */
-void func_802AA760(void *arg0) {
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
-    M2C_UNK (*temp_v0)(void *);
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f1;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f21;
-    f32 temp_f22;
-    f32 temp_f5;
-    s32 temp_ret;
-    u32 var_s0;
-    void *temp_a0;
-    void *temp_s1;
+typedef struct {
+    u8 pad[0x33];
+    u8 flags;
+    u8 tail[0x1C];
+} SmokeFrame;
 
-    temp_f0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&D_8007DB78, f32 *, 0x14);
-    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_f0;
-    if (temp_f0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+typedef struct {
+    u8 pad0[8];
+    SmokeFrame *frames;
+    u8 padC[0xC];
+    void (*onExpire)(SmokeActor *);
+} SmokeInfo;
+
+struct SmokeActor {
+    u8 pad0[8];
+    SmokeInfo *info;
+    u8 padC[0x20];
+    f32 delay;
+    f32 timer;
+    u8 pad34[0x10];
+    s32 frame;
+    u8 pad48[9];
+    s8 started;
+    u8 pad52[2];
+    SmokeVec position;
+    f32 emissionTime;
+    u8 pad64[0xC];
+    f32 verticalSpeed;
+    u8 pad74[0x10];
+    SmokeVec rotation;
+    SmokeVec angularSpeed;
+};
+
+typedef struct {
+    u8 pad0[0x14];
+    f32 delta;
+} SmokeClock;
+
+extern SmokeClock D_8007DB78;
+extern s32 D_80036B1C;
+extern s32 func_80113AD0(void);
+extern f32 func_8022EBE8(f32);
+extern f32 func_8022EC3C(f32);
+extern void *func_80299D50(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
+extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
+extern void func_802A6508(SmokeActor *, s32);
+extern void func_802A6808(SmokeActor *);
+extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
+
+#define F(addr) (*(f32 *)(addr))
+
+void func_802AA760(SmokeActor *actor) {
+    SmokeVec position;
+    SmokeVec velocity;
+    SmokeVec *origin;
+    SmokeVec *point;
+    SmokeClock *clock = &D_8007DB78;
+    SmokeInfo *info = actor->info;
+    f32 scale;
+    f32 spread;
+    f32 randomA;
+    f32 randomB;
+    s32 random;
+    u32 i;
+
+    actor->timer -= clock->delta;
+    if (actor->timer <= 0.0f) {
+        actor->timer = 0.0f;
     }
-    func_802A6808(arg0);
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(temp_a0, s32 *, 8)), u8 *, 0x33) & 1) {
-        M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) - (M2C_FIELD(&D_8007DB78, f32 *, 0x14) * *(f32 *)0x216478));
+    func_802A6808(actor);
+    if (actor->info->frames[actor->frame].flags & 1) {
+        actor->verticalSpeed -= clock->delta * F(0x216478);
     }
-    temp_f5 = *(f32 *)0x21647C;
-    temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x94);
-    temp_f0_3 = M2C_FIELD(arg0, f32 *, 0x98);
-    M2C_FIELD(arg0, f32 *, 0x84) = (f32) (M2C_FIELD(arg0, f32 *, 0x84) + M2C_FIELD(arg0, f32 *, 0x90));
-    M2C_FIELD(arg0, f32 *, 0x88) = (f32) (M2C_FIELD(arg0, f32 *, 0x88) + temp_f0_2);
-    M2C_FIELD(arg0, f32 *, 0x8C) = (f32) (M2C_FIELD(arg0, f32 *, 0x8C) + temp_f0_3);
-    M2C_FIELD(arg0, f32 *, 0x90) = (f32) (M2C_FIELD(arg0, f32 *, 0x90) * temp_f5);
-    M2C_FIELD(arg0, f32 *, 0x94) = (f32) (temp_f0_2 * temp_f5);
-    M2C_FIELD(arg0, f32 *, 0x98) = (f32) (temp_f0_3 * temp_f5);
-    if (M2C_FIELD(arg0, s8 *, 0x51) == 0) {
-        if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-            sp28 = M2C_FIELD(arg0, f32 *, 0x54);
-            sp2C = M2C_FIELD(arg0, f32 *, 0x58);
-            sp30 = M2C_FIELD(arg0, f32 *, 0x5C);
-            temp_f20 = *(f32 *)0x216480;
-            sp40 = 0.0f;
-            sp38 = 0.0f;
-            sp2C += temp_f20;
-            sp3C = func_8022EC3C(*(f32 *)0x216484, temp_a0) + *(f32 *)0x216488;
-            M2C_FIELD(arg0, s8 *, 0x51) = 1;
-            M2C_FIELD(arg0, f32 *, 0x2C) = temp_f20;
-            M2C_FIELD(arg0, f32 *, 0x30) = temp_f20;
-            func_80299D50(0x2D, &sp28, &sp38, func_8022EC3C(*(f32 *)0x21648C) + *(f32 *)0x216490, *(f32 *)0x216494, 1);
-            func_802A7E94(arg0 + 0x54, &D_80036B1C, 0x43160000, 0x14, 1, 0x13, 0);
-            func_802A6508(arg0, 0x41);
+    actor->rotation.x += actor->angularSpeed.x;
+    actor->rotation.y += actor->angularSpeed.y;
+    actor->rotation.z += actor->angularSpeed.z;
+    scale = F(0x21647C);
+    actor->angularSpeed.x *= scale;
+    actor->angularSpeed.y *= scale;
+    actor->angularSpeed.z *= scale;
+
+    if (!actor->started) {
+        origin = &actor->position;
+        if (actor->timer <= 0.0f) {
+            position = actor->position;
+            spread = F(0x216480);
+            position.y += spread;
+            velocity.x = velocity.z = 0.0f;
+            velocity.y = func_8022EC3C(F(0x216484)) + F(0x216488);
+            actor->started = 1;
+            actor->delay = spread;
+            actor->timer = spread;
+            func_80299D50(0x2D, &position, &velocity, func_8022EC3C(F(0x21648C)) + F(0x216490), F(0x216494), 1);
+            func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
+            func_802A6508(actor, 0x41);
         }
-        var_s0 = 0;
-        if (M2C_FIELD(arg0, f32 *, 0x60) > 0.0f) {
-            temp_f22 = *(f32 *)0x216498;
-            sp40 = 0.0f;
-            sp38 = 0.0f;
+        i = 0;
+        if (actor->emissionTime > 0.0f) {
+            spread = F(0x216498);
+            point = &position;
+            velocity.x = velocity.z = 0.0f;
             do {
-                sp28 = M2C_FIELD(arg0, f32 *, 0x54);
-                sp2C = M2C_FIELD(arg0, f32 *, 0x58);
-                sp30 = M2C_FIELD(arg0, f32 *, 0x5C);
-                sp28 += func_8022EBE8(temp_f22);
-                sp2C += func_8022EBE8(temp_f22);
-                sp30 += func_8022EBE8(temp_f22);
-                sp3C = func_8022EC3C(*(f32 *)0x21649C) + *(f32 *)0x2164A0;
-                temp_f20_2 = func_8022EC3C(*(f32 *)0x2164A4) + *(f32 *)0x2164A8;
-                var_s0 += 1;
-                temp_f21 = func_8022EC3C(*(f32 *)0x2164AC) + *(f32 *)0x2164B0;
-                func_8029BC3C(&sp28, &sp38, 0x3F75C28F, temp_f20_2, temp_f21, 0x1C, (f32) (func_80113AD0() % 3), *(f32 *)0x2164B4, 3);
-            } while (var_s0 < 3U);
-            M2C_FIELD(arg0, f32 *, 0x60) = (f32) (M2C_FIELD(arg0, f32 *, 0x60) - M2C_FIELD(&D_8007DB88, f32 *, 4));
+                position = actor->position;
+                position.x += func_8022EBE8(spread);
+                position.y += func_8022EBE8(spread);
+                position.z += func_8022EBE8(spread);
+                velocity.y = func_8022EC3C(F(0x21649C)) + F(0x2164A0);
+                randomA = func_8022EC3C(F(0x2164A4)) + F(0x2164A8);
+                randomB = func_8022EC3C(F(0x2164AC)) + F(0x2164B0);
+                ++i;
+                func_8029BC3C(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(func_80113AD0() % 3), F(0x2164B4), 3);
+            } while (i < 3);
+            actor->emissionTime -= D_8007DB78.delta;
         }
     } else {
-        temp_ret = func_80113AD0(temp_a0);
-        if ((temp_ret % 10) >= 6) {
-            temp_f20_3 = *(f32 *)0x2164B8;
-            sp28 = M2C_FIELD(arg0, f32 *, 0x54);
-            sp2C = M2C_FIELD(arg0, f32 *, 0x58);
-            sp30 = M2C_FIELD(arg0, f32 *, 0x5C);
-            sp28 += func_8022EBE8(temp_f20_3, temp_ret / 10);
-            sp2C += func_8022EC3C(*(f32 *)0x2164BC) + *(f32 *)0x2164C0;
-            temp_f1 = sp30 + func_8022EBE8(temp_f20_3);
-            sp40 = 0.0f;
-            sp38 = 0.0f;
-            sp30 = temp_f1;
-            sp3C = func_8022EC3C(*(f32 *)0x2164C4) + *(f32 *)0x2164C8;
-            temp_f20_4 = func_8022EC3C(*(f32 *)0x2164CC) + *(f32 *)0x2164D0;
-            func_80299D50(0x2D, &sp28, &sp38, temp_f20_4, func_8022EC3C(*(f32 *)0x2164D4) + *(f32 *)0x2164D8, 1);
+        random = func_80113AD0();
+        if (random % 10 >= 6) {
+            spread = F(0x2164B8);
+            position = actor->position;
+            position.x += func_8022EBE8(spread);
+            position.y += func_8022EC3C(F(0x2164BC)) + F(0x2164C0);
+            position.z += func_8022EBE8(spread);
+            velocity.x = velocity.z = 0.0f;
+            velocity.y = func_8022EC3C(F(0x2164C4)) + F(0x2164C8);
+            randomA = func_8022EC3C(F(0x2164CC)) + F(0x2164D0);
+            func_80299D50(0x2D, &position, &velocity, randomA, func_8022EC3C(F(0x2164D4)) + F(0x2164D8), 1);
         }
-        if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-            temp_v0 = M2C_FIELD(temp_s1, M2C_UNK (**)(void *), 0x18);
-            if (temp_v0 != NULL) {
-                temp_v0(arg0);
-            }
+        if (actor->timer <= 0.0f && info->onExpire != NULL) {
+            info->onExpire(actor);
         }
     }
 }

@@ -19,7 +19,7 @@ void func_802AACB8(void *arg0, s32 arg1, void *arg2) {
     void *temp_a1;
 
     if (arg1 == 1) {
-        temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
+        temp_a1 = M2C_FIELD(arg2, void **, 8);
         func_802BA1E4(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;

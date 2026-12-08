@@ -1,6 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
@@ -10,7 +7,6 @@ typedef s32 M2C_UNK32;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
-#endif
 
 extern M2C_UNK D_80044EB0;
 extern s32 D_8007BE5C;
@@ -44,10 +40,9 @@ loop_4:
                     if ((temp_v1 != NULL) && (M2C_FIELD(temp_v1, s32 *, 0x18) == 2)) {
                         temp_a0 = M2C_FIELD(temp_v1, void **, 0xC);
                         if (M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24) != NULL) {
+                            D_8007BE60 = (M2C_FIELD(((__repair_record_var_s0*)var_s0)->field_24, u16 *, 8) * 0x10) + M2C_FIELD(temp_a1, s32 *, 0x1C);
                             D_8007BE5C = var_s3;
-                            temp_a1_2 = M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24);
-                            D_8007BE60 = M2C_FIELD(temp_a1, s32 *, 0x1C) + (M2C_FIELD(((__repair_record_var_s0*)var_s0)->field_24, u16 *, 8) * 0x10);
-                            temp_a1_2(((__repair_field_88 *)temp_a2)->value, temp_a1_2, temp_a2);
+                            M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24)(((__repair_field_88 *)temp_a2)->value, M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 0x24), temp_a2);
                         }
                     }
                 }

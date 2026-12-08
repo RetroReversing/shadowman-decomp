@@ -1,111 +1,122 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+  u32 file_size;
+  u32 game_code;
+  u16 company_code;
+  char ext_name[4];
+  char game_name[16];
+} PState;
+typedef struct {
+  s32 name[6];
+  PState state;
+  u16 pages;
+  u8 unk3A;
+  u8 unk3B;
+} PEntry;
+typedef struct {
+  u8 queue[0x20];
+  PEntry entries[16];
+  s32 mode;
+  u8 pad3E4[4];
+  u8 unk3E8;
+  u8 unk3E9;
+  u8 unk3EA;
+  u8 index;
+  u8 pad3EC[0xA];
+  u16 unk3F6;
+  u16 unk3F8;
+  u16 unk3FA;
+  s16 unk3FC;
+  u16 unk3FE;
+  s32 unk400;
+} PMgr;
+typedef struct {
+  s32 type;
+  u8 unk4;
+  u8 unk5;
+  u8 pad6[0xA];
+  void *unk10;
+  void *unk14;
+} PReq;
+extern PMgr D_8007DC30;
+extern PReq D_8007DC10;
+extern u8 D_80046380[];
+extern u8 D_8005901C[];
+extern s32 D_2D70A8[];
+s32 func_80116D80(void *, void *, s32);
+s32 func_80116EB0(void *, void *, s32);
+void func_8011BA20(void *, s32, s32);
+s32 func_802D9EC4(s32);
+void func_802DA198(void *, void *);
+u8 func_802DA654(void);
 
-M2C_UNK func_80116D80(M2C_UNK *, s32 *, M2C_UNK);   /* extern */
-M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8011BA20(void *, M2C_UNK, M2C_UNK);    /* extern */
-s32 func_802D9EC4(s32);                             /* extern */
-M2C_UNK func_802DA198(void *, void *);              /* extern */
-s8 func_802DA654();                                 /* extern */
-extern M2C_UNK D_2D70A8;
-extern M2C_UNK D_80046380;
-extern M2C_UNK D_8005901C;
-extern M2C_UNK D_8007DC10;
-extern M2C_UNK D_8007DC30;
+s32 func_802DA6E0(void)
+{
+  s32 msg;
+  s32 result;
+  PEntry *e;
 
-s32 func_802DA6E0(void) {
-    s32 sp10;
-    s32 temp_s2;
-    s32 temp_v1;
-    s32 var_v0;
-    s32 var_v1;
-    u8 temp_v1_2;
-    void *temp_s0;
-    void *temp_s0_2;
-
-    func_80116D80(&D_8007DC30, &sp10, 1);
-    temp_v1 = func_802D9EC4(sp10);
-    temp_s2 = M2C_FIELD(&D_8007DC30, s32 *, 0x3E0);
-    if (temp_s2 == 1) {
-        if (temp_v1 == 6) {
-            temp_s0 = (M2C_FIELD(&D_8007DC30, u8 *, 0x3EB) * 0x3C) + (&D_8007DC30 + 0x20);
-            func_8011BA20(temp_s0, 0, 0x3C);
-            M2C_FIELD(temp_s0, s32 *, 0) = (s32) M2C_FIELD(&D_2D70A8, s32 *, 0);
-            M2C_FIELD(temp_s0, s16 *, 4) = (s16) M2C_FIELD(&D_2D70A8, s16 *, 4);
-            M2C_FIELD(temp_s0, s8 *, 0x3B) = 0;
-            M2C_FIELD(temp_s0, s16 *, 0x38) = 0;
-            M2C_FIELD(temp_s0, s8 *, 0x3A) = (s8) temp_s2;
-            M2C_FIELD(&D_8007DC30, u16 *, 0x3F6) = (u16) (M2C_FIELD(&D_8007DC30, u16 *, 0x3F6) + 1);
-            goto block_17;
+  func_80116D80(&D_8007DC30, &msg, 1);
+  result = func_802D9EC4(msg);
+  switch ((u32) D_8007DC30.mode)
+  {
+    case 0:
+      if (result != 0)
+        return result;
+      D_8007DC30.mode = 1;
+      D_8007DC10.type = 1;
+      D_8007DC10.unk5 = D_8007DC30.index;
+      D_8007DC10.unk14 = &D_8007DC30.entries[D_8007DC30.index].state;
+      func_80116EB0(D_8005901C, D_80046380, 1);
+      return 1;
+    case 1:
+      if (result == 6)
+      {
+        e = (PEntry *) (D_8007DC30.index * sizeof(PEntry));
+        e = (PEntry *) ((u32) e + (u32) D_8007DC30.entries);
+        func_8011BA20(e, 0, sizeof(PEntry));
+        __builtin_memcpy(e->name, D_2D70A8, 6);
+        e->unk3B = 0;
+        e->pages = 0;
+        e->unk3A = 1;
+        D_8007DC30.unk3F6++;
+      }
+      else if (result == 0)
+      {
+        e = &D_8007DC30.entries[D_8007DC30.index];
+        func_802DA198(&e->state, e);
+        e->unk3A = 0;
+        e->unk3B = 0;
+        e->pages = (u32) (e->state.file_size + 0xFF) >> 8;
+        D_8007DC30.unk3FA += *(volatile u16 *)&e->pages;
+        D_8007DC30.unk3F8++;
+        if (e->state.company_code == 0x3531 && e->state.game_code == 0x4E534445)
+        {
+          e->unk3B = 1;
+          D_8007DC30.unk3E8++;
         }
-        var_v0 = temp_v1;
-        if (temp_v1 == 0) {
-            temp_s0_2 = (M2C_FIELD(&D_8007DC30, u8 *, 0x3EB) * 0x3C) + (&D_8007DC30 + 0x20);
-            func_802DA198(temp_s0_2 + 0x18, temp_s0_2);
-            M2C_FIELD(temp_s0_2, s8 *, 0x3A) = 0;
-            M2C_FIELD(temp_s0_2, s8 *, 0x3B) = 0;
-            M2C_FIELD(temp_s0_2, u16 *, 0x38) = (u16) ((u32) (M2C_FIELD(temp_s0_2, s32 *, 0x18) + 0xFF) >> 8);
-            M2C_FIELD(&D_8007DC30, u16 *, 0x3FA) = (u16) (M2C_FIELD(&D_8007DC30, u16 *, 0x3FA) + M2C_FIELD(temp_s0_2, u16 *, 0x38));
-            M2C_FIELD(&D_8007DC30, u16 *, 0x3F8) = (u16) (M2C_FIELD(&D_8007DC30, u16 *, 0x3F8) + 1);
-            if ((M2C_FIELD(temp_s0_2, u16 *, 0x20) == 0x3531) && (M2C_FIELD(temp_s0_2, s32 *, 0x1C) == 0x4E534445)) {
-                M2C_FIELD(temp_s0_2, s8 *, 0x3B) = (s8) temp_s2;
-                M2C_FIELD(&D_8007DC30, u8 *, 0x3E8) = (u8) (M2C_FIELD(&D_8007DC30, u8 *, 0x3E8) + 1);
-block_17:
-            }
-            temp_v1_2 = M2C_FIELD(&D_8007DC30, u8 *, 0x3EB) + 1;
-            M2C_FIELD(&D_8007DC30, u8 *, 0x3EB) = temp_v1_2;
-            M2C_FIELD(&D_8007DC10, u8 *, 5) = temp_v1_2;
-            M2C_FIELD(&D_8007DC10, M2C_UNK **, 0x14) = (void *) (((temp_v1_2 & 0xFF) * 0x3C) + (&D_8007DC30 + 0x38));
-            if ((u32) (temp_v1_2 & 0xFF) >= 0x10U) {
-                M2C_FIELD(&D_8007DC30, s32 *, 0x3E0) = 2;
-                M2C_FIELD(&D_8007DC10, s32 *, 0) = 2;
-                M2C_FIELD(&D_8007DC10, M2C_UNK **, 0x10) = (void *) (&D_8007DC30 + 0x400);
-            }
-            func_80116EB0(&D_8005901C, &D_80046380, 1, &D_8007DC10);
-            return 1;
-        }
-        /* Duplicate return node #26. Try simplifying control flow for better match */
-        return var_v0;
-    }
-    if (temp_s2 != 0) {
-        if (temp_s2 != 2) {
-            if (temp_s2 != 3) {
-                return 1;
-            }
-            goto block_25;
-        }
-        var_v0 = temp_v1;
-        if (temp_v1 == 0) {
-            var_v1 = M2C_FIELD(&D_8007DC30, s32 *, 0x400);
-            M2C_FIELD(&D_8007DC30, s32 *, 0x3E0) = 3;
-            if (var_v1 < 0) {
-                var_v1 += 0xFF;
-            }
-            M2C_FIELD(&D_8007DC30, s16 *, 0x3FC) = (s16) (var_v1 >> 8);
-            M2C_FIELD(&D_8007DC30, s8 *, 0x3EA) = func_802DA654();
-block_25:
-            var_v0 = 0;
-        }
-        return var_v0;
-    }
-    if (temp_v1 != 0) {
-        return temp_v1;
-    }
-    M2C_FIELD(&D_8007DC30, s32 *, 0x3E0) = 1;
-    M2C_FIELD(&D_8007DC10, s32 *, 0) = 1;
-    M2C_FIELD(&D_8007DC10, u8 *, 5) = (u8) M2C_FIELD(&D_8007DC30, u8 *, 0x3EB);
-    M2C_FIELD(&D_8007DC10, M2C_UNK **, 0x14) = (void *) (((M2C_FIELD(&D_8007DC30, u8 *, 0x3EB) & 0xFF) * 0x3C) + (&D_8007DC30 + 0x38));
-    func_80116EB0(&D_8005901C, &D_80046380, 1, &D_8007DC10);
-    return 1;
+      }
+      else
+        return result;
+      D_8007DC30.index++;
+      D_8007DC10.unk5 = D_8007DC30.index;
+      D_8007DC10.unk14 = &D_8007DC30.entries[D_8007DC30.index].state;
+      if (D_8007DC30.index >= 16)
+      {
+        D_8007DC30.mode = 2;
+        D_8007DC10.type = 2;
+        D_8007DC10.unk10 = &D_8007DC30.unk400;
+      }
+      func_80116EB0(D_8005901C, D_80046380, 1);
+      return 1;
+    case 2:
+      if (result != 0)
+        return result;
+      D_8007DC30.mode = 3;
+      D_8007DC30.unk3FC = D_8007DC30.unk400 / 256;
+      D_8007DC30.unk3EA = func_802DA654();
+    case 3:
+      return 0;
+    default:
+      return 1;
+  }
 }

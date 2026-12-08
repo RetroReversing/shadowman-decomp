@@ -1,42 +1,42 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct { f32 x, y, z; } V_6870;
+typedef struct { u8 pad0[0x1C]; f32 height; u8 pad20[4]; V_6870 pos; u8 pad30[4]; u8 mtx[0x24]; } O_6870;
+typedef struct { u8 pad0[0x24]; V_6870 pos; } G_6870;
+typedef struct { u8 pad0[0x40]; u8 unk40; } I_6870;
+u32 func_80113AD0(void);
+void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
+f32 func_802759C4(f32);
+void func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
+extern O_6870 *D_8006A4FC;
+extern G_6870 D_80075568;
+extern I_6870 *D_8007AFF8;
+extern u8 D_00217C0C[];
 
-extern float D_8007558C;
-extern float D_80075590;
-extern float D_80075594;
-s32 func_80113AD0();
-s32 func_8023A0DC();
-f32 func_802759C4();
-s32 func_802A5EC4();
-extern char D_217C0C[];
-extern void *D_8006A4FC;
-extern char D_80075568[];
-extern void *D_8007AFF8;
+static inline s32 Rand_6870(u32 n) {
+    return (s32)func_80113AD0() % n;
+}
 
-void func_80286870(s32 arg0, s32 arg1) {
-    f32 sp18[3];
-    s32 sp28[3];
-    f32 sp38[3];
-    f32 temp_fa0;
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv1;
-    s32 temp_v1;
+void func_80286870(void) {
+    V_6870 pos;
+    V_6870 off;
+    V_6870 vel;
+    f32 a;
+    s32 b;
+    f32 temp;
 
-    sp28[0] = 0;
-    sp28[2] = 0;
-    sp28[1] = (*(f32 *)((char *)(D_8006A4FC) + 0x1C)) - *(f32 *)0x214F88;
-    do { func_8023A0DC(*(f32 *)0x214F84, sp28[0], 0x42B40000, sp18, D_8006A4FC + 0x34); } while (0);
-    sp18[0] += (*(f32 *)((char *)(D_8006A4FC) + 0x24));
-    sp18[1] += (*(f32 *)((char *)(D_8006A4FC) + 0x28));
-    sp18[2] += (*(f32 *)((char *)(D_8006A4FC) + 0x2C));
-    temp_fs0 = (f32) ((func_80113AD0() % 60) + 1);
-    temp_v1 = func_80113AD0() % 60;
-    temp_fv1 = *(f32 *)0x214F8C;
-    temp_fs0_2 = temp_fs0 - temp_fv1;
-    sp38[0] = (D_8007558C - (*(f32 *)((char *)(D_8006A4FC) + 0x24))) + temp_fs0_2;
-    sp38[1] = temp_fa0;
-    temp_fa0 = (D_80075590 - (*(f32 *)((char *)(D_8006A4FC) + 0x28))) + ((f32) (temp_v1 + 1) - temp_fv1);
-    sp38[2] = (D_80075594 - (*(f32 *)((char *)(D_8006A4FC) + 0x2C))) - temp_fs0_2;
-    sp38[1] = func_802759C4();
-    func_802A5EC4(sp18, sp38, D_217C0C, 0, 1, (s32) (*(u8 *)((char *)(D_8007AFF8) + 0x40)));
+    off.x = 0.0f;
+    off.y = D_8006A4FC->height - *(f32 *)0x214F88;
+    off.z = 0.0f;
+    func_8023A0DC(*(f32 *)0x214F84, off.x, 90.0f, &pos, D_8006A4FC->mtx);
+    pos.x += D_8006A4FC->pos.x;
+    pos.y += D_8006A4FC->pos.y;
+    pos.z += D_8006A4FC->pos.z;
+    a = Rand_6870(60) + 1;
+    b = Rand_6870(60) + 1;
+    a -= *(f32 *)0x214F8C;
+    vel.x = (D_80075568.pos.x - D_8006A4FC->pos.x) + a;
+    temp = b - *(f32 *)0x214F8C;
+    vel.y = (D_80075568.pos.y - D_8006A4FC->pos.y) + temp;
+    vel.z = (D_80075568.pos.z - D_8006A4FC->pos.z) - a;
+    vel.y = func_802759C4(vel.y);
+    func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, D_8007AFF8->unk40);
 }

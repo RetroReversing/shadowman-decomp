@@ -1,120 +1,103 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_8022E848(void *, void *, f32, M2C_UNK, s32, s32, s32, M2C_UNK *); /* extern */
-M2C_UNK func_8025DAB8(s32 *, M2C_UNK *);            /* extern */
-M2C_UNK func_8025DCDC(u8, s32, s32, s32);           /* extern */
-M2C_UNK func_8025DD7C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80296738(s32);                             /* extern */
-s32 func_802968C0(M2C_UNK, M2C_UNK);                /* extern */
+typedef struct { f32 x, y, z; } Vec3_AE290;
+typedef struct {
+  u8 unk00[0x18];
+  Vec3_AE290 rot;
+  Vec3_AE290 pos;
+  f32 scale;
+  f32 mtx[3][3];
+  u8 unk58[0xC];
+  s32 unk64;
+  s32 unk68;
+  s32 unk6C;
+  u8 unk70;
+  u8 unk71[0xF];
+  s32 unk80;
+  u8 unk84[0xC];
+} Draw_AE290;
+typedef struct { u32 count; s32 unk4; Vec3_AE290 pts[1]; } Path_AE290;
+typedef struct {
+  u8 pad0[0xC];
+  Path_AE290 *path;
+  u8 pad10[0x1C];
+  f32 unk2C;
+  f32 unk30;
+  u8 pad34[0x1D];
+  s8 unk51;
+  u8 pad52[2];
+  Vec3_AE290 pos;
+  u8 pad60[0x24];
+  Vec3_AE290 rot;
+} Obj_AE290;
 extern s32 D_8002C1B0;
 extern s32 D_8002C754;
-extern M2C_UNK D_800619F0;
+extern u8 D_800619F0[];
+s32 func_80296738(s32);
+s32 func_802968C0(s32, f32);
+void func_8022E848(void *, void *, f32, s32, s32, s32, s32, void *);
+void func_8025DAB8(f32 *, f32 (*)[3]);
+void func_8025DCDC(s32, s32, s32, s32);
+void func_8025DD7C(void *, s32, s32, s32);
 
-void func_802AE290(void *arg0) {
-    M2C_UNK sp20;
-    s32 sp38;
-    s32 sp3C;
-    s32 sp40;
-    s32 sp44;
-    s32 sp48;
-    s32 sp4C;
-    f32 sp50;
-    M2C_UNK sp54;
-    s32 sp84;
-    s32 sp88;
-    s32 sp8C;
-    u8 sp90;
-    s32 spA0;
-    M2C_UNK var_a3;
-    f32 temp_f0;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f64 var_f4;
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_s2;
-    s32 var_s3;
-    u32 *temp_s1;
-    u32 temp_v0_2;
-    u32 var_s0;
+void func_802AE290(Obj_AE290 *arg0)
+{
+  Draw_AE290 draw;
+  Path_AE290 *path;
+  u32 i;
+  s32 type;
+  s32 v;
+  f64 d;
+  f32 f;
+  u32 c;
 
-    temp_s1 = M2C_FIELD(arg0, u32 **, 0xC);
-    temp_v0 = func_80296738(0x26);
-    D_8002C1B0 = temp_v0;
-    if (temp_v0 != 0) {
-        if (M2C_FIELD(arg0, s8 *, 0x51) != 2) {
-            if (temp_s1 != NULL) {
-                temp_v0_2 = *temp_s1;
-                if (temp_v0_2 != 0) {
-                    var_s0 = 0;
-                    if ((temp_v0_2 - 1) != 0) {
-                        var_s3 = 0x14;
-                        var_s2 = 8;
-                        __repair_rows: {
-                            var_a3 = 0;
-                            if (var_s0 != 0) {
-                                var_a3 = 3;
-                                if (var_s0 != (*temp_s1 - 2)) {
-                                    var_a3 = 1;
-                                }
-                            }
-                            temp_v1 = 0x20 - ((u32) (var_s0 << 5) / (u32) *temp_s1);
-                            var_f4 = (f64) temp_v1;
-                            if (temp_v1 < 0) {
-                                var_f4 += *(f64 *)0x216700;
-                            }
-                            func_8022E848(temp_s1 + var_s2, temp_s1 + var_s3, (f32) var_f4, var_a3, 0xFF, 0x46, 0, &D_800619F0);
-                            var_s3 += 0xC;
-                            var_s0 += 1;
-                            var_s2 += 0xC;
-                        }
-if (var_s0 < (u32) (*temp_s1 - 1)) goto __repair_rows;
-                    }
-                }
-            }
-        } else {
-            temp_v0_3 = func_80296738(D_8002C754);
-            spA0 = temp_v0_3;
-            if (temp_v0_3 != 0) {
-                sp44 = M2C_FIELD(arg0, s32 *, 0x54);
-                sp48 = M2C_FIELD(arg0, s32 *, 0x58);
-                sp4C = M2C_FIELD(arg0, s32 *, 0x5C);
-                sp38 = M2C_FIELD(arg0, s32 *, 0x84);
-                sp3C = M2C_FIELD(arg0, s32 *, 0x88);
-                sp40 = M2C_FIELD(arg0, s32 *, 0x8C);
-                sp84 = func_802968C0(0x11, 0);
-                sp8C = 0;
-                sp88 = 0;
-                sp90 = 0xFF;
-                temp_f4 = *(f32 *)0x216708;
-                sp50 = temp_f4 - ((M2C_FIELD(arg0, f32 *, 0x30) / M2C_FIELD(arg0, f32 *, 0x2C)) * temp_f4);
-                func_8025DAB8(&sp38, &sp54);
-                temp_f0 = (M2C_FIELD(arg0, f32 *, 0x30) / M2C_FIELD(arg0, f32 *, 0x2C)) * *(f32 *)0x21670C;
-                temp_f4_2 = *(f32 *)0x216710;
-                if (temp_f4_2 <= temp_f0) {
-                    var_a1 = (s32) (temp_f0 - temp_f4_2) | 0x80000000;
-                } else {
-                    var_a1 = (s32) temp_f0;
-                }
-                temp_a1 = var_a1 & 0xFF;
-                func_8025DCDC(sp90, temp_a1, temp_a1, temp_a1);
-                func_8025DD7C(&sp20, 6, 0x46, -1);
-            }
-        }
+  path = arg0->path;
+  D_8002C1B0 = func_80296738(0x26);
+  if (D_8002C1B0 == 0) {
+    return;
+  }
+  if (arg0->unk51 != 2) {
+    if (path == NULL || path->count == 0) {
+      return;
     }
+    for (i = 0; i < path->count - 1; i++) {
+      type = 0;
+      if (i != 0) {
+        type = 3;
+        if (i != path->count - 2) {
+          type = 1;
+        }
+      }
+      v = 0x20 - ((i << 5) / path->count);
+      d = (f64)v;
+      if (v < 0) {
+        d += *(f64 *)0x216700;
+      }
+      if ((f32)d < *(f32 *)0x2166F8) {
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+      } else {
+        func_8022E848(&path->pts[i], &path->pts[i + 1], (f32)d, type, 0xFF, 0x46, 0, D_800619F0);
+      }
+    }
+  } else {
+    draw.unk80 = func_80296738(D_8002C754);
+    if (draw.unk80 == 0) {
+      return;
+    }
+    draw.pos = arg0->pos;
+    draw.rot = arg0->rot;
+    draw.unk64 = func_802968C0(0x11, 0.0f);
+    draw.unk6C = 0;
+    draw.unk68 = 0;
+    draw.unk70 = 0xFF;
+    draw.scale = *(f32 *)0x216708 - ((arg0->unk30 / arg0->unk2C) * *(f32 *)0x216708);
+    func_8025DAB8(&draw.rot.x, draw.mtx);
+    f = (arg0->unk30 / arg0->unk2C) * *(f32 *)0x21670C;
+    if (!(*(f32 *)0x216710 <= f)) {
+      c = (s32)f;
+    } else {
+      c = (s32)(f - *(f32 *)0x216710) | 0x80000000;
+    }
+    c &= 0xFF;
+    func_8025DCDC(draw.unk70, c, c, c);
+    func_8025DD7C(&draw, 6, 0x46, -1);
+  }
 }

@@ -1,179 +1,192 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    f32 x, y, z;
+} SpiritVec;
 
-M2C_UNK func_80109A1C(s32);                         /* extern */
-M2C_UNK func_8021E990(f32, f32, u8, u8, f32, f32, f32, f32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8025DCDC(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8025DD7C(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-s32 func_80260888(void *);                          /* extern */
-s32 func_80296738(s32);                             /* extern */
-s32 func_802968C0(M2C_UNK, M2C_UNK);                /* extern */
-s32 func_80296A04(M2C_UNK);                         /* extern */
-M2C_UNK func_8029DB24(void *);                      /* extern */
-M2C_UNK func_802A6548(void *, M2C_UNK);             /* extern */
-extern s32 D_8002C1B0;
-extern s32 D_8002C704;
+typedef struct {
+    u8 pad[0x2C];
+    s8 *effect;
+} SpiritAttachment;
+
+typedef struct {
+    SpiritVec pos;
+    f32 frame;
+    u8 pad10[0x14];
+    SpiritVec angles;
+    u8 pad30[0x14];
+    SpiritAttachment *attachment;
+    u8 pad48[4];
+    f32 scale, duration, remaining;
+    u8 pad58[0x1B];
+    s8 active;
+} SpiritObject;
+
+typedef struct {
+    u8 pad[0x24];
+    SpiritVec pos;
+} SpiritPlayer;
+
+typedef struct {
+    u8 pad[0x14];
+    f32 dt;
+    u8 pad18[8];
+    u8 disabled;
+} SpiritTime;
+
+typedef struct {
+    u8 pad[0x18];
+    SpiritVec angles, pos;
+    f32 scale;
+    u8 pad34[0x30];
+    s32 anim;
+    s32 extra0, extra1;
+    u8 alpha;
+    u8 pad71[0xF];
+    u8 *display;
+    u8 pad84[0xC];
+} SpiritDraw;
+
+typedef struct {
+    u8 r, g, b, a;
+} SpiritColor;
+
+typedef struct {
+    u32 words[0x781];
+} SpiritMesh;
+
+typedef struct {
+    u32 pad[2];
+    SpiritMesh source;
+    SpiritMesh copy;
+} SpiritMeshes;
+
+extern SpiritPlayer D_80075568;
+extern SpiritTime D_8007DB78;
+extern f32 D_8007DB8C;
+extern SpiritColor D_8007BB00[4];
+extern SpiritMeshes *D_8007BB24;
 extern u16 D_80075534;
-extern M2C_UNK D_80075568;
-extern M2C_UNK D_8007BB00;
-extern s32 D_8007BB24;
-extern M2C_UNK D_8007DB78;
-extern M2C_UNK D_8007DB88;
+extern u8 *D_8002C1B0;
+extern s32 D_8002C704;
 
-void func_8029E020(void *arg0) {
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    M2C_UNK sp40;
-    s32 sp58;
-    f32 sp5C;
-    s32 sp60;
-    f32 sp64;
-    f32 sp68;
-    f32 sp6C;
-    f32 sp70;
-    s32 spA4;
-    s32 spA8;
-    s32 spAC;
-    s8 spB0;
-    s32 spC0;
-    M2C_UNK var_a1;
-    M2C_UNK var_s2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    s32 *var_a0;
-    s32 *var_v0;
-    s32 *var_v1;
-    s32 temp_a0_2;
-    s32 temp_a2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s1;
-    s32 var_v1_2;
-    void *temp_a0;
+void func_80109A1C(s8 *);
+void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
+void func_8025DCDC(s32, s32, s32, s32);
+void func_8025DD7C(void *, s32, s32, s32);
+s32 func_80260888(void *);
+u8 *func_80296738(s32);
+s32 func_802968C0(s32, s32);
+s32 func_80296A04(s32);
+void func_8029DB24(void *);
+void func_802A6548(void *, s32);
 
-    temp_f3 = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(&D_80075568, f32 *, 0x24);
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x44);
-    sp30 = temp_f3;
-    sp34 = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(&D_80075568, f32 *, 0x28);
-    sp38 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(&D_80075568, f32 *, 0x2C);
-    if (M2C_FIELD(arg0, s8 *, 0x73) == 0) {
-        M2C_FIELD(arg0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + (M2C_FIELD(&D_8007DB88, f32 *, 4) * *(f32 *)0x215D34));
-        if (!(D_80075534 & 4) && (((sp30 * sp30) + (sp34 * sp34) + (sp38 * sp38)) < *(f32 *)0x215D38)) {
-            if (temp_a0 != NULL) {
-                temp_a0_2 = M2C_FIELD(temp_a0, s32 *, 0x2C);
-                if (temp_a0_2 != 0) {
-                    func_80109A1C(temp_a0_2);
-                }
+void func_8029E020(SpiritObject *obj)
+{
+    SpiritVec delta;
+    SpiritDraw draw;
+    SpiritAttachment *attachment;
+    SpiritTime *time;
+    s32 mode, id;
+    u32 alpha;
+    f32 x, step, remaining;
+    u8 *display;
+    SpiritColor *colors;
+
+    x = obj->pos.x - D_80075568.pos.x;
+    attachment = obj->attachment;
+    delta.x = x;
+    delta.y = obj->pos.y - D_80075568.pos.y;
+    delta.z = obj->pos.z - D_80075568.pos.z;
+    if (obj->active == 0) {
+        obj->angles.y += D_8007DB8C * *(f32 *)0x215D34;
+        if (!(D_80075534 & 4) &&
+            delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < *(f32 *)0x215D38) {
+            if (attachment != NULL && attachment->effect != NULL) {
+                func_80109A1C(attachment->effect);
             }
-            if ((func_80260888(arg0) & 0xFF) == 1) {
-                var_a1 = 0x30;
+            if ((u8)func_80260888(obj) == 1) {
+                id = 0x30;
             } else {
-                var_a1 = 0x2F;
+                id = 0x2F;
             }
-            func_802A6548(arg0, var_a1);
-            M2C_FIELD(arg0, s8 *, 0x73) = 1;
-            temp_f0 = *(f32 *)0x215D3C;
-            var_a0 = D_8007BB24 + 0x1E0C;
-            var_v1 = D_8007BB24 + 8;
-            M2C_FIELD(arg0, f32 *, 0x50) = temp_f0;
-            M2C_FIELD(arg0, f32 *, 0x54) = temp_f0;
-            __repair_rows: {
-                M2C_FIELD(var_a0, s32 *, 0) = M2C_FIELD(var_v1, s32 *, 0);
-                M2C_FIELD(var_a0, s32 *, 4) = (s32) M2C_FIELD(var_v1, s32 *, 4);
-                M2C_FIELD(var_a0, s32 *, 8) = (s32) M2C_FIELD(var_v1, s32 *, 8);
-                M2C_FIELD(var_a0, s32 *, 0xC) = (s32) M2C_FIELD(var_v1, s32 *, 0xC);
-                var_v1 += 0x10;
-                var_a0 += 0x10;
-            }
-if (var_v1 != (D_8007BB24 + 0x1E08)) goto __repair_rows;
-            *var_a0 = *var_v1;
+            func_802A6548(obj, id);
+            obj->active = 1;
+            remaining = *(f32 *)0x215D3C;
+            obj->duration = remaining;
+            obj->remaining = remaining;
+            D_8007BB24->copy = D_8007BB24->source;
         }
     } else {
-        temp_f2 = *(f32 *)0x215D40;
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (M2C_FIELD(arg0, f32 *, 0) - (temp_f3 * temp_f2));
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (M2C_FIELD(arg0, f32 *, 4) - (sp34 * temp_f2));
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (M2C_FIELD(arg0, f32 *, 8) - (sp38 * temp_f2));
-        M2C_FIELD(arg0, f32 *, 0x28) = (f32) (M2C_FIELD(arg0, f32 *, 0x28) + (M2C_FIELD(&D_8007DB78, f32 *, 0x14) * *(f32 *)0x215D44));
-        temp_f0_2 = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(&D_8007DB78, f32 *, 0x14);
-        M2C_FIELD(arg0, f32 *, 0x54) = temp_f0_2;
-        if (temp_f0_2 <= 0.0f) {
-            M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
+        step = *(f32 *)0x215D40;
+        obj->pos.x -= x * step;
+        obj->pos.y -= delta.y * step;
+        obj->pos.z -= delta.z * step;
+        time = &D_8007DB78;
+        obj->angles.y += time->dt * *(f32 *)0x215D44;
+        remaining = obj->remaining - time->dt;
+        obj->remaining = remaining;
+        if (remaining <= 0.0f) {
+            obj->remaining = 0.0f;
         }
     }
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) (M2C_FIELD(arg0, f32 *, 0xC) + M2C_FIELD(&D_8007DB78, f32 *, 0x14));
-    if (func_80296A04(0xC) < (s32) M2C_FIELD(arg0, f32 *, 0xC)) {
-        M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
+
+    time = &D_8007DB78;
+    obj->frame += time->dt;
+    if (func_80296A04(0xC) < (s32)obj->frame) {
+        obj->frame = 0.0f;
     }
-    if ((M2C_FIELD(&D_8007DB78, u8 *, 0x20) == 0) || (M2C_FIELD(arg0, s8 *, 0x73) != 0)) {
-        func_8029DB24(arg0);
-        var_s2 = 4;
-        if (M2C_FIELD(arg0, s8 *, 0x73) != 0) {
-            temp_f0_3 = (M2C_FIELD(arg0, f32 *, 0x54) / M2C_FIELD(arg0, f32 *, 0x50)) * *(f32 *)0x215D48;
-            temp_f7 = *(f32 *)0x215D4C;
-            var_s2 = 6;
-            if (!(temp_f7 <= temp_f0_3)) {
-                var_s1 = (s32) temp_f0_3;
+    if (time->disabled == 0 || obj->active != 0) {
+        func_8029DB24(obj);
+        if (obj->active != 0) {
+            f32 level = obj->remaining / obj->duration * *(f32 *)0x215D48;
+            f32 limit = *(f32 *)0x215D4C;
+            u32 converted;
+
+            mode = 6;
+            if (!(limit <= level)) {
+                converted = (s32)level;
             } else {
-                var_s1 = (s32) (temp_f0_3 - temp_f7) | 0x80000000;
+                converted = (s32)(level - limit) | 0x80000000;
             }
+            alpha = converted;
         } else {
-            var_s1 = 0xFF;
+            mode = 4;
+            alpha = 255;
         }
-        temp_v0 = func_80296738(0x16);
-        D_8002C1B0 = temp_v0;
-        if (temp_v0 != 0) {
-            temp_f0_4 = (M2C_FIELD(arg0, f32 *, 0x54) / M2C_FIELD(arg0, f32 *, 0x50)) * *(f32 *)0x215D50;
-            temp_f7_2 = *(f32 *)0x215D54;
-            if (!(temp_f7_2 <= temp_f0_4)) {
-                var_v1_2 = (s32) temp_f0_4;
-                var_v0 = (s32 *)0x80030000;
+        D_8002C1B0 = func_80296738(0x16);
+        if (D_8002C1B0 != NULL) {
+            u32 colorAlpha;
+            f32 level, limit;
+
+            colors = D_8007BB00;
+            level = obj->remaining / obj->duration * *(f32 *)0x215D50;
+            limit = *(f32 *)0x215D54;
+            if (!(limit <= level)) {
+                colorAlpha = (s32)level;
             } else {
-                var_v1_2 = (s32) (temp_f0_4 - temp_f7_2) | 0x80000000;
-                var_v0 = &D_8002C1B0;
+                colorAlpha = (s32)(level - limit) | 0x80000000;
             }
-            temp_a2 = *var_v0;
-            M2C_FIELD(&D_8007BB00, s8 *, 0xF) = (s8) var_v1_2;
-            M2C_FIELD(&D_8007BB00, s8 *, 0xB) = (s8) var_v1_2;
-            M2C_FIELD(&D_8007BB00, s8 *, 7) = (s8) var_v1_2;
-            M2C_FIELD(&D_8007BB00, u8 *, 3) = (u8) var_v1_2;
-            if (temp_a2 != 0) {
-                func_8021E990(M2C_FIELD(arg0, f32 *, 0), M2C_FIELD(arg0, f32 *, 4), M2C_FIELD(&D_8007BB00, u8 *, 1), M2C_FIELD(&D_8007BB00, u8 *, 2), M2C_FIELD(arg0, f32 *, 8), M2C_FIELD(arg0, f32 *, 0x4C), M2C_FIELD(arg0, f32 *, 0x4C), *(f32 *)0x215D58, (s32) M2C_FIELD(&D_8007BB00, u8 *, 0), (s32) M2C_FIELD(&D_8007BB00, u8 *, 1), (s32) M2C_FIELD(&D_8007BB00, u8 *, 2), (s32) M2C_FIELD(&D_8007BB00, u8 *, 3), temp_a2);
+            display = D_8002C1B0;
+            colors[3].a = colorAlpha;
+            colors[2].a = colorAlpha;
+            colors[1].a = colorAlpha;
+            colors[0].a = colorAlpha;
+            if (display != NULL) {
+                func_8021E990(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale,
+                              obj->scale, *(f32 *)0x215D58, D_8007BB00[0].r, D_8007BB00[0].g,
+                              D_8007BB00[0].b, D_8007BB00[0].a, display);
             }
         }
-        temp_v0_2 = func_80296738(D_8002C704);
-        spC0 = temp_v0_2;
-        if (temp_v0_2 != 0) {
-            sp64 = M2C_FIELD(arg0, f32 *, 0);
-            sp68 = M2C_FIELD(arg0, f32 *, 4);
-            sp6C = M2C_FIELD(arg0, f32 *, 8);
-            sp58 = M2C_FIELD(arg0, s32 *, 0x24);
-            sp5C = M2C_FIELD(arg0, f32 *, 0x28);
-            sp60 = M2C_FIELD(arg0, s32 *, 0x2C);
-            spA4 = func_802968C0(0xC, 0);
-            spAC = 0;
-            spA8 = 0;
-            spB0 = 0xFF;
-            sp70 = M2C_FIELD(arg0, f32 *, 0x4C) * *(f32 *)0x215D5C;
-            func_8025DCDC(var_s1 & 0xFF, 0xFF, 0xFF, 0xFF);
-            func_8025DD7C(&sp40, 4, var_s2, 0);
+        draw.display = func_80296738(D_8002C704);
+        if (draw.display != NULL) {
+            draw.pos = obj->pos;
+            draw.angles = obj->angles;
+            draw.anim = func_802968C0(0xC, 0);
+            draw.extra1 = 0;
+            draw.extra0 = 0;
+            draw.alpha = 255;
+            draw.scale = obj->scale * *(f32 *)0x215D5C;
+            func_8025DCDC(alpha & 0xFF, 0xFF, 0xFF, 0xFF);
+            func_8025DD7C(&draw, 4, mode, 0);
         }
     }
 }

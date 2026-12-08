@@ -1,57 +1,266 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad00[4];
+    s16 unk04;
+    u8 pad06[0x16];
+    u16 unk1C;
+} ActionState;
 
-void func_80270090();
-u8 func_80271F04();
-s32 func_80271F88();
-s32 func_8027206C();
-f32 func_80272260();
-void func_80273BCC();
-s32 func_80274204();
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-s32 func_8026EE9C();
-s32 func_8026F8FC();
-s32 func_80270E5C();
-s32 func_80273E28();
-s32 func_80275B84(s32, f32);                /* extern */
-extern char D_00215130[];
-extern void *D_8007AFF8;
+typedef struct {
+    u8 pad00[0xC];
+    void *unk0C;
+    void *unk10;
+    u8 pad14[0x24];
+    u8 unk38;
+    u8 pad39[2];
+    u8 unk3B;
+    u8 unk3C;
+    u8 pad3D[3];
+    u8 unk40;
+    u8 pad41[3];
+    u32 unk44;
+    u32 unk48;
+    u8 pad4C[8];
+    u8 unk54;
+    u8 pad55[5];
+    s16 unk5A;
+    u8 pad5C[0x10];
+    f32 unk6C;
+    u8 pad70[0x9C];
+    ActionState *unk10C;
+} ActorState;
 
-s32 func_80288F70(void) {
-    s32 var_v0;
-    u8 temp_v1;
+typedef struct {
+    u8 pad00[0x10];
+    f32 unk10;
+    u8 pad14[8];
+    f32 unk1C;
+    f32 unk20;
+    u8 pad24[8];
+    f32 unk2C;
+    u8 pad30[0x3C];
+} ActorTuning;
+
+extern ActorState *D_8007AFF8;
+extern ActorTuning D_00212078[];
+extern u8 D_80035400[], D_80035408[];
+
+void func_80273BCC(void);
+void func_80270E5C(void);
+s32 func_8026EE9C(s32);
+s32 func_8026F8FC(void);
+f32 func_80272260(void);
+void func_80275B84(s32, f32);
+void func_802745C4(s32, s32, s32, s32);
+void func_80270090(u8);
+s32 func_80271F88(s32, s32);
+s32 func_8027206C(s32, s32);
+s32 func_8026FDD8(f32, s32);
+s32 func_80272354(s32, f32);
+s32 func_802725CC(s32);
+s32 func_80275C34(s32, s32);
+void func_80270430(s32);
+void func_80274F0C(s32, f32);
+void func_80274000(f32, f32, s32);
+void func_802705B8(s32);
+void func_80277528(s32);
+void func_80274A90(s32, void *, s32);
+void func_80275B40(s32, s32, s32, s32);
+void func_80277400(s32);
+void func_802747B0(void *, s32);
+s32 func_8026F480(u8, f32);
+s32 func_80272100(s32);
+void func_80275274(s32, s32, s32);
+s32 func_802757B4(s32, f32);
+void func_80271370(void);
+void func_80271F04(s32, s32, s32);
+void func_80274204(s32);
+s32 func_8026F288(s8, f32);
+void func_802754B0(void);
+void func_80273E28(void);
+
+void func_80288F70(void) {
+    ActorTuning *tab1;
+    ActorTuning *tab2;
+    ActorTuning *tuning;
+    ActionState *action;
+    f32 speed;
+    s32 actionId, actionFrames;
 
     func_80273BCC();
     func_80270E5C();
-    if (M2C_FIELD(D_8007AFF8, u8 *, 0x3B) != 0x17) {
+    if (D_8007AFF8->unk3B != 0x17) {
         func_8026EE9C(0x17);
     }
-    var_v0 = func_8026F8FC() & 0xFF;
-    if (var_v0 != 0) {
-        func_80272260();
-        func_80275B84(0x12, M2C_FIELD(D_8007AFF8, f32 *, 0x6C));
-        temp_v1 = M2C_FIELD(D_8007AFF8, u8 *, 0x3B);
-        if (temp_v1 < 0x18U) {
-            return *(s32 *)((temp_v1 * 4) + D_00215130);
-        }
-        var_v0 = func_80273E28();
-        /* Duplicate return node #60. Try simplifying control flow for better match */
-        return var_v0;
+    if (!(u8)func_8026F8FC()) {
+        return;
     }
-    return var_v0;
+    func_80272260();
+    speed = D_8007AFF8->unk6C;
+    func_80275B84(0x12, speed);
+
+    /* Provisional labels in ROM body order until the original jump table is available. */
+    switch (D_8007AFF8->unk3B) {
+    case 0:
+        func_802745C4(0x18, 0x1A, 0x19, 0x4B);
+        return;
+    case 1:
+        if (D_8007AFF8->unk0C) {
+            func_80270090(4);
+            break;
+        }
+        if (D_8007AFF8->unk38 == 4) {
+            func_80271F88(0x1F, 0x4B);
+        } else {
+            func_80271F88(3, 0x4B);
+            action = D_8007AFF8->unk10C;
+            action->unk1C &= 2;
+            if (action->unk1C) {
+                func_8027206C(6, 0x4B);
+            }
+        }
+        /* fall through */
+    case 2:
+        if ((u8)func_8026FDD8(D_00212078[D_8007AFF8->unk40].unk2C, 0x12) == 1 &&
+            D_8007AFF8->unk38) {
+            func_8027206C(0x12, 0x64);
+            D_8007AFF8->unk3C = 2;
+            func_80270090(0x10);
+        }
+        return;
+    case 3: {
+        ActorState *actor = D_8007AFF8;
+
+        tab1 = D_00212078;
+        tuning = tab1 + (actor->unk40);
+        actor->unk44 &= ~0x8000;
+        if ((u8)func_80272354(7, tuning->unk10) == 1 ||
+            (u8)func_802725CC(6) == 1) {
+            break;
+        }
+        if ((u8)func_80275C34(9, 0x4B) == 1) {
+            return;
+        }
+        func_80270430(4);
+        if (D_8007AFF8->unk3C == 3) {
+            if (D_8007AFF8->unk10) {
+                func_80271F88(4, 0x7D);
+                func_80274F0C(0x12, speed);
+                break;
+            }
+            func_80271F88(0x13, 0x7D);
+            func_80274F0C(4, speed);
+            break;
+        }
+        func_80271F88(4, 0x7D);
+        tab2 = D_00212078;
+        tuning = tab2 + (D_8007AFF8->unk40);
+        func_80274000(tuning->unk1C, tuning->unk20, 0x15);
+        break;
+    }
+    case 4:
+        func_802705B8(5);
+        break;
+    case 5:
+        func_80277528(5);
+        return;
+    case 6:
+        func_80274A90(2, D_80035400, 2);
+        break;
+    case 7:
+        func_80275B40(4, 0x13, 0x13, 0x4B);
+        func_80277400(2);
+        if (D_8007AFF8->unk3C == 3) {
+            return;
+        }
+        break;
+    case 8:
+        func_802747B0(D_80035408, 4);
+        break;
+    case 9:
+        if ((u8)func_8026F480(2, D_00212078[D_8007AFF8->unk40].unk10) == 1) {
+            return;
+        }
+        func_80272100(7);
+        break;
+    case 10:
+        func_80275274(0x12, 0x4B, 2);
+        break;
+    case 11:
+        D_8007AFF8->unk54 = 0x1E;
+        func_80271F88(9, 0x64);
+        if ((u8)func_802757B4(6, speed) == 1) {
+            func_8027206C(0x13, 0x7D);
+            return;
+        }
+        if (D_8007AFF8->unk3C == 3) {
+            if ((u8)func_80272100(4) == 1) {
+                func_8027206C(0x13, 0x7D);
+            }
+        } else if ((u8)func_80272100(2) == 1) {
+            func_8027206C(0x13, 0x7D);
+        }
+        break;
+    case 12:
+        func_80271370();
+        return;
+    case 13:
+        func_80271F88(5, 0x64);
+        func_80277400(2);
+        return;
+    case 14:
+        if (D_8007AFF8->unk10C->unk04 == 0x1C) {
+            D_8007AFF8->unk5A = 1;
+            D_8007AFF8->unk44 &= ~0x2000;
+        }
+        func_80271F04(0x1E, 0x1C, 0xA);
+        func_80272100(0xD);
+        break;
+    case 15:
+        func_80271F88(0x1B, 0x4B);
+        func_80274204(2);
+        break;
+    case 16:
+        func_80277400(0x13);
+        break;
+    case 17:
+        func_80275B40(4, 0x13, 0x13, 0x4B);
+        func_80277400(0xA);
+        break;
+    case 18:
+        D_8007AFF8->unk54 = 0xA;
+        func_8026F288(2, speed);
+        func_80271F88(0xD, 0x64);
+        func_80272100(2);
+        if (D_8007AFF8->unk3B == 2) {
+            func_8027206C(4, 0x4B);
+        }
+        return;
+    case 19:
+        D_8007AFF8->unk3C = 4;
+        if ((u8)func_8026F288(2, speed) == 1 ||
+            (u8)func_802725CC(6) == 1) {
+            break;
+        }
+        func_80272354(7, D_00212078[D_8007AFF8->unk40].unk10);
+        func_80271F88(0x13, 0x7D);
+        func_802754B0();
+        break;
+    case 23:
+        D_8007AFF8->unk48 |= 0x4000;
+        if ((u8)func_8026F288(2, speed) == 1) {
+            break;
+        }
+        func_80271F88(0xA, 0x19);
+        D_8007AFF8->unk54 = 0xA;
+        func_80272100(2);
+        if (D_8007AFF8->unk3B == 2) {
+            actionId = 4;
+            actionFrames = 0x4B;
+            D_8007AFF8->unk48 &= ~0x4000;
+change_action:
+            func_8027206C(actionId, actionFrames);
+        }
+        break;
+    }
+    func_80273E28();
 }

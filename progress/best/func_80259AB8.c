@@ -1,191 +1,184 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 value[3][2]; } HeightTable80259;
+typedef struct { s32 value[3][2]; } SurfaceTable80259;
+typedef struct { f32 x, y, z; } Position80259;
 
-s32 func_80109318(); /* extern */
-M2C_UNK func_80109A78(s32, s32 *, s32 *, void *);   /* extern */
-M2C_UNK func_8023B094(void *, s32 *, s32 *, void *); /* extern */
-M2C_UNK func_8025D79C(s32, s32 *, s32 *, void *);   /* extern */
-extern M2C_UNK D_2038E4;
-extern M2C_UNK D_2038FC;
+typedef struct {
+    s32 phase;
+    s32 row;
+    s32 timer;
+    s32 column;
+    s32 nextPhase;
+} State80259;
+
+typedef struct {
+    u8 pad0[0x24];
+    Position80259 pos;
+    u8 pad30[0x2C];
+    f32 height;
+    u8 pad60[8];
+    s32 *delay;
+    State80259 *state;
+    u8 pad70;
+    u8 surface;
+    u8 pad72[8];
+    s16 event;
+} Actor80259;
+
+typedef struct {
+    u8 pad0[8];
+    Actor80259 *actor;
+} Node80259;
+
+typedef struct {
+    f32 pad0;
+    f32 height;
+    f32 pad8[2];
+    f32 nextHeight;
+} HeightState80259;
+
+typedef struct {
+    u8 pad0[0xE8];
+    f32 height;
+} Scene80259;
+
+extern HeightTable80259 D_2038E4;
+extern SurfaceTable80259 D_2038FC;
 extern u32 D_8002D4B4;
-extern M2C_UNK D_80052770;
-extern void *D_8005EA2C;
+extern s32 D_80052774;
+extern HeightState80259 *D_8005EA2C;
 extern s32 D_80072C3C;
-extern void *D_80075558;
-extern M2C_UNK D_80075568;
-extern M2C_UNK D_8007558C;
-extern M2C_UNK D_8007BDB8;
+extern Scene80259 *D_80075558;
+extern Actor80259 D_80075568;
+extern Position80259 D_8007558C;
+extern Position80259 D_8007BDB8;
 
-void func_80259AB8(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    s32 sp20;
-    s32 sp24;
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    s32 sp3C;
-    M2C_UNK *temp_s0;
-    M2C_UNK var_a0;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    s16 temp_a0;
-    s16 temp_v0;
-    s32 *temp_a1;
-    s32 temp_a0_2;
-    s32 temp_t0;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    void *temp_a3;
-    void *temp_s1;
+s32 func_80109318(s16, s32, s32);
+void func_80109A78(s32);
+void func_8023B094(void *);
+void func_8025D79C(s32);
 
-    sp10 = M2C_FIELD(&D_2038E4, s32 *, 0);
-    sp14 = M2C_FIELD(&D_2038E4, s32 *, 4);
-    sp18 = M2C_FIELD(&D_2038E4, s32 *, 8);
-    sp1C = M2C_FIELD(&D_2038E4, s32 *, 0xC);
-    sp20 = M2C_FIELD(&D_2038E4, s32 *, 0x10);
-    sp24 = M2C_FIELD(&D_2038E4, s32 *, 0x14);
-    sp28 = M2C_FIELD(&D_2038FC, s32 *, 0);
-    sp2C = M2C_FIELD(&D_2038FC, s32 *, 4);
-    sp30 = M2C_FIELD(&D_2038FC, s32 *, 8);
-    sp34 = M2C_FIELD(&D_2038FC, s32 *, 0xC);
-    sp38 = M2C_FIELD(&D_2038FC, s32 *, 0x10);
-    sp3C = M2C_FIELD(&D_2038FC, s32 *, 0x14);
-    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    temp_a3 = M2C_FIELD(temp_s1, M2C_UNK **, 0x6C);
-    temp_t0 = M2C_FIELD(temp_a3, s32 *, 0);
-    temp_a1 = M2C_FIELD(temp_s1, s32 **, 0x68);
-    switch (temp_t0) {                              /* switch 1; irregular */
-        M2C_FIELD(temp_a3, s32 *, 0) = (s32) M2C_FIELD(temp_a3, s32 *, 0x10);
-        temp_fv0 = *(&sp10 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8)));
-        M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0;
-        M2C_FIELD(temp_s1, f32 *, 0x5C) = temp_fv0;
-        M2C_FIELD(temp_s1, u8 *, 0x71) = (u8) M2C_FIELD((&sp28 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8))), u8 *, 3);
-        temp_v1 = M2C_FIELD(temp_a3, s32 *, 0);
-        switch (temp_v1) {                          /* switch 2; irregular */
-            *temp_a1 = 4;
+void func_80259AB8(Node80259 *node)
+{
+    HeightTable80259 heights = D_2038E4;
+    SurfaceTable80259 surfaces = D_2038FC;
+    Actor80259 *actor = node->actor;
+    State80259 *state = actor->state;
+    s32 phase = state->phase;
+    s32 *delay = actor->delay;
+    s32 row;
+    s32 ticks;
+    s32 remaining;
+    f32 oldHeight;
+    f32 newHeight;
+    f32 delta;
+    Actor80259 *player;
+    HeightState80259 *heightState;
+
+    switch (phase) {
+    case 100:
+        state->phase = state->nextPhase;
+        actor->height = actor->pos.y = heights.value[state->row][state->column];
+        actor->surface = surfaces.value[state->row][state->column];
+        switch (state->phase) {
+        case 1:
+            *delay = 4;
             break;
+        case 3:
             D_80072C3C = 0;
-            *temp_a1 = 0;
+            *delay = 0;
             break;
         }
-        func_8023B094(temp_s1, temp_a1, &sp10, temp_a3);
-        return;
-        temp_v0 = M2C_FIELD(temp_s1, s16 *, 0x7A);
-        M2C_FIELD(temp_a3, s32 *, 0) = 1;
-        M2C_FIELD(temp_a3, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_a3, s32 *, 4) = (s32) temp_v0;
-        M2C_FIELD(temp_s1, s16 *, 0x7A) = 0;
-        M2C_FIELD(temp_s1, f32 *, 0x28) = *(f32 *)(&sp10 + (temp_v0 * 8));
-        return;
-        temp_a0 = M2C_FIELD(temp_s1, s16 *, 0x7A);
-        if (temp_a0 == 3) {
-            if (D_8002D4B4 != 2) {
-                if ((u32) D_8002D4B4 < 3U) {
-                    if (D_8002D4B4 != temp_t0) {
-                        M2C_FIELD(temp_s1, s16 *, 0x7A) = 0;
-                        return;
-                    }
-                    M2C_FIELD(temp_a3, s32 *, 0xC) = 0;
-                    M2C_FIELD(temp_s1, f32 *, 0x28) = *(f32 *)(&sp10 + (M2C_FIELD(temp_a3, s32 *, 4) * 8));
-                    goto block_27;
-                }
-                if (D_8002D4B4 != temp_a0) {
-                    if (D_8002D4B4 != 4) {
-                        M2C_FIELD(temp_s1, s16 *, 0x7A) = 0;
-                        return;
-                    }
-                    M2C_FIELD(temp_a3, s32 *, 0xC) = 0;
-                    goto block_30;
-                }
-                M2C_FIELD(temp_a3, s32 *, 0xC) = temp_t0;
-block_30:
-                M2C_FIELD(temp_a3, s32 *, 0) = 2;
-                func_80109318(0x15D, &D_8007558C, 0, temp_a3);
-                goto block_31;
+        func_8023B094(actor);
+        break;
+
+    case 0:
+        row = actor->event;
+        state->phase = 1;
+        state->column = 0;
+        state->row = row;
+        actor->event = 0;
+        actor->pos.y = heights.value[row][0];
+        break;
+
+    case 1:
+        if (actor->event == 3) {
+            switch (D_8002D4B4) {
+            case 1:
+                state->column = 0;
+                actor->pos.y = heights.value[state->row][0];
+                goto setSurface;
+            case 2:
+                state->column = phase;
+                actor->pos.y = heights.value[state->row][1];
+            setSurface:
+                actor->surface = surfaces.value[state->row][state->column];
+                *delay = 4;
+                break;
+            case 3:
+                state->column = phase;
+                state->phase = 2;
+                func_80109318(0x15D, (s32)&D_8007558C, 0);
+                break;
+            case 4:
+                state->column = 0;
+                state->phase = 2;
+                func_80109318(0x15D, (s32)&D_8007558C, 0);
+                break;
             }
-            M2C_FIELD(temp_a3, s32 *, 0xC) = temp_t0;
-            M2C_FIELD(temp_s1, f32 *, 0x28) = (f32) M2C_FIELD((&sp10 + (M2C_FIELD(temp_a3, s32 *, 4) * 8)), f32 *, 4);
-block_27:
-            M2C_FIELD(temp_s1, u8 *, 0x71) = (u8) M2C_FIELD((&sp28 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8))), u8 *, 3);
-            *temp_a1 = 4;
-block_31:
-            M2C_FIELD(temp_s1, s16 *, 0x7A) = 0;
-            return;
-        }
-        return;
-        temp_v0_2 = *temp_a1;
-        if (temp_v0_2 > 0) {
-            *temp_a1 = temp_v0_2 - 1;
-            return;
-        }
-        temp_fv0_2 = M2C_FIELD(temp_s1, f32 *, 0x28);
-        temp_fv0f = *(&sp10 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8)));
-        M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0f;
-        temp_fv0f_2 = temp_fv0f - temp_fv0_2;
-        M2C_FIELD(&D_80075568, f32 *, 0x28) = (f32) (M2C_FIELD(&D_80075568, f32 *, 0x28) + temp_fv0f_2);
-        M2C_FIELD(&D_8007BDB8, s32 *, 0) = (s32) M2C_FIELD(&D_80075568, s32 *, 0x24);
-        M2C_FIELD(&D_8007BDB8, f32 *, 4) = (f32) M2C_FIELD(&D_80075568, f32 *, 0x28);
-        M2C_FIELD(&D_8007BDB8, s32 *, 8) = (s32) M2C_FIELD(&D_80075568, s32 *, 0x2C);
-        temp_fv0_3 = M2C_FIELD(D_8005EA2C, f32 *, 0x10) + temp_fv0f_2;
-        M2C_FIELD(D_8005EA2C, f32 *, 0x10) = temp_fv0_3;
-        M2C_FIELD(D_8005EA2C, f32 *, 4) = temp_fv0_3;
-        M2C_FIELD(D_80075558, f32 *, 0xE8) = (f32) (M2C_FIELD(D_80075558, f32 *, 0xE8) + temp_fv0f_2);
-        M2C_FIELD(temp_a3, s32 *, 0) = 3;
-        M2C_FIELD(temp_a3, s32 *, 8) = 0x15E;
-        M2C_FIELD(&D_80075568, u8 *, 0x71) = (u8) M2C_FIELD((&sp28 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8))), u8 *, 3);
-        M2C_FIELD(temp_s1, u8 *, 0x71) = (u8) M2C_FIELD((&sp28 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8))), u8 *, 3);
-        temp_s0 = &D_80075568 + 0x24;
-        func_8025D79C(*(&sp28 + ((M2C_FIELD(temp_a3, s32 *, 0xC) * 4) + (M2C_FIELD(temp_a3, s32 *, 4) * 8))), temp_a1, &sp10, temp_a3);
-        func_80109318(0x162, temp_s0, 0);
-        D_80072C3C = func_80109318(0x160, temp_s0, 1);
-        return;
-        temp_v1_2 = M2C_FIELD(temp_a3, s32 *, 8);
-        if (temp_v1_2 > 0) {
-            temp_a0_2 = temp_v1_2 - M2C_FIELD(&D_80052770, s32 *, 4);
-            M2C_FIELD(temp_a3, s32 *, 8) = temp_a0_2;
-            if ((temp_v1_2 >= 0x15) && (temp_a0_2 < 0x15)) {
-                func_80109A78(D_80072C3C, temp_a1, &sp10, temp_a3);
-                var_a0 = 0x163;
-block_45:
-                func_80109318(var_a0, &D_8007558C, 0);
-            } else if (D_80072C3C == 0) {
-                D_80072C3C = func_80109318(0x160, &D_8007558C, 1, temp_a3);
-                return;
-            }
-        } else {
-            M2C_FIELD(temp_a3, s32 *, 0) = 4;
-            return;
+            actor->event = 0;
         }
         break;
-        temp_v1_3 = *temp_a1;
-        if (temp_v1_3 < 4) {
-            *temp_a1 = temp_v1_3 + 1;
-            return;
+
+    case 2:
+        ticks = *delay;
+        if (ticks > 0) {
+            *delay = ticks - 1;
+            break;
         }
-        var_a0 = 0x161;
-        M2C_FIELD(temp_s1, s16 *, 0x7A) = 0;
-        M2C_FIELD(temp_a3, s32 *, 0) = 1;
-        goto block_45;
+        player = &D_80075568;
+        oldHeight = actor->pos.y;
+        newHeight = heights.value[state->row][state->column];
+        actor->pos.y = newHeight;
+        delta = newHeight - oldHeight;
+        player->pos.y += delta;
+        D_8007BDB8 = player->pos;
+        heightState = D_8005EA2C;
+        heightState->height = heightState->nextHeight += delta;
+        D_80075558->height += delta;
+        state->phase = 3;
+        state->timer = 0x15E;
+        player->surface = surfaces.value[state->row][state->column];
+        actor->surface = surfaces.value[state->row][state->column];
+        func_8025D79C(surfaces.value[state->row][state->column]);
+        func_80109318(0x162, (s32)&player->pos, 0);
+        D_80072C3C = func_80109318(0x160, (s32)&player->pos, 1);
+        break;
+
+    case 3:
+        ticks = state->timer;
+        if (ticks > 0) {
+            remaining = ticks - D_80052774;
+            state->timer = remaining;
+            if (ticks >= 0x15 && remaining < 0x15) {
+                func_80109A78(D_80072C3C);
+                func_80109318(0x163, (s32)&D_8007558C, 0);
+            } else if (D_80072C3C == 0) {
+                D_80072C3C = func_80109318(0x160, (s32)&D_8007558C, 1);
+            }
+        } else {
+            state->phase = 4;
+        }
+        break;
+
+    case 4:
+        ticks = *delay;
+        if (ticks < 4) {
+            *delay = ticks + 1;
+        } else {
+            actor->event = 0;
+            state->phase = 1;
+            func_80109318(0x161, (s32)&D_8007558C, 0);
+        }
+        break;
     }
 }

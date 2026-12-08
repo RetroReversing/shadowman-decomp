@@ -1,67 +1,48 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-
-s32 func_80220028(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32); /* extern */
-s32 func_802204A4(s32);                             /* extern */
+s32 func_80220028(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern u16 D_8002C112;
-extern s32 D_800569E0;
+extern f32 D_800569E0[];
+typedef struct {
+  s16 x; u16 y; s16 m4; s16 m6; s16 w; u16 h;
+  s32 data; s32 pal; u8 fmt; u8 type;
+} Rec;
+s32 func_802203FC(s32 dl, Rec *rec)
+{
+  f32 f;
+  s16 count;
+  s16 rowH;
+  s16 step;
+  s16 i;
+  s16 y;
+  s16 rest;
+  s32 data;
 
-s32 func_802203FC(s32 arg0, void *arg1) {
-    f32 temp_fs0;
-    f32 temp_fv0f;
-    s16 temp_a1;
-    s32 temp_s5;
-    s16 temp_v0;
-    s16 temp_v0_2;
-    s16 temp_v1;
-    s16 var_s4;
-    s32 temp_lo;
-    s32 temp_lo_2;
-    s32 temp_t0;
-    s32 var_a3;
-s32 __repair_result_var_a3;
-s32 __repair_result___repair_result_var_a3;
-    s32 var_s2;
-    u16 var_s1;
-    u16 *__base_D_8002C112;
-
-    __base_D_8002C112 = &D_8002C112;
-
-    var_a3 = arg0;
-    if ((*(s32 *)((char *)(arg1) + 0x10)) != 0) {
-        return func_802204A4(var_a3);
-    }
-    temp_a1 = (*(s16 *)((char *)(arg1) + 0xA));
-    temp_lo = temp_a1 / (s16) (s32) (*(f32 *)0x2000F8 / ((f32) (*(s16 *)((char *)(arg1) + 8)) * *(((*(u8 *)((char *)(arg1) + 0x15)) * 4) + &D_800569E0)));
-    temp_lo_2 = temp_a1 / (s16) temp_lo;
-    var_s1 = (*(u16 *)((char *)(arg1) + 2));
-    var_s2 = (*(s32 *)((char *)(arg1) + 0xC));
-    temp_v1 = temp_lo - 1;
-    var_s4 = temp_v1;
-    if ((temp_lo - 1) != -1) {
-        temp_fs0 = *(f32 *)0x2000FC;
-        temp_s5 = (s16) (s32) ((f32) ((*(s16 *)((char *)(arg1) + 8)) * (s16) temp_lo_2) * *(((*(u8 *)((char *)(arg1) + 0x15)) * 4) + &D_800569E0));
-loop_5:
-        temp_t0 = (s16) var_s1 + (s16) temp_lo_2;
-        if ((s16) var_s1 < (s32) (*__base_D_8002C112)) {
-            if (temp_t0 > 0) {
-                __repair_result___repair_result_var_a3 = func_80220028(__repair_result___repair_result_var_a3, (*(u8 *)((char *)(arg1) + 0x15)), (*(u8 *)((char *)(arg1) + 0x14)), var_s2, (s32) (*(s16 *)((char *)(arg1) + 8)), (s32) (s16) temp_lo_2, (f32) (*(s16 *)((char *)(arg1) + 0)), (f32) (s16) var_s1, (f32) ((*(s16 *)((char *)(arg1) + 0)) + (*(s16 *)((char *)(arg1) + 8))), (f32) temp_t0, temp_fs0, temp_fs0);
-            }
-            var_s2 += temp_s5;
-            var_s4 = temp_v0;
-            temp_v0 = var_s4 - 1;
-            var_s1 += temp_lo_2;
-            if (temp_v0 == -1) {
-                goto block_9;
-            }
-            goto loop_5;
-        }
-    } else {
-block_9:
-        temp_v0_2 = ((u16) (*(s16 *)((char *)(arg1) + 0xA)) + (*(u16 *)((char *)(arg1) + 2))) - var_s1;
-        if ((temp_v0_2 > 0) && ((s16) var_s1 < (s32) (*__base_D_8002C112))) {
-            temp_fv0f = *(f32 *)0x200100;
-            __repair_result_var_a3 = func_80220028(__repair_result_var_a3, (*(u8 *)((char *)(arg1) + 0x15)), (*(u8 *)((char *)(arg1) + 0x14)), var_s2, (s32) (*(s16 *)((char *)(arg1) + 8)), (s32) temp_v0_2, (f32) (*(s16 *)((char *)(arg1) + 0)), (f32) (s16) var_s1, (f32) ((*(s16 *)((char *)(arg1) + 0)) + (*(s16 *)((char *)(arg1) + 8))), (f32) ((s16) var_s1 + temp_v0_2), temp_fv0f, temp_fv0f);
-        }
-    }
-    return __repair_result_var_a3;
+  if (rec->pal) {
+    f = *(f32 *)0x2000F4 / (D_800569E0[rec->type] * rec->w);
+  } else {
+    f = *(f32 *)0x2000F8 / (D_800569E0[rec->type] * rec->w);
+  }
+  count = (s16)rec->h / (s16)f;
+  rowH = (s16)rec->h / count;
+  y = rec->y;
+  data = rec->data;
+  step = rec->w * rowH * D_800569E0[rec->type];
+  i = count - 1;
+  if (i != -1) {
+    f32 c = *(f32 *)0x2000FC;
+    do {
+      if (y >= D_8002C112) {
+        return dl;
+      }
+      if (y + rowH > 0) {
+        dl = func_80220028(dl, rec->type, rec->fmt, data, rec->w, rowH, rec->x, y, rec->x + rec->w, y + rowH, c, c);
+      }
+      data += step;
+      y += rowH;
+    } while (--i != -1);
+  }
+  rest = rec->h + rec->y - y;
+  if (rest > 0 && y < D_8002C112) {
+    dl = func_80220028(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, *(f32 *)0x200100, *(f32 *)0x200100);
+  }
+  return dl;
 }

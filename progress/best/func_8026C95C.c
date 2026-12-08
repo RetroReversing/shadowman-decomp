@@ -1,90 +1,95 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-M2C_UNK func_8011BA20(f32 *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_802244AC(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_802383C0(M2C_UNK *);                   /* extern */
-M2C_UNK func_802397D0(s32);                         /* extern */
-M2C_UNK func_8023981C(s32);                         /* extern */
-M2C_UNK func_802398C8(f32 *, f32 *, f32 *);         /* extern */
-M2C_UNK func_80239AEC(s32 *, f32 *);                /* extern */
-M2C_UNK func_8026CB44(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8026CB74(M2C_UNK *, s32, s32, s32, f32); /* extern */
-s32 func_80296738(M2C_UNK);                         /* extern */
-s32 func_802968C0(s32, f32);                        /* extern */
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec3;
+typedef struct 
+{
+  f32 m[3][3];
+  Vec3 t;
+} Mtx34;
+typedef struct 
+{
+  u8 data[0x18];
+} Handle;
+typedef struct 
+{
+  Vec3 pos;
+  Vec3 rot;
+  f32 scale;
+  Mtx34 mtx;
+  s32 anim;
+  s32 unk50;
+  s32 unk54;
+  u8 unk58;
+  u8 pad59[0xF];
+  s32 prev;
+  u8 pad6C[0xC];
+} Work;
+void func_8011BA20(void *, s32, s32);
+s32 func_80296738(s32);
+s32 func_802968C0(s32, f32);
+void func_8026CB74(Handle *, u8, s32, s32, f32);
+void func_8026CB44(Handle *, u16);
+void func_802397D0(void *);
+void func_80239AEC(Work *, Mtx34 *);
+void func_802398C8(void *, void *, void *);
+void func_802383C0(Handle *);
+void func_802244AC(Handle *, s32);
+void func_8023981C(void *);
 extern s32 D_8002C1B0;
-extern s32 D_8005EA2C;
-extern s32 D_80075558;
-
-void func_8026C95C(s32 arg0, s32 arg1, M2C_UNK arg2, s32 arg3, s32 arg4, void *arg5, void *arg6, s32 arg7, s32 arg9, s32 arg10, f32 arg11) {
-    M2C_UNK sp18;
-    s32 sp30;
-    s32 sp34;
-    s32 sp38;
-    M2C_UNK32 sp3C;
-    M2C_UNK32 sp40;
-    M2C_UNK32 sp44;
-    f32 sp48;
-    f32 sp4C;
-    M2C_UNK32 sp70;
-    M2C_UNK32 sp74;
-    M2C_UNK32 sp78;
-    s32 sp7C;
-    s32 sp80;
-    s32 sp84;
-    s8 sp88;
-    s32 sp98;
-    f32 spA8;
-    f32 spD8;
-    f32 spE8;
-    f32 spF8;
-    f32 *temp_a0;
-    f64 var_f4;
-
-    func_8011BA20(&spD8, 0, 0x30);
-    sp30 = M2C_FIELD(arg5, s32 *, 0);
-    sp34 = M2C_FIELD(arg5, s32 *, 4);
-    sp38 = M2C_FIELD(arg5, s32 *, 8);
-    sp3C = 0;
-    sp40 = 0;
-    sp44 = 0;
-    sp80 = 0;
-    sp84 = 0;
-    sp48 = *(f32 *)0x20E490;
-    sp88 = (s8) arg7;
-    var_f4 = (f64) arg1;
-    sp98 = func_80296738(arg2);
-    if (arg1 < 0) {
-        var_f4 += *(f64 *)0x20E498;
+extern u8 *D_8005EA2C;
+extern u8 *D_80075558;
+void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, s32 arg9, s32 arg10, f32 arg11)
+{
+  Handle handle;
+  Work work;
+  Mtx34 tmp;
+  Mtx34 scale;
+  u8 *p;
+  func_8011BA20(&scale, 0, 0x30);
+  work.pos = *arg5;
+  work.rot.x = 0;
+  work.rot.y = 0;
+  work.rot.z = 0;
+  work.unk50 = 0;
+  work.unk54 = 0;
+  work.scale = *((f32 *) 0x20E490);
+  work.unk58 = arg7;
+  work.prev = func_80296738(arg2);
+  {
+    f64 d = (s32) arg1;
+    loop_goto_1:
+    {
+      if (((s32) arg1) < 0)
+      {
+        d += *((f64 *) 0x20E498);
+      }
     }
-    sp7C = func_802968C0(arg0, (f32) var_f4);
-    func_8026CB74(&sp18, arg7 & 0xFF, arg9, arg10, arg11);
-    func_8026CB44(&sp18, arg3 & 0xFFFF);
-    spD8 = M2C_FIELD(arg6, f32 *, 0);
-    spE8 = M2C_FIELD(arg6, f32 *, 4);
-    spF8 = M2C_FIELD(arg6, f32 *, 8);
-    func_802397D0(D_8005EA2C + 0x3C);
-    func_80239AEC(&sp30, &sp4C);
-    sp70 = sp3C;
-    sp74 = sp40;
-    sp78 = sp44;
-    func_802398C8(D_80075558 + (arg4 << 6), &sp4C, &spA8);
-    func_802398C8(&spA8, &spD8, &spA8);
-    temp_a0 = D_8005EA2C + 0x3C;
-    func_802398C8(temp_a0, &spA8, temp_a0);
-    func_802383C0(&sp18);
-    D_8002C1B0 = sp98;
-    func_802244AC(&sp18, 1);
-    func_8023981C(D_8005EA2C + 0x3C);
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+    work.anim = func_802968C0(arg0, (f32) d);
+  }
+  func_8026CB74(&handle, arg7, arg9, arg10, arg11);
+  func_8026CB44(&handle, arg3);
+  scale.m[0][0] = arg6[0];
+  scale.m[1][1] = arg6[1];
+  scale.m[2][2] = arg6[2];
+  func_802397D0(D_8005EA2C + 0x3C);
+  func_80239AEC(&work, &work.mtx);
+  work.mtx.t.x = work.rot.x;
+  work.mtx.t.y = work.rot.y;
+  work.mtx.t.z = work.rot.z;
+  func_802398C8(D_80075558 + (arg4 << 6), &work.mtx, &tmp);
+  func_802398C8(&tmp, &scale, &tmp);
+  p = D_8005EA2C + 0x3C;
+  func_802398C8(p, &tmp, p);
+  func_802383C0(&handle);
+  D_8002C1B0 = work.prev;
+  func_802244AC(&handle, 1);
+  func_8023981C(D_8005EA2C + 0x3C);
 }
+

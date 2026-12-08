@@ -1,134 +1,160 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct Entity Entity;
+struct Entity {
+    u8 unk00[0x18];
+    s16 unk18;
+    u8 unk1A[2];
+    u16 effect;
+    u8 unk1E[4];
+    s16 unk22;
+    u8 unk24[0x14];
+    u8 unk38;
+    u8 unk39[2];
+    u8 reaction;
+    u8 unk3C[4];
+    u8 kind;
+    u8 unk41[3];
+    u32 flags;
+    u32 flags48;
+    u8 unk4C[3];
+    s8 unk4F;
+    u8 unk50[4];
+    s8 unk54;
+    u8 unk55;
+    s8 unk56;
+    u8 unk57[3];
+    s16 health;
+    u8 unk5C[0xB0];
+    Entity *linked;
+};
 
-M2C_UNK func_80270090(); /* extern */
-M2C_UNK func_80274468(void *);                      /* extern */
-M2C_UNK func_80274574(M2C_UNK, void *, u8);         /* extern */
-M2C_UNK func_80274A3C(void *, void *);              /* extern */
-M2C_UNK func_802753F0(void *);                      /* extern */
-s32 func_802BA1A0();     /* extern */
-extern M2C_UNK D_212078;
-extern void *D_8007AFF8;
+typedef struct {
+    u8 unk00[4];
+    u16 health;
+    u8 unk06[2];
+    s16 threshold;
+    u8 unk0A[0x1B];
+    u8 resistance;
+    u8 unk26[0x46];
+} EntityType;
+
+extern Entity *D_8007AFF8;
+extern EntityType D_212078[];
 extern u8 D_8007DB80;
 
-void func_80270E5C(void) {
-    M2C_UNK var_a1;
-    f32 var_fv0f;
-    s32 temp_a1;
-    s32 temp_a3;
-    s32 temp_v1_3;
-    u16 temp_v0;
-    u8 temp_a2;
-    u8 temp_v1;
-    void **var_v0;
-    void **var_v0_2;
-    void *temp_v1_2;
+void func_80270090(u8);
+void func_80274468(void);
+void func_80274574(s32);
+void func_80274A3C(Entity *);
+void func_802753F0(void);
+s32 func_802BA1A0(s32);
 
-    M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) & 0xFFFEFFFF);
-    if (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u16 *, 0x1C) != 0) {
-        if ((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40) == 0x26) && (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x38) == 2) && (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & 0x10000000)) {
-            func_80274A3C(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0));
+void func_80270E5C(void) {
+    Entity *p, *linked, *current;
+    EntityType *types;
+    s32 reaction, kind;
+    u32 flags, flags48;
+    f32 damage, resistance, health;
+    s16 healthPercent;
+    s16 threshold;
+
+    p = D_8007AFF8;
+    p->flags48 &= ~0x10000;
+    if (!p->effect)
+        return;
+    if (p->kind == 0x26 && p->unk38 == 2 && (p->flags & 0x10000000))
+        func_80274A3C(p);
+
+    current = D_8007AFF8;
+    if (current->flags & 0x10000)
+        goto clearEffect;
+    kind = current->kind;
+    if (kind != 8 && kind != 0x33)
+        func_802753F0();
+    p = D_8007AFF8;
+    reaction = p->reaction;
+    if (!reaction) {
+        linked = p->linked;
+        if (linked != NULL) {
+            u16 effect = linked->effect & 2;
+            linked->effect = effect;
+            if (!effect)
+                goto clearEffect;
         }
-        var_v0 = &D_8007AFF8;
-        if (!(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & 0x10000)) {
-            temp_v1 = M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40);
-            if (temp_v1 != 8) {
-                if (temp_v1 != 0x33) {
-                    func_802753F0(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0));
-                }
+        func_80274574(-1);
+        goto clearEffect;
+    }
+
+    types = D_212078;
+    resistance = (f32)(100 - types[p->kind].resistance);
+    damage = (f32)p->effect * resistance * *(f32 *)0x213F90 * *(f32 *)0x213F94;
+    if (reaction == 0xE && !(p->flags & 0x2000))
+        damage = (f32)p->health;
+    if (D_8007DB80 == 1)
+        damage = (f32)D_8007AFF8->health;
+
+    p = D_8007AFF8;
+    health = (f32)p->health - damage;
+    flags48 = p->flags48 | 0x10000;
+    p->flags48 = flags48;
+    *(volatile s16 *)&p->health = (s16)(s32)health;
+    if (flags48 & 0x800) {
+        types = D_212078;
+        healthPercent = (s16)types[p->kind].health / 100;
+        if (healthPercent * 20 >= p->health)
+            p->flags48 = flags48 & ~0x800;
+    }
+
+    p = D_8007AFF8;
+    if (p->kind == 0x21) {
+        p->unk18 = -1;
+        p->unk22 = -1;
+        p->unk4F = 0;
+    }
+    p = D_8007AFF8;
+    if (p->health > 0) {
+        flags = p->flags;
+        if (!(flags & 0x4000)) {
+            flags &= ~1;
+            types = D_212078;
+            threshold = types[p->kind].threshold;
+            flags &= ~0x80000;
+            p->flags = flags;
+            if ((f32)threshold <= damage) {
+                p->flags = flags | 0x80000;
+                p->flags48 &= ~0x4000;
             }
-            temp_a2 = M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x3B);
-            if (temp_a2 == 0) {
-                temp_v1_2 = M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), M2C_UNK **, 0x10C);
-                if ((temp_v1_2 == NULL) || (temp_v0 = M2C_FIELD(temp_v1_2, u16 *, 0x1C) & 2, M2C_FIELD(temp_v1_2, u16 *, 0x1C) = temp_v0, (temp_v0 != 0))) {
-                    func_80274574(-1, M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), temp_a2);
-                    var_v0 = (void **)0x80080000;
-                } else {
-                    goto block_48;
-                }
-                goto block_49;
-            }
-            var_fv0f = (f32) M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u16 *, 0x1C) * (f32) (0x64 - M2C_FIELD(((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40) * 0x6C) + &D_212078), u8 *, 0x25)) * *(f32 *)0x213F90 * *(f32 *)0x213F94;
-            if ((temp_a2 == 0xE) && !(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & 0x2000)) {
-                var_fv0f = (f32) M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A);
-            }
-            if (D_8007DB80 == 1) {
-                var_fv0f = (f32) M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A);
-            }
-            temp_a3 = M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) | 0x10000;
-            M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) = temp_a3;
-            M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A) = (s16) (s32) ((f32) M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A) - var_fv0f);
-            var_a1 = 0x51EB0000;
-            if (temp_a3 & 0x800) {
-                var_a1 = 0x51EB851F;
-                if (((s16) (M2C_FIELD(((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40) * 0x6C) + &D_212078), u16 *, 4) / 100) * 0x14) >= M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A)) {
-                    M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) = (s32) (temp_a3 & ~0x800);
-                }
-            }
-            if (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40) == 0x21) {
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x18) = -1;
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x22) = -1;
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s8 *, 0x4F) = 0;
-            }
-            if (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s16 *, 0x5A) > 0) {
-                temp_v1_3 = M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44);
-                var_v0 = &D_8007AFF8;
-                if (!(temp_v1_3 & 0x4000)) {
-                    temp_a1 = temp_v1_3 & ~1 & 0xFFF7FFFF;
-                    M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) = temp_a1;
-                    if ((f32) M2C_FIELD(((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40) * 0x6C) + &D_212078), s16 *, 8) <= var_fv0f) {
-                        M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) = (s32) (temp_a1 | 0x80000);
-                        M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) & ~0x4000);
-                    }
-                    if (!(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & 0x80000) && (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x3B) == 0x13)) {
-                        M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u16 *, 0x1C) = 0U;
-                        return;
-                    }
-                    if (!(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) & 0x4000)) {
-                        M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s8 *, 0x54) = 0;
-                        func_80270090(0xC, temp_a1, 0xFFF7FFFF, M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0));
-                        var_v0 = (void **)0x80080000;
-                        goto block_49;
-                    }
-                    M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u16 *, 0x1C) = 0U;
+            p = D_8007AFF8;
+            if (!(p->flags & 0x80000)) {
+                if (p->reaction == 0x13) {
+                    p->effect = 0;
                     return;
                 }
-                goto block_49;
             }
-            if (func_802BA1A0(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40), var_a1, M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0)) != 1) {
-
-            } else if (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, -0x5008), s8 *, 0x56) != 2) {
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, -0x5008), s32 *, 0x44) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, -0x5008), s32 *, 0x44) | 0x2000);
+            p = D_8007AFF8;
+            if (p->flags48 & 0x4000) {
+                p->effect = 0;
+                return;
             }
-            if ((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & 0x2000) && ((M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s8 *, 0x56) != 3) || (func_802BA1A0(M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), u8 *, 0x40)) == 1))) {
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x48) & ~0x4000);
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & ~1);
-                func_80270090(0xE, (s32) M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0));
-                var_v0_2 = (void **)0x80080000;
-            } else {
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s8 *, 0x54) = 0;
-                func_80270090(0);
-                M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) = (s32) (M2C_FIELD(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0), s32 *, 0x44) & ~2);
-                func_80274468(M2C_FIELD(&D_8007AFF8, M2C_UNK **, 0));
-                var_v0_2 = &D_8007AFF8;
-            }
-            M2C_FIELD(*var_v0_2, s16 *, 0x5A) = 0;
-block_48:
-            var_v0 = &D_8007AFF8;
-            goto block_49;
+            p->unk54 = 0;
+            func_80270090(0xC);
         }
-block_49:
-        M2C_FIELD(*var_v0, s16 *, 0x1C) = 0;
+    } else {
+        if (func_802BA1A0(p->kind) == 1 && D_8007AFF8->unk56 != 2)
+            D_8007AFF8->flags |= 0x2000;
+        p = D_8007AFF8;
+        if ((p->flags & 0x2000) && (p->unk56 != 3 || func_802BA1A0(p->kind) == 1)) {
+            p = D_8007AFF8;
+            p->flags48 &= ~0x4000;
+            p->flags &= ~1;
+            func_80270090(0xE);
+        } else {
+            D_8007AFF8->unk54 = 0;
+            func_80270090(0);
+            D_8007AFF8->flags &= ~2;
+            func_80274468();
+        }
+        D_8007AFF8->health = 0;
     }
+clearEffect:
+    D_8007AFF8->effect = 0;
 }

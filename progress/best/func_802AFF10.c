@@ -1,26 +1,30 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_80109918();
 s32 func_802A7CD4();
-
-void func_802AFF10(void *arg0) {
-    func_802A7CD4();
-    M2C_FIELD(arg0, u8 *, 0x48) = 0xFF;
-    M2C_FIELD(arg0, u8 *, 0x49) = 0xC8;
-    M2C_FIELD(arg0, u8 *, 0x50) |= 1;
-    M2C_FIELD(arg0, s8 *, 0x4A) = 0;
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) *(f32 *)0x216838;
-    M2C_FIELD(arg0, s32 *, 0x1C) = func_80109918(arg0 + 0x54, 0x7F, *(s16 *)0x216C2C);
+s32 func_80109918();
+typedef struct 
+{
+  char pad0[0x1C];
+  s32 result;
+  char pad20[0x18];
+  f32 value;
+  char pad3C[0xC];
+  u8 r;
+  u8 g;
+  u8 b;
+  char pad4B[5];
+  u8 flags;
+  char pad51[3];
+  char data[1];
+} Record;
+void func_802AFF10(Record *p)
+{
+  u8 flags;
+  f32 value;
+  s32 arg;
+  func_802A7CD4(p);
+ do { p->r = 0xFF; p->g = 0xC8; flags = p->flags; value = *((f32 *) 0x216838); } while (0);
+  p->flags = flags | 1;
+  arg = *((s16 *) 0x216C2C);
+  p->b = 0;
+  p->value = value;
+  p->result = func_80109918(p->data, 0x7F, arg);
 }

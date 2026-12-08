@@ -1,150 +1,345 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u8 type; u8 p1[3]; s32 arg; u8 dur; u8 p9[3]; } Cmd;
+typedef struct { u8 p0[8]; f32 f8; } Obj;
+typedef struct Script {
+    s32 f0; Cmd *cur; Cmd *base; Obj *obj;
+    u8 flag; u8 state; u16 timer;
+    s32 vals[10]; s32 cnt; f32 f40; s32 flags;
+} Script;
+typedef struct { u16 a; u16 b; } Info;
+typedef struct Actor {
+    u8 p0; u8 f1; u8 p2[0xE];
+    f32 vx, vy, vz, f1C; u8 p20[4]; f32 f24;
+    s16 f28; s16 p2A; s16 f2C; s16 p2E;
+    f32 f30, f34, f38; s32 f3C; s16 f40; s16 p42; s32 f44; s16 f48;
+    u8 p4A[0x13]; u8 f5D; u8 p5E[9]; u8 f67; Info *f68;
+    u8 p6C[0x50]; u8 fBC[0x48];
+    Script *scr; s32 f108; s32 tm[2]; s32 p114[2]; s32 f11C; s32 p120;
+    s32 (*fn124)(struct Actor *); u8 p128[0x10]; u8 f138;
+} Actor;
+typedef struct { u8 p0[0xC]; f32 v0, v1, v2; u8 p18[0xC]; Vec3 pos; } Player;
+typedef struct { u8 p0[0x3B]; u8 f3B; u8 p3C[4]; u8 f40; u8 p41[0x3F]; f32 f80; } Glob;
+typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f38; u8 p3C[0x30]; } Tbl;
 
-void func_8010D13C(void *, void *, s32 *); /* matched callee */
-void func_8010D1A0(void *); /* matched callee */
-void func_802403D4(void); /* matched callee */
-/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */
-M2C_UNK func_8010BCF4(void *);                      /* extern */
-extern M2C_UNK D_80052770;
+extern Tbl D_212078[];
+extern s32 D_80052770[];
 extern u16 D_80052776;
-extern void *D_8006A4FC;
-extern M2C_UNK D_8007558C;
-extern void *D_8007AFF8;
-extern M2C_UNK jtbl_102058;
+extern Player *D_8006A4FC;
+extern Vec3 D_8007558C;
+extern Glob *D_8007AFF8;
 
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x58, 0x5c, 0x60, 0x64, 0x68, 0x6c, 0x70, 0x74, 0x78, 0x7c, 0x88, 0x8c, 0x98, 0x9c, 0xa0, 0xa4], gap at: 0x80. */
-s32 func_8010D9EC(void *arg0, void *arg1) {
-    M2C_UNK sp40;
-    M2C_UNK *sp50;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    u32 temp_v1;
-    u8 temp_a0;
-    void *temp_a1;
-    void *temp_s6;
-    void *var_s1;
+s32 func_8010BCF4(Actor *);
+void func_8010BD70(Actor *, s32);
+u8 func_8010C35C(Actor *);
+u8 func_8010BE98(Actor *, s32);
+void func_8010B470(f32);
+f32 func_802403D4(Vec3 *, Vec3 *, f32);
+s16 func_8010D490(Vec3 *, s32, s32);
+s16 func_8010D28C(Vec3 *, s32, s32);
+s32 func_8010D0CC(Script *);
+u8 func_8010D1B0(Actor *, f32);
+u8 func_8010D988(Actor *);
+u8 func_8010C5E8(Actor *, Vec3 *, s32);
+void func_8010CED8(Script *, Actor *, s32);
+void func_8010D1A0(Actor *);
+void func_8010D13C(Actor *, u8 *, s32);
+void func_80267F78(f32, Vec3 *, s32, s32);
+f32 __builtin_fabsf(f32);
 
-    var_s1 = arg0;
-    if ((var_s1 == NULL) || (M2C_FIELD(var_s1, s32 *, 4) == 0)) {
-        goto block_2;
+s32 func_8010D9EC(Script *s, Actor *a) {
+    Vec3 g1, g2, b1, b2;
+    Vec3 *pb;
+    Player *pl;
+    f32 k0, k1, k2;
+    Cmd *next;
+    s32 dbg;
+    s32 t;
+
+    dbg = 0;
+    next = NULL;
+    if (s == NULL || s->cur == NULL) {
+        return 0;
     }
-    if (M2C_FIELD(var_s1, s32 *, 0xC) != 0) {
-        temp_v1_2 = M2C_FIELD(arg1, s32 *, 0x10C);
-        if (temp_v1_2 != 0x05F5E0FF) {
-            if (temp_v1_2 > 0) {
-                M2C_FIELD(arg1, s32 *, 0x10C) = (s32) (temp_v1_2 - M2C_FIELD(&D_80052770, s32 *, 4));
-            } else if (M2C_FIELD(var_s1, s32 *, 0x44) & 1) {
-                if (M2C_FIELD(var_s1, s32 *, 0) != 0) {
-                    M2C_FIELD(arg1, s8 *, 0x67) = 1;
-                    func_8010D1A0(arg1);
-                    var_s1 = M2C_FIELD(arg1, M2C_UNK **, 0x104);
-                    M2C_FIELD(var_s1, s32 *, 4) = (s32) (M2C_FIELD(var_s1, s32 *, 8) + (M2C_FIELD(arg1, s32 *, 0x108) * 0xC));
+    if (s->obj == NULL) {
+        return 0;
+    }
+    t = a->tm[0];
+    if (t != 99999999) {
+        if (t > 0) {
+            a->tm[0] = t - D_80052770[1];
+        } else if ((s->flags & 1) && s->f0 != 0) {
+            a->f67 = 1;
+            func_8010D1A0(a);
+            s = a->scr;
+            s->cur = s->base + a->f108;
+        }
+    }
+    t = a->tm[1];
+    if (t != 99999999) {
+        if (t > 0) {
+            a->tm[1] = t - D_80052770[1];
+        } else if ((s->flags & 2) && s->f0 != 0) {
+            a->f67 = 1;
+            func_8010D1A0(a);
+        }
+    }
+    if (a->f5D != 0) {
+        if ((s->flags & 8) && s->f0 != 0) {
+            a->f67 = 1;
+            func_8010D1A0(a);
+        }
+        a->f5D = 0;
+    }
+    if (a->f1 == 0) {
+        if ((s->flags & 0x20) && s->f0 != 0) {
+            a->f67 = 1;
+            func_8010D1A0(a);
+        }
+    }
+    if (a->f1 != 0) {
+        if ((s->flags & 0x40) && s->f0 != 0) {
+            a->f67 = 1;
+            func_8010D1A0(a);
+        }
+    }
+    if (s->obj->f8 * s->obj->f8 < D_8007AFF8->f80 && (s->flags & 0x10) && s->f0 != 0) {
+        a->f67 = 1;
+        func_8010D1A0(a);
+    }
+    if (a->f138 >= 10 && (s->flags & 0x80) && s->f0 != 0) {
+        a->f67 = 1;
+        func_8010D1A0(a);
+    }
+    a->f67 = 0;
+    if (s->cur->dur < 0xFE) {
+        s->timer += D_80052776;
+    }
+    func_8010BCF4(a);
+
+    pl = (Player *)((u8 *)&D_8007558C - 0x24);
+    pb = &b2;
+    k0 = *(f32 *)0x102048;
+    k1 = *(f32 *)0x10204C;
+    k2 = *(f32 *)0x102050;
+
+    for (;;) {
+        Cmd *c;
+        switch (s->cur->type) {
+        case 1:
+            func_8010BD70(a, a->f68->b);
+            a->f2C = -2;
+            if (func_8010C35C(a)) s->flag = 1;
+            break;
+        case 2:
+            switch (s->state) {
+            case 0: {
+                f32 r1, r2;
+                b2 = D_8006A4FC->pos;
+                b1 = b2;
+                b1.x += -a->vx * k0;
+                b1.y += -a->vy * k0 + k1;
+                b1.z += -a->vz * k0;
+                b2.x += a->vx * k0;
+                b2.y += a->vy * k0 + k1;
+                b2.z += a->vz * k0;
+                r1 = func_802403D4(&D_8007558C, &b1, k2);
+                r2 = func_802403D4(&D_8007558C, pb, k2);
+                if (r2 == 0.0f) r2 = *(f32 *)0x102044;
+                if (r1 == 0.0f) r1 = *(f32 *)0x102044;
+                if (r2 < r1) {
+                    a->f24 = (f32)(-s->cur->arg);
+                } else {
+                    a->f24 = (f32)s->cur->arg;
+                    s->state++;
+                }
+                break;
+            }
+            case 1:
+                func_8010B470(a->f24);
+                break;
+            }
+            func_8010BD70(a, a->f68->b);
+            break;
+        case 3:
+            if (func_8010BE98(a, s->cur->arg)) s->flag = 1;
+            break;
+        case 4:
+            dbg = a->fn124(a);
+            s->flag = 1;
+            break;
+        case 5:
+            switch (s->state) {
+            case 0:
+                a->f11C = s->cur->arg;
+                s->state++;
+                break;
+            case 1:
+                if (--a->f11C == 0) s->flag = 1;
+                break;
+            }
+            break;
+        case 6:
+            switch (s->state) {
+            case 0:
+                a->f28 = -3;
+                a->f2C = func_8010D490(&D_8006A4FC->pos, a->f44, a->f48);
+                if (a->f2C == -1) s->flag = 1;
+                s->state++;
+                break;
+            case 1:
+                func_8010BD70(a, a->f68->b);
+                if (func_8010C35C(a)) s->flag = 1;
+                break;
+            }
+            break;
+        case 7: {
+            f32 f = a->f1C * *(f32 *)0x1020C4;
+            f32 n;
+            if (f > *(f32 *)0x1020C8) f = *(f32 *)0x1020C8;
+            else if (f < *(f32 *)0x1020CC) f = *(f32 *)0x1020CC;
+            func_8010B470(f);
+            n = (f32)(s->cur->arg * s->cur->arg);
+            {
+                f32 dx = pl->pos.x - D_8006A4FC->pos.x;
+                f32 dz = pl->pos.z - D_8006A4FC->pos.z;
+                if (__builtin_fabsf(dx * dx + dz * dz) < n) {
+                    func_80267F78((f32)(D_212078[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
+                    s->flag = 1;
                 }
             }
+            g1 = D_8006A4FC->pos;
+            g1.y += D_212078[D_8007AFF8->f40].f38;
+            g2.x = g1.x + D_8006A4FC->v0 * k2;
+            g2.y = g1.y + D_8006A4FC->v1 * k2;
+            g2.z = g1.z + D_8006A4FC->v2 * k2;
+            if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
+            break;
         }
-        temp_v1_3 = M2C_FIELD(arg1, s32 *, 0x110);
-        if (temp_v1_3 != 0x05F5E0FF) {
-            if (temp_v1_3 > 0) {
-                M2C_FIELD(arg1, s32 *, 0x110) = (s32) (temp_v1_3 - M2C_FIELD(&D_80052770, s32 *, 4));
-            } else if ((M2C_FIELD(var_s1, s32 *, 0x44) & 2) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-                M2C_FIELD(arg1, s8 *, 0x67) = 1;
-                func_8010D1A0(arg1);
+        case 8:
+            func_8010D0CC(s);
+            break;
+        case 9: {
+            s32 *p = (s32 *)s->cur->arg;
+            *p = func_8010D0CC(s);
+            s->flag = 1;
+            break;
+        }
+        case 10:
+            switch (s->state) {
+            case 0:
+                a->f38 = (f32)func_8010D0CC(s);
+                a->f34 = (f32)func_8010D0CC(s);
+                a->f30 = (f32)func_8010D0CC(s);
+                s->state++;
+                break;
+            case 1:
+                func_8010BD70(a, a->f68->a);
+                if (func_8010D1B0(a, (f32)s->cur->arg)) s->flag = 1;
+                break;
+            }
+            break;
+        case 11:
+            a->f108 = s->cur->arg;
+            s->flag = 1;
+            break;
+        case 12:
+            t = func_8010D0CC(s);
+            a->tm[t] = s->cur->arg;
+            s->flag = 1;
+            break;
+        case 13:
+            s->flag = 1;
+            s->flags = s->cur->arg;
+            break;
+        case 14:
+            switch (s->state) {
+            case 0:
+                a->f28 = -3;
+                a->f2C = func_8010D28C(&D_8006A4FC->pos, a->f3C, a->f40);
+                if (a->f2C == -1) s->flag = 1;
+                s->state++;
+                break;
+            case 1:
+                if (a->f2C == -1) s->flag = 1;
+                func_8010BD70(a, a->f68->b);
+                if (func_8010C35C(a)) s->flag = 1;
+                break;
+            }
+            break;
+        case 15:
+            s->f40 = (f32)s->cur->arg;
+            s->flag = 1;
+            break;
+        case 16:
+            if (func_8010D988(a)) s->flag = 1;
+            break;
+        case 17:
+            func_8010BD70(a, s->cur->arg);
+            s->flag = 1;
+            break;
+        case 18:
+            func_8010D1A0(a);
+            break;
+        case 19:
+            if (a->f1) s->flag = 1;
+            break;
+        case 20:
+            s->cnt++;
+            if (s->cnt < 10) s->vals[s->cnt] = s->cur->arg;
+            s->flag = 1;
+            break;
+        case 21:
+            func_8010CED8(s, a, s->cur->arg);
+            break;
+        case 22:
+            switch (s->state) {
+            case 0:
+                a->f28 = -3;
+                s->state++;
+                break;
+            case 1:
+                func_8010BD70(a, a->f68->b);
+                a->f2C = -2;
+                if (func_8010C35C(a)) s->flag = 1;
+                break;
+            }
+            break;
+        case 23:
+            func_8010BD70(a, a->f68->b);
+            if (func_8010C5E8(a, &D_8007558C, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            break;
+        case 24:
+            s->flag = 1;
+            next = s->base + s->cur->arg;
+            break;
+        case 25:
+            D_8007AFF8->f3B = 1;
+            s->cur->dur = 1;
+            break;
+        case 26:
+        case 27:
+        default:
+            break;
+        }
+        c = s->cur;
+        if (c->type != 0x11 && s->f40 != 0.0f) {
+            f32 dx = pl->pos.x - D_8006A4FC->pos.x;
+            f32 dz = pl->pos.z - D_8006A4FC->pos.z;
+            if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
+                s->flag = 1;
+                s->f40 = 0.0f;
             }
         }
-        if (M2C_FIELD(arg1, u8 *, 0x5D) != 0) {
-            if ((M2C_FIELD(var_s1, s32 *, 0x44) & 8) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-                M2C_FIELD(arg1, s8 *, 0x67) = 1;
-                func_8010D1A0(arg1);
-            }
-            M2C_FIELD(arg1, u8 *, 0x5D) = 0U;
+        c = s->cur;
+        if (s->timer >= c->dur * 10 || s->flag == 1 || c->dur == 0xFE) {
+            s->flag = 0;
+            s->timer = 0;
+            s->state = 0;
+            s->cur = s->cur + 1;
         }
-        if (M2C_FIELD(arg1, u8 *, 1) == 0) {
-            if ((M2C_FIELD(var_s1, s32 *, 0x44) & 0x20) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-                M2C_FIELD(arg1, s8 *, 0x67) = 1;
-                func_8010D1A0(arg1);
-            }
-            if (M2C_FIELD(arg1, u8 *, 1) != 0) {
-                goto block_27;
-            }
-        } else {
-block_27:
-            if ((M2C_FIELD(var_s1, s32 *, 0x44) & 0x40) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-                M2C_FIELD(arg1, s8 *, 0x67) = 1;
-                func_8010D1A0(arg1);
-            }
-        }
-        temp_fv0 = M2C_FIELD(M2C_FIELD(var_s1, M2C_UNK **, 0xC), f32 *, 8);
-        if (((temp_fv0 * temp_fv0) < M2C_FIELD(D_8007AFF8, f32 *, 0x80)) && (M2C_FIELD(var_s1, s32 *, 0x44) & 0x10) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-            M2C_FIELD(arg1, s8 *, 0x67) = 1;
-            func_8010D1A0(arg1);
-        }
-        if (((u8) M2C_FIELD(arg1, u8 *, 0x138) >= 0xAU) && (M2C_FIELD(var_s1, s32 *, 0x44) & 0x80) && (M2C_FIELD(var_s1, s32 *, 0) != 0)) {
-            M2C_FIELD(arg1, s8 *, 0x67) = 1;
-            func_8010D1A0(arg1);
-        }
-        M2C_FIELD(arg1, s8 *, 0x67) = 0;
-        if ((u8) M2C_FIELD(M2C_FIELD(var_s1, M2C_UNK **, 4), u8 *, 8) < 0xFEU) {
-            M2C_FIELD(var_s1, u16 *, 0x12) = (u16) (M2C_FIELD(var_s1, u16 *, 0x12) + D_80052776);
-        }
-        func_8010BCF4(arg1);
-        temp_s6 = &D_8007558C - 0x24;
-        sp50 = &sp40;
-loop_41:
-        temp_v1 = M2C_FIELD(M2C_FIELD(var_s1, M2C_UNK **, 4), u8 *, 0) - 1;
-        if (temp_v1 < 0x1BU) {
-            return *(s32 *)((temp_v1 * 4) + &jtbl_102058);
-        }
-        if (M2C_FIELD(M2C_FIELD(var_s1, M2C_UNK **, 4), u8 *, 0) != 0x11) {
-            temp_fv1f = M2C_FIELD(var_s1, f32 *, 0x40);
-            if (temp_fv1f != 0.0f) {
-                temp_fv1 = M2C_FIELD(temp_s6, f32 *, 0x24) - M2C_FIELD(D_8006A4FC, f32 *, 0x24);
-                temp_fv0_2 = M2C_FIELD(temp_s6, f32 *, 0x2C) - M2C_FIELD(D_8006A4FC, f32 *, 0x2C);
-                if (fabsf((temp_fv1 * temp_fv1) + (temp_fv0_2 * temp_fv0_2)) < (temp_fv1f * temp_fv1f)) {
-                    M2C_FIELD(var_s1, u8 *, 0x10) = 1U;
-                    M2C_FIELD(var_s1, f32 *, 0x40) = 0.0f;
-                }
-            }
-        }
-        temp_a1 = M2C_FIELD(var_s1, M2C_UNK **, 4);
-        temp_a0 = M2C_FIELD(temp_a1, u8 *, 8);
-        if (((s32) M2C_FIELD(var_s1, u16 *, 0x12) >= (temp_a0 * 0xA)) || (M2C_FIELD(var_s1, u8 *, 0x10) == 1) || (temp_a0 == 0xFE)) {
-            M2C_FIELD(var_s1, u8 *, 0x10) = 0U;
-            M2C_FIELD(var_s1, u16 *, 0x12) = 0U;
-            M2C_FIELD(var_s1, s8 *, 0x11) = 0;
-            M2C_FIELD(var_s1, M2C_UNK **, 4) = (void *) (M2C_FIELD(var_s1, M2C_UNK **, 4) + 0xC);
-        }
-        if (M2C_FIELD(temp_a1, u8 *, 8) != 0xFE) {
-            if (0 != 0) {
-                M2C_FIELD(var_s1, M2C_UNK **, 4) = NULL;
-            }
-            if (0 != 0) {
-                func_8010D13C(arg1, arg1 + 0xBC, NULL);
-            }
-            return 1;
-        }
-        goto loop_41;
+        if (c->dur != 0xFE) break;
     }
-block_2:
-    return 0;
+    if (next != NULL) s->cur = next;
+    if (dbg != 0) func_8010D13C(a, a->fBC, dbg);
+    return 1;
 }
