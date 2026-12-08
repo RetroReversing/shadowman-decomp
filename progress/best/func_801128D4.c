@@ -41,7 +41,7 @@ s32 func_801128D4(void *filter, s32 paramID, void *param) {
         f->delay[s].gain = val;
         break;
     case 5:
-        temp = (f32)val * *(f32 *)0x102398;
+        temp = *(f32 *)0x102398 * (f32)val;
         do { f->delay[s].rsinc = (temp + temp) / D_80027410->outputRate; } while (0);
         break;
     case 6: {

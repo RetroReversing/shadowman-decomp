@@ -29,7 +29,7 @@ void func_8028FAC0(void)
   s32 temp_a0_4;
   s32 temp_ret;
   s32 var_condition_bit;
-  u16 temp_a0_3;
+  s32 temp_a0_3;
   u16 temp_a1;
   u16 temp_a1_2;
   u16 temp_v0_2;

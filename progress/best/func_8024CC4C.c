@@ -75,14 +75,12 @@ void func_8024CC4C(Object *obj) {
     if (D_80030E54 & 1) {
         cam = &D_80075568;
         x = actor->pos.x - cam->pos.x;
-        dist = x * x;
         y = actor->pos.y - cam->pos.y;
-        dist += y * y;
         z = actor->pos.z - cam->pos.z;
         scratch.dx = x;
         zAngle = actor->pos.z - cam->pos.z;
         scratch.dz = zAngle;
-        dist += z * z;
+        dist = ((x * x) + y * y) + z * z;
         {
             f32 a = sqrtf(x, zAngle) * FLOAT_AT(0x202F9C);
             turn = FLOAT_AT(0x202FA0);
@@ -110,9 +108,9 @@ void func_8024CC4C(Object *obj) {
         }
         if (diff < 0.0f) {
             f32 fullTurn = FLOAT_AT(0x202FB0);
-            do {
+            loop_1: {
                 diff += fullTurn;
-            } while (diff < 0.0f);
+            } if (diff < 0.0f) { goto loop_1; }
         }
 
         if (diff < FLOAT_AT(0x202FB4) && FLOAT_AT(0x202FB8) < diff) {
@@ -121,7 +119,11 @@ void func_8024CC4C(Object *obj) {
             cam = &D_80075568;
             func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2);
             cam->yaw = actor->yaw - FLOAT_AT(0x202FBC);
-            step = FLOAT_AT(0x202FC0);
+            do
+            {
+              step = FLOAT_AT(0x202FC0);
+            }
+            while (0);
             direction = 1;
         } else if (diff < FLOAT_AT(0x202FC4) || FLOAT_AT(0x202FC8) < diff) {
             state->mode = 2;
@@ -140,8 +142,11 @@ void func_8024CC4C(Object *obj) {
         offset.x = 0.0f;
         offset.y = 0.0f;
         offset.z = step;
-        oy = ((volatile Vec *)&offset)->y;
-        oz = ((volatile Vec *)&offset)->z;
+        {
+            Vec *offsetPtr = &offset;
+            oy = offsetPtr->y;
+            oz = offsetPtr->z;
+        }
         result.x = oy * basis[0][1] + oz * basis[0][2];
         result.y = oy * basis[1][1] + oz * basis[1][2];
         result.z = oy * basis[2][1] + oz * basis[2][2];

@@ -66,6 +66,7 @@ static inline void transform_ribbon_vec(RibbonVec *out, RibbonVec *in, RibbonMat
 
 void func_802B50D0(Ribbon *ribbon)
 {
+    s32 degrees;
     RibbonDraw draw;
     struct {
         RibbonVec first, next, radial;
@@ -83,11 +84,10 @@ void func_802B50D0(Ribbon *ribbon)
     f32 texHeight, angle, phase, width, t, tStep, phaseStep, radialStep;
     f32 alphaValue, limit;
     s32 blue;
-    volatile s32 pass, count, angleOffset;
     s32 row, pointOffset, vertexCount, passes;
     s32 alpha;
     s32 alpha_entry;
-    u32 rgba;
+    
 
     scratch.radial = D_2169F0;
     draw.position = ribbon->pos;
@@ -99,10 +99,10 @@ void func_802B50D0(Ribbon *ribbon)
     draw.rotation.z = ribbon->angle;
     alphaValue = ribbon->length * *(f32 *)0x216AD0 / ribbon->extent;
     limit = *(f32 *)0x216AD4;
-    if (limit <= alphaValue)
-        alpha_entry = (s32)(alphaValue - limit) | 0x80000000;
-    else
+    if (!(limit <= alphaValue))
         alpha_entry = (s32)alphaValue;
+    else
+        alpha_entry = (s32)(alphaValue - limit) | 0x80000000;
     texHeight = *(f32 *)0x216AD8;
     draw.alpha = alpha_entry;
     draw.material = func_80296738(D_8002C844);
@@ -127,9 +127,12 @@ void func_802B50D0(Ribbon *ribbon)
 
     passes = 4;
     {
-        s32 degrees = 360 / passes;
-        u8 fade = draw.alpha / scratch.count;
-        s32 distance = 80 / scratch.count;
+        
+        u8 fade;
+        s32 distance;
+        degrees = 360 / passes;
+        fade = draw.alpha / scratch.count;
+        distance = 80 / scratch.count;
 
         scratch.green = 0x13;
         blue = 0xFF;
@@ -140,16 +143,16 @@ void func_802B50D0(Ribbon *ribbon)
         tStep = texHeight / (f32)scratch.count;
         phaseStep = (f32)degrees;
         radialStep = (f32)distance;
-        scratch.alphaStep = fade;
+        do { do { scratch.alphaStep = fade; } while (0); } while (0);
     }
     width = *(f32 *)0x216ADC;
     do {
         angle = phase;
         t = 0.0f;
         alpha = draw.alpha;
-        row = 0;
         scratch.radial.x = 0.0f;
         func_80239A94(phase);
+        row = 0;
         vertexCount = row;
         if (scratch.count - 1 > 0) {
             v = vertices;
@@ -212,12 +215,12 @@ void func_802B50D0(Ribbon *ribbon)
             vertices[1].t = (s32)(t * texture->height) << 6;
             t += tStep;
             vertices[2].s = texture->width << 6;
-            rgba = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
-            vertices[2].color = rgba;
+            degrees = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
+            vertices[2].color = degrees;
             vertices[3].flag = 0;
             vertices[3].s = 0;
             vertices[2].t = (s32)(t * texture->height) << 6;
-            vertices[3].color = rgba;
+            vertices[3].color = degrees;
             vertices[3].t = (s32)(t * texture->height) << 6;
         }
 
@@ -227,23 +230,23 @@ void func_802B50D0(Ribbon *ribbon)
             v = vertices + 4;
             do {
                 v[0].flag = 0;
+                degrees = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
                 v[0].s = 0;
-                rgba = ((u32)scratch.red << 24) + ((u32)scratch.green << 16) + ((blue & 0xFF) << 8) + (alpha & 0xFF);
-                v[0].color = rgba;
+                v[0].color = degrees;
                 v[0].t = (s32)(t * texture->height) << 6;
                 v[1].flag = 0;
                 v[1].s = texture->width << 6;
-                v[1].color = rgba;
                 v[1].t = (s32)(t * texture->height) << 6;
+                v[1].color = degrees;
                 v[2].flag = 0;
                 t += tStep;
                 v[2].s = texture->width << 6;
-                v[2].color = rgba;
+                v[2].color = degrees;
                 v[2].t = (s32)(t * texture->height) << 6;
                 v[3].flag = 0;
                 v[3].s = 0;
                 row += 4;
-                v[3].color = rgba;
+                v[3].color = degrees;
                 v[3].t = (s32)(t * texture->height) << 6;
                 v += 4;
                 alpha -= scratch.alphaStep;

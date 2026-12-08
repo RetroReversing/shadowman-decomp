@@ -33,11 +33,11 @@ void func_8010A05C(void)
 {
     if (!D_8004DF42.active) {
         if (D_800755F8) {
-            s16 sound = 0x141;
             if (!D_8005E9D8) {
-                sound = 0x149;
+                D_8004DF42.handle = func_80109318(0x149, (s32)D_8007558C, 1);
+            } else {
+                D_8004DF42.handle = func_80109318(0x141, (s32)D_8007558C, 1);
             }
-            D_8004DF42.handle = func_80109318(sound, (s32)D_8007558C, 1);
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;
             }

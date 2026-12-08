@@ -81,7 +81,7 @@ void func_80119470();
 
 extern void (*jtbl_218A50[])(void *);
 extern void *jtbl_1026B8[];
-extern f32 D_0021428C;
+extern const f32 D_0021428C;
 extern f32 D_202E88;
 extern f32 D_202E8C;
 extern f32 D_202E90;
@@ -135,3 +135,16 @@ typedef struct {
     s16 remaining, duration;
     u8 *image;
 } ScreenFadeState;
+
+typedef struct {
+    f32 x, y, z;
+} S_D_80075568_Position;
+
+typedef struct {
+    u8 pad00[4];
+    f32 unk04;
+    u8 pad08[8];
+    f32 unk10;
+    u8 pad14[0x10];
+    S_D_80075568_Position pos;
+} S_D_80075568_Layout;

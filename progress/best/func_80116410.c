@@ -101,7 +101,7 @@ void func_80116410(void) {
         sp18 = var_a3;
         var_a1 = func_801176C0((*(s32 *)((s8 *)temp_fp + 4)));
     }
-    var_t8 = temp_fp;
+    do { var_t8 = temp_fp; } while (0);
     sp14 = (s32 *)0xA4400008;
     var_t4 = (*__base_D_80027780);
     sp1C = (void *) ((0x30) + (s32) var_t8);
@@ -119,14 +119,14 @@ void func_80116410(void) {
     *(volatile s32 *)0xA440000C = (*(s32 *)((s8 *)temp_v0_2 + 0x38));
     *(volatile s32 *)0xA4400030 = (*(s32 *)((s8 *)var_t8 + 0x20));
     *(volatile s32 *)0xA4400034 = (*(s32 *)((s8 *)var_t8 + 0x2C));
-    D_A4400000 = (*(s32 *)((s8 *)var_t8 + 0xC));
+    do { D_A4400000 = (*(s32 *)((s8 *)var_t8 + 0xC)); } while (0);
     D_80027784 = var_t4;
     __repair_rows: {
         do { do { (*(s32 *)((s8 *)var_t4 + 0)) = (s32) (*(s32 *)((s8 *)var_t8 + 0));
         (*(s32 *)((s8 *)var_t4 + 4)) = (s32) (*(s32 *)((s8 *)var_t8 + 4));
         (*(s32 *)((s8 *)var_t4 + 8)) = (s32) (*(s32 *)((s8 *)var_t8 + 8));
         (*(s32 *)((s8 *)var_t4 + 0xC)) = (s32) (*(s32 *)((s8 *)var_t8 + 0xC)); } while (0); } while (0);
-        var_t8 += 0x10;
+        do { var_t8 += 0x10; } while (0);
         var_t4 += 0x10;
     }
 if (var_t8 != sp1C) goto __repair_rows;

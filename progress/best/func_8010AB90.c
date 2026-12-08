@@ -53,10 +53,9 @@ void func_8010AB90(void *arg0, s32 arg1, void *arg2)
   void *var_s1;
     s32 *__base_D_80046630;
     s32 *__base_D_80046560;
-
-    __base_D_80046560 = &D_80046560;
-
-    __base_D_80046630 = &D_80046630;
+    s32 *__base_D_8004EB10;
+    s32 *__base_D_80049970;
+    s32 __size_300;
   D_8004E120 = 0;
   *((s32 **) (((char *) arg0) + 0x10)) = &D_10B31C;
   temp_v0 = func_80113D80(*((s32 *) (((char *) arg2) + 0)));

@@ -63,8 +63,11 @@ void func_802AA760(SmokeActor *actor) {
     SmokeClock *clock = &D_8007DB78;
     SmokeInfo *info = actor->info;
     f32 scale;
-    f32 spread;
+    f32 spread_1;
+    f32 spread_2;
+f32 __repair_phase_spread;
     f32 randomA;
+f32 __repair_phase_randomA;
     f32 randomB;
     s32 random;
     u32 i;
@@ -86,30 +89,30 @@ void func_802AA760(SmokeActor *actor) {
     actor->angularSpeed.z *= scale;
 
     if (!actor->started) {
-        origin = &actor->position;
         if (actor->timer <= 0.0f) {
-            position = actor->position;
-            spread = F(0x216480);
-            position.y += spread;
+            origin = &actor->position;
+            do { do { do { do { position = actor->position; } while (0); } while (0); } while (0); } while (0);
+            spread_1 = F(0x216480);
+            position.y += spread_1;
             velocity.x = velocity.z = 0.0f;
             velocity.y = func_8022EC3C(F(0x216484)) + F(0x216488);
             actor->started = 1;
-            actor->delay = spread;
-            actor->timer = spread;
+            actor->delay = spread_1;
+            actor->timer = spread_1;
             func_80299D50(0x2D, &position, &velocity, func_8022EC3C(F(0x21648C)) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
             func_802A6508(actor, 0x41);
         }
         i = 0;
         if (actor->emissionTime > 0.0f) {
-            spread = F(0x216498);
+            spread_2 = F(0x216498);
             point = &position;
             velocity.x = velocity.z = 0.0f;
             do {
                 position = actor->position;
-                position.x += func_8022EBE8(spread);
-                position.y += func_8022EBE8(spread);
-                position.z += func_8022EBE8(spread);
+                position.x += func_8022EBE8(spread_2);
+                position.y += func_8022EBE8(spread_2);
+                position.z += func_8022EBE8(spread_2);
                 velocity.y = func_8022EC3C(F(0x21649C)) + F(0x2164A0);
                 randomA = func_8022EC3C(F(0x2164A4)) + F(0x2164A8);
                 randomB = func_8022EC3C(F(0x2164AC)) + F(0x2164B0);
@@ -121,15 +124,15 @@ void func_802AA760(SmokeActor *actor) {
     } else {
         random = func_80113AD0();
         if (random % 10 >= 6) {
-            spread = F(0x2164B8);
+            __repair_phase_spread = F(0x2164B8);
             position = actor->position;
-            position.x += func_8022EBE8(spread);
+            position.x += func_8022EBE8(__repair_phase_spread);
             position.y += func_8022EC3C(F(0x2164BC)) + F(0x2164C0);
-            position.z += func_8022EBE8(spread);
+            position.z += func_8022EBE8(__repair_phase_spread);
             velocity.x = velocity.z = 0.0f;
             velocity.y = func_8022EC3C(F(0x2164C4)) + F(0x2164C8);
-            randomA = func_8022EC3C(F(0x2164CC)) + F(0x2164D0);
-            func_80299D50(0x2D, &position, &velocity, randomA, func_8022EC3C(F(0x2164D4)) + F(0x2164D8), 1);
+            __repair_phase_randomA = func_8022EC3C(F(0x2164CC)) + F(0x2164D0);
+            func_80299D50(0x2D, &position, &velocity, __repair_phase_randomA, func_8022EC3C(F(0x2164D4)) + F(0x2164D8), 1);
         }
         if (actor->timer <= 0.0f && info->onExpire != NULL) {
             info->onExpire(actor);

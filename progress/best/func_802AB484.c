@@ -57,6 +57,7 @@ void func_802AB484(EffectAB484 *effect)
     f32 value, edge, factor;
     u32 frame, alpha;
     u32 *count;
+    u32 temp;
     VecAB484 (*points)[10];
     s32 offset;
     s32 red, green, blue;
@@ -95,14 +96,14 @@ void func_802AB484(EffectAB484 *effect)
                         goto narrow_flags;
                     }
                     edge = F_AB484(0x216550);
-                    if (edge <= value) {
+                    if (edge > value) {
+narrow_flags:
+                        alpha = (s32)value;
+                    } else {
                         value -= edge;
 wide_flags:
                         alpha = (s32)value;
                         alpha |= 0x80000000;
-                    } else {
-narrow_flags:
-                        alpha = (s32)value;
                     }
                     goto save_alpha;
                 } else {
@@ -113,7 +114,7 @@ narrow_flags:
                         if (limit != 0.0f) {
                             edge = F_AB484(0x216558);
                             value /= limit;
-                            if (edge <= value) {
+                            if (value >= edge) {
                                 value -= edge;
                                 goto wide;
                             }
@@ -176,7 +177,8 @@ save_alpha:
         low.z -= factor;
         low.y -= factor;
         n = 0;
-        if (*count - 1) {
+        temp = *count - 1;
+        if (temp) {
             u32 *endCount = count;
             s32 base = offset;
             out = verts;
@@ -216,7 +218,7 @@ save_alpha:
         if (n != 0) {
             i = 0;
             out = verts;
-            do {
+            loop_2: {
                 out[0].r = red;
                 out[0].g = green;
                 out[0].b = blue;
@@ -225,19 +227,19 @@ save_alpha:
                 out[0].t = 0;
                 out[0].s = 0;
                 out[1].flag = 0;
+                out[1].s = D_8002C1B0[4] << 6;
+                out[1].t = 0;
                 out[1].r = red;
                 out[1].g = green;
                 out[1].b = blue;
                 out[1].a = a0;
-                out[1].t = 0;
-                out[1].s = D_8002C1B0[4] << 6;
                 out[2].flag = 0;
                 out[2].s = D_8002C1B0[4] << 6;
+                out[2].t = D_8002C1B0[5] << 6;
                 out[2].r = red;
                 out[2].g = green;
                 out[2].b = blue;
                 out[2].a = a1;
-                out[2].t = D_8002C1B0[5] << 6;
                 out[3].flag = 0;
                 out[3].s = 0;
                 out[3].r = red;
@@ -250,7 +252,7 @@ save_alpha:
                 U_AB484(intensity, edge, a1);
                 out += 4;
                 i += 4;
-            } while (i < n);
+            } if (i < n) { goto loop_2; }
         }
         func_80222D10(verts, n, 4, D_8002C1B0, 0);
 advance:

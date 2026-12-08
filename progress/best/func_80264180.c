@@ -44,7 +44,7 @@ void func_80264180(Camera64180 *camera) {
         CameraTarget64180 *base;
         f32 y;
 
-        amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
+        do { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
         scale = *(f32 *)0x20DDE8;
         amplitude = amplitude * *(f32 *)0x20DDEC + *(f32 *)0x20DDF0;
         base = &D_80075568;
@@ -55,9 +55,15 @@ void func_80264180(Camera64180 *camera) {
             y += (f32)(300 - time);
         }
         desired.y = y;
-        z = amplitude * func_801132A0((f32)(time + 180) * scale);
+        z = amplitude * func_801132A0((f32)(time + 180) * scale); } while (0);
         desired.z = base->target.z + z;
-        goto orbit_target;
+        {
+        CameraTarget64180 *entry = &D_80075558[D_80072C1C];
+        target.x = entry->target.x;
+        target.y = entry->target.y;
+        target.z = entry->target.z;
+        }
+        break;
     }
     case 1: {
         CameraTarget64180 *base;
@@ -77,7 +83,7 @@ void func_80264180(Camera64180 *camera) {
         desired.y = y;
         z = amplitude * func_801132A0(phase * *(f32 *)0x20DE08);
         desired.z = base->target.z + z;
-orbit_target: {
+ {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;
         target.y = entry->target.y;
@@ -123,9 +129,9 @@ orbit_target: {
                 break;
             }
             i++;
-            camera->current.x += (camera->desired.x - camera->current.x) / divisor;
-            camera->current.y += (camera->desired.y - camera->current.y) / divisor;
-            camera->current.z += (camera->desired.z - camera->current.z) / divisor;
+            camera->current.x += (camera->desired.x - camera->current.x) / D_80030C70;
+            camera->current.y += (camera->desired.y - camera->current.y) / D_80030C70;
+            camera->current.z += (camera->desired.z - camera->current.z) / D_80030C70;
         }
     }
     func_80236A18(&camera->current.x, &target.x, &camera->angles.x);

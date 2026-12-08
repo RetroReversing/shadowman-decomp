@@ -147,7 +147,7 @@ void func_802C3274(void)
   s32 temp_v1_3;
   s32 var_t0;
   void *temp_a0;
-  void *temp_a0_2;
+  
   void *temp_a1;
   void *temp_v0_2;
   void *temp_v0_3;
@@ -177,11 +177,9 @@ void func_802C3274(void)
         sp28 = D_80075568.position;
         sp38 = D_80075568.position;
         sp38.y -= *((f32 *) 0x2183D0);
-        do
         {
           func_802403D4(&sp28, &sp38, 1.0f);
         }
-        while (0);
         if (D_8006A588 == 0)
         {
           D_80075518.state->state410 = 0;
@@ -199,27 +197,15 @@ void func_802C3274(void)
         sp28 = D_80075568.position;
         sp38 = D_80075568.position;
         sp38.y -= *((f32 *) 0x2183DC);
-        do
-        {
-          do
-          {
-            do
-            {
-              func_802BAAF8(&sp28, &sp38, 1.0f);
-            }
-            while (0);
-          }
-          while (0);
-        }
-        while (0);
+        func_802BAAF8(&sp28, &sp38, 1.0f);
         if (D_8006A588 == 0)
         {
           temp_v0 = D_800458B8 + 1;
           D_800458B8 = temp_v0;
-          do { if (temp_v0 >= 7)
+          { if (temp_v0 >= 7)
           {
             ((Rec_func_802C3274_D_80075548 *) D_80075548)->m410 = 0;
-          } } while (0);
+          } }
           D_80075518.state->state40C = 0;
 
           func_8023DF7C(&D_80075568.position, &D_80075518, 0x12, 0xA, 0x28, 2);
@@ -269,7 +255,7 @@ void func_802C3274(void)
                 goto block_31;
               }
               D_80061A10 = temp_v1;
-              temp_a0 = ((Rec_func_802C3274_temp_v1 *) temp_v1)->m1C + (((Rec_func_802C3274_temp_a1 *) temp_a1)->m8 * 0x10);
+              temp_a0 = *((s32 *) (((char *) temp_v1) + 0x1C)) + (((Rec_func_802C3274_temp_a1 *) temp_a1)->m8 * 0x10);
               if (temp_a0 != NULL)
               {
                 temp_v0_3 = ((Rec_func_802C3274_var_a2 *) var_a2)->m20;
@@ -299,8 +285,8 @@ void func_802C3274(void)
               }
               temp_v0_5 = ((Rec_func_802C3274_var_a2 *) var_a2)->m1C;
               D_80061A10 = temp_v0_5;
-              temp_a0_2 = ((Rec_func_802C3274_temp_v0_5 *) temp_v0_5)->m1C + (((Rec_func_802C3274_temp_a1 *) temp_a1)->m8 * 0x10);
-              if ((temp_a0_2 == NULL) || ((temp_v0_6 = ((Rec_func_802C3274_var_a2 *) var_a2)->m20, temp_fv1f_3 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0_2)->m0, temp_ft0f_2 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0_2)->m4, temp_v0_7 = temp_v0_6 + 0x34, temp_ft0_2 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0_2)->m8, sp18[0] = ((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_6 *) temp_v0_6)->m34) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m4)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m8), ((Rec_func_802C3274_sp18 *) sp18)->m4 = (f32) (((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->mC) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m10)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m14)), ((Rec_func_802C3274_sp18 *) sp18)->m8 = (f32) (((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m18) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m1C)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m20)), !(temp_fv1f > sp18[1]))))
+              temp_a0 = ((Rec_func_802C3274_temp_v0_5 *) temp_v0_5)->m1C + (((Rec_func_802C3274_temp_a1 *) temp_a1)->m8 * 0x10);
+              if ((temp_a0 == NULL) || ((temp_v0_6 = ((Rec_func_802C3274_var_a2 *) var_a2)->m20, temp_fv1f_3 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0)->m0, temp_ft0f_2 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0)->m4, temp_v0_7 = temp_v0_6 + 0x34, temp_ft0_2 = ((Rec_func_802C3274_temp_a0_2 *) temp_a0)->m8, sp18[0] = ((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_6 *) temp_v0_6)->m34) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m4)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m8), ((Rec_func_802C3274_sp18 *) sp18)->m4 = (f32) (((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->mC) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m10)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m14)), ((Rec_func_802C3274_sp18 *) sp18)->m8 = (f32) (((temp_fv1f_3 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m18) + (temp_ft0f_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m1C)) + (temp_ft0_2 * ((Rec_func_802C3274_temp_v0_7 *) temp_v0_7)->m20)), !(temp_fv1f > sp18[1]))))
               {
                 goto block_31;
               }

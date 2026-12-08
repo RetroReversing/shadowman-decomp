@@ -47,26 +47,35 @@ void func_80267F78(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
 s32 func_8010D9EC(Script *s, Actor *a) {
-    Vec3 g1, g2, b1, b2;
+    Vec3 g1;
+    Vec3 g2;
+    Vec3 b1;
+    Vec3 b2;
     Vec3 *pb;
     Player *pl;
-    f32 k0, k1, k2;
+    f32 k0;
+    f32 k1;
+    f32 k2;
     Cmd *next;
     s32 dbg;
     s32 t;
+s32 __repair_phase_t;
 
     dbg = 0;
     next = NULL;
-    if (s == NULL || s->cur == NULL) {
+    if (s == NULL) {
+        return 0;
+    }
+    if (s->cur == NULL) {
         return 0;
     }
     if (s->obj == NULL) {
         return 0;
     }
-    t = a->tm[0];
-    if (t != 99999999) {
-        if (t > 0) {
-            a->tm[0] = t - D_80052770[1];
+    __repair_phase_t = a->tm[0];
+    if (__repair_phase_t != 99999999) {
+        if (__repair_phase_t > 0) {
+            a->tm[0] = __repair_phase_t - D_80052770[1];
         } else if ((s->flags & 1) && s->f0 != 0) {
             a->f67 = 1;
             func_8010D1A0(a);
@@ -133,7 +142,8 @@ s32 func_8010D9EC(Script *s, Actor *a) {
         case 2:
             switch (s->state) {
             case 0: {
-                f32 r1, r2;
+                f32 r1;
+                f32 r2;
                 b2 = D_8006A4FC->pos;
                 b1 = b2;
                 b1.x += -a->vx * k0;

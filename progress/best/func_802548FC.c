@@ -11,6 +11,7 @@ extern s32 D_80074BB0;
 extern f32 D_80074BC0;
 extern M2C_UNK D_8007558C;
 
+typedef struct { f32 __repair_v[3]; } __repair_vec3;
 void func_802548FC(void *arg0) {
     struct { f32 x,y,z,pad; } in, out;
     f32 temp_f0;
@@ -673,9 +674,7 @@ case 4: goto sw6_4;
 default: goto block_243;
 }
 sw6_0:
-    M2C_FIELD(temp_s1, f32 *, 4) = (f32) M2C_FIELD(temp_s2, f32 *, 0x24);
-    M2C_FIELD(temp_s1, f32 *, 8) = (f32) M2C_FIELD(temp_s2, f32 *, 0x28);
-    M2C_FIELD(temp_s1, f32 *, 0xC) = (f32) M2C_FIELD(temp_s2, f32 *, 0x2C);
+    (*(__repair_vec3 *) ((s8 *) (temp_s1) + 4)) = (*(__repair_vec3 *) ((s8 *) (temp_s2) + 0x24));
     temp_v0_2 = func_8026E698(temp_s2 + 0x24);
     if (temp_v0_2 < 0) {
         goto block_153;
@@ -1025,9 +1024,7 @@ sw6_4:
     }
     M2C_FIELD(temp_s1, f32 *, 0x10) = 0.0f;
     M2C_FIELD(temp_s1, u32 *, 0) = 1U;
-    M2C_FIELD(temp_s2, f32 *, 0x24) = (f32) M2C_FIELD(temp_s1, f32 *, 4);
-    M2C_FIELD(temp_s2, f32 *, 0x28) = (f32) M2C_FIELD(temp_s1, f32 *, 8);
-    M2C_FIELD(temp_s2, f32 *, 0x2C) = (f32) M2C_FIELD(temp_s1, f32 *, 0xC);
+    (*(__repair_vec3 *) ((s8 *) (temp_s2) + 0x24)) = (*(__repair_vec3 *) ((s8 *) (temp_s1) + 4));
     func_80109318(M2C_FIELD(M2C_FIELD(temp_s1, s32 **, 0x1C), s16 *, 0xA), temp_s2 + 0x24, 0);
 block_223:
     temp_f3_7 = M2C_FIELD(temp_s1, f32 *, 0x10) * M2C_FIELD(temp_s3, f32 *, 0xC);

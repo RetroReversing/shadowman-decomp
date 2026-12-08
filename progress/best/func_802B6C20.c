@@ -43,7 +43,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
         arg0->unk6C = D_80036B1C;
         func_802A64B0(arg0, 2);
         {
-            s16 temp = *(s16 *)0x216C40;
+            s32 temp = *(s16 *)0x216C40;
             u8 state = arg0->unk51;
             f32 value = *(f32 *)0x216B4C;
             arg0->unk51 = state + 1;

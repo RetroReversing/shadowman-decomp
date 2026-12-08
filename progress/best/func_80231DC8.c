@@ -28,13 +28,13 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
         f32 half;
         do {
             half = *(const f32 *)0x2022D0;
-            if (D_8002C0F0 & 0x200) {
+            do { do { if (D_8002C0F0 & 0x200) {
                 if ((u16)z->type < 4 || z->type == 6 || z->type == 5) {
                     func_801186D0(buf, D_2022CC, D_8002D290[z->type]);
                     func_80220F7C((z->x1 - z->x0) * half + z->x0, (z->y1 - z->y0) * half + z->y0,
                                   (z->z1 - z->z0) * half + z->z0, buf);
                 }
-            }
+            } } while (0); } while (0);
             if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
                 switch (z->type) {
                 case 0:

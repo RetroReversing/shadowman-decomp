@@ -8,7 +8,7 @@ void func_80270090(s32);
 f32 fabsf(f32);
 
 void func_802856E0(void) {
-    f32 fs0, fv1, fs1;
+    f32 fs0, fs1;
     f32 fa;
     f32 fb;
 
@@ -20,11 +20,11 @@ void func_802856E0(void) {
         *(u16 *)(D_8007AFF8 + 0x9C) = 0xA;
         fs0 = func_80271DE0(fa, fb, fs1);
         if (fs0 == 0.0f) fs0 = fs1;
-        fv1 = func_80271DE0(*(f32 *)0x214EA0, D_212078[D_8007AFF8[0x40]].f30, fs1);
-        if (fv1 == 0.0f) fv1 = fs1;
-        if (fs0 < fs1 || fv1 < fs1) {
-            do { if (*(f32 *)0x214EA4 < fabsf(fs0 - fv1) || *(f32 *)(D_8007AFF8 + 0xBC) < *(f32 *)0x214EA8) {
-                if (fs0 < fv1) {
+        fb = func_80271DE0(*(f32 *)0x214EA0, D_212078[D_8007AFF8[0x40]].f30, fs1);
+        if (fb == 0.0f) fb = fs1;
+        if (fs0 < fs1 || fb < fs1) {
+            do { if (*(f32 *)0x214EA4 < fabsf(fs0 - fb) || *(f32 *)(D_8007AFF8 + 0xBC) < *(f32 *)0x214EA8) {
+                if (fs0 < fb) {
                     *(f32 *)(D_8007AFF8 + 0xBC) = *(f32 *)0x214EAC;
                 } else {
                     *(f32 *)(D_8007AFF8 + 0xBC) = *(f32 *)0x214EB0;

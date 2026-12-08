@@ -40,24 +40,29 @@ void func_802810D0(void)
   f32 a;
   f32 b;
   f32 range;
-  f32 offset;
+  f32 offset_1;
+  f32 offset_2;
   f32 limit;
   f32 diff;
   f32 dist;
+  f32 temp;
+  f32 temp2;
   D_8007AFF8->timer -= D_80052776;
   if (((s16) D_8007AFF8->timer) <= 0)
   {
+    P_810D0 *q = D_8007AFF8;
     range = *((f32 *) 0x214ADC);
-    offset = *((f32 *) 0x214AE0);
-    D_8007AFF8->timer = 6;
-    a = func_80271DE0(*((f32 *) 0x214AD8), D_212078[D_8007AFF8->type].height + offset, range);
+    offset_1 = *((f32 *) 0x214AE0);
+    temp = D_212078[q->type].height + offset_1;
+    q->timer = 6;
+    a = func_80271DE0(*((f32 *) 0x214AD8), temp, range);
     if (a == 0.0f)
     {
       a = *((f32 *) 0x214AE4);
     }
-    offset = inline_fn(D_212078[D_8007AFF8->type].height + offset);
+    offset_2 = inline_fn(D_212078[D_8007AFF8->type].height + offset_1);
     limit = *((f32 *) 0x214AE8);
-    b = func_80271DE0(limit, offset, range);
+    b = func_80271DE0(limit, offset_2, range);
     if (b == 0.0f)
     {
       b = limit;

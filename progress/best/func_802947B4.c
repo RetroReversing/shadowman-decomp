@@ -59,8 +59,11 @@ void func_802947B4(void)
     f32 span = *(f32 *)0x215854;
     s32 part = 17;
     EffectVertex947 *vertex;
-    EffectTexture947 *texture;
+    EffectTexture947 *texture_1;
+    EffectTexture947 *texture_2;
+    f32 zero = 0.0f;
     s32 count;
+    float temp;
 
     do {
         D_8002C1B0 = func_80296738(0x1C);
@@ -72,10 +75,10 @@ void func_802947B4(void)
                 point.x += (f32)(func_80113AD0() % 32 - 16);
                 point.y += (f32)(func_80113AD0() % 32 - 16);
                 point.z += (f32)(func_80113AD0() % 32 - 16);
-                texture = D_8002C1B0;
-                if (texture != NULL) {
+                texture_1 = D_8002C1B0;
+                if (texture_1 != NULL) {
                     func_8021E990(point.x, point.y, point.z, size, size, *(f32 *)0x215858,
-                                  D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], texture);
+                                  D_8007B340[0], D_8007B340[1], D_8007B340[2], D_8007B340[3], texture_1);
                 }
             } while (--count > 0);
         }
@@ -86,8 +89,9 @@ void func_802947B4(void)
         count = 3;
         if (vertex == NULL) return;
 
-        angles.x = 0.0f;
-        angles.y = 0.0f;
+        temp = 0.0f;
+        angles.x = temp;
+        angles.y = temp;
         do {
             s32 angle = func_80113AD0();
             const EffectVector947 *camera;
@@ -120,25 +124,20 @@ void func_802947B4(void)
             translate_effect_point(&rotated, &origin);
             set_effect_vertex(end, &rotated, camera);
 
-            texture = D_8002C1B0;
-            end[-3].flag = 0;
+            texture_2 = D_8002C1B0;
             end[-3].t = 0;
+            end[-3].flag = 0;
             end[-3].color = 0xFFFFFF80;
-            end[-2].flag = 0;
-            end[-2].t = 0;
-            end[-2].s = 0;
-            end[-2].color = 0xFFFFFF80;
-            end[-1].flag = 0;
-            end[-1].s = 0;
-            end[-3].s = texture->width << 6;
-            end[-1].color = 0xFFFFFF80;
-            end[-1].t = texture->height << 6;
-            end[0].flag = 0;
-            end[0].s = texture->width << 6;
+            do { end[-2].flag = 0; end[-2].s = 0; end[-2].t = 0; } while (0);
+            do { end[-2].color = 0xFFFFFF80; end[-1].flag = 0; end[-1].s = 0; } while (0);
+            end[-3].s = texture_2->width << 6;
+            end[-1].t = texture_2->height << 6;
+            do { end[-1].color = 0xFFFFFF80; end[0].flag = 0; } while (0);
+            end[0].s = texture_2->width << 6;
+            end[0].t = texture_2->height << 6;
             end[0].color = 0xFFFFFF80;
-            end[0].t = texture->height << 6;
-            if (texture != NULL) {
-                func_8021E81C(vertex, 0, 0, 4, 0, texture->image);
+            if (texture_2 != NULL) {
+                func_8021E81C(vertex, 0, 0, 4, 0, texture_2->image);
             }
             vertex += 4;
         } while (--count > 0);

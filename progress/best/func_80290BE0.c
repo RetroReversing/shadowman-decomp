@@ -102,6 +102,7 @@ void func_8023B094(void *);
 void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
 
 void func_80290BE0(void) {
+    Obj *p8007AFF8;
     s32 x;
     f32 sv;
     u32 r;
@@ -115,8 +116,12 @@ void func_80290BE0(void) {
         return;
     }
     if (!(D_8007AFF8->f44 & 0x10000000) && func_8026E2F4(0x8B) == 0) {
+        Obj *p8007AFF8_a1;
         func_802D2B40(9);
-        D_8007AFF8->f44 &= ~0x10;
+        do {
+            p8007AFF8_a1 = D_8007AFF8;
+            p8007AFF8_a1->f44 &= ~0x10;
+        } while (0);
         return;
     }
     func_80273BCC();
@@ -141,7 +146,8 @@ void func_80290BE0(void) {
             default:
                 x = func_80275C80(1);
                 if ((x & 0xFFFF) != 0xFFFF) {
-                    p = D_8007AFF8;
+                    p8007AFF8 = D_8007AFF8;
+                    p = p8007AFF8;
                     p->f94 = 1;
                     p->f92 = x;
                     p->f20 = x;
@@ -168,11 +174,13 @@ void func_80290BE0(void) {
         return;
     case 1:
         func_80270090(0xB);
-        D_8007AFF8->f4F = 5;
+        p8007AFF8 = D_8007AFF8;
+        p8007AFF8->f4F = 5;
         return;
     case 2:
         func_802916D8();
-        D_8007AFF8->f44 &= 0xFFFF7FFF;
+        p8007AFF8 = D_8007AFF8;
+        p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
             if (func_80272354(7, D_212078[D_8007AFF8->f40].f10) == 1) break;
         }
@@ -194,8 +202,8 @@ void func_80290BE0(void) {
             if (p->f20 != -1) break;
             p->f70 = D_80075568.f24;
             p->f74 = D_80075568.f28;
-            p->f44 |= 0x40;
             p->f78 = D_80075568.f2C;
+            p->f44 |= 0x40;
             func_802776D8(0x18);
         }
         break;

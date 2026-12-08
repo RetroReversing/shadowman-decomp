@@ -64,7 +64,7 @@ extern void *D_8007B1A0;
 
 M2C_UNK *func_80282AA8(void) {
     s32 saved_reg_s0;
-    M2C_UNK sp10;
+    char sp10[0x10];
     s16 temp_v0_2;
     s32 var_v0;
     u16 temp_v0_3;
@@ -77,7 +77,7 @@ M2C_UNK *func_80282AA8(void) {
     void *temp_v0;
 
     (saved_reg_s0 != 0) ? 0 : 0;
-    func_8011BA20(&sp10, 0, 0xC);
+    func_8011BA20(sp10, 0, 0xC);
     var_v0 = 2;
     if (M2C_FIELD(M2C_FIELD(D_8005E9F0, M2C_UNK **, 0x14), u8 *, 0x3E) == 2) {
         func_8010B5DC();

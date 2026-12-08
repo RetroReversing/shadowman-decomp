@@ -56,6 +56,9 @@ s32 func_801186D0(s32, const char *, ...);
 void func_802D9924(MenuOwner *owner)
 {
     MenuState *state;
+    MenuState *state_1;
+    MenuState *state_2;
+    MenuState *state_3;
     MenuState *options;
     MenuState *loopState;
     MenuList *list;
@@ -132,15 +135,15 @@ cancel:
                 func_8022954C(owner);
             }
         } else {
-            state = &D_8007DC30;
-            if (selection >= state->start) {
-                if (state->first && selection < state->start + state->skip) {
-                    state->first--;
+            state_1 = &D_8007DC30;
+            if (selection >= state_1->start) {
+                if (state_1->first && selection < state_1->start + state_1->skip) {
+                    state_1->first--;
                     owner->menu->selected = owner->menu->selected->previous;
                 }
-                state = &D_8007DC30;
-                if (state->first < 16 - state->tail && selection > state->start + state->skip) {
-                    state->first++;
+                state_2 = &D_8007DC30;
+                if (state_2->first < 16 - state_2->tail && selection > state_2->start + state_2->skip) {
+                    state_2->first++;
                     owner->menu->selected = owner->menu->selected->next;
                 }
             }
@@ -149,10 +152,10 @@ cancel:
         list = D_8007E074;
         loopState = &D_8007DC30;
         item = func_80229AD8(list, loopState->start);
-        rowIndex = loopState->first;
-        one = 1;
         if (item != NULL) {
+            rowIndex = loopState->first;
             defaultLabel = D_2D6E28;
+            one = 1;
             row = loopState->rows + rowIndex * 0x3C;
             rowArg = (loopState->rows + 0x20) + rowIndex * 0x3C;
             rowNumber = rowIndex + one;
@@ -184,10 +187,14 @@ cancel:
                 if (row[0x5A]) {
                     func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E08, rowNumber, rowArg);
                 } else {
+                    const char *fmt;
+                    const char *label;
 unnamed:
-                    func_801186D0(item->text[D_8007DB78[0x8E]], D_2D6E10, rowNumber, rowArg,
+                    fmt = D_2D6E10;
+                    label = D_2D6E24;
+                    do { func_801186D0(item->text[D_8007DB78[0x8E]], fmt, rowNumber, rowArg,
                                   *(s16 *)(row + 0x58),
-                                  *(s16 *)(row + 0x58) == one ? D_2D6E24 : defaultLabel);
+                                  *(s16 *)(row + 0x58) == one ? label : defaultLabel); } while (0);
                 }
                 item = item->previous;
                 row += 0x3C;
@@ -197,11 +204,11 @@ unnamed:
             } while (item != NULL);
         }
     } else {
-        state = &D_8007DC30;
-        if (selection >= state->start) {
-            selected = func_80229AD8(owner->menu, state->selected);
+        state_3 = &D_8007DC30;
+        if (selection >= state_3->start) {
+            selected = func_80229AD8(owner->menu, state_3->selected);
             owner->menu->selected = selected;
-            state->mode = 3;
+            state_3->mode = 3;
         }
     }
 }

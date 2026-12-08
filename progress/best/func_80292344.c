@@ -63,8 +63,9 @@ s32 func_80292344(s32 arg0)
         {
           var_fs0 = fabsf(var_fs0 - temp_fs0f);
         }
+        var_v0 = func_80292588(var_s0);
         var_s1 += 1;
-        if ((func_80292588(var_s0) >= 2) && (var_fs0 <= var_fs1))
+        if ((var_v0 >= 2) && (var_fs0 <= var_fs1))
         {
           do
           {

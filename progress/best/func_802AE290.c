@@ -94,7 +94,7 @@ void func_802AE290(Obj_AE290 *arg0)
     if (!(*(f32 *)0x216710 <= f)) {
       c = (s32)f;
     } else {
-      c = (s32)(f - *(f32 *)0x216710) | 0x80000000;
+      c = (s32)(f - *(f32 *)0x216710); c = c | 0x80000000;
     }
     c &= 0xFF;
     func_8025DCDC(draw.unk70, c, c, c);

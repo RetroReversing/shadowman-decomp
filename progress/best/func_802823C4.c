@@ -10,7 +10,7 @@ extern s32 D_217B6C;
 extern O823 *D_8006A4FC;
 extern P823 D_80075568;
 extern u8 *D_8007AFF8;
-static inline s32 rnd823(s32 n) { return (s32)func_80113AD0() % n; }
+static inline s32 rnd823(u32 n) { return (s32)func_80113AD0() % n; }
 void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
     V823 pos; V823 vel; V823 off; V823 dir; f32 zero; f32 rad;
     *(s32 *)&off.x = 0;

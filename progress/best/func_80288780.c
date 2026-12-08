@@ -94,6 +94,7 @@ void func_80277400(s32);
 void func_80277528(s32);
 
 void func_80288780(void) {
+    ActorTuning *tab1;
     ActorState *actor;
     ActorState *damagedActor;
     ActorTuning *tuning;
@@ -153,7 +154,7 @@ void func_80288780(void) {
         break;
     case 4:
         actor = D_8007AFF8;
-        actor->unk44 &= ~0x8000;
+        { s32 andMask = ~0x8000; andMask &= actor->unk44; actor->unk44 = andMask; }
         ready = func_80275244(actor);
         if (ready == 1) {
             updated = func_80270430(4);
@@ -186,7 +187,8 @@ void func_80288780(void) {
             } else {
                 func_80271F88(0x18, 0x4B);
             }
-            tuning = &D_00212078[D_8007AFF8->unk40];
+            tab1 = D_00212078;
+            tuning = tab1 + (D_8007AFF8->unk40);
             if ((u8)func_80274000(tuning->unk1C, tuning->unk20, 6) == 1) {
                 break;
             }

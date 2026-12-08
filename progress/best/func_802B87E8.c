@@ -346,7 +346,7 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
             temp_ret_4 = 0;
             if (temp_v1 < 0xDU)
             {
-              var_f21 = (f32) temp_v1;
+              var_f21 = (f32) (s32) temp_v1;
             }
             temp_f24 = *((f32 *) 0x217DF0);
             temp_f23 = *((f32 *) 0x217DF4);
@@ -490,11 +490,9 @@ void func_802B87E8(void *arg0, void *arg1, void *arg2)
         loop_57:
         temp_v0_4 = func_8021E37C(5);
 
-        do
-        {
+        
           var_s2_2 = 0;
-        }
-        while (0);
+        
         if (temp_v0_4 != 0)
         {
           var_s1_4 = 0;

@@ -31,37 +31,40 @@ void func_80238548(Obj *obj) {
 
     transform(&pos, (SVec *)(obj->data + 0xC), obj->mtx);
     out = D_80069758;
-    light = D_800698A0;
-    for (i = 0; i < D_8006973C; i++) {
-        if (D_8006989C < 8) {
-            if (light->id != -1) {
-                f32 distSq;
-                diff.x = pos.x - light->pos.x;
-                diff.y = pos.y - light->pos.y;
-                diff.z = pos.z - light->pos.z;
-                distSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-                if (distSq < light->radiusSq) {
-                    f32 scale;
-                    f32 t;
-                    distSq = __builtin_fabsf(distSq);
-                    if (distSq == 0.0f) {
-                        distSq = *(const f32 *)0x202474;
+    i = 0;
+    if (i < D_8006973C) {
+        light = D_800698A0;
+        for (; i < D_8006973C; i++) {
+            if (D_8006989C < 8) {
+                if (light->id != -1) {
+                    f32 distSq;
+                    diff.x = pos.x - light->pos.x;
+                    diff.y = pos.y - light->pos.y;
+                    diff.z = pos.z - light->pos.z;
+                    distSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
+                    if (distSq < light->radiusSq) {
+                        f32 scale;
+                        f32 t;
+                        distSq = __builtin_fabsf(distSq);
+                        if (distSq == 0.0f) {
+                            distSq = *(const f32 *)0x202474;
+                        }
+                        scale = one / distSq;
+                        diff.x *= scale;
+                        diff.y *= scale;
+                        diff.z *= scale;
+                        func_80239FCC(&diff, out, D_80069848);
+                        t = one - distSq / light->radius;
+                        out->r = light->r;
+                        out->g = light->g;
+                        out->b = light->b;
+                        out->intensity = t * t * light->intensity;
+                        D_8006989C++;
+                        out++;
                     }
-                    scale = one / distSq;
-                    diff.x *= scale;
-                    diff.y *= scale;
-                    diff.z *= scale;
-                    func_80239FCC(&diff, out, D_80069848);
-                    out->r = light->r;
-                    out->g = light->g;
-                    out->b = light->b;
-                    t = one - distSq / light->radius;
-                    out->intensity = t * t * light->intensity;
-                    D_8006989C++;
-                    out++;
                 }
+                light++;
             }
-            light++;
         }
     }
 }

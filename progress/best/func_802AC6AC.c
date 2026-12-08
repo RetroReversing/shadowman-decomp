@@ -69,10 +69,10 @@ void func_802AC6AC(O2AC6AC *arg0)
     {
  do { v = arg0->pos; } while (0);
       v.x -= 2.0f * arg0->vel.x;
+      b = *((f32 *) 0x21660C);
       v.y -= 2.0f * arg0->vel.y;
       v.z -= 2.0f * arg0->vel.z;
       a = *((f32 *) 0x216608);
-      b = *((f32 *) 0x21660C);
       c = *((f32 *) 0x216610);
       func_80299D50(0x29, &v, &D_80036B1C, 8.0f, func_8022EC3C(c) + c, 1);
       for (i = 0; i < 3; i++)

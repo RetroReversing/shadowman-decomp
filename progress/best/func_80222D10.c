@@ -201,7 +201,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
         if (temp_lo != 0)
         {
           temp_t4 = var_t1 & 0xFFFF;
-          temp_s4 = ((var_t1 & 0xFF) << 0xC) | (((temp_t4 & 0x7F) * 2) | 0x01000000);
+          temp_s4 = 0x01000000 | ((var_t1 & 0xFF) << 0xC) | ((temp_t4 & 0x7F) * 2);
           temp_t5 = arg2 - 3;
           var_a3 = var_s0 - 4;
           do

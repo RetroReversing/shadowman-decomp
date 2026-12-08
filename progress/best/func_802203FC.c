@@ -16,11 +16,11 @@ s32 func_802203FC(s32 dl, Rec *rec)
   s16 rest;
   s32 data;
 
-  if (rec->pal) {
+  do { if (rec->pal) {
     f = *(f32 *)0x2000F4 / (D_800569E0[rec->type] * rec->w);
   } else {
     f = *(f32 *)0x2000F8 / (D_800569E0[rec->type] * rec->w);
-  }
+  } } while (0);
   count = (s16)rec->h / (s16)f;
   rowH = (s16)rec->h / count;
   y = rec->y;

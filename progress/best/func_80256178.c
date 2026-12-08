@@ -113,8 +113,8 @@ sp30[0] = var_f4_2;
             var_f0_2 = *(f32 *)0x203660;
         }
         sp40.z = var_f0_2;
-        sp30[1] = *(f32 *)0x203668;
         sp30[0] = ((f32) (temp_v1 & 0x7F) + M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x18), f32 *, 0x24)) - *(f32 *)0x203664;
+        sp30[1] = *(f32 *)0x203668;
         temp_v0 = func_80113AD0() & 0x7F;
         if (M2C_FIELD(arg0, s32 *, 4) >= 2) {
             var_v0 = temp_v0 - 0x81A;

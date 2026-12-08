@@ -82,11 +82,12 @@ void func_8025A550(ObjectA550 *obj)
         VecA550 otherPoint;
         f32 otherW;
       } positions;
+      VecA550 velocity;
       VecA550 upper;
       VecA550 lower;
       u8 colors[8];
-      VecA550 velocity;
       VecA550 *p;
+      VecA550 *upperPtr;
       u8 reverse = 0;
       u32 i;
       u8 *buffer;
@@ -99,8 +100,12 @@ void func_8025A550(ObjectA550 *obj)
       if ((D_80074BB0 == 3) || (D_80074BB0 == 0x13))
       {
         reverse = 1;
+        upperPtr = &upper;
       }
-      i = 0;
+      else
+      {
+        upperPtr = &upper;
+      }
       buffer = D_80036B9C;
       p = &positions.point;
       upper = actor->pos;
@@ -113,11 +118,12 @@ void func_8025A550(ObjectA550 *obj)
       colors[2] = 255;
       colors[3] = 255;
       colors[4] = 255;
+      i = 0;
       colors[5] = 255;
       colors[6] = 255;
       colors[7] = 0;
       lower.y -= *((f32 *) 0x203944);
-      func_8022E848(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
+      func_8022E848(&lower, upperPtr, 8.0f, 0, 60, 2, 0, colors);
       sounds = D_80072C50;
       soundPositions = D_80072C70;
       offsets = (f32 *) D_8002E04C;
@@ -148,7 +154,7 @@ void func_8025A550(ObjectA550 *obj)
           *sounds = func_80109918((s32) soundPositions, 0x7F, 0xE8);
         }
         sounds++;
-        D_8002C1B0 = inline_fn(buffer);
+        D_8002C1B0 = inline_fn(D_80036B9C);
         func_8022E848(&actor->pos, p, func_8022EBE8(*((f32 *) 0x203948)) + (*((f32 *) 0x20394C)), 0, 60, 2, 0, colors);
         soundPositions++;
         velocity.x = func_8022EBE8(spread);
@@ -166,4 +172,3 @@ void func_8025A550(ObjectA550 *obj)
   }
 
 }
-

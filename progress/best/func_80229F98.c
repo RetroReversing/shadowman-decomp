@@ -64,8 +64,10 @@ void *func_80229F98(void) {
                                 if ((*(s32 *)((s8 *)g58 + 0x1A8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
                                 var_v0_2 = (*(s32 *)((s8 *)g58 + 0x1A8));
                             } else {
-                                if ((*(s32 *)((s8 *)g58 + 0x1B8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
-                                var_v0_2 = (*(s32 *)((s8 *)g58 + 0x1B8));
+                                u8 *g58_else;
+                                g58_else = (u8 *) &D_80058F08;
+                                if ((*(s32 *)((s8 *)g58_else + 0x1B8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
+                                var_v0_2 = (*(s32 *)((s8 *)g58_else + 0x1B8));
                             }
                             if (var_v0_2 & 0x20100) {
                                 temp_a0_2 = (*(void **)((s8 *)var_s1 + 0x28));

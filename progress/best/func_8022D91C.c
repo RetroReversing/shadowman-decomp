@@ -32,9 +32,9 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     outY.half.lo = right;
     right -= 3;
     outY.half.hi = left;
-    outY.half.lo = right;
     origZ = oldZ.half.lo;
     bottom = origZ - w - y;
+    outY.half.lo = right;
     outZ.half.lo = bottom;
     bottom -= 3;
     outZ.half.hi = top;

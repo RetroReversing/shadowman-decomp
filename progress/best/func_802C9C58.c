@@ -1,158 +1,196 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-
-extern short D_80044EC6;
-extern short D_80044FCE;
-extern int D_80030E54;
-s32 func_80108B30();
-s32 func_80109DB4();
-s32 func_8023DF7C();
-s32 func_80268E6C(f32, s32, s32);       /* extern */
-s32 func_802A1FCC(f32, s32 *, s32, s32); /* extern */
-s32 func_802A52E4();
+typedef struct 
+{
+  u8 pad00[1];
+  u8 flags;
+  u8 pad02[6];
+  u16 index;
+} EntryInfo;
+typedef struct 
+{
+  u8 pad00[0x1C];
+  s32 f1C;
+} PtrObj;
+typedef struct 
+{
+  f32 m00;
+  f32 m01;
+  f32 m02;
+  f32 m10;
+  f32 m11;
+  f32 m12;
+  f32 m20;
+  f32 m21;
+  f32 m22;
+} Matrix3;
+typedef struct 
+{
+  u8 pad00[0x34];
+  Matrix3 mat;
+  u8 pad58[0x30];
+  s32 f88;
+} MatrixObj;
+typedef struct 
+{
+  PtrObj *p;
+  MatrixObj *obj;
+  EntryInfo *info;
+} Slot;
+typedef struct 
+{
+  u8 pad00[0x16];
+  s16 n;
+  u8 pad18[4];
+  Slot s[5];
+  u8 pad58[0xB0];
+} Group;
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec3;
+extern Group D_80044EB0[2];
 extern char D_80030E40[];
-extern char D_80044EB0[];
-extern void *D_80061A10;
 extern char D_80075518[];
 extern char D_80075568[];
+extern void *D_80061A10;
 extern s32 D_800755F8;
-
-/* Warning: Gap in callee-saved word stack region.
- * Saved: [0x28, 0x2c, 0x30, 0x34, 0x38, 0x48, 0x4c], gap at: 0x3c. */
-#define sp18 (*(f32 *)(sp + 0x18))
-#define sp1C (*(s32 *)(sp + 0x1C))
-s32 func_802C9C58(void) {
-    char *__base_D_80044EB0;
-    u8 sp[16];
-    char *var_a2;
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_fv1f;
-    s32 var_s1;
-    
-    s32 var_v0;
-s32 __repair_phase_var_v0;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *var_s0;
-
-    var_v0 = 0;
-    var_s1 = 0;
-    if (D_800755F8 == 0) {
-        
-        if (D_80044EC6 != 0) {
-            temp_ft1 = *(f32 *)0x2185D0;
-            do { __base_D_80044EB0 = D_80044EB0; } while (0);
-            var_a2 = __base_D_80044EB0;
-loop_3:
-            temp_v1 = (*(void **)((s8 *)var_a2 + 0x1C));
-            if (temp_v1 != (void *)-1) {
-                temp_a1 = (*(void **)((s8 *)var_a2 + 0x24));
-                if (temp_a1 != NULL) {
-                    D_80061A10 = temp_v1;
-                    temp_a0 = (*(void **)((s8 *)var_a2 + 0x20));
-                    if (temp_a0 != NULL) {
-                        if ((*(s32 *)((s8 *)temp_a0 + 0x88)) == 0) {
-                            if ((*(f32 *)((s8 *)((*(s32 *)((s8 *)temp_v1 + 0x1C)) + ((*(u16 *)((s8 *)temp_a1 + 8)) + ((*(u16 *)((s8 *)temp_a1 + 8)) * 0xF))) + 4)) < temp_ft1) {
-                                return 0;
-                            }
-                            goto block_11;
-                        }
-                        do { temp_v0 = (*(void **)((s8 *)var_a2 + 0x1C)); } while (0);
-                        do { D_80061A10 = temp_v0; } while (0);
-                        temp_v1_2 = (*(s32 *)((s8 *)temp_v0 + 0x1C)) + ((*(u16 *)((s8 *)temp_a1 + 8)) * 0x10);
-                        if ((temp_v1_2 == NULL) || (temp_v0_2 = (*(void **)((s8 *)var_a2 + 0x20)), temp_fv1f = (*(f32 *)((s8 *)temp_v1_2 + 0)), temp_ft0f = (*(f32 *)((s8 *)temp_v1_2 + 4)), temp_v0_3 = temp_v0_2 + 0x34, temp_ft0 = (*(f32 *)((s8 *)temp_v1_2 + 8)), sp18 = (temp_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x34))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_3 + 4))) + (temp_ft0 * (*(f32 *)((s8 *)temp_v0_3 + 8))), (*(f32 *)((s8 *)&sp18 + 4)) = (f32) ((temp_fv1f * (*(f32 *)((s8 *)temp_v0_3 + 0xC))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_3 + 0x10))) + (temp_ft0 * (*(f32 *)((s8 *)temp_v0_3 + 0x14)))), (*(f32 *)((s8 *)&sp18 + 8)) = (f32) ((temp_fv1f * (*(f32 *)((s8 *)temp_v0_3 + 0x18))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_3 + 0x1C))) + (temp_ft0 * (*(f32 *)((s8 *)temp_v0_3 + 0x20)))), var_v0 = 0, !(sp1C < temp_ft1))) {
-                            goto block_11;
-                        }
-                        /* Duplicate return node #28. Try simplifying control flow for better match */
-                        return var_v0;
-                    }
-block_11:
-                    var_s1 += 1;
-                    var_a2 += 0xC;
-                    if (var_s1 >= 5) {
-                        goto block_12;
-                    }
-                    goto loop_3;
-                }
-            }
-            goto block_13;
-        }
-block_12:
-block_13:
-        var_s1 = 0;
-        if (D_80044FCE != 0) {
-            do { var_s0 = __base_D_80044EB0 + 0x108; } while (0);
-            temp_fs0 = *(f32 *)0x2185D4;
-            temp_fs0f = *(f32 *)0x2185D8;
-for (;;)
+s32 func_80108B30(void);
+s32 func_80109DB4(s32);
+s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 func_80268E6C(f32, s32, s32);
+s32 func_802A1FCC(f32, void *, s32, s32);
+s32 func_802A52E4(s32, s32);
+s32 func_802C9C58(void)
 {
-            var_v0 = 1;
-            if ((*(s32 *)((s8 *)var_s0 + 0x1C)) != -1) {
-                temp_a1_2 = (*(void **)((s8 *)var_s0 + 0x24));
-                if (temp_a1_2 != NULL) {
-                    temp_a1 = temp_a1_2;
-                    if (!((*(u8 *)((s8 *)temp_a1_2 + 1)) & 0x20)) {
-                        var_s0 += 0xC;
-                        goto block_25;
-                    }
-                    if (D_80030E54 & 1) {
-                        func_802A52E4(1, 9);
-                        func_802A52E4(1, 0xD);
-                        func_802A52E4(1, 7);
-                        func_802A52E4(1, 0xB);
-                        var_s0 += 0xC;
-block_25:
-                        var_s1 += 1;
-                        if (var_s1 >= 5) {
-                            return 1;
-                        }
-                        continue;
-                    }
-                    if (func_80108B30(1, temp_a1) == 0) {
-                        func_80268E6C(temp_fs0, 1, -0x3E8);
-                        func_80109DB4(0);
-                    }
-                    func_802A1FCC(temp_fs0, D_80075518, 9, 0);
-                    func_802A1FCC(temp_fs0, D_80075518, 0xD, 0);
-                    func_802A1FCC(temp_fs0f, D_80075518, 7, 0);
-                    func_802A1FCC(temp_fs0f, D_80075518, 0xB, 0);
-                    func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
-                    return 1;
-                }
-            }
-break;
-}
-            /* Duplicate return node #28. Try simplifying control flow for better match */
-            return var_v0;
+  s32 i;
+  f32 *q;
+  PtrObj *p;
+  EntryInfo *info;
+  Matrix3 *mat;
+  Vec3 vec;
+  f32 *vp;
+  f32 limit;
+  f32 px;
+  f32 py;
+  f32 pz;
+  char *base3;
+  char *strs;
+  char *e;
+  f32 fs0;
+  f32 fs0f;
+  if (D_800755F8 != 0)
+  {
+    return 0;
+  }
+  if (D_80044EB0[0].n != 0)
+  {
+    limit = *((f32 *) 0x2185D0);
+    vp = &vec.x;
+    for (i = 0; i < 5; i++)
+    {
+      p = D_80044EB0[0].s[i].p;
+      if (p == ((PtrObj *) (-1)))
+      {
+        break;
+      }
+      info = D_80044EB0[0].s[i].info;
+      if (info == NULL)
+      {
+        if (1)
+        {
         }
-        __repair_phase_var_v0 = 1;
-        /* Duplicate return node #28. Try simplifying control flow for better match */
-        return __repair_phase_var_v0;
+        break;
+      }
+      D_80061A10 = p;
+      q = (f32 *) (p->f1C + (info->index << 4));
+      if (D_80044EB0[0].s[i].obj != NULL)
+      {
+        if (D_80044EB0[0].s[i].obj->f88 == 0)
+        {
+          if (q[1] < limit)
+          {
+            return 0;
+          }
+        }
+        else
+        {
+          D_80061A10 = D_80044EB0[0].s[i].p;
+ do { q = (f32 *) ((info->index << 4) + D_80044EB0[0].s[i].p->f1C); } while (0);
+          if (q != NULL)
+          {
+            px = q[0];
+            py = q[1];
+            pz = q[2];
+            mat = &D_80044EB0[0].s[i].obj->mat;
+            vec.x = ((px * D_80044EB0[0].s[i].obj->mat.m00) + (py * mat->m01)) + (pz * mat->m02);
+            vp[1] = ((px * mat->m10) + (py * mat->m11)) + (pz * mat->m12);
+            vp[2] = ((px * mat->m20) + (py * mat->m21)) + (pz * mat->m22);
+            if (vec.y < limit)
+            {
+              return 0;
+            }
+          }
+        }
+      }
     }
-    return var_v0;
+
+  }
+  if (D_80044EB0[1].n == 0)
+  {
+    return 1;
+  }
+  i = 0;
+  base3 = D_80030E40;
+  strs = D_80075518;
+  e = (char *) (&D_80044EB0[1]);
+  fs0 = *((f32 *) 0x2185D4);
+  fs0f = *((f32 *) 0x2185D8);
+  for (;;)
+  {
+    if ((*((PtrObj **) (e + 0x1C))) == ((PtrObj *) (-1)))
+    {
+      return 1;
+    }
+    info = *((EntryInfo **) (e + 0x24));
+    if (info == NULL)
+    {
+      return 1;
+    }
+    if (info->flags & 0x20)
+    {
+      if ((*((s32 *) (base3 + 0x14))) & 1)
+      {
+        func_802A52E4(1, 9);
+        func_802A52E4(1, 0xD);
+        func_802A52E4(1, 7);
+        func_802A52E4(1, 0xB);
+      }
+      else
+      {
+        if (func_80108B30() == 0)
+        {
+          func_80268E6C(fs0, 1, -1000);
+          func_80109DB4(0);
+        }
+        func_802A1FCC(fs0, strs, 9, 0);
+        func_802A1FCC(fs0, strs, 0xD, 0);
+        func_802A1FCC(fs0f, strs, 7, 0);
+        func_802A1FCC(fs0f, strs, 0xB, 0);
+        func_8023DF7C(D_80075568, strs, 0x12, 0xA, 0x28, 2);
+        return 1;
+      }
+    }
+    e = e + 0xC;
+    i++;
+    if (i >= 5)
+    {
+      do
+      {
+        return 1;
+      }
+      while (0);
+    }
+  }
+
 }

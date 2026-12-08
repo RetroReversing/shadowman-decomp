@@ -31,9 +31,16 @@ DisplayCommand20B14 *func_80220028(DisplayCommand20B14 *, s32, s32, s32, s32, s3
 
 void func_80220B14(void) {
     DisplayCommand20B14 *dl;
-    DisplayCommand20B14 *cmd, *cmd1, *cmd2;
+    DisplayCommand20B14 *cmd;
+DisplayCommand20B14 *__repair_phase_cmd;
+    DisplayCommand20B14 *cmd1;
+DisplayCommand20B14 *__repair_phase_cmd1;
+    DisplayCommand20B14 *cmd2;
+DisplayCommand20B14 *__repair_phase_cmd2;
     SpriteList20B14 *list;
-    s32 usePalette, i;
+    s32 usePalette;
+    s32 i;
+    u32 temp;
 
     if (!D_800569C0) {
         return;
@@ -45,7 +52,8 @@ void func_80220B14(void) {
     usePalette = 0;
     list = D_800569C0;
     cmd = D_80056998++;
-    cmd->w1 = (u32)dl;
+    temp = (u32)dl;
+    cmd->w1 = temp;
     cmd1 = dl++;
     cmd->w0 = 0xDE000000;
     cmd = dl++;
@@ -60,9 +68,13 @@ void func_80220B14(void) {
         Sprite20B14 *sprite = (Sprite20B14 *)(list + 1);
         for (i = 0; i < list->count; i++, sprite++) {
             if (sprite->palette) {
-                DisplayCommand20B14 *tile, *load, *lut, *sync;
+                DisplayCommand20B14 *tile;
+                DisplayCommand20B14 *load;
+                DisplayCommand20B14 *lut;
+                DisplayCommand20B14 *sync;
                 u32 lutWord;
                 if (!usePalette) {
+do {
                     cmd = dl++;
                     cmd1 = dl++;
                     usePalette = 1;
@@ -73,7 +85,8 @@ void func_80220B14(void) {
                     cmd1->w1 = 0x8000;
                     cmd2->w0 = 0xE7000000;
                     cmd2->w1 = 0;
-                }
+} while (0);
+}
                 if (!sprite->paletteType) {
                     cmd = dl++;
                     cmd1 = dl++;
@@ -97,8 +110,8 @@ void func_80220B14(void) {
                 tile->w1 = 0x07000000;
                 tile->w0 = 0xF5000100;
                 load->w0 = 0xE6000000;
-                load->w1 = 0;
                 lut->w0 = 0xF0000000;
+                load->w1 = 0;
                 lut->w1 = lutWord;
                 sync->w0 = 0xE7000000;
                 sync->w1 = 0;
@@ -144,15 +157,15 @@ void func_80220B14(void) {
     }
 
     if (usePalette) {
-        cmd = dl++;
-        cmd1 = dl++;
-        cmd->w0 = 0xE7000000;
-        cmd->w1 = 0;
-        cmd1->w0 = 0xE3001001;
-        cmd2 = dl++;
-        cmd1->w1 = 0;
-        cmd2->w0 = 0xE7000000;
-        cmd2->w1 = 0;
+        __repair_phase_cmd = dl++;
+        __repair_phase_cmd1 = dl++;
+        __repair_phase_cmd->w0 = 0xE7000000;
+        __repair_phase_cmd->w1 = 0;
+        __repair_phase_cmd1->w0 = 0xE3001001;
+        __repair_phase_cmd2 = dl++;
+        __repair_phase_cmd1->w1 = 0;
+        __repair_phase_cmd2->w0 = 0xE7000000;
+        __repair_phase_cmd2->w1 = 0;
     }
     dl->w0 = 0xDF000000;
     dl->w1 = 0;

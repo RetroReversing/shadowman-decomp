@@ -4,7 +4,6 @@ s32 func_80239A3C(f32);
 s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
 f32 func_802403D4(void *, f32 *, s32);
 f32 func_802BAAF8(void *, f32 *, f32);
-s32 func_802C961C();
 extern s32 D_8002D390;
 extern s32 D_8002D420;
 extern s32 D_8002D424;
@@ -36,6 +35,8 @@ void func_802C93DC(void)
   f32 temp_fv1;
   f32 temp_fv0f;
   f32 temp_fv1f;
+  f32 temp_fv0;
+  f32 *var_v0;
   void *temp_s2;
   void *temp_s3;
   temp_s3 = *((void **) (inline_fn(*((void **) (inline_fn(D_8007BE7C) + 0x88))) + 0xC));
@@ -75,40 +76,30 @@ void func_802C93DC(void)
   } } while (0);
   if (D_8007BE30 == (-1))
   {
-    func_802C961C();
-    return;
-  }
-  if (__base_D_80075568)
-  {
-    *((f32 *) (inline_fn(&(*(s32 *)0x8007bd94)) + 4)) = (f32) ((*((f32 *) (((char *) (&D_8007BD90)) + 4))) - (D_80074BC0 * (*((f32 *) 0x2185BC))));
+    var_v0 = (f32 *) ((char *) (&D_8007BD90) + 4);
+    *var_v0 = *var_v0 + (D_80074BC0 * (*((f32 *) 0x2185B8)));
   }
   else
   {
-    *((f32 *) (((char *) (&(*(s32 *)0x8007bd94))) + 4)) = (f32) ((*((f32 *) (inline_fn(&D_8007BD90) + 4))) - (D_80074BC0 * (*((f32 *) 0x2185BC))));
+    var_v0 = (f32 *) ((char *) (&D_8007BD90) + 4);
+    *var_v0 = *var_v0 - (D_80074BC0 * (*((f32 *) 0x2185BC)));
   }
   if (D_8002D424 & 0x80)
   {
-    func_8023DF7C(__base_D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+    func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
   if (!(D_8002D420 & 2))
   {
-    func_8023DF7C(__base_D_80075568, &D_80075518, 0x37, 0xA, 0x28, 2);
+    func_8023DF7C(&D_80075568, &D_80075518, 0x37, 0xA, 0x28, 2);
   }
   __base_D_8002DBD0 = &D_8002DBD0;
   if ((*((s32 *) (inline_fn(__base_D_8002DBD0) + 0x18))) != 0)
   {
-    if (((unsigned long) __base_D_8002DBD0) & 0x100)
-    {
-      func_8023DF7C(__base_D_80075568, &D_80075518, 0x56, 0xA, 0x28, 2);
-    }
-    else
-    {
-      func_8023DF7C(__base_D_80075568, &D_80075518, 0x56, 0xA, 0x28, 2);
-    }
+    func_8023DF7C(&D_80075568, &D_80075518, 0x56, 0xA, 0x28, 2);
   }
   if ((*((s32 *) (((char *) __base_D_8002DBD0) + 8))) != 0)
   {
-    func_8023DF7C(__base_D_80075568, &D_80075518, 0x57, 0xA, 0x28, 2);
+    func_8023DF7C(&D_80075568, &D_80075518, 0x57, 0xA, 0x28, 2);
   }
   if ((((u32) ((*((u8 *) (((char *) temp_s3) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((char *) (&D_80052770)) + 4))) >= (func_80113AD0() & 0x1F)))
   {

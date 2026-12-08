@@ -1,313 +1,368 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Reconstructed from the retail disassembly. */
+typedef struct {
+    f32 x, y, z;
+} Vec3;
 
-s32 func_8010B5CC(s32, s32);                      /* extern */
-M2C_UNK func_8010B5DC(void *);                      /* extern */
-M2C_UNK func_8010B800(void *);                      /* extern */
-s16 func_8010BABC(M2C_UNK);                         /* extern */
-M2C_UNK func_8010BF6C(void *);                      /* extern */
-M2C_UNK func_8010C0E8(void *);                      /* extern */
-s16 func_8010C8C8(void *, f32);                 /* extern */
-M2C_UNK func_8010CDA8(void *, void *);              /* extern */
-M2C_UNK func_8010D13C(); /* extern */
-void func_8010D1A0(void *);              /* extern */
-M2C_UNK func_8010D6D8(M2C_UNK *, M2C_UNK *, u16 *); /* extern */
-M2C_UNK *func_8010D6F8(void *, M2C_UNK *, u16);     /* extern */
-M2C_UNK func_8010E7D8(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8011BA20(void *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8023B094(void *);                      /* extern */
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
-s32 func_8026F8FC();                                /* extern */
-M2C_UNK func_80270090();    /* extern */
-M2C_UNK func_80270E5C();               /* extern */
-M2C_UNK func_80272260();                            /* extern */
-M2C_UNK func_80276050(void *);                      /* extern */
-M2C_UNK *func_802D2180(void *);                     /* extern */
-extern u8 D_209890[];
-extern u16 D_800273F2;
-extern u16 D_800273F6;
-extern M2C_UNK D_80031460;
-extern M2C_UNK D_80031544;
-extern M2C_UNK D_80031594;
-extern M2C_UNK D_800315E4;
-extern M2C_UNK D_80031730;
-extern M2C_UNK D_800317B8;
-extern M2C_UNK D_8003188C;
+typedef struct {
+    u8 pad00[0x3B];
+    u8 mode;
+    u8 pad3C[0x08];
+    s32 flags;
+    u8 pad48[0x12];
+    s16 field5A;
+    u8 pad5C[0x24];
+    f32 field80;
+    u8 pad84[0x0E];
+    u16 field92;
+    u16 field94;
+    u8 pad96[0x0A];
+    u16 fieldA0;
+    u8 padA2[0x62];
+    void *field104;
+    u8 pad108[4];
+    void *field10C;
+} Actor;
+
+typedef struct {
+    u8 pad00[1];
+    u8 field01;
+    u8 pad02[0x26];
+    s16 field28;
+    u8 pad2A[2];
+    s16 field2C;
+    u8 pad2E[0x12];
+    u16 field40;
+    u8 pad42[6];
+    u16 field48;
+    u8 pad4A[4];
+    u16 field4E;
+    u8 pad50[2];
+    u16 field52;
+    u16 field54;
+    u8 pad56[6];
+    u8 field5C;
+    u8 field5D;
+    u8 pad5E[7];
+    u8 field65;
+    u8 pad66[2];
+    void *field68;
+    u8 pad6C[0x94];
+    u8 field100;
+    u8 pad101[3];
+    void *field104;
+    u8 pad108[0x20];
+    u8 field128;
+    u8 pad129[3];
+    u32 field12C;
+    u8 pad130[8];
+    u8 field138;
+    u8 pad139[5];
+    u16 field13E;
+    u8 field140;
+} ActorObj;
+
+typedef struct {
+    u8 pad00[8];
+    s16 field8;
+    u8 pad0A[0x2A];
+} Row209890;
+
+void func_8011BA20();
+void func_80276050();
+void func_802D2180();
+s32 func_8026E2F4();
+void func_80270E5C(void);
+void func_8023B094();
+s32 func_8010B5CC(s32, s32);
+void func_8010D13C();
+void func_80270090();
+s32 func_8010C8C8(void *, f32);
+void func_8010B5DC(void);
+void func_80272260();
+void func_8010C0E8();
+void func_8010BF6C();
+void func_8010B800();
+s32 func_8010BABC();
+void func_8010D1A0();
+void func_8010D6D8();
+void *func_8010D6F8();
+s32 func_8026F8FC();
+void func_802745C4();
+void func_8023E724();
+void func_8025BA08();
+s32 func_80272100();
+s32 func_80113AD0();
+void func_80108AAC();
+void func_80271F88();
+void func_80274204();
+void func_8010D9EC();
+void func_80274A90();
+void func_8010BD70();
+s32 func_8010C35C();
+void func_8010E7D8();
+void func_8010CDA8();
+
 extern s32 D_800458F0;
-extern s16 D_8004EC28;
-typedef struct { s32 unk00; u8 active; } ActorEventState;
-extern ActorEventState D_8004EC80;
-extern M2C_UNK D_8004EC88;
-extern M2C_UNK D_80052770;
-extern u16 D_80052776;
 extern void *D_8005E9F0;
 extern void *D_8006A4FC;
+extern u16 D_800273F2;
+extern u16 D_800273F6;
+extern u8 D_8004EC80[];
+extern s16 D_8004EC28;
+extern void *D_8004EC88[];
+extern u8 D_80031460[];
+extern Actor *D_8007AFF8;
+extern ActorObj *D_8007B0C0;
+extern Row209890 D_209890[];
 extern s32 D_80074BB0;
-extern void *D_8007AFF8;
-extern void *D_8007B0C0;
-extern u32 jtbl_214318[];
+extern u8 D_80052770[];
+extern u16 D_80052776;
+extern Vec3 D_80031730;
+extern u8 D_80031544[];
+extern u8 D_80031594[];
+extern u8 D_800315E4[];
+extern u8 D_800317B8[];
+extern u8 D_8003188C[];
+extern u8 D_800313F0[];
 extern u8 D_203D80[];
-extern s32 D_800313F0;
 
-void func_802745C4(s32, s32, s32, s32);
-void func_8023E724(void *, s32, void *, void *);
-void *func_8025BA08(void *, void *, s32, void *, s32, void *);
-s32 func_80272100(s32);
-s32 func_80113AD0(void);
-void func_80108AAC(s16, s32, s32);
-void func_80271F88(s32, s32);
-void func_80274204(s32);
-void func_8010D9EC(void *);
-void func_80274A90(s32, s32 *, s32);
-void func_8010BD70(void *, u16);
-u8 func_8010C35C(void *);
-
-struct __rows_D_209890_34 { struct { char p0[0x8]; s16 m8; char pa[0x2a]; } e[1]; };
-typedef struct { unsigned char pad_0[59]; unsigned char field_3B; unsigned char pad_3C[8]; int field_44; unsigned char pad_48[56]; float field_80; unsigned char pad_84[14]; unsigned short field_92; unsigned short field_94; } __repair_record_D_8007AFF8;
-M2C_UNK *func_80278130(void) {
+void func_80278130(void)
+{
     f32 transformed[3];
     f32 origin[3];
-    M2C_UNK sp38[20];
+    void *sp38[20];
     u16 sp88;
-    M2C_UNK *temp_v0_3;
-    M2C_UNK *var_a1;
-    s16 temp_v0_2;
-    s32 var_v0;
-s32 __repair_phase_var_v0;
+    Actor *actor_1;
+    Actor *actor_2;
+    void *temp_v0;
+    void *temp_v0_3;
+    void *temp_a1_2;
+    void *var_a1;
+    s32 temp_v0_2;
     u16 temp_v1_3;
     u32 temp_a0;
     u8 temp_a1;
     u8 temp_v1;
-    
-    ActorEventState *eventState;
-    void *temp_a1_2;
-    void *temp_v0;
 
     func_8011BA20(origin, 0, 0xC);
     sp88 = 0;
     if (D_800458F0 == 1) {
-        ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 & ~0x10);
-        func_80276050(D_8007AFF8);
-        return func_802D2180(D_8006A4FC);
+        actor_1 = D_8007AFF8;
+        actor_1->flags &= ~0x10;
+        func_80276050(actor_1);
+        func_802D2180(D_8006A4FC);
+        return;
     }
-    var_v0 = 2;
-    if (M2C_FIELD(M2C_FIELD(D_8005E9F0, M2C_UNK **, 0x14), u8 *, 0x3E) == 2) {
-        s32 var_v0_a1;
+    if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
         if (func_8026E2F4(0x6F) != 0) {
             func_80270E5C();
         }
-        M2C_FIELD(M2C_FIELD(D_8006A4FC, M2C_UNK **, 0x64), s16 *, 0xC) = 0;
-        M2C_FIELD(M2C_FIELD(D_8006A4FC, M2C_UNK **, 0x64), s16 *, 0xE) = 0;
-        M2C_FIELD(M2C_FIELD(D_8006A4FC, M2C_UNK **, 0x64), s16 *, 0x10) = 0;
+        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x0C) = 0;
+        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x0E) = 0;
+        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x10) = 0;
         func_8023B094(D_8006A4FC);
-        temp_v0 = (void *)func_8010B5CC(((__repair_record_D_8007AFF8*)D_8007AFF8)->field_94, ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_92);
-        M2C_FIELD(temp_v0, u16 *, 0x40) = (u16) D_800273F2;
-        M2C_FIELD(temp_v0, u16 *, 0x48) = (u16) D_800273F6;
-        M2C_FIELD(temp_v0, f32 *, 0x20) = *(f32 *)(f32 *)0x214310;
+        temp_v0 = (void *)func_8010B5CC(D_8007AFF8->field94, D_8007AFF8->field92);
+        ((ActorObj *)temp_v0)->field40 = D_800273F2;
+        ((ActorObj *)temp_v0)->field48 = D_800273F6;
+        *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
         D_8007B0C0 = temp_v0;
-        var_v0_a1 = -1;
-        eventState = &D_8004EC80;
-        if (eventState->active == 0) {
-            if (D_8004EC28 != -1) {
-                eventState->active = 1U;
-                func_8010D13C(temp_v0, temp_v0 + 0x74, &D_80031460, eventState);
-                ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 & ~0x10 & 0xFFFBFFFF);
-                func_80270090(2, D_8007AFF8, 0xFFFBFFFF);
-                M2C_FIELD(D_8007B0C0, s16 *, 0x28) = func_8010C8C8(D_8006A4FC + 0x24, 2000.0f);
-                goto block_8;
+        if (D_8004EC80[4] == 0) {
+            if (D_8004EC28 == -1) {
+                return;
             }
-            /* Duplicate return node #83. Try simplifying control flow for better match */
-            return (M2C_UNK *) var_v0_a1;
+            D_8004EC80[4] = 1;
+            func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460, D_8004EC80);
+            D_8007AFF8->flags &= ~0x10;
+            D_8007AFF8->flags &= 0xFFFBFFFF;
+            func_80270090(2, D_8007AFF8, 0xFFFBFFFF);
+            D_8007B0C0->field28 = func_8010C8C8((u8 *)D_8006A4FC + 0x24, 2000.0f);
         }
-block_8:
-        ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 = (s32) (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_44 & ~0x10);
-        func_8010B5DC(D_8007AFF8);
-        temp_a1 = ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_3B;
-        if ((((u32) (temp_a1 - 0xD) >= 2U) || ((((struct __rows_D_209890_34 *)D_209890)->e[D_80074BB0].m8) == 1)) && (temp_a1 != 0x14)) {
-            func_80270E5C(D_209890, temp_a1);
+        D_8007AFF8->flags &= ~0x10;
+        func_8010B5DC();
+        temp_a1 = D_8007AFF8->mode;
+        if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
+            func_80270E5C();
         }
-        var_v0_a1 = func_8026F8FC() & 0xFF;
-        if (var_v0_a1 != 0) {
-            func_80272260();
-            if (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_3B != 1) {
-                func_8010C0E8(D_8007B0C0);
-                func_8010BF6C(D_8007B0C0);
-            }
-            func_8010B800(D_8007B0C0);
-            temp_a1 = ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_3B;
-            if ((temp_a1 != 0) && (temp_a1 != 0xE)) {
-                if (temp_a1 != 0xD) {
-                    temp_v0_2 = func_8010BABC(4);
-                    if (((temp_v0_2 & 0xFFFF) != 0xFFFF) && (((__repair_record_D_8007AFF8*)D_8007AFF8)->field_3B != 0x14)) {
-                        M2C_FIELD(D_8007B0C0, s16 *, 0x2C) = temp_v0_2;
-                        M2C_FIELD(D_8007B0C0, s8 *, 0x140) = 0;
-                        func_80270090(0x14, (void *) temp_v0_2);
-                    }
-                    if ((M2C_FIELD(D_8007B0C0, u8 *, 0x138) != 0) && (temp_a1_2 = M2C_FIELD(D_8007B0C0, M2C_UNK **, 0x104), (M2C_FIELD(temp_a1_2, s32 *, 0xC) != &D_800317B8))) {
-                        if (temp_a1_2 != (D_8007B0C0 + 0x74)) {
-                            func_8010D1A0(D_8007B0C0);
-                            func_8010D13C(D_8007B0C0, D_8007B0C0 + 0xBC, &D_800317B8);
-                        }
-                    }
-                    if (M2C_FIELD(D_8007B0C0, u8 *, 0x128) == 0) {
-                        temp_a0 = M2C_FIELD(D_8007B0C0, u32 *, 0x12C);
-                        if (temp_a0 < 0x4B0U) {
-                            M2C_FIELD(D_8007B0C0, u32 *, 0x12C) = (u32) (temp_a0 + M2C_FIELD(&D_80052770, s32 *, 4));
-                        } else {
-                            M2C_FIELD(D_8007B0C0, u8 *, 0x128) = 1U;
-                        }
-                    }
-                    if ((M2C_FIELD(&D_8004EC88, s32 *, 0) == D_8006A4FC) || (M2C_FIELD(&D_8004EC88, s32 *, 4) == D_8006A4FC)) {
-                        if (M2C_FIELD(D_8007B0C0, M2C_UNK **, 0x104) != (D_8007B0C0 + 0x74)) {
-                            temp_v1_3 = M2C_FIELD(D_8007B0C0, u16 *, 0x13E) + D_80052776;
-                            M2C_FIELD(D_8007B0C0, u16 *, 0x13E) = temp_v1_3;
-                            if ((u32) (temp_v1_3 & 0xFFFF) >= 0x29U) {
-                                var_a1 = &D_80031730;
-                                sp88 = 0;
-                                if ((M2C_FIELD(&D_80031730, f32 *, 4) * M2C_FIELD(&D_80031730, f32 *, 4)) < ((__repair_record_D_8007AFF8*)D_8007AFF8)->field_80) {
-
-                                  func_8010D6D8(sp38, var_a1, &sp88);
-                                } else {
-                                    func_8010D6D8(sp38, &D_80031544, &sp88);
-                                    func_8010D6D8(sp38, &D_80031594, &sp88);
-                                    var_a1 = &D_800315E4;
-                                  func_8010D6D8(sp38, var_a1, &sp88);
-                                }
-                                temp_v0_3 = func_8010D6F8(D_8007B0C0, sp38, sp88);
-                                if (temp_v0_3 != NULL) {
-                                    if (M2C_FIELD(M2C_FIELD(D_8007B0C0, M2C_UNK **, 0x104), s32 *, 0xC) != temp_v0_3) {
-                                        func_8010D1A0(D_8007B0C0);
-                                        func_8010D13C(D_8007B0C0, D_8007B0C0 + 0xBC, temp_v0_3);
-                                    }
-                                }
-                            }
-                        } else {
-                            goto block_44;
-                        }
-                    } else {
-                        M2C_FIELD(D_8007B0C0, u16 *, 0x13E) = 0U;
-                        goto block_44;
-                    }
+        if ((func_8026F8FC() & 0xFF) == 0) {
+            return;
+        }
+        func_80272260();
+        if (D_8007AFF8->mode != 1) {
+            func_8010C0E8(D_8007B0C0);
+            func_8010BF6C(D_8007B0C0);
+        }
+        func_8010B800(D_8007B0C0);
+        temp_a1 = D_8007AFF8->mode;
+        if (temp_a1 == 0 || temp_a1 == 0xE) {
+            goto dispatch;
+        }
+        if (temp_a1 == 0xD) {
+            goto dispatch;
+        }
+        temp_v0_2 = func_8010BABC(4);
+        if ((temp_v0_2 & 0xFFFF) != 0xFFFF && D_8007AFF8->mode != 0x14) {
+            D_8007B0C0->field2C = temp_v0_2;
+            D_8007B0C0->field140 = 0;
+            func_80270090(0x14, temp_v0_2);
+        }
+        if (D_8007B0C0->field138 != 0) {
+            temp_a1_2 = D_8007B0C0->field104;
+            if (*(void **)((u8 *)temp_a1_2 + 0x0C) != D_800317B8) {
+                if (temp_a1_2 != (void *)((u8 *)D_8007B0C0 + 0x74)) {
+                    func_8010D1A0(D_8007B0C0);
+                    func_8010D13C(D_8007B0C0, (u8 *)D_8007B0C0 + 0xBC, D_800317B8);
                 }
+            }
+        }
+        if (D_8007B0C0->field128 == 0) {
+            temp_a0 = D_8007B0C0->field12C;
+            if (temp_a0 < 0x4B0) {
+                D_8007B0C0->field12C = temp_a0 + *(s32 *)(D_80052770 + 4);
             } else {
-block_44:;
+                D_8007B0C0->field128 = 1;
             }
-            temp_v1 = ((__repair_record_D_8007AFF8 *)D_8007AFF8)->field_3B;
-            /* Decode the known destinations until the overlay's case indices are available. */
-            switch (temp_v1 < 0x15U ? jtbl_214318[temp_v1] : 0x802788A4U) {
-            case 0x802785C4U:
-                func_802745C4(10, 10, 10, 75);
-                var_v0_a1 = func_8026E2F4(0x82);
-                if (var_v0_a1 != 0)
-                    return (M2C_UNK *)var_v0_a1;
-                if (M2C_FIELD(D_8007B0C0, u8 *, 0x5C) == 0) {
-                    func_8023E724(M2C_FIELD(D_8007AFF8, void **, 0x10C),
-                                 M2C_FIELD(D_8007B0C0, u8 *, 0x65), origin, transformed);
-                    func_8025BA08(transformed, D_8006A4FC + 0x18, 0x14, NULL, 0, D_203D80);
-                    M2C_FIELD(D_8007B0C0, u8 *, 0x5C) = 1;
-                    return (M2C_UNK *)1;
-                }
-                return (M2C_UNK *)(s32)M2C_FIELD(D_8007B0C0, u8 *, 0x5C);
-            case 0x8027864CU: {
-                void *actor = D_8007AFF8;
-                void *animation = M2C_FIELD(actor, void **, 0x10C);
-                s16 animationId = M2C_FIELD(animation, s16 *, 4);
-
-                if (animationId == 0xB) {
-                    if (!(M2C_FIELD(animation, s16 *, 0x1C) & 2))
-                        break;
-                    M2C_FIELD(actor, s16 *, 0x5A) = 1;
-                    M2C_FIELD(actor, s16 *, 0xA0) += D_80052776;
-                    M2C_FIELD(actor, s32 *, 0x44) &= ~0x2000;
-                    if (M2C_FIELD(actor, s16 *, 0xA0) < 0x79)
-                        break;
-                    animationId = 0x10;
-                } else if (animationId == 0x10) {
-                    if (!(func_80272100(0xD) & 0xFF))
-                        break;
-                    M2C_FIELD(D_8007AFF8, s16 *, 0xA0) = 0;
-                    if (((struct __rows_D_209890_34 *)D_209890)->e[D_80074BB0].m8 == 0) {
-                        func_80108AAC(func_80113AD0() & 0x10 ? 0x32 : 0x33, 0x3F, 0x7FFF);
+        }
+        if (D_8004EC88[0] == D_8006A4FC || D_8004EC88[1] == D_8006A4FC) {
+            if (D_8007B0C0->field104 != (void *)((u8 *)D_8007B0C0 + 0x74)) {
+                temp_v1_3 = D_8007B0C0->field13E + D_80052776;
+                D_8007B0C0->field13E = temp_v1_3;
+                if ((temp_v1_3 & 0xFFFF) >= 0x29) {
+                    var_a1 = &D_80031730;
+                    sp88 = 0;
+                    if (D_80031730.y * D_80031730.y < D_8007AFF8->field80) {
+                        func_8010D6D8(sp38, var_a1, &sp88);
+                    } else {
+                        func_8010D6D8(sp38, D_80031544, &sp88);
+                        func_8010D6D8(sp38, D_80031594, &sp88);
+                        var_a1 = D_800315E4;
+                        func_8010D6D8(sp38, var_a1, &sp88);
                     }
-                    break;
-                } else {
-                    animationId = 0xB;
+                    temp_v0_3 = func_8010D6F8(D_8007B0C0, sp38, sp88);
+                    if (temp_v0_3 != 0) {
+                        if (*(void **)((u8 *)D_8007B0C0->field104 + 0x0C) != temp_v0_3) {
+                            func_8010D1A0(D_8007B0C0);
+                            func_8010D13C(D_8007B0C0, (u8 *)D_8007B0C0 + 0xBC, temp_v0_3);
+                        }
+                    }
                 }
-                func_80271F88(animationId, 10);
+            }
+        } else {
+            D_8007B0C0->field13E = 0;
+        }
+
+dispatch:
+        temp_v1 = D_8007AFF8->mode;
+        if (temp_v1 < 0x15) {
+            switch (temp_v1) {
+            case 0:
+                func_802745C4(10, 10, 10, 75);
+                if (func_8026E2F4(0x82) != 0) {
+                    return;
+                }
+                if (D_8007B0C0->field5C == 0) {
+                    func_8023E724(D_8007AFF8->field10C, D_8007B0C0->field65, origin, transformed);
+                    func_8025BA08(transformed, (u8 *)D_8006A4FC + 0x18, 0x14, 0, 0, D_203D80);
+                    D_8007B0C0->field5C = 1;
+                }
+                return;
+            case 1: {
+                void *animation;
+                s16 animationId;
+
+                actor_2 = D_8007AFF8;
+                animation = actor_2->field10C;
+                animationId = *(s16 *)((u8 *)animation + 4);
+                if (animationId == 0xB) {
+                    if ((*(s16 *)((u8 *)animation + 0x1C) & 2) == 0) {
+                        break;
+                    }
+                    actor_2->field5A = 1;
+                    actor_2->fieldA0 = actor_2->fieldA0 + D_80052776;
+                    actor_2->flags &= ~0x2000;
+                    if ((s16)actor_2->fieldA0 < 0x79) {
+                        break;
+                    }
+                    func_80271F88(0x10, 10);
+                } else if (animationId == 0x10) {
+                    if ((func_80272100(0xD) & 0xFF) == 0) {
+                        break;
+                    }
+                    D_8007AFF8->fieldA0 = 0;
+                    if (D_209890[D_80074BB0].field8 != 0) {
+                        break;
+                    }
+                    func_80108AAC((func_80113AD0() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                } else {
+                    func_80271F88(0xB, 10);
+                }
                 break;
             }
-            case 0x80278740U:
+            case 2:
                 func_80271F88(0xD, 75);
                 func_80274204(2);
                 break;
-            case 0x8027875CU:
+            case 3:
                 func_80271F88(0xC, 100);
-                return 0;
-            case 0x80278770U:
-                M2C_FIELD(D_8007AFF8, s32 *, 0x44) &= ~0x8000;
-                func_8010D9EC(M2C_FIELD(D_8007B0C0, void **, 0x104));
+                return;
+            case 4:
+                D_8007AFF8->flags &= ~0x8000;
+                func_8010D9EC(D_8007B0C0->field104);
                 break;
-            case 0x802787A8U:
-                if (M2C_FIELD(D_8007B0C0, u16 *, 0x54) == 0) {
-                    M2C_FIELD(D_8007B0C0, u16 *, 0x54) = 1;
-                    M2C_FIELD(D_8007B0C0, u16 *, 0x4E) = 0;
-                    M2C_FIELD(D_8007B0C0, u16 *, 0x52) = 0;
+            case 5:
+                if (D_8007B0C0->field54 == 0) {
+                    D_8007B0C0->field54 = 1;
+                    D_8007B0C0->field4E = 0;
+                    D_8007B0C0->field52 = 0;
                 }
-                func_80274A90(2, &D_800313F0, 2);
-                M2C_FIELD(D_8007B0C0, u8 *, 0x5D) = 1;
+                func_80274A90(2, D_800313F0, 2);
+                D_8007B0C0->field5D = 1;
                 break;
-            case 0x802787ECU:
-                switch (M2C_FIELD(D_8007B0C0, u8 *, 0x140)) {
+            case 6:
+                switch (D_8007B0C0->field140) {
                 case 0:
-                    M2C_FIELD(D_8007B0C0, s16 *, 0x28) = -3;
-                    M2C_FIELD(D_8007B0C0, u8 *, 0x140)++;
+                    D_8007B0C0->field28 = -3;
+                    D_8007B0C0->field140++;
                     /* fall through */
                 case 1:
-                    func_8010BD70(D_8007B0C0,
-                                  M2C_FIELD(M2C_FIELD(D_8007B0C0, void **, 0x68), u16 *, 2));
-                    if (func_8010C35C(D_8007B0C0))
-                        M2C_FIELD(D_8007B0C0, u8 *, 0x140)++;
+                    func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
+                    if (func_8010C35C(D_8007B0C0) != 0) {
+                        D_8007B0C0->field140++;
+                    }
                     break;
                 case 2:
-                    if (M2C_FIELD(D_8007B0C0, u8 *, 1) == 0)
+                    if (D_8007B0C0->field01 == 0) {
                         func_8010BD70(D_8007B0C0, 8);
-                    else
+                    } else {
                         func_80270090(2);
+                    }
                     break;
                 }
-                /* fall through */
-            case 0x802788A4U:
                 func_80270090(2);
                 break;
-            case 0x802788E4U:
-                return 0;
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            default:
+                func_80270090(2);
+                break;
             }
-            func_8010E7D8(D_8007B0C0, &D_8003188C);
-            func_8010CDA8(D_8007AFF8, D_8007B0C0);
-            M2C_FIELD(&D_8004EC88, s32 *, 0) = 0;
-            __repair_phase_var_v0 = (s32) &D_8004EC88;
-            M2C_FIELD((s32) &D_8004EC88, s32 *, 4) = 0;
-            /* Duplicate return node #83. Try simplifying control flow for better match */
-            return (M2C_UNK *) __repair_phase_var_v0;
+        } else {
+            func_80270090(2);
         }
-        /* Duplicate return node #83. Try simplifying control flow for better match */
-        return (M2C_UNK *) var_v0_a1;
+        func_8010E7D8(D_8007B0C0, D_8003188C);
+        func_8010CDA8(D_8007AFF8, D_8007B0C0);
+        D_8004EC88[0] = 0;
+        D_8004EC88[1] = 0;
     }
-    return (M2C_UNK *) var_v0;
 }
-

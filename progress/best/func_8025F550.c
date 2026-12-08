@@ -67,7 +67,6 @@ void func_8025F550(void)
   }
   else
   {
-    do
     {
       if (D_80074C39 == 19)
       {
@@ -75,12 +74,11 @@ void func_8025F550(void)
         func_80221CE8(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, color, scale, scale);
       }
     }
-    while (0);
   }
-  item = 0;
   row = 0;
-  y = 19;
   func_801186D0(buf, D_20B3BC, D_80075F48);
+  item = 0;
+  y = 19;
   {
     f32 scale = *((f32 *) 0x20b3d0);
     func_80221CE8(D_100F80, buf, 233, 188, 0, color, scale, scale);

@@ -52,8 +52,8 @@ s32 func_802DC050(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
   var_s6 = arg3;
   var_fp = 0;
   sp250 = (arg1 & 0xFFFF);
-  temp_v0_2 = (arg1 & 0xFFFF) & 0xFFFF;
-  if (temp_v0_2 != 0)
+  __repair_phase_temp_v0_2 = (arg1 & 0xFFFF) & 0xFFFF;
+  if (__repair_phase_temp_v0_2 != 0)
   {
     var_a2 = arg5 + 0xFF;
     if (arg2 != 0)
@@ -67,7 +67,7 @@ s32 func_802DC050(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, 
       {
         if (func_802DECCC(arg0) != 2)
         {
-          temp_v0 = func_802DE1B0(arg0, temp_v0_2, arg2, var_s6, var_s7, arg6);
+          temp_v0 = func_802DE1B0(arg0, __repair_phase_temp_v0_2, arg2, var_s6, var_s7, arg6);
           if ((temp_v0 == 0) || ((var_v0 = temp_v0, temp_v0 == 5)))
           {
             var_v0 = 9;

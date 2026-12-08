@@ -25,7 +25,30 @@ f64 func_8011C350(f64 x, f64 y)
   }
   else
   {
- do { if ((*((f64 *) 0x102B58)) < y) { f64 t_arm; do { y -= *((f64 *) 0x102B60); } while (0); do { do { base = x; } while (0); while (t_arm = y, y -= *((f64 *) 0x102B60), t_arm != (*((f64 *) 0x102B58))) { x *= base; } } while (0); } else { result = *((f64 *) 0x102B68); while (t = y, y += *((f64 *) 0x102B68), t != (*((f64 *) 0x102B58))) { result /= x; } x = result; } } while (0);
+    f64 zc;
+    f64 step;
+    zc = *((f64 *) 0x102B58);
+    if (zc < y)
+    {
+      f64 t1;
+      step = *((f64 *) 0x102B60);
+      y -= step;
+      base = x;
+      while ((t1 = y, y -= step, t1 != zc))
+      {
+        x *= base;
+      }
+    }
+    else
+    {
+      step = *((f64 *) 0x102B68);
+      result = step;
+      while ((t = y, y += step, t != zc))
+      {
+        result /= x;
+      }
+      x = result;
+    }
   }
   return x;
 }

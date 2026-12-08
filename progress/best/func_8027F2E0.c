@@ -79,7 +79,7 @@ reset:
             if (CD(0x214900) < CD(0x2148F8) - magnitude) {
                 if (delta < 0.0f)
                     goto turnLeft;
-                func_80271FAC(right, -1, 50);
+                do { do { do { func_80271FAC(right, -1, 50); } while (0); } while (0); } while (0);
                 ACT->direction = 3;
                 return;
             }
@@ -110,8 +110,8 @@ reset:
         magnitude = fabs((f64)delta);
         if (CD(0x214920) < magnitude) {
             if (CD(0x214928) - magnitude < CD(0x214930)) {
-                func_80271FAC(center, -1, 50);
                 ACT->direction = 2;
+                do { func_80271FAC(center, -1, 50); } while (0);
                 return;
             }
             if (0.0f <= delta) {
@@ -121,8 +121,8 @@ reset:
             }
         } else {
             if (magnitude < CD(0x214938)) {
-                func_80271FAC(center, -1, 50);
                 ACT->direction = 2;
+                func_80271FAC(center, -1, 50);
                 return;
             }
             if (delta < 0.0f) {

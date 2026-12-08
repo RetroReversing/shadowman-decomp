@@ -67,6 +67,8 @@ void func_80259AB8(Node80259 *node)
     s32 *delay = actor->delay;
     s32 row;
     s32 ticks;
+    s32 ticks_4;
+    s32 ticks_3;
     s32 remaining;
     f32 oldHeight;
     f32 newHeight;
@@ -96,35 +98,40 @@ void func_80259AB8(Node80259 *node)
         state->phase = 1;
         state->column = 0;
         state->row = row;
-        actor->event = 0;
         actor->pos.y = heights.value[row][0];
+        actor->event = 0;
         break;
 
     case 1:
         if (actor->event == 3) {
             switch (D_8002D4B4) {
-            case 1:
-                state->column = 0;
-                actor->pos.y = heights.value[state->row][0];
-                goto setSurface;
-            case 2:
-                state->column = phase;
-                actor->pos.y = heights.value[state->row][1];
-            setSurface:
-                actor->surface = surfaces.value[state->row][state->column];
-                *delay = 4;
-                break;
-            case 3:
-                state->column = phase;
-                state->phase = 2;
-                func_80109318(0x15D, (s32)&D_8007558C, 0);
-                break;
-            case 4:
-                state->column = 0;
-                state->phase = 2;
-                func_80109318(0x15D, (s32)&D_8007558C, 0);
-                break;
-            }
+    case 1:
+        state->column = 0;
+        actor->pos.y = heights.value[state->row][0];
+        actor->surface = surfaces.value[state->row][state->column];
+        *delay = 4;
+        break;
+
+    case 2:
+        state->column = phase;
+        actor->pos.y = heights.value[state->row][1];
+        actor->surface = surfaces.value[state->row][state->column];
+        *delay = 4;
+        break;
+
+    case 3:
+        state->column = phase;
+        state->phase = 2;
+        func_80109318(0x15D, (s32)&D_8007558C, 0);
+        break;
+
+    case 4:
+        state->column = 0;
+        state->phase = 2;
+        func_80109318(0x15D, (s32)&D_8007558C, 0);
+        break;
+
+}
             actor->event = 0;
         }
         break;
@@ -155,11 +162,11 @@ void func_80259AB8(Node80259 *node)
         break;
 
     case 3:
-        ticks = state->timer;
-        if (ticks > 0) {
-            remaining = ticks - D_80052774;
+        ticks_3 = state->timer;
+        if (ticks_3 > 0) {
+            remaining = ticks_3 - D_80052774;
             state->timer = remaining;
-            if (ticks >= 0x15 && remaining < 0x15) {
+            if (ticks_3 >= 0x15 && remaining < 0x15) {
                 func_80109A78(D_80072C3C);
                 func_80109318(0x163, (s32)&D_8007558C, 0);
             } else if (D_80072C3C == 0) {
@@ -171,9 +178,9 @@ void func_80259AB8(Node80259 *node)
         break;
 
     case 4:
-        ticks = *delay;
-        if (ticks < 4) {
-            *delay = ticks + 1;
+        ticks_4 = *delay;
+        if (ticks_4 < 4) {
+            *delay = ticks_4 + 1;
         } else {
             actor->event = 0;
             state->phase = 1;

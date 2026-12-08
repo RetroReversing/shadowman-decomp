@@ -40,6 +40,7 @@ void func_802DB808(u8 alpha) {
     s32 row;
     s32 rowOffset;
     s32 i;
+s32 __repair_phase_i;
     s32 offset;
     s32 previous;
     s32 following;
@@ -57,6 +58,7 @@ void func_802DB808(u8 alpha) {
 f32 __repair_phase_textureV;
     f32 farX;
     f32 startX;
+f32 __repair_phase_startX;
     f32 endX;
     f32 endY;
     f32 value;
@@ -80,28 +82,28 @@ f32 __repair_phase_textureV;
     origin.z = WAVE_FLOAT(0x2D7D94);
     do {
         blend = WAVE_FLOAT(0x2D7D98);
-        following = 4;
         previous = -4;
+        following = 4;
         offset = rowOffset;
-        i = 0;
+        __repair_phase_i = 0;
         do {
             phase = (f32 *)((u8 *)D_8007E280 + offset);
             value = func_80113BE0(*phase * WAVE_FLOAT(0x2D7D9C)) * WAVE_FLOAT(0x2D7DA0);
             height = (f32 *)((u8 *)D_8007E080 + offset);
             *height = value;
-            if (i > 0) {
+            if (__repair_phase_i > 0) {
                 *height = value + *(f32 *)((u8 *)D_8007E080 + (previous + rowOffset)) * blend;
             }
-            if (i < 31) {
+            if (__repair_phase_i < 31) {
                 *height += *(f32 *)((u8 *)D_8007E080 + (following + rowOffset)) * blend;
             }
             acceleration = *(f32 *)((u8 *)D_8007E480 + offset) * D_8007DB78.speed;
             following += 4;
             previous += 4;
             offset += 4;
-            i++;
+            __repair_phase_i++;
             *phase += acceleration;
-        } while (i < 32);
+        } while (__repair_phase_i < 32);
 
         width = (span / (f32)D_2D7D7C) * WAVE_FLOAT(0x2D7DA4);
         textureV = 0.0f;
@@ -127,17 +129,19 @@ f32 __repair_phase_textureV;
         farTop.z = 0.0f;
         farBottom.x = far.x;
         farBottom.z = 0.0f;
-        far.y = endY;
+        do {
+            far.y = endY;
+        } while (0);
         farTop.y = endY + thickness;
         farBottom.y = endY - thickness;
 
         func_80222C6C(vertices, nearTop.x, nearTop.y, nearTop.z, 0, 0.0f, textureU, shade, shade, shade, shade, D_8002C1B0 + 0x40);
         textureU = WAVE_FLOAT(0x2D7DB4);
         func_80222C6C(vertices + 1, nearBottom.x, nearBottom.y, nearBottom.z, 0, textureU, WAVE_FLOAT(0x2D7DB0), shade, shade, shade, shade, D_8002C1B0 + 0x40);
-        startX = WAVE_FLOAT(0x2D7DB8);
-        func_80222C6C(vertices + 2, farBottom.x, farBottom.y, farBottom.z, 0, textureU, startX, shade, shade, shade, shade, D_8002C1B0 + 0x40);
+        __repair_phase_startX = WAVE_FLOAT(0x2D7DB8);
+        func_80222C6C(vertices + 2, farBottom.x, farBottom.y, farBottom.z, 0, textureU, __repair_phase_startX, shade, shade, shade, shade, D_8002C1B0 + 0x40);
         vertexCount = 0;
-        func_80222C6C(vertices + 3, farTop.x, farTop.y, farTop.z, 0, 0.0f, startX, shade, shade, shade, shade, D_8002C1B0 + 0x40);
+        func_80222C6C(vertices + 3, farTop.x, farTop.y, farTop.z, 0, 0.0f, __repair_phase_startX, shade, shade, shade, shade, D_8002C1B0 + 0x40);
         func_80222D10(vertices, 4, 4, D_8002C1B0 + 0x40, &origin);
 
         farX = far.x;
@@ -145,48 +149,52 @@ f32 __repair_phase_textureV;
         if (!vertices) {
             break;
         }
-        vertex = vertices;
-        for (i = 1; i < points - 2; ++i) {
-            endY = *(f32 *)((u8 *)D_8007E080 + (i * 4 + rowOffset));
-            if (i == 1) {
-                near.x = farX;
-                near.z = 0.0f;
-                near.y = far.y;
-            }
-            endX = near.x + width;
-            far.y = endY;
-            far.z = 0.0f;
-            far.x = endX;
-            if (i == points - 1) {
-                far.y = 0.0f;
-            }
-            nearTop.x = near.x;
-            nearBottom.x = near.x;
-            farTop.x = endX;
-            farTop.z = 0.0f;
-            farBottom.x = endX;
-            farBottom.z = 0.0f;
-            nearTop.z = near.z;
-            nearBottom.z = near.z;
-            nearTop.y = near.y + thickness;
-            nearBottom.y = near.y - thickness;
-            farTop.y = far.y + thickness;
-            farBottom.y = far.y - thickness;
-            if (i != 0) {
-                near = far;
-            } else {
-                near.x = endX;
-            }
+        i = 1;
+        if (i < points - 2) {
+            vertex = vertices;
+            do {
+                endY = *(f32 *)((u8 *)D_8007E080 + (i * 4 + rowOffset));
+                if (i == 1) {
+                    near.x = farX;
+                    near.z = 0.0f;
+                    near.y = far.y;
+                }
+                endX = near.x + width;
+                far.y = endY;
+                far.z = 0.0f;
+                far.x = endX;
+                if (i == points - 1) {
+                    far.y = 0.0f;
+                }
+                nearTop.x = near.x;
+                nearBottom.x = near.x;
+                farTop.x = endX;
+                farTop.z = 0.0f;
+                farBottom.x = endX;
+                farBottom.z = 0.0f;
+                nearTop.z = near.z;
+                nearBottom.z = near.z;
+                nearTop.y = near.y + thickness;
+                nearBottom.y = near.y - thickness;
+                farTop.y = far.y + thickness;
+                farBottom.y = far.y - thickness;
+                if (i != 0) {
+                    near = far;
+                } else {
+                    near.x = endX;
+                }
 
-            ++vertexCount;
-            func_80222C6C(vertex++, nearTop.x, nearTop.y, nearTop.z, 0, 0.0f, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
-            textureV += textureStep;
-            ++vertexCount;
-            func_80222C6C(vertex++, nearBottom.x, nearBottom.y, nearBottom.z, 0, textureU, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
-            ++vertexCount;
-            func_80222C6C(vertex++, farBottom.x, farBottom.y, farBottom.z, 0, textureU, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
-            ++vertexCount;
-            func_80222C6C(vertex++, farTop.x, farTop.y, farTop.z, 0, 0.0f, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
+                ++vertexCount;
+                func_80222C6C(vertex++, nearTop.x, nearTop.y, nearTop.z, 0, 0.0f, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
+                textureV += textureStep;
+                ++vertexCount;
+                func_80222C6C(vertex++, nearBottom.x, nearBottom.y, nearBottom.z, 0, textureU, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
+                ++vertexCount;
+                func_80222C6C(vertex++, farBottom.x, farBottom.y, farBottom.z, 0, textureU, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
+                ++vertexCount;
+                func_80222C6C(vertex++, farTop.x, farTop.y, farTop.z, 0, 0.0f, textureV, shade, shade, shade, shade, D_8002C1B0 + 0x30);
+                ++i;
+            } while (i < points - 2);
         }
         func_80222D10(vertices, vertexCount, 4, D_8002C1B0 + 0x30, &origin);
 
@@ -200,8 +208,8 @@ f32 __repair_phase_textureV;
         textureU = WAVE_FLOAT(0x2D7DC0);
         textureV = WAVE_FLOAT(0x2D7DC4);
         far.y = 0.0f;
-        far.z = 0.0f;
         farTop.y = thickness;
+        far.z = 0.0f;
         near.x = far.x;
         nearTop.x = far.x;
         nearBottom.x = far.x;

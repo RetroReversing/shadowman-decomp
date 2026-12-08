@@ -24,10 +24,10 @@ void func_802316D4(Mdl316D4 *m)
 {
     s32 i;
     s32 j;
-
     Grp316D4 *g = m->groups;
 
     for (i = 0; i < m->numGroups; g++, i++) {
+        s32 count = g->count;
         Tri316D4 *t = &m->tris[g->first];
         Vtx316D4 *verts = m->verts;
         Vtx316D4 *v = &verts[t[0].a];
@@ -40,7 +40,7 @@ void func_802316D4(Mdl316D4 *m)
         minX = maxX = v->x;
         minY = maxY = v->y;
         minZ = maxZ = v->z;
-        for (j = 1; j < g->count; j++) {
+        for (j = 1; j < count; j++) {
             v = &verts[t[j].a];
             if (v->x < minX) minX = v->x;
             if (v->x > maxX) maxX = v->x;
@@ -53,14 +53,14 @@ void func_802316D4(Mdl316D4 *m)
         cy = minY + (maxY - minY) * halfC;
         cz = minZ + (maxZ - minZ) * halfC;
         best = 0.0f;
-        for (j = 0; j < g->count; j++) {
+        for (j = 0; j < count; j++) {
             f32 dx, dy, dz, d;
             v = &verts[t[j].a];
             dx = v->x - cx;
             dy = v->y - cy;
             dz = v->z - cz;
             d = dx * dx + dy * dy + dz * dz;
-            if (d > best) best = d;
+            if (best < d) best = d;
         }
         r = __builtin_fabsf(best);
         g->cx = cx;

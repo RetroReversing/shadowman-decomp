@@ -1,125 +1,154 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad00[0xC];
+    s16 qx;
+    s16 qy;
+    s16 qz;
+    u16 qw;
+    s32 base14;
+    s32 pad18;
+    void *planes;
+} CollisionData;
 
-M2C_UNK func_80239FCC(f32 *, f32 *, void *);        /* extern */
-M2C_UNK func_8023A0DC(f32, f32, f32 *, s32, f32 *, void *); /* extern */
-extern M2C_UNK D_8005EA80;
+typedef struct {
+    u8 pad0;
+    u8 flags;
+    u8 pad2[6];
+    u16 planeIndex;
+    s16 px;
+    s16 py;
+    s16 pz;
+    u16 radius;
+} CollRecord;
+
+typedef struct {
+    void *obj;
+    void *owner;
+    s32 record;
+} CollEntry;
+
+typedef struct {
+    u8 pad00[0xC];
+    f32 unkC;
+    f32 unk10;
+    f32 unk14;
+    u8 pad18[0x1C];
+    u8 unk34[0x24];
+    f32 unk58;
+    f32 unk5C;
+    f32 unk60;
+    CollisionData *unk64;
+} Actor;
+
+typedef struct {
+    f32 q0[4];
+    f32 q1[4];
+    f32 v38;
+    f32 v3C;
+    f32 v40;
+    f32 pad44;
+    f32 v48;
+    f32 v4C;
+    f32 v50;
+} LocalFrame;
+
+extern CollEntry D_8005EA80[1000];
 extern s32 D_8006196C;
 extern void *D_80061A10;
+extern f32 D_2023A8;
 
-void func_8023512C(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    union {
-        unsigned char bytes[64];
-        struct { f32 value; } view_sp18;
-        struct { unsigned char pad[4]; f32 value; } view_sp1C;
-        struct { unsigned char pad[8]; s32 value; } view_sp20;
-        struct { unsigned char pad[12]; f32 value; } view_sp24;
-        struct { unsigned char pad[16]; f32 value; } view_sp28;
-        struct { unsigned char pad[20]; f32 value; } view_sp2C;
-        struct { unsigned char pad[24]; f32 value; } view_sp30;
-        struct { unsigned char pad[28]; f32 value; } view_sp34;
-        struct { unsigned char pad[32]; f32 value; } view_sp38;
-        struct { unsigned char pad[36]; f32 value; } view_sp3C;
-        struct { unsigned char pad[40]; f32 value; } view_sp40;
-        struct { unsigned char pad[48]; f32 value; } view_sp48;
-        struct { unsigned char pad[52]; f32 value; } view_sp4C;
-        struct { unsigned char pad[56]; f32 value; } view_sp50;
-    } m2c_initial_frame;
+void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void func_80239FCC(f32 *, f32 *, void *);
 
-             
-             
-             
-             
-             
-             
-             
-             
-             
-             
-    f32 temp_ft3f;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    f32 temp_fv0_5;
-    f32 temp_fv0_6;
-    f32 temp_fv0_7;
-    f32 temp_fv0_8;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    s32 var_s2;
-    s32 var_v1;
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *var_a1;
+void func_8023512C(Actor *arg0, Actor *arg1, s32 arg2, s32 arg3)
+{
+    LocalFrame f;
+    CollisionData *cd0;
+    CollisionData *cd1_1;
+    CollisionData *cd1_2;
+    s16 *qbase_1;
+    s16 *qbase_2;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 scale;
+    s32 recOff;
+    CollRecord *rec;
+    s16 *temp;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0x64);
-    temp_v1_2 = temp_v1 + 0xC;
-    m2c_initial_frame.view_sp18.value = (f32) M2C_FIELD(temp_v1, s16 *, 0xC);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 4) = (f32) M2C_FIELD(temp_v1_2, s16 *, 2);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 8) = (f32) M2C_FIELD(temp_v1_2, s16 *, 4);
-    M2C_FIELD(&m2c_initial_frame.view_sp18.value, f32 *, 0xC) = (f32) M2C_FIELD(temp_v1_2, u16 *, 6);
-    temp_v1_3 = M2C_FIELD(arg1, void **, 0x64);
-    temp_v1_4 = temp_v1_3 + 0xC;
-    m2c_initial_frame.view_sp28.value = (f32) M2C_FIELD(temp_v1_3, s16 *, 0xC);
-    m2c_initial_frame.view_sp2C.value = (f32) M2C_FIELD(temp_v1_4, s16 *, 2);
-    m2c_initial_frame.view_sp30.value = (f32) M2C_FIELD(temp_v1_4, s16 *, 4);
-    m2c_initial_frame.view_sp34.value = (f32) M2C_FIELD(temp_v1_4, u16 *, 6);
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0x10);
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x14);
-    m2c_initial_frame.view_sp24.value += sqrtf((temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0));
-    func_8023A0DC(m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp1C.value, &m2c_initial_frame.view_sp18.value, m2c_initial_frame.view_sp20.value, &m2c_initial_frame.view_sp38.value, arg0 + 0x34);
-    m2c_initial_frame.view_sp38.value = (m2c_initial_frame.view_sp38.value + M2C_FIELD(arg0, f32 *, 0x58)) - M2C_FIELD(arg1, f32 *, 0x58);
-    m2c_initial_frame.view_sp3C.value = (m2c_initial_frame.view_sp3C.value + M2C_FIELD(arg0, f32 *, 0x5C)) - M2C_FIELD(arg1, f32 *, 0x5C);
-    m2c_initial_frame.view_sp40.value = (m2c_initial_frame.view_sp40.value + M2C_FIELD(arg0, f32 *, 0x60)) - M2C_FIELD(arg1, f32 *, 0x60);
-    func_80239FCC(&m2c_initial_frame.view_sp38.value, &m2c_initial_frame.view_sp48.value, arg1 + 0x34);
-    temp_fv0_2 = m2c_initial_frame.view_sp28.value - m2c_initial_frame.view_sp48.value;
-    temp_fv0_3 = m2c_initial_frame.view_sp2C.value - m2c_initial_frame.view_sp4C.value;
-    temp_fv0_4 = m2c_initial_frame.view_sp30.value - m2c_initial_frame.view_sp50.value;
-    temp_ft3f = m2c_initial_frame.view_sp24.value * m2c_initial_frame.view_sp24.value * *(f32 *)0x2023A8;
-    var_s2 = arg3 - 1;
-    if (((temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3) + (temp_fv0_4 * temp_fv0_4)) < ((m2c_initial_frame.view_sp34.value * m2c_initial_frame.view_sp34.value) + temp_ft3f)) {
-        temp_a0 = M2C_FIELD(arg1, void **, 0x64);
-        D_80061A10 = temp_a0;
-        var_v1 = M2C_FIELD(temp_a0, s32 *, 0x14) + (arg2 * 0x12);
-        if (var_s2 != -1) {
-            var_a1 = var_v1 + 0x10;
-loop_3:
-            if (!(M2C_FIELD(var_a1, u8 *, -0xF) & 1) && (temp_v0 = M2C_FIELD(temp_a0, s32 *, 0x1C) + (M2C_FIELD(var_a1, u16 *, -8) * 0x10), (fabsf((M2C_FIELD(temp_v0, f32 *, 0) * m2c_initial_frame.view_sp48.value) + (M2C_FIELD(temp_v0, f32 *, 4) * m2c_initial_frame.view_sp4C.value) + (M2C_FIELD(temp_v0, f32 *, 8) * m2c_initial_frame.view_sp50.value) + M2C_FIELD(temp_v0, f32 *, 0xC)) < m2c_initial_frame.view_sp24.value)) && (temp_fv0_5 = (f32) M2C_FIELD(var_a1, u16 *, 0), temp_fv0_6 = m2c_initial_frame.view_sp48.value - (f32) M2C_FIELD(var_a1, s16 *, -6), temp_fv0_7 = m2c_initial_frame.view_sp4C.value - (f32) M2C_FIELD(var_a1, s16 *, -4), temp_fv0_8 = m2c_initial_frame.view_sp50.value - (f32) M2C_FIELD(var_a1, s16 *, -2), (((temp_fv0_6 * temp_fv0_6) + (temp_fv0_7 * temp_fv0_7) + (temp_fv0_8 * temp_fv0_8)) < ((temp_fv0_5 * temp_fv0_5) + temp_ft3f)))) {
-                if (D_8006196C < 0x3E8) {
-                    temp_v0_2 = (D_8006196C * 0xC) + &D_8005EA80;
-                    M2C_FIELD(temp_v0_2, void **, 0) = temp_a0;
-                    M2C_FIELD(temp_v0_2, s32 *, 8) = var_v1;
-                    M2C_FIELD(temp_v0_2, void **, 4) = arg1;
-                    D_8006196C += 1;
-                    goto block_8;
+    cd0 = arg0->unk64;
+    f.q0[0] = cd0->qx;
+    temp = (s16 *)((u8 *)cd0 + 0xC);
+    qbase_1 = temp;
+    {
+        f32 *dst = f.q0;
+        dst[1] = qbase_1[1];
+        dst[2] = qbase_1[2];
+        dst[3] = (u16)qbase_1[3];
+    }
+
+    cd1_1 = arg1->unk64;
+    f.q1[0] = cd1_1->qx;
+    qbase_2 = (s16 *)((u8 *)cd1_1 + 0xC);
+    f.q1[1] = qbase_2[1];
+    f.q1[2] = qbase_2[2];
+    f.q1[3] = (u16)qbase_2[3];
+
+    f.q0[3] = f.q0[3] + sqrtf((arg0->unkC * arg0->unkC) + (arg0->unk10 * arg0->unk10) + (arg0->unk14 * arg0->unk14));
+
+    func_8023A0DC(f.q0[0], f.q0[1], f.q0[2], &f.v38, &arg0->unk34);
+
+    f.v38 = (f.v38 + arg0->unk58) - arg1->unk58;
+    f.v3C = (f.v3C + arg0->unk5C) - arg1->unk5C;
+    f.v40 = (f.v40 + arg0->unk60) - arg1->unk60;
+
+    func_80239FCC(&f.v38, &f.v48, &arg1->unk34);
+
+    dx = f.q1[0] - f.v48;
+    dy = f.q1[1] - f.v4C;
+    dz = f.q1[2] - f.v50;
+    scale = (f.q0[3] * f.q0[3]) * (*(f32 *)0x2023A8);
+    arg3--;
+    if (((dx * dx) + (dy * dy) + (dz * dz)) < ((f.q1[3] * f.q1[3]) + scale)) {
+        cd1_2 = arg1->unk64;
+        D_80061A10 = cd1_2;
+        recOff = cd1_2->base14 + (arg2 * 0x12);
+        if (arg3 != -1) {
+            rec = (CollRecord *)(recOff + 0x10);
+            do {
+                if ((rec->flags & 1) == 0) {
+                    f32 dist;
+                    f32 rx;
+                    f32 ry;
+                    f32 rz;
+                    f32 r2;
+                    dist = ((((f32 *)((f32 *)((u8 *)cd1_2->planes + (rec->planeIndex * 0x10))))[0] * f.v48) + (((f32 *)((f32 *)((u8 *)cd1_2->planes + (rec->planeIndex * 0x10))))[1] * f.v4C) + (((f32 *)((f32 *)((u8 *)cd1_2->planes + (rec->planeIndex * 0x10))))[2] * f.v50)) + ((f32 *)((f32 *)((u8 *)cd1_2->planes + (rec->planeIndex * 0x10))))[3];
+                    if (dist < 0.0f) {
+                        dist = -dist;
+                    }
+                    if (dist < f.q0[3]) {
+                        rx = f.v48 - rec->px;
+                        ry = f.v4C - rec->py;
+                        rz = f.v50 - rec->pz;
+                        r2 = rec->radius;
+                        r2 = r2 * r2;
+                        if (((rx * rx) + (ry * ry) + (rz * rz)) < (r2 + scale)) {
+                            if (D_8006196C < 1000) {
+                                CollEntry *entry;
+                                entry = &D_8005EA80[D_8006196C];
+                                entry->obj = cd1_2;
+                                entry->record = recOff;
+                                entry->owner = arg1;
+                                D_8006196C = D_8006196C + 1;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
                 }
-            } else {
-block_8:
-                var_a1 += 0x12;
-                var_s2 -= 1;
-                var_v1 += 0x12;
-                if (var_s2 != -1) {
-                    goto loop_3;
-                }
-            }
+                rec = (CollRecord *)((u8 *)rec + 0x12);
+                arg3--;
+                recOff += 0x12;
+            } while (arg3 != -1);
         }
     }
 }

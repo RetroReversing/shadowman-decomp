@@ -45,7 +45,7 @@ void func_80298AF4(void *arg0)
   s32 temp_s2;
   s32 var_a1;
   s32 var_s3;
-  s32 var_s3_2;
+  
   s32 var_s3_4;
   u32 temp_v0_2;
   u32 var_s3_3;
@@ -142,21 +142,21 @@ void func_80298AF4(void *arg0)
     {
       *((u32 *) inline_fn((s8 *) temp_s5, 4)) = 0xAU;
     }
-    var_s3_2 = (*((u32 *) inline_fn((s8 *) temp_s5, 4))) - 1;
-    if (var_s3_2 > 0)
+    var_s3 = (*((u32 *) inline_fn((s8 *) temp_s5, 4))) - 1;
+    if (var_s3 > 0)
     {
       temp_f20_3 = *((f32 *) 0x215A00);
       do
       {
-        temp_s2 = var_s3_2 - 1;
+        temp_s2 = var_s3 - 1;
         temp_s0 = inline_fn(temp_s5, temp_s2 * 0xC);
-        temp_s1 = inline_fn(temp_s5, var_s3_2 * 0xC);
+        temp_s1 = inline_fn(temp_s5, var_s3 * 0xC);
         *((f32 *) inline_fn((s8 *) temp_s1, 8)) = (f32) ((*((f32 *) inline_fn((s8 *) temp_s0, 8))) + func_8022EBE8(temp_f20_3));
         *((f32 *) inline_fn((s8 *) temp_s1, 0xC)) = (f32) ((*((f32 *) inline_fn((s8 *) temp_s0, 0xC))) + func_8022EBE8(temp_f20_3));
-        var_s3_2 = temp_s2;
+        var_s3 = temp_s2;
         *((f32 *) inline_fn((s8 *) temp_s1, 0x10)) = (f32) ((*((f32 *) inline_fn((s8 *) temp_s0, 0x10))) + func_8022EBE8(temp_f20_3));
       }
-      while (var_s3_2 > 0);
+      while (var_s3 > 0);
     }
     *(TrailVector *)inline_fn(temp_s5, 8) = *(TrailVector *)arg0;
     if (((u32) (*((u32 *) inline_fn((s8 *) temp_s5, 4)))) >= 2U)
@@ -196,8 +196,8 @@ void func_80298AF4(void *arg0)
               temp_f0_5 = sp60.v[0] + temp_f5;
               sp60.v[0] = temp_f0_5;
               sp60.v[1] += temp_f5;
-              temp_f2 = sp70.v[0] - temp_f5;
               sp60.v[2] += temp_f5;
+              temp_f2 = sp70.v[0] - temp_f5;
               sp70.v[0] = temp_f2;
               sp70.v[1] -= temp_f5;
               sp70.v[2] -= temp_f5;
@@ -208,15 +208,15 @@ void func_80298AF4(void *arg0)
               *((s16 *) inline_fn((s8 *) var_a2, 0x30)) = (s16) ((s32) (temp_f0_5 - (*((f32 *) inline_fn((s8 *) D_8005EA2C, 0)))));
               temp_v1_3 = inline_fn(var_a2, 0x30);
               *((s16 *) inline_fn((s8 *) temp_v1_3, 2)) = (s16) ((s32) (sp60.v[1] - (*((f32 *) inline_fn((s8 *) D_8005EA2C, 4)))));
-              var_a1 += 4;
               var_s3_3 += 1;
+              var_a1 += 4;
               var_a3 += 0xC;
               *((s16 *) inline_fn((s8 *) temp_v1_3, 4)) = (s16) ((s32) (sp60.v[2] - (*((f32 *) inline_fn((s8 *) D_8005EA2C, 8)))));
               var_a2 += 0x40;
             } if (var_s3_3 < ((u32) (*((u32 *) inline_fn((s8 *) temp_s5, 4))))) { goto loop_2; }
           }
           var_s3_4 = 0;
-          if (var_a1 > 0)
+          if (var_s3_4 < var_a1)
           {
             var_a2_2 = temp_v0_4;
             loop_3: {

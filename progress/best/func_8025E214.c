@@ -45,7 +45,7 @@ void func_8025E214(void)
 {
     Color color;
     char text[256];
-    s32 frame;
+    u16 frame;
     s32 x;
     s32 y;
     u8 flags;
@@ -61,7 +61,7 @@ void func_8025E214(void)
 
     frame = (D_80074C33 >> 2) + 26;
     x = D_80074C34 * 31 + 86;
-    y = D_80074C35 * 27 + 26;
+    y = D_80074C35 * 27; y += 26;
     flags = D_80030630[D_80074C36].flags;
     if ((flags & 8) && (flags & D_80074C32)) {
         color.b = 255;
@@ -126,8 +126,8 @@ void func_8025E214(void)
                 }
                 func_8011BFB0(text, name);
             }
-            font = D_100F80;
             textY = 205;
+            font = D_100F80;
             break;
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
@@ -162,8 +162,8 @@ void func_8025E214(void)
     i = 0;
     rowY = 0;
     for (row = 0; row < 6; row++, rowY += 27) {
-        entry = &D_80030630[i];
         columnX = 0;
+        entry = &D_80030630[i];
         for (column = 0; column < 5; column++, entry++, i++) {
             if (i >= 30) {
                 return;
@@ -184,12 +184,14 @@ void func_8025E214(void)
                     x = columnX + 86;
                     y = rowY + 26;
                     if (flags & D_80074C32) {
+do {
 bright:
                         color.a = 255;
                         color.b = 255;
                         color.g = 255;
                         color.r = 255;
-                    } else {
+} while (0);
+} else {
                         color.b = 150;
                         color.g = 150;
                         color.r = 150;

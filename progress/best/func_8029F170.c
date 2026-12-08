@@ -111,24 +111,37 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     ProjectScratch work;
     ProjectResult *result;
     ProjectNormal *normal;
-    ProjectVertex *vertices, *out;
+    ProjectVertex *vertices;
+    ProjectVertex *out;
     ProjectTexture *texture;
     ProjectCamera *camera;
     ProjectVec *corner;
-    f32 x, y, z, w, h, scale, nudge, hit;
+    f32 x_1;
+    f32 x_2;
+    f32 y_1;
+    f32 y_2;
+    f32 z_1;
+    f32 z_2;
+f32 __repair_phase_z;
+    f32 w;
+    f32 h;
+    f32 scale;
+    f32 nudge;
+    f32 hit;
     f64 depth;
-    s32 clip, i;
+    s32 clip;
+    s32 i;
 
     project_transform(&work.start, point, &D_8005EA2C->view);
-    x = work.start.x;
-    y = work.start.y;
-    z = work.start.z;
+    x_1 = work.start.x;
+    y_1 = work.start.y;
+    z_1 = work.start.z;
     clip = 0;
-    if (z < x) clip = 1;
-    if (z < y) clip |= 8;
-    z = -z;
-    if (x < z) clip |= 2;
-    if (y < z) clip |= 4;
+    if (z_1 < x_1) clip = 1;
+    if (z_1 < y_1) clip |= 8;
+    z_2 = -z_1;
+    if (x_1 < z_2) clip |= 2;
+    if (y_1 < z_2) clip |= 4;
     if (clip & ~8) return;
 
     work.end = *point;
@@ -152,11 +165,11 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     work.center.x = result->origin.x;
     work.center.y = result->origin.y;
     work.center.z = result->origin.z;
-    x = normal->direction.x;
-    z = normal->direction.z;
-    y = -normal->direction.y;
+    x_2 = normal->direction.x;
+    __repair_phase_z = normal->direction.z;
+    y_2 = -normal->direction.y;
     scale = *(f64 *)0x215DF8 - depth;
-    work.angles.x = func_8011B7E0(__builtin_sqrtf(x * x + z * z), y);
+    work.angles.x = func_8011B7E0(__builtin_sqrtf(x_2 * x_2 + __repair_phase_z * __repair_phase_z), y_2);
     work.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
     work.angles.z = 0;
     func_8025DAB8(&work.angles, work.rotation);
@@ -165,7 +178,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     }
 
     w = halfWidth * scale;
-    h = halfHeight * scale;
+    do { do { h = halfHeight * scale; } while (0); } while (0);
     work.corners[0].x = -w;
     work.corners[0].z = -h;
     work.corners[1].x = w;

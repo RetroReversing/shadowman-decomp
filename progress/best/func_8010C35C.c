@@ -10,8 +10,16 @@ extern char *D_80036944;
 extern char *D_8006A4FC;
 extern s32 D_8007558C;
 extern s16 D_8007B0A2;
-f64 __builtin_sqrtf(f64);
-#define sqrt __builtin_sqrtf
+#define C1F80 (*(f32 *)0x101F80)
+#define C1F88 (*(f64 *)0x101F88)
+#define C1F90 (*(f32 *)0x101F90)
+#define C1F94 (*(f32 *)0x101F94)
+#define C1F98 (*(f32 *)0x101F98)
+#define C1F9C (*(f32 *)0x101F9C)
+#define C1FA0 (*(f32 *)0x101FA0)
+#define C1FA4 (*(f32 *)0x101FA4)
+#define C1FA8 (*(f32 *)0x101FA8)
+#define C1FAC (*(f32 *)0x101FAC)
 
 s32 func_8010C35C(R_C35C *r) {
     if (r->m2C == -2) {
@@ -32,7 +40,7 @@ s32 func_8010C35C(R_C35C *r) {
             V3_C35C d;
             f32 d2;
 
-            if (dx * dx + dy * dy + dz * dz < *(f32 *)0x101F80) {
+            if (dx * dx + dy * dy + dz * dz < C1F80) {
                 if (other == cur) {
                     return 1;
                 }
@@ -48,30 +56,30 @@ s32 func_8010C35C(R_C35C *r) {
                 V3_C35C zero;
                 f32 inv, dot, v, t, lim, k;
 
-                inv = *(f64 *)0x101F88 / sqrt(d2);
+                inv = C1F88 / __builtin_sqrt((f64)d2);
                 n.x = d.x * inv;
                 n.y = 0.0f;
                 n.z = d.z * inv;
-                dot = r->m4 * n.x + r->mC * n.z;
-                v = 2.0f * (*(f32 *)0x101F98 - (dot + *(f32 *)0x101F90) * *(f32 *)0x101F94);
-                if (v > *(f32 *)0x101F98) {
-                    v = *(f32 *)0x101F98;
+                do { dot = r->m4 * n.x + r->mC * n.z; } while (0);
+                v = 2.0f * (C1F98 - (dot + C1F90) * C1F94);
+                if (v > C1F98) {
+                    v = C1F98;
                 }
-                if (!(v < *(f32 *)0x101F90) && v < *(f32 *)0x101F94) {
-                    v = *(f32 *)0x101F94;
+                if (!(v < C1F90) && v < C1F94) {
+                    v = C1F94;
                 }
-                r->m20 = (dot + *(f32 *)0x101FA0) * (*(f32 *)0x101F90 * *(f32 *)0x101F9C);
-                if (r->m20 > *(f32 *)0x101FA4) {
-                    r->m20 = *(f32 *)0x101FA4;
+                lim = C1F90 * C1F9C;
+                r->m20 = (dot + C1FA0) * lim;
+                lim = C1FA4;
+                if (r->m20 > lim) {
+                    r->m20 = lim;
                 }
-                r->m20 = *(f32 *)0x101FA4;
-                zero.x = 0.0f;
+                r->m20 = lim;
                 t = r->m10 * n.x + r->m18 * n.z;
-                zero.y = 0.0f;
-                zero.z = 0.0f;
-                if (t > *(f32 *)0x101FA8) {
+                zero.x = zero.y = zero.z = 0.0f;
+                if (t > C1FA8) {
                     func_8010B470(v);
-                } else if (t < *(f32 *)0x101FAC) {
+                } else if (t < C1FAC) {
                     func_8010B470(-v);
                 }
             }

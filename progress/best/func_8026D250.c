@@ -37,12 +37,14 @@ u8 *func_80296738(s32);
 
 void func_8026D250(void)
 {
+    RibbonState *__base_D_8007DB78;
     struct {
         volatile RibbonShade shade;
         u8 pad34[12];
         RibbonPoint points[4];
         RibbonColor colors[4];
-        f32 u[4], v[4];
+        f32 u[4];
+        f32 v[4];
         RibbonColor start;
         u8 padA4[4];
         RibbonColor end;
@@ -58,15 +60,13 @@ void func_8026D250(void)
         f32 * volatile uPtr;
     } frame;
     typedef struct { f32 value[4]; } Float4;
-    u8 *vertices;
     u8 *cursor;
     s32 nextOffset;
-    f32 zero = 0.0f;
     f32 tex = 0.0f;
+    f32 zero;
     f32 red, green, blue;
     f32 du, dr, dg, db;
     f32 bias, scale;
-
 
     frame.done = 0;
     *(Float4 *)frame.v = *(Float4 *)D_20E514;
@@ -78,7 +78,7 @@ void func_8026D250(void)
     if (D_80030F74 == 0)
         return;
 
-    vertices = func_80296738(12);
+    D_8002C1B0 = func_80296738(12);
     zero = tex;
     frame.rPtr = &frame.r;
     frame.gPtr = &frame.g;
@@ -86,14 +86,13 @@ void func_8026D250(void)
     frame.pointsPtr = frame.points;
     frame.uPtr = frame.u;
     cursor = (u8 *)D_80075B48;
-    nextOffset = sizeof(RibbonEdge);
+    nextOffset = 0x10;
     frame.i = 0;
     du = *(f32 *)0x20E52C;
     scale = *(f32 *)0x20E530;
     bias = *(f32 *)0x20E534;
     dr = (frame.end.r - frame.start.r) * scale;
     dg = (frame.end.g - frame.start.g) * scale;
-    D_8002C1B0 = vertices;
     db = (frame.end.b - frame.start.b) * scale;
     do {
         if (frame.i >= D_80030F74 - 1) {
@@ -101,20 +100,23 @@ void func_8026D250(void)
         } else {
             RibbonEdge *edge = (RibbonEdge *)cursor;
             f32 intensity = edge->intensity;
-            RibbonEdge *next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset);
-            if (!(intensity <= zero) || !(next->intensity <= zero)) {
+            if (!(intensity <= zero)
+                || !(((RibbonEdge *)((u8 *)D_80075B48 + nextOffset))->intensity <= zero)) {
+                RibbonEdge *next;
                 f32 nextTex;
                 f32 alpha;
                 u8 *output;
                 RibbonShade *rp, *gp, *bp;
+
                 frame.r.word = (s32)red;
                 frame.g.word = (s32)green;
                 frame.b.word = (s32)blue;
                 frame.points[0] = edge->point;
-                frame.points[1] = ((RibbonEdge *)(cursor + 0x1E0))->point;
+                frame.points[1] = ((RibbonEdge *)((u8 *)edge + 0x1E0))->point;
+                next = (RibbonEdge *)((u8 *)D_80075B48 + nextOffset);
+                nextTex = tex + du;
                 frame.points[2] = next[30].point;
                 frame.points[3] = next->point;
-                nextTex = tex + du;
                 rp = frame.rPtr;
                 gp = frame.gPtr;
                 bp = frame.bPtr;
@@ -137,11 +139,11 @@ void func_8026D250(void)
                 frame.colors[3].b = bp->bytes[3];
                 frame.colors[1] = frame.colors[0];
                 frame.colors[2] = frame.colors[3];
-                tex = nextTex;
                 if (!(bias <= alpha))
                     frame.shade.word = (s32)alpha;
                 else
                     frame.shade.word = (s32)(alpha - bias) | 0x80000000;
+                tex = nextTex;
                 output = func_8021E37C(4);
                 if (output != 0) {
                     u32 j = 0;
@@ -150,27 +152,30 @@ void func_8026D250(void)
                     f32 *s = frame.uPtr;
                     f32 *t = frame.v;
                     u8 *out = output;
-                    do {
-                        func_80222BA8(out, p->x, p->y, p->z, 0, *s++, *t++, c->r, c->g, c->b, frame.shade.bytes[3], D_8002C1B0 + 0x10);
+                    loop_0: {
+                        func_80222BA8(out, p->x, p->y, p->z, 0, *s++, *t++, c->r, c->g, c->b,
+                                     frame.shade.bytes[3], D_8002C1B0 + 0x10);
                         c++;
                         p++;
-                        out += 0x10;
                         j++;
-                    } while (j < 4);
+                        out += 0x10;
+                    } if (j < 4) { goto loop_0; }
                     if (D_8002C1B0 != 0)
                         func_8021E81C(output, 0, 0, 4, 0, (u32 *)(D_8002C1B0 + 0x10));
-                    if (D_8007DB78.paused == 0) {
+                    __base_D_8007DB78 = &D_8007DB78;
+                    if ((*__base_D_8007DB78).paused == 0) {
                         f32 intensity0 = edge->intensity;
                         f32 intensity1;
                         if (intensity0 > zero)
-                            edge->intensity = intensity0 - D_8007DB78.dt * *(f32 *)0x20E53C;
-                        intensity1 = ((RibbonEdge *)(cursor + 0x1E0))->intensity;
+                            edge->intensity = intensity0 - (*__base_D_8007DB78).dt * *(f32 *)0x20E53C;
+                        intensity1 = ((RibbonEdge *)((u8 *)edge + 0x1E0))->intensity;
                         if (intensity1 > zero)
-                            ((RibbonEdge *)(cursor + 0x1E0))->intensity = intensity1 - D_8007DB78.dt * *(f32 *)0x20E540;
+                            ((RibbonEdge *)((u8 *)edge + 0x1E0))->intensity
+                                = intensity1 - (*__base_D_8007DB78).dt * *(f32 *)0x20E540;
                         if (edge->intensity < zero)
                             edge->intensity = zero;
-                        if (((RibbonEdge *)(cursor + 0x1E0))->intensity < zero)
-                            ((RibbonEdge *)(cursor + 0x1E0))->intensity = zero;
+                        if (((RibbonEdge *)((u8 *)edge + 0x1E0))->intensity < zero)
+                            ((RibbonEdge *)((u8 *)edge + 0x1E0))->intensity = zero;
                     }
                 } else {
                     break;

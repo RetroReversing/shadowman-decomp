@@ -8,8 +8,9 @@ typedef struct {
 } C7ABC_State;
 
 typedef struct {
+    u8 pad0[0x1C];
     s32 id;
-    s32 unk4;
+    u8 pad20[4];
     u8 *object;
 } C7ABC_Entry;
 
@@ -95,15 +96,15 @@ void func_802C7ABC(void)
         }
         func_802C77B4();
         entryTable = D_80044EB0;
-        i = 0;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
+            i = 0;
             loopFlags = D_80030E40;
             loopAnim = &D_80075518;
             entry = entryTable + 0x108;
             pitch = *(f32 *)0x21855C;
             blend = *(f32 *)0x218560;
             do {
-                C7ABC_Entry *slot = (C7ABC_Entry *)(entry + 0x1C);
+                C7ABC_Entry *slot = (C7ABC_Entry *)entry;
                 if (slot->id == -1 || slot->object == NULL)
                     break;
                 if (slot->object[1] & 0x20) {
@@ -125,7 +126,7 @@ void func_802C7ABC(void)
                         return;
                     }
                 }
-                entry += sizeof(C7ABC_Entry);
+                entry += 0xC;
                 i++;
             } while (i < 5);
         }

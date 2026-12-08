@@ -29,7 +29,6 @@ void func_802C1EB4(void *arg0, void *arg1)
   f32 temp_fv0_5;
   f32 temp_fv0_6;
   f32 temp_fv0_7;
-  f32 temp_fv0_8;
   f32 temp_fv0f;
   f32 temp_fv0f_2;
   f32 temp_fv0f_3;
@@ -92,8 +91,8 @@ void func_802C1EB4(void *arg0, void *arg1)
     block_16:
     if (var_v0 != 0)
     {
-      __base_D_80075568 = &D_80075568;
       block_17:
+      __base_D_80075568 = &D_80075568;
       temp_fv1f = (*((f32 *) (((s8 *) __base_D_80075568) + 0x28))) - (*((f32 *) (((s8 *) arg1) + 4)));
 
       temp_fv0f = (*((f32 *) (((s8 *) __base_D_80075568) + 0x24))) - (*((f32 *) (((s8 *) arg1) + 0)));
@@ -203,14 +202,14 @@ void func_802C1EB4(void *arg0, void *arg1)
             }
             while (var_fv0f < (__repair_pin_0 = 0.0f));
           }
-          temp_fv0_8 = *((f32 *) 0x2182DC);
-          if (temp_fv0_8 < var_fv0f)
+          __repair_pin_0 = *((f32 *) 0x2182DC);
+          if (__repair_pin_0 < var_fv0f)
           {
             do
             {
-              var_fv0f -= temp_fv0_8;
+              var_fv0f -= __repair_pin_0;
             }
-            while (temp_fv0_8 < var_fv0f);
+            while (__repair_pin_0 < var_fv0f);
           }
           if (!((*((f32 *) 0x2182E0)) < var_fv0f))
           {

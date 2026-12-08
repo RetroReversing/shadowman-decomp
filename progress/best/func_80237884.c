@@ -109,8 +109,11 @@ void func_80237884(void) {
                 g->x = b->x;
                 g->y = b->y;
                 g->z = b->z;
-                g->radius = b->radius;
-                g->radiusSq = b->radius * b->radius;
+                {
+                    f32 rad = b->radius;
+                    g->radius = rad;
+                    g->radiusSq = rad * rad;
+                }
                 g->r = b->r;
                 g->g = b->g;
                 g->b = b->b;

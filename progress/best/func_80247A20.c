@@ -1,20 +1,13 @@
 typedef struct { s16 x, y, z; } FragVertex;
 typedef struct { u16 vertex; u8 pad[4]; } FragIndex;
 typedef struct { u8 count; u8 pad0[5]; u16 index; u8 pad1[10]; } FragFace;
-typedef struct {
-    u8 pad0[0x14];
-    FragFace *faces;
-    FragVertex *vertices;
-    u8 pad1[4];
-    FragIndex *indices;
-    u8 pad2[0xC];
-    u16 count;
-} FragMesh;
+typedef struct { u8 pad0[0x14]; FragFace *faces; FragVertex *vertices; u8 pad1[4]; FragIndex *indices; u8 pad2[0xC]; u16 count; } FragMesh;
 typedef struct { u8 pad[0x64]; FragMesh *mesh; } FragModel;
 typedef struct { u8 pad[8]; FragModel *model; } FragObject;
 typedef struct { f32 x, y, z; } FragVec;
 typedef struct { f32 m[3][3]; u8 pad[12]; } FragRotation;
-extern s32 D_8002DC48, D_80052770[], D_80074BF4;
+extern s32 D_8002DC48, D_80052770[], D_80074BF4, D_80052774;
+extern f32 D_80074BC0;
 extern FragVec D_80072D18[];
 extern FragRotation D_80073390[];
 extern f32 D_202C7C, D_202C80;
@@ -41,7 +34,7 @@ void func_80247A20(FragObject *obj) {
             f32 scale = D_80074BC0;
             velocity = D_80072D18;
             rotationOffset = i;
-            do {
+            loop_0: {
                 FragIndex *start = &mesh->indices[face->index];
                 volatile FragIndex *idx;
                 s32 j;
@@ -59,8 +52,8 @@ void func_80247A20(FragObject *obj) {
                         v = &verts[idx->vertex];
                         v->z = (s16)(v->z + velf->z * scale);
                       }
-                      j++;
                       idx++;
+                      j++;
                     } while (j < face->count);
                 }
                 if (i < 128) {
@@ -75,8 +68,8 @@ void func_80247A20(FragObject *obj) {
                         center.x += verts[idx->vertex].x;
                         center.y += verts[idx->vertex].y;
                         center.z += verts[idx->vertex].z;
-                        j++;
                         idx++;
+                        j++;
                       } while (j < face->count);
                     }
                     if (face->count) {
@@ -99,12 +92,12 @@ void func_80247A20(FragObject *obj) {
                         verts[idx->vertex].x = (s16)(rx + center.x);
                         verts[idx->vertex].y = (s16)(rotated.y + center.y);
                         verts[idx->vertex].z = (s16)(rotated.z + center.z);
-                        j++;
                         idx++;
+                        j++;
                       } while (j < face->count);
                     }
                     {
-                        s32 steps = *(s32 *)0x80052774;
+                        s32 steps = D_80052774;
                         j = 0;
                         if (steps > 0) {
                             FragVec *velf = velocity;
@@ -127,7 +120,7 @@ void func_80247A20(FragObject *obj) {
                 i++;
                 face++;
                 mesh = model->mesh;
-            } while (i < mesh->count);
+            } if (i < mesh->count) { goto loop_0; }
         }
         func_8025B6C0(obj);
         D_8002DC48 -= D_80052770[1];

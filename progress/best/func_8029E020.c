@@ -64,7 +64,7 @@ extern SpiritTime D_8007DB78;
 extern f32 D_8007DB8C;
 extern SpiritColor D_8007BB00[4];
 extern SpiritMeshes *D_8007BB24;
-extern u16 D_80075534;
+extern u16 D_80075534[];
 extern u8 *D_8002C1B0;
 extern s32 D_8002C704;
 
@@ -84,10 +84,16 @@ void func_8029E020(SpiritObject *obj)
     SpiritVec delta;
     SpiritDraw draw;
     SpiritAttachment *attachment;
-    SpiritTime *time;
-    s32 mode, id;
+    SpiritTime *time_1;
+    SpiritTime *time_2;
+    SpiritTime *time_3;
+    s32 mode;
+    s32 id;
     u32 alpha;
-    f32 x, step, remaining;
+    f32 x;
+    f32 step;
+    f32 remaining;
+f32 __repair_phase_remaining;
     u8 *display;
     SpiritColor *colors;
 
@@ -96,19 +102,21 @@ void func_8029E020(SpiritObject *obj)
     delta.x = x;
     delta.y = obj->pos.y - D_80075568.pos.y;
     delta.z = obj->pos.z - D_80075568.pos.z;
+    time_1 = &D_8007DB78;
     if (obj->active == 0) {
         obj->angles.y += D_8007DB8C * *(f32 *)0x215D34;
-        if (!(D_80075534 & 4) &&
+        if (!(D_80075534[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < *(f32 *)0x215D38) {
             if (attachment != NULL && attachment->effect != NULL) {
                 func_80109A1C(attachment->effect);
             }
             if ((u8)func_80260888(obj) == 1) {
                 id = 0x30;
+              func_802A6548(obj, id);
             } else {
                 id = 0x2F;
+              func_802A6548(obj, id);
             }
-            func_802A6548(obj, id);
             obj->active = 1;
             remaining = *(f32 *)0x215D3C;
             obj->duration = remaining;
@@ -120,21 +128,21 @@ void func_8029E020(SpiritObject *obj)
         obj->pos.x -= x * step;
         obj->pos.y -= delta.y * step;
         obj->pos.z -= delta.z * step;
-        time = &D_8007DB78;
-        obj->angles.y += time->dt * *(f32 *)0x215D44;
-        remaining = obj->remaining - time->dt;
-        obj->remaining = remaining;
-        if (remaining <= 0.0f) {
+        time_2 = &D_8007DB78;
+        obj->angles.y += time_2->dt * *(f32 *)0x215D44;
+        __repair_phase_remaining = obj->remaining - time_2->dt;
+        obj->remaining = __repair_phase_remaining;
+        if (__repair_phase_remaining <= 0.0f) {
             obj->remaining = 0.0f;
         }
     }
 
-    time = &D_8007DB78;
-    obj->frame += time->dt;
+    time_3 = &D_8007DB78;
+    obj->frame += time_3->dt;
     if (func_80296A04(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
-    if (time->disabled == 0 || obj->active != 0) {
+    if (time_3->disabled == 0 || obj->active != 0) {
         func_8029DB24(obj);
         if (obj->active != 0) {
             f32 level = obj->remaining / obj->duration * *(f32 *)0x215D48;
@@ -145,7 +153,7 @@ void func_8029E020(SpiritObject *obj)
             if (!(limit <= level)) {
                 converted = (s32)level;
             } else {
-                converted = (s32)(level - limit) | 0x80000000;
+                converted = (s32)(level - limit); converted = converted | 0x80000000;
             }
             alpha = converted;
         } else {
@@ -155,7 +163,8 @@ void func_8029E020(SpiritObject *obj)
         D_8002C1B0 = func_80296738(0x16);
         if (D_8002C1B0 != NULL) {
             u32 colorAlpha;
-            f32 level, limit;
+            f32 level;
+            f32 limit;
 
             colors = D_8007BB00;
             level = obj->remaining / obj->duration * *(f32 *)0x215D50;
@@ -183,8 +192,8 @@ void func_8029E020(SpiritObject *obj)
             draw.anim = func_802968C0(0xC, 0);
             draw.extra1 = 0;
             draw.extra0 = 0;
-            draw.alpha = 255;
             draw.scale = obj->scale * *(f32 *)0x215D5C;
+            draw.alpha = 255;
             func_8025DCDC(alpha & 0xFF, 0xFF, 0xFF, 0xFF);
             func_8025DD7C(&draw, 4, mode, 0);
         }

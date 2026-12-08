@@ -51,11 +51,13 @@ s32 func_802BA1A0(s32);
 void func_80270E5C(void) {
     Entity *p, *linked, *current;
     EntityType *types;
+    EntityType *types_1;
+    EntityType *types_2;
     s32 reaction, kind;
     u32 flags, flags48;
     f32 damage, resistance, health;
     s16 healthPercent;
-    s16 threshold;
+    s32 threshold;
 
     p = D_8007AFF8;
     p->flags48 &= ~0x10000;
@@ -98,8 +100,8 @@ void func_80270E5C(void) {
     p->flags48 = flags48;
     *(volatile s16 *)&p->health = (s16)(s32)health;
     if (flags48 & 0x800) {
-        types = D_212078;
-        healthPercent = (s16)types[p->kind].health / 100;
+        types_1 = D_212078;
+        healthPercent = (s16)types_1[p->kind].health / 100;
         if (healthPercent * 20 >= p->health)
             p->flags48 = flags48 & ~0x800;
     }
@@ -114,9 +116,9 @@ void func_80270E5C(void) {
     if (p->health > 0) {
         flags = p->flags;
         if (!(flags & 0x4000)) {
-            flags &= ~1;
-            types = D_212078;
-            threshold = types[p->kind].threshold;
+            { s32 andMask = ~1; andMask &= flags; flags = andMask; }
+            types_2 = D_212078;
+            threshold = types_2[p->kind].threshold;
             flags &= ~0x80000;
             p->flags = flags;
             if ((f32)threshold <= damage) {

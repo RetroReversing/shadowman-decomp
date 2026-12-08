@@ -28,7 +28,7 @@ extern s32 D_8007BE00;
 extern f32 D_8007BEA8[3];
 extern s32 D_8007DC30;
 void func_8022B090(void);
-s32 func_8022B588(s32, s32);
+s32 func_8022B588(s32);
 void func_8022DDD0(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
@@ -53,13 +53,14 @@ void func_802BCE2C(void) {
     y = D_8007BEA8[0] * matrix->m[1][0] +
         D_8007BEA8[1] * matrix->m[1][1] +
         D_8007BEA8[2] * matrix->m[1][2] + matrix->t[1];
-    count = D_800755CC->count;
-    x1 = D_8007BEA8[1] * matrix->m[0][1];
-    x2 = D_8007BEA8[2] * matrix->m[0][2];
+    x1 = matrix->m[0][1];
+    x1 *= (D_8007BEA8[1]);
     center.y = y;
+    count = D_800755CC->count;
     center.z = D_8007BEA8[0] * matrix->m[2][0] +
         D_8007BEA8[1] * matrix->m[2][1] +
         D_8007BEA8[2] * matrix->m[2][2] + matrix->t[2];
+    x2 = D_8007BEA8[2] * matrix->m[0][2];
     moved = 0;
     untouched = moved;
     point = D_800619D8;
@@ -135,7 +136,7 @@ void func_802BCE2C(void) {
             value = entry->value;
             D_8005E9CC = value;
             D_80075F21 = entry->id;
-            func_8022B588((s32)message, value);
+            func_8022B588((s32)message);
             func_8022B090();
         }
     }

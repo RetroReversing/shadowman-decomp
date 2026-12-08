@@ -39,14 +39,14 @@ void func_802847D0(void) {
     D_8007AFF8->flags &= ~2;
     D_8007AFF8->unkA2 = (func_80113AD0() & 0x1F) + 0x1F;
     func_80284A00();
-    state = D_8007AFF8;
-    if (state->unk38 != 0) {
-        actor = D_8006A4FC;
+    if (D_8007AFF8->unk38 != 0) {
+        state = D_8007AFF8;
+        do { actor = D_8006A4FC;
         i = 0;
         do {
             func_80272830(&D_8006A4FC->pos, &D_8006A4FC->rot, 0x1C, 0, 0, 0);
             i++;
-        } while (D_8007AFF8->unk38 >= i);
+        } while (D_8007AFF8->unk38 >= i); } while (0);
         D_8007AFF8->unk38 = 1;
         D_8006A4FC = actor;
         D_8007AFF8 = state;

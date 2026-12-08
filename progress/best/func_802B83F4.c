@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80113AD0();
 s32 func_8011BA20();
 f32 func_8022EBE8(f32);                             /* extern */
-f32 func_8022EC3C();
+f32 func_8022EC3C(f32);
 s32 func_8023E724();
 s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32); /* extern */
 s32 func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
@@ -54,9 +54,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
     void *var_s4;
 
     func_8011BA20(sp18, 0, 0xC);
-    sp38[0] = (*(f32 *)(base_D_217D88 + 0));
-    sp38[1] = (*(f32 *)(base_D_217D88 + 4));
-    sp38[2] = (*(f32 *)(base_D_217D88 + 8));
+    *(F32x3 *)&sp38[0] = *(F32x3 *)base_D_217D88;
     temp_v0 = (*(s32 **)((s8 *)arg0 + 0x20));
     temp_s2 = (*(s32 **)((s8 *)arg1 + 0x10C));
     var_s4 = NULL;
@@ -99,7 +97,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
                 }
                 temp_ret = func_80113AD0();
                 if ((temp_ret % 10) >= 9) {
-                    temp_fs0_2 = func_8022EC3C(*(f32 *)0x217DB8, (f32 *) (temp_ret / 10)) + *(f32 *)0x217DBC;
+                    temp_fs0_2 = func_8022EC3C(*(f32 *)0x217DB8) + *(f32 *)0x217DBC;
                     func_80299D50(0x2B, sp28, sp38, temp_fs0_2, func_8022EC3C(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
                 }
                 var_s0 += 1;

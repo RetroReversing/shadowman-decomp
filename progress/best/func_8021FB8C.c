@@ -1,77 +1,60 @@
-void *func_8021F804();
+typedef struct {
+    s16 x, y, w, h, w2, h2;
+    s32 mC;
+    s32 m10;
+    u8 m14, m15;
+    s16 m16;
+    u8 m18, m19, m1A, m1B;
+} Rec8021FB8C;
+extern Rec8021FB8C *func_8021F804(s32, s32);
 extern u16 D_8002C110;
 extern u16 D_8002C112;
 extern s32 D_800569CC;
-extern char D_800569E0[];
-typedef struct 
-{
-  s16 m0;
-  s16 m2;
-  s16 m4;
-  s16 m6;
-  s16 m8;
-  s16 mA;
-  s32 mC;
-  s32 m10;
-  s8 m14;
-  s8 m15;
-  s16 m16;
-  u8 m18;
-  u8 m19;
-  u8 m1A;
-  s8 m1B;
-} Rec;
-void func_8021FB8C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg8, u16 arg9, s32 arg10, s32 arg11, volatile int arg12, s32 arg13)
-{
-  u16 sp1E;
-  s32 unksp23;
-  s32 unksp2B;
-  volatile short pad;
-  s32 sp20;
-  s32 sp24;
-  s32 sp28;
-  f32 temp_fv0f;
-  f32 temp_fv1;
-  u16 temp_fv1f;
-  void *temp_v0;
-  int temp;
-  sp20 = arg10; sp24 = arg11; temp_fv1f = (u16) arg4; sp1E = (u16) arg5; sp28 = arg12;
-  if ((((((((arg13 & 0xFF) && (arg2 > 0)) && (arg3 > 0)) && (arg0 < ((s32) D_8002C110))) && ((arg0 + arg2) >= 0)) && (arg1 < ((s32) D_8002C112))) && ((arg1 + arg3) >= 0)) && ((temp_v0 = func_8021F804(arg2, arg3), temp_v0 != NULL)))
-  {
-    ((Rec *) temp_v0)->m0 = arg0;
-    ((Rec *) temp_v0)->m2 = arg1;
-    ((Rec *) temp_v0)->m4 = arg2;
-    ((Rec *) temp_v0)->m6 = arg3;
-    ((Rec *) temp_v0)->m8 = arg4;
-    ((Rec *) temp_v0)->mA = arg5;
-    ((Rec *) temp_v0)->mC = arg6;
-    do
-    {
-      ((Rec *) temp_v0)->m14 = arg8;
-    }
-    while (0);
-    ((Rec *) temp_v0)->m15 = arg9;
-    ((Rec *) temp_v0)->m10 = arg7;
-    ((Rec *) temp_v0)->m18 = unksp23;
-    ((Rec *) temp_v0)->m19 = arg6;
-    ((Rec *) temp_v0)->m1B = arg13;
-    ((Rec *) temp_v0)->m1A = unksp2B;
-    if (arg7)
-    {
-      unksp2B = 0x800; D_800569CC += 0xC;
-    }
-    else
-    {
-      unksp2B = 0x1000;
-    }
-    temp = ((s16) temp_fv1f) * ((s16) sp1E); temp_fv1 = *((f32 *) (((arg9 & 0xFFFF) * 4) + D_800569E0)); temp_fv0f = (f32) unksp2B;
-    if (temp_fv0f < (((f32) temp) * temp_fv1))
-    {
-      temp_fv1f = (s32) (temp_fv0f / (((f32) ((s16) temp_fv1f)) * temp_fv1));
-      ((Rec *) temp_v0)->m16 = 3; D_800569CC += 1 + (((s16) (((s32) ((((s16) sp1E) + ((s16) temp_fv1f)) - 1)) / ((unsigned) ((s16) temp_fv1f)))) * 0xB);
-      return;
-    }
-    ((Rec *) temp_v0)->m16 = 2; D_800569CC += 0xC;
-  }
-}
+extern f32 D_800569E0[];
 
+void func_8021FB8C(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 a6, s32 a7, u16 a8, u16 a9, u8 a10, u8 a11, u8 a12, u8 a13)
+{
+    Rec8021FB8C *r;
+    s32 lim;
+    f32 scale;
+    s16 n;
+
+    if (a13 == 0) return;
+    if (w <= 0) return;
+    if (h <= 0) return;
+    if (x >= D_8002C110) return;
+    if (x + w < 0) return;
+    if (y >= D_8002C112) return;
+    if (y + h < 0) return;
+    r = func_8021F804(w, h);
+    if (r == NULL) return;
+    r->x = x;
+    r->y = y;
+    r->w = w;
+    r->h = h;
+    r->w2 = w2;
+    r->h2 = h2;
+    r->mC = a6;
+    r->m10 = a7;
+    r->m14 = a8;
+    r->m15 = a9;
+    r->m18 = a10;
+    r->m19 = a11;
+    r->m1A = a12;
+    r->m1B = a13;
+    if (a7 != 0) {
+        lim = 0x800;
+        D_800569CC += 12;
+    } else {
+        lim = 0x1000;
+    }
+    scale = D_800569E0[a9];
+    if (lim < w2 * h2 * scale) {
+        n = lim / (w2 * scale);
+        r->m16 = 3;
+        D_800569CC += 1 + (s16)((h2 + n - 1) / n) * 11;
+    } else {
+        r->m16 = 2;
+        D_800569CC += 12;
+    }
+}

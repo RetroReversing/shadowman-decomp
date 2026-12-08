@@ -4,7 +4,7 @@ extern void **D_8002D498;
 extern void *D_8002E0A0;
 extern void ***D_80030C58;
 extern s32 D_80030C5C;
-extern s32 D_8005E9D4;
+extern volatile s32 D_8005E9D4;
 
 s32 func_80245898(void *arg0, void **arg1) {
     void **var_t0;
@@ -63,16 +63,23 @@ do {
                 }
             }
             var_v0 = *(void **)var_v0;
-            } while (var_v0 != NULL);
+            if (var_v0 == NULL) {
+                var_a3 = NULL;
+                break;
+            }
+            } while (1);
         }
     }
-    var_t1 = 0;
+    var_t1 = var_a3;
     if (D_8005E9D4 >= 0) {
         temp_ft0f = *(f64 *)0x202950;
         var_t0 = (void **)D_80030C58;
-        loop_1: {
+        do {
             var_v0 = *var_t0;
-            while (var_v0 != NULL) {
+            do {
+                var_v0 = *(void **)var_v0;
+                if (var_v0 == NULL)
+                    break;
                 temp_v1_3 = *(s32 *)((s8 *)var_v0 + 0x18);
                 temp_a2 = *(void **)((s8 *)var_v0 + 8);
                 if (((temp_v1_3 == 2) || (temp_v1_3 == 0x20000) || (temp_v1_3 == 0x2000)) && (temp_a2 != NULL)) {
@@ -84,11 +91,10 @@ do {
                         var_ft1 = temp_fv0;
                     }
                 }
-                var_v0 = *(void **)var_v0;
-            }
-            var_t0 += 1;
+            } while (1);
             var_t1 += 1;
-        } if (D_8005E9D4 >= var_t1) { goto loop_1; }
+            var_t0 += 1;
+        } while (D_8005E9D4 >= var_t1);
     }
     if (var_a3 != NULL) {
         *arg1 = var_a3;

@@ -162,8 +162,7 @@ s32 __repair_phase_temp_v0_10;
     var_s5 = 0;
     var_s7 = 0;
     var_s2 = NULL;
-    /*__repair_loop_weight*/__repair_rows_: {do {do { var_s1 = 0; } while (0);} while (0);}
-if (0) goto __repair_rows_;
+    var_s1 = 0;
     spD8 = 0;
     scratch.order = D_2025F0;
 for (;;)
@@ -198,7 +197,7 @@ break;
                     var_a2 += M2C_FIELD(var_s2, u16 *, 6);
                 }
                 var_v1 += 4;
-            }
+            } 
 if (var_s1_2 < arg0) goto __repair_rows;
         }
         if (var_s7 == 0) {

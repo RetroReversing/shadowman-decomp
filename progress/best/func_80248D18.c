@@ -66,7 +66,7 @@ void func_80248C84(void);
 s32 func_8026E2F4(s32);
 s32 func_8026E698(void *, Actor48D18 **, s32, s32);
 void func_8026E82C(void *, s32);
-void func_802D1C9C(u8);
+void func_802D1C9C(void);
 void func_802D2B40(s32);
 
 #define ACTOR_POS(actor) ((u8 *)(actor) + 0x24)
@@ -95,10 +95,14 @@ void func_80248D18(Object48D18 *object) {
     Actor48D18 *actor = object->actor;
     TrackPlayer48D18 *player = actor->player;
     s32 i;
+s32 __repair_phase_i;
     s16 trigger;
     s32 handle;
     s32 selection;
-    u8 *position;
+    u8 *position_1;
+    u8 *position_2;
+    u8 *position_3;
+u8 *__repair_phase_position;
     Actor48D18 *other;
     Entry48D18 *entry;
     Actor48D18 **out;
@@ -126,27 +130,27 @@ void func_80248D18(Object48D18 *object) {
     return;
 modeZero:
         entry = *D_80030C58[actor->listIndex];
-        i = 0;
+        __repair_phase_i = 0;
         out = state->actors;
         while (entry != NULL) {
-            if (i >= 2) {
+            if (__repair_phase_i >= 2) {
                 break;
             }
             if (entry->type == 2) {
                 other = entry->actor;
                 if (entry->id == 0x1B2 && other->enabled == 1) {
                     *out++ = other;
-                    i++;
+                    __repair_phase_i++;
                 }
             }
             entry = entry->next;
         }
         other = state->actors[0];
-        if (state->actors[1]->height < other->height) {
+        if (other->height > state->actors[1]->height) {
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]), out, i, 1) + 1) < 2U) {
+        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]), out, __repair_phase_i, 1) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
@@ -186,8 +190,13 @@ modeOne:
             func_80109318(0x156, (s32)D_8007558C, 0);
             if (state->active == trigger) {
                 startTrack48D18(state, player, 0, D_80030030, object);
-                position = ACTOR_POS(actor);
-                goto playSecond;
+                position_1 = ACTOR_POS(actor);
+                func_80109318(0x162, (s32)position_1, 0);
+            handle = func_80109318(0x160, (s32)position_1, 1);
+            selection = 0; 
+            D_80072C20 = handle;
+            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            break;
             }
             if (state->actors[0]->player->mode == 0) {
                 state->actors[0]->player->mode = trigger;
@@ -199,11 +208,13 @@ modeOne:
             func_80109318(0x156, (s32)D_8007558C, 0);
             if (state->active == 0) {
                 startTrack48D18(state, player, trigger, D_8003001C, object);
-                position = ACTOR_POS(actor);
-                func_80109318(0x162, (s32)position, 0);
-                handle = func_80109318(0x160, (s32)position, 1);
+                position_2 = ACTOR_POS(actor);
+                func_80109318(0x162, (s32)position_2, 0);
+                handle = func_80109318(0x160, (s32)position_2, 1);
                 selection = 1;
-                goto storeHandle;
+                D_80072C20 = handle;
+            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            break;
             }
             if (state->actors[1]->player->mode == 0) {
                 state->actors[1]->player->mode = trigger;
@@ -214,23 +225,23 @@ modeOne:
         case 3:
             startTrack48D18(state, player, trigger, D_8003001C, object);
             func_802D2B40(5);
-            position = ACTOR_POS(actor);
+            position_3 = ACTOR_POS(actor);
             D_8002DC50 = trigger;
-            func_80109318(0x162, (s32)position, 0);
-            handle = func_80109318(0x160, (s32)position, 1);
+            func_80109318(0x162, (s32)position_3, 0);
+            handle = func_80109318(0x160, (s32)position_3, 1);
             selection = 1;
-            goto storeHandle;
+            D_80072C20 = handle;
+            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            break;
 
         case 4:
             startTrack48D18(state, player, 0, D_80030030, object);
             func_802D2B40(6);
-            position = ACTOR_POS(actor);
-            D_8002DC50 = trigger;
-playSecond:
-            func_80109318(0x162, (s32)position, 0);
-            handle = func_80109318(0x160, (s32)position, 1);
-            selection = 0;
-storeHandle:
+            __repair_phase_position = ACTOR_POS(actor);
+            D_8002DC50 = trigger; 
+            func_80109318(0x162, (s32)__repair_phase_position, 0);
+            handle = func_80109318(0x160, (s32)__repair_phase_position, 1);
+            selection = 0; 
             D_80072C20 = handle;
             func_8026E82C(ACTOR_POS(state->actors[0]), selection);
             break;
@@ -239,24 +250,21 @@ storeHandle:
         return;
 
 modeTwo:
-        out = state->actors;
-        do {
-            other = *out;
+        for (; i < 2; i++) {
+            other = *((state->actors) + i);
             if ((u32)(other->player->mode - 1) < 2U) {
                 other->player->mode = 3;
-                func_80109318(0x15D, (s32)ACTOR_POS(*out), 0);
+                func_80109318(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
                 func_8023DF7C(D_80075568, D_80075518, 0, 10, 40, 2);
             }
-            i++;
-            out++;
-        } while (i < 2);
+        }
         if (endTime48D18() <= player->time) {
             state->mode = 1;
             state->active = state->selection;
             actor->trigger = 0;
 finish:
             if (D_8002DC50 != 0) {
-                func_802D1C9C(D_8002DC50);
+                func_802D1C9C();
                 D_8002DC50 = 0;
             }
             func_80109318(0x163, (s32)ACTOR_POS(actor), 0);

@@ -57,43 +57,53 @@ typedef struct {
 
 extern UpdateActor *D_8007AFF8;
 extern void *D_8007B120;
-extern u32 jtbl_214988[];
 
 void *func_8027FCC0(void) {
     UpdateActor *actor;
+    UpdateActor *actor_1;
+    UpdateActor *actor_2;
+    UpdateActor *actor_3;
+    UpdateActor *actor_4;
+    UpdateActor *actor_5;
+    UpdateActor *actor_6;
+    UpdateActor *actor_7;
     void *player;
+    void *player_1;
+    void *player_2;
+    void *player_3;
     s32 mode;
+    s32 mode_1;
+s32 __repair_result_mode;
 
     func_80270E5C();
     D_8007B120 = func_802737A4();
     if (D_8007B120 == NULL && D_8007AFF8->scanTicks-- <= 0) {
         D_8007AFF8->scanTicks = 20;
-        player = D_8006A4FC;
-        func_8023204C(M2C_FIELD(player, f32 *, 0x24), M2C_FIELD(player, f32 *, 0x28),
-                      M2C_FIELD(player, f32 *, 0x2C));
+        player_1 = D_8006A4FC;
+        func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
+                      M2C_FIELD(player_1, f32 *, 0x2C));
         D_8007AFF8->ceiling = D_8005E9E0[0] - *(f32 *)0x214980;
         return D_8007AFF8;
     }
     player = D_8006A4FC;
     actor = D_8007AFF8;
-    if (actor->ceiling < M2C_FIELD(player, f32 *, 0x28))
+    if (M2C_FIELD(player, f32 *, 0x28) > actor->ceiling)
         M2C_FIELD(player, f32 *, 0x28) = actor->ceiling;
     mode = D_8007AFF8->mode;
-    /* Use known destination PCs until the overlay's case indices are recovered. */
-    switch (mode < 0x1A ? jtbl_214988[mode] : 0x8028043CU) {
-    case 0x8027FDA4U:
+    switch (mode) {
+    case 0:
         return (void *)func_802745C4(-1, -1, -1, 0);
-    case 0x8027FDC0U:
+    case 1:
         D_8007AFF8->cooldown = (f32)((func_80113AD0() & 3) + 3);
         if (D_8007B120 == NULL) {
             func_80271F88(0, 0);
         } else if (D_8007AFF8->chaseTicks-- <= 0) {
             D_8007AFF8->chaseTicks = func_80113AD0() % 10 + 10;
-            actor = D_8007AFF8;
-            player = D_8007B120;
-            actor->posX = M2C_FIELD(player, f32 *, 0x24);
-            actor->posY = M2C_FIELD(player, f32 *, 0x28);
-            actor->posZ = M2C_FIELD(player, f32 *, 0x2C);
+            actor_1 = D_8007AFF8;
+            player_2 = D_8007B120;
+            actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
+            actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
+            actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);
             func_802776D8(5);
             break;
         } else {
@@ -120,14 +130,14 @@ void *func_8027FCC0(void) {
                 D_8007AFF8->movementScale = *(f32 *)0x2149F4;
         }
         break;
-    case 0x802800A0U:
-        mode = func_80113AD0();
-        actor = D_8007AFF8;
-        actor->turn = 0;
-        actor->turnsLeft = mode % 25 + 25;
+    case 2:
+        __repair_result_mode = func_80113AD0();
+        actor_2 = D_8007AFF8;
+        actor_2->turn = 0;
+        actor_2->turnsLeft = __repair_result_mode % 25 + 25;
         func_80277400(25);
         break;
-    case 0x802800FCU: {
+    case 3: {
         f32 cooldown = D_8007AFF8->cooldown;
         f32 zero = 0.0f;
 
@@ -135,71 +145,75 @@ void *func_8027FCC0(void) {
         if (cooldown <= zero)
             func_80270090(2);
         func_80270E0C(*(f32 *)0x2149FC);
-        player = D_8006A4FC;
-        M2C_FIELD(player, f32 *, 0xC) = zero;
-        M2C_FIELD(player, f32 *, 0x10) = zero;
-        M2C_FIELD(player, f32 *, 0x14) = zero;
+        player_3 = D_8006A4FC;
+        M2C_FIELD(player_3, f32 *, 0xC) = zero;
+        M2C_FIELD(player_3, f32 *, 0x10) = zero;
+        M2C_FIELD(player_3, f32 *, 0x14) = zero;
         break;
     }
-    case 0x8028015CU:
+    case 4:
         func_80271F88(2, 0);
         if (D_8007AFF8->pauseTicks-- <= 0)
             func_80270090(2);
         break;
-    case 0x8028018CU:
-        actor = D_8007AFF8;
-        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)actor->turn;
-        if (actor->turnTicks-- <= 0) {
+    case 5:
+        actor_3 = D_8007AFF8;
+        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)actor_3->turn;
+        if (actor_3->turnTicks-- <= 0) {
             s32 ticks = func_80113AD0() % 25;
-            actor = D_8007AFF8;
-            actor->movementScale = 0.0f;
-            actor->pauseTicks = ticks + 25;
+            actor_4 = D_8007AFF8;
+            actor_4->movementScale = 0.0f;
+            actor_4->pauseTicks = ticks + 25;
             func_80270090(2);
         }
         break;
-    case 0x80280218U:
+    case 6:
         func_80271F88(1, 0);
         func_80270E0C((f32)D_8007AFF8->turn);
-        actor = D_8007AFF8;
-        if (actor->turnTicks-- <= 0) {
-            actor->turn = -actor->turn;
+        actor_5 = D_8007AFF8;
+        if (actor_5->turnTicks-- <= 0) {
+            actor_5->turn = -actor_5->turn;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(0x15);
         }
         break;
-    case 0x802802B0U:
+    case 7:
         D_8007AFF8->chaseTicks = 0;
         func_80271F88(1, 0);
         func_80270E0C((f32)D_8007AFF8->turn);
-        actor = D_8007AFF8;
-        if (actor->turnTicks-- <= 0) {
-            actor->turn = -actor->turn;
+        actor_6 = D_8007AFF8;
+        if (actor_6->turnTicks-- <= 0) {
+            actor_6->turn = -actor_6->turn;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(2);
         }
         break;
-    case 0x80280350U:
+    case 8:
         func_80270E0C((f32)D_8007AFF8->turn);
         if (D_8007AFF8->turnTicks-- <= 0)
             func_80270090(2);
         break;
-    case 0x8028038CU:
-        {
-            f32 speed = *(f32 *)0x214A00;
+    case 9: {
+        f32 speed = *(f32 *)0x214A00;
 
-            if (D_8007AFF8->turn > 0)
-                speed = *(f32 *)0x214A04;
-            func_80270E0C(speed);
-        }
+        if (D_8007AFF8->turn > 0)
+            speed = *(f32 *)0x214A04;
+        func_80270E0C(speed);
+    }
         func_80271F88(1, 0);
         D_8007AFF8->turn = func_80113AD0() % 12 - 12;
-        mode = (func_80113AD0() & 0xF) + 15;
-        actor = D_8007AFF8;
-        actor->turnTicks = mode;
-        if (--actor->turnsLeft <= 0)
+        mode_1 = (func_80113AD0() & 0xF) + 15;
+        actor_7 = D_8007AFF8;
+        actor_7->turnTicks = mode_1;
+        if (--actor_7->turnsLeft <= 0)
             func_80270090(0x17);
         break;
+    case 10: case 11: case 12: case 13: case 14: case 15:
+    case 16: case 17: case 18: case 19: case 20: case 21:
+    case 22: case 23: case 24: case 25:
+        break;
     }
+common:
     M2C_FIELD(D_8007AFF8->animation, u16 *, 0x1C) |= 0x60;
     func_80273E28();
     return func_80280478();

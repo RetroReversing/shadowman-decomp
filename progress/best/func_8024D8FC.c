@@ -130,6 +130,7 @@ block_17:
     case 2:
         var_a0 = 0;
         if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
+            var_fv0f = *(f32 *)0x203038;
             do {
                 temp_v1_2 = (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m1C);
                 if (temp_v1_2 < 0x12C) {
@@ -137,8 +138,8 @@ block_17:
                 } else {
                     (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m0) = 3;
                 }
-                temp_fv0f = *(f32 *)0x203038 * (f32) (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m1C);
-                (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m4) = M2C_BITWISE(f64, ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) * temp_fv0f));
+                temp_fv0f = (f32) (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m1C) * var_fv0f;
+                (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m4) = (f32) ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m14) * temp_fv0f);
                 (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->mC) = (f32) ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m18) * temp_fv0f);
                 (((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m18) = (f32) ((((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m18) + ((((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m10) * temp_fv0f));
                 (((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m1C) = (f32) ((((Rec_func_8024D8FC_temp_s1 *) temp_s1)->m1C) + (((Rec_func_8024D8FC_temp_s0 *) temp_s0)->m8));

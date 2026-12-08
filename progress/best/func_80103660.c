@@ -19,6 +19,7 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
     Blk103660 *node;
     u32 align = 1 << shift;
     u32 aligned;
+    u32 aligned_c;
     u32 need;
 
     if (flags & 8) {
@@ -41,15 +42,15 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
         node = func_80103E10();
         for (; block != NULL; block = block->next) {
             if (block->size >= size) {
-                aligned = (block->addr + align - 1) & -align;
-                need = size + (aligned - block->addr);
+                aligned_c = (align - 1 + block->addr) & -align;
+                need = size + (aligned_c - block->addr);
                 if (block->size >= need) {
                     if (D_8004AD78.used != NULL) {
                         func_8010400C(node, D_8004AD78.used);
                     } else {
                         D_8004AD78.used = node;
                     }
-                    node->addr = aligned;
+                    node->addr = aligned_c;
                     node->size = size;
                     node->flags |= flags;
                     D_8004AD88 = node;

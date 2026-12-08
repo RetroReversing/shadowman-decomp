@@ -89,7 +89,7 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
             }
             else
             {
-              mode = (((s32) (w - lim2)) | 0x80000000); mode += i;
+              mode = ((s32) (w - lim2)); mode = mode | 0x80000000; mode += i;
             }
             mode &= 1; mode = mode + 1;
           }

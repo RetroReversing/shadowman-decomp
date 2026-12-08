@@ -1,4 +1,4 @@
-#define READ_INPUT() (ch = ((ch = *input++) != 0) ? (++charsRead, ch) : 0)
+#define READ_INPUT() do { ch = *input++; if (ch != 0) charsRead++; else ch = 0; } while (0)
 #define NEXT_ARG(type) ((type *)(++*args)[-1])
 s32 func_80226F38(s32);
 s32 func_80226F54(s32);
@@ -11,7 +11,7 @@ u32 func_8011C8B0(u8 *, u8 **, s32);
 f64 func_8011C0B0(u8 *, u8 **);
 s32 func_80227064(u8 *input, u8 *format, void ***args)
 {
-  u8 buffer[200];
+  u8 buffer[192];
   u8 *end;
   s32 assign;
   u8 isLong;

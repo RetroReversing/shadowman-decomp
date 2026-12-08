@@ -102,7 +102,7 @@ void func_80272F38(void)
   char *__base_D_212078;
   f32 sp18[4];
   f32 sp28[3];
-  f32 zero = 0.0f;
+  f32 zero;
   f32 temp_fs0;
   f32 temp_fs1;
   f32 temp_fs1f;
@@ -144,11 +144,9 @@ void func_80272F38(void)
     var_s2 = *((s32 *) (*((s32 *) ((((Rec_func_80272F38_D_8006A4FC *) D_8006A4FC)->m71 * 4) + D_80030C5C))));
     if (var_s2 != NULL)
     {
-      do
       {
         temp_fs1f = *((f32 *) 0x214110);
       }
-      while (0);
       temp_fs0 = *((f32 *) 0x214114);
       temp_fs1 = *((f32 *) 0x214118);
       for (;;)
@@ -249,7 +247,7 @@ void func_80272F38(void)
                     }
                     else
                     {
-                      var_a1 = ((s32) (var_fv0f_2 - temp_fv0_4)) | 0x80000000;
+                      var_a1 = ((s32) (var_fv0f_2 - temp_fv0_4)); var_a1 = var_a1 | 0x80000000;
                     }
                     ((Rec_func_80272F38_var_s0 *) var_s0)->m54 = 0x1E;
                     ((Rec_func_80272F38_var_s0 *) var_s0)->m3E = 0x28;

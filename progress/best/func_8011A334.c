@@ -67,13 +67,17 @@ s32 func_8011A334(void *arg0, s32 arg1, s16 arg2, u16 *arg3, s32 arg4) {
     if (arg2 > 0) {
         sp18 = arg2;
         for (;;) {
-            if (D_8002882C != 0) {
-                D_8002882C -= 1;
-                (*__base_D_8002882A) *= 2;
-                if ((*__base_D_8002882A) & 0x8000) {
+            u16 *remaining = &D_8002882C;
+            if (*remaining != 0) {
+                u16 bits = *__base_D_8002882A;
+                *remaining -= 1;
+                *__base_D_8002882A = bits << 1;
+                if (bits & 0x8000) {
+do {
                     var_a0 = (*(u16 *)((s8 *)(((s32) (var_s5 << 0x10) >> 0xE) + var_s4) + 2));
                     temp_a1 = (void *)(((var_a0 << 0x10) >> 0xE));
-                } else {
+} while (0);
+} else {
                     var_a0 = *(u16 *)(((s32) (var_s5 << 0x10) >> 0xE) + var_s4);
                     temp_a1 = (void *)(((var_a0 << 0x10) >> 0xE));
                 } temp_a1 = (void *)((char *)temp_a1 + (s32)(var_s4));
@@ -183,3 +187,4 @@ return (s32) var_s1;
 
     return (s32) var_s1;
 }
+

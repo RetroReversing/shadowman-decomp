@@ -13,6 +13,13 @@ typedef struct {
     u8 dataCrc;
 } MotorPacket;
 
+typedef struct {
+    u8 dummy, txsize, rxsize, command, addrh, addrl;
+    u8 data[32];
+    u8 datacrc;
+    u8 end;
+} BytePacket;
+
 s32 func_80114D60(void *, s32, u16, u8 *);
 s32 func_80115120(void *, s32, u16, u8 *, s32);
 s32 func_801154E0(u32);
@@ -27,8 +34,10 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
 {
     u8 probe[32];
     MotorPacket packet;
+    MotorPacket *pkt;
     s32 ret, i;
-    u8 *bytes, *fill;
+    u8 *bytes;
+    u8 *fill0, *fill1;
     u32 *words;
     u8 *start, *stop;
 
@@ -36,8 +45,8 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     pak->channel = channel;
     pak->status = 0;
     pak->activeBank = 0x80;
-    i = 31;
     bytes = &probe[31];
+    i = 31;
     do {
         *bytes = 0xFE;
         --i;
@@ -62,8 +71,8 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         return 11;
     }
 
-    i = 31;
     bytes = &probe[31];
+    i = 31;
     do {
         *bytes = 0x80;
         --i;
@@ -88,40 +97,37 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         return 11;
     }
     if (D_80027700[channel] != 0) {
-        return 0;
+        goto __shared_return_0;
     }
 
+    fill0 = D_8004EF40;
+    fill1 = D_8004F060;
     i = 0;
-    loop_goto_1:
-    {
-        D_8004EF40[i] = 1;
-        D_8004F060[i] = 0;
+    do {
+        fill0[i] = 1;
+        fill1[i] = 0;
         i++;
-    }
-    if (i < 32)
-    {
-        goto loop_goto_1;
-    }
+    } while (i < 32);
 
-    fill = D_8004EF40;
+    pkt = &packet;
     start = (u8 *)D_8004EE40[channel];
-    words = &D_8004EE40[channel][14];
     i = 14;
+    words = (u32 *)(start + 0x38);
     do {
         *words = 0;
         --i;
         --words;
     } while (i >= 0);
-    D_8004EE40[channel][15] = 1;
-    packet.txsize = 0x23;
-    packet.dummy = 0xFF;
-    packet.rxsize = 1;
-    packet.command = 3;
+    ((u32 *)start)[15] = 1;
+    pkt->dummy = 0xFF;
+    pkt->txsize = 0x23;
+    pkt->rxsize = 1;
+    pkt->command = 3;
     packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
-    packet.dataCrc = 0xFF;
+    pkt->dataCrc = 0xFF;
     i = 0;
     do {
-        packet.data[i] = *fill++;
+        pkt->data[i] = *fill0++;
         i++;
     } while (i < 32);
     if (channel != 0) {
@@ -129,28 +135,28 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
             *start++ = 0;
         }
     }
-    *(MotorPacket *)start = packet;
+    *(BytePacket *)start = *(BytePacket *)pkt;
     start[40] = 0xFE;
 
-    fill = D_8004F060;
+    pkt = &packet;
     stop = (u8 *)D_8004EF60[channel];
-    words = &D_8004EF60[channel][14];
+    words = (u32 *)(stop + 0x38);
     i = 14;
     do {
         *words = 0;
         --i;
         --words;
     } while (i >= 0);
-    D_8004EF60[channel][15] = 1;
-    packet.txsize = 0x23;
-    packet.dummy = 0xFF;
-    packet.rxsize = 1;
-    packet.command = 3;
-    packet.address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
-    packet.dataCrc = 0xFF;
+    ((u32 *)stop)[15] = 1;
+    pkt->dummy = 0xFF;
+    pkt->txsize = 0x23;
+    pkt->rxsize = 1;
+    pkt->command = 3;
+    pkt->address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
+    pkt->dataCrc = 0xFF;
     i = 0;
     do {
-        packet.data[i] = *fill++;
+        pkt->data[i] = *fill1++;
         i++;
     } while (i < 32);
     if (channel != 0) {
@@ -158,8 +164,9 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
             *stop++ = 0;
         }
     }
-    *(MotorPacket *)stop = packet;
+    *(BytePacket *)stop = *(BytePacket *)pkt;
     stop[40] = 0xFE;
     D_80027700[channel] = 1;
+    __shared_return_0:
     return 0;
 }

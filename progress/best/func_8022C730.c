@@ -147,7 +147,7 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
     D_800597A0 = bank + 0x3D00;
     transformArgs = (u8 *)(bank + 0x4800);
     func_8011BA20((s8 *)paletteOffsets, 0, clearBytes);
-    func_8011BA20((s8 *)(bank + 0x4400), 0, clearBytes);
+    do { do { do { func_8011BA20((s8 *)(bank + 0x4400), 0, clearBytes); } while (0); } while (0); } while (0);
     D_8002D1F0++;
     D_8002D1F4 += tableBytes + allocSize;
 

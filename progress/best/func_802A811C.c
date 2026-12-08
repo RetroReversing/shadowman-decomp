@@ -11,7 +11,8 @@ s32 func_802BA1E4(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_8005EA30;
 extern s32 D_8006A510;
-extern s32 D_8007BD50;
+typedef struct { f32 x, y, z; } Vec3;
+extern Vec3 D_8007BD50;
 inline static char *inline_fn()
 {
   return (char *) (&D_8006A510);
@@ -47,14 +48,10 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   if (arg1 == 1)
   {
     s32 *temp;
-    temp = *((s32 **) (((char *) arg2) + 8));
-    temp_a1 = temp;
-    temp = *((s32 **) (((char *) temp_a1) + 0x6C));
-    temp_s0 = temp;
+    temp_a1 = *((void **) (((char *) arg2) + 8));
+    temp_s0 = *((void **) (((char *) temp_a1) + 0x6C));
     func_802BA1E4(temp_s0, temp_a1, arg0);
-    sp88[0] = *((f32 *) (((char *) (&D_8007BD50)) + 0));
-    sp88[1] = *((f32 *) (((char *) (&D_8007BD50)) + 4));
-    sp88[2] = *((f32 *) (((char *) (&D_8007BD50)) + 8));
+    *(Vec3 *)sp88 = D_8007BD50;
     if (func_802BA1A0(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
       temp_f20 = *((f32 *) 0x216320);

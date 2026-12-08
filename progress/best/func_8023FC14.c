@@ -77,8 +77,6 @@ void func_8023FC14(f32 *quat, f32 *out, s32 order) {
         y2 = (yz + xw) * 2.0f;
         x0 = ww + xx - yy - zz;
         x2 = ww - xx - yy + zz;
-        x1 = __builtin_sqrtf(nn - y1 * y1);
-        break;
     case 6:
     case 7:
     case 8:
@@ -86,6 +84,8 @@ void func_8023FC14(f32 *quat, f32 *out, s32 order) {
     case 10:
     case 11:
         out[0] = 0.0f;
+        x1 = __builtin_sqrtf(nn - y1 * y1);
+        break;
         out[1] = 0.0f;
         out[2] = 0.0f;
         return;

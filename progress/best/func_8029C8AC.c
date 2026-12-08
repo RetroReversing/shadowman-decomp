@@ -1,116 +1,121 @@
-extern s32 func_802244AC(void *, s32);
-extern s32 func_802397D0(s32);
-extern s32 func_8023981C(s32);
-extern s32 func_802398C8(s32, void *, s32);
-extern s32 func_80239974(void *, f32 *, void *);
-extern s32 func_8025DAB8(void *, void *);
+typedef struct { f32 x, y, z; } V3C8AC;
+typedef struct { V3C8AC pos; V3C8AC vel; } PartC8AC;
+typedef struct { u8 pad0[0x28]; u8 *verts; u8 pad2C[0xE]; u16 count; } ModelC8AC;
+typedef struct {
+    V3C8AC pos;
+    u8 pad0C[0xC];
+    V3C8AC vel;
+    V3C8AC rot;
+    u8 pad30[0x14];
+    PartC8AC *part;
+    u8 pad48[4];
+    f32 scale;
+    f32 maxTime;
+    f32 time;
+    s32 unk58;
+    u8 pad5C[0x10];
+    s32 index;
+    u8 pad70[2];
+    u8 flags;
+} ObjC8AC;
+typedef struct {
+    u8 pad0[0x18];
+    V3C8AC rot;
+    V3C8AC pos;
+    f32 scale;
+    f32 m[4][3];
+    ModelC8AC *model;
+    s32 unk68;
+    s32 unk6C;
+    u8 alpha;
+    u8 pad71[0xF];
+    s32 tex;
+    u8 pad84[0xC];
+} DrawC8AC;
+typedef struct { u8 pad0[8]; s32 tex; u8 padC[4]; } TexEntC8AC;
+
+extern void func_802244AC(DrawC8AC *, s32);
+extern void func_802397D0(void *);
+extern void func_8023981C(void *);
+extern void func_802398C8(void *, f32 (*)[3], void *);
+extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
+extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
 extern s32 func_80296738(s32);
-extern void *func_802968C0(s32, s32);
+extern ModelC8AC *func_802968C0(s32, s32);
 extern s32 D_8002C1B0;
-extern u8 D_8002C63C[];
-extern s32 D_8005EA2C;
+extern TexEntC8AC D_8002C63C[];
+extern u8 *D_8005EA2C;
 extern f32 D_8007DB78[];
 
-typedef struct { f32 x, y, z; } F32x3;
-void func_8029C8AC(void *arg0) {
-    u8 *__base_D_8002C63C;
-    s32 n_3;
-    char sp10[0x18];
-    f32 sp28[7];
-    s32 sp44[4];
-    
-    void *sp74;
-    
-    u8 sp80;
-    s32 sp90;
-    f32 spA0[3];
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 temp_a1;
-    u8 *var_v1_2;
-    void *temp_s0;
-    void *temp_v0;
-    s32 temp_v0_2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f7;
-    f32 temp_f7_2;
-    f32 *fp;
-  s32 sp80_copy;
+void func_8029C8AC(ObjC8AC *arg0) {
+    DrawC8AC s;
+    f32 sm[4][3];
+    PartC8AC *part;
+    ModelC8AC *model;
+    u32 i;
 
-    fp = (f32 *)arg0;
-    fp[0] = fp[0] + fp[6] * D_8007DB78[5];
-    fp[1] = fp[1] + fp[7] * D_8007DB78[5];
-    fp[2] = fp[2] + fp[8] * D_8007DB78[5];
-    temp_f0 = fp[21] - D_8007DB78[5];
-    temp_s0 = *(void **)((u8 *)arg0 + 0x44);
-    fp[21] = temp_f0;
-    if (temp_f0 <= 0.0f) {
-        fp[21] = 0.0f;
+    arg0->pos.x += arg0->vel.x * D_8007DB78[5];
+    arg0->pos.y += arg0->vel.y * D_8007DB78[5];
+    arg0->pos.z += arg0->vel.z * D_8007DB78[5];
+    arg0->time -= D_8007DB78[5];
+    part = arg0->part;
+    if (arg0->time <= 0.0f) {
+        arg0->time = 0.0f;
     }
-    if (*((u8 *)arg0 + 0x72) & 1) {
-        temp_f7 = *(f32 *)0x215C50;
-        ((f32 *)temp_s0)[3] = ((f32 *)temp_s0)[3] * temp_f7;
-        ((f32 *)temp_s0)[4] = ((f32 *)temp_s0)[4] * temp_f7;
-        ((f32 *)temp_s0)[5] = ((f32 *)temp_s0)[5] * temp_f7;
+    if (arg0->flags & 1) {
+        part->vel.x *= *(f32 *)0x215C50;
+        part->vel.y *= *(f32 *)0x215C50;
+        part->vel.z *= *(f32 *)0x215C50;
     }
-    ((f32 *)temp_s0)[0] = ((f32 *)temp_s0)[0] + ((f32 *)temp_s0)[3] * D_8007DB78[5];
-    ((f32 *)temp_s0)[1] = ((f32 *)temp_s0)[1] + ((f32 *)temp_s0)[4] * D_8007DB78[5];
-    ((f32 *)temp_s0)[2] = ((f32 *)temp_s0)[2] + ((f32 *)temp_s0)[5] * D_8007DB78[5];
-    temp_v0 = func_802968C0(*(s32 *)((u8 *)arg0 + 0x6C), *(s32 *)((u8 *)arg0 + 0x58));
-    if (temp_v0 != NULL) {
-        __base_D_8002C63C = D_8002C63C;
-        temp_v0_2 = func_80296738(*(s32 *)(__base_D_8002C63C + *(s32 *)((u8 *)arg0 + 0x6C) * 0x10 + 8));
-        D_8002C1B0 = temp_v0_2;
-        if (temp_v0_2 != 0) {
-      f32 sp68[3];
-      s32 sp78[2];
-            *(F32x3 *)&sp28[3] = *(F32x3 *)&fp[0];
-            sp74 = temp_v0;
-            sp78[1] = 0;
-            sp28[2] = 0.0f;
-            sp28[1] = 0.0f;
-            sp28[0] = 0.0f;
-            sp78[0] = 0;
-            sp28[6] = fp[19];
-            temp_f0_2 = (fp[21] / fp[20]) * *(f32 *)0x215C54;
-            temp_f7_2 = *(f32 *)0x215C58;
-            if (temp_f7_2 <= temp_f0_2) {
-                sp80 = (u8)((s32)(temp_f0_2 - temp_f7_2) | 0x80000000);
+    part->pos.x += part->vel.x * D_8007DB78[5];
+    part->pos.y += part->vel.y * D_8007DB78[5];
+    part->pos.z += part->vel.z * D_8007DB78[5];
+    model = func_802968C0(arg0->index, arg0->unk58);
+    if (model != NULL) {
+        s.tex = func_80296738(D_8002C63C[arg0->index].tex);
+        if (s.tex != 0) {
+            f32 a;
+            f32 lim;
+            u32 t;
+            u8 *v;
+            s32 *p;
+            u32 n;
+
+            s.pos = arg0->pos;
+            s.model = model;
+            s.rot.x = s.rot.y = s.rot.z = 0.0f;
+            s.unk68 = s.unk6C = 0;
+            s.scale = arg0->scale;
+            a = (arg0->time / arg0->maxTime) * *(f32 *)0x215C54;
+            lim = *(f32 *)0x215C58;
+            if (!(lim <= a)) {
+                t = (s32)a;
             } else {
-                sp80 = (u8)(s32)temp_f0_2;
+                t = (s32)(a - lim) | 0x80000000;
             }
-            func_8025DAB8((u8 *)arg0 + 0x24, sp44);
-            var_a0 = 0;
-            n_3 = 3;
-            do {
-                spA0[var_a0] = 0.0f;
-                var_a0 += 1;
-            } while (var_a0 < n_3);
-            spA0[0] = ((f32 *)temp_s0)[0];
-            spA0[1] = ((f32 *)temp_s0)[1];
-            spA0[2] = ((f32 *)temp_s0)[2];
-            func_80239974(sp44, spA0, sp44);
-            sp68[0] = fp[0];
-            sp68[1] = fp[1];
-            sp68[2] = fp[2];
+            s.alpha = t;
+            func_8025DAB8(&arg0->rot, s.m);
+            p = (s32 *)sm;
+            for (i = 0; i < 12; i++) {
+                *p++ = 0;
+            }
+            sm[0][0] = part->pos.x;
+            sm[1][1] = part->pos.y;
+            sm[2][2] = part->pos.z;
+            func_80239974(s.m, sm, s.m);
+            s.m[3][0] = arg0->pos.x;
+            s.m[3][1] = arg0->pos.y;
+            s.m[3][2] = arg0->pos.z;
             func_802397D0(D_8005EA2C + 0x3C);
-            var_a0_2 = 0;
-            func_802398C8(D_8005EA2C + 0x3C, sp44, D_8005EA2C + 0x3C);
-            temp_a1 = *(u16 *)((u8 *)temp_v0 + 0x3A);
-            if (temp_a1 > var_a0_2) {
-                var_v1_2 = (u8 *)(*(s32 *)((u8 *)temp_v0 + 0x28)) + 4;
-                loop_1: {
-                    temp_v0_2 = sp80;
-                    var_a0_2 += 1;
-                    var_v1_2[3] = temp_v0_2;
-                    var_v1_2[0] = temp_v0_2;
-                    var_v1_2[2] = temp_v0_2;
-                    var_v1_2[1] = temp_v0_2;
-                } do { var_v1_2 += 8; if (var_a0_2 < temp_a1) { goto loop_1; } } while (0);
+            func_802398C8(D_8005EA2C + 0x3C, s.m, D_8005EA2C + 0x3C);
+            n = model->count;
+            v = model->verts;
+            for (i = 0; i < n; i++) {
+                v[4 + 3] = v[4 + 2] = v[4 + 1] = v[4 + 0] = s.alpha;
+                v += 8;
             }
-            
-            func_802244AC(sp10, 1);
+            D_8002C1B0 = s.tex;
+            func_802244AC(&s, 1);
             func_8023981C(D_8005EA2C + 0x3C);
         }
     }

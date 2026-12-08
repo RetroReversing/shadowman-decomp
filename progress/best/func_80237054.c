@@ -26,9 +26,10 @@ extern u32 D_80069720;
 typedef struct { unsigned char pad[4]; int value; } __repair_field_4;
 void func_80237054(void *arg0) {
                             u32 count_next;
-    f32 sp0[3];
-    f32 sp10[3];
-    f32 sp20;
+    f32 sp0[4];
+    f32 sp10[4];
+    f32 sp20[1];
+#define sp20 (sp20[0])
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f0_3;
@@ -102,8 +103,9 @@ loop_6:
                             sp20 = temp_f0_6 / temp_f13_2;
                         }
                         temp = *(f32 *)0x202414;
-                        do { temp_f11_5 = temp - (temp_f13_2 / temp_f5); } while (0);
+                        temp_f11_5 = temp - (temp_f13_2 / temp_f5);
                         temp_f11_6 = temp_f11_5 * temp_f11_5 * sp20;
+                        do { } while (0);
                         if ((u32) D_80069720 < 0xFA0U) {
                             if (M2C_FIELD(temp_a2, u8 *, 3) == 0) {
                                 temp_v1_2 = (D_80069720 * 8) + &D_80061A20;

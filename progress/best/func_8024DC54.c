@@ -51,7 +51,10 @@ void func_8024DC54(MotionEvent *event)
   MotionSetup *setup = event->setup;
   s32 i;
   s32 ticks;
+  s32 ticks_1;
   f32 factor;
+  f32 factor_4;
+  f32 factor_3;
   f32 x;
   f32 angleScale;
   f32 c;
@@ -112,9 +115,9 @@ void func_8024DC54(MotionEvent *event)
       break;
 
     case 2:
-      ticks = D_80052770[1];
+      ticks_1 = D_80052770[1];
       i = 0;
-      if (ticks > 0)
+      if (ticks_1 > 0)
     {
       factor = *((f32 *) 0x203068);
       do
@@ -136,15 +139,15 @@ void func_8024DC54(MotionEvent *event)
         actor->position.z += motion->velocity.z;
         i++;
       }
-      while (i < ((char) ticks));
+      while (i < ((char) ticks_1));
     }
       goto orbit;
 
     case 3:
-      factor = D_80074BC0;
-      actor->position.x += factor * motion->velocity.x;
-      actor->position.y += factor * motion->velocity.y;
-      actor->position.z += factor * motion->velocity.z;
+      factor_3 = D_80074BC0;
+      actor->position.x += factor_3 * motion->velocity.x;
+      actor->position.y += factor_3 * motion->velocity.y;
+      actor->position.z += factor_3 * motion->velocity.z;
       if (actor->trigger == 1)
     {
       motion->phase = 4;
@@ -158,7 +161,7 @@ void func_8024DC54(MotionEvent *event)
       i = 0;
       if (ticks > 0)
     {
-      factor = *((f32 *) 0x20306C);
+      factor_4 = *((f32 *) 0x20306C);
       do
       {
         if (motion->ramp != 0)
@@ -169,7 +172,7 @@ void func_8024DC54(MotionEvent *event)
         {
           motion->phase = 1;
         }
-        x = ((f32) motion->ramp) * factor;
+        x = ((f32) motion->ramp) * factor_4;
         motion->velocity.x = motion->fullVelocity.x * x;
         motion->velocity.y = motion->fullVelocity.y * x;
         motion->velocity.z = motion->fullVelocity.z * x;

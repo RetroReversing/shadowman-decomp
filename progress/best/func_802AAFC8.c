@@ -60,9 +60,10 @@ void func_802AAFC8(TrailObject *object)
     TrailVec direction;
     TrailQuat rotation;
     f32 damping;
+    f32 velocityX;
     f32 lifetime;
 
-    do {
+    loop_0: {
         if (base != NULL) {
             s32 i = 9;
             s32 row = offset;
@@ -71,8 +72,8 @@ void func_802AAFC8(TrailObject *object)
                 s32 dstIndex = i * 3;
                 TrailVec *src;
                 TrailVec *dst;
+                src = (TrailVec *)(base + (((i - 1) + ((i - 1) * 2)) * 4 + row));
                 --i;
-                src = (TrailVec *)(base + (i * 3 * 4 + row));
                 dst = (TrailVec *)(base + (dstIndex * 4 + row));
                 dst[1].x = src[1].x + noise;
                 noise = func_8022EBE8(jitter);
@@ -86,10 +87,10 @@ void func_802AAFC8(TrailObject *object)
             }
         }
         count++;
-        first += 0x78;
+        /*__repair_update_run*/do { first += 0x78;
         offset += 0x78;
-        trail++;
-    } while (trail < 5U);
+        trail++; } while (0);
+    } if (trail < 5U) { goto loop_0; }
 
     if (!(object->flags & 4)) {
         func_802A6808(object);
@@ -110,6 +111,7 @@ void func_802AAFC8(TrailObject *object)
                 func_8023FA1C(&direction, &delta, &rotation);
                 func_8023F818(&rotation, 0.97814f);
                 func_8023F58C(&rotation, &direction, &object->velocity);
+                velocityX = object->velocity.x;
                 damping = *(f32 *)0x216500;
                 goto damp;
             }

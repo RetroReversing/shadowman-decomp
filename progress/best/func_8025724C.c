@@ -196,24 +196,29 @@ set_destination:
                 f32 origin, offset;
                 other = state->partnerInstance->state;
                 switch (D_8002D4B4) {
-                case 1:
-                    other->active = 1;
-                    origin = state->originZ;
-                    offset = stops.x;
-                    state->direction = 0;
-                    goto retarget;
-                case 2:
-                    other->active = 1;
-                    origin = state->originZ;
-                    offset = stops.y;
-                    state->direction = 1;
-retarget:
-                    origin += offset;
-                    state->phase = command;
-                    state->changeRoom = 0;
-                    state->targetZ = origin;
-                    break;
-                }
+    case 1:
+        other->active = 1;
+        origin = state->originZ;
+        offset = stops.x;
+        state->direction = 0;
+        origin += offset;
+        state->phase = command;
+        state->changeRoom = 0;
+        state->targetZ = origin;
+        break;
+
+    case 2:
+        other->active = 1;
+        origin = state->originZ;
+        offset = stops.y;
+        state->direction = 1;
+        origin += offset;
+        state->phase = command;
+        state->changeRoom = 0;
+        state->targetZ = origin;
+        break;
+
+}
                 obj->command = 0;
             }
         }

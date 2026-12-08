@@ -44,8 +44,9 @@ void func_80227B4C(void) {
             *dst = ftou(v, two31);
         } else {
             u8 *dst = p;
+            f32 fi = utof(i, two32);
             f32 e = slope * *(f32 *)0x200EC8;
-            *dst = ((func_8011BA50(utof(i, two32) * scale, e) * mul - sub) * max < max)
+            *dst = ((func_8011BA50(fi * scale, e) * mul - sub) * max < max)
                 ? ftou((func_8011BA50(utof(i, two32) * scale, e) * mul - sub) * max, two31)
                 : 0xFF;
         }

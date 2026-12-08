@@ -53,12 +53,14 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
     done:
         n = p - first;
         if (n != 0) {
+            f32 c4;
             func_8010C7A4(n - 1, heap);
+            c4 = *(f32 *)0x101FE4;
             p = first;
             do {
                 obj = &D_80036944[p->val];
                 vec[0] = obj->x;
-                vec[1] = obj->y + *(f32 *)0x101FE4;
+                vec[1] = obj->y + c4;
                 vec[2] = obj->z;
                 func_80240418(pos, vec, 1.0f, 3);
                 if (D_8006A510[0x1E] == 0) {

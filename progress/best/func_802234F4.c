@@ -761,9 +761,9 @@ Vert *func_802234F4(Cmd *arg0, Vert *arg1, Mesh *arg2, Face *arg3, s32 arg4, u8 
   }
   temp_a0_9 = arg0;
   temp_v0_5 = BYTE_ADD(arg0, 8);
-  arg0 = temp_v0_5;
   temp_a0_9->w0 = 0xD8380002;
   temp_a0_9->w1 = 0x40;
+  arg0 = temp_v0_5;
   arg0 = BYTE_ADD(temp_v0_5, 8);
   temp_v0_5->w0 = 0xDF000000;
  do { temp_v0_5->w1 = 0; if (var_s1 != NULL) { temp_v0_6 = var_t5; vertex_cmd(var_s1, temp_v0_6, sp14); } func_8021E3BC((s32) arg0); return arg1; } while (0);

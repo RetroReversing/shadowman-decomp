@@ -68,7 +68,9 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
   s32 __repair_phase_size;
   u32 i;
   s32 n0;
-  s32 n1;
+  s32 n1_1;
+  s32 n1_2;
+  s32 n1_3;
   s32 n1_b2;
   s32 n2;
   s32 n3;
@@ -108,18 +110,18 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 savedStream;
     func_802364D0(stream);
     n0 = (s16) func_8023648C(stream);
-    n1 = (s16) func_8023648C(stream);
+    n1_1 = (s16) func_8023648C(stream);
     n2 = (s16) func_8023648C(stream);
     n3_arm = (s16) func_8023648C(stream);
     n4 = (s16) func_8023648C(stream);
     n5 = (s16) func_8023648C(stream);
-    if ((D_800619D0 < n1) && (D_8007DB7D == 0))
+    if ((D_800619D0 < n1_1) && (D_8007DB7D == 0))
     {
-      D_800619D0 = n1;
+      D_800619D0 = n1_1;
     }
     o14 = 0x54;
     o18 = o14 + ALIGNED(n0 * 18, 4);
-    o20 = o18 + ALIGNED(n1 * 6, 4);
+    o20 = o18 + ALIGNED(n1_1 * 6, 4);
     o24 = o20 + ALIGNED(n2 * 6, 4);
     o28 = o24 + ALIGNED(n5 * 4, 4);
     o1C = o28 + ALIGNED(n4 * 8, 4);
@@ -162,7 +164,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     (((Field_void *) (((u8 *) buffer) + 0x28))->v) = ((u8 *) buffer) + o28;
     (((Field_void *) (((u8 *) buffer) + 0x1C))->v) = ((u8 *) buffer) + o1C;
     (((Field_s16 *) (((u8 *) buffer) + 0x30))->v) = n0;
-    (((Field_s16 *) (((u8 *) buffer) + 0x32))->v) = n1;
+    (((Field_s16 *) (((u8 *) buffer) + 0x32))->v) = n1_1;
     (((Field_s16 *) (((u8 *) buffer) + 0x36))->v) = n2;
     (((Field_s16 *) (((u8 *) buffer) + 0x38))->v) = n5;
     (((Field_s16 *) (((u8 *) buffer) + 0x3A))->v) = n4;
@@ -215,10 +217,10 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 packed;
     func_802364D0(stream);
     n0 = func_8023648C(stream);
-    n1 = func_8023648C(stream);
+    n1_2 = func_8023648C(stream);
     n2 = func_8023648C(stream);
     n3 = func_8023648C(stream); __repair_n3_u16 = n3;
-    size = ALIGNED(((0x58 + ((u16) n0)) + ((u16) n1)) + ((u16) n2), 16) + __repair_n3_u16;
+    size = ALIGNED(((0x58 + ((u16) n0)) + ((u16) n1_2)) + ((u16) n2), 16) + __repair_n3_u16;
     switch (flags & 7)
     {
       case 0:
@@ -257,11 +259,11 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     {
       (((Field_void *) (((u8 *) model) + 0x40))->v) = cursor; cursor += n0;
     }
-    n1 = (u16) n1;
+    n1_3 = (u16) n1_2;
     n2 = (u16) n2;
-    if (n1 != 0)
+    if (n1_3 != 0)
     {
-      (((Field_void *) (((u8 *) model) + 0x44))->v) = cursor; cursor += n1;
+      (((Field_void *) (((u8 *) model) + 0x44))->v) = cursor; cursor += n1_3;
     }
     if (n2 != 0)
     {
@@ -276,7 +278,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     packed = func_8023646C(stream);
     (((Field_s32 *) (((u8 *) model) + 0x3C))->v) = (((((((Field_s32 *) (((u8 *) model) + 0x3C))->v)) & (~0x80)) | (packed & 0x80)) & (~0x7F)) | (packed & 0x7F);
     func_8023646C(stream);
-    func_80104EC4(start, (n0 + n1) + n2, 1, stream);
+    func_80104EC4(start, (n0 + n1_3) + n2, 1, stream);
     func_80104EC4((((Field_void *) (((u8 *) model) + 0x4C))->v), __repair_n3_u16, 1, stream);
     func_80104DE0(stream);
   }

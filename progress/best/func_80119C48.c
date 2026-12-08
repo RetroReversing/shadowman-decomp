@@ -2,7 +2,7 @@ typedef struct { u32 w0; u32 w1; } Awords19C48;
 typedef union { Awords19C48 words; long long int force; } Acmd19C48;
 typedef struct { u8 pad_0[0x28]; s32 *unk_28; u8 pad_2C[0xC]; s32 unk_38; } S19C48;
 extern u32 D_800286A0;
-#define CUR (*(u32 *)0x800286A0)
+#define CUR D_800286A0
 u32 func_8011B51C(void);
 void func_80118630(u32, s32);
 
@@ -25,7 +25,7 @@ Acmd19C48 *func_80119C48(S19C48 *arg0, s16 *arg1, s32 count, s32 arg3, Acmd19C48
     }
     while (count != 0) {
         n = count;
-        if (arg0->unk_38 == 0) {
+        do { do { do { if (arg0->unk_38 == 0) {
             CUR = func_8011B51C();
             if (CUR == 0) {
                 aClear(p++, dmem, count << 1);
@@ -33,7 +33,7 @@ Acmd19C48 *func_80119C48(S19C48 *arg0, s16 *arg1, s32 count, s32 arg3, Acmd19C48
             }
             func_80118630(CUR, 0x200);
             arg0->unk_38 = 0x100;
-        }
+        } } while (0); } while (0); } while (0);
         if (arg0->unk_38 < n) {
             n = arg0->unk_38;
         }

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80272810();                            /* extern */
+M2C_UNK func_80272810_18ed586ae75370f8();                            /* extern */
 
 void func_802727EC(void) {
-    func_80272810();
+    func_80272810_18ed586ae75370f8();
 }

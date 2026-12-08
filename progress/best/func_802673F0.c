@@ -106,8 +106,7 @@ void func_802673F0(Obj_673F0 *obj)
     func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
     s = weight673F0(row->unk24, decay);
     az = z * decay;
-    dx = dir.x;
-    dx *= s;
+    dx = dir.x * s;
     z = x * decay;
     x = y * decay;
     dy = dir.y;

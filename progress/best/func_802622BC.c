@@ -85,20 +85,22 @@ s32 func_802622BC(EffectInput *input, u32 kind)
         break;
     }
     case 5: {
-        u32 index = input->color % 10;
+        u32 index;
+        index = input->color % 10;
 
         if (index >= D_80074CF0) {
             effect = func_8029F644(&pos, 64.0f, 255, 255, 255, 0);
         } else {
-            EffectColor *color = &D_80074E18[index];
+            EffectColor *color;
+            color = &D_80074E18[index];
 
-            effect = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0);
+            do { effect = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0); } while (0);
         }
         break;
     }
     case 6:
         D_80036974 = pos;
-        return 1;
+        goto __shared_return_1;
     case 7:
         effect = func_802A0548(&pos);
         break;
@@ -111,9 +113,10 @@ s32 func_802622BC(EffectInput *input, u32 kind)
         break;
     }
     case 9: {
-        Vec3 in = D_20DCB8;
+        Vec3 in;
         Vec3 out;
         Matrix matrix;
+        in = D_20DCB8;
 
         func_80239C38(&angles, matrix);
         transform(&out, &in, matrix);
@@ -138,14 +141,15 @@ s32 func_802622BC(EffectInput *input, u32 kind)
     }
     case 11:
         if (func_8026E230(input->unk1C) != 0) {
-            return 1;
+            goto __shared_return_1;
         }
         effect = func_8029DEF4(&pos, 100.0f, input->unk1C);
         break;
     case 13: {
-        Vec3 in = D_20DCB8;
+        Vec3 in;
         Vec3 out;
         Matrix matrix;
+        in = D_20DCB8;
 
         func_80239C38(&angles, matrix);
         transform(&out, &in, matrix);
@@ -154,10 +158,11 @@ s32 func_802622BC(EffectInput *input, u32 kind)
         break;
     }
     default:
-        return 1;
+        goto __shared_return_1;
     }
     if (effect != NULL) {
         effect->id = input->id;
     }
+    __shared_return_1:
     return 1;
 }

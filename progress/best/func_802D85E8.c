@@ -122,14 +122,12 @@ void func_802D85E8(s32 arg0)
   out += 0x34;
   memcpy(out, D_80075B14, 0x28);
   out += 0x28;
-  itemRecord = D_80075F80;
   i = 0;
   do
   {
-    memcpy(out, itemRecord, 9);
+    memcpy(out, ((char *) (D_80075F80) + i * 10), 9);
     out = out + 9;
     i++;
-    itemRecord += 10;
   }
   while (i < 0x800);
   memcpy(out, D_80075F68, 0x11);

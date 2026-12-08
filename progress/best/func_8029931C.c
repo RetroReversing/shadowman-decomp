@@ -99,14 +99,16 @@ void func_8029931C(void *arg0, void *arg1)
   u32 i;
   u32 i_b;
   u32 vertexCount;
-  u32 previousAlpha;
+  
 
   f32 spread;
   f32 spreadStep;
   f32 fade;
   f32 fadeStep;
   f32 randomRange;
-  f32 accel;
+  f32 accel_0;
+  f32 accel_1_1;
+  f32 accel_1_2;
   f32 jitter;
   switch (parent->state)
   {
@@ -133,10 +135,10 @@ void func_8029931C(void *arg0, void *arg1)
         p->position.x += parent->position.x;
         p->position.y += parent->position.y;
         p->position.z += parent->position.z;
-        accel = *((f32 *) 0x215A18);
-        p->velocity.x = (p->position.x - parent->position.x) * accel;
-        p->velocity.y = (p->position.y - parent->position.y) * accel;
-        p->velocity.z = (p->position.z - parent->position.z) * accel;
+        accel_0 = *((f32 *) 0x215A18);
+        p->velocity.x = (p->position.x - parent->position.x) * accel_0;
+        p->velocity.y = (p->position.y - parent->position.y) * accel_0;
+        p->velocity.z = (p->position.z - parent->position.z) * accel_0;
         p->trail = (trail = func_80103878(sizeof(ParticleTrail), 2, 0));
         if (trail != NULL)
       {
@@ -149,12 +151,12 @@ void func_8029931C(void *arg0, void *arg1)
       case 1:
         randomRange = *((f32 *) 0x215A1C);
         jitter = func_8022EBE8(randomRange);
-        accel = *((f32 *) 0x215A20);
-        p->velocity.x += ((D_80075568.position.x + jitter) - p->position.x) * (D_8007DB78.dt * accel);
+        accel_1_1 = *((f32 *) 0x215A20);
+        p->velocity.x += ((D_80075568.position.x + jitter) - p->position.x) * (D_8007DB78.dt * accel_1_1);
         jitter = func_8022EBE8(randomRange);
-        p->velocity.y += (((D_80075568.position.y + (*((f32 *) 0x215A24))) + jitter) - p->position.y) * (D_8007DB78.dt * accel);
+        p->velocity.y += (((D_80075568.position.y + (*((f32 *) 0x215A24))) + jitter) - p->position.y) * (D_8007DB78.dt * accel_1_1);
         jitter = func_8022EBE8(randomRange);
-        p->velocity.z += ((D_80075568.position.z + jitter) - p->position.z) * (D_8007DB78.dt * accel);
+        p->velocity.z += ((D_80075568.position.z + jitter) - p->position.z) * (D_8007DB78.dt * accel_1_1);
         p->position.x += p->velocity.x * D_8007DB78.dt;
         p->position.y += p->velocity.y * D_8007DB78.dt;
         p->position.z += p->velocity.z * D_8007DB78.dt;
@@ -163,10 +165,10 @@ void func_8029931C(void *arg0, void *arg1)
       {
         p->remaining = 0.0f;
       }
-        accel = *((f32 *) 0x215A28);
-        p->velocity.x *= accel / D_8007DB78.dt;
-        p->velocity.y *= accel / D_8007DB78.dt;
-        p->velocity.z *= accel / D_8007DB78.dt;
+        accel_1_2 = *((f32 *) 0x215A28);
+        p->velocity.x *= accel_1_2 / D_8007DB78.dt;
+        p->velocity.y *= accel_1_2 / D_8007DB78.dt;
+        p->velocity.z *= accel_1_2 / D_8007DB78.dt;
         if (trail != NULL)
       {
         if ((trail->index--) == 0)
@@ -243,10 +245,10 @@ void func_8029931C(void *arg0, void *arg1)
       lower.x = (upper.x = point->points[0].x - p->position.x);
       lower.y = (upper.y = point->points[0].y - p->position.y);
       lower.z = (upper.z = point->points[0].z - p->position.z);
+      lower.x -= spread;
       upper.x += spread;
       upper.y += spread;
       upper.z += spread;
-      lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
       D_8002C1B0 = func_80296738(0x18);
@@ -254,7 +256,7 @@ void func_8029931C(void *arg0, void *arg1)
       {
         vertexCount = 0;
         v = vertices;
-        for (i_b = 0; i_b < (trail->count - 1); i_b++, v += 4)
+        for (i_b = 0; i_b < (trail->count - 1); v += 4, i_b++)
         {
           v[0].x = (s16) upper.x;
           v[0].y = (s16) upper.y;
@@ -277,10 +279,10 @@ void func_8029931C(void *arg0, void *arg1)
           upper.x = (lower.x = point->points[0].x - p->position.x);
           upper.y = (lower.y = point->points[0].y - p->position.y);
           upper.z = (lower.z = point->points[0].z - p->position.z);
+          lower.x -= spread;
           upper.x += spread;
           upper.y += spread;
           upper.z += spread;
-          lower.x -= spread;
           lower.y -= spread;
           lower.z -= spread;
           v[2].x = (s16) lower.x;
@@ -294,11 +296,11 @@ void func_8029931C(void *arg0, void *arg1)
 
         fadeStep = (f32) (alpha / trail->count);
         fade = (f32) alpha;
-        previousAlpha = 0;
+        index = 0;
         v = vertices;
-        for (i = 0; i < vertexCount; i += 4, v += 4)
+        for (i = 0; i < vertexCount; v += 4, i += 4)
         {
-          u32 rgba = (previousAlpha & 0xFF) + 0xE3969300u;
+          u32 rgba = (index & 0xFF) + 0xE3969300u;
           v[0].flag = 0;
           v[0].s = 0;
           v[0].t = 0;
@@ -315,7 +317,7 @@ void func_8029931C(void *arg0, void *arg1)
           v[3].s = 0;
           v[3].t = D_8002C1B0->height << 6;
           v[3].rgba = rgba;
-          previousAlpha = (u32) fade;
+          index = (u32) fade;
           fade -= fadeStep;
         }
 

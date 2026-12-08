@@ -73,8 +73,8 @@ void func_8024D44C(MotionEvent *event)
 
             i = 0;
             if (D_00203008[0].id != -1) {
-                id = event->id;
                 table = D_00203008;
+                id = event->id;
                 sound = table;
                 entryId = sound->id;
             scan_sound:

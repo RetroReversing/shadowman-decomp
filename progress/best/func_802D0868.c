@@ -23,8 +23,8 @@ s32 func_802D0868(void) {
             D_8007BEF0[i].b->unk10 = 0;
             D_8007BEF0[i].b->unk1C = 0;
             D_800458D4 = v;
-            D_8007BEF0[i].a->unk3E = 0;
             D_8007BEF0[i].unk1C = -1;
+            D_8007BEF0[i].a->unk3E = 0;
             D_800458D0 = D_800458D4;
             return D_800458D4;
         }

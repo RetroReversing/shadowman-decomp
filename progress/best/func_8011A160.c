@@ -7,6 +7,11 @@ inline static s16 inline_fn(s16 arg0, int arg1)
   return arg0 << arg1;
 }
 
+inline static int inline_fn2(u16 *arg0, s32 arg1, u16 arg2, u16 *arg3, u16 arg4)
+{
+  return (*arg0) | ((arg1 >> (0x10 - arg2)) & arg3[arg4]);
+}
+
 s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
 {
   u16 *__base_D_800506A0;
@@ -73,16 +78,24 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
       temp2 = (u16) (*__base_D_80028828);
       if (temp2 < temp_t5)
       {
-        temp_a3 = (((s32) inline_fn(var_t1, 0x10)) >> 0xF) + arg0;
-        temp_t0 = arg1 - (*__base_D_80028828);
-        do { temp_a0 = temp_t0;
-        *temp_a3 = ((*__base_D_800506A0) & __base_D_800286C0[(*__base_D_80028828) & 0xFFFF]) << temp_a0;
-        temp_v0_3 = *((u16 **) (((char *) arg4) + 0x14));
-        temp_v1_2 = *temp_v0_3;
-        *((u16 **) (((char *) arg4) + 0x14)) = (u16 *) (((s8 *) temp_v0_3) + 2);
-        *__base_D_800506A0 = temp_v1_2;
-        temp_a0_2 = (*temp_a3) | ((((s32) (temp_v1_2 & 0xFFFF)) >> (0x10 - temp_a0)) & __base_D_800286C0[temp_a0]);
-        *temp_a3 = temp_a0_2; } while (0);
+        do
+        {
+          temp_a3 = (((s32) inline_fn(var_t1, 0x10)) >> 0xF) + arg0;
+          temp_t0 = arg1 - (*__base_D_80028828);
+        }
+        while (0);
+        do
+        {
+          temp_a0 = temp_t0;
+          *temp_a3 = ((*__base_D_800506A0) & __base_D_800286C0[(*__base_D_80028828) & 0xFFFF]) << temp_a0;
+          temp_v0_3 = *((u16 **) (((char *) arg4) + 0x14));
+          temp_v1_2 = *temp_v0_3;
+          *((u16 **) (((char *) arg4) + 0x14)) = (u16 *) (((s8 *) temp_v0_3) - -2);
+          *__base_D_800506A0 = temp_v1_2;
+          temp_a0_2 = inline_fn2(temp_a3, (s32) (temp_v1_2 & 0xFFFF), temp_a0, __base_D_800286C0, temp_a0);
+          *temp_a3 = temp_a0_2;
+        }
+        while (0);
         if (temp_t7 != 0)
         {
           if (!(((s16) temp_a0_2) & (*temp_t6)))
@@ -99,6 +112,7 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
           block_10:
           ;
 
+          ;
         }
         *__base_D_80028828 = 0x10 - temp_t0;
       }
@@ -128,6 +142,6 @@ s32 func_8011A160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4)
     }
     while (temp_v0_2 < (arg2 & 0xFFFF));
   }
-  return (1);
+  return 1;
 }
 

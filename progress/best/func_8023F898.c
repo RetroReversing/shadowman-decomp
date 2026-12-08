@@ -8,8 +8,8 @@ void func_8023F898(f32 *v, f32 *q) {
     f32 z;
     f32 zz;
     f32 len2;
-    x = v[0];
-    xx = x * x;
+    do { x = v[0]; } while (0);
+    do { xx = x * x; } while (0);
     y = v[1];
     yy = y * y;
     z = v[2];

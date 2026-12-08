@@ -32,9 +32,9 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     temp_f0_2 = temp_f5 * temp_f8_2;
     temp_f2 = temp_f4 * temp_f8_2;
     sp14[0] = 0.0f;
+    sp20[2] = temp_f2;
     sp20[1] = 0;
     sp20[0] = temp_f0_2;
-    sp20[2] = temp_f2;
     temp_f8_2 = (*(f32 *)((u8 *)arg0 + 4) * temp_f0_2) + (*(f32 *)((u8 *)arg0 + 0xC) * temp_f2);
     temp_f4_2 = *(f32 *)0x101FB8;
     temp_f3 = *(f32 *)0x101FBC;

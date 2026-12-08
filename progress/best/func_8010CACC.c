@@ -30,11 +30,11 @@ extern Obj *D_8006A4FC;
 extern Ent *D_8007AFF8;
 extern Row D_212078[];
 extern s32 D_80052774;
-void func_8023988C(void *);
+void func_8023988C(s32 arg0, Act *arg1, void *);
 void func_80234CDC();
 void func_80234CE8(V3 *, s32);
 void func_8023641C(V3 *, s32);
-void func_8023567C(Trace *, s32);
+void func_8023567C(Trace *,f32);
 
 typedef union {
     s32 i;
@@ -52,17 +52,17 @@ s32 func_8010CACC(s32 arg0, Act *arg1, V3 *arg2) {
     U32F32 dist;
 
     old = D_8006A4FC->pos;
-    func_8023988C(mtx);
+    func_8023988C(arg0, arg1, mtx);
     step.x = arg2->x * *(f32 *)0x101FE8;
     step.y = arg2->y * *(f32 *)0x101FE8;
-    step.z = arg2->z * *(f32 *)0x101FE8;
+    step.z = *(f32 *)0x101FE8 * arg2->z;
     end.x = D_8006A4FC->pos.x + step.x;
     end.y = D_8006A4FC->pos.y + step.y;
     end.z = D_8006A4FC->pos.z + step.z;
+    tr.radius = D_212078[D_8007AFF8->type].radius;
     tr.start.x = old.x;
     tr.start.y = old.y;
     tr.start.z = old.z;
-    tr.radius = D_212078[D_8007AFF8->type].radius;
     tr.dir.x = arg2->x;
     tr.dir.y = arg2->y;
     tr.dir.z = arg2->z;
@@ -77,14 +77,14 @@ s32 func_8010CACC(s32 arg0, Act *arg1, V3 *arg2) {
     pm.unk4 = 0;
     pm.unk8 = *(f32 *)0x101FEC;
     pm.unkC = 0;
-    pm.unk10 = D_212078[D_8007AFF8->type].radius;
     pm.unk14 = 4;
+    pm.unk10 = D_212078[D_8007AFF8->type].radius;
     tr.params = &pm;
     dist.f = len + *(f64 *)0x101FF0;
     func_80234CDC(tr.list);
     func_80234CE8(&end, dist.i);
     func_8023641C(&end, dist.i);
-    func_8023567C(&tr, 0x3F800000);
+    func_8023567C(&tr,1.0f);
     if (tr.hit == 0) {
         D_8006A4FC->pos.x += arg2->x;
         D_8006A4FC->pos.y += arg2->y;

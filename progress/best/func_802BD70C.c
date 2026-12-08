@@ -65,9 +65,10 @@ extern s32 D_8007BE5C;
 extern void *D_8007BE60;
 extern f32 D_8007BE68[];
 
+struct __rows_sp138_2 { struct { u16 m0; } e[1]; };
 void func_802BD70C(s32 arg0, s32 arg1) {
     s32 sp18[46];
-    char spD0[0x20];
+    u16 flagsOut[15];
     f32 spF0[3];
     f32 sp100[3];
     f32 sp110[3];
@@ -90,7 +91,6 @@ void func_802BD70C(s32 arg0, s32 arg1) {
     f32 temp_ft1_2;
     f32 temp_ft1f;
     f32 temp_fv0;
-    f32 temp_fv0_2;
     f32 temp_fv0f;
     f32 temp_fv0f_2;
     f32 temp_fv1;
@@ -130,21 +130,21 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             (*(f32 *)((s8 *)temp_s0 + 0)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 0)) + (*(f32 *)((s8 *)temp_s6 + 0x24)));
             (*(f32 *)((s8 *)temp_s0 + 4)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 4)) + (*(f32 *)((s8 *)temp_s6 + 0x28)));
             (*(f32 *)((s8 *)temp_s0 + 8)) = (f32) ((*(f32 *)((s8 *)temp_s0 + 8)) + (*(f32 *)((s8 *)temp_s6 + 0x2C)));
-            *(u16 *)(spD0 + var_s5 * 2) = (*(u16 *)((s8 *)(((0) + var_s5 * 88) + (char *)D_800453D8.entries) + 0x14));
+            flagsOut[var_s5] = (*(u16 *)((s8 *)(((0) + var_s5 * 88) + (char *)D_800453D8.entries) + 0x14));
         } else {
-            *(u16 *)(spD0 + var_s5 * 2) = 0;
+            flagsOut[var_s5] = 0;
         }
     }
     objectIndex = 0;
     if (D_8006196C > 0) {
-        sp138 = spD0;
+        sp138 = flagsOut;
         var_s2_2 = D_8005EA80;
         do {
             var_s5 = 0;
             var_t0 = D_8007BE68;
             temp_s1 = var_s2_2->object;
 for (; var_s5 < 15; var_s5++) {
-            temp_v1 = *(u16 *)(sp138 + var_s5 * 2);
+            temp_v1 = (((struct __rows_sp138_2 *)sp138)->e[var_s5].m0);
             if (temp_v1 != 0) {
                 { { temp_v0_2 = (*(s32 **)((s8 *)temp_s1 + 0x88)); } }
                 if (temp_v0_2 == NULL) {
@@ -171,13 +171,13 @@ for (; var_s5 < 15; var_s5++) {
                         var_t0 = sp140;
 block_17:
                         temp_s0_2 = (*(s32 *)((s8 *)D_80061A10 + 0x1C)) + ((*(u16 *)((s8 *)var_s2_2->surface + 8)) * 0x10);
-                        if (!(*(u16 *)(sp138 + var_s5 * 2) & 1)) {
+                        if (!((((struct __rows_sp138_2 *)sp138)->e[var_s5].m0) & 1)) {
                             if ((*(s32 **)((s8 *)temp_s1 + 0x88)) != NULL) {
                                 D_8005EA50 = -(*(f32 *)((s8 *)temp_s0_2 + 4)) * (*(f32 *)((s8 *)temp_s1 + 0x44));
                             } else {
                                 D_8005EA50 = -(*(f32 *)((s8 *)temp_s0_2 + 4));
                             }
-                            if (*(u16 *)(sp138 + var_s5 * 2) & 4) {
+                            if ((((struct __rows_sp138_2 *)sp138)->e[var_s5].m0) & 4) {
                                 if (!(*(f32 *)0x218150 < D_8005EA50)) {
                                     goto block_23;
                                 }
@@ -187,7 +187,7 @@ block_17:
                         } else {
 block_23:
 block_24:
-                            if ((!(D_80075518.surfaces[D_80075518.index].flags & 0x40) || (var_s5 == 0) || (var_s5 == 5)) && (!(*(u16 *)(sp138 + var_s5 * 2) & 0x10) || ((*(u8 *)((s8 *)var_s2_2->surface + 1)) & 0x22))) {
+                            if ((!(D_80075518.surfaces[D_80075518.index].flags & 0x40) || (var_s5 == 0) || (var_s5 == 5)) && (!((((struct __rows_sp138_2 *)sp138)->e[var_s5].m0) & 0x10) || ((*(u8 *)((s8 *)var_s2_2->surface + 1)) & 0x22))) {
                                 temp_fv1f = (*(f32 *)((s8 *)temp_s0_2 + 0));
                                 temp_fs0 = fabsf((spF0[0] * temp_fv1f) + (spF0[1] * (*(f32 *)((s8 *)temp_s0_2 + 4))) + (spF0[2] * (*(f32 *)((s8 *)temp_s0_2 + 8))) + (*(f32 *)((s8 *)temp_s0_2 + 0xC)));
                                 if ((temp_fs0 + *(f32 *)0x218154) < (D_80044EB0 + var_s5)->radius) {
@@ -208,11 +208,11 @@ block_24:
                                                 temp_fs0 = ((D_80044EB0 + var_s5)->radius - temp_fs0) * *(f32 *)0x218158;
                                                 temp_fv0f_2 = -(*(f32 *)((s8 *)temp_s0_2 + 0)) * temp_fs0;
                                                 sp110[0] = temp_fv0f_2;
-                                                temp_fv0_2 = -(*(f32 *)((s8 *)temp_s0_2 + 4)) * temp_fs0;
-                                                sp110[1] = temp_fv0_2;
+                                                temp_fv0 = -(*(f32 *)((s8 *)temp_s0_2 + 4)) * temp_fs0;
+                                                sp110[1] = temp_fv0;
                                                 temp_fs0 = -(*(f32 *)((s8 *)temp_s0_2 + 8)) * temp_fs0;
                                                 (*(f32 *)((s8 *)var_t0 + (-0x4198))) = (f32) ((*(f32 *)((s8 *)var_t0 + (-0x4198))) + (2.0f * temp_fv0f_2));
-                                                (*(f32 *)((s8 *)var_t0 + 4)) = (f32) ((*(f32 *)((s8 *)var_t0 + 4)) + (2.0f * temp_fv0_2));
+                                                (*(f32 *)((s8 *)var_t0 + 4)) = (f32) ((*(f32 *)((s8 *)var_t0 + 4)) + (2.0f * temp_fv0));
                                                 sp110[2] = temp_fs0;
                                                 (*(f32 *)((s8 *)var_t0 + 8)) = (f32) ((*(f32 *)((s8 *)var_t0 + 8)) + (2.0f * temp_fs0));
                                             } else {
@@ -258,4 +258,3 @@ block_24:
         } while (temp_t1 < D_8006196C);
     }
 }
-

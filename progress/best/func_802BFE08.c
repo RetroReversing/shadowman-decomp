@@ -107,6 +107,7 @@ extern u8 D_8007DC05;
 
 typedef struct { u8 pad_0[0xC]; SceneVec pos; u8 pad_18[0xC]; SceneVec angle; u8 pad_30[0x34]; M2C_UNK * f64; u8 pad_68[0x4]; s16 * f6C; u8 pad_70[0x1]; s8 f71; u8 pad_72[0x6]; u16 f78; u8 pad_7A[0x4]; u16 f7E; s32 f80; } PtrRec_hoist_D_80075568;
 void func_802BFE08(void) {
+    char frame_pad[8];
     M2C_UNK *hoist_D_80075568;
     M2C_UNK *var_a1;
     M2C_UNK *var_v1;
@@ -132,11 +133,11 @@ void func_802BFE08(void) {
     } else {
         D_8004563C = 0;
     }
-    hoist_D_80075568 = &D_80075568;
     D_80045930.state1 = &D_80075568;
     D_80045930.map1 = &D_80075518;
     D_80045930.state2 = &D_80075568;
     D_80045930.map2 = &D_80075518;
+    hoist_D_80075568 = &D_80075568;
     func_8023DCBC(&D_800374B4);
     D_800752D0 = 0;
     ((PtrRec_hoist_D_80075568 *) hoist_D_80075568)->f6C = &D_80075518;
@@ -151,10 +152,12 @@ void func_802BFE08(void) {
     func_8023DF7C(hoist_D_80075568, &D_80075518, 1, 0xA, 0, 2);
     D_800755F8 = 0;
     if (D_209890[D_80074BB0].mode.kind == 0) {
+do {
         D_8007BDF8 = 0;
         var_s2 = D_80045640[D_8004563C].index;
         D_80030E54 = 0;
-    } else {
+} while (0);
+} else {
         D_8007BDF8 = 1;
         func_802BF8EC(D_209890);
         var_s2 = D_80045640[D_8004563C].index;

@@ -90,8 +90,8 @@ void func_802D8C10(void *arg0, u8 *buffer)
   buffer += 12;
   memcpy(D_80074C48, buffer, 3);
   buffer += 3;
-  slotRecord = D_80030610;
   j = 0;
+  slotRecord = D_80030610;
   do
   {
     slotRecord[1] = *buffer;

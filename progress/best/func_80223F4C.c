@@ -30,7 +30,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
   u8 *verts;
   s32 h;
   s32 data;
-  s32 mtx;
+  
   LGfx *dl_1;
   LGfx *dl_2;
   LGfx *dl_3;
@@ -65,12 +65,12 @@ void func_80223F4C(LObj *obj, u8 arg1)
     if (func_802228F0(D_8005EA2C + 0x3C, mf) == 0) {
       return;
     }
-    mtx = func_8021D4C0();
-    if (mtx == 0) {
+    h = func_8021D4C0();
+    if (h == 0) {
       func_8021E3BC(data);
       return;
     }
-    func_8011365C(mf, mtx);
+    func_8011365C(mf, h);
     if (rec->m40) {
       dl_1 = func_8021E344(rec->m40);
       if (dl_1 == 0) {
@@ -84,7 +84,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
         g->w1 = (u32)dl_1;
       }
       m->w0 = 0xDA380000;
-      m->w1 = mtx;
+      m->w1 = h;
       data = func_802234F4(dl_1 + 1, data, rec, verts, rec->m46, 0, 1);
       verts += rec->m46 * 0x12;
     }
@@ -101,7 +101,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
         g->w1 = (u32)dl_2;
       }
       m->w0 = 0xDA380000;
-      m->w1 = mtx;
+      m->w1 = h;
       data = func_802234F4(dl_2 + 1, data, rec, verts, rec->m48, 1, 1);
       verts += rec->m48 * 0x12;
     }
@@ -111,6 +111,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
         return;
       }
       m = dl_3;
+      dl_3 = m;
       func_80225A50(0x3F);
       {
         LGfx *g = D_800569A4++;
@@ -118,7 +119,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
         g->w1 = (u32)dl_3;
       }
       m->w0 = 0xDA380000;
-      m->w1 = mtx;
+      m->w1 = h;
       func_802234F4(dl_3 + 1, data, rec, verts, rec->m4A, 2, 1);
     }
   }

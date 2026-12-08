@@ -1,63 +1,95 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 unk_00;
+    u8 flags;
+    u8 pad_02[6];
+    u16 plane;
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 unk_10;
+} S_Tri_2416BC;
 
-s32 func_80241070(s32, M2C_UNK *, f32);             /* extern */
-extern void *D_80061A10;
-extern M2C_UNK D_8006A510;
+typedef struct {
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 w;
+} S_Plane_2416BC;
+
+typedef struct {
+    u8 pad_00[0x14];
+    S_Tri_2416BC *triangles;
+    u8 pad_18[4];
+    S_Plane_2416BC *planes;
+} S_World_2416BC;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 pad_0C[0xC];
+    f32 radius;
+    u8 pad_1C[0x5C];
+    s32 hit;
+    f32 dist;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    void *world;
+    S_Tri_2416BC *tri;
+    f32 plane_y;
+} S_Hit_2416BC;
+
+extern S_World_2416BC *D_80061A10;
+extern S_Hit_2416BC D_8006A510;
 extern s32 D_8006A5B4;
 
-void func_802416BC(s32 arg0, s32 arg1) {
-    f32 temp_f0[4];
-    volatile f64 force_frame;
-    s32 var_s2;
-    s32 var_s3;
-    void *temp_v1;
-    void *var_s0;
+s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2);
 
-    var_s3 = arg1 - 1;
-    var_s2 = M2C_FIELD(D_80061A10, s32 *, 0x14) + (arg0 * 0x12);
+void func_802416BC(s32 arg0, s32 arg1) {
+    S_Tri_2416BC *tri;
+    f32 d[2];
+    s32 i;
+    s32 f;
+    S_Plane_2416BC *plane;
+    s32 pi;
+    f32 y;
+    f32 zero;
+
+    i = arg1 - 1;
+    tri = &D_80061A10->triangles[arg0];
     if (arg1 != 0) {
-        var_s0 = var_s2 + 8;
-for (;;)
-{
-        if ((!(M2C_FIELD(var_s0, u8 *, -7) & 1) || (D_8006A5B4 & 4)) && (func_80241070(var_s2, &D_8006A510, M2C_FIELD(&D_8006A510, f32 *, 0x18)) != 0)) {
-            do { temp_v1 = M2C_FIELD(D_80061A10, s32 *, 0x1C) + (M2C_FIELD(var_s0, u16 *, 0) * 0x10); } while (0);
-            temp_f0[0] = (M2C_FIELD(&D_8006A510, f32 *, 0) * M2C_FIELD(temp_v1, f32 *, 0)) + (M2C_FIELD(&D_8006A510, f32 *, 4) * M2C_FIELD(temp_v1, f32 *, 4)) + (M2C_FIELD(&D_8006A510, f32 *, 8) * M2C_FIELD(temp_v1, f32 *, 8)) + M2C_FIELD(temp_v1, f32 *, 0xC);
-            if ((temp_f0[0] < 0.0f) && (-temp_f0[0] < M2C_FIELD(&D_8006A510, f32 *, 0x18))) {
-                M2C_FIELD(&D_8006A510, s32 *, 0x78) = 1;
-                M2C_FIELD(&D_8006A510, f32 *, 0x80) = (f32) M2C_FIELD(&D_8006A510, f32 *, 0);
-                M2C_FIELD(&D_8006A510, f32 *, 0x84) = (f32) M2C_FIELD(&D_8006A510, f32 *, 4);
-                M2C_FIELD(&D_8006A510, f32 *, 0x88) = (f32) M2C_FIELD(&D_8006A510, f32 *, 8);
-                M2C_FIELD(&D_8006A510, f32 *, 0x7C) = 0.0f;
-                M2C_FIELD(&D_8006A510, s32 *, 0x90) = var_s2;
-                M2C_FIELD(&D_8006A510, M2C_UNK **, 0x8C) = (void *) D_80061A10;
-                do { do { M2C_FIELD(&D_8006A510, f32 *, 0x94) = (f32) M2C_FIELD(((M2C_FIELD(var_s0, u16 *, 0) * 0x10) + M2C_FIELD(D_80061A10, s32 *, 0x1C)), f32 *, 4); } while (0); } while (0);
-                return;
+        zero = 0.0f;
+        do {
+        do { f = tri->flags & 1; } while (0);
+        if (!f || (D_8006A5B4 & 4)) {
+            if (func_80241070((u8 *)tri, &D_8006A510.x, D_8006A510.radius) != 0) {
+                do { pi = tri->plane;
+                     plane = D_80061A10->planes;
+                     plane += pi;
+                     d[0] = D_8006A510.x * plane->nx
+                          + D_8006A510.y * plane->ny
+                          + D_8006A510.z * plane->nz
+                          + plane->w; } while (0);
+                if (d[0] < zero) {
+                    d[0] = -d[0];
+                    if (d[0] < D_8006A510.radius) {
+                        do { y = D_80061A10->planes[tri->plane].ny; } while (0);
+                        D_8006A510.hit = 1;
+                        D_8006A510.nx = D_8006A510.x;
+                        D_8006A510.ny = D_8006A510.y;
+                        D_8006A510.nz = D_8006A510.z;
+                        D_8006A510.dist = zero;
+                        D_8006A510.tri = tri;
+                        D_8006A510.world = D_80061A10;
+                        D_8006A510.plane_y = y;
+                        return;
+                    }
+                }
             }
         }
-        do { do { var_s0 += 0x12; } while (0); } while (0);
-        var_s3 -= 1;
-        var_s2 += 0x12;
-        if (var_s3 == -1) {
-
-        } else {
-            continue;
-        }
-break;
-}
+        do { tri++; } while (0);
+        i--;
+        } while (i != -1);
     }
 }

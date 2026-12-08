@@ -43,6 +43,7 @@ typedef struct {
 
 void func_80264698(s32 arg0) {
 Frame64698 frame;
+u8 *temp;
 #define sp18 frame.input.x
 #define sp1C frame.input.y
 #define sp20 frame.input.z
@@ -63,7 +64,8 @@ Frame64698 frame;
 #define sp130 frame.parameters.z
 M2C_UNK *v0; f32 fs0; s32 s0,v1,a1,a2; M2C_UNK *a0; void *a3; f32 ft0,ft1; u32 i;
 void *p;
-p = (u8 *)&D_80030E5C + arg0 * sizeof(Vec64698);
+temp = (u8 *)&D_80030E5C;
+p = temp + arg0 * sizeof(Vec64698);
 sp18 = ((Vec64698 *)p)->x;
 sp1C = ((Vec64698 *)p)->y;
 sp20 = ((Vec64698 *)p)->z;
@@ -108,13 +110,13 @@ switch (arg0) {
 if(!(M2C_FIELD(((M2C_FIELD(&D_80075518,s16*,4)*0x38)+M2C_FIELD(&D_80075518,s32*,0x30)),u16*,4)&0x20)){D_8006A5B4=3;a0=D_800458F0?&D_80075568:&D_8007558C;func_802401D0(a0,&sp28,1.0f);if(M2C_FIELD(&D_8006A510,s32*,0x78)){frame.position=M2C_FIELD(&D_8006A510,Vec64698*,0x80);}}
 s0=func_802A5EC4(&sp28,&sp38,&D_2177EC,0,0,0);func_8026B618(arg0,1);func_8026B718(arg0,0);
 if(s0){func_8011BA20(&sp118,0,12);switch (arg0) {
-    case 0:
-        frame.point=*(Vec64698*)0x20DE38;
-        break;
     case 1:
         sp7C=0;
         sp78=*(f32*)0x20DE44;
         sp80=*(f32*)0x20DE48;
+        break;
+    case 0:
+        frame.point=*(Vec64698*)0x20DE38;
         break;
 }
 if(arg0==0){func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BC8<<6)+M2C_FIELD(&D_80075518,s32*,0x40)+i*4);}

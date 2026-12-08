@@ -52,7 +52,7 @@ void func_8022F430(void) {
                 break;
             }
         }
-        do { if (!found) {
+        do { do { do { if (!found) {
             for (i = 0; i < 0x76C; i++) {
                 if (D_80059870[i].owner == NULL && D_80059870[i].id == 0) {
                     D_80059870[i].owner = D_8004AE48;
@@ -61,7 +61,7 @@ void func_8022F430(void) {
                     break;
                 }
             }
-        } } while (0);
+        } } while (0); } while (0); } while (0);
         } while (*p != -1);
     }
 }

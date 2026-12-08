@@ -31,12 +31,14 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
     } else {
         if (type == 1) {
             func_802BA1E4(msg->sub->unk6C, msg->sub, obj);
-            goto check;
-        }
-        if (type == 0) {
-check:
             if (D_8007BD5C != 1) {
-                obj->unk2C = obj->unk30 = 0.0f;
+                obj->unk30 = obj->unk2C = 0.0f;
+            }
+        } else {
+            if (type == 0) {
+                if (D_8007BD5C != 1) {
+                    obj->unk30 = obj->unk2C = 0.0f;
+                }
             }
         }
     }

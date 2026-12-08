@@ -1,68 +1,96 @@
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
-extern void *D_8005EA2C;
-inline static float inline_fn(f32 arg0, f32 *arg1)
+typedef struct 
 {
-  return arg0 * (*arg1);
+  f32 x;
+  f32 y;
+  f32 z;
+} Vec3f;
+typedef struct 
+{
+  s16 x;
+  s16 y;
+  s16 z;
+} Vec3s;
+typedef struct 
+{
+  f32 m[3][3];
+  f32 t[3];
+} Mtx34;
+typedef struct 
+{
+  u8 pad0[0xC];
+  Vec3s pos;
+  u16 radius;
+} ObjInfo;
+typedef struct 
+{
+  u8 pad0[0x34];
+  Mtx34 mtx;
+  ObjInfo *info;
+} Obj;
+typedef struct 
+{
+  Vec3f pos;
+  u8 pad0C[0x30];
+  f32 rot[9];
+  u8 pad60[0x6C];
+  f32 fcc;
+  f32 fd0;
+} Camera;
+void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
+extern Camera *D_8005EA2C;
+inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in)
+{
+  f32 x = in->x;
+  f32 y = in->y;
+  f32 z = in->z;
+  f32 rx = (((x * m->m[0][0]) + (y * m->m[0][1])) + (z * m->m[0][2])) + m->t[0];
+  out->y = (((x * m->m[1][0]) + (y * m->m[1][1])) + (z * m->m[1][2])) + m->t[1];
+  out->z = (((x * m->m[2][0]) + (y * m->m[2][1])) + (z * m->m[2][2])) + m->t[2];
+  out->x = rx;
 }
-inline static int inline_fn2(f32 *arg0, f32 arg1, f32 arg2)
+
+inline static Vec3s *inline_fn(Vec3s *arg0)
 {
-  return arg0[2] < (arg1 + arg2);
+  return arg0;
 }
-s32 func_80231A5C(void *arg0)
+
+s32 func_80231A5C(Obj *obj)
 {
-  f32 sp18[4];
-  f32 sp28[4];
-  f32 temp_fv0f;
-  f32 temp_ft0_2;
-  f32 temp_fv1;
-  f32 temp_ft0;
-  f32 temp_ft0f_2;
-  f32 temp_fa0;
-  f32 temp_ft0f;
-  f32 temp_fv1f;
-  f32 temp_z;
-  u16 temp_a1_2;
-  void *temp_a0;
-  void *temp_a1;
-  void *info;
-  s32 radius16;
-  s32 result;
-  f32 *sp18p;
-  info = *((void **) (((char *) arg0) + 0x64));
-  temp_fv1f = (f32) (*((s16 *) (((char *) info) + 0xC)));
-  temp_fa0 = inline_fn(temp_fv1f, (f32 *) (((char *) arg0) + 0x34));
-  arg0 = arg0 + 0x34;
-  temp_a0 = arg0;
-  temp_a1 = (char *) info + 0xC;
-  temp_ft0f = (f32) (*((s16 *) (((char *) temp_a1) + 2)));
-  temp_z = (f32) (*((s16 *) (((char *) temp_a1) + 4)));
-  temp_fa0 = ((temp_fa0 + inline_fn(temp_ft0f, (f32 *) (((char *) temp_a0) + 4))) + inline_fn(temp_z, (f32 *) (((char *) temp_a0) + 8))) + (*((f32 *) (((char *) temp_a0) + 0x24)));
-  sp18p = sp18;
-  *((f32 *) (((char *) sp18p) + 4)) = ((inline_fn(temp_fv1f, (f32 *) (((char *) temp_a0) + 0xC)) + inline_fn(temp_ft0f, (f32 *) (((char *) temp_a0) + 0x10))) + inline_fn(temp_z, (f32 *) (((char *) temp_a0) + 0x14))) + (*((f32 *) (((char *) temp_a0) + 0x28)));
-  radius16 = *((u16 *) (((char *) info) + 0x12));
-  *((f32 *) (((char *) sp18p) + 8)) = ((inline_fn(temp_fv1f, (f32 *) (((char *) temp_a0) + 0x18)) + inline_fn(temp_ft0f, (f32 *) (((char *) temp_a0) + 0x1C))) + inline_fn(temp_z, (f32 *) (((char *) temp_a0) + 0x20))) + (*((f32 *) (((char *) temp_a0) + 0x2C)));
-  sp18[0] = temp_fa0;
-  temp_ft0 = (f32) radius16;
-  func_8023A0DC(temp_fa0 - (*((f32 *) (((char *) D_8005EA2C) + 0))), sp18[1] - (*((f32 *) (((char *) D_8005EA2C) + 4))), sp18[2] - (*((f32 *) (((char *) D_8005EA2C) + 8))), sp28, ((char *) D_8005EA2C) + 0x3C);
-  result = 1;
-  if (!((sp28[2] + temp_ft0) <= 0.0f))
+  Vec3f world;
+  Vec3f view;
+  ObjInfo *info = obj->info;
+  f32 r;
+  f32 rx;
+  f32 ry;
+  f32 ax;
+  f32 ay;
+  r = info->radius;
+  xform(&world, &obj->mtx, inline_fn(&info->pos));
+  func_8023A0DC(world.x - D_8005EA2C->pos.x, world.y - D_8005EA2C->pos.y, world.z - D_8005EA2C->pos.z, &view, D_8005EA2C->rot);
+  if ((view.z + r) <= 0.0f)
   {
-    temp_ft0 = inline_fn(temp_ft0, (f32 *) 0x202294);
-    temp_ft0f_2 = fabsf(sp28[0]);
-    if (!(sp28[2] < (temp_ft0f_2 - temp_ft0)))
-    {
-      temp_ft0_2 = temp_ft0 * ((*((f32 *) (((char *) D_8005EA2C) + 0xCC))) / (*((f32 *) (((char *) D_8005EA2C) + 0xD0))));
-      temp_fv0f = fabsf(sp28[1]);
-      result = 1;
-      if (!(sp28[2] < (temp_fv0f - temp_ft0_2)))
-      {
-        result = 2;
-        if ((!(sp28[2] < (temp_ft0f_2 + temp_ft0))) && (!inline_fn2(sp28, temp_fv0f, temp_ft0_2)))
-        {
-          result = 4;
-        }
-      }
-    }
+    return 1;
   }
-  return result;
+  rx = r * (*((f32 *) 0x202294));
+  ax = fabsf(view.x);
+  if (view.z < (ax - rx))
+  {
+    return 1;
+  }
+  ry = rx * (D_8005EA2C->fcc / D_8005EA2C->fd0);
+  ay = fabsf(view.y);
+  if (view.z < (ay - ry))
+  {
+    return 1;
+  }
+  if (view.z < (ax + rx))
+  {
+    return 2;
+  }
+  if (view.z < (ay + ry))
+  {
+    return 2;
+  }
+  return 4;
 }
+

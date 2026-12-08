@@ -36,14 +36,20 @@ s32 func_80296738(s32);
 
 void func_80295904(void) {
     s32 i;
-    s32 r;
+    s32 r_1;
+    s32 r_2;
+    s32 r_3;
     f32 step;
     Vec95904 point;
     f32 m[4][3];
     f32 x, y, z;
     f32 tx, ty;
     Vec95904 *angles;
-    ParticleState95904 *state;
+    ParticleState95904 *state_1;
+    ParticleState95904 *state_2;
+    ParticleState95904 *state_3;
+    ParticleState95904 *state_4;
+    ParticleState95904 *state_entry;
     s32 phase;
 
     if (D_80036960 == NULL) {
@@ -53,11 +59,11 @@ void func_80295904(void) {
         return;
     }
 
-    state = D_80036960;
-    phase = state->phase;
+    state_entry = D_80036960;
+    phase = state_entry->phase;
     switch (phase) {
     case 0:
-        if (state->sound == NULL) {
+        if (state_entry->sound == NULL) {
             D_80036960->sound = func_80109918((s32)&D_80075568.origin, 0x7F, 0x1AE);
         }
         if (D_80074BB0 == 0xE) {
@@ -75,36 +81,36 @@ void func_80295904(void) {
         break;
     case 1:
         if (D_80074BB0 == 0xE) {
-            func_80294F10(state, D_80036A58, 0xA0, 0x100);
+            func_80294F10(state_entry, D_80036A58, 0xA0, 0x100);
         } else {
-            func_80294F10(state, D_800369F8, 0xA0, 0x100);
+            func_80294F10(state_entry, D_800369F8, 0xA0, 0x100);
         }
 
         i = D_80036960->start;
         if (i < 0x100) {
             step = *(f32 *)0x21588C;
             do {
-                r = (s32)func_80113AD0();
-                state = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
-                state->points[0].x -= state->points[0].x / (f32)(r % 32 + 48);
-                r = (s32)func_80113AD0();
-                state = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
-                state->points[0].y -= state->points[0].y / (f32)(r % 32 + 48);
-                r = (s32)func_80113AD0();
-                state = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
-                state->points[0].z -= state->points[0].z / (f32)(r % 32 + 48);
-                point = state->points[0];
+                r_1 = (s32)func_80113AD0();
+                state_1 = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
+                state_1->points[0].x -= state_1->points[0].x / (f32)(r_1 % 32 + 48);
+                r_2 = (s32)func_80113AD0();
+                state_2 = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
+                state_2->points[0].y -= state_2->points[0].y / (f32)(r_2 % 32 + 48);
+                r_3 = (s32)func_80113AD0();
+                state_3 = (ParticleState95904 *)((u8 *)D_80036960 + i * sizeof(Vec95904));
+                state_3->points[0].z -= state_3->points[0].z / (f32)(r_3 % 32 + 48);
+                point = state_3->points[0];
                 func_80239AEC(&D_80036960->angles[i].x, &m[0][0]);
 
-                state = D_80036960;
-                angles = (Vec95904 *)((u8 *)state + i * sizeof(Vec95904));
+                state_4 = D_80036960;
+                angles = (Vec95904 *)((u8 *)state_4 + i * sizeof(Vec95904));
                 ((ParticleState95904 *)angles)->angles[0].x += *(f32 *)0x215890;
                 ((ParticleState95904 *)angles)->angles[0].y += *(f32 *)0x215894;
                 ((ParticleState95904 *)angles)->angles[0].z += step;
-                x = point.x * (f32)state->scale;
+                x = point.x * (f32)state_4->scale;
                 point.x = x;
-                point.y *= (f32)state->scale;
-                point.z *= (f32)state->scale;
+                point.y *= (f32)state_4->scale;
+                point.z *= (f32)state_4->scale;
                 {
                     Vec95904 *p = &point;
                     y = p->y;
@@ -115,9 +121,14 @@ void func_80295904(void) {
                     p->y = ty;
                     p->z = x * m[2][0] + y * m[2][1] + z * m[2][2];
                 }
-                point.x += D_80075568.origin.x;
-                point.y += D_80075568.origin.y + *(f32 *)0x215898;
-                point.z += D_80075568.origin.z;
+                {
+                    f32 x = point.x + D_80075568.origin.x;
+                    f32 offsetY = D_80075568.origin.y + (*((f32 *)0x215898));
+                    f32 y = point.y + offsetY;
+                    point.x = x;
+                    do { point.y = y; } while (0);
+                    point.z += D_80075568.origin.z;
+                }
                 if (D_8002C1B0 != 0) {
                     func_8021E990(point.x, point.y, point.z, step, step, *(f32 *)0x21589C,
                                   D_8007B360[0], D_8007B360[1], D_8007B360[2], D_8007B360[3],

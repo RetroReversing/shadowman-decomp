@@ -54,7 +54,7 @@ void func_802C17C0(void) {
     RequestPair *requests;
     s32 second;
 
-    if (stages[D_80074BB0].mode == 1 && func_80268AF8(3)) {
+    do { if (stages[D_80074BB0].mode == 1 && func_80268AF8(3)) {
         if (!func_80268AF8(4)) {
             func_802C1780(0);
             func_802C1780(1);
@@ -72,7 +72,7 @@ void func_802C17C0(void) {
     }
     if (D_800458F0 != 0) {
         return;
-    }
+    } } while (0);
     if (D_8007DB98 == 0) {
         PendingPair *pending = &D_8002DBD0;
         if (pending->first != 0x1D && pending->second != 0x1D) {

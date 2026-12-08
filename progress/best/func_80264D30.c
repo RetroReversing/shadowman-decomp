@@ -69,9 +69,9 @@ inline static f32 inline_fn(f32 arg0)
 void func_80264D30(s32 mode)
 {
   Vec3f localDirection;
-  Vec3f velocity;
-  Vec3f direction;
   Vec3f position;
+  Vec3f direction;
+  Vec3f velocity;
   Vec3f left;
   Vec3f right;
   Vec3f effectDirection;
@@ -125,17 +125,15 @@ void func_80264D30(s32 mode)
   }
   if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20))
   {
-    void *effect;
     D_8006A5B4 = 3;
     if (D_800458F0 != 0)
     {
-      effect = D_80075568;
+      func_802401D0(D_80075568, &position, 1.0f);
     }
     else
     {
-      effect = D_8007558C;
+      func_802401D0(D_8007558C, &position, 1.0f);
     }
-    func_802401D0(effect, &position, 1.0f);
     if (D_8006A510.overridePosition != 0)
     {
       position.x = D_8006A510.position.x;
@@ -174,13 +172,12 @@ void func_80264D30(s32 mode)
         break;
 
     }
-
-    i = 0;
     spread = *((f32 *) 0x20DE68);
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
     func_802A1A98(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
     func_802A6548(D_8007558C, 0x17);
+    i = 0;
     do
     {
       velocity.x = direction.x * (inline_fn(spread) + bias);

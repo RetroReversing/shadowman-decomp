@@ -28,6 +28,12 @@ typedef struct
   f32 f10;
   s32 f14;
 } PtrRec_temp_s0;
+typedef struct
+{
+  s32 f0;
+  f32 f4;
+  s32 f8;
+} Vec3Copy_temp;
 typedef struct 
 {
   unsigned char pad_0[36];
@@ -79,12 +85,7 @@ void func_802528CC(void *arg0)
       switch (temp_v1_2)
     {
       case 0:
-        __repair_store_0 = (s32) ((__repair_record_temp_s1 *) temp_s1)->field_24;
-        __repair_store_1 = ((__repair_record_temp_s1 *) temp_s1)->field_28;
-        __repair_store_2 = (s32) ((__repair_record_temp_s1 *) temp_s1)->field_2C;
-        ((PtrRec_temp_s0 *) temp_s0)->f4 = __repair_store_0;
-        ((PtrRec_temp_s0 *) temp_s0)->f8 = __repair_store_1;
-        ((PtrRec_temp_s0 *) temp_s0)->fC = __repair_store_2;
+        *(Vec3Copy_temp *) ((char *) temp_s0 + 4) = *(Vec3Copy_temp *) ((char *) temp_s1 + 0x24);
         temp_v0 = *var_a0;
         if (temp_v0 != 0)
       {

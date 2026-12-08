@@ -48,7 +48,7 @@ void func_802CBD70(void) {
         }
         if (obj->unk88 == 0) {
 do {
-            h = mdl->verts[pt->idx].y;
+            { Vt *vp = mdl->verts + pt->idx; h = vp->y; }
             D_80061A10 = mdl;
 } while (0);
 } else {

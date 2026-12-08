@@ -53,7 +53,7 @@ extern SweepMesh *D_80061A10;
 extern void func_8023A0DC(f32, f32, f32, void *, void *);
 extern void func_8023A154(f32, f32, f32, void *, void *);
 extern s32 func_80235FD8(SweepVec *, SweepVec *, s32, s32);
-extern void func_80235F38(SweepHit *);
+extern void func_80235F38(void);
 extern void func_802CB820(void);
 
 void func_8023567C(Sweep *sweep, f32 bounce) {
@@ -76,8 +76,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
     if (sweep->count > 0) {
         do {
             probe->result = 0;
-            i++;
             probe++;
+            i++;
         } while (i < sweep->count);
     }
     do {
@@ -94,27 +94,26 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         D_8006197C.index = -1;
         D_80061974 = *(f32 *)0x2023B0;
         if (sweep->count > 0) {
-            SweepContact *result = &probe->contacts[pass];
             do {
                 if (probe->active) {
-                    SweepVec offset, start, end;
+                    f32 ox = probe->offset.x;
+                    f32 oy = probe->offset.y;
+                    f32 oz = probe->offset.z;
+                    SweepVec start, end;
                     s32 previous = D_8006197C.index;
                     u16 flags;
-                    offset.x = probe->offset.x;
-                    offset.y = probe->offset.y;
-                    offset.z = probe->offset.z;
-                    if (offset.x != 0.0f || offset.z != 0.0f) {
-                        func_8023A0DC(offset.x, offset.y, offset.z, &rotated, sweep->matrix);
-                        offset.x = rotated.x;
-                        offset.y = rotated.y;
-                        offset.z = rotated.z;
+                    if (ox != 0.0f || oz != 0.0f) {
+                        func_8023A0DC(ox, oy, oz, &rotated, sweep->matrix);
+                        ox = rotated.x;
+                        oy = rotated.y;
+                        oz = rotated.z;
                     }
-                    start.x = D_80061960 + offset.x;
-                    start.y = D_80061964 + offset.y;
-                    start.z = D_80061968 + offset.z;
-                    end.x = D_8005EA64 + offset.x;
-                    end.z = D_8005EA6C + offset.z;
-                    end.y = D_8005EA68 + offset.y;
+                    start.x = D_80061960 + ox;
+                    start.y = D_80061964 + oy;
+                    start.z = D_80061968 + oz;
+                    end.x = D_8005EA64 + ox;
+                    end.y = D_8005EA68 + oy;
+                    end.z = D_8005EA6C + oz;
                     D_8005EA5C = probe->flags;
                     flags = func_80235FD8(&start, &end, probe->parameter, i);
                     flags |= probe->result;
@@ -122,64 +121,65 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     if (flags) {
                         if (D_8006197C.index != -1) {
                             probe->surface = D_8006197C.half.lo;
-                            *result = D_8005EA80[D_8006197C.index];
+                            probe->contacts[pass] = D_8005EA80[D_8006197C.index];
                         } else {
-                            result->mesh = 0;
-                            result->transform = 0;
-                            result->hit = 0;
+                            probe->contacts[pass].mesh = 0;
+                            probe->contacts[pass].transform = 0;
+                            probe->contacts[pass].hit = 0;
                         }
                         if (D_8005EA5C & 8) {
                             D_8006197C.index = previous;
                         }
                     } else {
-                        result->mesh = (SweepMesh *)-1;
+                        probe->contacts[pass].mesh = (SweepMesh *)-1;
                     }
                 }
-                result = (SweepContact *)((u8 *)result + sizeof(SweepProbe));
-                i++;
                 probe++;
+                i++;
             } while (i < sweep->count);
         }
         if (D_8006197C.index == -1) {
             break;
         }
-        hit = D_8005EA80[D_8006197C.index];
-        D_80061A10 = hit.mesh;
-        transform = D_8005EA60 = hit.transform;
-        if (hit.mesh->flags & 2) {
-            func_8023A154(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
-                          D_80061968 - transform->origin.z, &rotated, transform->matrix);
-            D_80061960 = rotated.x;
-            D_80061964 = rotated.y;
-            D_80061968 = rotated.z;
-            func_8023A154(dx, dy, dz, &rotated, D_8005EA60->matrix);
-            dx = rotated.x;
-            dy = rotated.y;
-            dz = rotated.z;
-            func_8023A154(vx, vy, vz, &rotated, D_8005EA60->matrix);
-            vx = rotated.x;
-            vy = rotated.y;
-            vz = rotated.z;
-        } else {
-            D_80061960 -= transform->translation.x;
-            D_80061964 -= transform->translation.y;
-            D_80061968 -= transform->translation.z;
+        {
+            SweepContact *hit = &D_8005EA80[D_8006197C.index];
+            D_80061A10 = hit->mesh;
+            transform = D_8005EA60 = hit->transform;
+            if (hit->mesh->flags & 2) {
+                func_8023A154(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
+                              D_80061968 - transform->origin.z, &rotated, transform->matrix);
+                D_80061960 = rotated.x;
+                D_80061964 = rotated.y;
+                D_80061968 = rotated.z;
+                func_8023A154(dx, dy, dz, &rotated, D_8005EA60->matrix);
+                dx = rotated.x;
+                dy = rotated.y;
+                dz = rotated.z;
+                func_8023A154(vx, vy, vz, &rotated, D_8005EA60->matrix);
+                vx = rotated.x;
+                vy = rotated.y;
+                vz = rotated.z;
+            } else {
+                D_80061960 -= transform->translation.x;
+                D_80061964 -= transform->translation.y;
+                D_80061968 -= transform->translation.z;
+            }
+            fraction = D_80061970;
+            x = fraction * dx;
+            z = fraction * dz;
+            remainder = *(f32 *)0x2023B4 - fraction;
+            dx *= remainder;
+            dy *= remainder;
+            dz *= remainder;
+            sweep->collided = 1;
+            sweep->contactId = D_80061982;
+            x = D_80061960 + x;
+            y = D_80061964 + (fraction * dy);
+            D_8005EA50 = -D_80061A10->planes[hit->hit->plane][1];
+            sweep->planeNormal = D_8005EA50;
+            z = D_80061968 + z;
+            func_80235F38();
         }
-        fraction = D_80061970;
-        x = fraction * dx;
-        z = fraction * dz;
-        remainder = *(f32 *)0x2023B4 - fraction;
-        dx *= remainder;
-        dy *= remainder;
-        dz *= remainder;
-        sweep->collided = 1;
-        sweep->contactId = D_80061982;
-        x = D_80061960 + x;
-        y = D_80061964 + (fraction * dy);
-        D_8005EA50 = -D_80061A10->planes[hit.hit->plane][1];
-        sweep->planeNormal = D_8005EA50;
-        z = D_80061968 + z;
-        func_80235F38(hit.hit);
         cosYaw = D_8005EA44;
         sinYaw = D_8005EA4C;
         negYaw = -sinYaw;
@@ -243,8 +243,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         if (sweep->count > 0) {
             do {
                 probe->contacts[pass].mesh = (SweepMesh *)-1;
-                i++;
                 probe++;
+                i++;
             } while (i < sweep->count);
         }
     }

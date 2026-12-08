@@ -67,7 +67,7 @@ void func_8024C440(void *arg0)
       *((f32 *) (inline_fn(temp_s1) + 0x24)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x24))) + temp_fv1f);
     }
     while (0);
-    *((f32 *) (inline_fn(temp_s1) + 0x28)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x28))) + temp_fv0f);
+    *((f32 *) (inline_fn(temp_s1) + 0x28)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x28))) + sp20[1]);
     *((u16 *) (inline_fn(temp_s1) + 0x7A)) = 0U;
     *((f32 *) (inline_fn(temp_s1) + 0x2C)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x2C))) + sp20[2]);
   }
@@ -128,4 +128,3 @@ void func_8024C440(void *arg0)
     *((f32 *) (inline_fn(temp_s0) + 4)) = (f32) (temp_fv0f_2 + D_80074BC0);
   }
 }
-

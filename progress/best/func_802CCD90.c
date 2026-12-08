@@ -45,6 +45,8 @@ extern char D_80075598[];
  * Saved: [0x38, 0x3c, 0x40, 0x44, 0x48, 0x58, 0x5c], gap at: 0x4c. */
 typedef struct { unsigned char pad[120]; int value; } __repair_field_78;
 void func_802CCD90(void) {
+  s32 __repair_temp_s0_q;
+  s32 __repair_temp_s0_arm;
     char *__base_D_80075518;
     s32 *hoist_D_8006A510;
     f32 sp18[3];
@@ -61,6 +63,7 @@ void func_802CCD90(void) {
     f32 temp_f7;
     f32 temp_f9;
     f32 var_f0;
+f32 __repair_phase_var_f0;
     s32 temp_s0;
     void *temp_v0;
     s8 *temp;
@@ -84,7 +87,7 @@ void func_802CCD90(void) {
         }
     } else if (D_8002DBE8 != 0) {
 block_8:
-        temp_s0 = D_8002D420;
+        temp_s0 = D_8002D420; __repair_temp_s0_q = temp_s0;
         if ((*(s32 *)&D_8002DBD8) != 0) {
             if (!(temp_s0 & 4)) {
                 if (!(temp_s0 & 8)) {
@@ -100,13 +103,14 @@ block_8:
                 var_v0 = (f32 *)0x80040000;
             }
         } else if (!(temp_s0 & 8)) {
-            if (!(temp_s0 & 4)) {
-                D_8002D420 = temp_s0 | 8;
+__repair_temp_s0_arm = __repair_temp_s0_q;
+            if (!(__repair_temp_s0_arm & 4)) {
+                D_8002D420 = __repair_temp_s0_q | 8;
             }
             func_802C3934(*(f32 *)0x21878C);
             var_f0 = *(f32 *)0x218790;
             var_v0 = (f32 *)0x80040000;
-            D_8002D420 = temp_s0;
+            D_8002D420 = __repair_temp_s0_q;
         } else {
             func_802C3934(*(f32 *)0x218794);
             var_f0 = *(f32 *)0x218798;
@@ -124,20 +128,20 @@ block_8:
     sp18[2] = *(f32 *)0x2187A4;
     do { temp_f1 = (*(f32 *)((s8 *)sp18 + 4)); } while (0);
     temp = (s8 *)sp18;
-    var_f0 = (*(f32 *)(temp + 8));
+    __repair_phase_var_f0 = (*(f32 *)(temp + 8));
     temp_s1 = temp_v0 - 0x34;
     temp_f21 = *(f32 *)0x2187A8;
     temp_f20 = sp18[0];
     temp_f7 = (*(f32 *)((s8 *)temp_s1 + 0x2C));
-    temp_f9 = ((var_f0 * (*(f32 *)((s8 *)temp_v0 + 8)))) + ((temp_f1 * (*(f32 *)((s8 *)temp_v0 + 4))));
+    temp_f9 = ((__repair_phase_var_f0 * (*(f32 *)((s8 *)temp_v0 + 8)))) + ((temp_f1 * (*(f32 *)((s8 *)temp_v0 + 4))));
     temp_f4 = (*(f32 *)((s8 *)temp_s1 + 0x24));
     temp_f2 = D_8005E6E8 + *(f32 *)0x2187AC;
     sp18[2] = temp_f7;
     temp_f1_2 = (temp_f1 * (*(f32 *)((s8 *)temp_v0 + 0x1C)));
-    temp_f1_2 += ((var_f0 * (*(f32 *)((s8 *)temp_v0 + 0x20))));
+    temp_f1_2 += ((__repair_phase_var_f0 * (*(f32 *)((s8 *)temp_v0 + 0x20))));
     sp18[0] = temp_f4;
     sp28[0] = temp_f9;
-    sp28[1] = (temp_f1 * (*(f32 *)((s8 *)temp_v0 + 0x10))) + (var_f0 * (*(f32 *)((s8 *)temp_v0 + 0x14)));
+    sp28[1] = (temp_f1 * (*(f32 *)((s8 *)temp_v0 + 0x10))) + (__repair_phase_var_f0 * (*(f32 *)((s8 *)temp_v0 + 0x14)));
     sp28[2] = temp_f1_2;
     sp18[1] = temp_f2;
     sp28[1] = temp_f2;

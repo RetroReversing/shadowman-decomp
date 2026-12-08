@@ -173,7 +173,8 @@ void func_802B2A48(void *arg0) {
                 temp_f23 = *(f32 *)0x216A0C;
                 temp_f26 = temp_f1;
                 sp150[2] = 0;
-loop_11:
+for (;;)
+{
                 temp_v0_2 = func_8021E37C(0x190);
                 sp138 = temp_v0_2;
                 if (temp_v0_2 != 0) {
@@ -240,7 +241,8 @@ loop_11:
                             func_80222C6C(sp150[4], spC0[0], spC0[1], spC0[2], 0, 0.0f, var_f20, temp_s2, temp_s1_2, spB0, (s32) temp_s3, (s8 *) D_8002C1B0 + 0x30);
                             temp_s1_3 = sp150[1] * 0x10;
                             p8002C1B0 = D_8002C1B0;
-                            func_80222C6C(sp138 + (temp_s1_3 + 0x10), spD0[0], spD0[1], spD0[2], 0, temp_f26, var_f20, temp_s2, temp_s1_2, spB0, (s32) temp_s3, (s8 *) p8002C1B0 + 0x30);
+                            temp_t0 = temp_s1_3 + 0x10;
+                            func_80222C6C(sp138 + temp_t0, spD0[0], spD0[1], spD0[2], 0, temp_f26, var_f20, temp_s2, temp_s1_2, spB0, (s32) temp_s3, (s8 *) p8002C1B0 + 0x30);
                             temp_s5 = sp13C & 0xFF;
     temp_s6 = temp_s5;
                             temp_s5 = sp13D & 0xFF;
@@ -258,7 +260,8 @@ loop_11:
                             p8002C1B0 = D_8002C1B0;
                             func_80222C6C(sp138 + (temp_s1_3 + 0x20), spF0[0], temp_f0_3, spF0[2], 0, temp_f26, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, p8002C1B0 + 0x30);
                             sp150[1] += 4;
-                            do { func_80222C6C(sp138 + (temp_s1_3 + 0x30), spE0[0], spE0[1], spE0[2], 0, 0.0f, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, D_8002C1B0 + 0x30); } while (0);
+                            do { temp_t0 = temp_s1_3 + 0x30;
+                            func_80222C6C(sp138 + temp_t0, spE0[0], spE0[1], spE0[2], 0, 0.0f, var_f20, temp_s6, temp_s5, temp_s4, (s32) sp147, D_8002C1B0 + 0x30); } while (0);
                         } while (sp150[0] < (sp150[3] - 1));
                     }
                     if (sp150[1] > 0) {
@@ -269,9 +272,11 @@ loop_11:
                     temp_t0 = sp150[2] + 1;
                     sp150[2] = temp_t0;
                     if (temp_t0 < 2) {
-                        goto loop_11;
+                        continue;
                     }
                 }
+break;
+}
             }
         }
     }

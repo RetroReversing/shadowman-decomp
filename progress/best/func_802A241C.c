@@ -20,6 +20,11 @@ extern s32 D_8007BABC;
 extern f32 D_8007BAD0;
 extern f32 D_8007DB8C;
 
+typedef struct Rec_func_802A241C_particle {
+    u8 pad0[0x54];
+    f32 m54;
+    f32 m58;
+} Rec_func_802A241C_particle;
 void func_802A241C(void) {
     RandVec802A241C offset;
     RandVec802A241C origin;
@@ -28,9 +33,10 @@ void func_802A241C(void) {
     f32 radius, speed, x, y, n, limit, z, cap;
     u32 *entry;
     s32 effect;
-    char *particle;
+    Rec_func_802A241C_particle *particle;
     f32 zero;
     f32 *amount;
+    float temp;
 
     switch (D_8007BABC) {
     case 3:
@@ -49,13 +55,14 @@ void func_802A241C(void) {
             radius = *(f32 *)0x216010;
             speed = *(f32 *)0x216014;
             do {
-                func_8023E724(D_80075518, *entry, D_80036B1C, &origin);
+                func_8023E724(D_80075518, D_80036B2C[i], D_80036B1C, &origin);
                 offset = origin;
                 offset.x += func_8022EBE8(radius);
                 offset.y += func_8022EBE8(radius);
                 z = offset.z + func_8022EBE8(radius);
-                velocity.z = 0.0f;
-                velocity.x = 0.0f;
+                temp = 0.0f;
+                velocity.z = temp;
+                velocity.x = temp;
                 offset.z = z;
                 velocity.y = func_8022EC3C(*(f32 *)0x216018) + *(f32 *)0x21601C;
                 if (func_80113AD0() % 10 >= 5) {
@@ -103,8 +110,8 @@ void func_802A241C(void) {
                     particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
                     ++i;
                     if (particle != NULL) {
-                        *(f32 *)(particle + 0x58) = zero;
-                        *(f32 *)(particle + 0x54) = *(f32 *)0x216058;
+                        particle->m58 = zero;
+                        particle->m54 = *(f32 *)0x216058;
                     }
                 } else {
                     ++i;

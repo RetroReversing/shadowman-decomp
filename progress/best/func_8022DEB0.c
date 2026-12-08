@@ -137,18 +137,18 @@ void func_8022DEB0(void)
         s32 i;
         f32 unsignedThreshold;
         s32 amount = D_80052774 * 2;
-        if (D_80059848.remaining <= amount) {
-            opacity = amount;
+        if (D_80059848.remaining <= (D_80052774 * 2)) {
+            opacity = (D_80052774 * 2);
             D_80059848.remaining = 0;
             D_80059848.hold = 0;
             D_80059848.mode = 2;
         } else {
-            s16 remaining = D_80059848.remaining - amount;
-            opacity = amount;
+            s16 remaining = D_80059848.remaining - (D_80052774 * 2);
+            opacity = (D_80052774 * 2);
             D_80059848.remaining = remaining;
         }
-        i = 0;
         unsignedThreshold = *(f32 *)0x202134;
+        i = 0;
         do {
             u8 *entryPtr = &D_80059540[i];
             f32 entry = *entryPtr;

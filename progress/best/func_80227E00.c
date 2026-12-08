@@ -91,7 +91,16 @@ void func_80227E00(void *arg0) {
     }
     func_8022A358(arg0, M2C_FIELD(arg0, s16 *, 0x38), &sp150, &sp154);
     temp_f0 = func_8022A308(arg0, M2C_FIELD(arg0, s16 *, 0x38)) * *(f32 *)0x2013E4;
-    sp4B = (u32)temp_f0;
+    temp_f5 = *(f32 *)0x2013E8;
+    {
+        u32 t;
+        if (!(temp_f5 <= temp_f0)) {
+            t = (s32)temp_f0;
+        } else {
+            t = (s32)(temp_f0 - temp_f5) | 0x80000000;
+        }
+        sp4B = t;
+    }
     temp_v0_4 = var_s0 - 1;
     if ((var_s0 << 0x18) != 0) {
         var_s0 = temp_v0_4;

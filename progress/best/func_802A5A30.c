@@ -18,8 +18,9 @@ void func_802A5A30(void) {
     i = 0;
     if (Count5A30(&D_80075518) > 0) {
         do {
+            s32 r = func_80113AD0();
             k = *(f32 *)0x216284;
-            if ((func_80113AD0() % 10) >= 5) {
+            if ((r % 10) >= 5) {
                 func_8023E724(&D_80075518, i, D_80036B1C, sp18);
                 zero = 0.0f;
                 sp28[2] = zero;

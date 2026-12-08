@@ -56,30 +56,38 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
       return 0;
     }
     func_80104DE0(file);
-    for (i = 0; i < D_80036920.count; i++)
     {
-      e = &D_80036944[i];
-      do
-      {
-        swapped = 0;
-        for (j = 0; j < 3; j++)
+        u32 i_1;
+        for (i_1 = 0; i_1 < D_80036920.count; i_1++)
         {
-          if ((e->ids[j] == (-1)) && (e->ids[j + 1] != e->ids[j]))
+          e = &D_80036944[i_1];
+          do
           {
-            swapped = 1;
-            tmp = e->ids[j];
-            e->ids[j] = e->ids[j + 1];
-            e->ids[j + 1] = tmp;
+            swapped = 0;
             {
-              u32 b = e->flags & (1 << (j + 1));
-              u32 a = e->flags & (1 << j);
-              e->flags = (((~((1 << (j + 1)) | (1 << j))) & e->flags) | (a << 1)) | (b >> 1);
+                s32 j_1;
+                for (j_1 = 0; j_1 < 3; j_1++)
+                {
+                  if ((e->ids[j_1] == (-1)) && (e->ids[j_1 + 1] != e->ids[j_1]))
+                  {
+                    tmp = e->ids[j_1];
+                    e->ids[j_1] = e->ids[j_1 + 1];
+                    e->ids[j_1 + 1] = tmp;
+                    {
+                      u32 ma = 1 << j_1;
+                      u32 mb = 1 << (j_1 + 1);
+                      u32 a = e->flags & ma;
+                      u32 b = e->flags & mb;
+                      swapped = 1;
+                      e->flags = (((~(ma | mb)) & e->flags) | (a << 1)) | (b >> 1);
+                    }
+                  }
+                }
             }
+    
           }
+          while (swapped == 1);
         }
-
-      }
-      while (swapped == 1);
     }
 
     for (i = 0; i < D_80036920.count; i++)

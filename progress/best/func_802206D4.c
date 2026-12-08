@@ -1,6 +1,6 @@
 s32 func_80220028(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern u16 D_8002C112;
-extern char D_800569E0[];
+extern f32 D_800569E0[];
 s32 func_802206D4(s32 arg0, void *arg1)
 {
   f32 temp_fv0;
@@ -30,16 +30,16 @@ s32 func_802206D4(s32 arg0, void *arg1)
   {
     do
     {
-      var_fv0 = (*((f32 *) 0x200104)) / (((f32) (*((s16 *) (((char *) arg1) + 8)))) * (*(((*((u8 *) (((char *) arg1) + 0x15))) * 4) + D_800569E0)));
+      var_fv0 = (*((f32 *) 0x200104)) / (D_800569E0[*((u8 *) (((char *) arg1) + 0x15))] * ((f32) (*((s16 *) (((char *) arg1) + 8)))));
     }
     while (0);
   }
   else
   {
- do { var_fv0 = (*((f32 *) 0x200108)) / (((f32) (*((s16 *) (((char *) arg1) + 8)))) * (*(((*((u8 *) (((char *) arg1) + 0x15))) * 4) + D_800569E0))); } while (0);
+ do { var_fv0 = (*((f32 *) 0x200108)) / (D_800569E0[*((u8 *) (((char *) arg1) + 0x15))] * ((f32) (*((s16 *) (((char *) arg1) + 8))))); } while (0);
   }
-  var_s3 = *((s32 *) (((char *) arg1) + 0xC));
   var_s2 = *((u16 *) (((char *) arg1) + 2));
+  var_s3 = *((s32 *) (((char *) arg1) + 0xC));
   temp_a1 = *((s16 *) (((char *) arg1) + 8));
   temp = *((f32 *) 0x20010C);
   temp_fv1f = temp;
@@ -77,7 +77,7 @@ s32 func_802206D4(s32 arg0, void *arg1)
   {
     __repair_narrow_temp_ft0 = (s16) temp_ft0;
     temp_s7 = __repair_narrow_temp_ft0;
-    temp_s6 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * (*(((*((u8 *) (((char *) arg1) + 0x15))) * 4) + D_800569E0))));
+    temp_s6 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]));
     loop_13:
     if (((s16) var_s2) < ((s32) D_8002C112))
     {

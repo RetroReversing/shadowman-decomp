@@ -86,8 +86,8 @@ void func_8025FB78(void)
   {
     D_80074C39 = 0;
   }
-  var_s4 = 0;
   var_v1 = (s8 *) (&D_800309F0);
+  var_s4 = 0;
   while (1)
   {
     if (((u8) var_v1[3]) == D_80074C39)

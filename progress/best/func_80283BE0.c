@@ -5,8 +5,8 @@ typedef struct
   u8 pad0[0x38];
   u8 mode;
   u8 pad39[2];
-  u8 state;
   u8 oldMode;
+  u8 state;
   u8 pad3D[3];
   u8 index;
   u8 pad41[3];
@@ -68,6 +68,7 @@ void func_80283BE0(void)
 {
   u32 r;
   s32 mode;
+  s32 mode_1;
   s32 a;
   s32 b;
   func_80273BCC();
@@ -84,14 +85,18 @@ void func_80283BE0(void)
       return;
 
     case 1:
-      mode = AF->mode;
-      if (mode == 2)
+      mode_1 = AF->mode;
+      if (mode_1 == 2)
     {
-      goto mode23;
+      
+      func_80271F88(1, 0x4B);
+
+      func_8026FDD8(D_212078[AF->index].unk2C, 0x16);
     }
-      if (mode == 4)
+      else {
+if (mode_1 == 4)
     {
-      AF->oldMode = mode;
+      AF->oldMode = mode_1;
       func_80271F88(0, 0x4B);
       if ((--AF->counter54) <= 0)
       {
@@ -101,18 +106,18 @@ void func_80283BE0(void)
       }
     }
     else
-      if (mode == 3)
+      if (mode_1 == 3)
     {
-      mode23:
+      
       func_80271F88(1, 0x4B);
 
       func_8026FDD8(D_212078[AF->index].unk2C, 0x16);
     }
     else
-      if (mode == 1)
+      if (mode_1 == 1)
     {
       func_80271F88(9, 0x4B);
-      if ((func_8026FDD8(D_212078[AF->index].unk2C, 0x15) & 0xFF) == mode)
+      if ((func_8026FDD8(D_212078[AF->index].unk2C, 0x15) & 0xFF) == mode_1)
       {
         r = func_80113AD0();
         AF->counter54 = r & 0xFE;
@@ -122,6 +127,7 @@ void func_80283BE0(void)
     {
       func_8026FDD8(D_212078[AF->index].unk2C, 2);
     }
+}
       return;
 
     case 3:

@@ -90,7 +90,11 @@ void func_80258470(void *arg0) {
             if (func_8026E2F4(0x72) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
                 if (func_8026E2F4(0x78) != 0) {
-                    goto state4;
+                    temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
+                      M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
+                      M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
+                      M2C_FIELD(temp_s1, s32 *, 0) = 4;
+                      return;
                 }
                 M2C_FIELD(temp_s1, s32 *, 0) = 3;
             }
@@ -99,7 +103,6 @@ void func_80258470(void *arg0) {
             if ((func_8026E2F4(0x73) != 0) && (func_8026E2F4(0x74) != 0) && (func_8026E2F4(0x75) != 0)) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
                 if (func_8026E2F4(0x79) != 0) {
-state4:
                     temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
                     M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
                     M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
