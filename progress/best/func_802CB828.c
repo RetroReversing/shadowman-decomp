@@ -1,15 +1,158 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr,type_ptr,offset) (*(type_ptr)((s8*)(expr)+(offset)))
-#define M2C_BITWISE(type,expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-f32 sqrtf(f32,f32); M2C_UNK func_8023DF7C(M2C_UNK*,M2C_UNK*,s32,M2C_UNK,s32,s32); extern M2C_UNK D_80044EB0; extern s32 D_800458B0; extern void *D_80061A10; extern M2C_UNK D_80075518,D_80075568;
-typedef struct { char pad0[0x1C]; f32 m1C; } S75568;
-s32 func_802CB828(void) { M2C_UNK *var_s0; f32 temp_fs1f,temp_fs3,temp_fs2f,temp_fs2,temp_fs0,temp_fs1,temp_fs0f,temp_fv0,temp_fv0f,var_fv0f,var_fv0f_2; f64 extra_float_local[2]; s32 var_a2,var_s1; void *temp_a0,*temp_v0,*temp_v1,*temp_v1_2,*temp_v1_3; S75568 *temp_s2; void **temp_s3; temp_fs1f=*(f32*)0x2186A4; temp_fs3=*(f32*)0x2186A8; temp_fs2f=*(f32*)0x2186AC; temp_fs2=0.0f; temp_fs0=*(f32*)0x2186B0; var_a2=-1; var_s1=0; temp_s3=&D_80061A10; temp_fs1=*(f32*)0x2186B4; temp_s2=(S75568 *)&D_80075568; temp_fs0f=*(f32*)0x2186B8; var_s0=&D_80044EB0;
-loop_1: temp_a0=M2C_FIELD(var_s0,void**,0x1C);if(temp_a0!=(void*)-1){temp_v1=M2C_FIELD(var_s0,void**,0x24);if(temp_v1!=NULL){temp_v0=M2C_FIELD(var_s0,void**,0x20);if(temp_v0!=NULL){if(M2C_FIELD(temp_v0,s32*,0x88)==0){temp_v1_2=M2C_FIELD(temp_a0,s32*,0x1C)+(M2C_FIELD(temp_v1,u16*,8)*0x10);temp_fv0=M2C_FIELD(temp_v1_2,f32*,4);*temp_s3=temp_a0;if(!(temp_fv0<temp_fs1f)){if((temp_fv0<temp_fs3)&&(temp_fs1f<temp_fv0)){var_fv0f=(sqrtf(M2C_FIELD(temp_v1_2,f32*,0),M2C_FIELD(temp_v1_2,f32*,8))*temp_fs2f)-temp_s2->m1C;if(var_fv0f<temp_fs2){do{var_fv0f+=temp_fs0;}while(var_fv0f<temp_fs2);}loop_10:if(temp_fs0 >= var_fv0f){if((!(*(f32*)0x2186BC<var_fv0f)||(var_a2=0x6C,!(var_fv0f<temp_fs1)))&&(!(temp_fs1<=var_fv0f)||(var_a2=0x6E,!(var_fv0f<temp_fs0f)))){var_a2=0x6B;if((temp_fs0f<=var_fv0f)&&(var_fv0f<*(f32*)0x2186C0))var_a2=0x6D;}}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            else {var_fv0f-=temp_fs0;goto loop_10;}}goto block_36;}goto block_44;}temp_v1_3=M2C_FIELD(temp_a0,s32*,0x1C)+(M2C_FIELD(temp_v1,u16*,8)*0x10);*temp_s3=temp_a0;if(temp_v1_3!=NULL){temp_fv0f=M2C_FIELD(temp_v1_3,f32*,4)*M2C_FIELD(M2C_FIELD(var_s0,void**,0x20),f32*,0x44);if(!(temp_fv0f<temp_fs1f)){if((temp_fv0f<temp_fs3)&&(temp_fs1f<temp_fv0f)){var_fv0f_2=(sqrtf(M2C_FIELD(temp_v1_3,f32*,0),M2C_FIELD(temp_v1_3,f32*,8))*temp_fs2f)-temp_s2->m1C;if(var_fv0f_2<temp_fs2){do{var_fv0f_2+=temp_fs0;}while(var_fv0f_2<temp_fs2);}loop_26:if(temp_fs0 >= var_fv0f_2){if((!(*(f32*)0x2186C4<var_fv0f_2)||(var_a2=0x6D,!(var_fv0f_2<temp_fs1)))&&(!(temp_fs1<=var_fv0f_2)||(var_a2=0x6E,!(var_fv0f_2<temp_fs0f)))){var_a2=0x6B;if((temp_fs0f<=var_fv0f_2)&&(var_fv0f_2<*(f32*)0x2186C8))var_a2=0x6C;}}
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     else {var_fv0f_2-=temp_fs0;goto loop_26;}}goto block_36;}goto block_44;}goto block_36;}}block_36:var_s1+=1;var_s0+=3;if(var_s1>=5)goto block_38;goto loop_1;}block_38:if(var_a2!=-1){if(D_800458B0!=0)return 1;func_8023DF7C(&D_80075568,&D_80075518,var_a2,0xA,0x32,2);D_800458B0=1;return 1;}D_800458B0=0;block_44:return 0; }
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 w;
+} Pt802CB828;
+typedef struct 
+{
+  u8 pad0[0x1C];
+  Pt802CB828 *pts;
+} Mdl802CB828;
+typedef struct 
+{
+  u8 pad0[0x44];
+  f32 scale;
+  u8 pad48[0x40];
+  s32 m88;
+} Obj802CB828;
+typedef struct 
+{
+  u8 pad0[8];
+  u16 idx;
+} Node802CB828;
+typedef struct 
+{
+  Mdl802CB828 *mdl;
+  Obj802CB828 *obj;
+  Node802CB828 *node;
+} Ent802CB828;
+typedef struct 
+{
+  u8 pad0[0x1C];
+  Ent802CB828 e[5];
+} Tbl802CB828;
+typedef struct 
+{
+  u8 pad0[0x1C];
+  f32 rotY;
+} Cam802CB828;
+extern f32 sqrtf(f32, f32);
+extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern Tbl802CB828 D_80044EB0;
+extern s32 D_800458B0;
+extern void *D_80061A10;
+extern u8 D_80075518[];
+extern Cam802CB828 D_80075568;
+s32 func_802CB828(void)
+{
+  f32 lo;
+  f32 hi;
+  f32 scale;
+  f32 zero;
+  f32 full;
+  f32 q1;
+  f32 q2;
+  s32 snd;
+  s32 i;
+  f32 a;
+  f32 y;
+  Pt802CB828 *p;
+  Cam802CB828 *cam;
+  lo = *((f32 *) 0x2186A4);
+  hi = *((f32 *) 0x2186A8);
+  scale = *((f32 *) 0x2186AC);
+  zero = 0.0f;
+  full = *((f32 *) 0x2186B0);
+  snd = -1;
+  q1 = *((f32 *) 0x2186B4);
+  cam = &D_80075568;
+  q2 = *((f32 *) 0x2186B8);
+  for (i = 0; i < 5; i++)
+  {
+    if (D_80044EB0.e[i].mdl == ((Mdl802CB828 *) (-1)))
+    {
+      break;
+    }
+    if (D_80044EB0.e[i].node == NULL)
+    {
+      continue;
+    }
+    if (D_80044EB0.e[i].obj == NULL)
+    {
+      continue;
+    }
+    if (D_80044EB0.e[i].obj->m88 == 0)
+    {
+      p = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
+      D_80061A10 = D_80044EB0.e[i].mdl;
+      if (p->y < lo)
+      {
+        return 0;
+      }
+      if ((p->y < hi) && (lo < p->y))
+      {
+        a = (sqrtf(p->x, p->z) * scale) - cam->rotY;
+        while (a < zero)
+        {
+          a += full;
+        }
+
+        while (full < a)
+        {
+          a -= full;
+        }
+
+        if (((*((f32 *) 0x2186BC)) < a) && (a < q1))
+        {
+          snd = 0x6C;
+        }
+        else
+          if ((q1 <= a) && (a < q2))
+        {
+          snd = 0x6E;
+        }
+        else
+          if ((q2 <= a) && (a < (*((f32 *) 0x2186C0))))
+        {
+          snd = 0x6D;
+        }
+        else
+        {
+          snd = 0x6B;
+        }
+      }
+    }
+    else
+    {
+      p = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
+      D_80061A10 = D_80044EB0.e[i].mdl;
+      if (p == NULL)
+      {
+        continue;
+      }
+      y = p->y * D_80044EB0.e[i].obj->scale;
+      if (y < lo)
+      {
+        return 0;
+      }
+      if ((y < hi) && (lo < y))
+      {
+ do { a = (sqrtf(p->x, p->z) * scale) - cam->rotY; while (a < zero) { a += full; } while (full < a) { a -= full; } if (((*((f32 *) 0x2186C4)) < a) && (a < q1)) { snd = 0x6D; } else if ((q1 <= a) && (a < q2)) { snd = 0x6E; } else if ((q2 <= a) && (a < (*((f32 *) 0x2186C8)))) { snd = 0x6C; } else { snd = 0x6B; } } while (0);
+      }
+    }
+  }
+
+  if (snd != (-1))
+  {
+    if (D_800458B0 == 0)
+    {
+      func_8023DF7C(&D_80075568, D_80075518, snd, 10, 50, 2);
+      D_800458B0 = 1;
+    }
+    return 1;
+  }
+  D_800458B0 = 0;
+  return 0;
+}

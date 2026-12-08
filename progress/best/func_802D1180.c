@@ -13,7 +13,6 @@ typedef struct E {
 } E;
 
 void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
-  s32 __repair_call_argument;
     E *p;
     u32 i, k;
     u16 off;
@@ -21,18 +20,14 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 cnt;
     u16 c;
     f32 half;
+    n = func_8023648C(D_8005E9FC);
     func_8023648C(D_8005E9FC);
-    __repair_call_argument = D_8005E9FC;
-    do {
-      n = func_8023648C(__repair_call_argument);
-    } while (0);
     func_802364D0(D_8005E9FC);
     off = 0;
-    p = arg0;
-    for (i = 0; i < D_800458E0; i++, p++) p->type = -1;
-    if (n == 0) return;
-    half = *(f32 *)0x218898;
-    for (i = 0, p = arg0; i < (u32)n; i++, p++) {
+    for (i = 0; i < D_800458E0; i++) arg0[i].type = -1;
+    for (i = 0; i < (u32)n; i++) {
+        half = *(f32 *)0x218898;
+        p = &arg0[i];
         p->type = func_8023646C(D_8005E9FC) & 0xFF;
         p->s = func_8023646C(D_8005E9FC) & 0xFF;
         p->m = func_8023648C(D_8005E9FC);
@@ -52,7 +47,7 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p->l = func_8023648C(D_8005E9FC) * half;
         p->g = func_80233D40(D_8005E9FC);
         cnt = p->type;
-  if ((int)cnt < 6) {
+        if ((int)cnt < 6) {
             if ((int)cnt >= 2) {
                 cnt = func_8023648C(D_8005E9FC);
                 p->vp = (VE *)(*(&arg2) + off);
@@ -68,7 +63,7 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (p->type == 5) {
             c = func_8023646C(D_8005E9FC) & 0xFF;
             p->str = (u8 *)(*(&arg2) + off);
-            __repair_call_argument = c + 1; off += __repair_call_argument;
+            off += c + 1;
             while (off & 3) off++;
             for (k = 0; k < (u32)c; k++) p->str[k] = func_8023646C(D_8005E9FC);
             p->str[c] = 0;

@@ -78,6 +78,7 @@ s32 func_802206D4(s32 arg0, void *arg1)
     __repair_narrow_temp_ft0 = (s16) temp_ft0;
     temp_s7 = __repair_narrow_temp_ft0;
     temp_s6 = (s16) ((s32) (((f32) (temp_a1 * __repair_narrow_temp_ft0)) * D_800569E0[*((u8 *) (((char *) arg1) + 0x15))]));
+    do {
     loop_13:
     if (((s16) var_s2) < ((s32) D_8002C112))
     {
@@ -106,6 +107,7 @@ s32 func_802206D4(s32 arg0, void *arg1)
       }
       goto loop_13;
     }
+    } while (0);
 
   }
   else

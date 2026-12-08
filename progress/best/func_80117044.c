@@ -30,14 +30,18 @@ void func_80117044(void *t, s32 pri)
         ((OSThreadRec *)t)->priority = pri;
         if (new_var && (((OSThreadRec *)t)->state != 1))
         {
-            func_80117370(((OSThreadRec *)t)->queue, t);
+            func_80117370(((OSThreadRec *)t)->queue, pri, t);
             func_80117FB8(((OSThreadRec *)t)->queue, t);
         }
-        __base_D_800285D8 = &D_800285D8;
+        do { do { do { do { __base_D_800285D8 = &D_800285D8; } while (0); } while (0); } while (0); } while (0);
         if (((OSThreadRec *)D_800285E0)->priority < ((OSThreadRec *)(*__base_D_800285D8))->priority)
         {
             ((OSThreadRec *)D_800285E0)->state = 2;
-            func_80117E1C();
+            /*__repair_pointer_balance*/if ((unsigned long)__base_D_800285D8 & 0x100) {
+func_80117E1C();
+} else {
+func_80117E1C();
+}
         }
     }
     func_80118350(saved_mask);

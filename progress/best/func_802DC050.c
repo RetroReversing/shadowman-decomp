@@ -1,234 +1,188 @@
-s32 func_80115120();
-s32 func_802DC3F4();
-s32 func_802DCD30();
-s32 func_802DE1B0();
-s32 func_802DE974();
-s32 func_802DECCC();
-s32 func_802DC050(void *arg0, s32 arg1, s32 arg2, u8 *arg3, u8 *arg4, s32 arg5, void *arg6)
+typedef struct 
 {
-  void *sp244_arg;
-  s32 sentinel_neg0 = -1;
-  s32 sp20[16];
-  u16 sp120[128];
-  s32 unksp247;
-  s32 sp220;
-  u16 sp224;
-  u16 sp226;
-  volatile short sp22A;
-  s32 sp240;
-  s32 sp244;
-  s32 sp248;
-  s32 sp24C;
-  u16 sp250;
-  s32 sp254;
-  u8 sp258;
-  u16 sp266;
-  u16 *sp26C;
-  s32 temp_s0;
-  s32 temp_s0_2;
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 __repair_phase_temp_v0_2;
-  s32 var_a1;
-  s32 var_a1_2;
-  s32 var_a1_3;
-  s32 var_a2;
-  s32 var_fp;
-  s32 var_s2;
-  s32 var_v0;
-  s32 var_v1;
-  s32 var_v1_web;
-  char *var_v1_2;
-  u16 *temp_v0_5;
-  u16 *temp_v1;
-  char *var_a0;
-  u16 temp_v0_6;
-  char *var_s6;
-  char *var_s7;
-  u8 var_s1;
-  void *temp_v0_7;
-  void *temp_v0_8;
-  var_s7 = arg4;
-  var_s6 = arg3;
-  var_fp = 0;
-  sp250 = (arg1 & 0xFFFF);
-  __repair_phase_temp_v0_2 = (arg1 & 0xFFFF) & 0xFFFF;
-  if (__repair_phase_temp_v0_2 != 0)
+  s32 status;
+  void *queue;
+  s32 channel;
+  u8 id[32];
+  u8 label[32];
+  s32 version;
+  s32 dir_size;
+  s32 inode_table;
+  s32 minode_table;
+  s32 dir_table;
+  s32 inode_start_page;
+  u8 banks;
+  u8 activebank;
+} PfsDC050;
+typedef struct 
+{
+  u8 bank;
+  u8 page;
+} InodeT;
+typedef union 
+{
+  InodeT inode_t;
+  u16 ipage;
+} InodeUnit;
+typedef struct 
+{
+  InodeUnit inode_page[128];
+} Inode;
+typedef struct 
+{
+  u32 game_code;
+  u16 company_code;
+  InodeUnit start_page;
+  u8 status;
+  s8 reserved;
+  u16 data_sum;
+  u8 ext_name[4];
+  u8 game_name[16];
+} DirDC050;
+s32 func_80115120(void *, s32, u16, DirDC050 *, s32);
+s32 func_802DC3F4(PfsDC050 *, Inode *, s32, s32 *, u8, s32 *, s32 *);
+s32 func_802DCD30(PfsDC050 *, s32 *);
+s32 func_802DE1B0(PfsDC050 *, u16, u32, u8 *, u8 *, s32 *);
+s32 func_802DE974(PfsDC050 *, Inode *, u8, u8);
+s32 func_802DECCC(PfsDC050 *);
+s32 func_802DC050(PfsDC050 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no)
+{
+  s32 start_page;
+  s32 decleared;
+  s32 last_page;
+  s32 old_last_page = 0;
+  s32 ret;
+  s32 file_size_in_pages;
+  Inode inode;
+  Inode backup_inode;
+  DirDC050 dir;
+  u8 bank;
+  u8 old_bank = 0;
+  s32 firsttime = 0;
+  s32 bytes;
+  InodeUnit fpage;
+  s32 j;
+  if ((company_code == 0) || (game_code == 0))
   {
-    var_a2 = arg5 + 0xFF;
-    if (arg2 != 0)
+    goto invalid;
+  }
+  file_size_in_pages = (file_size_in_bytes + 255) / 256;
+  if ((pfs->status & 1) == 0)
+  {
+    goto invalid;
+  }
+  if ((ret = func_802DECCC(pfs)) == 2)
+  {
+    return ret;
+  }
+  ret = func_802DE1B0(pfs, company_code, game_code, game_name, ext_name, file_no);
+  if ((ret != 0) && (ret != 5))
+  {
+    return ret;
+  }
+  if ((*file_no) != (-1))
+  {
+    return 9;
+  }
+  ret = func_802DCD30(pfs, &bytes);
+  if (bytes < file_size_in_bytes)
+  {
+    return 7;
+  }
+  if (file_size_in_pages == 0)
+  {
+    goto invalid;
+  }
+  ret = func_802DE1B0(pfs, 0, 0, 0, 0, file_no);
+  if ((ret != 0) && (ret != 5))
+  {
+    return ret;
+  }
+  if ((*file_no) == (-1))
+  {
+    return 8;
+  }
+  for (bank = 0; bank < pfs->banks; bank++)
+  {
+    ret = func_802DE974(pfs, &inode, 0, bank);
+    if (((char) ret) != 0)
     {
-      if (var_a2 < 0)
+      return ret;
+    }
+    ret = func_802DC3F4(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page);
+    if (ret != 0)
+    {
+      return ret;
+    }
+    if (start_page != (-1))
+    {
+      if (firsttime == 0)
       {
-        var_a2 = arg5 + 0x1FE;
+        (&fpage)->ipage = (bank << 8) | ((u8) start_page);
       }
-      var_s2 = var_a2 >> 8;
-      if ((*((s32 *) (((char *) arg0) + 0))) & 1)
+      else
       {
-        if (func_802DECCC(arg0) != 2)
+        backup_inode.inode_page[old_last_page].inode_t.bank = bank;
+        backup_inode.inode_page[old_last_page].inode_t.page = start_page;
+        ret = func_802DE974(pfs, &backup_inode, 1, old_bank);
+        if (ret != 0)
         {
-          temp_v0 = func_802DE1B0(arg0, __repair_phase_temp_v0_2, arg2, var_s6, var_s7, arg6);
-          if ((temp_v0 == 0) || ((var_v0 = temp_v0, temp_v0 == 5)))
-          {
-            var_v0 = 9;
-            if ((*((s32 *) (((char *) arg6) + 0))) == sentinel_neg0)
-            {
-              func_802DCD30(arg0, &sp240);
-              var_v0 = 7;
-              if (sp240 >= arg5)
-              {
-                if (var_s2 != 0)
-                {
-                  var_a2 = func_802DE1B0(arg0, 0, 0, NULL, NULL, arg6);
-                  if ((var_a2 == 0) || ((var_v0 = var_a2, var_a2 == 5)))
-                  {
-                    if ((*((s32 *) (((char *) arg6) + 0))) == sentinel_neg0)
-                    {
-                      return 8;
-                    }
-                    var_s1 = 0;
-                    if ((*((u8 *) (((char *) arg0) + 0x64))) != 0)
-                    {
-                      sp244_arg = &sp244;
-                      sp26C = (u16 *) (&sp20[0]);
-                      for (;;)
-                      {
-                        temp_s0_2 = var_s1 & 0xFF;
-                        var_v1 = func_802DE974(arg0, (u16 *) (&sp20[0]), 0, temp_s0_2);
-                        if (var_v1 == 0)
-                        {
-                          var_v1 = func_802DC3F4(arg0, (u16 *) (&sp20[0]), var_s2, sp244_arg, temp_s0_2, &sp248, &sp24C);
-                          if (var_v1 == 0)
-                          {
-                            if (sp244 != (-1))
-                            {
-                              if (var_fp != 0)
-                              {
-                                temp_v0_5 = &(&sp120[0])[sp254];
-                                *((u8 *) (((char *) temp_v0_5) + 0)) = var_s1;
-                                *((u8 *) (((char *) temp_v0_5) + 1)) = (u8) (*((u8 *) (((char *) sp244_arg) + 3)));
-                                __repair_phase_temp_v0_2 = func_802DE974(arg0, (u16 *) (&sp120[0]), 1, (s32) sp258);
-                                var_a1 = 0;
-                                if (__repair_phase_temp_v0_2 != 0)
-                                {
-                                  return __repair_phase_temp_v0_2;
-                                }
-                                goto block_25;
-                              }
-                              sp266 = (var_s1 << 8) | (*((u8 *) (((char *) sp244_arg) + 3)));
-                              var_a1 = 0;
-                              block_25:
-                              var_v1_2 = sp26C;
-
-                              var_a0 = &sp120[0];
-                              __repair_rows:
-                              {
-                                temp_v0_6 = var_v1_2[0];
-                                var_v1_2 += 2;
-                                var_a1 += 1;
-                                *((u16 *) var_a0) = temp_v0_6;
-                                var_a0 += 2;
-                              }
-
-                              if (var_a1 < 0x80)
-                              {
-                                goto __repair_rows;
-                              }
-                              var_fp += 1;
-                              sp258 = var_s1;
-                              sp254 = sp24C;
-                              if (sp248 < var_s2)
-                              {
-                                var_s2 -= sp248;
-                                goto block_29;
-                              }
-                              var_s2 = 0;
-                              goto block_30;
-                            }
-                            block_29:
-                            var_s1 += 1;
-
-                            if (((u32) (var_s1 & 0xFF)) >= ((u8) (*((u8 *) (((char *) arg0) + 0x64)))))
-                            {
-                              goto block_30;
-                            }
-                            continue;
-                          }
-                        }
-                        break;
-                      }
-
-                      goto block_42;
-                    }
-                    block_30:
-                    var_v0 = 3;
-
-                    if (var_s2 <= 0)
-                    {
-                      if (sp244 == sentinel_neg0)
-                      {
-                        return 3;
-                      }
-                      temp_v1 = &(&sp120[0])[sp254];
-                      *((u8 *) (((char *) temp_v1) + 0)) = var_s1;
-                      *((u8 *) (((char *) temp_v1) + 1)) = unksp247;
-                      var_v0 = func_802DE974(arg0, (u16 *) (&sp120[0]), 1, (s32) sp258);
-                      if (var_v0 == 0)
-                      {
-                        var_a1_2 = 0;
-                        sp226 = sp266;
-                        sp224 = sp250;
-                        sp22A = 0;
-                        sp220 = arg2;
-                        do
-                        {
-                          temp_v0_7 = (&sp220) + var_a1_2;
-                          var_a1_2 += 1;
-                          *((u8 *) (((char *) temp_v0_7) + 0x10)) = (u8) (*((u8 *) var_s6));
-                          var_s6 += 1;
-                        }
-                        while (var_a1_2 < 0x10);
-                        var_a1_3 = 0;
-                        do
-                        {
-                          temp_v0_8 = (&sp220) + var_a1_3;
-                          var_a1_3 += 1;
-                          *((u8 *) (((char *) temp_v0_8) + 0xC)) = (u8) (*((u8 *) var_s7));
-                          var_s7 += 1;
-                        }
-                        while (var_a1_3 < 4);
-                        temp_v0 = func_80115120(*((s32 *) (((char *) arg0) + 4)), *((s32 *) (((char *) arg0) + 8)), ((*((u16 *) (((char *) arg0) + 0x5E))) + (*((u16 *) (((char *) arg6) + 2)))) & 0xFFFF, &sp220, 0);
-                        if (temp_v0 == 0)
-                        {
-                          return 0;
-                        }
-                        return temp_v0;
-                      }
-                      return var_v0;
-                    }
-                    return var_v0;
-                  }
-                  return var_v0;
-                }
-                goto block_43;
-              }
-            }
-          }
-          return var_v0;
+          return ret;
         }
-        var_v1_web = 2;
-        block_42:
-        return var_v1_web;
-
       }
-      goto block_43;
+      for (j = 0; j < 128; j++)
+      {
+        backup_inode.inode_page[j] = inode.inode_page[j];
+      }
+
+      firsttime++;
+      old_bank = bank;
+      old_last_page = last_page;
+      if (decleared < file_size_in_pages)
+      {
+        file_size_in_pages -= decleared;
+      }
+      else
+      {
+        file_size_in_pages = 0;
+        break;
+      }
     }
   }
-  sp254 = 0;
-  sp258 = 0;
-  block_43:
-  var_v0 = 5;
 
-  return var_v0;
+  if ((file_size_in_pages > 0) || (start_page == (-1)))
+  {
+    return 3;
+  }
+  backup_inode.inode_page[old_last_page].inode_t.bank = bank;
+  backup_inode.inode_page[old_last_page].inode_t.page = start_page;
+  ret = func_802DE974(pfs, &backup_inode, 1, old_bank);
+  if (ret != 0)
+  {
+    return ret;
+  }
+  dir.start_page = fpage;
+  dir.company_code = company_code;
+  dir.data_sum = 0;
+  dir.game_code = game_code;
+  for (j = 0; j < 16; j++)
+  {
+    dir.game_name[j] = *(game_name++);
+  }
+
+  for (j = 0; j < 4; j++)
+  {
+    dir.ext_name[j] = *(ext_name++);
+  }
+
+  ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + (*file_no), &dir, 0);
+  if (ret != 0)
+  {
+    return ret;
+  }
+  return 0;
+  invalid:
+  return 5;
+
 }
 
