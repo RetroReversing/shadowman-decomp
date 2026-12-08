@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">1,083 / 2,629 functions matched (41.2%)</title>
+<title id="title">1,084 / 2,629 functions matched (41.2%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">Shadowman</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
 <text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">41.2%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,083 / 2,629 functions · 107,944 / 860,240 bytes</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">1,084 / 2,629 functions · 107,984 / 860,240 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
-<rect x="12" y="80" width="838.74" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="352.62" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="847.86" height="6" rx="3" fill="#d29922"/>
+<rect x="12" y="80" width="352.95" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,083</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 1,084</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 1,493</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 1,520</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
-<text x="323" y="107" font-size="12" fill="#8b949e">Open: 53</text>
+<text x="323" y="107" font-size="12" fill="#8b949e">Open: 25</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
 <text x="468" y="107" font-size="12" fill="#8b949e">Set aside: 55</text>
 <g>
@@ -22,12 +22,12 @@
 <text x="19.0" y="137.0" font-size="11" font-weight="600" fill="#e6edf3">src · 845.8 KB</text>
 <g><title>code_80255E40
 90.3 KB code, 53.6% matched
-142 of 265 functions matched, 117 attempted</title><rect x="15.0" y="143.0" width="159.0" height="260.3" fill="#238636" stroke="#161b22" stroke-width="1"/>
+142 of 265 functions matched, 120 attempted</title><rect x="15.0" y="143.0" width="159.0" height="260.3" fill="#238636" stroke="#161b22" stroke-width="1"/>
 <text x="18.0" y="158.0" font-size="13" fill="#e6edf3" pointer-events="none">code_80255E40</text>
 </g>
 <g><title>code_802BF468
 67.9 KB code, 56.6% matched
-112 of 198 functions matched, 84 attempted</title><rect x="15.0" y="403.3" width="159.0" height="195.7" fill="#238636" stroke="#161b22" stroke-width="1"/>
+112 of 198 functions matched, 86 attempted</title><rect x="15.0" y="403.3" width="159.0" height="195.7" fill="#238636" stroke="#161b22" stroke-width="1"/>
 <text x="18.0" y="418.3" font-size="13" fill="#e6edf3" pointer-events="none">code_802BF468</text>
 </g>
 <g><title>code_802D7DD0
@@ -40,7 +40,7 @@
 </g>
 <g><title>code_802947B4_1E9A90C
 7.1 KB code, 12.5% matched
-1 of 8 functions matched, 6 attempted</title><rect x="174.0" y="456.0" width="74.9" height="43.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1 of 8 functions matched, 7 attempted</title><rect x="174.0" y="456.0" width="74.9" height="43.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E936B0
 5.6 KB code, 20.0% matched
@@ -52,7 +52,7 @@
 </g>
 <g><title>code_8021D4C0_1E444DC
 5.3 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="174.0" y="566.5" width="74.9" height="32.5" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="174.0" y="566.5" width="74.9" height="32.5" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E98B14
 5.2 KB code, 0.0% matched
@@ -60,19 +60,19 @@
 </g>
 <g><title>code_8026C95C_1E72318
 4.2 KB code, 16.7% matched
-1 of 6 functions matched, 4 attempted</title><rect x="248.9" y="196.0" width="44.7" height="43.6" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1 of 6 functions matched, 5 attempted</title><rect x="248.9" y="196.0" width="44.7" height="43.6" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80103060_00E588
 4.2 KB code, 28.6% matched
-2 of 7 functions matched, 4 attempted</title><rect x="248.9" y="239.7" width="44.7" height="43.5" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+2 of 7 functions matched, 5 attempted</title><rect x="248.9" y="239.7" width="44.7" height="43.5" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80103060_00A678
 4.2 KB code, 29.2% matched
-7 of 24 functions matched, 16 attempted</title><rect x="248.9" y="283.2" width="44.7" height="43.4" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+7 of 24 functions matched, 17 attempted</title><rect x="248.9" y="283.2" width="44.7" height="43.4" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E79620
 4.2 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="248.9" y="326.6" width="44.7" height="43.3" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="248.9" y="326.6" width="44.7" height="43.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E97A74
 4.2 KB code, 21.4% matched
@@ -88,15 +88,15 @@
 </g>
 <g><title>code_802947B4_1EA5948
 3.7 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="248.9" y="491.8" width="44.7" height="37.8" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="248.9" y="491.8" width="44.7" height="37.8" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E76290
 3.5 KB code, 14.3% matched
-1 of 7 functions matched, 5 attempted</title><rect x="248.9" y="529.6" width="44.7" height="35.4" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1 of 7 functions matched, 6 attempted</title><rect x="248.9" y="529.6" width="44.7" height="35.4" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E6BA60
 3.3 KB code, 50.0% matched
-3 of 6 functions matched, 2 attempted</title><rect x="248.9" y="565.0" width="44.7" height="34.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
+3 of 6 functions matched, 3 attempted</title><rect x="248.9" y="565.0" width="44.7" height="34.0" fill="#238636" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E1DA90
 3.3 KB code, 33.3% matched
@@ -104,7 +104,7 @@
 </g>
 <g><title>code_8021D4C0_1E1C310
 3.2 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="293.5" y="183.8" width="37.1" height="39.6" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="293.5" y="183.8" width="37.1" height="39.6" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E2CC10
 3.1 KB code, 0.0% matched
@@ -116,7 +116,7 @@
 </g>
 <g><title>code_8026C95C_1E694A0
 2.8 KB code, 33.3% matched
-1 of 3 functions matched, 1 attempted</title><rect x="293.5" y="297.9" width="37.1" height="35.2" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1 of 3 functions matched, 2 attempted</title><rect x="293.5" y="297.9" width="37.1" height="35.2" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E927FC
 2.8 KB code, 50.0% matched
@@ -128,15 +128,15 @@
 </g>
 <g><title>code_8026C95C_1E807C0
 2.7 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="293.5" y="402.4" width="37.1" height="33.8" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="293.5" y="402.4" width="37.1" height="33.8" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E16C44
 2.7 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="293.5" y="436.2" width="37.1" height="33.3" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="293.5" y="436.2" width="37.1" height="33.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E6F590
 2.7 KB code, 0.0% matched
-0 of 3 functions matched, 2 attempted</title><rect x="293.5" y="469.5" width="37.1" height="33.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+0 of 3 functions matched, 3 attempted</title><rect x="293.5" y="469.5" width="37.1" height="33.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E66004
 2.7 KB code, 0.0% matched
@@ -156,7 +156,7 @@
 </g>
 <g><title>code_8021D4C0_1E37DF0
 2.5 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="330.7" y="178.5" width="32.5" height="35.3" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="330.7" y="178.5" width="32.5" height="35.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80103060_01A070
 2.5 KB code, 25.0% matched
@@ -184,7 +184,7 @@
 </g>
 <g><title>code_8026C95C_1E60F50
 2.2 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="330.7" y="414.2" width="32.5" height="31.1" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="330.7" y="414.2" width="32.5" height="31.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E15E84
 2.2 KB code, 0.0% matched
@@ -196,7 +196,7 @@
 </g>
 <g><title>code_8021D4C0_1E2525C
 2.2 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="330.7" y="507.3" width="32.5" height="30.8" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="330.7" y="507.3" width="32.5" height="30.8" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E88574
 2.2 KB code, 33.3% matched
@@ -228,7 +228,7 @@
 </g>
 <g><title>code_8026C95C_1E67D10
 2.0 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="363.2" y="299.6" width="29.8" height="30.1" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="363.2" y="299.6" width="29.8" height="30.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4
 1.8 KB code, 0.0% matched
@@ -244,7 +244,7 @@
 </g>
 <g><title>code_8026C95C_1E62410
 1.8 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="363.2" y="413.6" width="29.8" height="27.1" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="363.2" y="413.6" width="29.8" height="27.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E89B90
 1.8 KB code, 25.0% matched
@@ -264,11 +264,11 @@
 </g>
 <g><title>code_8026C95C_1E78B4C
 1.7 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="363.2" y="547.5" width="29.8" height="25.8" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="363.2" y="547.5" width="29.8" height="25.8" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8026C95C_1E78360
 1.7 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="363.2" y="573.3" width="29.8" height="25.7" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="363.2" y="573.3" width="29.8" height="25.7" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E2A480
 1.6 KB code, 0.0% matched
@@ -312,7 +312,7 @@
 </g>
 <g><title>code_80103060_01D650
 1.5 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="392.9" y="419.3" width="25.9" height="26.2" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="392.9" y="419.3" width="25.9" height="26.2" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_802947B4_1E963E8
 1.5 KB code, 0.0% matched
@@ -372,7 +372,7 @@
 </g>
 <g><title>code_8026C95C_1E7F6A0
 1.3 KB code, 0.0% matched
-0 of 1 functions matched</title><rect x="624.6" y="143.0" width="24.9" height="24.6" fill="#21262d" stroke="#161b22" stroke-width="1"/>
+0 of 1 functions matched, 1 attempted</title><rect x="624.6" y="143.0" width="24.9" height="24.6" fill="#d29922" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80103060_009F18
 1.3 KB code, 0.0% matched
@@ -4263,8 +4263,8 @@
 0 of 0 functions matched, 1 set aside</title><rect x="742.5" y="460.9" width="7.7" height="7.5" fill="#6e3630" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80103060_0192D0
-128 B code, 50.0% matched
-1 of 2 functions matched, 1 attempted</title><rect x="750.1" y="460.9" width="7.7" height="7.5" fill="#238636" stroke="#161b22" stroke-width="1"/>
+128 B code, 100.0% matched
+2 of 2 functions matched</title><rect x="750.1" y="460.9" width="7.7" height="7.5" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8021D4C0_1E26998
 128 B code, 0.0% matched
