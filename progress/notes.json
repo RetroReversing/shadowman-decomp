@@ -1721,149 +1721,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:426924166aade2fd9cf07b7488b1dcbe95b4331f812f4e5d5117b8c52c2b2e43"
  },
  {
-  "function": null,
-  "text": "[func_801058D0 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_801058D0 (initial). */\n\nu16 func_801058D0(s32 arg0, void *arg1) {\n    return M2C_FIELD(arg1, u16 *, 0xC);\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80106498 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_80106498 (initial). */\n\ns32 func_80106498(s8 *arg0, s8 arg1, s32 arg2) {\n    *arg0 = arg1;\n    return arg2;\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8010FD0C before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n/* Warning: missing \"jr $ra\" in last block of func_8010FD0C (func_8010FD10). */\n\nvoid func_8010FD0C(void) {\n\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8010FD14 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8010F9A4(void *, s16 *, M2C_UNK);      /* extern */\n\nvoid func_8010FD14(void *arg0, s32 arg1, s16 arg4) {\n    s32 arg5;\n    s32 arg6;\n    arg4 = 4;\n    arg6 = arg1;\n    arg5 = M2C_FIELD(arg0, s32 *, 0x40) + (M2C_FIELD(arg0, s32 *, 0x3C) * 0x30);\n    func_8010F9A4(arg0 + 0x14, &arg4, 0);\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80114D58 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_80114D58 (func_80114D60). */\n\nvoid func_80114D58(void) {\n    s32 unset_v0;\n    M2C_TRAP_IF(unset_v0 <= 0);\n    if (0 >= 0) {\n\n    }\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80114D64 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80114F90();\ns32 func_80115528();\ns32 func_80115764();\ns32 func_801157D0();\ns32 func_80115800();\ns32 func_80116D80();\nu32 func_802DCE50();\nextern s8 D_8004EE30;\nextern char D_8007E680[];\n\nu32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s16 arg4, s16 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s16 arg13) {\n    s32 *var_a1;\n    s32 *var_s1;\n    char *var_v1_2;\n    s32 var_s3;\n    s32 var_v1;\n    s32 var_v1_3;\n    u32 var_s0;\n    char *var_s2;\n    u8 temp_v0_3;\n    void *temp_v0;\n    void *temp_v0_2;\n\n    var_s2 = arg3;\n    var_s3 = 2;\n    func_80115764();\n    D_8004EE30 = 2;\n    func_80114F90(arg1, arg2 & 0xFFFF);\n    func_80115800(1, D_8007E680);\n    func_80116D80(arg0, 0, 1);\nloop_1:\n    func_80115800(0, D_8007E680);\n    func_80116D80(arg0, 0, 1);\n    var_s1 = D_8007E680;\n    if (arg1 != 0) {\n        var_v1 = 0;\n        if (arg1 > 0) {\n            do {\n                var_v1 += 1;\n                var_s1 += 1;\n            } while (var_v1 < arg1);\n        }\n    }\n    var_a1 = var_s1;\n    var_v1_2 = &arg4;\n    if ((s32) var_a1 & 3) {\n        temp_v0 = var_a1 + 0x20;\n        do {\n            M2C_FIELD(var_v1_2, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0));\n            M2C_FIELD(var_v1_2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));\n            M2C_FIELD(var_v1_2, s32 *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 8));\n            M2C_FIELD(var_v1_2, s32 *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0xC));\n            var_a1 += 0x10;\n            var_v1_2 += 0x10;\n        } while (var_a1 != temp_v0);\n    } else {\n        temp_v0_2 = var_a1 + 0x20;\n        do {\n            M2C_FIELD(var_v1_2, s32 *, 0) = (s32) M2C_FIELD(var_a1, s32 *, 0);\n            M2C_FIELD(var_v1_2, s32 *, 4) = (s32) M2C_FIELD(var_a1, s32 *, 4);\n            M2C_FIELD(var_v1_2, s32 *, 8) = (s32) M2C_FIELD(var_a1, s32 *, 8);\n            M2C_FIELD(var_v1_2, s32 *, 0xC) = (s32) M2C_FIELD(var_a1, s32 *, 0xC);\n            var_a1 += 0x10;\n            var_v1_2 += 0x10;\n        } while (var_a1 != temp_v0_2);\n    }\n    M2C_FIELD(var_v1_2, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0));\n    M2C_FIELD(var_v1_2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));\n    var_s0 = (u32) ((u8) arg4 & 0xC0) >> 4;\n    if (var_s0 != 0) {\n        var_s0 = 1;\n        goto block_19;\n    }\n    if ((func_80115528(&arg5, var_a1) & 0xFF) != (u8) arg13) {\n        var_s0 = func_802DCE50(arg0, arg1);\n        if (var_s0 == 0) {\n            var_s0 = 4;\nblock_19:\n            goto block_20;\n        }\n    } else {\n        var_v1_3 = 0;\n        do {\n            temp_v0_3 = M2C_FIELD((&arg4 + var_v1_3), u8 *, 6);\n            var_v1_3 += 1;\n            *(u8 *)var_s2 = temp_v0_3;\n            var_s2 += 1;\n        } while (var_v1_3 < 0x20);\nblock_20:\n        if (var_s0 == 4) {\n            var_s3 -= 1;\n            if (var_s3 >= 0) {\n                goto loop_1;\n            }\n        }\n    }\n    func_801157D0();\n    return var_s0;\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80115E9C before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8D051140();                            /* extern */\n\nvoid func_80115E9C(void) {\n    func_8D051140();\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80115EA4 before reimport: best saved attempt]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK __osTimerServicesInit();                    /* extern */\nM2C_UNK func_80115D60();                            /* extern */\nM2C_UNK func_80116790(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */\ns32 func_80116880(M2C_UNK);                         /* extern */\nM2C_UNK func_80116FE0(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */\nM2C_UNK func_80117040(M2C_UNK, s32);                /* extern */\nM2C_UNK func_801171A0(M2C_UNK *);                   /* extern */\ns32 func_80118330();                                /* extern */\nM2C_UNK func_80118350(s32);                         /* extern */\nM2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\nextern M2C_UNK D_116010;\nextern M2C_UNK D_80027790;\nextern M2C_UNK D_8004F0F0;\nextern M2C_UNK D_80050320;\nextern M2C_UNK D_80050340;\nextern M2C_UNK D_80050360;\nextern M2C_UNK D_80050380;\n\nvoid func_80115EA4(s32 arg0) {\n    s32 arg4;\n    s32 arg5;\n    s32 temp_v0;\n    s32 temp_v0_2;\n    s32 var_s3;\n\n    if (M2C_FIELD(&D_80027790, s32 *, 0) == 0) {\n        var_s3 = -1;\n        __osTimerServicesInit();\n        osCreateMesgQueue(&D_80050320, &D_80050340, 5);\n        M2C_FIELD(&D_80050360, s16 *, 0) = 0xD;\n        M2C_FIELD(&D_80050360, s8 *, 2) = 0;\n        M2C_FIELD(&D_80050360, s32 *, 4) = 0;\n        M2C_FIELD(&D_80050380, s16 *, 0) = 0xE;\n        M2C_FIELD(&D_80050380, s8 *, 2) = 0;\n        M2C_FIELD(&D_80050380, s32 *, 4) = 0;\n        func_80116FE0(7, &D_80050320, &D_80050360);\n        func_80116FE0(3, &D_80050320, &D_80050380);\n        temp_v0 = func_80116880(0);\n        if (temp_v0 < arg0) {\n            var_s3 = temp_v0;\n            func_80117040(0, arg0);\n        }\n        temp_v0_2 = func_80118330();\n        M2C_FIELD(&D_80027790, s32 *, 0) = 1;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 8) = &D_80050320;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 0xC) = &D_80050320;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 4) = &D_8004F0F0;\n        M2C_FIELD(&D_80027790, s32 *, 0x10) = 0;\n        M2C_FIELD(&D_80027790, s32 *, 0x14) = 0;\n        M2C_FIELD(&D_80027790, s32 *, 0x18) = 0;\n        arg4 = &D_80050320;\n        arg5 = arg0;\n        func_80116790(&D_8004F0F0, 0, &D_116010, &D_80027790);\n        func_80115D60();\n        func_801171A0(&D_8004F0F0);\n        func_80118350(temp_v0_2);\n        if (var_s3 != -1) {\n            func_80117040(0, var_s3);\n        }\n    }\n}",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80116404 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8D91958C();                            /* extern */\n\nvoid func_80116404(void) {\n    func_8D91958C();\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011703C before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_89D5B9A4();                            /* extern */\n\nvoid func_8011703C(void) {\n    func_89D5B9A4();\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_80117044 before reimport: best saved attempt]\n/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */\ns32 func_8008B4D4();\ns32 func_80117FB8();\ns32 func_80118330();\ns32 func_80118350();\ns32 func_80117370();\nextern void *D_800A2518;\nextern void *stream_default_slot;\n\n/* Thread control block fields used here: next at 0x00, priority at 0x04, queue at 0x08, state at 0x10. */\ntypedef struct OSThreadRec {\n    struct OSThreadRec *next;\n    s32 priority;\n    void *queue;\n    u8 pad0C[4];\n    u16 state;\n} OSThreadRec;\n\n/* Sets a thread's priority (NULL means the running thread). A queued thread is moved to the queue\n * for its new priority. If the highest runnable thread now outranks the running thread, the running\n * thread yields to the run queue. Interrupts are masked for the whole update. */\nvoid func_80117044(void *t, s32 pri)\n{\n    s32 new_var;\n    s32 saved_mask;\n    t = t;\n    saved_mask = func_80118330();\n    if (t == NULL)\n    {\n        t = stream_default_slot;\n    }\n    if (((OSThreadRec *)t)->priority != pri)\n    {\n        new_var = t != stream_default_slot;\n        ((OSThreadRec *)t)->priority = pri;\n        if (new_var && (((OSThreadRec *)t)->state != 1))\n        {\n            func_80117370(((OSThreadRec *)t)->queue, t);\n            func_80117FB8(((OSThreadRec *)t)->queue, t);\n        }\n        if (((OSThreadRec *)stream_default_slot)->priority < ((OSThreadRec *)D_800A2518)->priority)\n        {\n            ((OSThreadRec *)stream_default_slot)->state = 2;\n            func_8008B4D4(&D_800A2518);\n        }\n    }\n    func_80118350(saved_mask);\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011BCBC before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8DCD7D4C();                            /* extern */\n\nvoid func_8011BCBC(void) {\n    func_8DCD7D4C();\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011BCC4 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nvoid func_8011BCC4(f32 arg0) {\n    f32 unset_f0;\n    f32 temp_fv0;\n    f32 temp_fv0f;\n    f32 temp_fv0f_2;\n    f32 temp_fv1f;\n    f32 var_fa0;\n    f32 var_ft0;\n    f32 var_fv0;\n    f32 var_fv1;\n    s32 var_v0;\n\n    var_fa0 = arg0;\n    if (!(var_fa0 < unset_f0) && (var_fa0 != unset_f0)) {\n        temp_fv0f = *(f32 *)0x102A40;\n        var_fv1 = unset_f0;\n        if (temp_fv0f <= var_fa0) {\n            do {\n                var_fa0 *= *(f32 *)0x102A44;\n                var_fv1 += *(f32 *)0x102A48;\n            } while (temp_fv0f <= var_fa0);\n        }\n        var_fv0 = *(f32 *)0x102A4C;\n        if (var_fa0 < var_fv0) {\n            do {\n                var_fa0 *= 2.0f;\n                var_fv1 -= *(f32 *)0x102A50;\n            } while (var_fa0 < var_fv0);\n            var_fv0 = *(f32 *)0x102A54;\n        }\n        temp_fv1f = (var_fa0 - var_fv0) / (var_fa0 + var_fv0);\n        var_ft0 = 2.0f * temp_fv1f;\n        var_v0 = 1;\n        do {\n            temp_fv0 = var_ft0 / (f32) var_v0;\n            var_ft0 *= temp_fv1f * temp_fv1f;\n            temp_fv0f_2 = var_fv1;\n            var_fv1 += temp_fv0;\n            var_v0 += 2;\n        } while (var_fv1 != temp_fv0f_2);\n    }\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011CA54 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nextern char D_102C00[];\n\ns32 func_8011CA54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s32 temp_a1;\n    s32 temp_a1_2;\n    s32 temp_a1_3;\n    s32 temp_a1_4;\n    s32 temp_a2;\n    s32 temp_a2_3;\n    s32 temp_a2_6;\n    s32 temp_t0;\n    s32 temp_t0_2;\n    s32 temp_t1;\n    s32 temp_t1_2;\n    s32 temp_t3;\n    s32 var_a2;\n    s32 var_a2_2;\n    s32 var_a2_3;\n    s32 var_a2_5;\n    s32 var_a3;\n    s32 var_t0;\n    s32 var_t1;\n    s32 var_t2;\n    s32 var_t3;\n    s32 var_t7;\n    s32 var_t8;\n    s32 var_v0;\n    s32 var_v0_2;\n    s32 var_v0_3;\n    s32 var_v0_4;\n    u32 temp_a0;\n    u32 temp_a0_2;\n    u32 temp_a0_3;\n    u32 temp_a2_2;\n    u32 temp_a2_4;\n    u32 temp_a2_5;\n    u32 temp_a2_7;\n    u32 temp_a3;\n    u32 temp_a3_2;\n    u32 temp_hi;\n    u32 temp_lo;\n    u32 temp_lo_2;\n    u32 temp_lo_3;\n    u32 temp_lo_4;\n    u32 temp_lo_5;\n    u32 temp_lo_6;\n    u32 temp_lo_7;\n    u32 temp_lo_8;\n    u32 temp_t0_3;\n    u32 temp_v1;\n    u32 temp_v1_2;\n    u32 temp_v1_3;\n    u32 temp_v1_4;\n    u32 temp_v1_5;\n    u32 temp_v1_6;\n    u32 temp_v1_7;\n    u32 temp_v1_8;\n    u32 var_a0;\n    u32 var_a0_2;\n    u32 var_a0_3;\n    u32 var_a0_4;\n    u32 var_a2_4;\n    u32 var_a2_6;\n    u32 var_a3_2;\n    u32 var_a3_3;\n    u32 var_t0_2;\n    u32 var_t2_2;\n    u32 var_v1;\n    u32 var_v1_2;\n    u32 var_v1_3;\n    u32 var_v1_4;\n    u32 var_v1_5;\n    u32 var_v1_6;\n\n    var_a2 = arg2;\n    var_a3 = arg3;\n    var_t8 = -1;\n    temp_t1 = -arg1;\n    var_a0 = -arg0 - (temp_t1 != 0);\n    var_t1 = var_a3;\n    if (var_a2 < 0) {\n        var_t8 = ~-1;\n        temp_t3 = -var_a3;\n        var_a2 = -var_a2 - (temp_t3 != 0);\n        var_a3 = temp_t3;\n        var_t1 = var_a3;\n    }\n    var_t3 = temp_t1;\n    if (var_a2 == 0) {\n        if (var_a0 < (u32) var_t1) {\n            if ((u32) var_t1 <= 0xFFFFU) {\n                var_t0 = ((u32) var_t1 >= 0x100U) * 8;\n            } else {\n                var_t0 = 0x18;\n                if ((u32) var_t1 <= 0xFFFFFFU) {\n                    var_t0 = 0x10;\n                }\n            }\n            temp_a2 = 0x20 - (*(((u32) var_a3 >> var_t0) + D_102C00) + var_t0);\n            if (temp_a2 != 0) {\n                var_t1 <<= temp_a2;\n                var_a0 = (var_a0 << temp_a2) | ((u32) var_t3 >> (0x20 - temp_a2));\n                var_t3 <<= temp_a2;\n            }\n            temp_a2_2 = (u32) var_t1 >> 0x10;\n            var_a3_2 = var_a0 / temp_a2_2;\n            temp_t0 = var_t1 & 0xFFFF;\n            temp_lo = var_a3_2 * temp_t0;\n            var_v1 = ((var_a0 % temp_a2_2) << 0x10) | ((u32) var_t3 >> 0x10);\n            if (var_v1 < temp_lo) {\n                var_v1 += var_t1;\n                var_a3_2 -= 1;\n                if ((var_v1 >= (u32) var_t1) && (var_v1 < temp_lo)) {\n                    var_a3_2 -= 1;\n                    var_v1 += var_t1;\n                }\n            }\n            temp_v1 = var_v1 - temp_lo;\n            var_a0_2 = temp_v1 / temp_a2_2;\n            temp_lo_2 = var_a0_2 * temp_t0;\n            temp_v1_2 = ((temp_v1 % temp_a2_2) << 0x10) | (var_t3 & 0xFFFF);\n            temp_v1_3 = temp_v1_2 + var_t1;\n            if (temp_v1_2 < temp_lo_2) {\n                var_a0_2 -= 1;\n                if ((temp_v1_3 >= (u32) var_t1) && (temp_v1_3 < temp_lo_2)) {\n                    var_a0_2 -= 1;\n                }\n            }\n            var_a2_2 = (var_a3_2 << 0x10) | var_a0_2;\n            goto block_69;\n        }\n        var_v0_2 = (u32) var_t1 > 0xFFFFU;\n        if (var_t1 == 0) {\n            var_t1 = (s32) (1U / (u32) var_a2);\n            var_v0_2 = (u32) var_t1 > 0xFFFFU;\n        }\n        if (var_v0_2 == 0) {\n            var_a2_3 = ((u32) var_t1 >= 0x100U) * 8;\n        } else {\n            var_a2_3 = 0x18;\n            if ((u32) var_t1 <= 0xFFFFFFU) {\n                var_a2_3 = 0x10;\n            }\n        }\n        temp_a2_3 = 0x20 - (*(((u32) var_t1 >> var_a2_3) + D_102C00) + var_a2_3);\n        temp_a1 = 0x20 - temp_a2_3;\n        if (temp_a2_3 == 0) {\n            var_a0_3 = var_a0 - var_t1;\n            var_t2 = 1;\n        } else {\n            var_t1 <<= temp_a2_3;\n            temp_a3 = var_a0 >> temp_a1;\n            temp_a0 = (var_a0 << temp_a2_3) | ((u32) var_t3 >> temp_a1);\n            var_t3 <<= temp_a2_3;\n            temp_a2_4 = (u32) var_t1 >> 0x10;\n            var_t0_2 = temp_a3 / temp_a2_4;\n            temp_a1_2 = var_t1 & 0xFFFF;\n            temp_lo_3 = var_t0_2 * temp_a1_2;\n            var_v1_2 = ((temp_a3 % temp_a2_4) << 0x10) | (temp_a0 >> 0x10);\n            if (var_v1_2 < temp_lo_3) {\n                var_v1_2 += var_t1;\n                var_t0_2 -= 1;\n                if ((var_v1_2 >= (u32) var_t1) && (var_v1_2 < temp_lo_3)) {\n                    var_t0_2 -= 1;\n                    var_v1_2 += var_t1;\n                }\n            }\n            temp_v1_4 = var_v1_2 - temp_lo_3;\n            var_a2_4 = temp_v1_4 / temp_a2_4;\n            temp_lo_4 = var_a2_4 * temp_a1_2;\n            var_v1_3 = ((temp_v1_4 % temp_a2_4) << 0x10) | (temp_a0 & 0xFFFF);\n            var_v0_3 = var_t0_2 << 0x10;\n            if (var_v1_3 < temp_lo_4) {\n                var_v1_3 += var_t1;\n                var_a2_4 -= 1;\n                if (var_v1_3 >= (u32) var_t1) {\n                    var_v0_3 = var_t0_2 << 0x10;\n                    if (var_v1_3 < temp_lo_4) {\n                        var_a2_4 -= 1;\n                        var_v1_3 += var_t1;\n                        goto block_35;\n                    }\n                } else {\nblock_35:\n                    var_v0_3 = var_t0_2 << 0x10;\n                }\n            }\n            var_t2 = var_v0_3 | var_a2_4;\n            var_a0_3 = var_v1_3 - temp_lo_4;\n        }\n        temp_a2_5 = (u32) var_t1 >> 0x10;\n        var_a3_3 = var_a0_3 / temp_a2_5;\n        temp_t0_2 = var_t1 & 0xFFFF;\n        temp_lo_5 = var_a3_3 * temp_t0_2;\n        var_v1_4 = ((var_a0_3 % temp_a2_5) << 0x10) | ((u32) var_t3 >> 0x10);\n        if (var_v1_4 < temp_lo_5) {\n            var_v1_4 += var_t1;\n            var_a3_3 -= 1;\n            if ((var_v1_4 >= (u32) var_t1) && (var_v1_4 < temp_lo_5)) {\n                var_a3_3 -= 1;\n                var_v1_4 += var_t1;\n            }\n        }\n        temp_v1_5 = var_v1_4 - temp_lo_5;\n        var_a0_4 = temp_v1_5 / temp_a2_5;\n        temp_lo_6 = var_a0_4 * temp_t0_2;\n        temp_v1_6 = ((temp_v1_5 % temp_a2_5) << 0x10) | (var_t3 & 0xFFFF);\n        temp_v1_7 = temp_v1_6 + var_t1;\n        if (temp_v1_6 < temp_lo_6) {\n            var_a0_4 -= 1;\n            if ((temp_v1_7 >= (u32) var_t1) && (temp_v1_7 < temp_lo_6)) {\n                var_a0_4 -= 1;\n            }\n        }\n        var_a2_2 = (var_a3_3 << 0x10) | var_a0_4;\n        goto block_70;\n    }\n    if (var_a0 < (u32) var_a2) {\n        var_a2_2 = 0;\n        goto block_69;\n    }\n    if ((u32) var_a2 <= 0xFFFFU) {\n        var_a2_5 = ((u32) var_a2 >= 0x100U) * 8;\n    } else {\n        var_a2_5 = 0x18;\n        if ((u32) var_a2 <= 0xFFFFFFU) {\n            var_a2_5 = 0x10;\n        }\n    }\n    temp_a2_6 = 0x20 - (*(((u32) var_a2 >> var_a2_5) + D_102C00) + var_a2_5);\n    temp_a1_3 = 0x20 - temp_a2_6;\n    if (temp_a2_6 == 0) {\n        var_a2_2 = 1;\n        if ((u32) var_a2 >= var_a0) {\n            var_a2_2 = 0;\n            if ((u32) var_t3 >= (u32) var_t1) {\n                var_a2_2 = 1;\n            }\n        }\n        goto block_69;\n    }\n    temp_t0_3 = (var_a2 << temp_a2_6) | ((u32) var_t1 >> temp_a1_3);\n    temp_t1_2 = var_t1 << temp_a2_6;\n    temp_a3_2 = var_a0 >> temp_a1_3;\n    temp_a0_2 = (var_a0 << temp_a2_6) | ((u32) var_t3 >> temp_a1_3);\n    temp_a2_7 = temp_t0_3 >> 0x10;\n    var_t2_2 = temp_a3_2 / temp_a2_7;\n    temp_a1_4 = temp_t0_3 & 0xFFFF;\n    temp_lo_7 = var_t2_2 * temp_a1_4;\n    var_v1_5 = ((temp_a3_2 % temp_a2_7) << 0x10) | (temp_a0_2 >> 0x10);\n    if (var_v1_5 < temp_lo_7) {\n        var_v1_5 += temp_t0_3;\n        var_t2_2 -= 1;\n        if ((var_v1_5 >= temp_t0_3) && (var_v1_5 < temp_lo_7)) {\n            var_t2_2 -= 1;\n            var_v1_5 += temp_t0_3;\n        }\n    }\n    temp_v1_8 = var_v1_5 - temp_lo_7;\n    var_a2_6 = temp_v1_8 / temp_a2_7;\n    temp_lo_8 = var_a2_6 * temp_a1_4;\n    var_v1_6 = ((temp_v1_8 % temp_a2_7) << 0x10) | (temp_a0_2 & 0xFFFF);\n    var_v0_4 = var_t2_2 << 0x10;\n    if (var_v1_6 < temp_lo_8) {\n        var_v1_6 += temp_t0_3;\n        var_a2_6 -= 1;\n        if (var_v1_6 >= temp_t0_3) {\n            var_v0_4 = var_t2_2 << 0x10;\n            if (var_v1_6 < temp_lo_8) {\n                var_a2_6 -= 1;\n                var_v1_6 += temp_t0_3;\n                goto block_64;\n            }\n        } else {\nblock_64:\n            var_v0_4 = var_t2_2 << 0x10;\n        }\n    }\n    var_a2_2 = var_v0_4 | var_a2_6;\n    temp_a0_3 = var_v1_6 - temp_lo_8;\n    temp_hi = MULTU_HI(var_a2_2, temp_t1_2);\n    if (temp_a0_3 >= temp_hi) {\n        var_t2 = 0;\n        if (temp_hi == temp_a0_3) {\n            var_t7 = var_a2_2;\n            if ((u32) (var_t3 << temp_a2_6) < (u32) (var_a2_2 * temp_t1_2)) {\n                goto block_68;\n            }\n        } else {\n            goto block_70;\n        }\n    } else {\nblock_68:\n        var_a2_2 -= 1;\nblock_69:\n        var_t2 = 0;\nblock_70:\n        var_t7 = var_a2_2;\n    }\n    var_v0 = var_t2;\n    if (var_t8 != 0) {\n        var_v0 = -var_v0 - (-var_t7 != 0);\n    }\n    return var_v0;\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011DB54 before reimport: best saved attempt]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 func_8011DB54(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {\n    u8 sp[256];\n    s32 temp_a2;\n    s32 temp_a2_2;\n    s32 temp_t0;\n    s32 temp_t4;\n    s32 temp_t5;\n    s32 temp_t8;\n    s32 temp_t8_2;\n    s32 temp_v0;\n    s32 var_a0;\n    s32 var_a0_2;\n    s32 var_a0_3;\n    s32 var_t5;\n    s32 var_v0;\n    u32 temp_a0;\n    u32 temp_a0_2;\n    u32 temp_a0_3;\n    u32 temp_a0_4;\n    u32 temp_a1;\n    u32 temp_a1_2;\n    u32 temp_a2_3;\n    u32 temp_lo;\n    u32 temp_lo_2;\n    u32 temp_lo_3;\n    u32 temp_lo_4;\n    u32 temp_lo_5;\n    u32 temp_lo_6;\n    u32 temp_t1;\n    u32 temp_t2;\n    u32 temp_t2_2;\n    u32 temp_t2_3;\n    u32 temp_t3;\n    u32 temp_v1;\n    u32 temp_v1_2;\n    u32 temp_v1_3;\n    u32 temp_v1_4;\n    u32 var_a0_4;\n    u32 var_a1;\n    u32 var_a2;\n    u32 var_a3;\n    u32 var_t0;\n    u32 var_t2;\n    u32 var_t2_2;\n    u32 var_t3;\n    u32 var_t6;\n    u32 var_t7;\n    u32 var_v1;\n    u32 var_v1_2;\n    u32 var_v1_3;\n    u32 var_v1_4;\n    u32 var_v1_5;\n    u32 var_v1_6;\n\n    var_t0 = arg3;\n    var_t3 = arg1;\n    var_t2 = arg0;\n    if (arg2 == 0) {\n        if (var_t2 < var_t0) {\n            if (var_t0 <= 0xFFFFU) {\n                var_a0 = (var_t0 >= 0x100U) * 8;\n            } else {\n                var_a0 = 0x18;\n                if (var_t0 <= 0xFFFFFFU) {\n                    var_a0 = 0x10;\n                }\n            }\n            var_t5 = 0x20 - (M2C_FIELD((arg3 >> var_a0), u8 *, 0x102F00) + var_a0);\n            if (var_t5 != 0) {\n                var_t0 <<= var_t5;\n                var_t2 = (var_t2 << var_t5) | (var_t3 >> (0x20 - var_t5));\n                var_t3 <<= var_t5;\n            }\n        } else {\n            var_v0 = var_t0 > 0xFFFFU;\n            if (var_t0 == 0) {\n                var_t0 = 1U / arg2;\n                var_v0 = var_t0 > 0xFFFFU;\n            }\n            if (var_v0 == 0) {\n                var_a0_2 = (var_t0 >= 0x100U) * 8;\n            } else {\n                var_a0_2 = 0x18;\n                if (var_t0 <= 0xFFFFFFU) {\n                    var_a0_2 = 0x10;\n                }\n            }\n            var_t5 = 0x20 - (M2C_FIELD((var_t0 >> var_a0_2), u8 *, 0x102F00) + var_a0_2);\n            temp_t8 = 0x20 - var_t5;\n            if (var_t5 == 0) {\n                var_t2 -= var_t0;\n            } else {\n                var_t0 <<= var_t5;\n                temp_a0 = var_t2 >> temp_t8;\n                temp_t2 = (var_t2 << var_t5) | (var_t3 >> temp_t8);\n                temp_a1 = var_t0 >> 0x10;\n                temp_a2 = var_t0 & 0xFFFF;\n                temp_lo = (temp_a0 / temp_a1) * temp_a2;\n                var_v1 = ((temp_a0 % temp_a1) << 0x10) | (temp_t2 >> 0x10);\n                var_t3 <<= var_t5;\n                if (var_v1 < temp_lo) {\n                    var_v1 += var_t0;\n                    if ((var_v1 >= var_t0) && (var_v1 < temp_lo)) {\n                        var_v1 += var_t0;\n                    }\n                }\n                temp_v1 = var_v1 - temp_lo;\n                temp_lo_2 = (temp_v1 / temp_a1) * temp_a2;\n                var_v1_2 = ((temp_v1 % temp_a1) << 0x10) | (temp_t2 & 0xFFFF);\n                if (var_v1_2 < temp_lo_2) {\n                    var_v1_2 += var_t0;\n                    var_t2 = var_v1_2 - temp_lo_2;\n                    if (var_v1_2 >= var_t0) {\n                        if (var_v1_2 < temp_lo_2) {\n                            var_v1_2 += var_t0;\n                        }\n                        goto block_24;\n                    }\n                } else {\nblock_24:\n                    var_t2 = var_v1_2 - temp_lo_2;\n                }\n            }\n        }\n        temp_a1_2 = var_t0 >> 0x10;\n        temp_a2_2 = var_t0 & 0xFFFF;\n        temp_lo_3 = (var_t2 / temp_a1_2) * temp_a2_2;\n        var_v1_3 = ((var_t2 % temp_a1_2) << 0x10) | (var_t3 >> 0x10);\n        if (var_v1_3 < temp_lo_3) {\n            var_v1_3 += var_t0;\n            if ((var_v1_3 >= var_t0) && (var_v1_3 < temp_lo_3)) {\n                var_v1_3 += var_t0;\n            }\n        }\n        temp_v1_2 = var_v1_3 - temp_lo_3;\n        temp_lo_4 = (temp_v1_2 / temp_a1_2) * temp_a2_2;\n        var_v1_4 = ((temp_v1_2 % temp_a1_2) << 0x10) | (var_t3 & 0xFFFF);\n        if (var_v1_4 < temp_lo_4) {\n            var_v1_4 += var_t0;\n            if ((var_v1_4 >= var_t0) && (var_v1_4 < temp_lo_4)) {\n                var_v1_4 += var_t0;\n            }\n        }\n        if (sp != NULL) {\n            var_t7 = (u32) (var_v1_4 - temp_lo_4) >> var_t5;\n            var_t6 = 0;\n            goto block_62;\n        }\n    } else if (var_t2 < arg2) {\n\n    } else {\n        if (arg2 <= 0xFFFFU) {\n            var_a0_3 = (arg2 >= 0x100U) * 8;\n        } else {\n            var_a0_3 = 0x18;\n            if (arg2 <= 0xFFFFFFU) {\n                var_a0_3 = 0x10;\n            }\n        }\n        temp_t5 = 0x20 - (M2C_FIELD((arg2 >> var_a0_3), u8 *, 0x102F00) + var_a0_3);\n        temp_t8_2 = 0x20 - temp_t5;\n        if (temp_t5 == 0) {\n            temp_a0_2 = var_t3 - var_t0;\n            if ((arg2 < var_t2) || (var_t3 >= var_t0)) {\n                var_t2 = (var_t2 - arg2) - (var_t3 < temp_a0_2);\n                var_t3 = temp_a0_2;\n            }\n            var_t7 = var_t3;\n            if (sp != NULL) {\n                var_t6 = var_t2;\n                goto block_62;\n            }\n        } else {\n            temp_t1 = (arg2 << temp_t5) | (var_t0 >> temp_t8_2);\n            temp_t0 = var_t0 << temp_t5;\n            temp_a0_3 = var_t2 >> temp_t8_2;\n            temp_t2_2 = (var_t2 << temp_t5) | (var_t3 >> temp_t8_2);\n            temp_a2_3 = temp_t1 >> 0x10;\n            var_a3 = temp_a0_3 / temp_a2_3;\n            temp_t4 = temp_t1 & 0xFFFF;\n            temp_lo_5 = var_a3 * temp_t4;\n            var_v1_5 = ((temp_a0_3 % temp_a2_3) << 0x10) | (temp_t2_2 >> 0x10);\n            temp_t3 = var_t3 << temp_t5;\n            if (var_v1_5 < temp_lo_5) {\n                var_v1_5 += temp_t1;\n                var_a3 -= 1;\n                if ((var_v1_5 >= temp_t1) && (var_v1_5 < temp_lo_5)) {\n                    var_a3 -= 1;\n                    var_v1_5 += temp_t1;\n                }\n            }\n            temp_v1_3 = var_v1_5 - temp_lo_5;\n            var_a0_4 = temp_v1_3 / temp_a2_3;\n            temp_lo_6 = var_a0_4 * temp_t4;\n            var_v1_6 = ((temp_v1_3 % temp_a2_3) << 0x10) | (temp_t2_2 & 0xFFFF);\n            if ((var_v1_6 < temp_lo_6) && (var_v1_6 += temp_t1, var_a0_4 -= 1, ((var_v1_6 < temp_t1) == 0))) {\n                var_t2_2 = var_v1_6 - temp_lo_6;\n                if (var_v1_6 < temp_lo_6) {\n                    var_a0_4 -= 1;\n                    var_v1_6 += temp_t1;\n                    goto block_55;\n                }\n            } else {\nblock_55:\n                var_t2_2 = var_v1_6 - temp_lo_6;\n            }\n            temp_v0 = (var_a3 << 0x10) | var_a0_4;\n            var_a2 = MULTU_HI(temp_v0, temp_t0);\n            var_a1 = temp_v0 * temp_t0;\n            if ((var_t2_2 < var_a2) || ((var_a2 == var_t2_2) && (temp_t3 < var_a1))) {\n                temp_a0_4 = var_a1 - temp_t0;\n                var_a2 = (var_a2 - temp_t1) - (var_a1 < temp_a0_4);\n                var_a1 = temp_a0_4;\n            }\n            temp_v1_4 = temp_t3 - var_a1;\n            if (sp != NULL) {\n                temp_t2_3 = (var_t2_2 - var_a2) - (temp_t3 < temp_v1_4);\n                var_t7 = (temp_t2_3 << temp_t8_2) | (temp_v1_4 >> temp_t5);\n                var_t6 = temp_t2_3 >> temp_t5;\nblock_62:\n                M2C_FIELD(sp, u32 *, 0) = var_t6;\n                M2C_FIELD(sp, u32 *, 4) = var_t7;\n            }\n        }\n    }\n    return arg0;\n}",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_8011E050 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8011E050(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    s32 ret;\n\n    if (arg0 < arg2) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 < arg3) {\n        return 0;\n    }\n    if (arg3 >= arg1) {\n        ret = 1;\n    } else {\n        ret = 2;\n    }\n    return ret;\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": null,
-  "text": "[func_802DEDE8 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_802DEDE8 (initial). */\n\nvoid func_802DEDE8(void) {\n    s32 saved_reg_ra;\n    M2C_FIELD(saved_reg_ra, s64 *, -1) = (s64) saved_reg_ra;\n    M2C_FIELD(saved_reg_ra, s64 *, -1) = (s64) saved_reg_ra;\n}\n",
-  "by": "",
-  "created_at": 1795872369.7082329,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "alEvtqFlushType",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 176-byte function fingerprint 707e82f2deafc632ec2d385b0a184e2cbc672466; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / libultra 2.0D. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
-  "created_at": 1795873784.0461829,
+  "created_at": 1795488124.0739307,
   "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b0dfb565e4e6f8d3c518ba28e540055923a5aaaf62322ca51e19735193edccb9"
+  "score_after": 300
  },
  {
   "function": "alSndpSetPitch",
@@ -3998,15 +3861,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d3f84771c104e05c90c7cd67112ba1a70e369f6ccc844389cf00dc3ba2fe0b7b"
  },
  {
-  "function": "func_8010FD14",
-  "text": "Best 380 (78.8%), revision a50c63f60096fd9f769f. Fixed the 6-arg call to a 4-arg callee. Remaining diff is the prologue: target starts at sw $ra with no addiu $sp,-0x28. Boundary evidence: func_8010FD10 (0x8010FD10, 76 bytes) owns addiu $sp,-0x28 and falls through into FD14. Next step: match FD10 first or report_boundary that FD14 is a shared-frame entry.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795491817.981988,
-  "score_before": 522,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
- },
- {
   "function": "func_80103878",
   "text": "Best 125 (94%): `s32 r; if (arg0 == 0) return 0; r = func_80103660(); func_8011BA20(r, 0, arg0, 0); return r;` with no-arg decl for func_80103660. Remaining diff: target has no extra `move $a0,$zero`/nop before the call to func_80103660 (one extra nop at the call site in mine). Tried `if (arg0 != 0) {...} return 0;` (730, worse). Next step: try func_80103660 declared with a 1-arg prototype using arg0 or a different return-value temp so the call's delay slot fills; func_801038B8 is not called in the target.",
   "by": "claude-haiku-low-3",
@@ -4719,14 +4573,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any compile: the jr at line 23 uses a jump table whose bytes are missing from the imported data, so no machine draft is possible. Needs the table added to memory_regions.json (or the switch worked out by hand). Nothing else tried.",
   "by": "claude-haiku-low-3",
   "created_at": 1795493817.079246,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked: no saved C and no draft compiled; the m2c draft has unset $f0 reads (float compare). Needs a fresh brief and a hand-written C.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795493829.7369974,
   "score_before": null,
   "score_after": null
  },
@@ -7542,7 +7388,7 @@
  {
   "function": "func_80112280",
   "text": "Compiler detection: func_80112280's saved C scores 5 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 200 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771370",
+  "by": "",
   "created_at": 1795498825.3901837,
   "score_before": 200,
   "score_after": 5
@@ -8106,7 +7952,7 @@
  {
   "function": "func_801046A0",
   "text": "Compiler detection: func_801046A0's saved C scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 110 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771107",
+  "by": "",
   "created_at": 1795499544.0233629,
   "score_before": 110,
   "score_after": 100
@@ -8538,15 +8384,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2ce6d0bc9402bd4bbb81c03f9311d90361c64c6b28c74d5058a6df4c3601995a"
  },
  {
-  "function": "func_80115EA4",
-  "text": "Best 2277 (74.9%) from my clean rewrite of the m2c draft. The draft had undeclared arg4/arg5, which I dropped. Target frame is smaller and it keeps only $s2 for the D_80027790 pointer. Mine saves s3/s4/s5 and uses $s4 for the lui, so the frame/saved-register choice is wrong. Next step: rewrite with one local pointer `u8 *st = D_80027790;` and fewer live temps, so the frame shrinks to what the target saves.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504469.1404984,
-  "score_before": 2277,
-  "score_after": 2277,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6d24bd0ce2072b567c6fd39fefbb23c88013dd464bdf677334146a0e73065fd5"
- },
- {
   "function": "func_8011B670",
   "text": "Best 4525 (50.2%), revision 9026c76d6c78eb19bed5 (named extern f64 D_801028D0..D_80102928). Control flow is right; the target's constants are at raw 0x001028D0..0x00102928 (lui $at,0x10), but named externs resolve to 0x801028xx. Raw `*(volatile f64*)0x1028D0` form scored 7855 (worse). Structure from assembly: if arg1==K0 && arg0==K0 return K0; if arg1==K1 { return (K1<arg0) ? K2 : K3 }; t=arg0/arg1; u = |t|<=K4 ? t : K4/t; w=K1; for n=14..1 (m=29 down by 2): w = (n*n*u*u)/((double)m+w); d=w+K5; if K5<t: u = K6 - u/d; if t<K7: u = K8 - u; if K9<arg1 return u; if K9<arg0 return u+K10; return u-K11. Next step: rename the data so the symbol sits at 0x001028D0 (rename_symbol to the raw-address data name the project uses, or check read_data for the real data names), then judge the diff; fabs also needs a builtin/prototype (target uses abs.d inline).",
   "by": "claude-haiku-low-2",
@@ -8629,7 +8466,7 @@
  {
   "function": "func_801066B8",
   "text": "Compiler detection: func_801066B8's saved C scores 10 under gcc-egcs-2.91.66 -G0 -mips3 -mgp32 -mfp32 -O2 -mno-abicalls -fno-pic, 25 under its own settings. Evidence: its code habits agree with that compiler better (+1 against +0). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771161",
+  "by": "",
   "created_at": 1795504565.4000628,
   "score_before": 25,
   "score_after": 10
@@ -11608,15 +11445,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:450b4eb70c350b810f570a503c669b3b1290cfb73c2091b5f6d6c0a2cafc7b41"
  },
  {
-  "function": "func_80114D64",
-  "text": "Not matched. Reason I am stopping: at this effort level I could not reproduce the lwl/lwr alignment branch or the 0x60 frame in a single pass, and my only compile reported a diff with a 0x58 frame, so I cannot confirm which source was scored. Structure from asm: 4 real args (a0..a3); 40-byte local hdr at sp+0x10 copied from D_8007E680+arg1 (16-byte chunks, then 8-byte tail, alignment branch on src&3); hdr[2]&0xC0>>4 nonzero -> ret=1; else compare func_80115528(&hdr[6], src+0x20)&0xFF with hdr[0x26]; mismatch -> ret=func_802DCE50(a0,a1), 0 becomes 4 and retries with s3 starting at 2 (`if (s3-- >= 0) goto loop`); match copies hdr[6..0x25] to arg3.\nNext step: confirm the candidate revision actually compiled, set frame to 0x60 with s0-s7/ra saves, and split the copy into the aligned and unaligned paths.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795538216.1478233,
-  "score_before": 9092,
-  "score_after": 9092,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ecc980376a48329f6d79533dd40fcbbd45f6c3825421b45024a86a5ff2ea900e"
- },
- {
   "function": "func_8010E590",
   "text": "Not matched. Best 7151 (51%). Target frame is -0x70 and saves $s0, $s1, $s2, $ra (offsets 0x60-0x6c); my draft used -0x60 with fewer saves, so stack layout is the first thing to fix. func_8023E724 writes 12 bytes at its $a3 pointer (+0,+4,+8), so the local vector is probably at sp+0x20 (target uses addiu $a3,$sp,0x20), not 0x18. Next step: get the frame right first (sp+0x20 vector, separate 12-byte vector at sp+0x50), then fix $s register assignment. Check the fabs branch (func_8011B910 arg is a double from arg0+0x1C times *(0x1020D0)) before judging order.",
   "by": "claude-haiku-low-6",
@@ -13767,14 +13595,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:35086b648ed8ebb617b7471f899c480d7860aac5511a5f721e794f4db33c3d4f"
  },
  {
-  "function": "func_8011CA54",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. This looks like a 64-bit signed divide/modulo helper (libgcc-style: negate both operands, normalise with the D_102C00 bit-count table, then a 32-bit divide-by-16-bit-halves loop). The m2c draft (best saved 12900) uses MULTU_HI, which is undefined, and its 32-bit unsigned-divide structure is guessed. Next step: write it as a 64-bit helper using u64/s64 arguments (the 4 args are the hi/lo halves of two 64-bit values) with a plain `/` and `%`, then check the normalisation shift against the assembly. Also check for a matched twin with find_similar first.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795545511.0550647,
-  "score_before": 12900,
-  "score_after": 12900
- },
- {
   "function": "func_8011D5C0",
   "text": "Not attempted in earnest this session. Machine draft (saved best 31690) is a broken 64-bit divide: 353 target insns, draft has ~35 of the sltu/bnez/subu/mflo pattern but the control flow is tangled with goto block_33/62/66/67. A stub returning 0 scored 35105 (worse), so do not use it. Next step: restore saved_best and hand-rewrite the body from the target assembly as a normalise shift (D_800D6600 lookup, shift by 8/16/24 based on divisor size), then two 32-bit divu/mflo quotient passes with correction loops, then the arg2==0 branch.",
   "by": "claude-haiku-low-2",
@@ -14837,7 +14657,7 @@
  {
   "function": "func_8021DD60",
   "text": "Compiler detection: func_8021DD60's saved C scores 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 125 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch; its code habits agree with that compiler better (+4 against +1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771552",
+  "by": "",
   "created_at": 1795547701.2002459,
   "score_before": 125,
   "score_after": 115
@@ -15212,7 +15032,7 @@
  {
   "function": "func_8029CBF8",
   "text": "Compiler detection: func_8029CBF8's saved C scores 15 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 255 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064772981",
+  "by": "",
   "created_at": 1795548168.3969626,
   "score_before": 255,
   "score_after": 15
@@ -15470,15 +15290,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3411dbf9b551d7348c272a0b617c548360ae1a82b14852ee67c1e336b3a967f7"
- },
- {
-  "function": "func_8010FD14",
-  "text": "Can't get closer from this function alone: the remaining diff is the prologue (`addiu $sp,-0x28`), which belongs to func_8010FD10 per the boundary note, so no C edit to FD14 can remove it. Best saved score stays 280. Next step: boundary review of FD10/FD14 first, then restore the saved 280 draft.\nflattened struct rewrite without do/while wrapper\nscore 380, worse than saved 280; prologue mismatch is outside this function",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795548475.4315586,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
  },
  {
   "function": "func_8011360C",
@@ -16299,15 +16110,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:113f400bfb23b6862cb4f40fe1a399c70411f4083049b617ca2121ec9182a624"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Not matched. Compiled a fresh draft (range-reduction shape: x<=0 early return, doubling loop while r<1, then t/(r+1)); the tool reported score 5020 with the target at 57 insns vs 23 emitted, so the draft is a stub. Target begins with c.lt.s $f12,$f0 then c.eq.s $f12,$f0 and a bc1t to .Ldc (a zero/negative special case), then loads constants from .rdata 0x102A44..0x102A54 (0x2a40/0x2a44 offsets seen in the diff). Next step: rebuild the early-exit branches for x<0 and x==0 from the first 12 assembly lines, then the two doubling loops (mul.s by $fv1f, add.s/sub.s loops), before tuning registers.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795552620.2232525,
-  "score_before": 5020,
-  "score_after": 5020,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_8011C5E0",
@@ -17466,15 +17268,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:6f42e604edbc0548ea669def5d2fcd76d2ce408d3d793611daa857dce0fc5db6"
  },
  {
-  "function": "func_8010FD14",
-  "text": "Compiled the current candidate: 380, worse than saved best 280. The only row left that C here can't fix is the prologue `addiu $sp,$sp,-0x28`, which belongs to func_8010FD10 per the boundary evidence. The 280 draft is still the best starting point; the 380 draft's extra loads and temporaries are not the cause. Next step: boundary review of FD10/FD14, then match FD10 with the sw $ra/addiu prologue and retry FD14 from the 280 draft.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795553944.9906964,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
- },
- {
   "function": "func_8011360C",
   "text": "Best 300 is unchanged. The only diff is the 1.0f load: target uses lui $at,0x10 / lwc1 0x2458($at), while the C emits a %hi/%lo .rdata reloc that links to .rdata+0. Confirmed this session with one compile (no improvement, 0/3). Likely a data-placement issue for the float constant, not a source change. Next step: map the 1.0f constant at ROM offset 0x2458 in .rdata.",
   "by": "claude-haiku-low-1",
@@ -18054,15 +17847,6 @@
   "score_before": 2080,
   "score_after": 1020,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b9123746f7e94e3ad558f926054f869c348cbe50502e2b13c2734b045f12f899"
- },
- {
-  "function": "func_8010FD14",
-  "text": "Restored and rechecked historical best (score 280). No C edit improved it; local repair trials call_arity/one_shot_scope/fence_open scored 380, 445, 1445. Boundary evidence shows the pre-entry branch at 0x8010FD0C targets FD10's stack allocation at 0x8010FD10, while FD14 starts at sw ra; adjacent ownership is not fully resolved, but saved residual includes that allocation discrepancy. Next step: inspect/compile FD10 with boundary-aware evidence, then reassess FD14 against corrected entry/function extent.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795555575.137297,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
  },
  {
   "function": "func_80115528",
@@ -19403,15 +19187,6 @@
   "score_before": 1163,
   "score_after": 1163,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d2acd1d5cb4f61522fbda10cac37ade018f7bd3e6c79309f62b81389a0160aba"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Replaced inadequate historical range-reduction stub with a closer explicit float control-flow candidate; verified score improved from historical 4760 to 4210 (target 57 instructions, emitted 52). Remaining blocker: target accesses constants at 0x102A40..0x102A54 via absolute addresses, while float literals produce unresolved .rdata references and link diagnostics. First target instructions compare input $f12 against incoming $f0; source signature must expose both float args (existing candidate wrongly has only x). Target then scales x by 2 while accumulating powers, performs 0.75 range reduction, divides and iterates a series loop until stable. Hand-off: inspect function signature/context and represent constants by absolute-address loads or resolve symbol addresses; then model 2-float args and final refinement loop.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561353.8696878,
-  "score_before": 5020,
-  "score_after": 4210,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_80113040",
@@ -20896,14 +20671,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:60d01d26be441cf17d3d7b5b8dfe02b3834be36bb3429dbc9652a74fd22442ea"
  },
  {
-  "function": "func_8010FD14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; left as the handoff describes. The current candidate scores 380, worse than saved best 280. The unresolved residual is the prologue `addiu $sp,$sp,-0x28`, which the boundary evidence assigns to func_8010FD10 (branch at 0x8010FD0C targets 0x8010FD10). Blocked on boundary review of FD10/FD14, not on C. Next step: boundary review first; then match FD10 with the sw $ra / addiu prologue, and only then retry FD14 from the saved 280 draft.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795571918.5450168,
-  "score_before": 280,
-  "score_after": 280
- },
- {
   "function": "func_8023DF7C",
   "text": "Saved best 1199 (94.1%, revision 613d35f266a3ea86d916) restored and re-verified this session. Remaining diffs: (a) stack layout: target's float out-param is at sp+0x18 (addiu $a3,$sp,0x18), mine lands at sp+0x30; (b) row 81 target uses lh $v1,($a0) while mine uses lhu+sll/sra; (c) two cvt.s.w in mine have no target counterpart. Tried this session: local repairs (cfg_integer_lifetimes, scalar_storage_reuse, branch_orientation): best variant 1199 (no change), others 1889-1899. Note: a 4-insn stub compile this session overwrote the candidate; restore via get_candidate(base=\"saved_best\").",
   "by": "claude-haiku-low-11",
@@ -21962,14 +21729,6 @@
   "score_before": 3216,
   "score_after": 2271,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5dbe7e809d2637e255c10d49f6ccfef7a7d8b31caee446144063c7efa1838723"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: claimed and released without a compile. Assembly (target lines 12-52 of 66) reads float constants via lui/lwc1 at 0x102A44..0x102A54, plus c.le.s/bc1t loops. The saved candidate hits the known unresolved .rdata problem for float literals. Next step: first try expressing the constants as data symbols at those addresses (see proposal about resolvable data identity), then check the residual `mov.s $fv0,$fv0f` ordering in the do-while loop.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795575614.0064642,
-  "score_before": 4135,
-  "score_after": 4135
  },
  {
   "function": "func_80113520",
@@ -24925,14 +24684,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:893b31e7c66f3b7780cb82f5e1be5b1962d2357428745ef271da07de319d5538"
  },
  {
-  "function": "func_8010FD14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence confirms overlapping entry: func_8010FD10 at 0x8010FD10 has size 76 and includes the full 72-byte region labeled func_8010FD14 at 0x8010FD14 (same end 0x8010FD5C). The predecessor path branches to FD10's stack allocation; FD14 begins at the following sw ra. This is an entry/alias ownership question, not a truncation. Do not judge standalone C pending boundary review. Next step: review overlapping FD10/FD14 entry symbols and decide canonical ownership/alias.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795582440.9605339,
-  "score_before": 280,
-  "score_after": 280
- },
- {
   "function": "func_80261574",
   "text": "Renamed the pointer local to var_s0 (same score, same diff) and kept the earlier var_a0 staging variant; both score 5 with only lw $a0,($a0) vs lw $a0,($s0) differing.\nNo change in output; still one register mismatch on the load after the beqz.",
   "by": "claude-haiku-low-3",
@@ -25998,15 +25749,6 @@
   "created_at": 1795583830.8927672,
   "score_before": 1275,
   "score_after": 1275
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Rechecked baseline 4105/57. Target reads five float constants from addresses 0x102A40..0x102A54 and its initial comparisons use incoming fa0/fv0 directly. Baseline C emits unresolved .rdata literals, adds parameter-copy/setup instructions, and misses 4 instructions. Tried direct pointer constants at those addresses; score worsened to 5400 due to altered control flow and unresolved constants. Local loop-goto, explicit backedge, branch orientation variants scored 4345, 4345, 4500. Restore saved_best. Next step: recover/import the mapped float constant data and use explicit symbols/reads while preserving the exact original loop conditions; prioritize removing compiler-generated parameter copies.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795583833.2609365,
-  "score_before": 4105,
-  "score_after": 4105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_8028AC90",
@@ -28697,7 +28439,7 @@
  {
   "function": "func_8029CCB0",
   "text": "Compiler detection: func_8029CCB0's saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, 295 under its own settings. Evidence: its code habits agree with that compiler better (+0 against -1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064772982",
+  "by": "",
   "created_at": 1795588146.8866994,
   "score_before": 295,
   "score_after": 100
@@ -28910,15 +28652,6 @@
   "score_before": 701,
   "score_after": 701,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a15cb63ae8f651e4a5cc38e3ce6137930a95c7a28df63740fe592c95378ee9a6"
- },
- {
-  "function": "func_8010FD14",
-  "text": "Compiled once (clean rewrite of the saved draft, score 380, saved best 280 kept). Only remaining diff is the prologue `addiu $sp,$sp,-0x28`, which the boundary evidence assigns to func_8010FD10 (overlapping entry). Also the lw of 0x3C/0x40 is swapped in my version (target loads 0x40 into a2 first, 0x3C into v1). Next step: boundary review of FD10/FD14 first; then swap the two field loads.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795588416.437088,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
  },
  {
   "function": "func_801056DC",
@@ -30975,23 +30708,6 @@
   "score_before": 1160,
   "score_after": 1160,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:57161af26027fe3164bbe66a9681aa3bda339697e71ea1580acb1f3976532fa1"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: the saved candidate is a repair-phase artifact (inline_fn, __repair_phase_t), not a real draft. Assembly uses float literals via lui/lwc1 at 0x102A44..0x102A54 and c.le.s/bc1t loops, which hits the unresolved .rdata problem. Needs a fresh hand-written C from the assembly. Next step: express the float constants as data symbols at those addresses, then compile.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795591776.695359,
-  "score_before": 4105,
-  "score_after": 4105
- },
- {
-  "function": "func_8010FD14",
-  "text": "Flat body with loc.n=4, loc.p, loc.a=arg1; field-load swap. Scores 380 vs saved 280.\nNo improvement; the remaining prologue addiu $sp,-0x28 is part of the overlapping entry func_8010FD10 and cannot be produced by FD14's C.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795591777.4639,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
  },
  {
   "function": "func_80271C9C",
@@ -33402,14 +33118,6 @@
   "created_at": 1795626672.0957386,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-5-5 low): not compiled. The saved candidate is a repair-phase artifact (inline_fn, __repair_phase_t), not a real draft. The assembly reads float constants via lui/lwc1 at 0x102A44..0x102A54 and uses c.le.s/bc1t loops, which hits the known unresolved .rdata problem. Next step: express the float constants as data symbols at those addresses (report_data_region or resolve_addresses), then write fresh C from the assembly and compile it.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795626719.2710905,
-  "score_before": 4105,
-  "score_after": 4105
  },
  {
   "function": "func_8010BBA8",
@@ -36207,7 +35915,7 @@
  {
   "function": "func_802685F4",
   "text": "Compiler detection: func_802685F4's saved C scores 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 220 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064772468",
+  "by": "",
   "created_at": 1795656620.3605242,
   "score_before": 220,
   "score_after": 210
@@ -36268,7 +35976,7 @@
  {
   "function": "func_802B9794",
   "text": "Profile probe: this saved C scores 135 under gcc-2.8.1-pm -G8 -mips3 -mgp32 -mfp64 -O2 (the target reads its float pool through $at (small data) and uses the other FP register file), 155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773254",
+  "by": "",
   "created_at": 1795656841.100402,
   "score_before": 155,
   "score_after": 135
@@ -36813,15 +36521,6 @@
   "score_before": 2479,
   "score_after": 2479,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:472e7d9e0bb2a0fd9a6fdf0eabef824272b32715a4affa07d4fcfd65e5f385bf"
- },
- {
-  "function": "func_8010FD14",
-  "text": "Boundary evidence at revision 0097f3ce confirms FD14 starts at 0x8010FD14 and has the 72-byte body through 0x8010FD5C, with an observed caller edge to FD14. FD10 is a separate 4-byte entry at 0x8010FD10, which is the delay slot of FD0C's terminal branch; its 76-byte symbol overlaps the following body. report_boundary cannot mark FD10 as FD14's end because the requested end precedes FD14's start. Candidate remains 280 and unresolved; local repair batches tested signedness, declaration order, address temporary, call arity, temporary hoisting and explicit loop backedge without improvement (one attempt worsened to 445). Next step: review the overlapping FD10/FD14 ownership and boundary metadata; preserve FD14's body and caller edge.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795658770.1713533,
-  "score_before": 445,
-  "score_after": 280,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
  },
  {
   "function": "func_802DA048",
@@ -37836,15 +37535,6 @@
   "score_before": 1145,
   "score_after": 1145,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7b9d29218e5d4a2115ffb774c05b4926a9292df1f928df350054fe1c46170c20"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Session (claude-haiku-5-5 low): the saved candidate was a repair-phase artifact (inline_fn, __repair_phase_t) and does not reflect the assembly. I wrote a fresh draft that reads the float constants as literal dereferences (*(f32 *)0x102A40 through 0x102A54) per the SN64 literal-address rule. It scores 2650 (53.5%). Residual: the draft's branch layout is wrong. The target has two bc1t .Ldc exits for x<0 and x==0, and the else branch (a < 0x102A4C) is a do-while with add.s/sub.s accumulation that I did not model correctly. Register rows also differ (fv0/fv1 swapped). Next step: model the function as two regions. Region 1 is the `if (A40 <= a)` loop that multiplies by A44 while A48 <= a, with s = A40 + A48. Region 2 is the else/branch on A4C with the do-while that doubles a and subtracts A50. Compile each region alone to pin its register use before combining.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795662308.1549282,
-  "score_before": 2650,
-  "score_after": 2650,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_80106F38",
@@ -38991,15 +38681,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3455683646fb809ba8864b3e4a7e212d9faa8e6e11e7dcfd45effcba7dbcd187"
  },
  {
-  "function": "func_8010FD14",
-  "text": "Saved best 280 is already semantically close but target has no stack decrement whereas compiler adds one. Local repairs (declaration/address/call arity) did not improve. Clean rewrite scored 380 and worse: reordered fields/loads, used wrong temp reg, introduced frame allocation. Keep 280. Best next: model arg0 as typed struct with fields at offsets 0x3c/0x40 and arrange local struct fields to force spill layout; target writes local halfword 4 at sp+0x10, arg1 at +0x18, computed pointer +0x14, then call with zero in a2 delay slot.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795668714.819869,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5f33bde80bd794ccb211ec730989fd7b5e61504b9fa82644924f759947539419"
- },
- {
   "function": "func_8023CA0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claim brief explicitly flags a possible start boundary problem at 0x8023CA0C, directs no compile/search, and says no C can match this extent. Historical notes point to 0x8023CA10 as real prologue with references targeting +4; boundary review needed.",
   "by": "codex-gpt-6-luna-low-8",
@@ -39101,15 +38782,6 @@
   "score_before": 1741,
   "score_after": 1741,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c127155efd6a00cf4fa0bde16422ac7d1a0a314be6f9a4267732feb7a129984e"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Session (claude-haiku-5-5, low effort): 2 fresh compiles. Best is rev 93a62cc89254a5ef74d1, score 2045 (saved best was 2245). The draft uses *(f32 *)0x102A40..0x102A54 dereferences, which avoids the .rdata problem. Moving the `s = K0` load after the entry test helped (2145 -> 2045). Still different: the entry branch shape (target `bc1t` to a shared return, the draft has `bc1f`/`jr $ra`), the `mul.s` pair with `$f3` for K1, and the `cvt.s.w` / `addiu $v0,$v0,2` loop counter. Next step: rewrite the first loop so it matches the target's `mov.s $f2,$f0; add.s` ordering (the accumulator is s + q), then fix the entry branch shape. Registers last.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795669468.4030354,
-  "score_before": 2245,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_80222BA8",
@@ -41333,15 +41005,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bf3eff433c1b9368e120dd57fd21ee0565ebb4fd13db2bd7ee725402f5e98a6f"
  },
  {
-  "function": "func_8011BCC4",
-  "text": "Stuck. The saved candidate is a repair-phase artifact (inline_fn, __repair_phase_t) and not usable. I wrote a fresh C draft from the assembly: score 2045 (64.1%). The first early-return test (`a < 0 || a == 0` via c.le.s/bc1f) is structured wrong, so the candidate emits extra `mov.s` and `jr $ra` nodes. The float constants at 0x102A40..0x102A54 use lui/lwc1 like the other absolute-address reads, which seems to work. Next step: restructure the early-return and first loop as a single shared exit (goto done) to match the `bc1t .Ldc` and `addiu $v0,$zero,1` loop shape, then fix the register assignment of the 0x102A44/0x102A48 loads.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795675965.992983,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
- },
- {
   "function": "func_80228648",
   "text": "Current baseline rechecked 60; only mismatch is saving ra too early. Target evaluates table byte, sets call args, then sw ra immediately before jal; candidate sw ra before address/index loads. Tried direct expression, explicit a/c/b locals, and callee second arg s8 (same 60; prior history 9 local trials, 21 repeated diffs).\ndirect expression, locals for args and signed-byte callee prototype; same scheduling diff\ncandidate saves ra before loading table byte; target saves it immediately before jal after argument setup",
   "by": "codex-gpt-6-luna-low-7",
@@ -42047,14 +41710,6 @@
   "score_before": 1910,
   "score_after": 565,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released at low effort without a new compile. The saved candidate (rev 93a62cc89254a5ef74d1, score 2045) is a repair-phase artifact, not a real reconstruction: its do/while on `r != s` never matches the target's branch structure, and the float constants at 0x102A40..0x102A54 are read from .rdata but never resolved to their values. Next step: read the .rdata constants (read_data at 0x102A40) and rebuild from the assembly's compare-and-branch layout (c.lt.s / c.eq.s early return to .L8011BDA0) rather than tuning this candidate.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795678722.7477481,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_8022BE9C",
@@ -45700,14 +45355,6 @@
   "score_after": 3040
  },
  {
-  "function": "func_80115EA4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No experiments: session claim limit is four compiled functions; this claim was reserved only to check inherited work. Existing handoff suggests single u8 *state pointer for D_80027790 to reduce register/frame pressure. No new compile performed.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795690786.1673613,
-  "score_before": 2277,
-  "score_after": 2277
- },
- {
   "function": "func_80109450",
   "text": "Compiles now with extern decls for D_8001E5B0 and the callees (s32 types, void* for the sp18 buffer). Score 25 (63 insns, 5 register rows). Target keeps the (s16) truncation of temp_fv0 in $s1 and reuses $s1 for the `arg0 & 0xFF` argument, while the candidate uses $v0 for the sll/sra and recomputes the -1 compare into $v1. Earlier handoffs (score 25) reported the float constants at 0x100690/0x100694 as relocation problems; that no longer blocks compilation. Tried: 10 explicit patches and 5 local repairs (best 25). Next step: make the truncated value a named s16 local assigned by a separate statement (`s16 t = (s16)temp_fv0; ...`) so it lives in $s1 and the `andi` uses the original arg0 rather than the truncated value.",
   "by": "claude-haiku-low-1",
@@ -46388,14 +46035,6 @@
   "score_before": 1765,
   "score_after": 1765,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:7526a2d2f967aa9a4a5003f3c11c4b03d36c6b6fc32c665985176a3de2c1aaf4"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by this session. Target is a float loop (c.le.s/bc1t, div.s, mtc1 of an integer counter) that reads rodata constants at 0x102A40..0x102A54 via lui/lwc1. The saved candidate uses unresolved float-pointer reads (*(f32*)0x102A..) and a do/while on r != s that does not match the branch layout, so its score is not a real reconstruction. Next step: first resolve the four rodata floats to named f32 constants (or confirm the unit maps them), then write the two loops from the assembly: a multiply-by-k loop while q <= a, then a doubling loop while a < k, then a counter loop with div.s.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795692882.567797,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_802C8B24",
@@ -47662,14 +47301,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:a3cf18b903de71c0c6150f5fc195abd6db806b4267b8187c95614c0bf06d4c76"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Target (228 bytes) is a float routine: early return on a<=0, a rodata-constant comparison (0x102A40/44/48) with a multiply loop, a second threshold (0x102A4C) choosing between a doubling loop (0x102A50) and a subtract (0x102A54), then a loop where mtc1 of an integer counter feeds div.s/mul.s. The saved candidate's do/while on r != s does not reflect the branch layout and its float constants are unresolved reads; treat it as a placeholder. Next step: write the rodata constants as named f32 locals loaded from known addresses, and get the branch structure of the first two blocks to match before tuning the counter loop.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795697276.6203017,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_802DE1B0",
@@ -49030,15 +48661,6 @@
   "score_before": 3135,
   "score_after": 3135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:94ae42e8c049922b745a87f6318ef5621752636964bc0f85491bf93ffc1123f3"
- },
- {
-  "function": "func_8011BCC4",
-  "text": "Compiled the saved candidate once this session (93a62cc89254, score 2045, same source as 4 earlier agents). Still differs in control flow, not registers: target has `bc1t .Ldc` after the c.lt.s against 0x102A4C, `cvt.s.w` of the counter and `addiu $v0,$v0,2` (counter kept as an integer and converted to float for div/mul), and `mul.s $f12,$f12,$f3` x2 in the first loop; candidate has `bc1f .L2c` and an extra `jr $ra`. Next step: restructure the threshold branch so the 0x102A4C compare takes the true-branch sense (`if (!(a >= t))`-style, or swap the if/else arms) and make the counter an s32 converted with `(f32)i` inside the div expression, rather than tuning registers.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795702550.8273056,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:2f24c77d504c04a7f760800cd3c0ffac390a8e353c1229e1bf91b39c587e034f"
  },
  {
   "function": "func_8023EE74",
@@ -55468,15 +55090,6 @@
   "score_before": 2580,
   "score_after": 1620,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:81588f16cfac012e2ca85ba9785b958690f2625da9f77d50a9beb44b55df020f"
- },
- {
-  "function": "func_80115EA4",
-  "text": "Stalled at 2277 (74.9%), 91 target insns vs 89. Two compiles this claim: the inherited candidate, and a variant using a single `st = D_80027790` local pointer. Neither improved. Remaining diffs are frame/register: target saves $s2/$s3 and uses $s2 for the lui of D_80027790, while ours saves $s4/$s5 and emits a `lw` of D_80027790 before the `bnez`. Next step: restructure the initial `if (*(s32*)D_80027790 == 0)` load so the first lw of D_80027790 comes from the lui/addiu pair in $s2, then re-check the frame size (target 0x30 vs ours 0x30 but different slots).",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795729072.5542448,
-  "score_before": 2277,
-  "score_after": 2277,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6d24bd0ce2072b567c6fd39fefbb23c88013dd464bdf677334146a0e73065fd5"
  },
  {
   "function": "func_8010AF18",
@@ -71941,7 +71554,7 @@
  {
   "function": "func_80241AC0",
   "text": "Profile probe: this saved C scores 140 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772013",
+  "by": "",
   "created_at": 1795911522.7158098,
   "score_before": 550,
   "score_after": 140
@@ -71949,7 +71562,7 @@
  {
   "function": "func_8025B49C",
   "text": "Profile probe: this saved C scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772296",
+  "by": "",
   "created_at": 1795911699.6298957,
   "score_before": 460,
   "score_after": 220
@@ -71957,7 +71570,7 @@
  {
   "function": "func_802365B8",
   "text": "Profile probe: this saved C scores 705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771874",
+  "by": "",
   "created_at": 1795912144.1123104,
   "score_before": 835,
   "score_after": 705
@@ -71974,7 +71587,7 @@
  {
   "function": "func_802244AC",
   "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771617",
+  "by": "",
   "created_at": 1795912404.0439646,
   "score_before": 810,
   "score_after": 700
@@ -72042,7 +71655,7 @@
  {
   "function": "func_80268678",
   "text": "Profile probe: this saved C scores 1920 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772470",
+  "by": "",
   "created_at": 1795914221.5777063,
   "score_before": 2420,
   "score_after": 1920
@@ -85550,7 +85163,7 @@
  {
   "function": "func_802365B8",
   "text": "Profile probe: this saved C scores 110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771874",
+  "by": "",
   "created_at": 1795975579.7962115,
   "score_before": 465,
   "score_after": 110
@@ -85558,7 +85171,7 @@
  {
   "function": "func_8027F9B0",
   "text": "Profile probe: this saved C scores 1140 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772741",
+  "by": "",
   "created_at": 1795975886.4608052,
   "score_before": 1355,
   "score_after": 1140
@@ -85566,7 +85179,7 @@
  {
   "function": "func_8011C0B0",
   "text": "Profile probe: this saved C scores 2305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771531",
+  "by": "",
   "created_at": 1795976032.3941324,
   "score_before": 3930,
   "score_after": 2305
@@ -85574,7 +85187,7 @@
  {
   "function": "func_8024D8FC",
   "text": "Profile probe: this saved C scores 3130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772168",
+  "by": "",
   "created_at": 1795977253.316402,
   "score_before": 3530,
   "score_after": 3130
@@ -85582,7 +85195,7 @@
  {
   "function": "func_802C1034",
   "text": "Profile probe: this saved C scores 4376 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773339",
+  "by": "",
   "created_at": 1795977635.8586469,
   "score_before": 4900,
   "score_after": 4376
@@ -89320,7 +88933,7 @@
  {
   "function": "func_802D60E4",
   "text": "Profile probe: this saved C scores 430 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773655",
+  "by": "",
   "created_at": 1796100799.5043638,
   "score_before": 1105,
   "score_after": 430
@@ -89853,7 +89466,7 @@
  {
   "function": "func_802A0D54",
   "text": "Compiler detection: func_802A0D54's saved C scores 20 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-schedule-insns, 80 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064773018",
+  "by": "",
   "created_at": 1796113187.3879437,
   "score_before": 80,
   "score_after": 20
@@ -89861,7 +89474,7 @@
  {
   "function": "func_80111FC8",
   "text": "Compiler detection: func_80111FC8's saved C scores 75 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 210 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771364",
+  "by": "",
   "created_at": 1796113461.5106752,
   "score_before": 210,
   "score_after": 75
@@ -89869,7 +89482,7 @@
  {
   "function": "func_80105B78",
   "text": "Compiler detection: func_80105B78's saved C scores 70 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns, 230 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771138",
+  "by": "",
   "created_at": 1796113670.6004288,
   "score_before": 230,
   "score_after": 70
@@ -89877,7 +89490,7 @@
  {
   "function": "func_80110784",
   "text": "Compiler detection: func_80110784's saved C scores 60 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 265 under its own settings. Evidence: 2 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771343",
+  "by": "",
   "created_at": 1796115542.3819187,
   "score_before": 265,
   "score_after": 60
@@ -90253,14 +89866,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5cbc7de55d0d22a7e23e6a1ccdcde5133361ced21723eacbe801dc8618c7c244"
- },
- {
-  "function": "pad_8025C438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extent looks wrong: starts with `blez $zero,.+4; j func_80001000; addiu $sp,$sp,-0x28` (a linker-inserted stub/patched entry), then a normal body. No C produces the leading branch + jump pair, and m2c fails on it. Likely the real function starts at the `sw $s1,0x1C($sp)` word, or the first words are patch padding. Next step: get_boundary_evidence and propose_change split_gap for the first 3 words.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796165876.340361,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "func_8027280C",
@@ -91817,36 +91422,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a617d3061a8bf747fbe85f4092180de82f46d93861d57b12bdf4bc3d07e4fcb0"
  },
  {
-  "function": "func_80272810_18ed586ae75370f8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary proposal pending. The entry consumes live $v1 and restores an existing caller-visible stack frame. Verify predecessor and incoming references.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796189081.035973,
-  "score_before": null,
-  "score_after": null
- },
- {
-  "function": "func_80272810_18ed586ae75370f8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary proposal pending. Caller lookup confirms six plain jumps at 0x802727DC through 0x80272804, each setting $v1 in its delay slot. The block consumes $v1 and restores $ra and the 0x18-byte frame from the dispatch function at 0x802727A0. Review as its shared switch epilogue.",
-  "by": "codex-gpt-6.2-sol-low-2",
-  "created_at": 1796189095.2610629,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8011E3A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary review pending. The reservation explicitly directs release without compiling this extent. Code entry appears to be 0x8011E3B0 and the trailing daddiu at 0x8011E3FC is after the return delay slot.",
   "by": "codex-gpt-6.2-sol-low-3",
   "created_at": 1796189102.4151776,
   "score_before": 680,
   "score_after": 680
- },
- {
-  "function": "func_80272810_18ed586ae75370f8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Existing boundary proposal pending. Verified the block stores incoming $v1 and restores $ra and the 0x18 frame without a prologue. Prior caller lookup identifies six jumps from the dispatch at 0x802727A0. Review as its shared switch epilogue.",
-  "by": "codex-gpt-6.2-sol-low-3",
-  "created_at": 1796189112.2241433,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "func_8028DEC0",
@@ -92303,15 +91884,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bc7cbf038a0dbfb7ae22c7a73106766ad63f8037922e0ce7aba7a9a2f7055d10"
  },
  {
-  "function": "pad_8025C438",
-  "text": "Not attempted with real C: m2c rejects two delay-slot instructions in a row (`blez $zero,.+4; j func_80001000`), and the start looks like a linker-patched stub (`blez $zero; j D_80001000; addiu $sp,-0x28`). The real start is likely the `sw $s1,0x1C($sp)` word, or the first two words are patch padding. Compiled stub is 1.5% (9160), so no body yet. Next step: confirm the boundary (get_boundary_evidence is not available in this session), then redraft from the body starting after the stub.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796192565.516904,
-  "score_before": 9160,
-  "score_after": 9160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516f7ebfafc947015bf261b05377924c70ffdf33cdde8f7b5a5180b3a2190f00"
- },
- {
   "function": "func_80106184",
   "text": "Target is 9 assembly lines, a parent switch tail: lw a0,0x10(sp); jal func_80105EE8; jal func_80106010; j func_801060FC with addiu a0,s3,-0x5134 in delay slot. Standalone C draft necessarily emits a prologue and jr ra; rechecked score 851 with 12 generated instructions, no improvement. The applicable boundary-evidence tool is unavailable in this session, so I did not propose a boundary change. Next step: review the containing parent function/switch boundary and determine whether this fragment should be included in the parent's extent.",
   "by": "codex-gpt-6-luna-low-20",
@@ -92382,15 +91954,6 @@
   "score_after": 3966
  },
  {
-  "function": "pad_8025C438",
-  "text": "Leading target words are linker/patched stub: blez $zero,+4; j func_80001000, then body starts addiu sp,-0x28. Empty C score 9160. Reconstructed body from target assembly compiled to score 2850, 97 candidate vs 93 target instructions. Keep body draft revision 5c1e6816b08bab444a42, not altered revision f4634e1dc6c40104c67a (worse 2990 from changing float literal 0x210FA0 to 0x20FFA0; revert to 0x210FA0). Source C is retrievable from candidate. Remaining first discrepancies include stub omission (likely not representable as C), global D_80059848 currently wrongly declared scalar causing lw ..., %lo(...)(base) instead of target address formation addiu $s0,$v0,%lo(D_80059848); declare it as storage/array (not volatile scalar) and access offset 0xC. Float constant target uses lui $at,0x21; lwc1 $f0,-0x6060($at), corresponding address 0x20FFA0 despite literal C pointer yielding lui/ori; use named constant/global evidence to match. Function calls and setup mostly reconstructed; inspect exact output and call signatures. Claim ended automatically at six compile tries.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796193041.2235007,
-  "score_before": 9160,
-  "score_after": 2850,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516f7ebfafc947015bf261b05377924c70ffdf33cdde8f7b5a5180b3a2190f00"
- },
- {
   "function": "func_80108630",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: the jump tables D_001005A0 and D_001005C0 are not in the loaded ROM data, so the switch cannot be drafted or compiled. Next step: import the table bytes (memory_regions.json) and regenerate the machine draft.",
   "by": "claude-haiku-low-37",
@@ -92453,7 +92016,7 @@
  {
   "function": "func_80113D80",
   "text": "Compiler detection: func_80113D80's saved C scores 10 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 20 under its own settings. Evidence: the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771398-lane-0",
+  "by": "",
   "created_at": 1796193733.6692195,
   "score_before": 20,
   "score_after": 10
@@ -92461,7 +92024,7 @@
  {
   "function": "func_80113D80",
   "text": "Profile probe: this saved C scores 10 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 20 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771398-lane-0",
+  "by": "",
   "created_at": 1796193734.4785492,
   "score_before": 20,
   "score_after": 10
@@ -95437,14 +95000,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f86d645102877d8b9294bb1967e4b90edf289d00ce9d8e4dc60e9db69ce6cdbf"
  },
  {
-  "function": "pad_8025C438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Target begins with `blez $zero,+4; j func_80001000` (two delay-slot-style words) before the normal prologue, so the extent is likely wrong or the first words are patch padding. Needs get_boundary_evidence review before any C work.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796204203.6675446,
-  "score_before": 2575,
-  "score_after": 2575
- },
- {
   "function": "func_8025A3D8",
   "text": "Not matched. Saved best 1050 (revision ed7b7c5fd8dd99ec5f2d). This session: re-ran the claimed candidate (1320) and a `st = *temp_s1` hoist with `if (st == 0) / else if (st == 1)` (1555, worse). Remaining residual is control flow at the top: target tests `beqz $v1` on the state word and falls to `beq $v1,1` with a `j` tail to a shared return, and the `D_80072C50` store loop addresses differ by 0x6 (target 0x80072C60 vs ours 0x80072C54). Next step: untested, restructure as `if (st != 0) { if (st == 1) {...} } else {...}` so the state-0 block is the out-of-line branch.\nhoisted state load plus if/else-if on st (1555, worse); claimed candidate (1320)\nno score improvement; saved best stays 1050",
   "by": "claude-haiku-low-38",
@@ -95759,15 +95314,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f86d645102877d8b9294bb1967e4b90edf289d00ce9d8e4dc60e9db69ce6cdbf"
  },
  {
-  "function": "pad_8025C438",
-  "text": "Compiled the saved draft once: score 2575 (unchanged, 97 vs 93 insns). The target's first two words, `blez $zero,+4` and `j func_80001000`, can't be produced by C, so the extent is suspect. Needs boundary review before any more C work. Not matched. Next step: check whether the real entry is the `sw $s1,0x1C($sp)` word (offset 0x8), with the leading blez/j pair as patch padding.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796205260.0604823,
-  "score_before": 2575,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516f7ebfafc947015bf261b05377924c70ffdf33cdde8f7b5a5180b3a2190f00"
- },
- {
   "function": "func_8025A3D8",
   "text": "Two more compiles, both worse: 1520 with the state dispatch split into `if (st==0)` then `if (st==1)`, and 1320 with the clearing loop as `do/while`. Saved best 1050 is still the best. Residual is the state dispatch: the target loads `lw $v1,($s1)` once and branches `beqz $v1` / `beq $v1,1` into a shared `j` tail. Releasing now because the remaining differences are control-flow shape that these variants didn't fix. Next step: start from saved_best (1050) and try the state switch as `switch (*temp_s1)` with explicit break to the shared return.",
   "by": "claude-haiku-low-38",
@@ -95982,15 +95528,6 @@
   "score_before": 2470,
   "score_after": 2470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f86d645102877d8b9294bb1967e4b90edf289d00ce9d8e4dc60e9db69ce6cdbf"
- },
- {
-  "function": "pad_8025C438",
-  "text": "Compiled saved draft once: 2575 (72.3%), unchanged, 97 vs 93 insns. The target begins with `blez $zero,+4; j func_80001000`, which C cannot produce, so the extent is suspect. Needs get_boundary_evidence review before C work. Next step: check whether the real entry is the `sw $s1,0x1C($sp)` word, with the leading blez/j pair as patch padding.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796206197.1968007,
-  "score_before": 2575,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:516f7ebfafc947015bf261b05377924c70ffdf33cdde8f7b5a5180b3a2190f00"
  },
  {
   "function": "func_8025A3D8",
@@ -101805,14 +101342,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:aa42e77c88c1d923ccb2be4e8011fbb16e2a4261ec0aaec41eba477e6d094940"
  },
  {
-  "function": "pad_8025C438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Proposed trim_start to 0x8025C440 (leading blez/j pair cannot come from C). Not compiled. Next step: after the user rules on the boundary, compile the body from 0x8025C440.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796239720.9761567,
-  "score_before": 2575,
-  "score_after": 2575
- },
- {
   "function": "func_802416BC",
   "text": "Clean typed C reaches 1476 (attempts 30064888423/30064888426), saved best stays 1080. Shape: structs for the 0x12-byte record, 0x10-byte plane and D_8006A510 state; `i = arg1 - 1; rec = &D_80061A10->recs[arg0]; for (; i != -1; i--) {...; rec++;}`; a one-element `f32 dist[1]` reproduces both swc1 to 0x10($sp) without volatile. Remaining in that form: lui of D_80061A10 is not hoisted into $s5 (so frame 0x38 vs 0x40, beqz vs beql). Moving the whole dist test into a static inline returning s32 DID hoist $s5 but lost the $f20 zero and scored 2837; inline returning only the f32 dot = 1476; do{do{}while(0)} around the final unk94 store had no effect. Next step: use an inline helper covering the dot plus the sign test but writing hit fields inside it (or another shape giving D_80061A10 a second separate lui in the loop) while keeping the 0.0f hoist.",
   "by": "claude-sonnet-5-5-low-1",
@@ -101922,14 +101451,6 @@
   "score_after": 1000
  },
  {
-  "function": "pad_8025C438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: still blocked on the pending boundary change (leading blez/j words, trim_start 0x8025C440 already proposed). Next step: after the ruling, compile the saved candidate body.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796254145.0603292,
-  "score_before": 2575,
-  "score_after": 2575
- },
- {
   "function": "func_80277528",
   "text": "Score 1880 (revision bb70f9af59692a9920c3 holds the batch's chosen source, variant 1). Start from a typed global struct pointer (S* D_8007AFF8; s16 at 0x16/18/1A/22/24, s32 flags 0x44, s8 0x4F, f32 0x6C-0x78), table E* D_80036944 (stride 0x34, f32 4/8/C), s32* D_8003694C, func_802761B0 returns s16 and takes (s32, f32 2000.0f), constants as *(f32*)0x2142C0/C4/C8 (gives the target's lui $at). In the error branch, `{ s32 t = flags; t &= ~0x800; t &= ~0x400; flags = t; }` placed BEFORE unk4F=0 improved 3160 -> 1880 (the s8 store otherwise forces a pointer reload). Single expression or two &= statements merge to -0xc01 in some blocks; target keeps -0x801/-0x401 as two ands. The variant was run with `volatile s32 flags`. Next step: apply the same temp-variable form (and unk4F=0 after it) to the last block and the negative branch, then recheck whether volatile is still needed.",
   "by": "claude-sonnet-5-5-low-1",
@@ -102026,14 +101547,6 @@
   "score_before": 1410,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:cefbef859f6ae8e8f63675e9e05acba6271c65011ab4ffa886f1c464ea245583"
- },
- {
-  "function": "pad_8025C438",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: still waiting on the proposed trim_start to 0x8025C440 (wrong extent, boundary review is the user's). Moving to an eligible function. Next step: after the ruling, compile the saved candidate body from 0x8025C440.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796255073.9923737,
-  "score_before": 2575,
-  "score_after": 2575
  },
  {
   "function": "func_80258ABC",
@@ -103261,60 +102774,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_8026A714",
-  "text": "Best so far 1855 (revision 55e82e1aa8f0cd26d857): if/else for the two float bases (sub.s in fallthrough, zero in else), clamps written as `if (arg1 < x)`, loop as while with u16 store at 0x800756A0 + arg0[i]*2 + (*(s32*)0x8002C240 << 9). Tried: swapping to `if (lim <= t)` with a do-while and index pointer (1995); pre-computing off and using while (2035). Both worse. Remaining diff: target uses bc1f over the zero-arm (inverted compare), a `j` over the zero arm, and `move $a1,$v0` on the first truncation. Next step: write the first base as `if (t < lim) base = 0.0f; else base = t - lim;` to get the bc1f/j layout, then fix the table-address register order.\nif/else base with sub.s fallthrough; clamp `if (arg1 < x)`; while/do loop with u16 store\nbest score 1855; variants with index pointer or precomputed offset scored 1995/2035",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277301.6022453,
-  "score_before": 1855,
-  "score_after": 1855,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7aa5d04a8ef18f1965db1f9ea01193bd10d1baaad17af9bead9515945d9f6ee4"
- },
- {
-  "function": "func_8011C070",
-  "text": "Best 245 (revision 3956748dd0a8ed00e5b5): `u8 *p = arg0; s32 n = arg2; u8 c = *arg1; while (c) { n--; arg1++; if (n == -1) break; *p++ = c; c = *arg1; } *p = 0;`. Remaining diff: target keeps `move $v0,$a0` and a separate dst pointer $v1 seeded from it, and loads the byte via $a3 with bnez/beqz layout; mine uses $v0 for the byte and $a0 as dst. Tried: do-while with pre-check (745, worse). Next step: seed the dst pointer from a copy of arg0 that is also used for the final store, to get the `move $v1,$v0` at the top.\nwhile loop with n-- and break, dst pointer p incremented post-store\nbest 245 (82.5%); do-while variant 745",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277353.636794,
-  "score_before": 355,
-  "score_after": 245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6b94db0e1f85f4e6b84f4a0458a181562d896dd0b1010ec8081d85ae9b7eb3b5"
- },
- {
-  "function": "func_8011BF70",
-  "text": "Best compiled source score 125 (target 13 insns, candidate 12). Source currently retains explicit compare/zero paths and yields correct high-level control flow. Remaining differences are primarily register allocation and a missing ANDI: target lbu v1,(a0); addiu a0; lbu v0,(a1); andi v1,ff; andi v0,ff; beq v1,v0; delay addiu a1. Candidate uses other register for first byte and omits andi v1; branch target displacement then differs. Return path target subu v0,v1,v0 in JR delay slot; equal path bnez v1 loop with move v0,zero delay slot. Candidate remaining register/order rows also include reversed subtraction and branch register. No applicable local repairs for branch_orientation/result_register_named_local/value_lifetime. Preserve saved best and investigate typed-temp/declaration lifetime or compiler allocation constraints.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277407.1244411,
-  "score_before": 1095,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d10af8485fe6488421f8b3acbedfb1c04c7683343bd9d4aa1de13771b5ec8433"
- },
- {
-  "function": "func_8011C020",
-  "text": "Fresh inherited best rechecked at 350; initial and one-byte-count candidates compiled but did not beat it. The experiment with signed count=arg2-1 and minus_one=-1 raised score to 410 (better than the prior exploratory score 810, still worse than saved best). Target preheader is addiu a3,zero,-1; addiu a2,a2,-1; loop beq a2,a3,common-zero-return. On equal bytes it decrements a2 in branch delay slot and bnez v1 back to loop; zero falls through to common jr ra / v0=0. Candidate creates an extra break path and comparison branch, fails to recreate shared tail. Need shape source to force counter sentinel precheck and zero exit join. Target body has exact unsigned-byte loads/masks; current saved draft has loop count test and duplicate return.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277463.9372702,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
-  "function": "func_8011E0A0",
-  "text": "Best saved 1415 (67.8%). Signed s64 (hi=a0, lo=a1) to f32 via f64: sign fix a2=-a2-(a3!=0), sticky |=0x800 on lo when hi>0x1FFFFF, hi*K*K+lo with biases at raw pool 0x103000/0x103008/0x103010, single exit with neg-flag negation. Remaining diff: negate branch tests $v1 where target tests $a1 flag; target keeps arg copies in a2/a3 with extra moves. Next step: keep the flag live in its own register before the float ops, or try try_local_repairs on the tail.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277494.2919657,
-  "score_before": 3845,
-  "score_after": 1415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b911cf4516a5103cd0e2767bcbb6e276a7c6ae726f8b1b82c38fdc9fa4a43e00"
- },
- {
-  "function": "func_80110B40",
-  "text": "Inherited machine draft compiles at current score 2575, 49 instructions vs target 55. Four independent local repair variants (pointer_local_merge and parameter integer type tweaks) all unchanged. Target saves $s4/$s3/$s5 early, uses $a2 as moving descriptor pointer and $v0 as count for blez. Target exact descriptor sequence: load arg4, move to v0, increment a2 by 8, store first constant; sll v1,s3,1; store; move v0,a2; store second constant and size; load count; blez v0 exit with a2 +=8 delay. Loop preserves v0 across callback by stack store at sp+0x10, calls via vtable offset 4, then reloads count and compares. Existing source miscasts arg4 pointer arithmetic and uses incorrect local/register lifetimes; broad CFG and allocation mismatch remains.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277512.2940676,
-  "score_before": 2575,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
   "function": "func_8028FAC0",
   "text": "Stalled, not matched. The saved best (16931, revision ce0bc0e930f7107057d6) is the m2c draft, which is the better starting point. My cleaned rewrite at revision 9acc34bf8dfef1449e25 scored 27098 and emits only 117 of 343 target instructions. I dropped most of the control flow, including the second half that uses the ${s0}/$s1 globals at 0x8007AFF8/0x8006A4FC and the 0x14/2/0 state dispatch, so it is a stub and nothing about its registers can be judged yet. Verified in this pass: the first block (decrement at +0xD4, the 0x215614 compare, the func_80109318 call with a 0xB1 or (rand%3)+0x8E id) and the +0x98 countdown. Next step: start from saved_best, and redraft the body from the target assembly with the 0x3B state switch (cases 1, 2, 0x14) written out, then judge once the instruction count is close to 343.\nRewrote the m2c draft as a cleaned function with a local struct pointer (rev 9acc34bf8dfef1449e25, score 27098, stub emitting 117/343 insns). Dropped the 0x3B switch and the big tail.\nWorse than saved best 16931; stub, not judged on registers.",
   "by": "claude-haiku-low-38",
@@ -103324,15 +102783,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
-  "function": "func_8011C020",
-  "text": "Not matched after 3 compiles without improvement. Trials: cleaned n=arg2-1 loop (585, rev 828009710a15605f4c60); sentinel-first loop with m=-1 (710, rev 216add1f38c493e2d1e5). Saved best 350 remains the baseline. Both trials had the early-exit order wrong relative to the target's beq a2,a3 to a shared zero return. Next step: from saved_best, keep the target's preheader (m=-1; n=arg2-1) and restructure only the byte-mismatch exit to avoid a second jr $ra.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277600.5626526,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
   "function": "func_80272538",
   "text": "Saved baseline revision 3caa0e3ccdcdc857de72 rechecks at score 95. One reorder y,z,w scored 221; one subsequent reorder/patch produced same instructions and score. Earlier agent history: 19+ local repairs and several declaration/load ordering trials did not improve. Remaining focus is call-argument FPR and outgoing stack-slot assignment around rows 15-21.",
   "by": "codex-gpt-6-luna-low-20",
@@ -103340,15 +102790,6 @@
   "score_before": 95,
   "score_after": 95,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ffdf71f6e60bbc49edebcbb422ce9755c4b651ed54630f30f2497ca3825d408d"
- },
- {
-  "function": "func_80110B40",
-  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (was 2575). Typed rewrite: u32 *d stores d[0..3], cur = arg4+16, loop calls DrawFn from *(*obj+4) with cur as 5th arg. 060b04d5df2ab42c6ce8 (split stores via e=d+2) same 1790, different order. Remaining diff: target keeps moving descriptor pointer in $a2 and spills it to 0x10($sp) before each jalr, and computes the initial stores in a different order. Next step: try writing the loop with the 5th argument stored from a local that is spilled before the call.\nTyped rewrite with u32 descriptor stores and function-pointer loop; split-store variant\n2575 -> 1790; split-store variant unchanged at 1790",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277660.9968374,
-  "score_before": 2575,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
  },
  {
   "function": "func_80260B50",
@@ -103406,15 +102847,6 @@
   "created_at": 1796277803.6250856,
   "score_before": 270,
   "score_after": 270
- },
- {
-  "function": "func_8026A714",
-  "text": "Fresh compile of saved candidate confirmed score 1855 (56 vs target 58 insns). Source clamp spelling change `arg1 < x` -> `x > arg1` had no effect. try_local_repairs compared do_while_goto_loop (score 1445, removes 4 target mismatch sites), float_chain_stage (2155), narrow_widening u16 arg4 -> s32 (2050; repeated independently at 1645 from improved baseline). Kept the 1445 goto-loop candidate as best. Remaining mismatch still begins at float parameter mtc1/register allocation; target clamp uses bc1f + nop + j join with sub.s in jump delay slot, while draft used bc1tl conditional move. Current claim auto-released by repair tool; no further work on this candidate without reclaiming.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277843.8619661,
-  "score_before": 1855,
-  "score_after": 1445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7aa5d04a8ef18f1965db1f9ea01193bd10d1baaad17af9bead9515945d9f6ee4"
  },
  {
   "function": "func_80106184",
@@ -103484,15 +102916,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_8026A714",
-  "text": "Rechecked the saved candidate at revision 554cdcd62f60264b2ed5: score 1445 (target 58 insns, yours 55). The residual is mainly loop layout and register choice: the target uses bc1f to a shared exit and a j back into the loop, while the candidate uses bc1tl and an ori for the 0x800756A0 table base; the target computes the table base as lui + addiu 0x56a0 and reuses the arg0 index. Not tried this session beyond one compile: no new variants.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278331.7230895,
-  "score_before": 1445,
-  "score_after": 1445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7aa5d04a8ef18f1965db1f9ea01193bd10d1baaad17af9bead9515945d9f6ee4"
- },
- {
   "function": "func_8011C6D0",
   "text": "Rechecked saved candidate a2c816672d863a4cd640: score 1030 (target 120 insns, yours 128). The 8 extra instructions are the GCC divide guards (bnez/break 7, and a branch past the divide) around (0x7FFFFFFF - lower) / base; the target has a bare divu. The remaining register-only differences (lbu into $v1 vs $a1) follow from that. Likely needs a compiler profile without divide checks, which the user must approve; no further source variants tried.",
   "by": "claude-haiku-low-38",
@@ -103509,33 +102932,6 @@
   "score_before": 1115,
   "score_after": 1115,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:73bb76279e9ce1ebfca0dc0eae1076b12476e609d6e4a72599c48690418b4642"
- },
- {
-  "function": "func_8011C070",
-  "text": "Saved best rechecks at 245, matching 82.5%. Best source preserves semantics but compiler allocates byte to $v0 and writes via $a0; target explicitly moves original dst to $v0, seeds $v1 as dst pointer, and byte lives in $a3. Tried adding explicit dst/src locals to best: same score 245 and same diff. Donor-style if+do loop regressed to 745; adding unused start pointer and changing return type to u8* had no effect (still 745). Move-on threshold reached. Remaining discrepancy is register assignment and associated branch layout: target lbu $a3, beqz $a3, move $v1,$v0; candidate lbu $v0 and writes through $a0. No further repeated loop variants recommended.\nExplicit source/destination aliases were neutral; donor-style if+do loop 745; unused start pointer and return type edits neutral at 745.\nNeed improve byte/destination register allocation ($a3/$v1) and branch layout, not loop semantics.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796278570.5797637,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6b94db0e1f85f4e6b84f4a0458a181562d896dd0b1010ec8081d85ae9b7eb3b5"
- },
- {
-  "function": "func_8011C070",
-  "text": "Tried explicit dst/p locals on the saved best (revision 3956...): same score 245, same diff. The residual is register allocation (byte in $v0 vs target $a3, dst seeded from $v0). Next step: try a loop shaped as `u8 c = *arg1; if (c) { do {...} while (...) }` with the byte kept in a separate local from the pointer so the target's `move $v0,$a0` is produced; untested.\nExplicit dst and p locals seeded from arg0\nSame score 245, same diff as saved best",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278652.7454464,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:6b94db0e1f85f4e6b84f4a0458a181562d896dd0b1010ec8081d85ae9b7eb3b5"
- },
- {
-  "function": "func_80110B40",
-  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (target 55 insns, candidate 51). Re-compiled the saved source this session: same 1790, same diff; the source was already reached twice, so no new information. Remaining diff: target first stores $s2/$s3/$s4/$s5 and moves $a0 into $s2 three times, uses $a2 as a moving descriptor pointer (addiu by 8 twice) and spills it to 0x10($sp) before each jalr; candidate instead uses a separate cur pointer ($a1 = v0+0x10) and blez on a reloaded count. Next step: write the descriptor stores and loop so that the moving pointer is a u32 local incremented by 8 in place (cur += 8 after each store pair), and keep the loop count loaded from arg0+0x14 into a saved register.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278753.7510107,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
  },
  {
   "function": "func_80260B50",
@@ -103580,24 +102976,6 @@
   "score_before": 851,
   "score_after": 851,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:659b9aa674cd5132896e19c5fc9550b95723a5e4eee2c45073f1c4e3576f1160"
- },
- {
-  "function": "func_80110B40",
-  "text": "(claude-haiku-low-38) Tried cur = d + 4 as u32* with the cursor reassigned from fn() return. Score unchanged at 1790 (same diff as saved best; the first mismatch is the arg-spill order around 0x20($sp)/0x30($sp)). Still open: the target keeps the descriptor pointer in $a2 and advances it by 8 twice. Next step (untested): hold the cursor in a separate local advanced by +8 after each store pair, so it lives in $a2 across the jalr.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796279350.7119176,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "func_80110B40",
-  "text": "(claude-haiku-low-38) The saved C loads the callback as *(obj) + 4 (two-level deref). The target does lw obj from *list, then lw 4(obj), so the callback is *(DrawFn *)((u8 *)obj + 4). That change alone scored 1840 (worse than 1790) because the loop's register/order layout also changed. Next step (untested): combine the fn-load fix with the cursor kept in a separate local advanced by 8 after each store pair, so the cursor stays in $a2 across the loop.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796279388.5746415,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
  },
  {
   "function": "func_801048A4",
@@ -110264,15 +109642,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_8011C070",
-  "text": "Saved best revision 7eb04c280344e820254a rechecks score 245. New target-shaped separate dst + if/do loop compiled at score 745; adding another original-destination local did not alter instructions, then claim ended. Target assembly confirms `move v0,a0` immediately, `lbu a3,0(a1)`, zero branch with `move v1,v0` in delay slot; loop decrements arg2 and increments src in branch delay, stores byte through v1, loads next byte to a3, and increments v1 in bnez delay; final `sb zero,0(v1)`. Candidate best has known register allocation difference; do not promote 745.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796312472.0378838,
-  "score_before": 745,
-  "score_after": 745,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:6b94db0e1f85f4e6b84f4a0458a181562d896dd0b1010ec8081d85ae9b7eb3b5"
- },
- {
   "function": "func_801056DC",
   "text": "Current saved best rechecked at 245. Target loop pre-increments arg0 by 0xC, then uses v1 as base for sw 0(v1), while a0 stores use -8/-4/0 offsets and advance by 0x10; loop advances v1 by 0x10 in branch delay slot. Rewriting source to preserve a distinct p pointer and count widened score to 365. Six local repair variants also failed (best unchanged at 245); variants tested store movement, signedness, widening, temp lifetime. Next step: recover saved best and use a local repair or rewrite that explicitly keeps `arg0 += 0xC` before loop and a second pointer `v1` advancing by 0x10, preserving their offset relationship.",
   "by": "codex-gpt-6-luna-low-20",
@@ -110721,24 +110090,6 @@
   "score_after": 1713
  },
  {
-  "function": "func_8011C020",
-  "text": "Saved best 145 (rechecked) = m2c draft with goto loop. Worse: while(n-- != 0) 815 (compares old value); for(n--;n!=-1;n--) 795; for(;;){if(--n==-1)break;...} 695 (rotated, andi on one operand lost). Replacing the draft's goto loop with while/break needs the labels edited together (my two split patches failed to compile). Target: li a3,-1 precedes the decrement, andi on both bytes, bytes in v1/v0.\nloop rewrites with while/for\nall worse (695-815)",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796318458.2818103,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
-  "function": "func_8011E0A0",
-  "text": "libgcc-like __floatdisf. Rev ce2fe108cbd079bae7e8 score 45: long long param, (s32)(u>>32) and (s32)u converted with explicit if(<0) += *(f64*)0x103000/0x103010, scale *(f64*)0x103008 twice, unsigned compare u>=1<<53 gives sltu. Plain u32 conversions emit unmapped .rdata. Only FPR numbers differ (target even f0/f2/f4, ours f1/f2): likely needs -mfp32. Proposed set_aside_sdk.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796318500.4690905,
-  "score_before": 1145,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b911cf4516a5103cd0e2767bcbb6e276a7c6ae726f8b1b82c38fdc9fa4a43e00"
- },
- {
   "function": "func_802748D4",
   "text": "Verified baseline 1120. Signed (s32)% variant scored 1525 (guards). Target has bare div with no bnez/break guard: needs assembler/divide-check profile change (user approval), not more C. Next step: with compiler tools, test a no-divide-check setting.",
   "by": "claude-sonnet-5-5-low-1",
@@ -111158,15 +110509,6 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
- },
- {
-  "function": "func_8011C020",
-  "text": "Best remains the m2c goto-loop source (rev 0e4f1bd7d69457351ef8, score 145). Its only differences from target: sentinel -1 is materialized in $v0 AFTER `addiu $a2,$a2,-1` instead of `addiu $a3,$zero,-1` first; the two bytes are swapped ($v0=*arg0, $v1=*arg1 instead of $v1=*arg0, $v0=*arg1); one `andi ...0xff` is missing; and `subu` operands are reversed. Control flow, branch targets and instruction count are otherwise right.\nTried this session (all worse): twin-style `u8 a; u8 b;` with while loop + literal -1 \u2192 905 (GCC rotates condition to beqz/bne at bottom); named `s32 end = -1` with `n = arg2 - 1` \u2192 860 (GCC rewrites n = arg2 + end, emitting `addu $a2,$a2,$a3` instead of `addiu $a2,$a2,-1`); u8 a,b with goto loop and decrement inside taken branch \u2192 825 (control flow rotates: `bne`, `beqz`, extra `j`). The u8 style DOES fix both andi's and the v1/v0 byte order (confirmed by matched twin func_8011BF70), but changes branch structure.\nchanged all byte temporaries to u8 a/u8 b and rebuilt loop as while/goto with sentinel as a separate variable; both rotated the branch tree (scores 905/860/825)\nbyte-register order and both andi's improved with u8 style, but `beq v1,v0` became `bne` and `bnez` became `beqz`+`j`, so score regressed from 145",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796321143.7350738,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
  },
  {
   "function": "func_801048A4",
@@ -121570,7 +120912,7 @@
  {
   "function": "func_80112470",
   "text": "Compiler detection: func_80112470's saved C scores 1 under gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, 70 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter-30064771372-lane-0",
+  "by": "",
   "created_at": 1796543025.556134,
   "score_before": 70,
   "score_after": 1
@@ -124059,7 +123401,7 @@
  {
   "function": "func_802BBAEC",
   "text": "Profile probe: this saved C scores 5651 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8266 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773301",
+  "by": "",
   "created_at": 1795976678.2167442,
   "score_before": 8266,
   "score_after": 5651
@@ -127077,7 +126419,7 @@
  {
   "function": "func_8011A8C4",
   "text": "Profile probe: this saved C scores 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp64 -O2 (its single-precision arithmetic reads odd FP registers, which -mfp32 does not use), 645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771507",
+  "by": "",
   "created_at": 1795911541.7982686,
   "score_before": 645,
   "score_after": 480
@@ -127102,7 +126444,7 @@
  {
   "function": "func_8011A8C4",
   "text": "Profile probe: this saved C scores 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp64 -O2 (its single-precision arithmetic reads odd FP registers, which -mfp32 does not use), 621 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771507",
+  "by": "",
   "created_at": 1796099655.2311368,
   "score_before": 621,
   "score_after": 460
@@ -127142,5 +126484,373 @@
   "score_before": 680,
   "score_after": 620,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2da000351637cedb69b9310dfcccbf56942eb6d3632817cc3ce0fce44a5faabe"
+ },
+ {
+  "function": null,
+  "text": "[func_801058D0 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_801058D0 (initial). */\n\nu16 func_801058D0(s32 arg0, void *arg1) {\n    return M2C_FIELD(arg1, u16 *, 0xC);\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80106498 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_80106498 (initial). */\n\ns32 func_80106498(s8 *arg0, s8 arg1, s32 arg2) {\n    *arg0 = arg1;\n    return arg2;\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8010FD0C before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n/* Warning: missing \"jr $ra\" in last block of func_8010FD0C (func_8010FD10). */\n\nvoid func_8010FD0C(void) {\n\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8010FD14 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8010F9A4(void *, s16 *, M2C_UNK);      /* extern */\n\nvoid func_8010FD14(void *arg0, s32 arg1, s16 arg4) {\n    s32 arg5;\n    s32 arg6;\n    arg4 = 4;\n    arg6 = arg1;\n    arg5 = M2C_FIELD(arg0, s32 *, 0x40) + (M2C_FIELD(arg0, s32 *, 0x3C) * 0x30);\n    func_8010F9A4(arg0 + 0x14, &arg4, 0);\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80114D58 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_80114D58 (func_80114D60). */\n\nvoid func_80114D58(void) {\n    s32 unset_v0;\n    M2C_TRAP_IF(unset_v0 <= 0);\n    if (0 >= 0) {\n\n    }\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80114D64 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80114F90();\ns32 func_80115528();\ns32 func_80115764();\ns32 func_801157D0();\ns32 func_80115800();\ns32 func_80116D80();\nu32 func_802DCE50();\nextern s8 D_8004EE30;\nextern char D_8007E680[];\n\nu32 func_80114D64(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, s16 arg4, s16 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s16 arg13) {\n    s32 *var_a1;\n    s32 *var_s1;\n    char *var_v1_2;\n    s32 var_s3;\n    s32 var_v1;\n    s32 var_v1_3;\n    u32 var_s0;\n    char *var_s2;\n    u8 temp_v0_3;\n    void *temp_v0;\n    void *temp_v0_2;\n\n    var_s2 = arg3;\n    var_s3 = 2;\n    func_80115764();\n    D_8004EE30 = 2;\n    func_80114F90(arg1, arg2 & 0xFFFF);\n    func_80115800(1, D_8007E680);\n    func_80116D80(arg0, 0, 1);\nloop_1:\n    func_80115800(0, D_8007E680);\n    func_80116D80(arg0, 0, 1);\n    var_s1 = D_8007E680;\n    if (arg1 != 0) {\n        var_v1 = 0;\n        if (arg1 > 0) {\n            do {\n                var_v1 += 1;\n                var_s1 += 1;\n            } while (var_v1 < arg1);\n        }\n    }\n    var_a1 = var_s1;\n    var_v1_2 = &arg4;\n    if ((s32) var_a1 & 3) {\n        temp_v0 = var_a1 + 0x20;\n        do {\n            M2C_FIELD(var_v1_2, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0));\n            M2C_FIELD(var_v1_2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));\n            M2C_FIELD(var_v1_2, s32 *, 8) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 8));\n            M2C_FIELD(var_v1_2, s32 *, 0xC) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0xC));\n            var_a1 += 0x10;\n            var_v1_2 += 0x10;\n        } while (var_a1 != temp_v0);\n    } else {\n        temp_v0_2 = var_a1 + 0x20;\n        do {\n            M2C_FIELD(var_v1_2, s32 *, 0) = (s32) M2C_FIELD(var_a1, s32 *, 0);\n            M2C_FIELD(var_v1_2, s32 *, 4) = (s32) M2C_FIELD(var_a1, s32 *, 4);\n            M2C_FIELD(var_v1_2, s32 *, 8) = (s32) M2C_FIELD(var_a1, s32 *, 8);\n            M2C_FIELD(var_v1_2, s32 *, 0xC) = (s32) M2C_FIELD(var_a1, s32 *, 0xC);\n            var_a1 += 0x10;\n            var_v1_2 += 0x10;\n        } while (var_a1 != temp_v0_2);\n    }\n    M2C_FIELD(var_v1_2, s32 *, 0) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 0));\n    M2C_FIELD(var_v1_2, s32 *, 4) = M2C_UNALIGNED32(M2C_FIELD(var_a1, s32 *, 4));\n    var_s0 = (u32) ((u8) arg4 & 0xC0) >> 4;\n    if (var_s0 != 0) {\n        var_s0 = 1;\n        goto block_19;\n    }\n    if ((func_80115528(&arg5, var_a1) & 0xFF) != (u8) arg13) {\n        var_s0 = func_802DCE50(arg0, arg1);\n        if (var_s0 == 0) {\n            var_s0 = 4;\nblock_19:\n            goto block_20;\n        }\n    } else {\n        var_v1_3 = 0;\n        do {\n            temp_v0_3 = M2C_FIELD((&arg4 + var_v1_3), u8 *, 6);\n            var_v1_3 += 1;\n            *(u8 *)var_s2 = temp_v0_3;\n            var_s2 += 1;\n        } while (var_v1_3 < 0x20);\nblock_20:\n        if (var_s0 == 4) {\n            var_s3 -= 1;\n            if (var_s3 >= 0) {\n                goto loop_1;\n            }\n        }\n    }\n    func_801157D0();\n    return var_s0;\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80115E9C before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8D051140();                            /* extern */\n\nvoid func_80115E9C(void) {\n    func_8D051140();\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80115EA4 before reimport: best saved attempt]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK __osTimerServicesInit();                    /* extern */\nM2C_UNK func_80115D60();                            /* extern */\nM2C_UNK func_80116790(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */\ns32 func_80116880(M2C_UNK);                         /* extern */\nM2C_UNK func_80116FE0(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */\nM2C_UNK func_80117040(M2C_UNK, s32);                /* extern */\nM2C_UNK func_801171A0(M2C_UNK *);                   /* extern */\ns32 func_80118330();                                /* extern */\nM2C_UNK func_80118350(s32);                         /* extern */\nM2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */\nextern M2C_UNK D_116010;\nextern M2C_UNK D_80027790;\nextern M2C_UNK D_8004F0F0;\nextern M2C_UNK D_80050320;\nextern M2C_UNK D_80050340;\nextern M2C_UNK D_80050360;\nextern M2C_UNK D_80050380;\n\nvoid func_80115EA4(s32 arg0) {\n    s32 arg4;\n    s32 arg5;\n    s32 temp_v0;\n    s32 temp_v0_2;\n    s32 var_s3;\n\n    if (M2C_FIELD(&D_80027790, s32 *, 0) == 0) {\n        var_s3 = -1;\n        __osTimerServicesInit();\n        osCreateMesgQueue(&D_80050320, &D_80050340, 5);\n        M2C_FIELD(&D_80050360, s16 *, 0) = 0xD;\n        M2C_FIELD(&D_80050360, s8 *, 2) = 0;\n        M2C_FIELD(&D_80050360, s32 *, 4) = 0;\n        M2C_FIELD(&D_80050380, s16 *, 0) = 0xE;\n        M2C_FIELD(&D_80050380, s8 *, 2) = 0;\n        M2C_FIELD(&D_80050380, s32 *, 4) = 0;\n        func_80116FE0(7, &D_80050320, &D_80050360);\n        func_80116FE0(3, &D_80050320, &D_80050380);\n        temp_v0 = func_80116880(0);\n        if (temp_v0 < arg0) {\n            var_s3 = temp_v0;\n            func_80117040(0, arg0);\n        }\n        temp_v0_2 = func_80118330();\n        M2C_FIELD(&D_80027790, s32 *, 0) = 1;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 8) = &D_80050320;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 0xC) = &D_80050320;\n        M2C_FIELD(&D_80027790, M2C_UNK **, 4) = &D_8004F0F0;\n        M2C_FIELD(&D_80027790, s32 *, 0x10) = 0;\n        M2C_FIELD(&D_80027790, s32 *, 0x14) = 0;\n        M2C_FIELD(&D_80027790, s32 *, 0x18) = 0;\n        arg4 = &D_80050320;\n        arg5 = arg0;\n        func_80116790(&D_8004F0F0, 0, &D_116010, &D_80027790);\n        func_80115D60();\n        func_801171A0(&D_8004F0F0);\n        func_80118350(temp_v0_2);\n        if (var_s3 != -1) {\n            func_80117040(0, var_s3);\n        }\n    }\n}",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80116404 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8D91958C();                            /* extern */\n\nvoid func_80116404(void) {\n    func_8D91958C();\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011703C before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_89D5B9A4();                            /* extern */\n\nvoid func_8011703C(void) {\n    func_89D5B9A4();\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_80117044 before reimport: best saved attempt]\n/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */\ns32 func_8008B4D4();\ns32 func_80117FB8();\ns32 func_80118330();\ns32 func_80118350();\ns32 func_80117370();\nextern void *D_800A2518;\nextern void *stream_default_slot;\n\n/* Thread control block fields used here: next at 0x00, priority at 0x04, queue at 0x08, state at 0x10. */\ntypedef struct OSThreadRec {\n    struct OSThreadRec *next;\n    s32 priority;\n    void *queue;\n    u8 pad0C[4];\n    u16 state;\n} OSThreadRec;\n\n/* Sets a thread's priority (NULL means the running thread). A queued thread is moved to the queue\n * for its new priority. If the highest runnable thread now outranks the running thread, the running\n * thread yields to the run queue. Interrupts are masked for the whole update. */\nvoid func_80117044(void *t, s32 pri)\n{\n    s32 new_var;\n    s32 saved_mask;\n    t = t;\n    saved_mask = func_80118330();\n    if (t == NULL)\n    {\n        t = stream_default_slot;\n    }\n    if (((OSThreadRec *)t)->priority != pri)\n    {\n        new_var = t != stream_default_slot;\n        ((OSThreadRec *)t)->priority = pri;\n        if (new_var && (((OSThreadRec *)t)->state != 1))\n        {\n            func_80117370(((OSThreadRec *)t)->queue, t);\n            func_80117FB8(((OSThreadRec *)t)->queue, t);\n        }\n        if (((OSThreadRec *)stream_default_slot)->priority < ((OSThreadRec *)D_800A2518)->priority)\n        {\n            ((OSThreadRec *)stream_default_slot)->state = 2;\n            func_8008B4D4(&D_800A2518);\n        }\n    }\n    func_80118350(saved_mask);\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011BCBC before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8DCD7D4C();                            /* extern */\n\nvoid func_8011BCBC(void) {\n    func_8DCD7D4C();\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011BCC4 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nvoid func_8011BCC4(f32 arg0) {\n    f32 unset_f0;\n    f32 temp_fv0;\n    f32 temp_fv0f;\n    f32 temp_fv0f_2;\n    f32 temp_fv1f;\n    f32 var_fa0;\n    f32 var_ft0;\n    f32 var_fv0;\n    f32 var_fv1;\n    s32 var_v0;\n\n    var_fa0 = arg0;\n    if (!(var_fa0 < unset_f0) && (var_fa0 != unset_f0)) {\n        temp_fv0f = *(f32 *)0x102A40;\n        var_fv1 = unset_f0;\n        if (temp_fv0f <= var_fa0) {\n            do {\n                var_fa0 *= *(f32 *)0x102A44;\n                var_fv1 += *(f32 *)0x102A48;\n            } while (temp_fv0f <= var_fa0);\n        }\n        var_fv0 = *(f32 *)0x102A4C;\n        if (var_fa0 < var_fv0) {\n            do {\n                var_fa0 *= 2.0f;\n                var_fv1 -= *(f32 *)0x102A50;\n            } while (var_fa0 < var_fv0);\n            var_fv0 = *(f32 *)0x102A54;\n        }\n        temp_fv1f = (var_fa0 - var_fv0) / (var_fa0 + var_fv0);\n        var_ft0 = 2.0f * temp_fv1f;\n        var_v0 = 1;\n        do {\n            temp_fv0 = var_ft0 / (f32) var_v0;\n            var_ft0 *= temp_fv1f * temp_fv1f;\n            temp_fv0f_2 = var_fv1;\n            var_fv1 += temp_fv0;\n            var_v0 += 2;\n        } while (var_fv1 != temp_fv0f_2);\n    }\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011CA54 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\nextern char D_102C00[];\n\ns32 func_8011CA54(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s32 temp_a1;\n    s32 temp_a1_2;\n    s32 temp_a1_3;\n    s32 temp_a1_4;\n    s32 temp_a2;\n    s32 temp_a2_3;\n    s32 temp_a2_6;\n    s32 temp_t0;\n    s32 temp_t0_2;\n    s32 temp_t1;\n    s32 temp_t1_2;\n    s32 temp_t3;\n    s32 var_a2;\n    s32 var_a2_2;\n    s32 var_a2_3;\n    s32 var_a2_5;\n    s32 var_a3;\n    s32 var_t0;\n    s32 var_t1;\n    s32 var_t2;\n    s32 var_t3;\n    s32 var_t7;\n    s32 var_t8;\n    s32 var_v0;\n    s32 var_v0_2;\n    s32 var_v0_3;\n    s32 var_v0_4;\n    u32 temp_a0;\n    u32 temp_a0_2;\n    u32 temp_a0_3;\n    u32 temp_a2_2;\n    u32 temp_a2_4;\n    u32 temp_a2_5;\n    u32 temp_a2_7;\n    u32 temp_a3;\n    u32 temp_a3_2;\n    u32 temp_hi;\n    u32 temp_lo;\n    u32 temp_lo_2;\n    u32 temp_lo_3;\n    u32 temp_lo_4;\n    u32 temp_lo_5;\n    u32 temp_lo_6;\n    u32 temp_lo_7;\n    u32 temp_lo_8;\n    u32 temp_t0_3;\n    u32 temp_v1;\n    u32 temp_v1_2;\n    u32 temp_v1_3;\n    u32 temp_v1_4;\n    u32 temp_v1_5;\n    u32 temp_v1_6;\n    u32 temp_v1_7;\n    u32 temp_v1_8;\n    u32 var_a0;\n    u32 var_a0_2;\n    u32 var_a0_3;\n    u32 var_a0_4;\n    u32 var_a2_4;\n    u32 var_a2_6;\n    u32 var_a3_2;\n    u32 var_a3_3;\n    u32 var_t0_2;\n    u32 var_t2_2;\n    u32 var_v1;\n    u32 var_v1_2;\n    u32 var_v1_3;\n    u32 var_v1_4;\n    u32 var_v1_5;\n    u32 var_v1_6;\n\n    var_a2 = arg2;\n    var_a3 = arg3;\n    var_t8 = -1;\n    temp_t1 = -arg1;\n    var_a0 = -arg0 - (temp_t1 != 0);\n    var_t1 = var_a3;\n    if (var_a2 < 0) {\n        var_t8 = ~-1;\n        temp_t3 = -var_a3;\n        var_a2 = -var_a2 - (temp_t3 != 0);\n        var_a3 = temp_t3;\n        var_t1 = var_a3;\n    }\n    var_t3 = temp_t1;\n    if (var_a2 == 0) {\n        if (var_a0 < (u32) var_t1) {\n            if ((u32) var_t1 <= 0xFFFFU) {\n                var_t0 = ((u32) var_t1 >= 0x100U) * 8;\n            } else {\n                var_t0 = 0x18;\n                if ((u32) var_t1 <= 0xFFFFFFU) {\n                    var_t0 = 0x10;\n                }\n            }\n            temp_a2 = 0x20 - (*(((u32) var_a3 >> var_t0) + D_102C00) + var_t0);\n            if (temp_a2 != 0) {\n                var_t1 <<= temp_a2;\n                var_a0 = (var_a0 << temp_a2) | ((u32) var_t3 >> (0x20 - temp_a2));\n                var_t3 <<= temp_a2;\n            }\n            temp_a2_2 = (u32) var_t1 >> 0x10;\n            var_a3_2 = var_a0 / temp_a2_2;\n            temp_t0 = var_t1 & 0xFFFF;\n            temp_lo = var_a3_2 * temp_t0;\n            var_v1 = ((var_a0 % temp_a2_2) << 0x10) | ((u32) var_t3 >> 0x10);\n            if (var_v1 < temp_lo) {\n                var_v1 += var_t1;\n                var_a3_2 -= 1;\n                if ((var_v1 >= (u32) var_t1) && (var_v1 < temp_lo)) {\n                    var_a3_2 -= 1;\n                    var_v1 += var_t1;\n                }\n            }\n            temp_v1 = var_v1 - temp_lo;\n            var_a0_2 = temp_v1 / temp_a2_2;\n            temp_lo_2 = var_a0_2 * temp_t0;\n            temp_v1_2 = ((temp_v1 % temp_a2_2) << 0x10) | (var_t3 & 0xFFFF);\n            temp_v1_3 = temp_v1_2 + var_t1;\n            if (temp_v1_2 < temp_lo_2) {\n                var_a0_2 -= 1;\n                if ((temp_v1_3 >= (u32) var_t1) && (temp_v1_3 < temp_lo_2)) {\n                    var_a0_2 -= 1;\n                }\n            }\n            var_a2_2 = (var_a3_2 << 0x10) | var_a0_2;\n            goto block_69;\n        }\n        var_v0_2 = (u32) var_t1 > 0xFFFFU;\n        if (var_t1 == 0) {\n            var_t1 = (s32) (1U / (u32) var_a2);\n            var_v0_2 = (u32) var_t1 > 0xFFFFU;\n        }\n        if (var_v0_2 == 0) {\n            var_a2_3 = ((u32) var_t1 >= 0x100U) * 8;\n        } else {\n            var_a2_3 = 0x18;\n            if ((u32) var_t1 <= 0xFFFFFFU) {\n                var_a2_3 = 0x10;\n            }\n        }\n        temp_a2_3 = 0x20 - (*(((u32) var_t1 >> var_a2_3) + D_102C00) + var_a2_3);\n        temp_a1 = 0x20 - temp_a2_3;\n        if (temp_a2_3 == 0) {\n            var_a0_3 = var_a0 - var_t1;\n            var_t2 = 1;\n        } else {\n            var_t1 <<= temp_a2_3;\n            temp_a3 = var_a0 >> temp_a1;\n            temp_a0 = (var_a0 << temp_a2_3) | ((u32) var_t3 >> temp_a1);\n            var_t3 <<= temp_a2_3;\n            temp_a2_4 = (u32) var_t1 >> 0x10;\n            var_t0_2 = temp_a3 / temp_a2_4;\n            temp_a1_2 = var_t1 & 0xFFFF;\n            temp_lo_3 = var_t0_2 * temp_a1_2;\n            var_v1_2 = ((temp_a3 % temp_a2_4) << 0x10) | (temp_a0 >> 0x10);\n            if (var_v1_2 < temp_lo_3) {\n                var_v1_2 += var_t1;\n                var_t0_2 -= 1;\n                if ((var_v1_2 >= (u32) var_t1) && (var_v1_2 < temp_lo_3)) {\n                    var_t0_2 -= 1;\n                    var_v1_2 += var_t1;\n                }\n            }\n            temp_v1_4 = var_v1_2 - temp_lo_3;\n            var_a2_4 = temp_v1_4 / temp_a2_4;\n            temp_lo_4 = var_a2_4 * temp_a1_2;\n            var_v1_3 = ((temp_v1_4 % temp_a2_4) << 0x10) | (temp_a0 & 0xFFFF);\n            var_v0_3 = var_t0_2 << 0x10;\n            if (var_v1_3 < temp_lo_4) {\n                var_v1_3 += var_t1;\n                var_a2_4 -= 1;\n                if (var_v1_3 >= (u32) var_t1) {\n                    var_v0_3 = var_t0_2 << 0x10;\n                    if (var_v1_3 < temp_lo_4) {\n                        var_a2_4 -= 1;\n                        var_v1_3 += var_t1;\n                        goto block_35;\n                    }\n                } else {\nblock_35:\n                    var_v0_3 = var_t0_2 << 0x10;\n                }\n            }\n            var_t2 = var_v0_3 | var_a2_4;\n            var_a0_3 = var_v1_3 - temp_lo_4;\n        }\n        temp_a2_5 = (u32) var_t1 >> 0x10;\n        var_a3_3 = var_a0_3 / temp_a2_5;\n        temp_t0_2 = var_t1 & 0xFFFF;\n        temp_lo_5 = var_a3_3 * temp_t0_2;\n        var_v1_4 = ((var_a0_3 % temp_a2_5) << 0x10) | ((u32) var_t3 >> 0x10);\n        if (var_v1_4 < temp_lo_5) {\n            var_v1_4 += var_t1;\n            var_a3_3 -= 1;\n            if ((var_v1_4 >= (u32) var_t1) && (var_v1_4 < temp_lo_5)) {\n                var_a3_3 -= 1;\n                var_v1_4 += var_t1;\n            }\n        }\n        temp_v1_5 = var_v1_4 - temp_lo_5;\n        var_a0_4 = temp_v1_5 / temp_a2_5;\n        temp_lo_6 = var_a0_4 * temp_t0_2;\n        temp_v1_6 = ((temp_v1_5 % temp_a2_5) << 0x10) | (var_t3 & 0xFFFF);\n        temp_v1_7 = temp_v1_6 + var_t1;\n        if (temp_v1_6 < temp_lo_6) {\n            var_a0_4 -= 1;\n            if ((temp_v1_7 >= (u32) var_t1) && (temp_v1_7 < temp_lo_6)) {\n                var_a0_4 -= 1;\n            }\n        }\n        var_a2_2 = (var_a3_3 << 0x10) | var_a0_4;\n        goto block_70;\n    }\n    if (var_a0 < (u32) var_a2) {\n        var_a2_2 = 0;\n        goto block_69;\n    }\n    if ((u32) var_a2 <= 0xFFFFU) {\n        var_a2_5 = ((u32) var_a2 >= 0x100U) * 8;\n    } else {\n        var_a2_5 = 0x18;\n        if ((u32) var_a2 <= 0xFFFFFFU) {\n            var_a2_5 = 0x10;\n        }\n    }\n    temp_a2_6 = 0x20 - (*(((u32) var_a2 >> var_a2_5) + D_102C00) + var_a2_5);\n    temp_a1_3 = 0x20 - temp_a2_6;\n    if (temp_a2_6 == 0) {\n        var_a2_2 = 1;\n        if ((u32) var_a2 >= var_a0) {\n            var_a2_2 = 0;\n            if ((u32) var_t3 >= (u32) var_t1) {\n                var_a2_2 = 1;\n            }\n        }\n        goto block_69;\n    }\n    temp_t0_3 = (var_a2 << temp_a2_6) | ((u32) var_t1 >> temp_a1_3);\n    temp_t1_2 = var_t1 << temp_a2_6;\n    temp_a3_2 = var_a0 >> temp_a1_3;\n    temp_a0_2 = (var_a0 << temp_a2_6) | ((u32) var_t3 >> temp_a1_3);\n    temp_a2_7 = temp_t0_3 >> 0x10;\n    var_t2_2 = temp_a3_2 / temp_a2_7;\n    temp_a1_4 = temp_t0_3 & 0xFFFF;\n    temp_lo_7 = var_t2_2 * temp_a1_4;\n    var_v1_5 = ((temp_a3_2 % temp_a2_7) << 0x10) | (temp_a0_2 >> 0x10);\n    if (var_v1_5 < temp_lo_7) {\n        var_v1_5 += temp_t0_3;\n        var_t2_2 -= 1;\n        if ((var_v1_5 >= temp_t0_3) && (var_v1_5 < temp_lo_7)) {\n            var_t2_2 -= 1;\n            var_v1_5 += temp_t0_3;\n        }\n    }\n    temp_v1_8 = var_v1_5 - temp_lo_7;\n    var_a2_6 = temp_v1_8 / temp_a2_7;\n    temp_lo_8 = var_a2_6 * temp_a1_4;\n    var_v1_6 = ((temp_v1_8 % temp_a2_7) << 0x10) | (temp_a0_2 & 0xFFFF);\n    var_v0_4 = var_t2_2 << 0x10;\n    if (var_v1_6 < temp_lo_8) {\n        var_v1_6 += temp_t0_3;\n        var_a2_6 -= 1;\n        if (var_v1_6 >= temp_t0_3) {\n            var_v0_4 = var_t2_2 << 0x10;\n            if (var_v1_6 < temp_lo_8) {\n                var_a2_6 -= 1;\n                var_v1_6 += temp_t0_3;\n                goto block_64;\n            }\n        } else {\nblock_64:\n            var_v0_4 = var_t2_2 << 0x10;\n        }\n    }\n    var_a2_2 = var_v0_4 | var_a2_6;\n    temp_a0_3 = var_v1_6 - temp_lo_8;\n    temp_hi = MULTU_HI(var_a2_2, temp_t1_2);\n    if (temp_a0_3 >= temp_hi) {\n        var_t2 = 0;\n        if (temp_hi == temp_a0_3) {\n            var_t7 = var_a2_2;\n            if ((u32) (var_t3 << temp_a2_6) < (u32) (var_a2_2 * temp_t1_2)) {\n                goto block_68;\n            }\n        } else {\n            goto block_70;\n        }\n    } else {\nblock_68:\n        var_a2_2 -= 1;\nblock_69:\n        var_t2 = 0;\nblock_70:\n        var_t7 = var_a2_2;\n    }\n    var_v0 = var_t2;\n    if (var_t8 != 0) {\n        var_v0 = -var_v0 - (-var_t7 != 0);\n    }\n    return var_v0;\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011DB54 before reimport: best saved attempt]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 func_8011DB54(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {\n    u8 sp[256];\n    s32 temp_a2;\n    s32 temp_a2_2;\n    s32 temp_t0;\n    s32 temp_t4;\n    s32 temp_t5;\n    s32 temp_t8;\n    s32 temp_t8_2;\n    s32 temp_v0;\n    s32 var_a0;\n    s32 var_a0_2;\n    s32 var_a0_3;\n    s32 var_t5;\n    s32 var_v0;\n    u32 temp_a0;\n    u32 temp_a0_2;\n    u32 temp_a0_3;\n    u32 temp_a0_4;\n    u32 temp_a1;\n    u32 temp_a1_2;\n    u32 temp_a2_3;\n    u32 temp_lo;\n    u32 temp_lo_2;\n    u32 temp_lo_3;\n    u32 temp_lo_4;\n    u32 temp_lo_5;\n    u32 temp_lo_6;\n    u32 temp_t1;\n    u32 temp_t2;\n    u32 temp_t2_2;\n    u32 temp_t2_3;\n    u32 temp_t3;\n    u32 temp_v1;\n    u32 temp_v1_2;\n    u32 temp_v1_3;\n    u32 temp_v1_4;\n    u32 var_a0_4;\n    u32 var_a1;\n    u32 var_a2;\n    u32 var_a3;\n    u32 var_t0;\n    u32 var_t2;\n    u32 var_t2_2;\n    u32 var_t3;\n    u32 var_t6;\n    u32 var_t7;\n    u32 var_v1;\n    u32 var_v1_2;\n    u32 var_v1_3;\n    u32 var_v1_4;\n    u32 var_v1_5;\n    u32 var_v1_6;\n\n    var_t0 = arg3;\n    var_t3 = arg1;\n    var_t2 = arg0;\n    if (arg2 == 0) {\n        if (var_t2 < var_t0) {\n            if (var_t0 <= 0xFFFFU) {\n                var_a0 = (var_t0 >= 0x100U) * 8;\n            } else {\n                var_a0 = 0x18;\n                if (var_t0 <= 0xFFFFFFU) {\n                    var_a0 = 0x10;\n                }\n            }\n            var_t5 = 0x20 - (M2C_FIELD((arg3 >> var_a0), u8 *, 0x102F00) + var_a0);\n            if (var_t5 != 0) {\n                var_t0 <<= var_t5;\n                var_t2 = (var_t2 << var_t5) | (var_t3 >> (0x20 - var_t5));\n                var_t3 <<= var_t5;\n            }\n        } else {\n            var_v0 = var_t0 > 0xFFFFU;\n            if (var_t0 == 0) {\n                var_t0 = 1U / arg2;\n                var_v0 = var_t0 > 0xFFFFU;\n            }\n            if (var_v0 == 0) {\n                var_a0_2 = (var_t0 >= 0x100U) * 8;\n            } else {\n                var_a0_2 = 0x18;\n                if (var_t0 <= 0xFFFFFFU) {\n                    var_a0_2 = 0x10;\n                }\n            }\n            var_t5 = 0x20 - (M2C_FIELD((var_t0 >> var_a0_2), u8 *, 0x102F00) + var_a0_2);\n            temp_t8 = 0x20 - var_t5;\n            if (var_t5 == 0) {\n                var_t2 -= var_t0;\n            } else {\n                var_t0 <<= var_t5;\n                temp_a0 = var_t2 >> temp_t8;\n                temp_t2 = (var_t2 << var_t5) | (var_t3 >> temp_t8);\n                temp_a1 = var_t0 >> 0x10;\n                temp_a2 = var_t0 & 0xFFFF;\n                temp_lo = (temp_a0 / temp_a1) * temp_a2;\n                var_v1 = ((temp_a0 % temp_a1) << 0x10) | (temp_t2 >> 0x10);\n                var_t3 <<= var_t5;\n                if (var_v1 < temp_lo) {\n                    var_v1 += var_t0;\n                    if ((var_v1 >= var_t0) && (var_v1 < temp_lo)) {\n                        var_v1 += var_t0;\n                    }\n                }\n                temp_v1 = var_v1 - temp_lo;\n                temp_lo_2 = (temp_v1 / temp_a1) * temp_a2;\n                var_v1_2 = ((temp_v1 % temp_a1) << 0x10) | (temp_t2 & 0xFFFF);\n                if (var_v1_2 < temp_lo_2) {\n                    var_v1_2 += var_t0;\n                    var_t2 = var_v1_2 - temp_lo_2;\n                    if (var_v1_2 >= var_t0) {\n                        if (var_v1_2 < temp_lo_2) {\n                            var_v1_2 += var_t0;\n                        }\n                        goto block_24;\n                    }\n                } else {\nblock_24:\n                    var_t2 = var_v1_2 - temp_lo_2;\n                }\n            }\n        }\n        temp_a1_2 = var_t0 >> 0x10;\n        temp_a2_2 = var_t0 & 0xFFFF;\n        temp_lo_3 = (var_t2 / temp_a1_2) * temp_a2_2;\n        var_v1_3 = ((var_t2 % temp_a1_2) << 0x10) | (var_t3 >> 0x10);\n        if (var_v1_3 < temp_lo_3) {\n            var_v1_3 += var_t0;\n            if ((var_v1_3 >= var_t0) && (var_v1_3 < temp_lo_3)) {\n                var_v1_3 += var_t0;\n            }\n        }\n        temp_v1_2 = var_v1_3 - temp_lo_3;\n        temp_lo_4 = (temp_v1_2 / temp_a1_2) * temp_a2_2;\n        var_v1_4 = ((temp_v1_2 % temp_a1_2) << 0x10) | (var_t3 & 0xFFFF);\n        if (var_v1_4 < temp_lo_4) {\n            var_v1_4 += var_t0;\n            if ((var_v1_4 >= var_t0) && (var_v1_4 < temp_lo_4)) {\n                var_v1_4 += var_t0;\n            }\n        }\n        if (sp != NULL) {\n            var_t7 = (u32) (var_v1_4 - temp_lo_4) >> var_t5;\n            var_t6 = 0;\n            goto block_62;\n        }\n    } else if (var_t2 < arg2) {\n\n    } else {\n        if (arg2 <= 0xFFFFU) {\n            var_a0_3 = (arg2 >= 0x100U) * 8;\n        } else {\n            var_a0_3 = 0x18;\n            if (arg2 <= 0xFFFFFFU) {\n                var_a0_3 = 0x10;\n            }\n        }\n        temp_t5 = 0x20 - (M2C_FIELD((arg2 >> var_a0_3), u8 *, 0x102F00) + var_a0_3);\n        temp_t8_2 = 0x20 - temp_t5;\n        if (temp_t5 == 0) {\n            temp_a0_2 = var_t3 - var_t0;\n            if ((arg2 < var_t2) || (var_t3 >= var_t0)) {\n                var_t2 = (var_t2 - arg2) - (var_t3 < temp_a0_2);\n                var_t3 = temp_a0_2;\n            }\n            var_t7 = var_t3;\n            if (sp != NULL) {\n                var_t6 = var_t2;\n                goto block_62;\n            }\n        } else {\n            temp_t1 = (arg2 << temp_t5) | (var_t0 >> temp_t8_2);\n            temp_t0 = var_t0 << temp_t5;\n            temp_a0_3 = var_t2 >> temp_t8_2;\n            temp_t2_2 = (var_t2 << temp_t5) | (var_t3 >> temp_t8_2);\n            temp_a2_3 = temp_t1 >> 0x10;\n            var_a3 = temp_a0_3 / temp_a2_3;\n            temp_t4 = temp_t1 & 0xFFFF;\n            temp_lo_5 = var_a3 * temp_t4;\n            var_v1_5 = ((temp_a0_3 % temp_a2_3) << 0x10) | (temp_t2_2 >> 0x10);\n            temp_t3 = var_t3 << temp_t5;\n            if (var_v1_5 < temp_lo_5) {\n                var_v1_5 += temp_t1;\n                var_a3 -= 1;\n                if ((var_v1_5 >= temp_t1) && (var_v1_5 < temp_lo_5)) {\n                    var_a3 -= 1;\n                    var_v1_5 += temp_t1;\n                }\n            }\n            temp_v1_3 = var_v1_5 - temp_lo_5;\n            var_a0_4 = temp_v1_3 / temp_a2_3;\n            temp_lo_6 = var_a0_4 * temp_t4;\n            var_v1_6 = ((temp_v1_3 % temp_a2_3) << 0x10) | (temp_t2_2 & 0xFFFF);\n            if ((var_v1_6 < temp_lo_6) && (var_v1_6 += temp_t1, var_a0_4 -= 1, ((var_v1_6 < temp_t1) == 0))) {\n                var_t2_2 = var_v1_6 - temp_lo_6;\n                if (var_v1_6 < temp_lo_6) {\n                    var_a0_4 -= 1;\n                    var_v1_6 += temp_t1;\n                    goto block_55;\n                }\n            } else {\nblock_55:\n                var_t2_2 = var_v1_6 - temp_lo_6;\n            }\n            temp_v0 = (var_a3 << 0x10) | var_a0_4;\n            var_a2 = MULTU_HI(temp_v0, temp_t0);\n            var_a1 = temp_v0 * temp_t0;\n            if ((var_t2_2 < var_a2) || ((var_a2 == var_t2_2) && (temp_t3 < var_a1))) {\n                temp_a0_4 = var_a1 - temp_t0;\n                var_a2 = (var_a2 - temp_t1) - (var_a1 < temp_a0_4);\n                var_a1 = temp_a0_4;\n            }\n            temp_v1_4 = temp_t3 - var_a1;\n            if (sp != NULL) {\n                temp_t2_3 = (var_t2_2 - var_a2) - (temp_t3 < temp_v1_4);\n                var_t7 = (temp_t2_3 << temp_t8_2) | (temp_v1_4 >> temp_t5);\n                var_t6 = temp_t2_3 >> temp_t5;\nblock_62:\n                M2C_FIELD(sp, u32 *, 0) = var_t6;\n                M2C_FIELD(sp, u32 *, 4) = var_t7;\n            }\n        }\n    }\n    return arg0;\n}",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_8011E050 before reimport: best saved attempt]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_8011E050(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {\n    s32 ret;\n\n    if (arg0 < arg2) {\n        return 0;\n    }\n    if (arg2 < arg0) {\n        return 2;\n    }\n    if (arg1 < arg3) {\n        return 0;\n    }\n    if (arg3 >= arg1) {\n        ret = 1;\n    } else {\n        ret = 2;\n    }\n    return ret;\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": null,
+  "text": "[func_802DEDE8 before reimport: best saved attempt]\n/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\n/* Warning: missing \"jr $ra\" in last block of func_802DEDE8 (initial). */\n\nvoid func_802DEDE8(void) {\n    s32 saved_reg_ra;\n    M2C_FIELD(saved_reg_ra, s64 *, -1) = (s64) saved_reg_ra;\n    M2C_FIELD(saved_reg_ra, s64 *, -1) = (s64) saved_reg_ra;\n}\n",
+  "by": "restored",
+  "created_at": 1795872369.7082329,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80112280",
+  "text": "Compiler detection: func_80112280's saved C scores 5 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 200 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795498825.3901837,
+  "score_before": 200,
+  "score_after": 5
+ },
+ {
+  "function": "func_801046A0",
+  "text": "Compiler detection: func_801046A0's saved C scores 100 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 110 under its own settings. Evidence: 12 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795499544.0233629,
+  "score_before": 110,
+  "score_after": 100
+ },
+ {
+  "function": "func_801066B8",
+  "text": "Compiler detection: func_801066B8's saved C scores 10 under gcc-egcs-2.91.66 -G0 -mips3 -mgp32 -mfp32 -O2 -mno-abicalls -fno-pic, 25 under its own settings. Evidence: its code habits agree with that compiler better (+1 against +0). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795504565.4000628,
+  "score_before": 25,
+  "score_after": 10
+ },
+ {
+  "function": "func_8021DD60",
+  "text": "Compiler detection: func_8021DD60's saved C scores 115 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 125 under its own settings. Evidence: 10 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch; its code habits agree with that compiler better (+4 against +1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795547701.2002459,
+  "score_before": 125,
+  "score_after": 115
+ },
+ {
+  "function": "func_8029CBF8",
+  "text": "Compiler detection: func_8029CBF8's saved C scores 15 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 255 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795548168.3969626,
+  "score_before": 255,
+  "score_after": 15
+ },
+ {
+  "function": "func_8029CCB0",
+  "text": "Compiler detection: func_8029CCB0's saved C scores 100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, 295 under its own settings. Evidence: its code habits agree with that compiler better (+0 against -1). Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795588146.8866994,
+  "score_before": 295,
+  "score_after": 100
+ },
+ {
+  "function": "func_802685F4",
+  "text": "Compiler detection: func_802685F4's saved C scores 210 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 220 under its own settings. Evidence: 11 of 12 matched neighbours were judged with it; the compiler map puts its address in that compiler's stretch. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795656620.3605242,
+  "score_before": 220,
+  "score_after": 210
+ },
+ {
+  "function": "func_802B9794",
+  "text": "Profile probe: this saved C scores 135 under gcc-2.8.1-pm -G8 -mips3 -mgp32 -mfp64 -O2 (the target reads its float pool through $at (small data) and uses the other FP register file), 155 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795656841.100402,
+  "score_before": 155,
+  "score_after": 135
+ },
+ {
+  "function": "func_80241AC0",
+  "text": "Profile probe: this saved C scores 140 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 550 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795911522.7158098,
+  "score_before": 550,
+  "score_after": 140
+ },
+ {
+  "function": "func_8025B49C",
+  "text": "Profile probe: this saved C scores 220 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795911699.6298957,
+  "score_before": 460,
+  "score_after": 220
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Profile probe: this saved C scores 705 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795912144.1123104,
+  "score_before": 835,
+  "score_after": 705
+ },
+ {
+  "function": "func_802244AC",
+  "text": "Profile probe: this saved C scores 700 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 810 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795912404.0439646,
+  "score_before": 810,
+  "score_after": 700
+ },
+ {
+  "function": "func_80268678",
+  "text": "Profile probe: this saved C scores 1920 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795914221.5777063,
+  "score_before": 2420,
+  "score_after": 1920
+ },
+ {
+  "function": "func_802365B8",
+  "text": "Profile probe: this saved C scores 110 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795975579.7962115,
+  "score_before": 465,
+  "score_after": 110
+ },
+ {
+  "function": "func_8027F9B0",
+  "text": "Profile probe: this saved C scores 1140 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795975886.4608052,
+  "score_before": 1355,
+  "score_after": 1140
+ },
+ {
+  "function": "func_8011C0B0",
+  "text": "Profile probe: this saved C scores 2305 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (9 of its 12 nearest matched neighbours were built with it), 3930 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795976032.3941324,
+  "score_before": 3930,
+  "score_after": 2305
+ },
+ {
+  "function": "func_8024D8FC",
+  "text": "Profile probe: this saved C scores 3130 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 3530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795977253.316402,
+  "score_before": 3530,
+  "score_after": 3130
+ },
+ {
+  "function": "func_802C1034",
+  "text": "Profile probe: this saved C scores 4376 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795977635.8586469,
+  "score_before": 4900,
+  "score_after": 4376
+ },
+ {
+  "function": "func_802D60E4",
+  "text": "Profile probe: this saved C scores 430 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 1105 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796100799.5043638,
+  "score_before": 1105,
+  "score_after": 430
+ },
+ {
+  "function": "func_802A0D54",
+  "text": "Compiler detection: func_802A0D54's saved C scores 20 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-schedule-insns, 80 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796113187.3879437,
+  "score_before": 80,
+  "score_after": 20
+ },
+ {
+  "function": "func_80111FC8",
+  "text": "Compiler detection: func_80111FC8's saved C scores 75 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 210 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796113461.5106752,
+  "score_before": 210,
+  "score_after": 75
+ },
+ {
+  "function": "func_80105B78",
+  "text": "Compiler detection: func_80105B78's saved C scores 70 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns, 230 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796113670.6004288,
+  "score_before": 230,
+  "score_after": 70
+ },
+ {
+  "function": "func_80110784",
+  "text": "Compiler detection: func_80110784's saved C scores 60 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2, 265 under its own settings. Evidence: 2 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796115542.3819187,
+  "score_before": 265,
+  "score_after": 60
+ },
+ {
+  "function": "func_80113D80",
+  "text": "Compiler detection: func_80113D80's saved C scores 10 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, 20 under its own settings. Evidence: the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796193733.6692195,
+  "score_before": 20,
+  "score_after": 10
+ },
+ {
+  "function": "func_80113D80",
+  "text": "Profile probe: this saved C scores 10 under sn-n64-281 -G4 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (the saved C differs from the target only in how one symbol's address is built: the target builds it in `$at` (small data) where ours splits it, and the profile's -G0 decides which globals are small), 20 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796193734.4785492,
+  "score_before": 20,
+  "score_after": 10
+ },
+ {
+  "function": "func_80112470",
+  "text": "Compiler detection: func_80112470's saved C scores 1 under gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O2, 70 under its own settings. Evidence: the judge's scores alone. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1796543025.556134,
+  "score_before": 70,
+  "score_after": 1
+ },
+ {
+  "function": "func_802BBAEC",
+  "text": "Profile probe: this saved C scores 5651 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (11 of its 12 nearest matched neighbours were built with it), 8266 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795976678.2167442,
+  "score_before": 8266,
+  "score_after": 5651
+ },
+ {
+  "function": "func_8011A8C4",
+  "text": "Profile probe: this saved C scores 480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp64 -O2 (its single-precision arithmetic reads odd FP registers, which -mfp32 does not use), 645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795911541.7982686,
+  "score_before": 645,
+  "score_after": 480
+ },
+ {
+  "function": "func_8011A8C4",
+  "text": "Profile probe: this saved C scores 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp64 -O2 (its single-precision arithmetic reads odd FP registers, which -mfp32 does not use), 621 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796099655.2311368,
+  "score_before": 621,
+  "score_after": 460
  }
 ]

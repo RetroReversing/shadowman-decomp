@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,8 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Warning: missing "jr $ra" in last block of func_8011E3FC (initial). */
+/* Warning: missing "jr $ra" in last block of func_80116C3C (initial). */
 
-void func_8011E3FC(void) {
-
+void func_80116C3C(void) {
+    s32 unset_t9;
+    M2C_TRAP_IF(unset_t9 != 0x3938);
 }

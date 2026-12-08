@@ -13,8 +13,8 @@ typedef struct OSMesgQueue_s {
 } OSMesgQueue;
 
 extern OSThread *D_800285E0;
-extern u32 func_80118330(void);
-extern void func_80118350(u32);
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 extern void func_80117E1C(OSThread **);
 extern OSThread *func_80118008(OSThread **);
 extern void func_801171A0(OSThread *);
@@ -26,14 +26,14 @@ s32 func_80116EB0(OSMesgQueue* mq, OSMesg msg, s32 flags) {
     register u32 saveMask;
     register s32 last;
 
-    saveMask = func_80118330();
+    saveMask = __osDisableInt();
 
     while ((((  mq  )->validCount)  >= ( mq )->msgCount) ) {
         if (flags == 1 ) {
             D_800285E0->state = (1 << 3) ;
             func_80117E1C(&mq->fullqueue);
         } else {
-            func_80118350(saveMask);
+            __osRestoreInt(saveMask);
             return -1;
         }
     }
@@ -46,6 +46,6 @@ s32 func_80116EB0(OSMesgQueue* mq, OSMesg msg, s32 flags) {
         func_801171A0(func_80118008(&mq->mtqueue));
     }
 
-    func_80118350(saveMask);
+    __osRestoreInt(saveMask);
     return 0;
 }
