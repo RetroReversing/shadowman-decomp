@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
 #line 1 "func.c"
 extern char D_8007DB78[];
 void func_8026B718(int a, char b) ;                                         

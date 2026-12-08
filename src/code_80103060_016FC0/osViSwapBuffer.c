@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to osViSwapBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viSetSwapBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80118330();                                /* extern */
-M2C_UNK func_80118350(s32);                         /* extern */
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *D_80027784;
 
 /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
     s32 int_state;
 
-    int_state = func_80118330();
+    int_state = __osDisableInt();
     M2C_FIELD(D_80027784, s32 *, 4) = framebuffer;
     M2C_FIELD(D_80027784, u16 *, 0) = (u16) (M2C_FIELD(D_80027784, u16 *, 0) | 0x10);
-    func_80118350(int_state);
+    __osRestoreInt(int_state);
 }
 

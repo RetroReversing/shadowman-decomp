@@ -1,0 +1,149 @@
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
+typedef struct {
+    u8 r, g, b, a;
+} TextColor;
+
+typedef struct TextValue {
+    u8 pad[8];
+    u16 flags;
+    s16 digits;
+    f32 mask;
+    f32 high;
+    f32 low;
+    char **choices;
+} TextValue;
+
+typedef struct TextLine {
+    char *format[6];
+    u16 x, y;
+    u16 align, flags;
+    s16 font;
+    TextColor color;
+    u8 pad[2];
+    TextValue *value;
+    u8 pad2[8];
+    struct TextLine *next;
+} TextLine;
+
+extern u8 *D_8002D180[];
+extern u8 D_8007DB78[];
+extern u8 D_8005E6C0;
+extern u16 D_8002C110;
+extern char D_201E28[];
+extern char D_201E30[];
+
+char *func_801032F0(f32, s16);
+s32 func_801186D0(char *, const char *, ...);
+s32 func_80221788(u8 *, u8 *);
+void func_80221CE8(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
+f32 func_802296C4(TextValue *);
+f32 func_8022A308(void *, s16);
+void func_8022A358(void *, s16, f32 *, f32 *);
+
+void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected, s32 timer) {
+    char buffer[256];
+    TextColor color;
+    f32 scaleX;
+    f32 scaleY;
+    u16 fade = timer;
+    f32 alphaScale;
+
+    func_8022A358(arg0, (s16)timer, &scaleX, &scaleY);
+    alphaScale = func_8022A308(arg0, (s16)timer);
+    if (line != NULL) {
+        f32 limit = *(f32 *)0x201E38;
+        do {
+            u8 *font = D_8002D180[line->font];
+            u16 flags = line->flags;
+            u16 drawX;
+            u16 drawY;
+            u8 *text;
+            TextValue *value;
+            if (flags & 1) {
+                drawX = line->x;
+                drawY = line->y;
+            } else {
+                drawX = x;
+                if (flags & 0x10) {
+                    drawX = line->x;
+                    y = line->y;
+                    x = drawX;
+                }
+                drawY = y;
+            }
+            color = line->color;
+            if (line != selected) {
+                color.a = 0x5A;
+                if (line->flags & 0x80) {
+                    color.r >>= 1;
+                    color.g >>= 1;
+                    color.b >>= 1;
+                }
+            }
+            if (((u32)fade << 16) != 0) {
+                f32 alpha = (f32)color.a * alphaScale;
+                u32 converted;
+                if (!(limit <= alpha)) {
+                    converted = (s32)alpha;
+                } else {
+                    converted = (s32)(alpha - limit) | 0x80000000;
+                }
+                color.a = converted;
+            }
+            value = line->value;
+            if (value != NULL) {
+                f32 number = func_802296C4(value);
+                if (value->flags & 4) {
+                    f32 low = value->low;
+                    number -= low;
+                    number *= *(f32 *)0x201E3C / (value->high - low);
+                } else if (value->flags & 8) {
+                    s32 bits = (s32)number;
+                    number = 0.0f;
+                    if (bits & (s32)value->mask) {
+                        number = *(f32 *)0x201E40;
+                    }
+                }
+                if (value->choices != NULL) {
+                    if (value->flags & 0x20) {
+                        const char *format = D_201E28;
+                        u8 lang = D_8007DB78[0x8E];
+                        func_801186D0(buffer, format, line->format[lang],
+                                      value->choices[(s32)number * 6 + lang]);
+                    } else {
+                        char *choice = value->choices[(s32)number];
+                        func_801186D0(buffer, D_201E28, line->format[D_8007DB78[0x8E]], choice);
+                    }
+                } else if (value->digits != 0) {
+                    char *formatted = func_801032F0(number, value->digits);
+                    func_801186D0(buffer, D_201E28, line->format[D_8007DB78[0x8E]], formatted);
+                } else {
+                    func_801186D0(buffer, D_201E30, line->format[D_8007DB78[0x8E]], (s32)number);
+                }
+                text = (u8 *)buffer;
+            } else {
+                text = (u8 *)line->format[D_8007DB78[0x8E]];
+            }
+            if (!(line->flags & 0x100) || D_8005E6C0 != 0) {
+                u16 align = line->align;
+                if (align & 4) {
+                    if (align & 1) {
+                        s32 width = func_80221788(font, (u8 *)line->format[D_8007DB78[0x8E]]);
+                        drawX = (u32)(D_8002C110 - (s16)width) >> 1;
+                    } else if (align & 2) {
+                        drawX -= func_80221788(font, (u8 *)line->format[D_8007DB78[0x8E]]);
+                    }
+                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
+                                  color, scaleX, scaleY);
+                } else {
+                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align,
+                                  color, scaleX, scaleY);
+                }
+            }
+            line = line->next;
+            y += *font & 0x7F;
+        } while (line != NULL);
+    }
+}
+

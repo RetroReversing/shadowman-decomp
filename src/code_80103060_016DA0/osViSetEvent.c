@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to osViSetEvent in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 /* Stores the retrace message and count into the VI state block, with interrupts off. */
-s32 func_80118330();                                /* extern */
-M2C_UNK func_80118350(s32);                         /* extern */
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *D_80027784;
 
 void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     s32 saved;
 
-    saved = func_80118330();
+    saved = __osDisableInt();
     M2C_FIELD(D_80027784, s32 *, 0x10) = mq;
     M2C_FIELD(D_80027784, s32 *, 0x14) = msg;
     M2C_FIELD(D_80027784, s16 *, 2) = retraceCount;
-    func_80118350(saved);
+    __osRestoreInt(saved);
 }
 

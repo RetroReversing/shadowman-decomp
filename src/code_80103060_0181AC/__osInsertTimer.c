@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to __osInsertTimer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osInsertTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -7,8 +7,8 @@ typedef void *OSMesg;
 typedef struct OSMesgQueue_s { void *mtqueue; void *fullqueue; s32 validCount; s32 first; s32 msgCount; OSMesg *msg; } OSMesgQueue;
 typedef struct OSTimer_s { struct OSTimer_s *next; struct OSTimer_s *prev; OSTime interval; OSTime value; OSMesgQueue *mq; OSMesg msg; } OSTimer;
 extern OSTimer *D_800285F0;
-extern u32 func_80118330(void);
-extern void func_80118350(u32);
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 
 /* Inserts timer t into the sorted timer list D_800285F0 (a circular list with a sentinel
  * head). Each entry's value is the delay after the previous one, so t->value is made
@@ -17,7 +17,7 @@ extern void func_80118350(u32);
 OSTime __osInsertTimer(OSTimer* t) {
     OSTimer* timep;
     OSTime tim;
-    u32 savedMask = func_80118330();
+    u32 savedMask = __osDisableInt();
 
     timep = D_800285F0->next;
     tim = t->value;
@@ -35,7 +35,7 @@ OSTime __osInsertTimer(OSTimer* t) {
     t->prev = timep->prev;
     timep->prev->next = t;
     timep->prev = t;
-    func_80118350(savedMask);
+    __osRestoreInt(savedMask);
     return tim;
 }
 

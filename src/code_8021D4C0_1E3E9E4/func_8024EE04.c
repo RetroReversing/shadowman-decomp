@@ -1,0 +1,101 @@
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
+s32 func_80109318(s32, void *, s32);
+f32 func_802369D8(void *, void *);
+void func_80254840(void *, f32);
+extern s32 D_80052770[];
+extern s32 D_80074BB0;
+extern s32 D_8007558C;
+
+typedef struct { s32 state; f32 target; s32 rising; s32 timer; } Rec8024EE04;
+typedef struct { u8 pad0[0x1C]; f32 y; u8 pad20[4]; u8 pos[0x48]; Rec8024EE04 *rec; u8 pad70[0xA]; s16 unk7A; } Obj8024EE04;
+typedef struct { u8 pad0[0x28]; u8 kind; } Info8024EE04;
+typedef struct { u8 pad0[8]; Obj8024EE04 *obj; Info8024EE04 *info; u8 pad10[4]; s16 unk14; } Arg8024EE04;
+
+#define KF(a) (*(f32 *)(a))
+
+void func_8024EE04(Arg8024EE04 *arg0)
+{
+  Obj8024EE04 *obj = arg0->obj;
+  u8 *pos = obj->pos;
+  Rec8024EE04 *rec = obj->rec;
+  f32 dist = func_802369D8(&D_8007558C, pos);
+  Info8024EE04 *info = arg0->info;
+
+  switch (rec->state) {
+  case 0:
+    break;
+  case 2:
+    if (rec->timer <= 0 && KF(0x2030C8) < dist) {
+      if (obj->unk7A == 0 || arg0->unk14 != 0x1D1) {
+        rec->timer = 0;
+        rec->state = 3;
+        if (info->kind == 3) {
+          func_80109318(0x14C, pos, 0);
+        } else {
+          switch (D_80074BB0) {
+          case 1:
+          case 3:
+          case 0x11:
+          case 0x13:
+            break;
+          default:
+            func_80109318(0x154, obj->pos, 0);
+            break;
+          }
+        }
+        break;
+      }
+      rec->state = 5;
+    }
+    rec->timer -= D_80052770[1];
+    if (rec->rising != 0) {
+      if (obj->y - rec->target < KF(0x2030CC)) {
+        obj->y += D_80074BC0 * KF(0x2030D0);
+      }
+    } else {
+      if (KF(0x2030D4) < obj->y - rec->target) {
+        obj->y -= D_80074BC0 * KF(0x2030D8);
+      }
+    }
+    break;
+  case 3:
+    if (rec->timer > 0) {
+      rec->state = 2;
+    }
+    if (obj->y > rec->target) {
+      obj->y -= D_80074BC0 * KF(0x2030DC);
+      if (obj->y <= rec->target) {
+        obj->y = rec->target;
+        rec->state = 0;
+        switch (D_80074BB0) {
+        case 1:
+        case 3:
+        case 0x11:
+        case 0x13:
+          func_80109318(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          break;
+        }
+      }
+    } else if (obj->y <= rec->target) {
+      obj->y += D_80074BC0 * KF(0x2030E0);
+      if (rec->target <= obj->y) {
+        obj->y = rec->target;
+        rec->state = 0;
+        switch (D_80074BB0) {
+        case 1:
+        case 3:
+        case 0x11:
+        case 0x13:
+          func_80109318(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          break;
+        }
+      }
+    }
+    break;
+  }
+  if (rec->state != 0) {
+    func_80254840(obj, 40000.0f);
+  }
+}
+

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to osViBlack in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80118330(s32 a0);
-void func_80118350(s32 a0);
+s32 __osDisableInt(s32 a0);
+void __osRestoreInt(s32 a0);
 extern u16 *D_80027784;
 
 /* Turns the VI blank bit (0x20 in the VI control word at D_80027784) on when
@@ -13,7 +13,7 @@ void osViBlack(s32 active)
     s32 saved_int;
     u16 *ctrl;
 
-    saved_int = func_80118330(active);
+    saved_int = __osDisableInt(active);
     if (active & 0xFF) {
         ctrl = D_80027784;
         *ctrl = *ctrl | 0x20;
@@ -21,6 +21,6 @@ void osViBlack(s32 active)
         ctrl = D_80027784;
         *ctrl = *ctrl & 0xFFDF;
     }
-    func_80118350(saved_int);
+    __osRestoreInt(saved_int);
 }
 

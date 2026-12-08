@@ -1,0 +1,5 @@
+#include "decompdecomp_sync_2cb3da9f6ba637687bdf.h"
+#line 1 "func.c"
+extern s32 func_8023DF7C(void*,void*,s32,s32,s32,s32); extern void func_802C2CC0(void); extern void func_802C2F30(void); extern void func_802C3274(void); extern void func_802C382C(void); extern void func_802C3934(f32); extern void func_802C3E58(void); extern void func_802C413C(void); extern void func_802C6A70(void*,void*); extern void func_802CC190(void); extern s32 D_8002D420; extern s32 D_80075518,D_80075568;
+void func_802C6A1C(void) { if(D_8002D420&0x20) { if(D_8002D420&4) { func_8023DF7C(&D_80075568,&D_80075518,0x62,0xA,0x4B,2); goto rest; } if(D_8002D420&8) func_8023DF7C(&D_80075568,&D_80075518,0x63,0xA,0x4B,2); } rest: if(D_8002D420&0x800000) func_8023DF7C(&D_80075568,&D_80075518,0x62,0xA,0x4B,2); if(D_8002D420&0x1000000) func_8023DF7C(&D_80075568,&D_80075518,0x63,0xA,0x4B,2); func_802C2CC0(); func_802C413C(); func_802C3934(*(f32*)0x218508); func_802C3274(); func_802CC190(); func_802C382C(); func_802C3E58(); func_802C2F30(); }
+
