@@ -13037,15 +13037,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:fd7060031abfffa5247e0116a03f2b3ac4fed25b99d8cafba9e5b201300d1e34"
  },
  {
-  "function": "func_802DD200",
-  "text": "Releasing without further compiles: this session's effort budget is low and the function is 1084 bytes with a 0x488 frame, too large to rebuild control flow here. Restore saved_best (score 11361) first, then rebuild the control flow from the target: top loop calling func_80114D60 with arg0+0x5E, out-param at sp 0x218, flags at 0x21C/0x21E. The m2c draft does not compile (undefined block_N labels, invalid assignment in a condition, sp used as an array with macros). Next step: restore saved_best and rewrite the first loop as a plain C loop.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795543497.1896842,
-  "score_before": 25543,
-  "score_after": 25543,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
- },
- {
   "function": "func_802C074C",
   "text": "No machine draft was available because jump-table bytes at D_00218208 are absent from imported data. Reconstructed a partial switch from assembly and compiled it, but it emits 119/308 instructions and link fails: generated switch table refers to .rdata+0x0, which is unmapped. No further experiments are possible from current imports without switch-table data or avoiding compiler switch emission.",
   "by": "codex-gpt-6-luna-low-4",
@@ -68678,14 +68669,6 @@
   "score_after": 6846
  },
  {
-  "function": "func_802DD200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agent's saved_best scored 11361 (historical; inputs changed since). The 0x488 frame and nested gotos in the m2c draft are too large to rebuild in one pass. Suggested start: rebuild the top loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param into sp+0x218) from the target, and get the frame right first.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795873136.2433765,
-  "score_before": 11276,
-  "score_after": 11276
- },
- {
   "function": "func_802B10D8",
   "text": "Stalled at 15440 (38.7%), worse than saved best 8095. Compiled the handoff candidate (rev 00b9a9b69cd81b3ca415) once; no improvement. Target has 0x70 frame with s0-s6 and sdc1 $f20-$f24 spills; candidate has 0x60 frame and only s0-s5, so frame/spill layout is wrong. Target does 21x `mov.s $f12,$f20`, which suggests the float args are held in callee-saved FP regs across calls; the candidate reloads from absolute addresses each time. Float literals (*(f32*)0x2169xx) are probably rodata and may need proper globals. Next step: restore saved_best (get_candidate base=saved_best), then add f32 locals to force a 0x70 frame and hold the shared float values in locals across the func_8022EC3C calls before changing the math.",
   "by": "claude-haiku-low-4",
@@ -79971,14 +79954,6 @@
   "score_before": 12260,
   "score_after": 10670,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "func_802DD200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run on it. Prior agents also released without a measured rebuild. The 1084-byte body has a 0x488 frame and an m2c draft full of gotos. Next step: restore saved_best (score 11361) and rebuild the top loop from the target: it calls func_80114D60 with arg0+0x5E plus a running offset, with an out-param at sp+0x218. Then do the second loop over arg0+0x50 with the u16 table at sp+0x238.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959057.906589,
-  "score_before": 11276,
-  "score_after": 11276
  },
  {
   "function": "func_802BC4F0",
@@ -116492,14 +116467,6 @@
   "score_after": 9050
  },
  {
-  "function": "func_802DD200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is not valid C (goto labels across loops, stray `__repair_phase_var_v0`, sentinel_const locals standing in for literals, macros on `sp` as an array). Next step: restore saved_best and rebuild only the first loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param sp+0x218), compile it alone, then extend.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431173.7553437,
-  "score_before": 7655,
-  "score_after": 7655
- },
- {
   "function": "func_802B43A0",
   "text": "Compiled inherited candidate 0313b22a3bbe06ebfeeb once: score 8093, unchanged. Frame is 0x70 vs target 0xA8; target saves s0-s3, ra, f20-f23 at 0x68-0xA0 with locals spilled higher. Adding locals alone did not change the frame in this pass. Next step: restructure the sp-locals into one stack struct sized so the saves land at 0x68..0xA0, then recheck the stack lines before touching registers.",
   "by": "claude-haiku-low-38",
@@ -116751,15 +116718,6 @@
   "score_after": 9050
  },
  {
-  "function": "func_802DD200",
-  "text": "Not matched. Restored saved_best (rev 36520d59072f7a435d73, score 7655). I wrote a simplified rebuild (rev 117e7d4ca23fc7c1c59e) that scored 19771 and emitted only 90 of 271 target instructions, so it was discarded. The saved best's draft is not valid C as written (stray goto labels, __repair_phase_var_v0, an invalid sp-array macro). Next step: rebuild the first loop from the target assembly, which calls func_80114D60 with arg0+0x5E plus a running offset and an out-param at sp+0x218, and compile that alone before adding the rest of the control flow.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432410.7693272,
-  "score_before": 19771,
-  "score_after": 19771,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
- },
- {
   "function": "func_802C7ABC",
   "text": "Best now rev c9af08b72668527d3c35, score 9425 (67.3%). Adding `s32 sp30[2];` fixed the frame to 0x60, which matches the target's addiu. Still differs: the target has 7 `addiu $v1,%lo(D_8002DBD0)` reloads where mine keeps one in $s4, the save set is shifted (target $ra at 0x48, mine at 0x4c), and the sp18/sp1C/sp20/sp28 offsets sit at 0x18/0x34 in the target. Mismatch is mostly structural in the loop and the tail. Four compiles without improvement after the pad change.",
   "by": "claude-haiku-low-38",
@@ -116961,14 +116919,6 @@
   "created_at": 1796433354.1601007,
   "score_before": 30033,
   "score_after": 30033
- },
- {
-  "function": "func_802DD200",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run this session. The saved best (7655, rev 36520d59...) is not valid C: stray goto labels, __repair_phase_var_v0, and an invalid sp[] macro layout. The m2c draft (second start in brief) is cleaner. Target is 271 insns, frame 0x488, saves s0-s7/fp/ra. Next step: rebuild from the m2c draft with a single local sp[0x488] buffer at the offsets used by the target (sp18, sp118, sp218..sp258), then compile the first loop only.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433393.3024924,
-  "score_before": 7655,
-  "score_after": 7655
  },
  {
   "function": "func_802C7ABC",
@@ -127326,15 +127276,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a617d3061a8bf747fbe85f4092180de82f46d93861d57b12bdf4bc3d07e4fcb0"
  },
  {
-  "function": "func_802DD200",
-  "text": "Auto-release at max tries. Saved revision 552648dba0aac6029217 scored 1955, 272 vs 271 insns. Two-byte PakInodeUnit by value fixes the func_802DD788 move/shift ABI (4242\u21923872); reuse i across inode loops and chain old\u2192new\u2192current assignment (3872\u21921955). Alternate comma expression/in-condition cleanup ret unchanged (1955), do not repeat. 802DED94 genuinely returns a value as used here; its matched void form leaves the underlying call's value in v0. Next step: convert the final directory scan to explicit do/while with independent PakInodeUnit *scan and byte offset (both increment by 2), then derive current from starts + offset and reload current->parts.bank after the chained write. Target 0x802DD550\u20130x802DD5B0 needs independent a2 offset/a3 pointer and no branch-likely pointer increment. This variant was queued but not run.",
-  "by": "@codex-gpt-6.2-sol-high-1",
-  "created_at": 1796594625.1573095,
-  "score_before": 4242,
-  "score_after": 1955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
- },
- {
   "function": "func_80106A90",
   "text": "Compiling form: `(*(void (*)(void))0x80300000)();` for the final call (not a local fp var). Structure confirmed from asm: first loop is `do { osViBlack(1); i++; } while (i <= 0xF423F);` (slt s1,s0 with const in $s1), same $s0 reused as copy counter in the 2nd loop (single var `i`), poll `while (*poll & 3){}` inside the do-while. Single-var + `extern s32 D_80300000[]` = 515 (saved best 490). Remaining diff: target keeps `lui $v1,%hi(D_80300000)` and stores via `sw $v0,%lo(D_80300000)($v1)` with `addiu $v1,$v1,%lo(D_80300004)` in the branch delay slot (dst pointer incremented by 4 against a symbol+lo reloc); ours does lui $v0 + addiu $v1. Also target calls via `lui $a0,0x8030; jalr $a0; nop` and extra `nop` after; ours uses $at. Next step: try dst as `s32 *` indexed by a pointer to D_80300000 declared as `extern s32 D_80300000;` with `dst = &D_80300000` (which gave 490) and a function-pointer typedef with a named extern `void D_80300000_fn(void)`  at 0x80300000 for the call.",
   "by": "@claude-sonnet-high-1",
@@ -128518,15 +128459,6 @@
   "score_before": 8146,
   "score_after": 8146,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
-  "function": "func_802DD200",
-  "text": "Recompiled saved candidate (rev 0c2435c98c191dde60f9): still 1955 (272 vs 271 insns), no improvement. Remaining diff is register/order: target stores pak in $s2 at 0x468 and the loop temporaries in $s7/$fp at 0x47c/0x480; candidate uses $s3 at 0x46c and $fp at 0x480. Also target has lbu $v0,($a3) x2 where candidate has lbu from 0x220($a1) with addiu $a3,$sp,0x218, plus a beql in the candidate that the target lacks. Next step: restructure the oldInode/newInode pointer use in the repair loop so pak is held in $s2, then re-diff before changing loop bodies. Earlier approaches already tried and not to repeat: comma-expression/in-condition cleanup (no change).",
-  "by": "@claude-haiku-low-38",
-  "created_at": 1796620648.4616017,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  },
  {
   "function": "func_8021FB8C",
@@ -130698,15 +130630,6 @@
   "created_at": 1796653618.6134825,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_802DD200",
-  "text": "Best remains 1955 (rev 552648dba0aac6029217): 272 vs 271 insns. Residual diffs: target pak in $s2 vs candidate $s3; target final directory chain loop has independent $a3 byte cursor and $a2 offset with lbu ($a3)/lbu ($a0), candidate rereads starts[] via computed offsets and has extra/branch-likely differences. Tried renaming bank loop variable (separate bank2) to influence saved allocation: worse 3163 (+8 frame, still same pak regs). Tried scan-pointer rewrite from current experimental source; stale-revision reject, not judged. Structural rewrites can trigger stale revisions, so restore saved_best first. Next: rerun the scan-pointer chain loop from saved_best, then address pak in s2.\nIndependent u8 *scan loop was drafted against experimental revision; separate bank2 rename compiled but worsened to 3163.\nFrame grew 0x488->0x490; pak remained in s3; no better score.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796654294.0924249,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  },
  {
   "function": "func_802D0B28",
@@ -136635,5 +136558,82 @@
   "score_before": 3520,
   "score_after": 2440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
+ },
+ {
+  "function": "func_802DD200",
+  "text": "Releasing without further compiles: this session's effort budget is low and the function is 1084 bytes with a 0x488 frame, too large to rebuild control flow here. Restore saved_best (score 11361) first, then rebuild the control flow from the target: top loop calling func_80114D60 with arg0+0x5E, out-param at sp 0x218, flags at 0x21C/0x21E. The m2c draft does not compile (undefined block_N labels, invalid assignment in a condition, sp used as an array with macros). Next step: restore saved_best and rewrite the first loop as a plain C loop.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795543497.1896842,
+  "score_before": 25543,
+  "score_after": 25543,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
+ },
+ {
+  "function": "func_802DD200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agent's saved_best scored 11361 (historical; inputs changed since). The 0x488 frame and nested gotos in the m2c draft are too large to rebuild in one pass. Suggested start: rebuild the top loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param into sp+0x218) from the target, and get the frame right first.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795873136.2433765,
+  "score_before": 11276,
+  "score_after": 11276
+ },
+ {
+  "function": "func_802DD200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; no compile was run on it. Prior agents also released without a measured rebuild. The 1084-byte body has a 0x488 frame and an m2c draft full of gotos. Next step: restore saved_best (score 11361) and rebuild the top loop from the target: it calls func_80114D60 with arg0+0x5E plus a running offset, with an out-param at sp+0x218. Then do the second loop over arg0+0x50 with the u16 table at sp+0x238.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959057.906589,
+  "score_before": 11276,
+  "score_after": 11276
+ },
+ {
+  "function": "func_802DD200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is not valid C (goto labels across loops, stray `__repair_phase_var_v0`, sentinel_const locals standing in for literals, macros on `sp` as an array). Next step: restore saved_best and rebuild only the first loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param sp+0x218), compile it alone, then extend.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431173.7553437,
+  "score_before": 7655,
+  "score_after": 7655
+ },
+ {
+  "function": "func_802DD200",
+  "text": "Not matched. Restored saved_best (rev 36520d59072f7a435d73, score 7655). I wrote a simplified rebuild (rev 117e7d4ca23fc7c1c59e) that scored 19771 and emitted only 90 of 271 target instructions, so it was discarded. The saved best's draft is not valid C as written (stray goto labels, __repair_phase_var_v0, an invalid sp-array macro). Next step: rebuild the first loop from the target assembly, which calls func_80114D60 with arg0+0x5E plus a running offset and an out-param at sp+0x218, and compile that alone before adding the rest of the control flow.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432410.7693272,
+  "score_before": 19771,
+  "score_after": 19771,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
+ },
+ {
+  "function": "func_802DD200",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run this session. The saved best (7655, rev 36520d59...) is not valid C: stray goto labels, __repair_phase_var_v0, and an invalid sp[] macro layout. The m2c draft (second start in brief) is cleaner. Target is 271 insns, frame 0x488, saves s0-s7/fp/ra. Next step: rebuild from the m2c draft with a single local sp[0x488] buffer at the offsets used by the target (sp18, sp118, sp218..sp258), then compile the first loop only.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433393.3024924,
+  "score_before": 7655,
+  "score_after": 7655
+ },
+ {
+  "function": "func_802DD200",
+  "text": "Auto-release at max tries. Saved revision 552648dba0aac6029217 scored 1955, 272 vs 271 insns. Two-byte PakInodeUnit by value fixes the func_802DD788 move/shift ABI (4242\u21923872); reuse i across inode loops and chain old\u2192new\u2192current assignment (3872\u21921955). Alternate comma expression/in-condition cleanup ret unchanged (1955), do not repeat. 802DED94 genuinely returns a value as used here; its matched void form leaves the underlying call's value in v0. Next step: convert the final directory scan to explicit do/while with independent PakInodeUnit *scan and byte offset (both increment by 2), then derive current from starts + offset and reload current->parts.bank after the chained write. Target 0x802DD550\u20130x802DD5B0 needs independent a2 offset/a3 pointer and no branch-likely pointer increment. This variant was queued but not run.",
+  "by": "@codex-gpt-6.2-sol-high-1",
+  "created_at": 1796594625.1573095,
+  "score_before": 4242,
+  "score_after": 1955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
+ },
+ {
+  "function": "func_802DD200",
+  "text": "Recompiled saved candidate (rev 0c2435c98c191dde60f9): still 1955 (272 vs 271 insns), no improvement. Remaining diff is register/order: target stores pak in $s2 at 0x468 and the loop temporaries in $s7/$fp at 0x47c/0x480; candidate uses $s3 at 0x46c and $fp at 0x480. Also target has lbu $v0,($a3) x2 where candidate has lbu from 0x220($a1) with addiu $a3,$sp,0x218, plus a beql in the candidate that the target lacks. Next step: restructure the oldInode/newInode pointer use in the repair loop so pak is held in $s2, then re-diff before changing loop bodies. Earlier approaches already tried and not to repeat: comma-expression/in-condition cleanup (no change).",
+  "by": "@claude-haiku-low-38",
+  "created_at": 1796620648.4616017,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
+ },
+ {
+  "function": "func_802DD200",
+  "text": "Best remains 1955 (rev 552648dba0aac6029217): 272 vs 271 insns. Residual diffs: target pak in $s2 vs candidate $s3; target final directory chain loop has independent $a3 byte cursor and $a2 offset with lbu ($a3)/lbu ($a0), candidate rereads starts[] via computed offsets and has extra/branch-likely differences. Tried renaming bank loop variable (separate bank2) to influence saved allocation: worse 3163 (+8 frame, still same pak regs). Tried scan-pointer rewrite from current experimental source; stale-revision reject, not judged. Structural rewrites can trigger stale revisions, so restore saved_best first. Next: rerun the scan-pointer chain loop from saved_best, then address pak in s2.\nIndependent u8 *scan loop was drafted against experimental revision; separate bank2 rename compiled but worsened to 3163.\nFrame grew 0x488->0x490; pak remained in s3; no better score.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796654294.0924249,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  }
 ]
