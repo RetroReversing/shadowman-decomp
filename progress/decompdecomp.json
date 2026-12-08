@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796768381.159338,
- "revision": 2706,
+ "saved_at": 1796768404.540213,
+ "revision": 2710,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -7286,8 +7286,8 @@
   },
   "func_801038CC": {
    "vram": 2148546764,
-   "best_score": 425,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_801038FC": {
    "vram": 2148546812,
@@ -7426,8 +7426,8 @@
   },
   "func_801049B4": {
    "vram": 2148551092,
-   "best_score": 164,
-   "best_by": ""
+   "matched_by": "autopilot",
+   "readable": false
   },
   "func_801049E4": {
    "vram": 2148551140,
@@ -8981,8 +8981,8 @@
   },
   "func_80115C20": {
    "vram": 2148621344,
-   "best_score": 340,
-   "best_by": ""
+   "best_score": 320,
+   "best_by": "autopilot"
   },
   "func_80115C4C": {
    "vram": 2148621388,
@@ -9426,7 +9426,7 @@
   },
   "func_8011BA20": {
    "vram": 2148645408,
-   "best_score": 245,
+   "best_score": 230,
    "best_by": "autopilot"
   },
   "func_8011BA50": {
