@@ -14029,14 +14029,6 @@
   "score_after": null
  },
  {
-  "function": "func_8022C730",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No source could be compiled: m2c cannot draft because the jr at assembly line 498 uses a missing jump table, and the project has no bytes at its address. find_similar found no twin; redraft requires C declarations and does not repair missing table input. Next step: inspect full assembly around the indirect jump and reconstruct its switch targets by hand, then write a source candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795547009.0520601,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802B5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft does not compile: it has broken `(second half of f64)` expressions, a bad `M2C_BITWISE(f64, ...)` cast, and stray `half` tokens. Its control flow and float constants (0x216B04 to 0x216B40) are a starting point only. Next step: rewrite the body by hand from get_assembly, starting with the 0x80-byte unrolled store loop (var_s1 < 0x1F) and the two nested loops after it, using `s16` stores at 0,2,4 and 0x10..0x70 offsets. Use the sp-offset macros only after checking the frame size of 392 bytes.",
   "by": "claude-haiku-low-1",
@@ -69380,14 +69372,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
  },
  {
-  "function": "func_8022C730",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by missing jump tables: the function has two indirect jumps through jtbl_201E70 (first loop, case index < 0x1F) and jtbl_201EF0 (second loop, index 0..0x18 after subtracting 5). Those tables are not in the project's imported data, so m2c and any C for the case arms can't be produced. The non-switch parts (func_80104E4C/EC4/F44 calls, the D_8002D1F8 setup, the FE7C/802304E0 calls) are mapped in the m2c draft, but only as scaffolding. Next step: import the two jump table bytes (e.g. memory_regions.json for the overlay), then regenerate the draft with redraft and compile.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880055.3845322,
-  "score_before": 68418,
-  "score_after": 68418
- },
- {
   "function": "func_802B5D68",
   "text": "Not matched. The saved m2c draft fails to compile (f64 'second half' expressions, M2C_BITWISE(f64,...) casts, stray half tokens). Structure: setup block, a 0x80-byte-per-iteration unrolled store loop (do/while var_s1 < 0x1F), a second unrolled loop (var_a1 up to temp_v0_3+0xF80), then loop_19 with 0x60 allocations and two inner do/while loops (0x18 and 4 iterations). Float constants are at 0x216B04..0x216B40. My one stub compile overwrote the candidate; the saved best is 74205.\nStub compile (empty body) to get a measured baseline\nScore 94060, stub only; this overwrote the working candidate. Restore the saved best with get_candidate(base=\"saved_best\") (score 74205) before continuing.",
   "by": "claude-haiku-low-2",
@@ -98619,15 +98603,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
-  "function": "func_8022C730",
-  "text": "Blocked by two indirect jumps through jtbl_201E70 (case index < 0x1F) and jtbl_201EF0 (index-5 < 0x19). Jump table bytes are not in project data, so case arms cannot be drafted or verified. Saved best 66656 is the draft with the switch returns stubbed out. A stub compile this session scored 81965 (2 of 821 insns); saved_best was restored. Next step: confirm the jump table extent and contents from the ROM, or import them as data, then compile the non-switch blocks.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796231131.4699454,
-  "score_before": 81965,
-  "score_after": 81965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
- },
- {
   "function": "func_8029D5E0",
   "text": "Compiled current candidate after changing temp_v0_2/temp_v1 declarations from s32* to void*: it now builds and matches 263/264 target instructions (score 5446). Reordering literal loads to 0x215CD8, 0x215CDC, 0x215CE0, 0x215CE4 improved score to 5441; keep revision e3fe57f0fdeb83d2d015. Candidate source still has wrong stack layout (-0x60 vs target -0x88), starting register mismatch (target lw $a0 from D_8007BB24, candidate lw $v1), and conditional/register mismatches (target bc1fl vs candidate bc1tl; target uses f24/f23 for constant and threshold while candidate maps f23/f22). Next useful step: inspect target and candidate assembly around first mismatch, then correct local liveness/types to recover prologue/frame and FPR allocation; avoid reordering the literal loads back, which worsened the score. Three literal addresses and order are verified from raw diff.",
   "by": "codex-gpt-6-luna-low-20",
@@ -100117,15 +100092,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
  },
  {
-  "function": "func_8022C730",
-  "text": "Candidate revision a2eae8193e543d1aef0a, score remains 66656 (18.8%); only 199/821 target instructions emitted. The failed repair scans and bounded correction did not improve. `func_80104E4C` and `func_80104EC4` callers drop results, supporting void declarations; changing both declarations to void compiled at same score. Main issue is missing control flow/body: target has jal func_80104EC4 x53, addu $s6,$s7,$s1 x40, lw $v1,0x18($sp) x25, and jumps into function+0x118 x23; source's loop got reduced to a `beql` stub. Target prologue expects $s3 stored at 0x3C($sp), candidate allocates $s5 at 0x44, downstream of register allocation/body mismatch. Don't continue signature tuning; rebuild control flow from full assembly first.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235230.190636,
-  "score_before": 81965,
-  "score_after": 66656,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
- },
- {
   "function": "func_802B5D68",
   "text": "Tried try_local_repairs(compare=true), which tested loop_address_hoist, call_initialization, and masked_value_reuse; all remained at 93567. No candidate improvement. Target function is 958 assembly lines and uses a 0x188 stack frame while m2c candidate uses 0x100; candidate has many uninitialized generated locals (e.g. unksp11C/unkspE0), so it is structurally unreliable. Entry setup assembly confirms real arg0 is $s2 and compiler loads fields from 0x54 etc. Further local tweaks to this draft are unlikely to help.",
   "by": "codex-gpt-6-luna-low-21",
@@ -101321,15 +101287,6 @@
   "score_before": 30336,
   "score_after": 25480,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
-  "function": "func_8022C730",
-  "text": "Revision: 4d1fe5f5c337b8eb0953 (5151). Tried: reconstructed all visible assembly case bodies and four switches; pointer advancing in pass two scored 13792 and emitted an extra base+4 induction pointer, indexed records and transform bytes scored 5151 and fixed it. Changed: remaining diff is mainly register/scheduling, including swapped pass-two pointer/transform registers and scratch allocation call setup. The exact case mappings are provisional. Recover jump words for jtbl_201E70 (31), jtbl_201EF0 (25), jtbl_201F58 (22), jtbl_201FB0 (5) before treating labels as correct. Current lease auto-released at max tries. Next step: compare a candidate that explicitly loads the scratch allocation slices (+0x4000, +0x4400, +0x4800) into separate locals in target instruction order before the first clear call.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262175.8075128,
-  "score_before": 66656,
-  "score_after": 5151,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
  },
  {
   "function": "func_8023D030",
@@ -136733,5 +136690,48 @@
   "created_at": 1796544861.4900863,
   "score_before": 92920,
   "score_after": 92920
+ },
+ {
+  "function": "func_8022C730",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No source could be compiled: m2c cannot draft because the jr at assembly line 498 uses a missing jump table, and the project has no bytes at its address. find_similar found no twin; redraft requires C declarations and does not repair missing table input. Next step: inspect full assembly around the indirect jump and reconstruct its switch targets by hand, then write a source candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795547009.0520601,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8022C730",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by missing jump tables: the function has two indirect jumps through jtbl_201E70 (first loop, case index < 0x1F) and jtbl_201EF0 (second loop, index 0..0x18 after subtracting 5). Those tables are not in the project's imported data, so m2c and any C for the case arms can't be produced. The non-switch parts (func_80104E4C/EC4/F44 calls, the D_8002D1F8 setup, the FE7C/802304E0 calls) are mapped in the m2c draft, but only as scaffolding. Next step: import the two jump table bytes (e.g. memory_regions.json for the overlay), then regenerate the draft with redraft and compile.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880055.3845322,
+  "score_before": 68418,
+  "score_after": 68418
+ },
+ {
+  "function": "func_8022C730",
+  "text": "Blocked by two indirect jumps through jtbl_201E70 (case index < 0x1F) and jtbl_201EF0 (index-5 < 0x19). Jump table bytes are not in project data, so case arms cannot be drafted or verified. Saved best 66656 is the draft with the switch returns stubbed out. A stub compile this session scored 81965 (2 of 821 insns); saved_best was restored. Next step: confirm the jump table extent and contents from the ROM, or import them as data, then compile the non-switch blocks.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796231131.4699454,
+  "score_before": 81965,
+  "score_after": 81965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
+ },
+ {
+  "function": "func_8022C730",
+  "text": "Candidate revision a2eae8193e543d1aef0a, score remains 66656 (18.8%); only 199/821 target instructions emitted. The failed repair scans and bounded correction did not improve. `func_80104E4C` and `func_80104EC4` callers drop results, supporting void declarations; changing both declarations to void compiled at same score. Main issue is missing control flow/body: target has jal func_80104EC4 x53, addu $s6,$s7,$s1 x40, lw $v1,0x18($sp) x25, and jumps into function+0x118 x23; source's loop got reduced to a `beql` stub. Target prologue expects $s3 stored at 0x3C($sp), candidate allocates $s5 at 0x44, downstream of register allocation/body mismatch. Don't continue signature tuning; rebuild control flow from full assembly first.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235230.190636,
+  "score_before": 81965,
+  "score_after": 66656,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
+ },
+ {
+  "function": "func_8022C730",
+  "text": "Revision: 4d1fe5f5c337b8eb0953 (5151). Tried: reconstructed all visible assembly case bodies and four switches; pointer advancing in pass two scored 13792 and emitted an extra base+4 induction pointer, indexed records and transform bytes scored 5151 and fixed it. Changed: remaining diff is mainly register/scheduling, including swapped pass-two pointer/transform registers and scratch allocation call setup. The exact case mappings are provisional. Recover jump words for jtbl_201E70 (31), jtbl_201EF0 (25), jtbl_201F58 (22), jtbl_201FB0 (5) before treating labels as correct. Current lease auto-released at max tries. Next step: compare a candidate that explicitly loads the scratch allocation slices (+0x4000, +0x4400, +0x4800) into separate locals in target instruction order before the first clear call.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262175.8075128,
+  "score_before": 66656,
+  "score_after": 5151,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
  }
 ]
