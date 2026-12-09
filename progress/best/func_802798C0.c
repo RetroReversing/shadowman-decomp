@@ -28,6 +28,7 @@ void func_802798C0(s32 arg0) {
     s32 temp_v1;
     u32 divisor;
     f32 *hero;
+    f32 temp;
     sp28[0] = 0;
     sp28[1] = 0;
     sp28[2] = 0;
@@ -41,7 +42,8 @@ void func_802798C0(s32 arg0) {
     temp_fs0_2 = temp_fs0 - temp_fv1;
     hero = (f32 *)&D_80075568;
     sp38[0] = (hero[9] - M2C_FIELD(D_8006A4FC, f32 *, 0x24)) + temp_fs0_2;
-    temp_fa0_2 = ((hero[10] - M2C_FIELD(D_8006A4FC, f32 *, 0x28)) - *(f32 *)0x2143E8) + ((f32)(arg0 + 1) - temp_fv1);
+    temp = (f32)(arg0 + 1) - temp_fv1;
+    temp_fa0_2 = ((hero[10] - M2C_FIELD(D_8006A4FC, f32 *, 0x28)) - *(f32 *)0x2143E8) + temp;
     sp38[1] = temp_fa0_2;
     sp38[2] = (hero[11] - M2C_FIELD(D_8006A4FC, f32 *, 0x2C)) - temp_fs0_2;
     sp38[1] = func_802759C4(temp_fa0_2);

@@ -7,7 +7,7 @@ extern u32 D_8005989C;
 u8 *func_80230AA8(u32 size, s16 id)
 {
   u32 __repair_entry_i;
-    s32 const_0xffff;
+    u16 const_0xffff;
     u16 count;
     u32 i;
     u32 j;

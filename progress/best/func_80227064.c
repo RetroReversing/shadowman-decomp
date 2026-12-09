@@ -1,4 +1,5 @@
-#define READ_INPUT() do { ch = *input++; if (ch != 0) charsRead++; else ch = 0; } while (0)
+#define READ_INPUT() { ch = *input++; if (ch != 0) charsRead++; else ch = 0; }
+#define READ_T() do { ch = *input++; ch = ch ? (charsRead++, ch) : 0; } while (0)
 #define NEXT_ARG(type) ((type *)(++*args)[-1])
 s32 func_80226F38(s32);
 s32 func_80226F54(s32);
@@ -11,15 +12,15 @@ u32 func_8011C8B0(u8 *, u8 **, s32);
 f64 func_8011C0B0(u8 *, u8 **);
 s32 func_80227064(u8 *input, u8 *format, void ***args)
 {
-  u8 buffer[192];
+  u8 buffer[200];
   u8 *end;
   s32 assign;
   u8 isLong;
   u8 isLongLong;
-  char isSigned;
+  s32 isSigned;
   s32 signedValue;
   u32 unsignedValue;
-  u8 * volatile out;
+  u8 *out;
   u8 conversion;
   s32 ch;
   s32 width;
@@ -32,9 +33,8 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
   u8 seenPoint;
   f64 realValue;
   u8 invert;
-  volatile s32 start;
   charsRead = (assigned = 0);
-  READ_INPUT();
+  READ_T();
   while (*format)
   {
     if (!func_80227024(*format))
@@ -65,7 +65,7 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
       {
         while (func_80226F54(ch))
         {
-          READ_INPUT();
+          READ_T();
         }
 
       }
@@ -181,11 +181,11 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         {
           *(out++) = ch;
           ch = *(input++);
-          if (!ch)
+          if (ch)
           {
-            break;
+            ++charsRead;
           }
-          ++charsRead;
+          else break;
         }
         while ((--width) > 0);
       }
@@ -194,15 +194,11 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         do
         {
           ch = *(input++);
-          if (!ch)
-          {
-            break;
-          }
+          if (ch) ++charsRead; else break;
           if (width <= 0)
           {
             break;
           }
-          ++charsRead;
           --width;
         }
         while (1);
@@ -363,7 +359,7 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         ++charsRead;
       }
       while (width != 0);
-        if ((end == buffer) || (((end - 1) == buffer) && ((buffer[0] == '+') || (buffer[0] == '-'))))
+        if ((end == buffer) || ((buffer == (end - 1)) && ((buffer[0] == '+') || (buffer[0] == '-'))))
       {
         return assigned;
       }
@@ -445,6 +441,8 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
           --width;
         }
       }
+      {
+        u8 point = '.';
         isShort_1 = 0;
         seenPoint = 0;
         do
@@ -461,11 +459,11 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         else
           if ((!((u8) isShort_1)) && (func_80226FC8(ch) == 'e'))
         {
-          seenPoint = (isShort_1 = 1);
+          isShort_1 = (seenPoint = 1);
           *(end++) = 'e';
         }
         else
-          if ((ch == '.') && (!seenPoint))
+          if ((ch == point) && (!seenPoint))
         {
           seenPoint = 1;
           *(end++) = ch;
@@ -486,6 +484,7 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         ++charsRead;
       }
       while (width != 0);
+      }
         if ((((end == buffer) || (end[-1] == '-')) || (end[-1] == '+')) || (end[-1] == 'e'))
       {
         return assigned;
@@ -528,9 +527,11 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         ++format;
         invert = 1;
       }
-        while (((conversion = *(format++)) != 0) && (conversion != ']'))
+        {
+        u8 close = ']';
+        while (((conversion = *(format++)) != 0) && (conversion != close))
       {
-        if (((((conversion == '-') && (*format)) && ((*format) != ']')) && (end > buffer)) && ((*format) >= end[-1]))
+        if (((((conversion == '-') && (*format)) && ((*format) != close)) && (end > buffer)) && ((*format) >= end[-1]))
         {
           for (conversion = end[-1] + 1; conversion < (*format); ++conversion)
           {
@@ -544,11 +545,12 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         }
       }
 
+        }
         if (!conversion)
       {
         return assigned;
       }
-        start = charsRead;
+        unsignedValue = charsRead;
         *end = 0;
         do
       {
@@ -572,7 +574,7 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
         ++charsRead;
       }
       while (width != 0);
-        if (charsRead == start)
+        if (charsRead == unsignedValue)
       {
         return assigned;
       }
@@ -585,7 +587,6 @@ s32 func_80227064(u8 *input, u8 *format, void ***args)
 
       case 'p':
         base = 16;
-        isSigned = 0;
         isLong = 1;
         goto integer;
 

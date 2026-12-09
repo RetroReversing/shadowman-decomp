@@ -25,7 +25,7 @@ extern Tbl D_212078[];
 extern s32 D_80052770[];
 extern u16 D_80052776;
 extern Player *D_8006A4FC;
-extern Vec3 D_8007558C;
+extern Player D_80075568;
 extern Glob *D_8007AFF8;
 
 s32 func_8010BCF4(Actor *);
@@ -125,7 +125,6 @@ s32 __repair_phase_t;
     }
     func_8010BCF4(a);
 
-    pl = (Player *)((u8 *)&D_8007558C - 0x24);
     pb = &b2;
     k0 = *(f32 *)0x102048;
     k1 = *(f32 *)0x10204C;
@@ -152,8 +151,8 @@ s32 __repair_phase_t;
                 b2.x += a->vx * k0;
                 b2.y += a->vy * k0 + k1;
                 b2.z += a->vz * k0;
-                r1 = func_802403D4(&D_8007558C, &b1, k2);
-                r2 = func_802403D4(&D_8007558C, pb, k2);
+                r1 = func_802403D4(&D_80075568.pos, &b1, k2);
+                r2 = func_802403D4(&D_80075568.pos, pb, k2);
                 if (r2 == 0.0f) r2 = *(f32 *)0x102044;
                 if (r1 == 0.0f) r1 = *(f32 *)0x102044;
                 if (r2 < r1) {
@@ -210,8 +209,8 @@ s32 __repair_phase_t;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
-                f32 dx = pl->pos.x - D_8006A4FC->pos.x;
-                f32 dz = pl->pos.z - D_8006A4FC->pos.z;
+                f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
+                f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
                 if (__builtin_fabsf(dx * dx + dz * dz) < n) {
                     func_80267F78((f32)(D_212078[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
                     s->flag = 1;
@@ -316,7 +315,7 @@ s32 __repair_phase_t;
             break;
         case 23:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &D_8007558C, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
             break;
         case 24:
             s->flag = 1;
@@ -333,8 +332,8 @@ s32 __repair_phase_t;
         }
         c = s->cur;
         if (c->type != 0x11 && s->f40 != 0.0f) {
-            f32 dx = pl->pos.x - D_8006A4FC->pos.x;
-            f32 dz = pl->pos.z - D_8006A4FC->pos.z;
+            f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
+            f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 s->f40 = 0.0f;

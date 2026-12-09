@@ -12,12 +12,12 @@ typedef struct {
     f32 m14;
     f32 m18;
     f32 m1C;
-    f32 m20;
+    volatile f32 m20;
     f32 m24;
-    f32 m28;
+    volatile f32 m28;
     f32 m2C;
     f32 m30;
-    f32 m34;
+    volatile f32 m34;
     f32 m38;
     f32 m3C;
     f32 m40;
@@ -65,13 +65,13 @@ void func_8024059C(Vec3_4059C *arg0, Vec3_4059C *arg1, f32 arg2, Out_4059C *arg3
     arg3->m84 = temp_f0_2;
     arg3->m10 = temp_f0_2;
     temp_f6 = arg1->m8;
-    temp_f2 = arg3->mC - arg3->m0;
+    { __typeof__(arg3->m0) __load_first = arg3->m0; temp_f2 = arg3->mC - __load_first; }
     arg3->m18 = arg2;
     arg3->m14 = temp_f6;
     arg3->m88 = temp_f6;
     arg3->m1C = temp_f2;
-    arg3->m20 = arg3->m10 - arg3->m4;
     arg3->m24 = temp_f6 - arg3->m8;
+    arg3->m20 = arg3->m10 - arg3->m4;
     arg3->m28 = arg0->m0 - arg2;
     arg3->m34 = arg0->m0 + arg2;
     arg3->m2C = arg0->m4 - arg2;
@@ -83,7 +83,9 @@ void func_8024059C(Vec3_4059C *arg0, Vec3_4059C *arg1, f32 arg2, Out_4059C *arg3
     arg3->m3C = arg0->m8 + arg2;
     arg3->m40 = arg1->m0 - arg2;
     arg3->m4C = arg1->m0 + arg2;
-    temp_f9 = (temp_f2 * temp_f2) + (temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2);
+    temp_f9 = (temp_f2 * temp_f2);
+    temp_f9 += (temp_f4 * temp_f4);
+    temp_f9 += (temp_f2_2 * temp_f2_2);
     arg3->m44 = arg1->m4 - arg2;
     arg3->m50 = arg1->m4 + arg2;
     arg3->m48 = arg1->m8 - arg2;
@@ -93,13 +95,11 @@ void func_8024059C(Vec3_4059C *arg0, Vec3_4059C *arg1, f32 arg2, Out_4059C *arg3
     arg3->m58 = temp_f9_2;
     arg3->m68 = arg3->m0 + (arg3->m1C * temp_f7);
     arg3->m70 = arg3->m8 + (arg3->m24 * temp_f7);
-    temp_f9_3 = temp_f9_2 + arg2;
+    temp_f9_3 = temp_f9_2 + arg3->m18;
     arg3->m54 = arg1->m8 + arg2;
     arg3->m74 = 2.0f * temp_f9_2;
     arg3->m60 = *(f32 *)0x202794 / arg3->m5C;
     arg3->m7C = temp_f9_3;
     arg3->m64 = temp_f9_3;
-    arg3->m78 = 0;
-    arg3->m98 = 0;
-    D_8006A5B0 = 0;
+    do { arg3->m78 = 0; arg3->m98 = 0; } while (0); D_8006A5B0 = 0;
 }

@@ -4,8 +4,9 @@ inline static f64 inline_fn(f64 arg0)
   return arg0;
 }
 
-f64 func_8011BDB0(f64 arg0)
+f64 func_8011BDB0(f64 arg0_in)
 {
+  f64 arg0;
   f64 r;
   f64 x2;
   f64 p_1;
@@ -26,19 +27,19 @@ f64 func_8011BDB0(f64 arg0)
   f64 scaled;
   f64 base;
   c = *((f64 *) 0x102A60);
+  arg0 = arg0_in;
   do { half = *((f64 *) 0x102A68); } while (0);
   scaled = half;
-  scaled *= arg0;
+  do { do { do { do { scaled = scaled * (arg0); } while (0); } while (0); } while (0); } while (0);
   base = *((f64 *) 0x102A70);
   if (c <= arg0)
   {
-    base = scaled + (*((f64 *) 0x102A78));
+    n = (s32) (scaled + (*((f64 *) 0x102A78)));
   }
   else
   {
-    base = scaled + base;
+    n = (s32) (scaled + base);
   }
-  n = (s32) base;
   r = arg0 - ((f64) (((f32) n) * (*((f32 *) 0x102A80))));
   if ((*((f64 *) 0x102A88)) < fabs(r))
   {

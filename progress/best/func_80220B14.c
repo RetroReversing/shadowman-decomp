@@ -31,7 +31,8 @@ DisplayCommand20B14 *func_80220028(DisplayCommand20B14 *, s32, s32, s32, s32, s3
 
 void func_80220B14(void) {
     DisplayCommand20B14 *dl;
-    DisplayCommand20B14 *cmd;
+    DisplayCommand20B14 *cmd_1;
+    DisplayCommand20B14 *cmd_2;
 DisplayCommand20B14 *__repair_phase_cmd;
     DisplayCommand20B14 *cmd1;
 DisplayCommand20B14 *__repair_phase_cmd1;
@@ -51,19 +52,19 @@ DisplayCommand20B14 *__repair_phase_cmd2;
     }
     usePalette = 0;
     list = D_800569C0;
-    cmd = D_80056998++;
+    cmd_1 = D_80056998++;
     temp = (u32)dl;
-    cmd->w1 = temp;
+    cmd_1->w1 = temp;
     cmd1 = dl++;
-    cmd->w0 = 0xDE000000;
-    cmd = dl++;
+    cmd_1->w0 = 0xDE000000;
+    cmd_2 = dl++;
     cmd1->w0 = 0xE7000000;
     cmd2 = dl++;
     cmd1->w1 = 0;
     cmd2->w0 = 0xE200001C;
     cmd2->w1 = 0x504240;
-    cmd->w0 = 0xE3000C00;
-    cmd->w1 = 0;
+    cmd_2->w0 = 0xE3000C00;
+    cmd_2->w1 = 0;
     while (list) {
         Sprite20B14 *sprite = (Sprite20B14 *)(list + 1);
         for (i = 0; i < list->count; i++, sprite++) {
@@ -75,11 +76,11 @@ DisplayCommand20B14 *__repair_phase_cmd2;
                 u32 lutWord;
                 if (!usePalette) {
 do {
-                    cmd = dl++;
+                    cmd_2 = dl++;
                     cmd1 = dl++;
                     usePalette = 1;
-                    cmd->w0 = 0xE7000000;
-                    cmd->w1 = 0;
+                    cmd_2->w0 = 0xE7000000;
+                    cmd_2->w1 = 0;
                     cmd2 = dl++;
                     cmd1->w0 = 0xE3001001;
                     cmd1->w1 = 0x8000;
@@ -88,14 +89,14 @@ do {
 } while (0);
 }
                 if (!sprite->paletteType) {
-                    cmd = dl++;
+                    cmd_2 = dl++;
                     cmd1 = dl++;
                     tile = dl++;
                     load = dl++;
                     lut = dl++;
                     lutWord = 0x0703C000;
                 } else {
-                    cmd = dl++;
+                    cmd_2 = dl++;
                     cmd1 = dl++;
                     tile = dl++;
                     load = dl++;
@@ -103,8 +104,8 @@ do {
                     lutWord = 0x073FC000;
                 }
                 sync = dl++;
-                cmd->w0 = 0xFD100000;
-                cmd->w1 = sprite->palette;
+                cmd_2->w0 = 0xFD100000;
+                cmd_2->w1 = sprite->palette;
                 cmd1->w0 = 0xE8000000;
                 cmd1->w1 = 0;
                 tile->w1 = 0x07000000;
@@ -116,11 +117,11 @@ do {
                 sync->w0 = 0xE7000000;
                 sync->w1 = 0;
             } else if (usePalette) {
-                cmd = dl++;
+                cmd_2 = dl++;
                 cmd1 = dl++;
                 usePalette = 0;
-                cmd->w0 = 0xE7000000;
-                cmd->w1 = 0;
+                cmd_2->w0 = 0xE7000000;
+                cmd_2->w1 = 0;
                 cmd2 = dl++;
                 cmd1->w0 = 0xE3001001;
                 cmd1->w1 = 0;
@@ -128,9 +129,9 @@ do {
                 cmd2->w1 = 0;
             }
 
-            cmd = dl++;
-            cmd->w0 = 0xFA000000;
-            cmd->w1 = ((u32)sprite->r << 24) | ((u32)sprite->g << 16) | ((u32)sprite->b << 8) | sprite->a;
+            cmd_2 = dl++;
+            cmd_2->w0 = 0xFA000000;
+            cmd_2->w1 = ((u32)sprite->r << 24) | ((u32)sprite->g << 16) | ((u32)sprite->b << 8) | sprite->a;
             if (sprite->flags & 1) {
                 if (sprite->flags & 2) {
                     dl = func_802206D4(dl, sprite);

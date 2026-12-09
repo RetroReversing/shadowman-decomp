@@ -23,6 +23,11 @@ s32 func_8022FFB8(void);
 void func_801186D0(char *, char *, ...);
 
 void func_8022F9D8(A8022F9D8 *arg0) {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
     char buf[0x100];
     u32 count = 0;
     E8022F9D8 *e;
@@ -53,7 +58,13 @@ void func_8022F9D8(A8022F9D8 *arg0) {
                 b = func_8022FF14(1) >> 10;
                 a = temp2 - b;
                 func_801186D0(buf, D_20220C, a, b, func_8022FFB8());
+            } else {
+                dead_count_0++;
             }
         }
+        dead_count_1++;
+        dead_count_2++;
+        dead_count_3++;
+        dead_count_4++;
     } while (D_8005987C != 0);
 }

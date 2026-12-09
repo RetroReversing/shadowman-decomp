@@ -39,7 +39,9 @@ void func_8028CF48(void)
     sy = 0.0f;
     func_8023A0DC(sy, side, speed, dir, D_8006A4FC->mtx);
     sx = sy;
-    sz = sy;
+    do {
+        sz = sy;
+    } while (0);
     i = sz;
     x += dir[0];
     y += dir[1];
