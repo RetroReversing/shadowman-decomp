@@ -14011,15 +14011,6 @@
   "score_after": null
  },
  {
-  "function": "func_802B3758",
-  "text": "Compiled once after making the draft parse (f64 placeholder replaced with f32 expression, revision 51bbcf6bd078fbfddbe5). Score 41813 (36% match). Target frame is 0x1c0; candidate is 0x250, so the candidate keeps too many locals live. Target has 655 insns vs candidate 605. Also the candidate has an extra prologue load of D_2169F0 that the target does not start with. The inner loop bodies (16-bit stores at var_s0 offsets) and the 4-iteration outer loop are structurally off. Next step: shrink the local set to match frame 0x1c0 (remove the duplicate temp_fv* variables and the sp[448] array size), then check the prologue order, then the loop body.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795547025.1797848,
-  "score_before": 41813,
-  "score_after": 41813,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
- },
- {
   "function": "func_802CF61C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet; only the m2c draft was read. The 4088-byte function is a bytecode-style parser: a loop calling func_802364D0 for each token, with a large switch on 4-char tags (0x53435452, 0x56455254, etc.). The draft's switch structure is irregular and contains gotos (block_68/80/82/84/85/86/96), so it is not a usable starting point as-is. Next step: map the switch from get_assembly, starting with the jump table for the outer switch, and rebuild the switch cases one at a time before compiling the whole function.",
   "by": "claude-haiku-low-2",
@@ -69285,15 +69276,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
  },
  {
-  "function": "func_802B3758",
-  "text": "Measured: candidate revision fd63006a9ea04457eba8, score 38216 (41.6%). Target frame 0x1c0, candidate 0x248; target 655 insns, candidate ~607. Linker diagnostic: candidate refers to .rdata+0x0 where the ROM has no address (the float constants at 0x216A28..0x216A60 and D_002169F0 / D_8002D3C0 are being emitted as data references; check how the literal pool is addressed). Candidate also has an extra sw $ra/s-reg save block at the top with the wrong offsets (target saves s3 at 0x14c and fp/s7/s6/s5/s4 at 0x160..0x154, sdc1 $f20 at 0x168). Next step: fix the frame size first by removing or shrinking the big locals (sp[448] is too big; try sp[0x1c0-0x?] matching the saved-register block), then recompile and only then tune the float block.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879959.8441253,
-  "score_before": 38354,
-  "score_after": 38216,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
- },
- {
   "function": "func_8010D9EC",
   "text": "Cannot get closer in this session: 745-insn body with a `jr` through jtbl_102058 (func_8010D9EC.s line 208); the table bytes are not in the imported data, so the switch arms cannot be drafted. My compile was a stub (score 74365, worse than saved best 54879); do not continue from it. Next step: add the jump table location to memory_regions.json (overlay), regenerate the draft, then restore saved_best before editing. func_80290BE0 has the same missing-table problem, so one import may unblock both.",
   "by": "claude-haiku-low-8",
@@ -99921,15 +99903,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:956ff7aeaf6f2974432be0c704c62e322991a88422590001c1533a9618dd2c9e"
  },
  {
-  "function": "func_802B3758",
-  "text": "Rechecked saved best at 36940. try_local_repairs(compare=true): float_argument_prototype improved to 36685; copy_back_set and staged_narrow_store stayed 36940. prove_chain on the 36685 candidate timed out after 180 seconds. Candidate's prologue uses a 0x258 frame versus target 0x1C0, with many more callee-saved spills.\nSaved-best recheck and three local repair families; only float_argument_prototype improved (36685 from 36940). Repair-chain search timed out with no result.\n36685 best measured; mismatch remains broad and target prologue frame is 0x1C0 versus candidate 0x258.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235056.0985296,
-  "score_before": 36685,
-  "score_after": 34646,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
- },
- {
   "function": "func_80250C2C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at end of a low-effort session. Inherited candidate does not compile (D_80072CAC used before declaration; temp_v0_2 uninitialised). Next step (untested): declare `extern void *D_80072CAC;` before use, remove temp_v0_2 and use the value from the matching lookup, then recompile.",
   "by": "claude-haiku-low-38",
@@ -101210,15 +101183,6 @@
   "score_before": 35040,
   "score_after": 35040,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
- },
- {
-  "function": "func_802B3758",
-  "text": "Saved 8c5b37443338b00b265d scored 22950 (642/655 instructions). Recovered 0x1c0 frame and grouped integer vector copies by using aligned u32 scratch storage for locals starting at 0x18 and plain 12-byte assignments (34646 baseline; volatile BEAM_VEC in u8 array gave six memcpy calls and 34261; aligned ordinary copies 27218). Corrected final five-argument func_80222D10 call, confirmed float second arg to matched func_802968C0, and repaired row-loop vector component updates per .L802B3CD0 through .L802B3F88. Remaining linker diagnostic .rdata+0x0 likely from folded float 90.0f. Target computes signed 360 / 4 at .L802B3A1C, uses divisor in a zero test, and converts quotient to the angle-step float. Next step: use a shared local rotation count initialized to 4 for the guard, integer division, and loop limit, and compare emitted divide/conversion to target.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796263347.5766058,
-  "score_before": 34646,
-  "score_after": 22950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
   "function": "func_8029931C",
@@ -119550,15 +119514,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  },
  {
-  "function": "func_802B3758",
-  "text": "Rechecked the inherited candidate at 39140 (614 insns vs target 655), since the header inputs changed. Frame is 0x258 vs the target's 0x1c0, and the extra spill/frame comes from the macro-offset `u8 sp[448]` layout. Next step: replace the sp18..sp13C macros with real typed locals (f32[3] vectors for sp108/118/128, spA8/B8/C8/D8/E8/F8, matrix rows sp4C..sp6C; vertex struct with s16 xyz at +0/2/4, s16 uv at +6/+8.., s32 color at +0xC). Rewrite the two do/while loops as for loops. Then target the 0x1c0 frame.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544357.2010171,
-  "score_before": 39140,
-  "score_after": 39140,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
- },
- {
   "function": "func_802AFF78",
   "text": "Progress 150->50->30. Rev 9113cd61: wrap >=4 arm assignment+call in do{}while(0) fixes add.s/swc1 scheduling before func_8029B14C but loop-weights temp_fs1f (683C? no 6840, pseudo84) refs 3->5, rotating callee-saved FP: pseudo84(6840)->f21, pseudo82(683C temp_fs0f)->f22, pseudo83(6844 temp_fs1)->f23; target 683C->f21, 6844->f22, 6840->f23. Rev 36f69815 (score30): additionally wrap the 3 func_8022EBE8(temp_fs0f) uses in do{}while(0) - improves to 30, 6 mismatch rows left. Wrapping else-arm temp_fs1 uses (temp_fs0 calc + func_80299D50 call) in do{}while(0) scored 210 and breaks else scheduling - do not repeat. Next step: lower pseudo84 by splitting >=4 assignment (call outside do, add inside: temp=func...(temp_fs1f); do{ sp18[1]=temp+temp_fs1f; call; }while(0)) refs 5->4, checking pri vs pseudo82/83 via compiler_passes, or raise pseudo83 with a stmt-scope (not do-while) extra use. Original rev 01f35c36 allocation was correct; only scheduling in >=4 arm was wrong.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -119781,14 +119736,6 @@
   "created_at": 1796545393.1747189,
   "score_before": 32695,
   "score_after": 32695
- },
- {
-  "function": "func_802B3758",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (inherited 39140 rechecked; 614 insns vs target 655, frame 0x258 vs 0x1c0 because of `u8 sp[448]` macro-offset locals). Codex's earlier rev 8c5b37443338b00b265d (22950, 642 insns, right frame via aligned u32 scratch + plain 12-byte vector copies) is no longer retrievable via get_candidate(revision=...). Next step: rewrite from scratch with real typed locals (f32 v[3] for sp108/118/128, spA8/B8/C8/D8/E8/F8, 3x3 matrix rows sp4C..sp6C via f32 (*)[3] helper, vertex struct s16 xyz +0/2/4, s16 uv +8/+A, u32 color +C), no m2c macros, and compile the first 100 insns only to check frame size first.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545406.5106807,
-  "score_before": 22950,
-  "score_after": 22950
  },
  {
   "function": "func_80248210",
@@ -136733,5 +136680,58 @@
   "score_before": 2535,
   "score_after": 2535,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "Compiled once after making the draft parse (f64 placeholder replaced with f32 expression, revision 51bbcf6bd078fbfddbe5). Score 41813 (36% match). Target frame is 0x1c0; candidate is 0x250, so the candidate keeps too many locals live. Target has 655 insns vs candidate 605. Also the candidate has an extra prologue load of D_2169F0 that the target does not start with. The inner loop bodies (16-bit stores at var_s0 offsets) and the 4-iteration outer loop are structurally off. Next step: shrink the local set to match frame 0x1c0 (remove the duplicate temp_fv* variables and the sp[448] array size), then check the prologue order, then the loop body.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795547025.1797848,
+  "score_before": 41813,
+  "score_after": 41813,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "Measured: candidate revision fd63006a9ea04457eba8, score 38216 (41.6%). Target frame 0x1c0, candidate 0x248; target 655 insns, candidate ~607. Linker diagnostic: candidate refers to .rdata+0x0 where the ROM has no address (the float constants at 0x216A28..0x216A60 and D_002169F0 / D_8002D3C0 are being emitted as data references; check how the literal pool is addressed). Candidate also has an extra sw $ra/s-reg save block at the top with the wrong offsets (target saves s3 at 0x14c and fp/s7/s6/s5/s4 at 0x160..0x154, sdc1 $f20 at 0x168). Next step: fix the frame size first by removing or shrinking the big locals (sp[448] is too big; try sp[0x1c0-0x?] matching the saved-register block), then recompile and only then tune the float block.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879959.8441253,
+  "score_before": 38354,
+  "score_after": 38216,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "Rechecked saved best at 36940. try_local_repairs(compare=true): float_argument_prototype improved to 36685; copy_back_set and staged_narrow_store stayed 36940. prove_chain on the 36685 candidate timed out after 180 seconds. Candidate's prologue uses a 0x258 frame versus target 0x1C0, with many more callee-saved spills.\nSaved-best recheck and three local repair families; only float_argument_prototype improved (36685 from 36940). Repair-chain search timed out with no result.\n36685 best measured; mismatch remains broad and target prologue frame is 0x1C0 versus candidate 0x258.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235056.0985296,
+  "score_before": 36685,
+  "score_after": 34646,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "Saved 8c5b37443338b00b265d scored 22950 (642/655 instructions). Recovered 0x1c0 frame and grouped integer vector copies by using aligned u32 scratch storage for locals starting at 0x18 and plain 12-byte assignments (34646 baseline; volatile BEAM_VEC in u8 array gave six memcpy calls and 34261; aligned ordinary copies 27218). Corrected final five-argument func_80222D10 call, confirmed float second arg to matched func_802968C0, and repaired row-loop vector component updates per .L802B3CD0 through .L802B3F88. Remaining linker diagnostic .rdata+0x0 likely from folded float 90.0f. Target computes signed 360 / 4 at .L802B3A1C, uses divisor in a zero test, and converts quotient to the angle-step float. Next step: use a shared local rotation count initialized to 4 for the guard, integer division, and loop limit, and compare emitted divide/conversion to target.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796263347.5766058,
+  "score_before": 34646,
+  "score_after": 22950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "Rechecked the inherited candidate at 39140 (614 insns vs target 655), since the header inputs changed. Frame is 0x258 vs the target's 0x1c0, and the extra spill/frame comes from the macro-offset `u8 sp[448]` layout. Next step: replace the sp18..sp13C macros with real typed locals (f32[3] vectors for sp108/118/128, spA8/B8/C8/D8/E8/F8, matrix rows sp4C..sp6C; vertex struct with s16 xyz at +0/2/4, s16 uv at +6/+8.., s32 color at +0xC). Rewrite the two do/while loops as for loops. Then target the 0x1c0 frame.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544357.2010171,
+  "score_before": 39140,
+  "score_after": 39140,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
+ },
+ {
+  "function": "func_802B3758",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (inherited 39140 rechecked; 614 insns vs target 655, frame 0x258 vs 0x1c0 because of `u8 sp[448]` macro-offset locals). Codex's earlier rev 8c5b37443338b00b265d (22950, 642 insns, right frame via aligned u32 scratch + plain 12-byte vector copies) is no longer retrievable via get_candidate(revision=...). Next step: rewrite from scratch with real typed locals (f32 v[3] for sp108/118/128, spA8/B8/C8/D8/E8/F8, 3x3 matrix rows sp4C..sp6C via f32 (*)[3] helper, vertex struct s16 xyz +0/2/4, s16 uv +8/+A, u32 color +C), no m2c macros, and compile the first 100 insns only to check frame size first.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545406.5106807,
+  "score_before": 22950,
+  "score_after": 22950
  }
 ]
