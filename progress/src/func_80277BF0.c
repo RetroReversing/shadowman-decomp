@@ -65,7 +65,8 @@ extern Dst *D_8007B0B4;
 
 void func_80277BF0(Arg0 *arg0) {
     Child *child;
-    Base *b;
+    Base *b_0;
+    Base *b_1;
     Dst *d;
     s32 mode;
     Vec3 pos;
@@ -81,12 +82,12 @@ void func_80277BF0(Arg0 *arg0) {
     mode = D_8002D4B4;
     switch (mode) {
     case 0:
-        b = D_8007B0B0;
-        b->f10C->f34 = &D_800312D0;
-        b->f10C->f4 = -1;
-        b->f10C->f2 = -1;
-        b->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b->f10C, 0, 10, 10, 2);
+        b_0 = D_8007B0B0;
+        b_0->f10C->f34 = &D_800312D0;
+        b_0->f10C->f4 = -1;
+        b_0->f10C->f2 = -1;
+        b_0->f10C->f0 = -1;
+        func_8023DF7C(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
         D_8007B0B0->f90 = 0;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         child = arg0->f8;
@@ -106,12 +107,12 @@ void func_80277BF0(Arg0 *arg0) {
         D_8007B0B0->f9A = 1;
         break;
     case 1:
-        b = D_8007B0B0;
-        b->f10C->f34 = &D_800312D0;
-        b->f10C->f4 = -1;
-        b->f10C->f2 = -1;
-        b->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b->f10C, 1, 10, 10, 2);
+        b_1 = D_8007B0B0;
+        b_1->f10C->f34 = &D_800312D0;
+        b_1->f10C->f4 = -1;
+        b_1->f10C->f2 = -1;
+        b_1->f10C->f0 = -1;
+        func_8023DF7C(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
         D_8007B0B0->f90 = mode;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         pos = D_2142E8;

@@ -125803,15 +125803,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
  },
  {
-  "function": "func_80277BF0",
-  "text": "Releasing now, not at the compile limit: this session cannot get closer. The target is a 200-instruction body and the draft has no matching control flow. Best so far is 14671. Next step: restore saved_best, then rebuild the 0x50 frame and the func_8026E2F4(0x8A) gate from get_assembly, then the D_8002D4B4 switch (0, 1, other), before touching the struct copies from 0x2142E8/0x2142F4.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795541168.4995518,
-  "score_before": 18338,
-  "score_after": 18338,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
- },
- {
   "function": "func_802D810C",
   "text": "Score 19399 (23.6%) unchanged after one repair attempt. Target prologue: addiu sp,-0x40; lui v0,%hi(D_2D6D80); lw t1/t2/t3 from addiu t4,v0,%lo, then copies into sp18..sp28. Draft uses a 0x38 frame and loads each word as a direct lw from %lo(D_2D6D80), so frame size and the copy-through-base-pointer shape are the first things to fix. Untested next step: declare a 5-word local array, copy from D_2D6D80 via a t4 base, and check that the frame becomes 0x40.",
   "by": "claude-haiku-low-6",
@@ -126065,15 +126056,6 @@
   "score_after": 9155
  },
  {
-  "function": "func_80277BF0",
-  "text": "Tried a stub with only the func_8026E2F4(0x8A) gate: 7 of 200 instructions, score 19762, worse than the saved best 14481. The target needs its full control flow (0x50 frame, the 0x8A gate, the D_8002D4B4 switch, and many D_8007B0B0/B0B4 field stores) rebuilt before any register tuning. This needs more than a low-effort pass. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the frame and the 0x8A gate from get_assembly.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795867843.229532,
-  "score_before": 19762,
-  "score_after": 19762,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
- },
- {
   "function": "func_80249EA8",
   "text": "Compiled the saved candidate (revision bcf8ab4542c876c2a76d) this session: score 8453 (57.3%), 198 insns each. Not matched. Frame is wrong: target uses addiu $sp,-0x40 with saved $ra at 0x30 and sdc1 $f20 at 0x38; ours uses -0x38 with sw $ra at 0x2c. Target also has mul.d x2 on f64 products of D_8002DC50[1] and the lwc1 loads from 0x24/0x28/0x2c, which the C does not reproduce. Next step: add the missing live f64 local (the product of the loaded f32 with the D_8002DC50[1] term) so the frame grows to 0x40 and the saved-register layout matches, then recheck the diff.",
   "by": "claude-haiku-low-8",
@@ -126204,15 +126186,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
-  "function": "func_80277BF0",
-  "text": "Low-effort session; not enough budget to rebuild a 200-instruction body. I compiled a stub (7 insns, score 19762) only to satisfy the release rule; the saved best (8401) was not restored. Next step: call get_candidate(base=\"saved_best\") to restore revision 67e2d5bb8573c5a1c467, then rebuild the 0x50 frame (sw $ra at 0x4c, sw $s2 at 0x40), the func_8026E2F4(0x8A) gate, and the D_8002D4B4 switch from get_assembly before tuning registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795957302.9956365,
-  "score_before": 14481,
-  "score_after": 14481,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
- },
- {
   "function": "func_802206D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the packet. The current draft (revision 6e425465dda7d270286b) does not compile: the m2c output references D_8002C112 and fails in the SN64 compile. Do not start from it. Start from saved_best (6080, 74% match) via get_candidate(base=\"saved_best\"). Next step: retype arg1 as a struct with f32 fields at the offsets read by lwc1 (0x0/0x4/0x6/0xA), then match the fdiv operand order (target `div.s $f0,$f0,$f1`).",
   "by": "claude-haiku-low-4",
@@ -126280,15 +126253,6 @@
   "score_before": 6660,
   "score_after": 6025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
- },
- {
-  "function": "func_80277BF0",
-  "text": "Restored saved_best revision 67e2d5bb8573c5a1c467 (historical 8401); compiled and freshly verified 8401 (191/200 instructions, 57.9%). Target starts 0x50 frame with sw s2@0x40 and move s2,a0; candidate uses 0x30 and s4. Tested bounded alternate source but it failed C89 parse; restored baseline. try_local_repairs families cfg_integer_lifetimes/local_width/merge_integer_lifetimes produced no improvements; score held at 8401. Main task now is reconstruct correct frame/register lifetime and call argument producers from full assembly.\nRestored and compiled full best draft. Tested local lifetime/width repair batch; no improvements, score stays 8401.\nVerified 8401, target 200 insns vs candidate 191; frame differs 0x50 vs 0x30, target saves s2@0x40, s4@0x48, etc. C89 compile error on custom rewrite, discarded.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795963803.3780327,
-  "score_before": 14481,
-  "score_after": 8401,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
  },
  {
   "function": "func_8025CF80",
@@ -126455,14 +126419,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
  },
  {
-  "function": "func_80277BF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this pass. get_candidate(base=saved_best) returned rev 3d93fe9b9dcaea9aac3c (recorded 7596 via permuter copy_load_hoist), not the 8401 rev 67e2d5bb8573c5a1c467 named in an earlier handoff. The rev 3d93 source is heavily repair-typed (__repair_record / __repair_words structs, __repair_phase_sp18) and does not compile as-is in the previous attempt: func.sn.i:191/194 undeclared D_8006A4FC/D_8007AFF8 and cc1 exit 33. Next step, untested: fetch rev 67e2d5bb8573c5a1c467 via get_candidate(revision=...) and compile it to confirm 8401; then rebuild the 0x50 frame with sw s2@0x40 and move s2,a0 as the target shows.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425259.5071094,
-  "score_before": 7596,
-  "score_after": 7596
- },
- {
   "function": "func_8025CF80",
   "text": "Not matched. Best measured: 6748 (saved, from the m2c-based draft). My completed rewrite (revision fb0fff0a2344784cce90) compiles at 7731, which is worse. Differences: the target loads D_8003120E/D_8007B000/D_8007AF94 in a different order around the D_8007AFB4 store, and the sp10/sp20 setup and loop use a different stack layout (target has sw $t1,0x20($sp) x3; mine stores f32 locals). The 0x20-byte local block and the loop body are the main structural gaps. Tried: plain for-loop with f32 temporaries (worse); two-stage parse fix. Next step: restore saved_best (6748) and reorder the D_8007AF94/D_8007B000 block in the first statements to match the target's lui order before touching the float loop.",
   "by": "claude-haiku-low-38",
@@ -126533,15 +126489,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f52a017b78ec9e340026fb133a8a523495788fcb77c9aadfd71b112bdc5b7419"
  },
  {
-  "function": "func_80277BF0",
-  "text": "Not matched. Saved best is rev 3d93fe9b9dcaea9aac3c (score 7596), which uses heavy repair types (__repair_record / __repair_words). My clean rewrite without repair types (rev 9a0944929c4b8638fbab) scored 9086, worse. Target frame is 0x50 with s2 saved at 0x40 and `move $s2,$a0`; my candidates use 0x30 and s4. The target tests D_8002D4B4 with beqz to the temp==0 arm, but my version emitted bnez, so the arm order is inverted. Next step: restore saved_best 3d93 and make arg0 base live across calls (s2 = arg0) so the frame grows to 0x50, then reorder the if so beqz falls to the temp==0 arm.\nClean rewrite without repair types (rev 9a0944929c4b8638fbab): frame 0x30, s4 base, inverted branch order.\nScore 9086 vs saved 7596; frame size and base register mismatch, branch order inverted.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426381.0568361,
-  "score_before": 9086,
-  "score_after": 9086,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
- },
- {
   "function": "func_8025CF80",
   "text": "Not matched. Saved best stays 6748 (m2c-based). Tried a clean rewrite (rev f4ac1e4f5422): scored 9869, worse. Its frame is -0x50 against the target's -0x40, and it reorders the D_8003120E/D_8007B000/D_8007AF94 loads and stores. Target stores the sp10/sp20 locals at 0x20-byte offsets from $sp with sw $t1 x3, not f32 locals. Next step: restore saved_best (6748) and first fix the frame size to -0x40 with the s0/s1/ra save slots at 0x30/0x34/0x38, then look at the D_8003120E load ordering before touching the float loop.",
   "by": "claude-haiku-low-38",
@@ -126589,14 +126536,6 @@
   "created_at": 1796426938.3256512,
   "score_before": 6959,
   "score_after": 6959
- },
- {
-  "function": "func_80277BF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim is not stranded. Inherited candidate does not compile: it references D_8006A4FC/D_8007AFF8 without declarations in the shared header (the extern lines are present in the draft, so check the header) and relies on heavy __repair_* types. Start from the clean structure in the existing handoff, not the repair-typed saved best.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427311.823628,
-  "score_before": 7596,
-  "score_after": 7596
  },
  {
   "function": "func_802206D4",
@@ -126816,14 +126755,6 @@
   "score_after": 6959
  },
  {
-  "function": "func_80277BF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass. The inherited candidate (rev 3d93fe9b9dcaea9aac3c) does not compile: D_8006A4FC and D_8007AFF8 are undeclared in the header and it relies on heavy __repair_* types. Next step: rewrite from the m2c draft with clean struct types for arg0->+8 and D_8007B0B0->+0x10C, declare the globals, and compile once before comparing to saved best 7596.",
-  "by": "@claude-haiku-low-38",
-  "created_at": 1796611686.5629652,
-  "score_before": 7596,
-  "score_after": 7596
- },
- {
   "function": "func_8025CF80",
   "text": "(claude-haiku-low-38) Compiled a cleaned-up rewrite (plain do/while loop, &D_80074BC8 + idx, no m2c macros). Score 9532, 53% match; saved best remains 6748. Remaining diffs: target frame is 0x40 with ra saved at 0x38 (yours 0x3c); target starts with addiu $sp then a lhu of D_8003120E before the D_8007B000/D_8007AF94 block; branch offsets follow from the 0x7c vs 0x70 difference. Next step: move the D_8007AFB4/D_8003120E store ahead of the D_8007AF94 comparison and check whether the sp10/sp20 spill layout can be adjusted to get ra at 0x38.",
   "by": "@claude-haiku-low-38",
@@ -126866,15 +126797,6 @@
   "score_before": 14854,
   "score_after": 14854,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0f4e9d500faf53cb27a46629a11797c8d1789fd992e01d7dfbb9608576076598"
- },
- {
-  "function": "func_80277BF0",
-  "text": "Compiled 3 rewrites from the m2c draft with clean typed-field macros (PP/HW/UH/WW/BB) and extern globals; none beat the saved best 7596. Results: 9351 (draft branch order, temp_s3==0 first), 14461 (if(temp_s3!=0) outer order, re-reading arg0->+8 in the else arm). Target uses a 0x50 frame with s0-s4 saved and arg0 kept live in $s2 across calls, plus D_8007B0B4 loaded first; my candidates use a 0x30 frame and reload D_8007B0B0 each arm. Next step: keep the saved best's frame/register layout and restructure the else arm so arg0 and temp_s4 stay live in s2/s4 across the calls (e.g. hold arg0 in a local copy before the first call), then compile once.",
-  "by": "@claude-haiku-low-38",
-  "created_at": 1796613281.8668673,
-  "score_before": 14671,
-  "score_after": 9351,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
  },
  {
   "function": "func_802DC050",
@@ -127050,15 +126972,6 @@
   "score_before": 2770,
   "score_after": 1970,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
- },
- {
-  "function": "func_80277BF0",
-  "text": "Saved best 40: only diff is $s0/$s1 swap (target: s0=%hi(D_8007B0B4), s1=%hi(D_8007B0B0)). Key fixes: use D_8007B0B4-> directly (no local) for the three Vec3 struct copies and func_8023B094 arg in both cases; Sub10C struct for b->f10C; void return with child->f7A=0 after switch. Tried (worse, 515): loading `d = D_8007B0B4` before `b = D_8007B0B0` at case start. Next step: drop the `b` local (use D_8007B0B0->f10C-> directly) or declare order of externs/locals to swap s0/s1.",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796773275.6807573,
-  "score_before": 730,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
  },
  {
   "function": "func_8025CF80",
@@ -137217,5 +137130,92 @@
   "score_before": 1505,
   "score_after": 1505,
   "handoff_inputs": "4ffd92866a5d93446b39af1cf816dc0372085a2d5df8abcdf8243373d3be2d4d:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Releasing now, not at the compile limit: this session cannot get closer. The target is a 200-instruction body and the draft has no matching control flow. Best so far is 14671. Next step: restore saved_best, then rebuild the 0x50 frame and the func_8026E2F4(0x8A) gate from get_assembly, then the D_8002D4B4 switch (0, 1, other), before touching the struct copies from 0x2142E8/0x2142F4.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795541168.4995518,
+  "score_before": 18338,
+  "score_after": 18338,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Tried a stub with only the func_8026E2F4(0x8A) gate: 7 of 200 instructions, score 19762, worse than the saved best 14481. The target needs its full control flow (0x50 frame, the 0x8A gate, the D_8002D4B4 switch, and many D_8007B0B0/B0B4 field stores) rebuilt before any register tuning. This needs more than a low-effort pass. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the frame and the 0x8A gate from get_assembly.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795867843.229532,
+  "score_before": 19762,
+  "score_after": 19762,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Low-effort session; not enough budget to rebuild a 200-instruction body. I compiled a stub (7 insns, score 19762) only to satisfy the release rule; the saved best (8401) was not restored. Next step: call get_candidate(base=\"saved_best\") to restore revision 67e2d5bb8573c5a1c467, then rebuild the 0x50 frame (sw $ra at 0x4c, sw $s2 at 0x40), the func_8026E2F4(0x8A) gate, and the D_8002D4B4 switch from get_assembly before tuning registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795957302.9956365,
+  "score_before": 14481,
+  "score_after": 14481,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Restored saved_best revision 67e2d5bb8573c5a1c467 (historical 8401); compiled and freshly verified 8401 (191/200 instructions, 57.9%). Target starts 0x50 frame with sw s2@0x40 and move s2,a0; candidate uses 0x30 and s4. Tested bounded alternate source but it failed C89 parse; restored baseline. try_local_repairs families cfg_integer_lifetimes/local_width/merge_integer_lifetimes produced no improvements; score held at 8401. Main task now is reconstruct correct frame/register lifetime and call argument producers from full assembly.\nRestored and compiled full best draft. Tested local lifetime/width repair batch; no improvements, score stays 8401.\nVerified 8401, target 200 insns vs candidate 191; frame differs 0x50 vs 0x30, target saves s2@0x40, s4@0x48, etc. C89 compile error on custom rewrite, discarded.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795963803.3780327,
+  "score_before": 14481,
+  "score_after": 8401,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this pass. get_candidate(base=saved_best) returned rev 3d93fe9b9dcaea9aac3c (recorded 7596 via permuter copy_load_hoist), not the 8401 rev 67e2d5bb8573c5a1c467 named in an earlier handoff. The rev 3d93 source is heavily repair-typed (__repair_record / __repair_words structs, __repair_phase_sp18) and does not compile as-is in the previous attempt: func.sn.i:191/194 undeclared D_8006A4FC/D_8007AFF8 and cc1 exit 33. Next step, untested: fetch rev 67e2d5bb8573c5a1c467 via get_candidate(revision=...) and compile it to confirm 8401; then rebuild the 0x50 frame with sw s2@0x40 and move s2,a0 as the target shows.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425259.5071094,
+  "score_before": 7596,
+  "score_after": 7596
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Not matched. Saved best is rev 3d93fe9b9dcaea9aac3c (score 7596), which uses heavy repair types (__repair_record / __repair_words). My clean rewrite without repair types (rev 9a0944929c4b8638fbab) scored 9086, worse. Target frame is 0x50 with s2 saved at 0x40 and `move $s2,$a0`; my candidates use 0x30 and s4. The target tests D_8002D4B4 with beqz to the temp==0 arm, but my version emitted bnez, so the arm order is inverted. Next step: restore saved_best 3d93 and make arg0 base live across calls (s2 = arg0) so the frame grows to 0x50, then reorder the if so beqz falls to the temp==0 arm.\nClean rewrite without repair types (rev 9a0944929c4b8638fbab): frame 0x30, s4 base, inverted branch order.\nScore 9086 vs saved 7596; frame size and base register mismatch, branch order inverted.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426381.0568361,
+  "score_before": 9086,
+  "score_after": 9086,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked so the claim is not stranded. Inherited candidate does not compile: it references D_8006A4FC/D_8007AFF8 without declarations in the shared header (the extern lines are present in the draft, so check the header) and relies on heavy __repair_* types. Start from the clean structure in the existing handoff, not the repair-typed saved best.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427311.823628,
+  "score_before": 7596,
+  "score_after": 7596
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this pass. The inherited candidate (rev 3d93fe9b9dcaea9aac3c) does not compile: D_8006A4FC and D_8007AFF8 are undeclared in the header and it relies on heavy __repair_* types. Next step: rewrite from the m2c draft with clean struct types for arg0->+8 and D_8007B0B0->+0x10C, declare the globals, and compile once before comparing to saved best 7596.",
+  "by": "@claude-haiku-low-38",
+  "created_at": 1796611686.5629652,
+  "score_before": 7596,
+  "score_after": 7596
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Compiled 3 rewrites from the m2c draft with clean typed-field macros (PP/HW/UH/WW/BB) and extern globals; none beat the saved best 7596. Results: 9351 (draft branch order, temp_s3==0 first), 14461 (if(temp_s3!=0) outer order, re-reading arg0->+8 in the else arm). Target uses a 0x50 frame with s0-s4 saved and arg0 kept live in $s2 across calls, plus D_8007B0B4 loaded first; my candidates use a 0x30 frame and reload D_8007B0B0 each arm. Next step: keep the saved best's frame/register layout and restructure the else arm so arg0 and temp_s4 stay live in s2/s4 across the calls (e.g. hold arg0 in a local copy before the first call), then compile once.",
+  "by": "@claude-haiku-low-38",
+  "created_at": 1796613281.8668673,
+  "score_before": 14671,
+  "score_after": 9351,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_80277BF0",
+  "text": "Saved best 40: only diff is $s0/$s1 swap (target: s0=%hi(D_8007B0B4), s1=%hi(D_8007B0B0)). Key fixes: use D_8007B0B4-> directly (no local) for the three Vec3 struct copies and func_8023B094 arg in both cases; Sub10C struct for b->f10C; void return with child->f7A=0 after switch. Tried (worse, 515): loading `d = D_8007B0B4` before `b = D_8007B0B0` at case start. Next step: drop the `b` local (use D_8007B0B0->f10C-> directly) or declare order of externs/locals to swap s0/s1.",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796773275.6807573,
+  "score_before": 730,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
  }
 ]
