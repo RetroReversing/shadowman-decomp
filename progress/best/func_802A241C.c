@@ -107,7 +107,11 @@ void func_802A241C(void) {
                     velocity.x = zero;
                     offset.z = z;
                     velocity.y = func_8022EC3C(*(f32 *)0x216050) + *(f32 *)0x216054;
-                    particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+                    do
+                    {
+                      particle = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+                    }
+                    while (0);
                     ++i;
                     if (particle != NULL) {
                         particle->m58 = zero;
@@ -122,7 +126,7 @@ void func_802A241C(void) {
     default:
         return;
     }
-    {
+    do { {
         struct { s32 state; u8 pad[20]; f32 amount; } *state;
         f32 current;
         state = (void *)&D_8007BAB8;
@@ -132,7 +136,7 @@ void func_802A241C(void) {
         if (current < cap) {
             state->amount = current + D_8007DB8C;
         }
-    }
+    } } while (0);
     if (cap < *amount) {
         *amount = cap;
     }

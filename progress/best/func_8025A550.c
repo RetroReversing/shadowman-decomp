@@ -118,7 +118,6 @@ void func_8025A550(ObjectA550 *obj)
       colors[2] = 255;
       colors[3] = 255;
       colors[4] = 255;
-      i = 0;
       colors[5] = 255;
       colors[6] = 255;
       colors[7] = 0;
@@ -131,6 +130,7 @@ void func_8025A550(ObjectA550 *obj)
       colors[4] = 200;
       colors[1] = 0;
       colors[2] = 255;
+      i = 0;
       colors[3] = 0;
       colors[5] = 0;
       colors[6] = 255;

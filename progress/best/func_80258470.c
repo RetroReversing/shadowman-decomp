@@ -158,8 +158,7 @@ state3:
                 M2C_FIELD(var_s0, f32 *, 0x24) = (f32) M2C_FIELD(var_s0, f32 *, 8);
                 M2C_FIELD(var_s0, f32 *, 0x28) = (f32) M2C_FIELD(var_s0, f32 *, 0xC);
                 do { do { M2C_FIELD(var_s0, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x24);
-                M2C_FIELD(var_s0, f32 *, 8) = (f32) (M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x28) + *(f32 *)0x203824); } while (0); } while (0);
-                M2C_FIELD(var_s0, s16 *, 0) = 6;
+                M2C_FIELD(var_s0, f32 *, 8) = (f32) (M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x28) + *(f32 *)0x203824); } while (0); M2C_FIELD(var_s0, s16 *, 0) = 6; } while (0);
                 M2C_FIELD(var_s0, f32 *, 0x10) = *(f32 *)0x20382C;
                 M2C_FIELD(var_s0, f32 *, 0x14) = *(f32 *)0x203828;
                 M2C_FIELD(var_s0, s8 *, 0x1C) = 0;

@@ -49,6 +49,7 @@ void func_802753F0(void);
 s32 func_802BA1A0(s32);
 
 void func_80270E5C(void) {
+    s32 once_0;
     Entity *p, *linked, *current;
     EntityType *types;
     EntityType *types_1;
@@ -80,7 +81,7 @@ void func_80270E5C(void) {
             u16 effect = linked->effect & 2;
             linked->effect = effect;
             if (!effect)
-                goto clearEffect;
+                { D_8007AFF8->effect = 0; return; }
         }
         func_80274574(-1);
         goto clearEffect;
@@ -125,6 +126,7 @@ void func_80270E5C(void) {
                 p->flags = flags | 0x80000;
                 p->flags48 &= ~0x4000;
             }
+join_0:
             p = D_8007AFF8;
             if (!(p->flags & 0x80000)) {
                 if (p->reaction == 0x13) {
@@ -139,6 +141,7 @@ void func_80270E5C(void) {
             }
             p->unk54 = 0;
             func_80270090(0xC);
+        do { once_0 = 0; } while (0); if (once_0) goto join_0;
         }
     } else {
         if (func_802BA1A0(p->kind) == 1 && D_8007AFF8->unk56 != 2)
@@ -146,7 +149,9 @@ void func_80270E5C(void) {
         p = D_8007AFF8;
         if ((p->flags & 0x2000) && (p->unk56 != 3 || func_802BA1A0(p->kind) == 1)) {
             p = D_8007AFF8;
-            p->flags48 &= ~0x4000;
+            do {
+        p->flags48 &= ~0x4000;
+    } while (0);
             p->flags &= ~1;
             func_80270090(0xE);
         } else {

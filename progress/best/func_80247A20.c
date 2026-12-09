@@ -45,12 +45,13 @@ void func_80247A20(FragObject *obj) {
                     do {
                       if (i < 128) {
                         FragVertex *v;
+                        FragVertex * v2;
                         v = &verts[idx->vertex];
                         v->x = (s16)(v->x + velf->x * scale);
-                        v = &verts[idx->vertex];
-                        v->y = (s16)(v->y + velf->y * scale);
-                        v = &verts[idx->vertex];
-                        v->z = (s16)(v->z + velf->z * scale);
+                        v2 = &verts[idx->vertex];
+                        v2->y = (s16)(v2->y + velf->y * scale);
+                        v2 = &verts[idx->vertex];
+                        v2->z = (s16)(v2->z + velf->z * scale);
                       }
                       idx++;
                       j++;

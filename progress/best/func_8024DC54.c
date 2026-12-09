@@ -130,7 +130,7 @@ void func_8024DC54(MotionEvent *event)
         {
           motion->phase = 3;
         }
-        x = ((f32) motion->ramp) * factor;
+        x = ((f32) motion->ramp) * (&factor)[0];
         motion->velocity.x = motion->fullVelocity.x * x;
         motion->velocity.y = motion->fullVelocity.y * x;
         motion->velocity.z = motion->fullVelocity.z * x;
@@ -172,7 +172,7 @@ void func_8024DC54(MotionEvent *event)
         {
           motion->phase = 1;
         }
-        x = ((f32) motion->ramp) * factor_4;
+        x = ((f32) motion->ramp) * (&factor_4)[0];
         motion->velocity.x = motion->fullVelocity.x * x;
         motion->velocity.y = motion->fullVelocity.y * x;
         motion->velocity.z = motion->fullVelocity.z * x;

@@ -69,7 +69,7 @@ s32 func_802DDBC0(void *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 *arg5) 
                             {
                                 if (func_802DECCC(arg0) == 2)
                                 {
-                                    goto block_8;
+                                    { return var_v1; }
                                 }
                                 if (((*(u8 *)((s8 *)arg0 + 0x65)) == 0) || ((*(u8 *)((s8 *)arg0 + 0x65)) = 0U, var_v0_w2 = func_802DED94(arg0), (var_v0_w2 == 0)))
                                 {
@@ -110,6 +110,7 @@ s32 func_802DDBC0(void *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4, s32 *arg5) 
                                             {
 for (;;)
 {
+                                                var_s1 -= 8;
                                                 if (((((*(u8 *)((s8 *)&sp13A + 0))) == sp138) || (sp138 = ((*(u8 *)((s8 *)&sp13A + 0))), temp_v0 = func_802DE974(arg0, (u16 (*)[]) &sp38[0], 0, ((*(u8 *)((s8 *)&sp13A + 0))) & 0xFF), var_v1 = temp_v0, (temp_v0 == 0))) && ((temp_v0_2 = (&sp38[0])[(*(u8 *)((s8 *)&sp13A + 1))], (*(u16 *)((s8 *)&sp13A + 0)) = temp_v0_2, (((temp_v0_2 & 0xFFFF) < (*(s32 *)((s8 *)arg0 + 0x60))) != 0)) || ((u8) (*(u8 *)((s8 *)&sp13A + 0)) >= (u8) (*(u8 *)((s8 *)arg0 + 0x64))) || (temp_v0_3 = (*(u8 *)((s8 *)&sp13A + 1)), (temp_v0_3 == 0)) || (var_v1 = 0, (temp_v0_3 & 0x80))))
                                                 {
                                                     var_v1 = 3;
@@ -118,7 +119,6 @@ for (;;)
                                                         var_v1 = 5;
                                                     }
                                                 }
-                                                var_s1 -= 8;
                                                 if (var_v1 == 0)
                                                 {
                                                     var_v0_2 = arg4;

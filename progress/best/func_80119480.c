@@ -2,6 +2,7 @@ s32 func_80108BB4();
 void *func_80119FE4();
 void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
 {
+    s32 term;
   volatile unsigned int sp20;
   s16 temp_s6;
   
@@ -35,6 +36,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
     {
       do
       {
+          { long long phantom_wide = arg2; }
         *((s32 *) (((char *) var_s2_2) + 0)) = (s32) (((*((s32 *) (((char *) arg0) + 0x2C))) & 0xFFFFFF) | 0x0B000000);
       }
       while (0);
@@ -97,7 +99,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
       {
         do
         {
-          temp_v1_2 = __repair_phase_temp_a1 + ((1 + var_s3) << 5);
+          temp_v1 = ((1 + var_s3) << 5); temp_v1_2 = __repair_phase_temp_a1 + temp_v1;
           __repair_phase_temp_a1 += var_s1 * 2;
           temp_s6 = temp_v1_2 & (~0x1F);
           var_s3 = *((u32 *) (((char *) arg0) + 0x24));
@@ -112,7 +114,8 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
           {
             var_s1 = (s32) temp_v1_5;
           }
-          var_a2 = var_s1 + ((*((s32 *) (((char *) arg0) + 0x3C))) - 0x10);
+          term = (*((s32 *) (((char *) arg0) + 0x3C))) - 0x10;
+          var_a2 = var_s1 + term;
           if (var_a2 < 0)
           {
             var_a2 = 0;
@@ -161,6 +164,7 @@ void *func_80119480(void *arg0, s16 *arg1, s32 arg2, s32 arg3, void *arg4)
     }
     else
     {
+        { long long phantom_wide2 = arg2; }
       *((s32 *) (((char *) arg0) + 0x3C)) = 0;
       *((s32 *) (((char *) arg0) + 0x44)) += var_s3 * 9;
     }

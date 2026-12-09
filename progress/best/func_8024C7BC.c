@@ -43,7 +43,8 @@ extern s8 D_800755D9;
 extern u8 D_8007335C;
 extern u8 D_8007DB98;
 extern s32 D_8002D2B4;
-extern s32 D_8002D424;
+typedef struct { s32 value; } __repair_global_s32;
+extern __repair_global_s32 D_8002D424;
 extern s32 D_8002DC60;
 extern s32 D_80030C74;
 extern s32 D_80045C40;
@@ -199,7 +200,7 @@ void func_8024C7BC(Transition *transition)
     func_8023DF7C(D_80075568, D_80075518, 0, 0xA, 0, 2);
     D_80045C40 = 0;
     D_80075510->state = 1;
-    D_8002D424 = 0;
+    D_8002D424.value = 0;
     return;
   }
   timer = D_8002DC60 + D_80052770[1];
@@ -219,13 +220,13 @@ void func_8024C7BC(Transition *transition)
   }
   else
   {
-    if ((timer < (-0x167)) || (D_8002D424 == 0))
+    if ((timer < (-0x167)) || (D_8002D424.value == 0))
     {
       return;
     }
     D_800753E4 = 0;
     D_80030C74 = 1;
-    D_8002D424 = 0;
+    D_8002D424.value = 0;
     D_8002D2B4 = D_800755D9;
     D_80075510->state = 2;
     if (D_8007335C != 0)

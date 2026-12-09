@@ -61,13 +61,15 @@ inline static u16 inline_fn()
 
 void func_80107E64(void)
 {
+    s32 temp;
   void *player = D_8004DAEC;
   s32 index;
   s32 vol;
   u16 requested;
   s32 length;
   s32 offset;
-  s32 stream;
+  s32 stream_0;
+  s32 stream_4;
   s16 fadeTime;
   s32 result[2];
   switch (D_8004DA90.state)
@@ -103,11 +105,13 @@ void func_80107E64(void)
       D_8004DA90.requestedVolume = requested;
     }
       length = func_80104BC0(&D_8004AE90, index);
-      offset = func_80104A14(D_8004AE90 + (index * 12));
+      temp = D_8004AE90 + (index * 12);
+      temp = func_80104A14(temp);
+      offset = temp;
       offset += D_8004AE90;
-      stream = func_80106874(D_8004DA90.stream);
-      D_8004DA90.stream = stream;
-      func_80106848(stream, offset + 8);
+      stream_0 = func_80106874(D_8004DA90.stream);
+      D_8004DA90.stream = stream_0;
+      func_80106848(stream_0, offset + 8);
       func_80118370(D_8004DA90.stream, length);
       D_8004DA90.state = 4;
       break;
@@ -206,11 +210,11 @@ void func_80107E64(void)
 
     case 4:
       D_8004DAC0.unk04 = 0;
-      stream = D_8004DA90.stream;
+      stream_4 = D_8004DA90.stream;
       D_8004DAC0.type = 2;
       D_8004DAC0.unk0C = 0;
-      D_8004DAC0.stream = stream;
-      D_8001E598[1] = func_8011B460(stream, 0x5622, result);
+      D_8004DAC0.stream = stream_4;
+      D_8001E598[1] = func_8011B460(stream_4, 0x5622, result);
       D_8004DA90.sound = func_8010F020(player, &D_8001E598);
       if (D_8004DA90.sound >= 0)
     {

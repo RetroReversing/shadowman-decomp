@@ -103,10 +103,11 @@ void func_802C7ABC(void)
             entry = entryTable + 0x108;
             pitch = *(f32 *)0x21855C;
             blend = *(f32 *)0x218560;
-            do {
+            loop_goto_1:
+            {
                 C7ABC_Entry *slot = (C7ABC_Entry *)entry;
                 if (slot->id == -1 || slot->object == NULL)
-                    break;
+                    goto loop_goto_end_1;
                 if (slot->object[1] & 0x20) {
                     if (*(s32 *)(loopFlags + 0x14) & 1) {
                         func_802A52E4(1, 9);
@@ -128,7 +129,12 @@ void func_802C7ABC(void)
                 }
                 entry += 0xC;
                 i++;
-            } while (i < 5);
+            }
+            if (i < 5)
+            {
+                goto loop_goto_1;
+            }
+            loop_goto_end_1:;
         }
     }
 

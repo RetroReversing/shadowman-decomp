@@ -68,7 +68,7 @@ void func_8029F6F8(FlareSource *source) {
             f32 z = source->pos.z;
             FlareEntry *entry;
             do {
-                viewPos.y = x * view[0][1] + y * view[1][1] + z * view[2][1] + view[3][1];
+                viewPos.y = view[3][1] + (x * view[0][1] + y * view[1][1] + z * view[2][1]);
             } while (0);
             viewPos.x = x * view[0][0] + y * view[1][0] + z * view[2][0] + view[3][0];
             viewPos.z = x * view[0][2] + y * view[1][2] + z * view[2][2] + view[3][2];
@@ -78,7 +78,7 @@ void func_8029F6F8(FlareSource *source) {
                 screen.z = one / viewPos.z;
             }
             camera = D_8005EA2C;
-            entry = &D_8007BAFC[D_8007BB20];
+            entry = (void *) (D_8007BB20 * (s32) sizeof(D_8007BAFC[0]) + (s32) D_8007BAFC);
             screen.y = viewPos.y * camera->scaleY * screen.z + camera->centerY;
             screen.x = viewPos.x * camera->scaleX * screen.z + camera->centerX;
             entry->view.x = viewPos.x;
@@ -118,8 +118,10 @@ void func_8029F6F8(FlareSource *source) {
             pos.x -= camera->pos.x;
             pos.y -= camera->pos.y;
             pos.z -= camera->pos.z;
-            distanceSq = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
-            if (!(distanceSq < near)) {
+            distanceSq = pos.x * pos.x;
+            distanceSq += pos.y * pos.y;
+            distanceSq += pos.z * pos.z;
+            if (!(distanceSq > near)) {
                 f32 far = *(f32 *)0x215E18;
                 f32 intensity;
                 f32 limit;

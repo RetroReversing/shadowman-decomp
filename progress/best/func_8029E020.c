@@ -167,7 +167,9 @@ f32 __repair_phase_remaining;
             f32 limit;
 
             colors = D_8007BB00;
-            level = obj->remaining / obj->duration * *(f32 *)0x215D50;
+            do {
+        level = obj->remaining / obj->duration * *(f32 *)0x215D50;
+    } while (0);
             limit = *(f32 *)0x215D54;
             if (!(limit <= level)) {
                 colorAlpha = (s32)level;

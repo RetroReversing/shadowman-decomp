@@ -57,9 +57,8 @@ void func_802BCE2C(void) {
     x1 *= (D_8007BEA8[1]);
     center.y = y;
     count = D_800755CC->count;
-    center.z = D_8007BEA8[0] * matrix->m[2][0] +
-        D_8007BEA8[1] * matrix->m[2][1] +
-        D_8007BEA8[2] * matrix->m[2][2] + matrix->t[2];
+    center.z = D_8007BEA8[2] * matrix->m[2][2] + (D_8007BEA8[0] * matrix->m[2][0] +
+        D_8007BEA8[1] * matrix->m[2][1]) + matrix->t[2];
     x2 = D_8007BEA8[2] * matrix->m[0][2];
     moved = 0;
     untouched = moved;
@@ -117,7 +116,6 @@ void func_802BCE2C(void) {
         func_8023DF7C(&D_80075568, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             s32 mode, value;
-            s32 *message = &D_8007DC30;
             TransitionEntry *entry;
             index = D_8007BE00;
             mode = D_80074BB0;
@@ -136,7 +134,7 @@ void func_802BCE2C(void) {
             value = entry->value;
             D_8005E9CC = value;
             D_80075F21 = entry->id;
-            func_8022B588((s32)message);
+            func_8022B588((s32)(&D_8007DC30));
             func_8022B090();
         }
     }

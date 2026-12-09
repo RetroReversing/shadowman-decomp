@@ -35,16 +35,26 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
 }
 
 void func_80264180(Camera64180 *camera) {
-    Vec64180 desired, target, weights;
-    f32 scale, amplitude, phase, z;
-    s32 time, i, frames;
+    Vec64180 desired;
+    Vec64180 target;
+    Vec64180 weights;
+    f32 scale;
+f32 __repair_phase_scale;
+    f32 amplitude;
+    f32 phase;
+    f32 z;
+    f32 z_entry;
+    s32 time;
+s32 __repair_phase_time;
+    s32 i;
+    s32 frames;
 
     switch (D_800751A8) {
     case 0: {
         CameraTarget64180 *base;
         f32 y;
 
-        do { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
+        { amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDE4);
         scale = *(f32 *)0x20DDE8;
         amplitude = amplitude * *(f32 *)0x20DDEC + *(f32 *)0x20DDF0;
         base = &D_80075568;
@@ -55,8 +65,8 @@ void func_80264180(Camera64180 *camera) {
             y += (f32)(300 - time);
         }
         desired.y = y;
-        z = amplitude * func_801132A0((f32)(time + 180) * scale); } while (0);
-        desired.z = base->target.z + z;
+        z_entry = amplitude * func_801132A0((f32)(time + 180) * scale); }
+        desired.z = base->target.z + z_entry;
         {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;
@@ -70,19 +80,21 @@ void func_80264180(Camera64180 *camera) {
         f32 y;
 
         amplitude = func_801132A0((f32)(D_80074E60 + 30) * *(f32 *)0x20DDF4);
-        scale = *(f32 *)0x20DDF8;
+        __repair_phase_scale = *(f32 *)0x20DDF8;
         amplitude = amplitude * *(f32 *)0x20DDFC + *(f32 *)0x20DE00;
-        phase = func_80113BE0((f32)D_80074E60 * scale) * *(f32 *)0x20DE04;
-        base = &D_80075568;
-        desired.x = base->target.x + amplitude * func_80113BE0(phase * scale);
-        time = D_80074E60;
-        y = base->target.y;
-        if (time < 200) {
-            y += (f32)(50 - time / 4);
+        phase = func_80113BE0((f32)D_80074E60 * __repair_phase_scale) * *(f32 *)0x20DE04;
+        base = &D_80075568; do { } while (0);
+        desired.x = base->target.x + amplitude * func_80113BE0(phase * __repair_phase_scale);
+        __repair_phase_time = D_80074E60;
+        { CameraTarget64180 *m1 = base;
+        y = m1->target.y;
+        if (__repair_phase_time < 200) {
+            y += (f32)(50 - __repair_phase_time / 4);
         }
         desired.y = y;
         z = amplitude * func_801132A0(phase * *(f32 *)0x20DE08);
-        desired.z = base->target.z + z;
+        desired.z = m1->target.z + z;
+        }
  {
         CameraTarget64180 *entry = &D_80075558[D_80072C1C];
         target.x = entry->target.x;
@@ -94,11 +106,13 @@ void func_80264180(Camera64180 *camera) {
     case 2: {
         f32 (*matrix)[3] = D_80075598.matrix;
         CameraTarget64180 *base;
-        f32 x, y, z;
+        f32 x;
+        f32 y;
+        f32 z;
 
-        phase = (f32)D_80074E60 * *(f32 *)0x20DE0C;
-        weights.x = weights.z = phase + *(f32 *)0x20DE10;
-        weights.y = *(f32 *)0x20DE14 - phase;
+        amplitude = (f32)D_80074E60 * *(f32 *)0x20DE0C;
+        weights.x = weights.z = amplitude + *(f32 *)0x20DE10;
+        weights.y = *(f32 *)0x20DE14 - amplitude;
         transform64180(&desired, &weights, matrix);
         base = (CameraTarget64180 *)((u8 *)matrix - 0x34);
         x = base->target.x;

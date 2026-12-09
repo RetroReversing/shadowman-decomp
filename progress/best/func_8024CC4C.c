@@ -131,7 +131,11 @@ void func_8024CC4C(Object *obj) {
             cam = &D_80075568;
             func_8023DF7C(cam, &D_80075518, 0x50, 0xA, 0, 2);
             cam->yaw = actor->yaw;
-            step = FLOAT_AT(0x202FCC);
+            do
+            {
+              step = FLOAT_AT(0x202FCC);
+            }
+            while (0);
             direction = -1;
         } else {
             return;
@@ -149,14 +153,14 @@ void func_8024CC4C(Object *obj) {
         }
         result.x = oy * basis[0][1] + oz * basis[0][2];
         result.y = oy * basis[1][1] + oz * basis[1][2];
-        result.z = oy * basis[2][1] + oz * basis[2][2];
+        result.z = oz * basis[2][2] + oy * basis[2][1];
         result.x += actor->pos.x;
         result.y += actor->pos.y;
         result.z += actor->pos.z;
-        newX = result.x - cam->pos.x;
+        oy = result.x - cam->pos.x;
         newY = result.y - cam->pos.y;
         delta = &D_8007BE08;
-        delta->x = newX;
+        delta->x = oy;
         deltaZ = result.z - cam->pos.z;
         delta->y = newY;
         cam->pos = result;

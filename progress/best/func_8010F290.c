@@ -21,6 +21,7 @@ s32 func_8010F290(s32 arg0, void *arg1) {
     s32 temp_v1;
     s32 temp_v0;
 
+    { long long phantom_wide = arg0; }
     do { do { temp_v1 = M2C_FIELD(arg1, s16 *, 0); } while (0); } while (0);
     temp_v0 = (u32) temp_v1 < 9U;
     if (temp_v0 == 0) {
