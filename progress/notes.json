@@ -13580,14 +13580,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d3a7777c5940b8b49d9c061a41fe4567c184c07d57a8b369d9649e787e5448a3"
  },
  {
-  "function": "func_802262A4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The m2c draft does not compile. Errors: pointer-from-integer at line 336, \"invalid type argument of unary *\" at line 341, and a SN64 cc1 exit 33. It also uses goto into the middle of an else block (block_33/block_35), and the unused inline_fn helper is ill-formed. Next step: rewrite from the assembly as plain C, using u8/u16/u32 pointer arithmetic on D_8002C1B0 (a struct array with 0x10 stride) and D_80059200/D_80059540/D_8006A820 as typed arrays. Then compile once for a baseline. Handle the goto-into-block loop by restructuring as a single do/while.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795546668.4556313,
-  "score_before": 30260,
-  "score_after": 30260
- },
- {
   "function": "func_802705B8",
   "text": "compiled an empty stub this session; the m2c draft (revision 22064a2d700541437afd) fails SN64 compile (exit 33) and was not compiled\nstub scores 53160; saved best 30058 is the draft-era candidate and should be restored with get_candidate(base='saved_best')",
   "by": "claude-haiku-low-2",
@@ -67974,15 +67966,6 @@
   "score_after": 51695
  },
  {
-  "function": "func_802262A4",
-  "text": "claude-haiku-low-8: not solved. The inherited draft (saved best 27895) does not build. I compiled only a stub to get a measured result (score 56265, 2 of 564 insns), so that score says nothing about the real body. Problems in the draft: goto into the else arm (block_33/block_35), an unused inline_fn helper, a pointer-from-integer cast, and undeclared D_80059540 in the first compile. Next step: restart from get_assembly, write the three state-byte arms as separate blocks without goto, and compile the full body once before tuning registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879561.591733,
-  "score_before": 28445,
-  "score_after": 28445,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
- },
- {
   "function": "func_8023567C",
   "text": "No real attempt this session. My stub compile (score 55760) replaced the draft; the m2c draft is recorded at revision 417f973b5a01f46a0427 and does not compile as-is. Next step: restore that draft, add `f32 fabsf(f32)`, fix the call prototypes from matched callees (func_8023A0DC, func_8023A154), and change the `var_s2 += 0x58` / `var_s1 += 0x58` pointer steps to byte offsets before judging the diff.",
   "by": "claude-haiku-low-2",
@@ -97138,15 +97121,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
-  "function": "func_802262A4",
-  "text": "Resumed saved_best; current recheck 29700 versus historical 26280. try_local_repairs(compare=true,max_trials=6) tested pointer_cast_inline, sum_shape, masked_value_reuse; all scored 29700. Mismatch focus is calls/arguments, beginning target sw $s4,0x30($sp), candidate lacks it and uses move $t0,$a0 instead of target move $s4,$a2.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234351.469628,
-  "score_before": 56265,
-  "score_after": 29700,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
- },
- {
   "function": "func_8011C6D0",
   "text": "No match. Current candidate scores 2265 (81% match; saved best unchanged). Remaining diffs: prologue saves $fp at 0x30($sp) and moves arg1 into $fp, where the target saves $s0 at 0x10($sp) and moves $a0 into $s0. The target also has a separate tail block with `addiu $s0,$s0,1` and `j` back-edges that the candidate lacks. Next step: keep arg0 in $s0 and arg1 live across the func_80118778 calls so the saved-register set matches, then re-check the block layout around the `beqz $v1` exits.",
   "by": "claude-haiku-low-38",
@@ -109696,15 +109670,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_802262A4",
-  "text": "Revision 976dce7eb18ce1360c49 currently rechecks at 29700 (historical 26280). Independently 32-bit descriptor flag load for mask 0x800000 scored 28265, widening var_a3 to s32 29006, and correcting the end command address plus func_8021E3BC to one argument 29365. Combining the latter two scored 28856 and exhausted this claim. Matched func_8021E3BC reads only a0. Next step: combine the 32-bit descriptor flag test with the widened var_a3 and the corrected exit on the rechecked baseline. The existing u8 flag test is always false, and the s16 address truncation is invalid.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796412823.5076823,
-  "score_before": 29700,
-  "score_after": 28265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
- },
- {
   "function": "func_802AF0B8",
   "text": "Saved b440bd49887ef5faf81d scores 5432 (560/561, 90.3%). Repairs: D_8007DB78 is a direct object (31189), use 12-byte vector assignments together with switch cases 0,1,2,3 (the same vector assignments with nested ifs worsened to 44817), and retain case 2's timer guard. Next step: before more scheduling, remove the artificial case-0 assignment to temp_s6 and write the transform's x result through temp_a0. ROM $s6 is loaded from arg0+0xC and remains the original cleanup-list base, while $s0 holds each list item and receives all three transform stores. Remaining frame 0xE8 vs 0xF0; target sp50 coordinates live across func_80239AEC and the transform loads each once.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -115759,15 +115724,6 @@
   "score_before": 6276,
   "score_after": 5791,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
- },
- {
-  "function": "func_802262A4",
-  "text": "Compiled once: 29820 (saved best 26280). The candidate is 47% matching with 457 differing rows, so it needs a rewrite rather than patches. Only 4 of the 8 arguments were checked, and the function is not a quick win. The target stores into the display list through one cursor kept in $s0 and bumped `addiu $s0,$s0,8` 19 times, with `sw $v1,($a1)` as the first store of each pair. The candidate's temp_s0_N chain, inline_fn helper and pointer casts all produce different code. Next step: rewrite from the assembly using a single `u32 *gfx` cursor with `gfx[0]=..; gfx[1]=..; gfx+=2;` and typed struct fields (u8/u16/s32) instead of char-pointer arithmetic.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544809.779438,
-  "score_before": 29820,
-  "score_after": 29820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
  },
  {
   "function": "func_8023F210",
@@ -124928,15 +124884,6 @@
   "score_before": 6145,
   "score_after": 6145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a2768acb9aeee91d216a14767a17c1f949d0acbd7aa93177a6511baa4465477a"
- },
- {
-  "function": "func_802262A4",
-  "text": "Worked this claim with two full rewrites plus one failed-decl patch. Saved best remains 26280 (revision 976dce7eb18ce1360c49); current exploratory candidates never beat it (best rewrite 28533, then 31865). Verified target facts for the next rewrite: D_8002C1B0 is a Tex* (target lws the pointer then indexes *16); Tex {u32 flags@0, word@4, palette@8, image@0xc}, word bytes hold width@4,height@5,flags@6,format@7; arg2 Mesh layout faces@0x14, positions@0x18, indices@0x20, uv@0x24, colors@0x28; Face is stride 0x12 with count@0,next@4,first@6; geometry uses positions/indices (Index {pos,uv,color}), UV {s16 s,t} added to D_8002C290/D_8002C292, and Color {4 pad, r,g,b,a} through D_80059540. func_802421A4 is (u8, Tex*) and func_8021E3BC is (s32). My typed rewrite got closer than the rechecked saved source (29700) but still trailed the historical 26280 because it re-associated too many expressions and changed register allocation. Failed last trial also removed `sp18`, `sp1C`, and `temp_v1_7` use; the failed compile taught nothing beyond declaration scope.\nTwo full retypes (Mesh/Face/Tex plus split texture/geometry rewrites, then a single-function version with lut/c700/offX locals); neither beat 26280.\nFirst recheck of saved source scored 29700; first typed rewrite scored 31345, second 28533; final version after reverting type-only perturbations scored 31865. Target frame is 0x48 while rewrites produced 0x50/0x40, so callee-save pressure is still wrong.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796673426.673007,
-  "score_before": 31200,
-  "score_after": 28533,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
  },
  {
   "function": "func_802ABC34",
@@ -137123,5 +137070,58 @@
   "score_before": 575,
   "score_after": 575,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_802262A4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The m2c draft does not compile. Errors: pointer-from-integer at line 336, \"invalid type argument of unary *\" at line 341, and a SN64 cc1 exit 33. It also uses goto into the middle of an else block (block_33/block_35), and the unused inline_fn helper is ill-formed. Next step: rewrite from the assembly as plain C, using u8/u16/u32 pointer arithmetic on D_8002C1B0 (a struct array with 0x10 stride) and D_80059200/D_80059540/D_8006A820 as typed arrays. Then compile once for a baseline. Handle the goto-into-block loop by restructuring as a single do/while.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795546668.4556313,
+  "score_before": 30260,
+  "score_after": 30260
+ },
+ {
+  "function": "func_802262A4",
+  "text": "claude-haiku-low-8: not solved. The inherited draft (saved best 27895) does not build. I compiled only a stub to get a measured result (score 56265, 2 of 564 insns), so that score says nothing about the real body. Problems in the draft: goto into the else arm (block_33/block_35), an unused inline_fn helper, a pointer-from-integer cast, and undeclared D_80059540 in the first compile. Next step: restart from get_assembly, write the three state-byte arms as separate blocks without goto, and compile the full body once before tuning registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879561.591733,
+  "score_before": 28445,
+  "score_after": 28445,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
+ },
+ {
+  "function": "func_802262A4",
+  "text": "Resumed saved_best; current recheck 29700 versus historical 26280. try_local_repairs(compare=true,max_trials=6) tested pointer_cast_inline, sum_shape, masked_value_reuse; all scored 29700. Mismatch focus is calls/arguments, beginning target sw $s4,0x30($sp), candidate lacks it and uses move $t0,$a0 instead of target move $s4,$a2.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234351.469628,
+  "score_before": 56265,
+  "score_after": 29700,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
+ },
+ {
+  "function": "func_802262A4",
+  "text": "Revision 976dce7eb18ce1360c49 currently rechecks at 29700 (historical 26280). Independently 32-bit descriptor flag load for mask 0x800000 scored 28265, widening var_a3 to s32 29006, and correcting the end command address plus func_8021E3BC to one argument 29365. Combining the latter two scored 28856 and exhausted this claim. Matched func_8021E3BC reads only a0. Next step: combine the 32-bit descriptor flag test with the widened var_a3 and the corrected exit on the rechecked baseline. The existing u8 flag test is always false, and the s16 address truncation is invalid.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796412823.5076823,
+  "score_before": 29700,
+  "score_after": 28265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
+ },
+ {
+  "function": "func_802262A4",
+  "text": "Compiled once: 29820 (saved best 26280). The candidate is 47% matching with 457 differing rows, so it needs a rewrite rather than patches. Only 4 of the 8 arguments were checked, and the function is not a quick win. The target stores into the display list through one cursor kept in $s0 and bumped `addiu $s0,$s0,8` 19 times, with `sw $v1,($a1)` as the first store of each pair. The candidate's temp_s0_N chain, inline_fn helper and pointer casts all produce different code. Next step: rewrite from the assembly using a single `u32 *gfx` cursor with `gfx[0]=..; gfx[1]=..; gfx+=2;` and typed struct fields (u8/u16/s32) instead of char-pointer arithmetic.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544809.779438,
+  "score_before": 29820,
+  "score_after": 29820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
+ },
+ {
+  "function": "func_802262A4",
+  "text": "Worked this claim with two full rewrites plus one failed-decl patch. Saved best remains 26280 (revision 976dce7eb18ce1360c49); current exploratory candidates never beat it (best rewrite 28533, then 31865). Verified target facts for the next rewrite: D_8002C1B0 is a Tex* (target lws the pointer then indexes *16); Tex {u32 flags@0, word@4, palette@8, image@0xc}, word bytes hold width@4,height@5,flags@6,format@7; arg2 Mesh layout faces@0x14, positions@0x18, indices@0x20, uv@0x24, colors@0x28; Face is stride 0x12 with count@0,next@4,first@6; geometry uses positions/indices (Index {pos,uv,color}), UV {s16 s,t} added to D_8002C290/D_8002C292, and Color {4 pad, r,g,b,a} through D_80059540. func_802421A4 is (u8, Tex*) and func_8021E3BC is (s32). My typed rewrite got closer than the rechecked saved source (29700) but still trailed the historical 26280 because it re-associated too many expressions and changed register allocation. Failed last trial also removed `sp18`, `sp1C`, and `temp_v1_7` use; the failed compile taught nothing beyond declaration scope.\nTwo full retypes (Mesh/Face/Tex plus split texture/geometry rewrites, then a single-function version with lut/c700/offX locals); neither beat 26280.\nFirst recheck of saved source scored 29700; first typed rewrite scored 31345, second 28533; final version after reverting type-only perturbations scored 31865. Target frame is 0x48 while rewrites produced 0x50/0x40, so callee-save pressure is still wrong.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796673426.673007,
+  "score_before": 31200,
+  "score_after": 28533,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e70201ea6f7c89b37d9778c2920eee0c5ef01b6825f93e1a3ad1786ed713bed7"
  }
 ]
