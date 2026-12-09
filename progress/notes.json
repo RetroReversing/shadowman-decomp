@@ -11740,14 +11740,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:58f58d388ff3b80e1a0dc6b60ad203399fc6904c75cd8f344a7eeea54627a666"
  },
  {
-  "function": "func_802810D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked this session (session stopped on low effort). Machine draft exists in the candidate; it reads float constants from fixed addresses (0x214AD8..0x214AFC) and a record at D_8007AFF8, so those need symbols first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795540024.6399908,
-  "score_before": 1110,
-  "score_after": 1110
- },
- {
   "function": "func_802847D0",
   "text": "Best saved 4791 (65.7%), revision a08d6d40a5a5ca6adf96. Fixed: M2C_FIELD macro must be defined in source; MULT_HI replaced by ((s64)v0*(s64)(s32)0xB60B60B7)>>32; s32 pad[10] gives the target's -0x70 frame. Tried moving pad after sp48: regressed to 4800 and frame size broke. Remaining diff: local placement. Target keeps sp18 at 0x18 and the sp48 buffer at 0x48 (passed as $a3), and saves ra/s0-s4 at 0x58-0x6c; mine puts locals at 0x18-0x44. Next step: restore a08d6d40a5a5ca6adf96 and rework locals so the two buffers land at 0x18 and 0x48 inside a 0x70 frame.\nM2C_FIELD macro defined; MULT_HI replaced by s64 multiply; pad[10] sets frame to -0x70; moving pad after sp48 regressed to 4800.\nBest 4791 (65.7%). Frame matches; local placement differs.",
   "by": "claude-haiku-low-3",
@@ -65906,15 +65898,6 @@
   "handoff_inputs": "5899d48685b0702d33f9f41b6972c413c09d5d59897944fe8362e84f8d2e874e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f4cac19bd932bae2a29a5af450610f2d6ccff15114df98e99e69a4753b0a453b"
  },
  {
-  "function": "func_802810D0",
-  "text": "Compiled a cleaned rewrite (globals declared, 0x214xxx constants kept as raw reads, fabs done by hand, struct fields as Rec). Score 4007, worse than saved best 1110, so it is not the best starting point. Target frame is 0x40 with saves s0/s1/fs20-23 at 0x10..0x38; my version has frame 0x30 and saves s1 first. Target also loads D_212078 into $v0 with `lui` and keeps the float loads in a different order. Next step: restore saved best (revision 28de2ad0ad85d670c2ee), add a 0x10 dead pad (`u8 pad[16]; if (0) pad[0]=0;`) to reach frame 0x40, then fix the float temporaries (f20..f23) before touching registers.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795864143.5831916,
-  "score_before": 4007,
-  "score_after": 4007,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
- },
- {
   "function": "func_8029D040",
   "text": "Session ended early at low effort. I compiled a stub, not the saved best, and it failed to parse: it used M2C_UNK without the typedef. Real baseline is saved_best 8782/10027 (historical; far from exact). Next step: get_candidate(base=\"saved_best\"), compile it unchanged to get a fresh measured score, then check the frame size (sp[64]) and the sp30/unksp33 macros against the target before editing expressions.",
   "by": "claude-haiku-low-30",
@@ -74870,14 +74853,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a9a85a8682ebdfe9117288f6c537412c0a735ce70f85f8c38fdb9a1ceac441"
  },
  {
-  "function": "func_802810D0",
-  "text": "No match this session. The saved candidate (rev 28de2ad0ad85d670c2ee) does not compile: `fabsf` is implicit, and `D_8006A4FC` is used before it is declared in the compiled unit, and the draft mixes `*(f32*)0x214xxx` raw reads with struct fields. Compiling it with my placeholder source failed with \"no function named func_802810D0\" because I sent the wrong text; I did not compile the real candidate, so no score was measured here. Next step: rewrite the function cleanly (declare D_8006A4FC as void*, use a local fabs via `__builtin_fabsf` or a float compare, keep the 0x214xxx constants as typed loads) before tuning. Target frame is 0x40 with saves s0/s1/fs20-23 at 0x10..0x38.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795950296.7144866,
-  "score_before": 1110,
-  "score_after": 1110
- },
- {
   "function": "func_8029CD30",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved draft does not compile (placeholder \"(second half of f64)\", invalid M2C_BITWISE division, stray float-to-int expression). The frame is 0xe0 in the target but the draft uses 0x60, so the struct/locals layout needs rebuilding from get_assembly before any scoring. Next step: write the frame layout from the sp offsets in the target, then compile only the first half (timer at D_8007DB78+0x14) as a stub.",
   "by": "claude-haiku-low-8",
@@ -76600,15 +76575,6 @@
   "score_before": 3083,
   "score_after": 2568,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:307fd024e3c6d5c32b47376b9114567e1f90009b0f1ada24d6dfa70fb2505f65"
- },
- {
-  "function": "func_802810D0",
-  "text": "Saved best 1110. Current C leaves second callback result fallback temporary uninitialized on nonzero return. Target conditionally substitutes fs0 only on zero. First store field_9C=6 is early in candidate but target uses call delay slot.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795957580.775619,
-  "score_before": 4007,
-  "score_after": 1110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
  },
  {
   "function": "func_8024B05C",
@@ -81507,14 +81473,6 @@
   "created_at": 1795973451.1920686,
   "score_before": 2680,
   "score_after": 2680
- },
- {
-  "function": "func_802810D0",
-  "text": "Saved candidate reverified current score 1110 and compiles (get_candidate confirms baseline). Target evidence: field_9C=6 is generated by addiu v0,6 immediately before jal func_80271DE0, with sh v0,0x9C(a0) in the delay slot. My attempted rewrite failed to compile due C89 declaration placement and was discarded by restoring saved_best; no new candidate improvement. Next experiment: retain saved source and express the first call as an explicit helper/wrapper whose final side effect is the field_9C store; model globals 0x214ADC/0x214AE0 as float loads and initialize second fallback from fs0 equivalent.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795973457.6909087,
-  "score_before": 1110,
-  "score_after": 1110
  },
  {
   "function": "func_802A1DE0",
@@ -106705,15 +106663,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_802810D0",
-  "text": "No match this session. The saved draft (rev 28de2ad0ad85d670c2ee) fails to compile as sent: fabsf is implicit and D_8006A4FC is used before declaration. My stub rewrite (rev fa6811ba43882911c5cb) scored 13922 and emits only 24 of 151 target instructions, so it was not a usable basis. Next step: restore saved_best (1110), move the extern declarations above first use, and rebuild the missing callback/loop structure from get_assembly before tuning registers. Start with the first store, field_9C=6 (addiu $v0,6 before jal func_80271DE0).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357000.1504436,
-  "score_before": 13922,
-  "score_after": 13922,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
- },
- {
   "function": "func_8029D040",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session. The saved_best draft (rev 1b1749dbeb4cab6ee7ee) uses M2C_UNK, M2C_BITWISE, sp30/unksp33 macros and Rec_* typedefs that the shared header does not define, so it may not parse as sent. Its frame is sp[64] (-0x70 in the draft) vs the target's -0x40, so the frame layout needs a fresh derivation. Next step: compile the saved draft unchanged to get a measured score, then rebuild the frame and the three float-compare branches from get_assembly, using typed f32 loads for the 0x215Cxx constants.",
   "by": "claude-haiku-low-38",
@@ -106997,14 +106946,6 @@
   "score_before": 55,
   "score_after": 27,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
-  "function": "func_802810D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved_best (rev 28de2ad0ad85d670c2ee, historical 1110) is a messy m2c draft: it uses fabsf without a prototype and leaves __repair_var_fv0f_1 uninitialized on the nonzero path. Next step: reconstruct the second callback fallback so the temporary is set on both paths, then compile_and_diff to recheck the 1110 baseline.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357940.7285933,
-  "score_before": 1110,
-  "score_after": 1110
  },
  {
   "function": "func_8029D040",
@@ -107332,14 +107273,6 @@
   "score_before": 1510,
   "score_after": 1240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:34315be535bb51e520b65f5124826c58d3ad9924fb48152644f0182f78374503"
- },
- {
-  "function": "func_802810D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. Saved draft (rev 28de2ad0ad85d670c2ee) does not compile: implicit fabsf, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized on one path. Target starts with the D_8007AFF8 record's u16 at 0x9C minus D_80052776, stores 6 back, then calls func_80271DE0 with float constants loaded from 0x214AD8/0x214ADC/0x214AE0 via lui/lwc1 $at (raw addresses, not symbols). Next step: fix the declarations (fabsf prototype, D_8006A4FC above first use), restore saved_best, then compile_and_diff and work the first differing row.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358921.0788918,
-  "score_before": 1110,
-  "score_after": 1110
  },
  {
   "function": "func_802A290C",
@@ -108592,15 +108525,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_802810D0",
-  "text": "Not matched. Saved draft (rev 28de2ad0ad85d670c2ee, score 1110) does not compile: implicit fabsf, D_8006A4FC used before declaration, uninitialized __repair_var_fv0f_1. Compile-fixed rewrites: rev a3d5ffd93cde1aa8a3d1 scored 2384; rev 402f6aab2af143b8bbb8 (float constants hoisted into function-scope locals c_ad8/c_adc/c_ae0/c_ae8) scored 1830 (152 insns vs 151). The remaining differences are in the callee-saved FP save order (target saves $f23/$f20 with sdc1 at 0x38/0x20; mine saves $f22/$f21/$f20 at 0x30/0x28/0x20) and the float loads from 0x214ADC. Next step: keep the constants in $f23/$f20 by moving the 0x214ADC load into the same scope as the 0x214AE0 load before the first func_80271DE0 call, then recheck the FP save set.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796422559.352666,
-  "score_before": 2384,
-  "score_after": 1830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
- },
- {
   "function": "func_802A6DF4",
   "text": "Recompiled the saved draft (revision 12e2391886112bbc51d6) unchanged: score 5471, no progress. Remaining diffs are stack-slot layout (target copies temp_s3+0x54..0x5C through sp28 then sp18 with lw/sw pairs at 0x28/0x18($sp); draft does not) and base register s3 vs s5 for D_8007BD6C. Next step: rewrite the 0x54..0x5C copy as an aggregate copy from temp_s3 into sp28, then sp28 into sp18, and keep s3 as the base register for D_8007BD6C. Compiler warnings at lines 158/167/172 (pointer/int types of temp_v0 and sp38 args) should be fixed too.",
   "by": "claude-haiku-low-38",
@@ -108846,14 +108770,6 @@
   "score_after": 7599
  },
  {
-  "function": "func_802810D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved draft (rev 28de2ad0ad85d670c2ee, score 1110) does not compile: fabsf implicit, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized. Target is 162 insns; saves $s0,$s1,$fs0,$fs1,$fs0f,$fs1f,$ra and loads float constants from 0x214AD8..0x214AFC. Next step: make a compile-fixed version (declare f32 fabsf(f32), move the D_8006A4FC extern above the function, initialize __repair_var_fv0f_1), compile once for a baseline, then fix the float constant lifetimes before any register-level repairs.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796423488.4577281,
-  "score_before": 1110,
-  "score_after": 1110
- },
- {
   "function": "func_802C9C58",
   "text": "claude-haiku-low-38: Tried a stub rewrite (rev f2c4386929fe835aef72, score 19167). It emits 16 of 194 insns and is worse than saved best 5753, so it is not a usable starting point. Saved best (5753) still needs the externs D_80075518/D_80075568 declared before use, then one compile for a baseline. Next step (untested): restore saved_best, declare the externs above the function, compile once, then rebuild the two loop bodies (the 5-entry loop over D_80044EB0 with stride 0xC, and the second loop with stride 0x10 from +0x108) before touching registers.",
   "by": "claude-haiku-low-38",
@@ -109040,15 +108956,6 @@
   "score_before": 4242,
   "score_after": 3840,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:51107317e096a4d62078a0c769e116c3281b5a553c11b31f5dae0c01947971d2"
- },
- {
-  "function": "func_802810D0",
-  "text": "Not matched. Saved best 1110 (rev 28de2ad0ad85d670c2ee) does not compile: implicit fabsf, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized. My clean rewrite (rev 28cb039006d2ad98e226, typed u8* record access, explicit 0x214xxx float loads) compiled at 3788, worse than saved best. Target keeps frame -0x40 with saves $s0,$s1,$s2 and $fs0..$fs1f; mine uses -0x38 with swapped bases. Next step: start from target assembly, not the saved draft. Use a fresh global read of D_8007AFF8 per access (lw $a0, %lo(D_8007AFF8)($s0)) and D_80052776 via its own lui/lhu, then load the 0x214AD8/ADC/AE0 float constants into fs locals before the first call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796424438.8974702,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
  },
  {
   "function": "func_802BA800",
@@ -112502,15 +112409,6 @@
   "score_before": 6005,
   "score_after": 2389,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
- },
- {
-  "function": "func_802810D0",
-  "text": "Clean typed rewrite (saved best 490, rev 62cbca31cf9685426c3d; 151/151 insns) replaces the broken m2c draft. Remaining: first-call setup order. Target loads 214AD8->f12, 214ADC->f23(range), 214AE0->f20(offset), and stores timer=6 in/near the jal delay slot; ours loads AE0 before AD8 and range lands in f22. Tried: separate local `a = *(f32*)0x214AD8` before range/offset: 575 (value goes to f21 then mov.s into f12). Next step: use a distinct local (not the result var) for the AD8 value, or move `D_8007AFF8->timer = 6;` before the three constant loads.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796524224.8480422,
-  "score_before": 1830,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
  },
  {
   "function": "func_8011B670",
@@ -137192,5 +137090,107 @@
   "score_before": 135,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked this session (session stopped on low effort). Machine draft exists in the candidate; it reads float constants from fixed addresses (0x214AD8..0x214AFC) and a record at D_8007AFF8, so those need symbols first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795540024.6399908,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Compiled a cleaned rewrite (globals declared, 0x214xxx constants kept as raw reads, fabs done by hand, struct fields as Rec). Score 4007, worse than saved best 1110, so it is not the best starting point. Target frame is 0x40 with saves s0/s1/fs20-23 at 0x10..0x38; my version has frame 0x30 and saves s1 first. Target also loads D_212078 into $v0 with `lui` and keeps the float loads in a different order. Next step: restore saved best (revision 28de2ad0ad85d670c2ee), add a 0x10 dead pad (`u8 pad[16]; if (0) pad[0]=0;`) to reach frame 0x40, then fix the float temporaries (f20..f23) before touching registers.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795864143.5831916,
+  "score_before": 4007,
+  "score_after": 4007,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "No match this session. The saved candidate (rev 28de2ad0ad85d670c2ee) does not compile: `fabsf` is implicit, and `D_8006A4FC` is used before it is declared in the compiled unit, and the draft mixes `*(f32*)0x214xxx` raw reads with struct fields. Compiling it with my placeholder source failed with \"no function named func_802810D0\" because I sent the wrong text; I did not compile the real candidate, so no score was measured here. Next step: rewrite the function cleanly (declare D_8006A4FC as void*, use a local fabs via `__builtin_fabsf` or a float compare, keep the 0x214xxx constants as typed loads) before tuning. Target frame is 0x40 with saves s0/s1/fs20-23 at 0x10..0x38.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795950296.7144866,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Saved best 1110. Current C leaves second callback result fallback temporary uninitialized on nonzero return. Target conditionally substitutes fs0 only on zero. First store field_9C=6 is early in candidate but target uses call delay slot.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795957580.775619,
+  "score_before": 4007,
+  "score_after": 1110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Saved candidate reverified current score 1110 and compiles (get_candidate confirms baseline). Target evidence: field_9C=6 is generated by addiu v0,6 immediately before jal func_80271DE0, with sh v0,0x9C(a0) in the delay slot. My attempted rewrite failed to compile due C89 declaration placement and was discarded by restoring saved_best; no new candidate improvement. Next experiment: retain saved source and express the first call as an explicit helper/wrapper whose final side effect is the field_9C store; model globals 0x214ADC/0x214AE0 as float loads and initialize second fallback from fs0 equivalent.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795973457.6909087,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "No match this session. The saved draft (rev 28de2ad0ad85d670c2ee) fails to compile as sent: fabsf is implicit and D_8006A4FC is used before declaration. My stub rewrite (rev fa6811ba43882911c5cb) scored 13922 and emits only 24 of 151 target instructions, so it was not a usable basis. Next step: restore saved_best (1110), move the extern declarations above first use, and rebuild the missing callback/loop structure from get_assembly before tuning registers. Start with the first store, field_9C=6 (addiu $v0,6 before jal func_80271DE0).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357000.1504436,
+  "score_before": 13922,
+  "score_after": 13922,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The saved_best (rev 28de2ad0ad85d670c2ee, historical 1110) is a messy m2c draft: it uses fabsf without a prototype and leaves __repair_var_fv0f_1 uninitialized on the nonzero path. Next step: reconstruct the second callback fallback so the temporary is set on both paths, then compile_and_diff to recheck the 1110 baseline.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357940.7285933,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. Saved draft (rev 28de2ad0ad85d670c2ee) does not compile: implicit fabsf, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized on one path. Target starts with the D_8007AFF8 record's u16 at 0x9C minus D_80052776, stores 6 back, then calls func_80271DE0 with float constants loaded from 0x214AD8/0x214ADC/0x214AE0 via lui/lwc1 $at (raw addresses, not symbols). Next step: fix the declarations (fabsf prototype, D_8006A4FC above first use), restore saved_best, then compile_and_diff and work the first differing row.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358921.0788918,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Not matched. Saved draft (rev 28de2ad0ad85d670c2ee, score 1110) does not compile: implicit fabsf, D_8006A4FC used before declaration, uninitialized __repair_var_fv0f_1. Compile-fixed rewrites: rev a3d5ffd93cde1aa8a3d1 scored 2384; rev 402f6aab2af143b8bbb8 (float constants hoisted into function-scope locals c_ad8/c_adc/c_ae0/c_ae8) scored 1830 (152 insns vs 151). The remaining differences are in the callee-saved FP save order (target saves $f23/$f20 with sdc1 at 0x38/0x20; mine saves $f22/$f21/$f20 at 0x30/0x28/0x20) and the float loads from 0x214ADC. Next step: keep the constants in $f23/$f20 by moving the 0x214ADC load into the same scope as the 0x214AE0 load before the first func_80271DE0 call, then recheck the FP save set.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796422559.352666,
+  "score_before": 2384,
+  "score_after": 1830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved draft (rev 28de2ad0ad85d670c2ee, score 1110) does not compile: fabsf implicit, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized. Target is 162 insns; saves $s0,$s1,$fs0,$fs1,$fs0f,$fs1f,$ra and loads float constants from 0x214AD8..0x214AFC. Next step: make a compile-fixed version (declare f32 fabsf(f32), move the D_8006A4FC extern above the function, initialize __repair_var_fv0f_1), compile once for a baseline, then fix the float constant lifetimes before any register-level repairs.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796423488.4577281,
+  "score_before": 1110,
+  "score_after": 1110
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Not matched. Saved best 1110 (rev 28de2ad0ad85d670c2ee) does not compile: implicit fabsf, D_8006A4FC used before declaration, __repair_var_fv0f_1 uninitialized. My clean rewrite (rev 28cb039006d2ad98e226, typed u8* record access, explicit 0x214xxx float loads) compiled at 3788, worse than saved best. Target keeps frame -0x40 with saves $s0,$s1,$s2 and $fs0..$fs1f; mine uses -0x38 with swapped bases. Next step: start from target assembly, not the saved draft. Use a fresh global read of D_8007AFF8 per access (lw $a0, %lo(D_8007AFF8)($s0)) and D_80052776 via its own lui/lhu, then load the 0x214AD8/ADC/AE0 float constants into fs locals before the first call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796424438.8974702,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "func_802810D0",
+  "text": "Clean typed rewrite (saved best 490, rev 62cbca31cf9685426c3d; 151/151 insns) replaces the broken m2c draft. Remaining: first-call setup order. Target loads 214AD8->f12, 214ADC->f23(range), 214AE0->f20(offset), and stores timer=6 in/near the jal delay slot; ours loads AE0 before AD8 and range lands in f22. Tried: separate local `a = *(f32*)0x214AD8` before range/offset: 575 (value goes to f21 then mov.s into f12). Next step: use a distinct local (not the result var) for the AD8 value, or move `D_8007AFF8->timer = 6;` before the three constant loads.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796524224.8480422,
+  "score_before": 1830,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
  }
 ]

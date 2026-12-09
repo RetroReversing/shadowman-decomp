@@ -63,10 +63,10 @@ void func_802810D0(void)
     offset_2 = inline_fn(D_212078[D_8007AFF8->type].height + offset_1);
     limit = *((f32 *) 0x214AE8);
     b = func_80271DE0(limit, offset_2, range);
-    if (b == 0.0f)
+    do { if (b == 0.0f)
     {
       b = limit;
-    }
+    } } while (0);
     if ((a < limit) || (b < limit))
     {
       diff = a - b;
