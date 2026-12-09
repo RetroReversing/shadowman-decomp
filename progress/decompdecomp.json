@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796794474.625035,
- "revision": 37169,
+ "saved_at": 1796795102.405926,
+ "revision": 37174,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -9588,6 +9588,22 @@
    "timeout": 20,
    "function": "func_8025676C",
    "vram": 2149934956
+  },
+  "31513032:2149703144": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8021DDE8",
+   "vram": 2149703144
   }
  },
  "instructions": "",
@@ -10306,7 +10322,8 @@
   "local_source_42949675197": "common_local_source_42949675197.h",
   "code_8026C95C_1E694A0": "common_code_8026C95C_1E694A0.h",
   "local_source_42949674847": "common_local_source_42949674847.h",
-  "code_8026C95C_1E6BA60": "common_code_8026C95C_1E6BA60.h"
+  "code_8026C95C_1E6BA60": "common_code_8026C95C_1E6BA60.h",
+  "code_8021D4C0_1E0D9C8": "common_code_8021D4C0_1E0D9C8.h"
  },
  "functions": {
   "func_80103060": {
@@ -12746,8 +12763,8 @@
   },
   "func_8021DDE8": {
    "vram": 2149703144,
-   "best_score": 455,
-   "best_by": "opencode-tinsel-alpha-free-1"
+   "matched_by": "permuter-42949673504",
+   "readable": false
   },
   "func_8021DFEC": {
    "vram": 2149703660,

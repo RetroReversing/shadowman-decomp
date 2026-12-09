@@ -11382,15 +11382,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
  },
  {
-  "function": "func_8021DDE8",
-  "text": "Not matched; best saved score 10120. Cannot get closer in this session: the target calls func_8021DDE8+0x164, which is the middle of this same function, so the body is not a plain C function and the draft's control flow in the first 0x164 bytes is wrong. A proper rebuild needs the function split at +0x164 (split_function or a boundary check) before more compiles are useful. Next step: check whether +0x164 is a separate entry (get_boundary_evidence), then split the function there and decompile each half.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795538555.3653657,
-  "score_before": 12580,
-  "score_after": 12580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
- },
- {
   "function": "func_8022B5F0",
   "text": "Corrected osCreateMesgQueue prototype using matched definition, but candidate remains noncompiling due to indirect call expression at line 92 and pointer/integer call mismatch. No judged matching score yet; no further compile budget in this turn.\nChanged osCreateMesgQueue prototype from malformed M2C draft to matched definition void(void*,s32,s32).\nStill compile error: called object is not a function at callback table dereference; also osCreateMesgQueue second argument requires integer per matched definition, unlike apparent message buffer pointer.",
   "by": "codex-gpt-6-luna-low-4",
@@ -65983,15 +65974,6 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
  },
  {
-  "function": "func_8021DDE8",
-  "text": "Not matched. Best saved remains 8750 (historical); my rewrite scored 11440 (worse). Target is ~129 insns: writes display-list words via D_80056998 and D_800569A4 pointers with two branches on D_800591E0 & 0x40 (0x504A50/0x504240 vs 0x553078/0x553048 values). Scheduler and register order differ: target loads $t5/$t0 bases before the stores and interleaves stores to D_8005387C (a2, a2+8, a2+0x10, a2+0x18, a2+0x20 in order). My attempt wrote D_8005387C in a wrong sequence and used the wrong offsets for the 0xDB06 words (target has a2+0xC = D_8002C114[idx], a2+0x14 = D_8002C11C). Next step: rebuild from the saved_best candidate, not this one; fix the a2 word offsets first (0,4,8,0xC,0x10,0x14,0x18,0x1C) and the t5 block offsets (0,4,8,0xC,0x10,0x14), then compile.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795860267.884486,
-  "score_before": 11860,
-  "score_after": 11440,
-  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
- },
- {
   "function": "func_8022D6A8",
   "text": "Stub rewrite of the lookup loop and interpolation (compiled once): emitted 23 of 157 target instructions, score 14620, worse than saved best 4090.\nWorse. The stub omits the six s16 interpolation store pairs and the mtc1/cvt.s.w float work, so the diff is dominated by missing control flow.",
   "by": "claude-haiku-low-1",
@@ -74435,14 +74417,6 @@
   "score_after": 4198
  },
  {
-  "function": "func_8021DDE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No source edits. Current best 7715 verified. Target uses initial constants loaded into t2/t3/t4, then globals and shift-add multiplication; candidate reorders much of this. Compiler experiment with sn-n64-281 worsened to 8645, existing 272-0006 remains 7715; 272-0001 doesn't compile. More detailed work should inspect later target pages and use matched twin habits.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795946316.3002923,
-  "score_before": 7715,
-  "score_after": 7715
- },
- {
   "function": "func_80243B08",
   "text": "Blocked on data, not C. Compiled the stub this session: revision 05a5be6cdc9aed9e54df scores 13227 (4.1%, 11 of 138 target insns). Saved best is 13172. The dispatch jr at 0x80243B30 indexes jump table D_00202858, which is outside the loaded ROM data, so the switch cases cannot be drafted. Next step: import the jump-table bytes for 0x202858 (memory_regions.json or equivalent), regenerate the m2c draft, then write the switch in ROM layout order. The target prologue saves $s0-$s3 and $ra in a 0x30 frame with `move $s2,$a0`, which the stub does not reproduce.",
   "by": "claude-haiku-low-9",
@@ -74997,15 +74971,6 @@
   "score_before": 9352,
   "score_after": 6010,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9df4d76615d5a4f53577c5dbbcd40e72ada3eb8f752711e23c5d5c933465dbe"
- },
- {
-  "function": "func_8021DDE8",
-  "text": "Released early for session budget: this claim has a long failure history (saved best 7715; my rewrite 9070 and 11440 earlier). Next experiment is to restore saved_best (7715) and seed t2/t3/t4 constants before the globals. Not tried in this session.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795948203.8275843,
-  "score_before": 8605,
-  "score_after": 8605,
-  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
   "function": "func_8022A984",
@@ -80842,15 +80807,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_8021DDE8",
-  "text": "Tried one substantial constant-first rewrite but compiler rejected declarations following statements (C89). Restored last compiling candidate, which is the verified 7715 source. Target assembly inspection confirms instruction-level setup starts by building 0xDB060004, 0xDB060008, and 0xE3001001 into separate registers before globals, then performs cursor global stores in sequence. The attempted source should be corrected by declaring all local pointers/struct temporaries at function entry, then using individual constant declarations and volatile cursor globals.\nConstant-first rewrite failed compilation due to C89 declarations after statements.\nNo compiled result; last compiling source at 7715 restored.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795968174.1334198,
-  "score_before": 8605,
-  "score_after": 7715,
-  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
   "function": "func_802A6548",
@@ -103038,14 +102994,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4d810ccee91dd85fa7cb69514e9ad2615a63e4b1b98c20a609d0e01d0a70c3a1"
  },
  {
-  "function": "func_8021DDE8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Picked up with low effort budget; no new compiles. Saved candidate rev c8570ec39d9bb5e6f388 rechecks at 6640 (permuter-derived). Target is a long straight-line display-list writer: temp = D_8002C240*0x1888, stores into D_80053878/80/84, D_8005699C, D_800569A0/A4/A8, D_8005387C, D_80056998 with many 0xDB/0xE7/0xE3/0xE2 words. Remaining diffs are in the first ~50 instructions (register choice for a0/a1/a2/t1/t5 bases and order of pointer stores). Next step: rewrite the leading block so each base pointer is computed once and stored in target order (lui/sw pairs interleaved as in the assembly) instead of re-storing through D_8005387C; then compare with try_local_repairs(compare=true).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297114.8917203,
-  "score_before": 6640,
-  "score_after": 6640
- },
- {
   "function": "func_8028E528",
   "text": "Restored and rechecked the inherited best at score 1400. Rewrites using explicit signed modulo either expanded to multiply/shift (score 3480) or returned exactly to score 1400. The main remaining mismatch is compiler-inserted divide guards around both remainders; first divide is signed target `div`, second is signed target `div` but candidate emits `divu` because RNG returns u32. The matched RNG function's definition is u32; declaring it s32 preserves signed div but not guards. No usable learnings search available.\nChanged the RNG prototype from the matched u32(void) to s32(void) and the divisor local from u32 to s32; score stayed 1400 with the same divide-guard diff. A signed remainder expression expanded into multiply/shift (score 3480).\nVerified best remains 1400, 101 emitted instructions versus target 89; residual focused on divide guards and signed/unsigned second divide.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105428,15 +105376,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:97a26db8ea6fec50c8f67dc0580669a8344790bf55637a4bbdec325234bf06f3"
  },
  {
-  "function": "func_8021DDE8",
-  "text": "`func_8021DDE8` current candidate scored 6640, same as saved best. Explicit 0x1888 recurrence and early command locals had no instruction effect. Target assembly prologue loads DB060004, DB060008, E3001001 into t2/t3/t4 before address math; loads D_8002C240, computes multiplier via shifts/adds, then stores exact pointer globals. At target rows 33-39 raw addresses map D_8005699C and D_80053884 differently from candidate; verify symbol identities/order. No source edits improved score.\nRechecked inherited saved source at 6640. Tried adding early command-word locals and rewriting the 0x1888 multiply as an explicit shift/add recurrence; both compiled to the same measured instruction diff and score.\nNo verified improvement. Target computes n*0x1888 with recurrence (((3n)*16+n)*16+n)*8 and initializes command constants before address calculations. Current draft still differs in data symbol stores and has only 107/129 instructions.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796311419.5726311,
-  "score_before": 6640,
-  "score_after": 6640,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
- },
- {
   "function": "func_8022A984",
   "text": "Best current score 3877; target 129 instructions, candidate 120. Baseline compiles. Candidate source declares D_8002D180, so prior undeclared-symbol error was stale. Packed-attribute experiment failed parse error in SN compiler. Target uses D_8007DB78 base + index 0x8E byte and holds 0x80000000 in s6. Key source copy from var_s1+0x20 into local bytes at sp+0x28 is lwl/lwr + swl/swr; current memcpy does not match it.\nRechecked saved candidate at 3877 (120/129 instructions). Tried replacing memcpy with a packed-struct unaligned field access, but this SN compiler rejects __attribute__((packed)).\nNo improvement. Target stack frame is 0x70; candidate is 0x78. The target's key copy uses lwl/lwr from source offset 0x20 then swl/swr to sp+0x28, and repeats from stack to call arguments.",
   "by": "codex-gpt-6-luna-low-20",
@@ -105803,15 +105742,6 @@
   "created_at": 1796314369.8150442,
   "score_before": 910,
   "score_after": 910
- },
- {
-  "function": "func_8021DDE8",
-  "text": "Current held claim compiled a fresh candidate after repairing missing declaration: current score 6640 (same as prior saved best), target 129 insns vs candidate 107; no improvement. One compile error was my alternate Gfx rewrite: D_8005699C+3 used void* arithmetic then subscript, rejected; discarded. Restored last_compiling candidate 44bb2543548db8fddf39, added extern D_800591E0, compiled to d6a56c88b6b509b78d96. Raw address warnings expose probable bad globals/types: target 0x8005699C vs candidate 0x80053880 and target 0x80053884 vs candidate 0x8005699C; target 0x80054D10 vs candidate 0x80058910; target 0x800569A4 vs candidate 0x80053884. Main shape mismatch: target uses repeated lui D_8002C240 and sw $a2 to D_80053880; candidate computes shifts/adds and stores to differing destinations. Local repairs tried six families, best stayed 6640; move-on triggered and claim ended. Reconsider global declarations / pointer model if revisited.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796314465.0992393,
-  "score_before": 6640,
-  "score_after": 6640,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
   "function": "func_802D282C",
@@ -112780,15 +112710,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_8021DDE8",
-  "text": "Rewrite as Gfx macros reached 1495 (rev 95d8265e88e0a909cd54, from 6635): FrameLists D_80053910[] {GfxCmd main[0x200], second[0x80], third[0x80]; u8 pad[0x88]} (size 0x1888); local i = D_8002C240; GCMD(p++, w0, w1) macro on global Gfx pointers; each conditional render mode written as if/else with TWO full GCMD calls (not ternary or a mode local: 8045/7490). Remaining: target does addiu v1,a2,0x1000; sw D_80053878 (from main ptr) before building second = v0+(a0+0x1000); mine shares it. Writing D_80053878 = D_80053880 + 0x200 gets that addiu (1595 with D_80053884/D_800569A8/A0 also rewritten as global+offset). Next step: from rev 95d8265e change only D_80053878 = D_80053880 + 0x200, leave other lines member-based; also try gSPSegment-style D_8005387C = D_80053880.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796505376.8925397,
-  "score_before": 8045,
-  "score_after": 1495,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
- },
- {
   "function": "func_8022A984",
   "text": "Rev 5828d28b33bee071d0e7 scores 300 (from 3877); only 2 operands differ: the 2^31 literal of the plain (u32)(color.a*fade) cast goes to compiler .rdata but ROM loads 0x201E44. Everything else matches: TextColor{u8 r,g,b,a} struct copy/by-value arg (lwl/swl), TextLine{s32 image[6]; s16 x,y; u8; s8 font; u16 width; TextColor color; next}, s16 x,y locals, D_8007DB78.language at 0x8E. Hand-spelled compare with *(f32*)0x201E44 loses the OR with 0x80000000 on a byte store (902; with u32 temp then single store 527, frame -0x68). Next step: find a way to place/define the literal at 0x201E44 (user/rodata setup; propose), or a hand spelling whose OR survives; the C is right with the plain cast.",
   "by": "claude-sonnet-5-5-low-1",
@@ -116547,15 +116468,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cefbef859f6ae8e8f63675e9e05acba6271c65011ab4ffa886f1c464ea245583"
- },
- {
-  "function": "func_8021DDE8",
-  "text": "Progress 970 -> 890 -> 575 (rev c008d7b375258fb0f396 is variant1, saved best 575, 14 diff rows). Recipe: (1) D_8005387C assignment FIRST among initial stores (890). (2) Introduce locals GfxCmd *p,*q,*r declared at top; p=D_80053910[i].main, q=.second, r=.third; stores 87C=p, 880=p, 878=p+0x200, 99C=q, 884=q+0x80, 998=q (998 assignment moved into initial block, later duplicate removed), 9A4=r, 9A8=r, 9A0=r+0x80; GCMDs unchanged on globals. This prevented main+0x200/second CSE merge (target computes a2+0x1000 for 878 and a0+0x1000+off for second separately). Variant2 (locals but 998 late) = 960, worse. Next step: read last_diff on rev c008d7b3 and chase remaining regalloc (target DB060004 in $t2, a2+8 in $t1; hi998 in $t6 from top, final segment reloads both 998/9A4 globals with lw). Try try_local_repairs on c008d7b3.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796556897.314968,
-  "score_before": 970,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
   "function": "func_8025FB78",
@@ -122299,15 +122211,6 @@
   "score_before": 15505,
   "score_after": 15505,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8a86f2dcacdf981b617580143e2bf85a5e7cd7c24beed90c81dd830734d124b3"
- },
- {
-  "function": "func_8021DDE8",
-  "text": "Rev d3d5a32d53298b0f1d95 scored 575 with target 129 insns / candidate 129 and remaining diff at entry literal construction/scheduling: target preloads DB060004 into t2 and DB060008 into t3 before D_8002C240 setup; candidate emitted both DB060004/DB060008 later, plus E3001001 schedule and one r/2 order difference near D_80053884/A4. Named constants did not change the output. Local repair suite spent move-on budget and retained baseline (worse variants 3250, 5815, 1405). Untested next step: directly control entry constant emission using a construct that emits immediate pairs at function entry in target order while preserving DB060000, E7000000, E200001C later use, then address remaining 2 order rows.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796616069.0000472,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  },
  {
   "function": "func_80249B2C",
@@ -137123,5 +137026,102 @@
   "score_before": 2785,
   "score_after": 2160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Not matched; best saved score 10120. Cannot get closer in this session: the target calls func_8021DDE8+0x164, which is the middle of this same function, so the body is not a plain C function and the draft's control flow in the first 0x164 bytes is wrong. A proper rebuild needs the function split at +0x164 (split_function or a boundary check) before more compiles are useful. Next step: check whether +0x164 is a separate entry (get_boundary_evidence), then split the function there and decompile each half.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795538555.3653657,
+  "score_before": 12580,
+  "score_after": 12580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Not matched. Best saved remains 8750 (historical); my rewrite scored 11440 (worse). Target is ~129 insns: writes display-list words via D_80056998 and D_800569A4 pointers with two branches on D_800591E0 & 0x40 (0x504A50/0x504240 vs 0x553078/0x553048 values). Scheduler and register order differ: target loads $t5/$t0 bases before the stores and interleaves stores to D_8005387C (a2, a2+8, a2+0x10, a2+0x18, a2+0x20 in order). My attempt wrote D_8005387C in a wrong sequence and used the wrong offsets for the 0xDB06 words (target has a2+0xC = D_8002C114[idx], a2+0x14 = D_8002C11C). Next step: rebuild from the saved_best candidate, not this one; fix the a2 word offsets first (0,4,8,0xC,0x10,0x14,0x18,0x1C) and the t5 block offsets (0,4,8,0xC,0x10,0x14), then compile.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795860267.884486,
+  "score_before": 11860,
+  "score_after": 11440,
+  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No source edits. Current best 7715 verified. Target uses initial constants loaded into t2/t3/t4, then globals and shift-add multiplication; candidate reorders much of this. Compiler experiment with sn-n64-281 worsened to 8645, existing 272-0006 remains 7715; 272-0001 doesn't compile. More detailed work should inspect later target pages and use matched twin habits.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795946316.3002923,
+  "score_before": 7715,
+  "score_after": 7715
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Released early for session budget: this claim has a long failure history (saved best 7715; my rewrite 9070 and 11440 earlier). Next experiment is to restore saved_best (7715) and seed t2/t3/t4 constants before the globals. Not tried in this session.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795948203.8275843,
+  "score_before": 8605,
+  "score_after": 8605,
+  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Tried one substantial constant-first rewrite but compiler rejected declarations following statements (C89). Restored last compiling candidate, which is the verified 7715 source. Target assembly inspection confirms instruction-level setup starts by building 0xDB060004, 0xDB060008, and 0xE3001001 into separate registers before globals, then performs cursor global stores in sequence. The attempted source should be corrected by declaring all local pointers/struct temporaries at function entry, then using individual constant declarations and volatile cursor globals.\nConstant-first rewrite failed compilation due to C89 declarations after statements.\nNo compiled result; last compiling source at 7715 restored.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795968174.1334198,
+  "score_before": 8605,
+  "score_after": 7715,
+  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Picked up with low effort budget; no new compiles. Saved candidate rev c8570ec39d9bb5e6f388 rechecks at 6640 (permuter-derived). Target is a long straight-line display-list writer: temp = D_8002C240*0x1888, stores into D_80053878/80/84, D_8005699C, D_800569A0/A4/A8, D_8005387C, D_80056998 with many 0xDB/0xE7/0xE3/0xE2 words. Remaining diffs are in the first ~50 instructions (register choice for a0/a1/a2/t1/t5 bases and order of pointer stores). Next step: rewrite the leading block so each base pointer is computed once and stored in target order (lui/sw pairs interleaved as in the assembly) instead of re-storing through D_8005387C; then compare with try_local_repairs(compare=true).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297114.8917203,
+  "score_before": 6640,
+  "score_after": 6640
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "`func_8021DDE8` current candidate scored 6640, same as saved best. Explicit 0x1888 recurrence and early command locals had no instruction effect. Target assembly prologue loads DB060004, DB060008, E3001001 into t2/t3/t4 before address math; loads D_8002C240, computes multiplier via shifts/adds, then stores exact pointer globals. At target rows 33-39 raw addresses map D_8005699C and D_80053884 differently from candidate; verify symbol identities/order. No source edits improved score.\nRechecked inherited saved source at 6640. Tried adding early command-word locals and rewriting the 0x1888 multiply as an explicit shift/add recurrence; both compiled to the same measured instruction diff and score.\nNo verified improvement. Target computes n*0x1888 with recurrence (((3n)*16+n)*16+n)*8 and initializes command constants before address calculations. Current draft still differs in data symbol stores and has only 107/129 instructions.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796311419.5726311,
+  "score_before": 6640,
+  "score_after": 6640,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Current held claim compiled a fresh candidate after repairing missing declaration: current score 6640 (same as prior saved best), target 129 insns vs candidate 107; no improvement. One compile error was my alternate Gfx rewrite: D_8005699C+3 used void* arithmetic then subscript, rejected; discarded. Restored last_compiling candidate 44bb2543548db8fddf39, added extern D_800591E0, compiled to d6a56c88b6b509b78d96. Raw address warnings expose probable bad globals/types: target 0x8005699C vs candidate 0x80053880 and target 0x80053884 vs candidate 0x8005699C; target 0x80054D10 vs candidate 0x80058910; target 0x800569A4 vs candidate 0x80053884. Main shape mismatch: target uses repeated lui D_8002C240 and sw $a2 to D_80053880; candidate computes shifts/adds and stores to differing destinations. Local repairs tried six families, best stayed 6640; move-on triggered and claim ended. Reconsider global declarations / pointer model if revisited.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796314465.0992393,
+  "score_before": 6640,
+  "score_after": 6640,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Rewrite as Gfx macros reached 1495 (rev 95d8265e88e0a909cd54, from 6635): FrameLists D_80053910[] {GfxCmd main[0x200], second[0x80], third[0x80]; u8 pad[0x88]} (size 0x1888); local i = D_8002C240; GCMD(p++, w0, w1) macro on global Gfx pointers; each conditional render mode written as if/else with TWO full GCMD calls (not ternary or a mode local: 8045/7490). Remaining: target does addiu v1,a2,0x1000; sw D_80053878 (from main ptr) before building second = v0+(a0+0x1000); mine shares it. Writing D_80053878 = D_80053880 + 0x200 gets that addiu (1595 with D_80053884/D_800569A8/A0 also rewritten as global+offset). Next step: from rev 95d8265e change only D_80053878 = D_80053880 + 0x200, leave other lines member-based; also try gSPSegment-style D_8005387C = D_80053880.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796505376.8925397,
+  "score_before": 8045,
+  "score_after": 1495,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Progress 970 -> 890 -> 575 (rev c008d7b375258fb0f396 is variant1, saved best 575, 14 diff rows). Recipe: (1) D_8005387C assignment FIRST among initial stores (890). (2) Introduce locals GfxCmd *p,*q,*r declared at top; p=D_80053910[i].main, q=.second, r=.third; stores 87C=p, 880=p, 878=p+0x200, 99C=q, 884=q+0x80, 998=q (998 assignment moved into initial block, later duplicate removed), 9A4=r, 9A8=r, 9A0=r+0x80; GCMDs unchanged on globals. This prevented main+0x200/second CSE merge (target computes a2+0x1000 for 878 and a0+0x1000+off for second separately). Variant2 (locals but 998 late) = 960, worse. Next step: read last_diff on rev c008d7b3 and chase remaining regalloc (target DB060004 in $t2, a2+8 in $t1; hi998 in $t6 from top, final segment reloads both 998/9A4 globals with lw). Try try_local_repairs on c008d7b3.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796556897.314968,
+  "score_before": 970,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
+ },
+ {
+  "function": "func_8021DDE8",
+  "text": "Rev d3d5a32d53298b0f1d95 scored 575 with target 129 insns / candidate 129 and remaining diff at entry literal construction/scheduling: target preloads DB060004 into t2 and DB060008 into t3 before D_8002C240 setup; candidate emitted both DB060004/DB060008 later, plus E3001001 schedule and one r/2 order difference near D_80053884/A4. Named constants did not change the output. Local repair suite spent move-on budget and retained baseline (worse variants 3250, 5815, 1405). Untested next step: directly control entry constant emission using a construct that emits immediate pairs at function entry in target order while preserving DB060000, E7000000, E200001C later use, then address remaining 2 order rows.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796616069.0000472,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:10883aabf6e374ba320ae61d0d26e952c0f5c95cf85cbb88f333b1a4c1377f80"
  }
 ]
