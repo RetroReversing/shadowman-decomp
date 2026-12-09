@@ -32527,6 +32527,22 @@
    "timeout": 20,
    "vram": 2150443052,
    "function": "func_802D282C"
+  },
+  "31609436:2149799548": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "vram": 2149799548,
+   "function": "func_8023567C"
   }
  },
  "gp": 0,
@@ -40457,7 +40473,9 @@
    "seg": "code_8021D4C0_1E2525C",
    "vram": 2149799548,
    "rom": 31609436,
-   "asm": "asm/nonmatchings/code_8021D4C0_1E2525C/func_8023567C.s"
+   "asm": "asm/nonmatchings/code_8021D4C0_1E2525C/func_8023567C.s",
+   "c": "src/code_8021D4C0_1E2525C/func_8023567C.c",
+   "own": {}
   },
   {
    "name": "func_80235F38",

@@ -2042,7 +2042,8 @@
     "src/code_802D0614_1EC240C/func_802D282C.c": "7bfbbac57abbb5d5d60768e7921d1221db71d9b6812e623a2cb23d85d721fe67",
     "src/code_8021D4C0_1E283B8/func_802387D8.c": "7157cc86cf000ce2b3b4487fd0085381538b676feb7a96403232229842ea457a",
     "src/code_8026C95C_1E70CB0/func_802810D0.c": "d7add2537e71c28ea70fc3e8cc1a34ab0eb4682ec7ccd2c0ecab0e67507bd810",
-    "src/code_8026C95C_1E821B8/func_802925D8.c": "87c4cbc81ee50ff25f03c8b4bc9b534455e7cc5860dbb0b88cc80045d31b1b0c"
+    "src/code_8026C95C_1E821B8/func_802925D8.c": "87c4cbc81ee50ff25f03c8b4bc9b534455e7cc5860dbb0b88cc80045d31b1b0c",
+    "src/code_8021D4C0_1E2525C/func_8023567C.c": "420a1a5f90de42b08bc93300f48a074c461b3f7670cc012a8ed180ca9256aca5"
   },
   "accepted": [
     "__allocParam",
@@ -2636,6 +2637,7 @@
     "func_80234C50",
     "func_80234CDC",
     "func_80234CE8",
+    "func_8023567C",
     "func_80235F38",
     "func_802363A0",
     "func_8023641C",
@@ -4270,6 +4272,10 @@
       "reason": "Function is not yet byte-identical."
     },
     {
+      "function": "func_802296C4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "func_8022F17C",
       "reason": "Function is not yet byte-identical."
     },
@@ -4450,10 +4456,6 @@
       "reason": "func.sn.i:157: conflicting types for `func_8011B7E0'\nfunc.sn.i:40: previous declaration of `func_8011B7E0'\nSN64 compilation failed: Command '/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo' returned non-zero exit status exit status: 33.\n"
     },
     {
-      "function": "func_802296C4",
-      "reason": "func_802296C4: not identical yet\n  - the ROM has no bytes at jtbl_201DB0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DB0 (36 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "func_80229840",
       "reason": "func_80229840: not identical yet\n  - the ROM has no bytes at jtbl_201DE0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DE0 (36 bytes); add a reviewed data mapping"
     },
@@ -4535,15 +4537,19 @@
     },
     {
       "function": "func_8027E300",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-wo5e2e5b/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-wo5e2e5b/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-yf3ejncb/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-yf3ejncb/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_8027EC00",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-wo5e2e5b/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-wo5e2e5b/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-yf3ejncb/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-yf3ejncb/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_80290BE0",
       "reason": "func_80290BE0: not identical yet\n  - the ROM has no bytes at jtbl_215718 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00215710 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215714 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215718 (100 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215780 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215788 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0021578C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215790 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215794 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215798 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0021579C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x002157A0 (4 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_8029931C",
+      "reason": "215A30 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A34 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A38 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A3C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A40 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A44 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A48 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A4C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A50 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A54 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A58 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A60 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A64 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A68 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A70 (8 bytes); add a reviewed data mapping\n  - unverified constant at 0x00215A78 (4 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_802ABC34",
@@ -4575,7 +4581,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 2163,
+  "matched_app": 2166,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

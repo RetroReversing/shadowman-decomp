@@ -7998,9 +7998,10 @@
       "name": "code_8021D4C0_1E2525C/func_8023567C",
       "target_path": "build/asm/nonmatchings/code_8021D4C0_1E2525C/func_8023567C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8021D4C0_1E2525C/func_8023567C.c"
+      },
+      "base_path": "build/src/code_8021D4C0_1E2525C/func_8023567C.o"
     },
     {
       "name": "code_8021D4C0_1E25B18/func_80235F38",
