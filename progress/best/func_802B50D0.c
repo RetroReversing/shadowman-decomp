@@ -81,10 +81,12 @@ static inline void vtx_tex(RibbonVertex *p, s32 s, s32 t, u32 color)
 
 void func_802B50D0(Ribbon *ribbon)
 {
+  RibbonTexture *__repair_entry_texture;
     RibbonDraw draw;
     RibbonVec seg[2], radial, transformed;
     RibbonVertex *vertices, *v;
     RibbonTexture *texture;
+    RibbonTexture * texture_own;
     RibbonData *data;
     f32 texHeight, angle, phase, width, t, tStep, phaseStep, radialStep, value;
     volatile u8 red, green;
@@ -92,6 +94,7 @@ void func_802B50D0(Ribbon *ribbon)
     s32 passes;
     s32 count, pass, row, vertexCount, color, a;
 
+    { long long phantom_wide = passes; }
     passes = 4;
     radial = D_2169F0;
     draw.position = ribbon->pos;
@@ -122,7 +125,7 @@ void func_802B50D0(Ribbon *ribbon)
         return;
     data = ribbon->data;
     count = data->count;
-    if (count == 0)
+    if (count <= 0)
         return;
     if (count <= 0)
         return;
@@ -138,6 +141,7 @@ void func_802B50D0(Ribbon *ribbon)
     tStep = texHeight / count;
     width = *(f32 *)0x216ADC;
     for (pass = 0; pass < passes;) {
+        __repair_entry_texture = texture;
         angle = phase;
         t = 0.0f;
         radial.x = 0.0f;
@@ -190,25 +194,25 @@ void func_802B50D0(Ribbon *ribbon)
             vertexCount += 4;
         }
         if (vertexCount != 0) {
-            texture = D_8002C1B0;
+            texture_own = D_8002C1B0;
             vertices[0].flag = 0;
             vertices[0].s = 0;
-            vertices[0].t = (s32)(t * texture->height) << 6;
+            vertices[0].t = (s32)(t * texture_own->height) << 6;
             vertices[0].color = alpha;
             vertices[1].flag = 0;
-            vertices[1].s = texture->width << 6;
-            vertices[1].t = (s32)(t * texture->height) << 6;
+            vertices[1].s = texture_own->width << 6;
+            vertices[1].t = (s32)(t * texture_own->height) << 6;
             vertices[1].color = alpha;
             alpha -= alphaStep;
             t += tStep;
             color = (red << 24) + (green << 16) + (blue << 8) + alpha;
             vertices[2].flag = 0;
-            vertices[2].s = texture->width << 6;
-            vertices[2].t = (s32)(t * texture->height) << 6;
+            vertices[2].s = texture_own->width << 6;
+            vertices[2].t = (s32)(t * texture_own->height) << 6;
             vertices[2].color = color;
             vertices[3].flag = 0;
             vertices[3].s = 0;
-            vertices[3].t = (s32)(t * texture->height) << 6;
+            vertices[3].t = (s32)(t * texture_own->height) << 6;
             vertices[3].color = color;
         }
         texture = D_8002C1B0;
@@ -219,26 +223,26 @@ void func_802B50D0(Ribbon *ribbon)
             q0->flag = 0;
             q0->s = 0;
             q0->color = color;
-            q0->t = (s32)(t * texture->height) << 6;
+            q0->t = (s32)(t * __repair_entry_texture->height) << 6;
             {
             RibbonVertex *q1 = q0 + 1;
             q1->flag = 0;
-            q1->s = texture->width << 6;
+            q1->s = __repair_entry_texture->width << 6;
             q1->color = color;
-            q1->t = (s32)(t * texture->height) << 6;
+            q1->t = (s32)(t * __repair_entry_texture->height) << 6;
             t += tStep;
             {
             RibbonVertex *q2 = q0 + 2;
             q2->flag = 0;
-            q2->s = texture->width << 6;
+            q2->s = __repair_entry_texture->width << 6;
             q2->color = color;
-            q2->t = (s32)(t * texture->height) << 6;
+            q2->t = (s32)(t * __repair_entry_texture->height) << 6;
             {
             RibbonVertex *q3 = q0 + 3;
             q3->flag = 0;
             q3->s = 0;
             q3->color = color;
-            q3->t = (s32)(t * texture->height) << 6;
+            q3->t = (s32)(t * __repair_entry_texture->height) << 6;
             }}}}
             alpha -= alphaStep;
         }

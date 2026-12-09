@@ -49,7 +49,6 @@ void func_802A2E54(void *arg0)
   f64 var_f10;
   f64 var_f10_2;
   f64 var_f16;
-  s32 temp_v0_2;
   s32 var_a0;
   s32 var_a2;
   u32 var_a0_3;
@@ -99,7 +98,7 @@ void func_802A2E54(void *arg0)
     *((f32 *) (((s8 *) arg0) + 0x54)) = 0.0f;
   }
   temp_f2_2 = *((f32 *) 0x216090);
-  *((f32 *) (((s8 *) arg0) + 0x18)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x18))) * (temp_f2_2 / D_8007DB78.delta));
+  *((f32 *) (((s8 *) arg0) + 0x18)) = (f32) ((temp_f2_2 / D_8007DB78.delta) * (*((f32 *) (((s8 *) arg0) + 0x18))));
   *((f32 *) (((s8 *) arg0) + 0x1C)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (temp_f2_2 / D_8007DB78.delta));
   *((f32 *) (((s8 *) arg0) + 0x20)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x20))) * (temp_f2_2 / D_8007DB78.delta));
   temp_v0 = func_80296738(0x17);
@@ -113,9 +112,8 @@ void func_802A2E54(void *arg0)
   D_8002C1B0 = (s32 *) D_80036B9C;
   if (temp_s0 != NULL)
   {
-    temp_v0_2 = *((s32 *) (((s8 *) temp_s0) + 0));
-    *((s32 *) (((s8 *) temp_s0) + 0)) = (s32) (temp_v0_2 - 1);
-    if (temp_v0_2 == 0)
+    *((s32 *) (((s8 *) temp_s0) + 0)) = (s32) ((*((s32 *) (((s8 *) temp_s0) + 0))) - 1);
+    if ((*((s32 *) (((s8 *) temp_s0) + 0))) == 0)
     {
       *((s32 *) (((s8 *) temp_s0) + 0)) = 0xE;
     }
@@ -129,9 +127,9 @@ void func_802A2E54(void *arg0)
     }
     if (((u32) (*((u32 *) (((s8 *) temp_s0) + 4)))) >= 2U)
     {
-      temp_v0_5 = func_80296738(0x18);
-      D_8002C1B0 = temp_v0_5;
-      if (temp_v0_5 != NULL)
+      temp_v0 = func_80296738(0x18);
+      D_8002C1B0 = temp_v0;
+      if (temp_v0 != NULL)
       {
         temp_v0_6 = func_8021E37C((*((u32 *) (((s8 *) temp_s0) + 4))) * 4);
         if (temp_v0_6 != NULL)
@@ -317,13 +315,12 @@ void func_802A2E54(void *arg0)
               if (!(temp_f10_5 <= var_f16_2))
               {
                 var_a0_3 = (s32) var_f16_2;
-                var_f16_2 -= temp_f8;
               }
               else
               {
                 var_a0_3 = ((s32) (var_f16_2 - temp_f10_5)) | 0x80000000;
-                var_f16_2 -= temp_f8;
               }
+              var_f16_2 -= temp_f8;
               if (temp_f10_5 <= var_f16_2)
               {
                 var_a3 = ((s32) (var_f16_2 - temp_f10_5)) | 0x80000000;

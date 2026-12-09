@@ -43,6 +43,9 @@ extern u8 D_8007DC06;
 
 void func_8025E214(void)
 {
+  s32 sentinel_neg0 = -1;
+    MenuEntry *tab1;
+    MenuEntry *tab2;
     Color color;
     char text[256];
     u16 frame;
@@ -75,7 +78,8 @@ void func_8025E214(void)
     func_8021F8CC(x, y, zero, zero, D_8002D200, D_8002D204, 32, 24,
                   D_80074C20[frame] + 32, D_80074C20[frame], 0, 0, color.r, color.g, color.b, 255);
 
-    entry = &D_80030630[D_80074C36];
+    tab1 = D_80030630;
+    entry = tab1 + D_80074C36;
     flags = entry->flags;
     if ((flags & 8) && (flags & D_80074C32)) {
         const void *font;
@@ -102,11 +106,7 @@ void func_8025E214(void)
                     time += *(f64 *)0x20B2A0;
                 }
                 remaining = (f32)time - period;
-                if (!(*(f32 *)0x20B2A8 <= remaining)) {
-                    D_80074C40 = (s32)remaining;
-                } else {
-                    D_80074C40 = (s32)(remaining - *(f32 *)0x20B2A8) | 0x80000000;
-                }
+                D_80074C40 = (!(*(f32 *)0x20B2A8 <= remaining)) ? (s32)remaining : (s32)(remaining - *(f32 *)0x20B2A8) | 0x80000000;
             }
         } else {
             D_80074C40 = 0;
@@ -115,15 +115,11 @@ void func_8025E214(void)
         switch (D_80074C40 / 180) {
         case 0:
             entry = &D_80030630[D_80074C36];
-            if (entry->count != -1) {
+            if (entry->count != sentinel_neg0) {
                 func_801186D0(text, D_20B078, entry->names[D_8007DC06], entry->count);
             } else {
                 const char *name;
-                if (entry->id == 7 && D_80074C32 == 2) {
-                    name = D_80030BD4[D_8007DC06];
-                } else {
-                    name = entry->names[D_8007DC06];
-                }
+                name = (entry->id == 7 && D_80074C32 == 2) ? D_80030BD4[D_8007DC06] : entry->names[D_8007DC06];
                 func_8011BFB0(text, name);
             }
             textY = 205;
@@ -162,13 +158,14 @@ void func_8025E214(void)
     i = 0;
     rowY = 0;
     for (row = 0; row < 6; row++, rowY += 27) {
-        columnX = 0;
-        entry = &D_80030630[i];
+        do { columnX = 0; } while (0);
+        tab2 = D_80030630;
+        entry = tab2 + i;
         for (column = 0; column < 5; column++, entry++, i++) {
             if (i >= 30) {
                 return;
             }
-            if (entry->id != -1) {
+            if (entry->id != sentinel_neg0) {
                 flags = entry->flags;
                 if (flags & 0x38) {
                     if (flags & 0x10) {
@@ -202,7 +199,7 @@ bright:
                                   0, 0, color.r, color.g, color.b, color.a);
                 }
             }
-            columnX += 31;
+            do { columnX += 31; } while (0);
         }
     }
 }

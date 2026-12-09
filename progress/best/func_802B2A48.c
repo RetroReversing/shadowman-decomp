@@ -123,8 +123,8 @@ void func_802B2A48(RibbonActor *arg0) {
     alphaStep = draw.alpha / n;
     step = (f32)(20 / n);
     r = 0xA0;
-    g = 0x13;
     b = 0xFF;
+    g = 0x13;
     angle = arg0->m8C * 2.0f;
     dv = *(f32 *)0x216A08 / (f32)n;
     if (n - 1 <= 0) {
@@ -165,8 +165,8 @@ next:
             d1 = g;
             d2 = b;
             r = d0;
-            g = d1;
             b = d2;
+            g = d1;
             angle2 += (f32)(360 / n);
             func_80239A94(angle2);
             rot.x = base.x * D_8002D3C0[0][0] + base.y * D_8002D3C0[0][1] + base.z * D_8002D3C0[0][2];
@@ -190,10 +190,10 @@ next:
                 c1 = g;
                 c2 = b;
             }
-            alpha0 = alpha;
+            
             alpha -= alphaStep;
-            func_80222C6C(&buf[i * 4], top.x, top.y, top.z, 0, 0.0f, v, c0, c1, c2, alpha0, D_8002C1B0 + 0x30);
-            func_80222C6C(&buf[cnt + 1], bottom.x, bottom.y, bottom.z, 0, u, v, c0, c1, c2, alpha0, D_8002C1B0 + 0x30);
+            func_80222C6C(&buf[i * 4], top.x, top.y, top.z, 0, 0.0f, v, c0, c1, c2, (u8) alpha, D_8002C1B0 + 0x30);
+            func_80222C6C(&buf[cnt + 1], bottom.x, bottom.y, bottom.z, 0, u, v, c0, c1, c2, (u8) alpha, D_8002C1B0 + 0x30);
             v += dv;
             bottom2 = pts[1];
             top2 = bottom2;

@@ -15,8 +15,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
 {
   typedef struct { u32 w0, w1; } Command;
   Command *dl, *cmd;
-  u8 *tex = arg3;
-  u32 *texWords = arg3;
+  u32 *texWords = arg3; u8 *tex = arg3;
   s32 width, dxtDivisor, dxtNumerator, count;
   s32 sp10[16];
   f32 sp50[3];
@@ -44,6 +43,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
   s32 temp_v1;
   s32 temp_v1_2;
   s32 var_a0;
+  s32 var_a0_1;
   s32 var_a0_4;
   s32 var_a0_5;
   s32 var_s3;
@@ -60,7 +60,6 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
   u8 temp_a0_2;
   u8 temp_a0_4;
   u8 temp_a3;
-  void *temp_a0;
   void *temp_s0;
   void *temp_s0_10;
   void *temp_s0_11;
@@ -86,14 +85,14 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
   if (var_s3 != 0)
   {
     temp_lo = var_s3 / arg2;
-    var_a0 = 0x10;
+    var_a0_1 = 0x10;
     if ((*((u8 *) (((s8 *) arg3) + 0))) == 1)
     {
-      var_a0 = 0xA;
+      var_a0_1 = 0xA;
     }
     temp_lo_2 = ((0x20 / arg2) & 0xFFFF) * arg2;
     temp_v1 = temp_lo_2 & 0xFFFF;
-    temp_a1 = var_a0 + (((s32) ((var_s3 + temp_v1) - 1)) / temp_v1);
+    temp_a1 = var_a0_1 + (((s32) ((var_s3 + temp_v1) - 1)) / temp_v1);
     var_a0 = temp_a1;
     if (arg2 >= 4)
     {
@@ -119,18 +118,18 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
         sp60[1] = *((f32 *) (((s8 *) D_8005EA2C) + 0x64));
         sp60[2] = *((f32 *) (((s8 *) D_8005EA2C) + 0x68));
         temp_fv1f = *((f32 *) (((s8 *) arg4) + 0));
-        temp_a0 = D_8005EA2C + 0x3C;
+        temp_a0_6 = (u32) (D_8005EA2C + 0x3C);
         temp_ft1 = *((f32 *) (((s8 *) arg4) + 4));
         temp_ft0f = *((f32 *) (((s8 *) arg4) + 8));
-        temp_ft0 = ((temp_fv1f * (*((f32 *) (((s8 *) D_8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 4))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 8))));
+        temp_ft0 = ((temp_fv1f * (*((f32 *) (((s8 *) D_8005EA2C) + 0x3C)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 4))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 8))));
         sp50[0] = temp_ft0;
-        sp50[1] = ((temp_fv1f * (*((f32 *) (((s8 *) temp_a0) + 0xC)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 0x10))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 0x14))));
-        sp50[2] = ((temp_fv1f * (*((f32 *) (((s8 *) temp_a0) + 0x18)))) + (temp_ft1 * (*((f32 *) (((s8 *) temp_a0) + 0x1C))))) + (temp_ft0f * (*((f32 *) (((s8 *) temp_a0) + 0x20))));
+        sp50[1] = ((temp_fv1f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0xC)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x10))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x14))));
+        sp50[2] = ((temp_fv1f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x18)))) + (temp_ft1 * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x1C))))) + (temp_ft0f * (*((f32 *) (((s8 *) ((void *) temp_a0_6)) + 0x20))));
         *((f32 *) (((s8 *) D_8005EA2C) + 0x60)) += temp_ft0;
         *((f32 *) (((s8 *) D_8005EA2C) + 0x64)) += sp50[1];
         *((f32 *) (((s8 *) D_8005EA2C) + 0x68)) += sp50[2];
         var_a0_3 = sp10;
-        if (func_802228F0(temp_a0, sp10) != 0)
+        if (func_802228F0(((void *) temp_a0_6), sp10) != 0)
         {
           *((f32 *) (((s8 *) D_8005EA2C) + 0x60)) = sp60[0];
           *((f32 *) (((s8 *) D_8005EA2C) + 0x64)) = sp60[1];
@@ -223,7 +222,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
               *((s32 *) var_a3) = var_s7;
               var_t1 = 0;
             }
-            var_a2 = (void *) 1;
+            do { var_a2 = (void *) 1; } while (0);
             if (temp_t5 >= 1)
             {
               temp_t2 = var_t1 & 0xFFFF;
@@ -235,7 +234,7 @@ void func_80222D10(s32 arg0, s32 arg1, s32 arg2, void *arg3, void *arg4)
                 var_a3 += 8;
                 var_s0 += 8;
                 temp_a0_6 = ((s32) var_a2) & 0xFFFF;
-                var_a2 += 2;
+                do { var_a2 += 2; } while (0);
                 temp_a0_7 = temp_t2 + temp_a0_6;
                 temp_v0_3 = ((temp_a0_7 + 1) * 2) & 0xFF;
                 *((s32 *) (((s8 *) var_a1) + 0)) = (s32) ((temp_t0 | (temp_v0_3 << 8)) | (((temp_a0_7 + 2) * 2) & 0xFF));

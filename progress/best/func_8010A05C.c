@@ -31,6 +31,7 @@ s32 func_8026E2F4(s32);
 
 void func_8010A05C(void)
 {
+    s32 once;
     if (!D_8004DF42.active) {
         if (D_800755F8) {
             if (!D_8005E9D8) {
@@ -135,6 +136,7 @@ if (D_8007B008) func_80107D8C(0x78, 0x12, 0, 0x7F);
         } else {
             s16 music = D_8004DF18;
             D_8004E058.frames = 0;
+shared_tail:
             if (music == 0xC) {
                 f32 position = D_8004E058.position;
                 if (position < 0.0f || *(f32 *)0x100784 < position) {
@@ -147,6 +149,8 @@ if (D_8007B008) func_80107D8C(0x78, 0x12, 0, 0x7F);
                 }
             }
         }
+        do { once = 0; } while (0);
+        if (once) goto shared_tail;
         break;
     case 3:
         if (!D_8004E050 || func_80108B80()) return;

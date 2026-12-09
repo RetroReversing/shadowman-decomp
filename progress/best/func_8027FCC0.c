@@ -59,19 +59,7 @@ extern UpdateActor *D_8007AFF8;
 extern void *D_8007B120;
 
 void *func_8027FCC0(void) {
-    UpdateActor *actor;
-    UpdateActor *actor_1;
-    UpdateActor *actor_2;
-    UpdateActor *actor_3;
-    UpdateActor *actor_4;
-    UpdateActor *actor_5;
-    UpdateActor *actor_6;
     UpdateActor *actor_7;
-    void *player;
-    void *player_1;
-    void *player_2;
-    void *player_3;
-    s32 mode;
     s32 mode_1;
 s32 __repair_result_mode;
 
@@ -79,18 +67,14 @@ s32 __repair_result_mode;
     D_8007B120 = func_802737A4();
     if (D_8007B120 == NULL && D_8007AFF8->scanTicks-- <= 0) {
         D_8007AFF8->scanTicks = 20;
-        player_1 = D_8006A4FC;
-        func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
-                      M2C_FIELD(player_1, f32 *, 0x2C));
+        func_8023204C(M2C_FIELD(D_8006A4FC, f32 *, 0x24), M2C_FIELD(D_8006A4FC, f32 *, 0x28),
+                      M2C_FIELD(D_8006A4FC, f32 *, 0x2C));
         D_8007AFF8->ceiling = D_8005E9E0[0] - *(f32 *)0x214980;
-        return D_8007AFF8;
+        return;
     }
-    player = D_8006A4FC;
-    actor = D_8007AFF8;
-    if (M2C_FIELD(player, f32 *, 0x28) > actor->ceiling)
-        M2C_FIELD(player, f32 *, 0x28) = actor->ceiling;
-    mode = D_8007AFF8->mode;
-    switch (mode) {
+    if (M2C_FIELD(D_8006A4FC, f32 *, 0x28) > D_8007AFF8->ceiling)
+        M2C_FIELD(D_8006A4FC, f32 *, 0x28) = D_8007AFF8->ceiling;
+    switch ((D_8007AFF8->mode)) {
     case 0:
         return (void *)func_802745C4(-1, -1, -1, 0);
     case 1:
@@ -99,11 +83,9 @@ s32 __repair_result_mode;
             func_80271F88(0, 0);
         } else if (D_8007AFF8->chaseTicks-- <= 0) {
             D_8007AFF8->chaseTicks = func_80113AD0() % 10 + 10;
-            actor_1 = D_8007AFF8;
-            player_2 = D_8007B120;
-            actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
-            actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
-            actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);
+            D_8007AFF8->posX = M2C_FIELD(D_8007B120, f32 *, 0x24);
+            D_8007AFF8->posY = M2C_FIELD(D_8007B120, f32 *, 0x28);
+            D_8007AFF8->posZ = M2C_FIELD(D_8007B120, f32 *, 0x2C);
             func_802776D8(5);
             break;
         } else {
@@ -132,23 +114,21 @@ s32 __repair_result_mode;
         break;
     case 2:
         __repair_result_mode = func_80113AD0();
-        actor_2 = D_8007AFF8;
-        actor_2->turn = 0;
-        actor_2->turnsLeft = __repair_result_mode % 25 + 25;
+        D_8007AFF8->turn = 0;
+        D_8007AFF8->turnsLeft = __repair_result_mode % 25 + 25;
         func_80277400(25);
         break;
     case 3: {
         f32 cooldown = D_8007AFF8->cooldown;
         f32 zero = 0.0f;
 
-        D_8007AFF8->cooldown = cooldown - *(f32 *)0x2149F8;
+        D_8007AFF8->cooldown = cooldown - (f32)*(s32 *)0x2149F8;
         if (cooldown <= zero)
             func_80270090(2);
         func_80270E0C(*(f32 *)0x2149FC);
-        player_3 = D_8006A4FC;
-        M2C_FIELD(player_3, f32 *, 0xC) = zero;
-        M2C_FIELD(player_3, f32 *, 0x10) = zero;
-        M2C_FIELD(player_3, f32 *, 0x14) = zero;
+        M2C_FIELD(D_8006A4FC, f32 *, 0xC) = zero;
+        M2C_FIELD(D_8006A4FC, f32 *, 0x10) = zero;
+        M2C_FIELD(D_8006A4FC, f32 *, 0x14) = zero;
         break;
     }
     case 4:
@@ -157,22 +137,19 @@ s32 __repair_result_mode;
             func_80270090(2);
         break;
     case 5:
-        actor_3 = D_8007AFF8;
-        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)actor_3->turn;
-        if (actor_3->turnTicks-- <= 0) {
+        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)D_8007AFF8->turn;
+        if (D_8007AFF8->turnTicks-- <= 0) {
             s32 ticks = func_80113AD0() % 25;
-            actor_4 = D_8007AFF8;
-            actor_4->movementScale = 0.0f;
-            actor_4->pauseTicks = ticks + 25;
+            D_8007AFF8->movementScale = 0.0f;
+            D_8007AFF8->pauseTicks = ticks + 25;
             func_80270090(2);
         }
         break;
     case 6:
         func_80271F88(1, 0);
         func_80270E0C((f32)D_8007AFF8->turn);
-        actor_5 = D_8007AFF8;
-        if (actor_5->turnTicks-- <= 0) {
-            actor_5->turn = -actor_5->turn;
+        if (D_8007AFF8->turnTicks-- <= 0) {
+            D_8007AFF8->turn = -D_8007AFF8->turn;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(0x15);
         }
@@ -181,9 +158,8 @@ s32 __repair_result_mode;
         D_8007AFF8->chaseTicks = 0;
         func_80271F88(1, 0);
         func_80270E0C((f32)D_8007AFF8->turn);
-        actor_6 = D_8007AFF8;
-        if (actor_6->turnTicks-- <= 0) {
-            actor_6->turn = -actor_6->turn;
+        if (D_8007AFF8->turnTicks-- <= 0) {
+            D_8007AFF8->turn = -D_8007AFF8->turn;
             D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
             func_80270090(2);
         }

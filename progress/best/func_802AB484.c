@@ -51,6 +51,8 @@ u8 func_802B6E08(void);
 
 void func_802AB484(EffectAB484 *effect)
 {
+    int record_index;
+    int unused_choice;
     LinesAB484 *lines = effect->lines;
     RenderAB484 render;
     VecAB484 high, low;
@@ -147,12 +149,12 @@ save_alpha:
     if (!D_8002C1B0) return;
     red = 8;
     if (func_802B6E08() == 1) {
-        red = 0x4A;
-        green = 0xF;
         blue = 0x80;
+        green = 0xF;
+        red = 0x4A;
     } else {
-        green = 0xFF;
         blue = 0xD2;
+        green = 0xFF;
     }
     count = lines->count;
     points = lines->points;
@@ -181,15 +183,18 @@ save_alpha:
         if (temp) {
             u32 *endCount = count;
             s32 base = offset;
-            out = verts;
+            do {
+out = verts;
             loop_1: {
                 out[0].x = (s32)(high.x - D_8005EA2C->x);
                 out[0].y = (s32)(high.y - D_8005EA2C->y);
                 out[0].z = (s32)(high.z - D_8005EA2C->z);
-                out[1].x = (s32)(low.x - D_8005EA2C->x);
-                out[1].y = (s32)(low.y - D_8005EA2C->y);
+                record_index = 1;
+                unused_choice = effect ? 1 : 2;
+                out[record_index].x = (s32)(low.x - D_8005EA2C->x);
+                out[record_index].y = (s32)(low.y - D_8005EA2C->y);
                 i++;
-                out[1].z = (s32)(low.z - D_8005EA2C->z);
+                out[record_index].z = (s32)(low.z - D_8005EA2C->z);
                 low = *(VecAB484 *)((u8 *)lines->points + base + i * sizeof(VecAB484));
                 high = low;
                 high.x += factor;
@@ -207,6 +212,7 @@ save_alpha:
                 out[3].z = (s32)(high.z - D_8005EA2C->z);
                 out += 4;
             } if (i < *endCount - 1) { goto loop_1; }
+} while (0);
         }
         i = *count;
         intensity = (effect->elapsed / effect->length) * F_AB484(0x216568);
@@ -215,24 +221,26 @@ save_alpha:
         a0 = 0;
         a1 = 0xFF;
         step = intensity / (f32)countAsDouble;
-        if (n != 0) {
-            i = 0;
-            out = verts;
+        i = 0; if (n != 0) {
+            do {
+out = verts;
             loop_2: {
-                out[0].r = red;
+                do {
+                    out[0].r = red;
+                } while (0);
                 out[0].g = green;
                 out[0].b = blue;
                 out[0].a = a0;
                 out[0].flag = 0;
                 out[0].t = 0;
                 out[0].s = 0;
-                out[1].flag = 0;
-                out[1].s = D_8002C1B0[4] << 6;
-                out[1].t = 0;
-                out[1].r = red;
-                out[1].g = green;
-                out[1].b = blue;
-                out[1].a = a0;
+                out[record_index].flag = 0;
+                out[record_index].s = D_8002C1B0[4] << 6;
+                out[record_index].t = 0;
+                out[record_index].r = red;
+                out[record_index].g = green;
+                out[record_index].b = blue;
+                out[record_index].a = a0;
                 out[2].flag = 0;
                 out[2].s = D_8002C1B0[4] << 6;
                 out[2].t = D_8002C1B0[5] << 6;
@@ -253,6 +261,7 @@ save_alpha:
                 out += 4;
                 i += 4;
             } if (i < n) { goto loop_2; }
+} while (0);
         }
         func_80222D10(verts, n, 4, D_8002C1B0, 0);
 advance:

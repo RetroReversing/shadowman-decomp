@@ -149,7 +149,7 @@ void func_80278130(void)
     if (D_800458F0 == 1) {
         actor_1 = D_8007AFF8;
         actor_1->flags &= ~0x10;
-        func_80276050(actor_1);
+        func_80276050();
         func_802D2180(D_8006A4FC);
         return;
     }
@@ -171,10 +171,10 @@ void func_80278130(void)
                 return;
             }
             D_8004EC80[4] = 1;
-            func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460, D_8004EC80);
+            func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
             D_8007AFF8->flags &= ~0x10;
             D_8007AFF8->flags &= 0xFFFBFFFF;
-            func_80270090(2, D_8007AFF8, 0xFFFBFFFF);
+            func_80270090(2);
             D_8007B0C0->field28 = func_8010C8C8((u8 *)D_8006A4FC + 0x24, 2000.0f);
         }
         D_8007AFF8->flags &= ~0x10;
@@ -203,7 +203,7 @@ void func_80278130(void)
         if ((temp_v0_2 & 0xFFFF) != 0xFFFF && D_8007AFF8->mode != 0x14) {
             D_8007B0C0->field2C = temp_v0_2;
             D_8007B0C0->field140 = 0;
-            func_80270090(0x14, temp_v0_2);
+            func_80270090(0x14);
         }
         if (D_8007B0C0->field138 != 0) {
             temp_a1_2 = D_8007B0C0->field104;
@@ -306,7 +306,7 @@ dispatch:
                 return;
             case 4:
                 D_8007AFF8->flags &= ~0x8000;
-                func_8010D9EC(D_8007B0C0->field104);
+                func_8010D9EC(D_8007B0C0->field104, D_8007B0C0);
                 break;
             case 5:
                 if (D_8007B0C0->field54 == 0) {

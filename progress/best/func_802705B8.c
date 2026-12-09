@@ -51,6 +51,7 @@ typedef struct
 } __repair_record_var_a1;
 void func_802705B8(s32 arg0)
 {
+    char *__base_D_212078;
   char *__base_D_209890;
   MoveVec sp20;
   MoveVec sp30;
@@ -61,14 +62,14 @@ void func_802705B8(s32 arg0)
   f32 temp_ft0;
   f32 temp_fv0;
   f32 temp_fv0f;
-  s16 temp_a0_3;
-  s16 temp_a0;
-  s16 temp_a2;
-  s16 temp_s0;
-  s16 temp_s1;
-  s16 temp_v0;
-  s16 temp_v0_2;
-  s16 temp_v1_3;
+  int temp_a0_3 ;
+  int temp_a0 ;
+  int temp_a2 ;
+  int temp_s0 ;
+  int temp_s1 ;
+  int temp_v0 ;
+  int temp_v0_2 ;
+  int temp_v1_3 ;
   s32 temp_a0_2;
   s32 temp_v0_4;
   s32 temp_v1_2;
@@ -134,7 +135,7 @@ void func_802705B8(s32 arg0)
         var_a1_3 = D_8007AFF8; *((s8 *) (((char *) var_a1_3) + 0x4F)) = 0;
         *((s32 *) (((char *) var_a1_3) + 0x44)) &= 0xFFFF7FFF;
         *((u8 *) (((char *) var_a1_3) + 0x3C)) = 2U;
-        func_80270090(0x10);
+        do { func_80270090(0x10); } while (0);
         return;
       }
       block_21:
@@ -209,7 +210,8 @@ void func_802705B8(s32 arg0)
     sp30.z = origin->position.z;
     sp30.y = temp_ft0;
     sp20.x = reference->x;
-    sp20.y = (reference->y + *(f32 *)(D_212078 + ((__repair_record_var_a1 *)var_a1)->field_40 * 0x6C + 0x30)) + *(f32 *)0x213F54;
+    __base_D_212078 = D_212078;
+    sp20.y = (reference->y + *(f32 *)(__base_D_212078 + ((__repair_record_var_a1 *)var_a1)->field_40 * 0x6C + 0x30)) + *(f32 *)0x213F54;
     if (((__repair_record_var_a1 *)var_a1)->field_40 == 0x1F)
     {
       sp30.y = temp_ft0 + *(f32 *)0x213F58;

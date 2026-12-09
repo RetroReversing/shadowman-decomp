@@ -80,6 +80,11 @@ typedef struct Rec_func_8021D5A0_matrix {
 } Rec_func_8021D5A0_matrix;
 void func_8021D5A0(void)
 {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
     DebugFrame debug;
     f32 clipScale = *(f32 *)0x20005C;
     f32 one = *(f32 *)0x200060;
@@ -108,8 +113,8 @@ void func_8021D5A0(void)
         gCmd(D_8005387C++, 0xDE000000, (u32)&D_8002C120);
         gCmd(D_8005387C++, 0xDC080008, (u32)&D_8002C100);
         gCmd(D_8005387C++, 0xED000000,
-             (((s32)(D_8002C110 * clipScale) & 0xFFF) << 12) |
-             ((s32)(D_8002C112 * clipScale) & 0xFFF));
+             (((s32)(D_8002C110 * (*(f32 *)0x20005C)) & 0xFFF) << 12) |
+             ((s32)(D_8002C112 * (*(f32 *)0x20005C)) & 0xFFF));
         func_80222A14();
 
         viewportOffset = D_8002C240 * 0x1888;
@@ -134,6 +139,8 @@ void func_8021D5A0(void)
         gCmd(D_8005387C++, 0xE3001001, 0x8000);
         if (D_8002C1BE != 0) {
             gCmd(D_8005387C++, 0xE3001201, 0);
+        } else {
+            dead_count_0++;
         }
         if (D_80052778 != NULL) {
             D_80052778();
@@ -194,5 +201,9 @@ void func_8021D5A0(void)
             func_8021E1B8();
             D_8002C1B8++;
         }
+        dead_count_1++;
+        dead_count_2++;
+        dead_count_3++;
+        dead_count_4++;
     }
 }

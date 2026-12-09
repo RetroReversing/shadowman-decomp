@@ -66,6 +66,7 @@ void func_802947B4(void)
     float temp;
 
     do {
+        { long long phantom_wide = part; }
         D_8002C1B0 = func_80296738(0x1C);
         if (D_8002C1B0 != NULL) {
             func_8023E724(D_80075518, *D_80036AA8[part], &D_80036B1C, &origin);
@@ -110,7 +111,7 @@ void func_802947B4(void)
 
             point.y += span;
             point.z -= *(f32 *)0x21585C;
-            rotate_effect_point(&rotated, &point, matrix);
+            do { rotate_effect_point(&rotated, &point, matrix);
             translate_effect_point(&rotated, &origin);
             set_effect_vertex(end - 2, &rotated, camera);
 
@@ -121,18 +122,18 @@ void func_802947B4(void)
 
             point.y -= span;
             rotate_effect_point(&rotated, &point, matrix);
-            translate_effect_point(&rotated, &origin);
+            translate_effect_point(&rotated, &origin); } while (0);
             set_effect_vertex(end, &rotated, camera);
 
             texture_2 = D_8002C1B0;
             end[-3].t = 0;
             end[-3].flag = 0;
             end[-3].color = 0xFFFFFF80;
-            do { end[-2].flag = 0; end[-2].s = 0; end[-2].t = 0; } while (0);
+            do { end[-2].flag = 0; end[-2].t = 0; end[-2].s = 0; } while (0);
             do { end[-2].color = 0xFFFFFF80; end[-1].flag = 0; end[-1].s = 0; } while (0);
             end[-3].s = texture_2->width << 6;
             end[-1].t = texture_2->height << 6;
-            do { end[-1].color = 0xFFFFFF80; end[0].flag = 0; } while (0);
+            end[-1].color = 0xFFFFFF80; do { end[0].flag = 0; } while (0);
             end[0].s = texture_2->width << 6;
             end[0].t = texture_2->height << 6;
             end[0].color = 0xFFFFFF80;

@@ -42,58 +42,78 @@ void func_8022DEB0(void)
 {
     f32 opacity;
 
-    if (D_80059848.mode == 2) {
+    if (D_80059848.mode == 2)
+    {
         D_80059848.remaining = 0;
         D_80059848.hold = 0;
         return;
     }
 
-    switch (D_80059848.mode) {
+    switch (D_80059848.mode)
+    {
     case 0:
         opacity = 255 - (D_80059848.remaining * 255) / D_80059848.duration;
-        if (FADE_U8(opacity, 0x20211C) != 0) {
+        if (FADE_U8(opacity, 0x20211C) != 0)
+        {
             func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
                           0, 3, D_80059848.red, D_80059848.green, D_80059848.blue, FADE_U8(opacity, 0x202120));
         }
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= D_80052774)
+        {
             D_80059848.remaining = 0;
-            if (D_80059848.hold != 0) {
+            if (D_80059848.hold != 0)
+            {
                 D_80059848.hold--;
             }
-        } else {
+        }
+        else
+        {
             D_80059848.remaining -= D_80052774;
         }
         break;
 
     case 1:
         opacity = (D_80059848.remaining * 255) / D_80059848.duration;
-        if (FADE_U8(opacity, 0x202124) != 0) {
+        if (FADE_U8(opacity, 0x202124) != 0)
+        {
             func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
                           0, 3, D_80059848.red, D_80059848.green, D_80059848.blue, FADE_U8(opacity, 0x202128));
         }
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= D_80052774)
+        {
             D_80059848.remaining = 0;
-            if (D_80059848.hold != 0) {
+            if (D_80059848.hold != 0)
+            {
                 D_80059848.hold--;
-            } else {
+            }
+            else
+            {
                 D_80059848.mode = 2;
             }
-        } else {
+        }
+        else
+        {
             D_80059848.remaining -= D_80052774;
         }
         break;
 
     case 3:
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= D_80052774)
+        {
             D_80059848.remaining = 0;
-            if (D_80059848.hold != 0) {
+            if (D_80059848.hold != 0)
+            {
                 D_80059848.hold--;
-            } else {
+            }
+            else
+            {
                 D_80059848.mode = 2;
             }
-        } else {
+        }
+        else
+        {
             D_80059848.remaining -= D_80052774;
         }
         break;
@@ -103,14 +123,20 @@ void func_8022DEB0(void)
         func_8021FB8C(0, 0, D_8002C110, D_8002C112, 320, 240, D_80059848.image + 0x20, D_80059848.image,
                       0, 0, 255, 255, 255, FADE_U8(opacity, 0x20212C));
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= D_80052774)
+        {
             D_80059848.remaining = 0;
-            if (D_80059848.hold == 1) {
+            if (D_80059848.hold == 1)
+            {
                 D_80059848.hold = 0;
-            } else {
+            }
+            else
+            {
                 D_80059848.hold--;
             }
-        } else {
+        }
+        else
+        {
             D_80059848.remaining -= D_80052774;
         }
         break;
@@ -119,50 +145,74 @@ void func_8022DEB0(void)
         opacity = (D_80059848.remaining * 255) / D_80059848.duration;
         func_8021FB8C(0, 0, D_8002C110, D_8002C112, 320, 240, D_80059848.image + 0x20, D_80059848.image,
                       0, 0, 255, 255, 255, FADE_U8(opacity, 0x202130));
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= D_80052774)
+        {
             D_80059848.remaining = 0;
-            if (D_80059848.hold == 0) {
+            if (D_80059848.hold == 0)
+            {
                 func_8022FE7C(D_80059848.image);
                 D_80059848.image = NULL;
                 D_80059848.mode = 2;
-            } else {
+            }
+            else
+            {
                 D_80059848.hold--;
             }
-        } else {
+        }
+        else
+        {
             D_80059848.remaining -= D_80052774;
         }
         break;
 
     case 6: {
-        s32 i;
+        
         f32 unsignedThreshold;
-        s32 amount = D_80052774 * 2;
-        if (D_80059848.remaining <= (D_80052774 * 2)) {
+        s32 amount;
+        amount = D_80052774 * 2;
+        if (D_80059848.remaining <= (D_80052774 * 2))
+        {
             opacity = (D_80052774 * 2);
             D_80059848.remaining = 0;
             D_80059848.hold = 0;
             D_80059848.mode = 2;
-        } else {
-            s16 remaining = D_80059848.remaining - (D_80052774 * 2);
+        }
+        else
+        {
+            s32 remaining;
+            remaining = D_80059848.remaining - (D_80052774 * 2);
             opacity = (D_80052774 * 2);
             D_80059848.remaining = remaining;
         }
+        (void)&unsignedThreshold;
         unsignedThreshold = *(f32 *)0x202134;
-        i = 0;
-        do {
-            u8 *entryPtr = &D_80059540[i];
-            f32 entry = *entryPtr;
-            u32 converted = 0;
-            if (opacity < entry) {
-                f32 entryValue = entry - opacity;
-                if (!(unsignedThreshold <= entryValue)) {
+        amount = 0;
+        do
+        {
+            u8 *entryPtr;
+            f32 entry;
+            u32 converted;
+            entryPtr = &D_80059540[amount];
+            entry = *entryPtr;
+            if (opacity < entry)
+            {
+                f32 entryValue;
+                entryValue = entry - opacity;
+                if (!(unsignedThreshold <= entryValue))
+                {
                     converted = (s32)entryValue;
-                } else {
+                }
+                else
+                {
                     converted = (s32)(entryValue - unsignedThreshold) | 0x80000000;
                 }
             }
+            else
+            {
+              converted = 0;
+            }
             *entryPtr = (u8)converted;
-        } while (++i < 256);
+        } while (++amount < 256);
         break;
     }
     }
