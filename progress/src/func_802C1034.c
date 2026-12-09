@@ -50,6 +50,7 @@ static inline void mtxmul(V3 *out, f32 (*m)[3], V3 *v) {
 }
 
 void func_802C1034(Arg802C1034 *arg0) {
+    V3 *__base_D_80045680;
     V3 d;
     V3 r;
     V3 off;
@@ -65,7 +66,8 @@ void func_802C1034(Arg802C1034 *arg0) {
     if (D_80030E34 >= 3) return;
     o = arg0->obj;
     if (id == 0x27 && (o->flags & 0x1000)) return;
-    mtxmul(&off, o->mtx, &D_80045680);
+    __base_D_80045680 = &D_80045680;
+    mtxmul(&off, o->mtx, __base_D_80045680);
     cam = &D_80075568;
     d.x = o->pos.x + off.x - cam->pos.x;
     d.y = o->pos.y + off.y - cam->pos.y;
