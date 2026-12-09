@@ -135267,14 +135267,6 @@
   "score_after": 40555
  },
  {
-  "function": "func_8029931C",
-  "text": "Initial compile attempt accidentally submitted an empty source and replaced the working candidate; recovery bases were unavailable. No useful measured mismatch. Candidate revision e3b0c44298fc1c149afb has no function definition. Next step: recover a compiling source from function history or redraft the function, then measure.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795546979.0876265,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802CC720",
   "text": "Repair batch's loop_address_hoist improved 7710\u21924480. The hoisted D_80075568 base pointer needed reinitialization at each independently guarded block; adding it before the &8 block improved to 4280, and before the &1 block improved to 4090. Keep best 4090. Batch alternatives explicit loop backedge, signedness, constant local were worse/equal; split-scalar and temporary-hoist variants failed compile. Remaining: target frame -0x48 vs candidate -0x50; stack/local frame fields and several float global raw addresses are unresolved. Continue hoisting address before guarded block &2, then inspect locals/frame.",
   "by": "codex-gpt-6-luna-low-1",
@@ -135467,15 +135459,6 @@
   "score_before": 56860,
   "score_after": 56860,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fc13602ec72284b3d44728bd3f16a50afbf94b94c73eade499b64c9a8f15fe10"
- },
- {
-  "function": "func_8029931C",
-  "text": "Cannot get closer in this session: the target is 644 insns of FP-heavy code and the held candidate is a 4-instruction stub (score 64080, worse than saved best 32240). A real rebuild of the control flow needs a full read of the assembly, which exceeds this session's remaining budget. Restore saved_best before the next attempt; do not continue from the stub. Next step: rebuild the outer branches on byte 0x73 of arg1/arg0 and the frame (-0xe0, saves s1..s4 and fs regs) from the assembly, then compile once for a baseline.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879934.4594653,
-  "score_before": 32240,
-  "score_after": 32240,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
  },
  {
   "function": "func_8010E590",
@@ -135885,15 +135868,6 @@
   "score_before": 23085,
   "score_after": 23085,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:fc13602ec72284b3d44728bd3f16a50afbf94b94c73eade499b64c9a8f15fe10"
- },
- {
-  "function": "func_8029931C",
-  "text": "Compile batch exhausted the lease and selected revision 5797ef96cf6e196ea000 (15320, from verified 15625). Its trail iterator uses byte stride with member offsets. Separating launchScale and loading homing accel after the first RNG call scored 15415 independently. Incrementing the vertex cursor after each coordinate triplet or each textured vertex scored 16834 and 15905. Remaining frame is 0xD8 vs 0xE0, allocation and vertex scheduling differ, and six compiler-generated conversion constants reference unmapped .rdata. Next step: combine the two improving edits, then inspect whether the alternate float conversion constant relocations can be matched at their target addresses before more register trials.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796263591.989743,
-  "score_before": 15625,
-  "score_after": 15320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
  },
  {
   "function": "func_802CC720",
@@ -137016,15 +136990,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ce9bb585faf590eb417a2210b38ed8d824988e8d9a725662fa919c6fc34c9563"
  },
  {
-  "function": "func_8029931C",
-  "text": "Current best measured 13212 (revision 69185bfe3682cb367b9d, improved by case_temporary_split accel_0/accel_1). Target frame is 0xE0; candidate still differs from prologue through tail. Major structural findings: func_8021E990 should take s32 x,y,z, size1,size2, s32 rgba(at 0x215A50), r,g,b,a and texture; candidate's six f32 args force wrong 0x10($sp) temp. TrailVertex layout is likely x,y,z, flag@6, s@8,t@0xA,rgba@0xC (candidate's s/t at 8/A and rgba at C match target, but v[0] base in final loop needs texture pointer loaded once, v[0].rgba must be precomputed before stores so 0x9300 is not recomputed, and v[0].flag should be one sh zero at 6 not separate fields). Target trail loop uses stride-12 point cursor with index wrap at 15; candidate's trail iterator/vertex cursor and i_b vs i scheduling still differ. The two u32 casts from fractions must use fixed ROM thresholds 0x215A44 (alpha) and 0x215A64 (trail alpha), and trail spreadStep target is spread / (f32)count, not 2*spread/count. Next step: first fix func_8021E990 prototype to s32/texture args and explicit fixed-threshold conversion helpers, then compile before touching register-level loop scheduling.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796676145.7979236,
-  "score_before": 38938,
-  "score_after": 13212,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
- },
- {
   "function": "func_802CC720",
   "text": "Blocked by compiler profile: target has two bare sqrt.s (no c.eq/bc1t/jal sqrtf fallback). __builtin_sqrtf under the ordinary sn-n64-281 profile emits the NaN guard + out-of-line sqrtf call (scored 3010, 190 vs 174 insns). The saved 470 draft uses __builtin_fabsf as a placeholder for sqrtf, which is not correct C. Needs a -ffast-math compiler-map range for this unit (see pending knowledge #30064771677); with that, restore `#define sqrtf(v) __builtin_sqrtf(v)` in the saved draft and work on the remaining register diffs.",
   "by": "@claude-opus-5-5-high-1",
@@ -137217,5 +137182,40 @@
   "created_at": 1796792597.201473,
   "score_before": 2320,
   "score_after": 2320
+ },
+ {
+  "function": "func_8029931C",
+  "text": "Initial compile attempt accidentally submitted an empty source and replaced the working candidate; recovery bases were unavailable. No useful measured mismatch. Candidate revision e3b0c44298fc1c149afb has no function definition. Next step: recover a compiling source from function history or redraft the function, then measure.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795546979.0876265,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8029931C",
+  "text": "Cannot get closer in this session: the target is 644 insns of FP-heavy code and the held candidate is a 4-instruction stub (score 64080, worse than saved best 32240). A real rebuild of the control flow needs a full read of the assembly, which exceeds this session's remaining budget. Restore saved_best before the next attempt; do not continue from the stub. Next step: rebuild the outer branches on byte 0x73 of arg1/arg0 and the frame (-0xe0, saves s1..s4 and fs regs) from the assembly, then compile once for a baseline.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879934.4594653,
+  "score_before": 32240,
+  "score_after": 32240,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
+ },
+ {
+  "function": "func_8029931C",
+  "text": "Compile batch exhausted the lease and selected revision 5797ef96cf6e196ea000 (15320, from verified 15625). Its trail iterator uses byte stride with member offsets. Separating launchScale and loading homing accel after the first RNG call scored 15415 independently. Incrementing the vertex cursor after each coordinate triplet or each textured vertex scored 16834 and 15905. Remaining frame is 0xD8 vs 0xE0, allocation and vertex scheduling differ, and six compiler-generated conversion constants reference unmapped .rdata. Next step: combine the two improving edits, then inspect whether the alternate float conversion constant relocations can be matched at their target addresses before more register trials.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796263591.989743,
+  "score_before": 15625,
+  "score_after": 15320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
+ },
+ {
+  "function": "func_8029931C",
+  "text": "Current best measured 13212 (revision 69185bfe3682cb367b9d, improved by case_temporary_split accel_0/accel_1). Target frame is 0xE0; candidate still differs from prologue through tail. Major structural findings: func_8021E990 should take s32 x,y,z, size1,size2, s32 rgba(at 0x215A50), r,g,b,a and texture; candidate's six f32 args force wrong 0x10($sp) temp. TrailVertex layout is likely x,y,z, flag@6, s@8,t@0xA,rgba@0xC (candidate's s/t at 8/A and rgba at C match target, but v[0] base in final loop needs texture pointer loaded once, v[0].rgba must be precomputed before stores so 0x9300 is not recomputed, and v[0].flag should be one sh zero at 6 not separate fields). Target trail loop uses stride-12 point cursor with index wrap at 15; candidate's trail iterator/vertex cursor and i_b vs i scheduling still differ. The two u32 casts from fractions must use fixed ROM thresholds 0x215A44 (alpha) and 0x215A64 (trail alpha), and trail spreadStep target is spread / (f32)count, not 2*spread/count. Next step: first fix func_8021E990 prototype to s32/texture args and explicit fixed-threshold conversion helpers, then compile before touching register-level loop scheduling.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796676145.7979236,
+  "score_before": 38938,
+  "score_after": 13212,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
  }
 ]

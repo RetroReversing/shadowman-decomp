@@ -84,8 +84,6 @@ void func_8029931C(Particle *p, Particle *parent)
   ParticleColor *color;
   ParticleTexture *texture;
   TrailVertex *vertices;
-  ParticleTrail *point;
-  ParticleTrail *cursor;
   f32 scale;
   f32 value;
   f32 spread;
@@ -207,7 +205,8 @@ void func_8029931C(Particle *p, Particle *parent)
     colors[i].a = ((u8 *) &alpha)[3];
   }
 
-  D_8002C1B0 = texture = func_80296738(0x17);
+  texture = func_80296738(0x17);
+  D_8002C1B0 = texture;
   if (texture != NULL)
   {
     func_8021E990(position.x, position.y, position.z, scale, scale, 1.0f,
@@ -218,25 +217,23 @@ void func_8029931C(Particle *p, Particle *parent)
     vertices = func_8021E37C((trail->count - 1) * 4);
     if (vertices != NULL)
     {
-      index = trail->index;
-      point = (ParticleTrail *) ((u8 *) trail + index * sizeof(ParticleVec));
       spread = 6.0f;
       spreadStep = spread / trail->count * 2;
       alpha = p->remaining / p->lifetime * 255.0f;
-      upper.x = lower.x = point->points[0].x - p->position.x;
-      upper.y = lower.y = point->points[0].y - p->position.y;
-      upper.z = lower.z = point->points[0].z - p->position.z;
-      lower.x -= spread;
+      index = trail->index;
+      upper.x = lower.x = trail->points[index].x - p->position.x;
+      upper.y = lower.y = trail->points[index].y - p->position.y;
+      upper.z = lower.z = trail->points[index].z - p->position.z;
       upper.x += spread;
       upper.y += spread;
       upper.z += spread;
+      lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
       D_8002C1B0 = func_80296738(0x18);
       if (D_8002C1B0 != NULL)
       {
         vertexCount = 0;
-        cursor = point;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
         {
           vertices[i * 4].x = upper.x;
@@ -245,26 +242,21 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i * 4 + 1].x = lower.x;
           vertices[i * 4 + 1].y = lower.y;
           vertices[i * 4 + 1].z = lower.z;
-          cursor = (ParticleTrail *) ((u8 *) cursor + sizeof(ParticleVec));
           index++;
           if (index == 15)
           {
-            do
-            {
-              cursor = trail;
-              index = 0;
-            } while (0);
+            index = 0;
           }
           spread += spreadStep;
-          lower.x = upper.x = cursor->points[0].x - p->position.x;
-          lower.y = upper.y = cursor->points[0].y - p->position.y;
-          lower.z = upper.z = cursor->points[0].z - p->position.z;
+          lower.x = upper.x = trail->points[index].x - p->position.x;
+          lower.y = upper.y = trail->points[index].y - p->position.y;
+          lower.z = upper.z = trail->points[index].z - p->position.z;
           lower.x -= spread;
           upper.x += spread;
-          upper.y += spread;
-          upper.z += spread;
           lower.y -= spread;
+          upper.y += spread;
           lower.z -= spread;
+          upper.z += spread;
           vertices[i * 4 + 2].x = lower.x;
           vertices[i * 4 + 2].y = lower.y;
           vertices[i * 4 + 2].z = lower.z;
@@ -284,8 +276,8 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].t = 0;
           vertices[i + 1].s = D_8002C1B0->width << 6;
+          vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
           vertices[i + 2].s = D_8002C1B0->width << 6;
