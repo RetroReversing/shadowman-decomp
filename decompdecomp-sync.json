@@ -2033,7 +2033,12 @@
     "src/code_802B9794/func_802BE3D8.c": "2b521a66481ce353c6c7b3bfeb326482b5b9fa0dfe2c8a894ce398fb14383e64",
     "src/code_80103060_01A070/func_801198C4.c": "f78e4997037f1d9ca75ced9dddc2da8f65072e138bbb7adf3e672f404ee0a40a",
     "src/code_802D7DD0/func_802DD200.c": "56d2a1f9786170ad4dced5f4c8ad22dbd0c31eba16163410bd2407d430013590",
-    "src/code_8026C95C_1E66004/func_80276424.c": "ea1c2608624aa55721b4a4f9876da30a5169b701579eb63557bb1ada9151e867"
+    "src/code_8026C95C_1E66004/func_80276424.c": "ea1c2608624aa55721b4a4f9876da30a5169b701579eb63557bb1ada9151e867",
+    "src/code_8021D4C0_1E3BC40/func_8024C060.c": "7efda425739886cbc6611cc846b3f67c372e4743f4caabd655e2d36d2ec38672",
+    "src/code_8026C95C_1E63E60/func_80274280.c": "22a154d49b668295044d8b976db7cc964dfa8ce0d51c06ae0d8e7bab9bb46c19",
+    "src/code_802BF468/func_802CA958.c": "7e16d7b22aa4a379ba0f874311f76f200b920fdf6ecab2739fc6440de407fc1c",
+    "src/code_8021D4C0_1E0D9C8/func_8021DDE8.c": "9af626a78dc17818cca414235765e0a637e860f2f72004f4e573f77422e4891a",
+    "src/code_8021D4C0_1E15E84/func_802262A4.c": "8aab98bcd4395e53262ce3103cbd63e61be5dc445471cc500e5e88788fbd2829"
   },
   "accepted": [
     "__allocParam",
@@ -2377,6 +2382,7 @@
     "func_8021DCC4",
     "func_8021DD0C",
     "func_8021DD60",
+    "func_8021DDE8",
     "func_8021E1B8",
     "func_8021E280",
     "func_8021E2EC",
@@ -2436,6 +2442,7 @@
     "func_80225AF0",
     "func_80225CD0",
     "func_80225D28",
+    "func_802262A4",
     "func_80226B74",
     "func_80226BCC",
     "func_80226DF0",
@@ -2855,6 +2862,7 @@
     "func_8024BC48",
     "func_8024BD98",
     "func_8024C030",
+    "func_8024C060",
     "func_8024C784",
     "func_8024E094",
     "func_8024E1B0",
@@ -3239,6 +3247,7 @@
     "func_80273FF8",
     "func_80274000",
     "func_80274204",
+    "func_80274280",
     "func_80274468",
     "func_802744E8",
     "func_80274574",
@@ -3798,6 +3807,7 @@
     "func_802CA1E4",
     "func_802CA45C",
     "func_802CA6E0",
+    "func_802CA958",
     "func_802CAC7C",
     "func_802CAFA0",
     "func_802CB040",
@@ -4132,6 +4142,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_8027C270",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_8027E380",
       "reason": "No corresponding repository function boundary."
     },
@@ -4240,6 +4254,14 @@
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
     {
+      "function": "func_80222088",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_802296C4",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "func_8022F17C",
       "reason": "Function is not yet byte-identical."
     },
@@ -4340,6 +4362,10 @@
       "reason": "Function is not yet byte-identical."
     },
     {
+      "function": "func_80293208",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "func_802B3758",
       "reason": "Function is not yet byte-identical."
     },
@@ -4416,14 +4442,6 @@
       "reason": "func.sn.i:157: conflicting types for `func_8011B7E0'\nfunc.sn.i:40: previous declaration of `func_8011B7E0'\nSN64 compilation failed: Command '/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo' returned non-zero exit status exit status: 33.\n"
     },
     {
-      "function": "func_80222088",
-      "reason": "func_80222088: not identical yet\n  - the ROM has no bytes at jtbl_200150 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00200150 (28 bytes); add a reviewed data mapping"
-    },
-    {
-      "function": "func_802296C4",
-      "reason": "func_802296C4: not identical yet\n  - the ROM has no bytes at jtbl_201DB0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DB0 (36 bytes); add a reviewed data mapping"
-    },
-    {
       "function": "func_80229840",
       "reason": "func_80229840: not identical yet\n  - the ROM has no bytes at jtbl_201DE0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DE0 (36 bytes); add a reviewed data mapping"
     },
@@ -4476,6 +4494,10 @@
       "reason": "func_80253F08: not identical yet\n  - the ROM has no bytes at jtbl_2033D8 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002033D8 (28 bytes); add a reviewed data mapping"
     },
     {
+      "function": "func_8025676C",
+      "reason": "func_8025676C: not identical yet\n  - the ROM has no bytes at jtbl_2036B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - the ROM has no bytes at jtbl_2036D8 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002036B0 (28 bytes); add a reviewed data mapping\n  - unverified constant at 0x002036D8 (60 bytes); add a reviewed data mapping\n  - unverified constant at 0x00203744 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x00203748 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020374C (4 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_802594A4",
       "reason": "func_802594A4: not identical yet\n  - the ROM has no bytes at jtbl_2038B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002038B0 (24 bytes); add a reviewed data mapping"
     },
@@ -4497,11 +4519,11 @@
     },
     {
       "function": "func_8027E300",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-dok9ixh0/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-dok9ixh0/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_8027EC00",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-dok9ixh0/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-dok9ixh0/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_80290BE0",
@@ -4529,7 +4551,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 2147,
+  "matched_app": 2155,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

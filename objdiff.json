@@ -5116,9 +5116,10 @@
       "name": "code_8021D4C0_1E0D9C8/func_8021DDE8",
       "target_path": "build/asm/nonmatchings/code_8021D4C0_1E0D9C8/func_8021DDE8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8021D4C0_1E0D9C8/func_8021DDE8.c"
+      },
+      "base_path": "build/src/code_8021D4C0_1E0D9C8/func_8021DDE8.o"
     },
     {
       "name": "code_8021D4C0_1E0DBCC/func_8021DFEC",
@@ -5919,9 +5920,10 @@
       "name": "code_8021D4C0_1E15E84/func_802262A4",
       "target_path": "build/asm/nonmatchings/code_8021D4C0_1E15E84/func_802262A4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8021D4C0_1E15E84/func_802262A4.c"
+      },
+      "base_path": "build/src/code_8021D4C0_1E15E84/func_802262A4.o"
     },
     {
       "name": "code_8021D4C0_1E16754/func_80226B74",
@@ -10690,9 +10692,10 @@
       "name": "code_8021D4C0_1E3BC40/func_8024C060",
       "target_path": "build/asm/nonmatchings/code_8021D4C0_1E3BC40/func_8024C060.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8021D4C0_1E3BC40/func_8024C060.c"
+      },
+      "base_path": "build/src/code_8021D4C0_1E3BC40/func_8024C060.o"
     },
     {
       "name": "code_8021D4C0_1E3C020/func_8024C440",
@@ -14962,9 +14965,10 @@
       "name": "code_8026C95C_1E63E60/func_80274280",
       "target_path": "build/asm/nonmatchings/code_8026C95C_1E63E60/func_80274280.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8026C95C_1E63E60/func_80274280.c"
+      },
+      "base_path": "build/src/code_8026C95C_1E63E60/func_80274280.o"
     },
     {
       "name": "code_8026C95C_1E64048/func_80274468",
@@ -21881,9 +21885,10 @@
       "name": "code_802BF468/func_802CA958",
       "target_path": "build/asm/nonmatchings/code_802BF468/func_802CA958.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_802BF468/func_802CA958.c"
+      },
+      "base_path": "build/src/code_802BF468/func_802CA958.o"
     },
     {
       "name": "code_802BF468/func_802CAC7C",
