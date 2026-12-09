@@ -10,14 +10,14 @@ void func_802D282C(void)
     f32 diff;
     f32 dist;
 
-    if (D_8007BF58.unk20C < 0.0f) {
+    do { if (D_8007BF58.unk20C < 0.0f) {
         D_8007BF58.unk20C += K(0x218CAC);
     }
     if (D_8007BF58.unk210 < 0.0f) {
         D_8007BF58.unk210 += K(0x218CB0);
     }
     diff = D_8007BF58.unk20C - D_8007BF58.unk200;
-    dist = fabsf(diff);
+    dist = fabsf(diff); } while (0);
     if (diff >= 0.0f) {
         if (dist > K(0x218CB4)) {
             D_8007BF58.unk200 -= (K(0x218CB8) - dist) / D_80030C68.unk4;
