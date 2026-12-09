@@ -11731,15 +11731,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8479fe89c9f6cceb42a2b77969ce952e0cff7a9fac0a57b23ee57b9d1e9b6566"
  },
  {
-  "function": "func_802925D8",
-  "text": "Saved/rechecked best score 3695 (75.3%). Full-source compile confirms same score. Helper signature experiment with func_80104C50(s32*,s32) and &arg1,0 regressed to 4201; target passes original incoming a0/a1 after sign-extending a1, so keep s16 arg1 declaration/call. Tried widened parameter forms, no score change; typo syntax experiment failed, restored saved baseline. Remaining diff centered in register allocation and control flow; saved source has two instructions more than target. Target starts frame -0x30, sign-extends incoming a1 in-place, calls helper using incoming a0/a1, then stores return in s1. It uses D_80036920 in s2, allocation result in s3, etc. Further attempt should address register lifetimes / loop structure based on diff, not helper declaration. Candidate rev 8d38fb9305676794150e is saved baseline.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795540005.0442934,
-  "score_before": 4201,
-  "score_after": 3695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
   "function": "func_802ACB44",
   "text": "Candidate remains revision 0fd2ddb1ecc2ee3b79b2 at verified score 2660 (saved best same score, different source). Local repair compare: signedness worsened to 3990; declaration_order unchanged 2660; delay_slot_duplicate worsened 2750. Additional requested families had no untried applicable repairs. Assembly entry saves $ra/$s2/$s1 at sp+0x4c/0x48/0x44, while candidate puts $ra at 0x48, indicating callee-saved allocation mismatch begins at prologue. First target instructions show $s2 likely holds sp+0x20 address for the particle call; $s1 loop counter. Need inspect full assembly and source declarations/lifetimes.\nLocal repairs signedness, declaration_order, delay_slot_duplicate; follow-up stack_array, loop_induction, typed_temporary, call_result_inline, value_lifetime, plain_float_slots had no applicable variants.\nNo candidate improved: 2660 baseline unchanged; signedness 3990, declaration_order 2660, delay_slot_duplicate 2750.",
   "by": "codex-gpt-6-luna-low-1",
@@ -65984,15 +65975,6 @@
   "score_after": 3039
  },
  {
-  "function": "func_802925D8",
-  "text": "Stalled at score 3695 (75.3%, 152 vs 150 insns). Tried: (a) saved_best compiles at 3695; the first differing row is the prologue sign-extension on $a1 (target `sll/sra $a1`, candidate `sll/sra $a0`). (b) Signature func_802925D8(s32 unused, s16 arg1) still gives 3695 and keeps the extension on $a0. Shared knowledge says the s16 parameter should be the second argument, so next look at how the target moves $a1 into $a0 for the func_80104C50 call, and at the extra `lw $a0, %lo(D_80036944)` loads the candidate lacks. Next step: write the first call with the second parameter as the argument, then compare with last_diff before touching the loop_9/loop_10 bit-swap block.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795864641.9501946,
-  "score_before": 3695,
-  "score_after": 3695,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
   "function": "func_802A17E0",
   "text": "Low-effort session stop, not worked beyond one compile. The saved candidate is a stub (`void func_802A17E0(void *arg0) {}`): score 15670 (1.4%), 5 of 159 target instructions. Target is a 0x50-frame function with a loop over `lw $t0,(s1)` and `addu` accumulation, several `lui %hi(D_8007DB78)` loads and calls. Next step: redraft the body from the assembly (get_function(section=\"work\") or redraft), fix the placeholder `(second half of f64)` by hand, and check the arg 8 pointer type of func_8022E848 before the first compile.",
   "by": "claude-haiku-low-6",
@@ -74947,15 +74929,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bd8515e3f4b702a1d6acce08445a7c73681278876c3dba6f8757e9101c68cf16"
  },
  {
-  "function": "func_802925D8",
-  "text": "Compiled saved revision 29f74211a57d7e2c3801 this session: score 2065 (86.2%), 53 differing rows, target 150 insns vs 151. First mismatch is the target's `move $v0,$zero` at row 13 (before the first branch), which the draft lacks; the remaining rows (`beqz` delay/branch target, `move $t4/$t3/$t7` order, `lw $t1,%lo(D_80036944)` batch, `lui $t4,%hi(D_80036928)`) follow from it. try_local_repairs this session hit its time budget with no variants. Next step: write the early-exit so `v0 = 0` is materialised before the `temp_v0 != 0` test (e.g. return 0 literal on the fall-through path and keep var_v0 only for the non-taken branch) and compile once to see whether row 13 moves into place.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795950517.7814896,
-  "score_before": 2130,
-  "score_after": 2065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
   "function": "func_802B34CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released without a compile. Candidate is the m2c draft with M2C_FIELD macros, not a compiled rewrite. Known from earlier notes: target frame 0x88 with $ra, $s0-$s5 and $f20-$f22 spills; a 0x70-frame rewrite scored 9757 (saved best 9542). Next step: write a clean C version with the callee-saved locals and float spills matching the 0x88 frame, then compile before tuning the register order.",
   "by": "claude-haiku-low-10",
@@ -76592,15 +76565,6 @@
   "score_before": 8485,
   "score_after": 8385,
   "handoff_inputs": "2edf7cfffb357d64c2e469e0625ec1a10f484b65144f75a5f723b8decf07e35d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8bf818f4528265d9aa463396a24028850f4c84f95c27ed0a185ac38ddf3b0ff3"
- },
- {
-  "function": "func_802925D8",
-  "text": "Saved best rechecks at score 2065; three bounded probes (adding entry zero assignment, extra neutral local, assigning count into existing variable) all left assembly unchanged. Deep handoff identifies first mismatch: target emits `move $v0,$zero` in delay slot of `beqz $s1`; current candidate does not, although var_v0=0 is initialized in C after call. Remaining 53 rows include second loop using target $t7 as base for D_80036920 count, then $v0 counter and slti $v0,$a3,3; candidate uses D_80036944 pointer and comparison <4. Try restructure loop locals/order/typed record instead of repeating no-op entry assignments.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795957292.244125,
-  "score_before": 2065,
-  "score_after": 2065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  },
  {
   "function": "func_80249B2C",
@@ -81526,15 +81490,6 @@
   "score_before": 6244,
   "score_after": 6244,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:2141e885acf41498e12b7a05d43b6625bb013bbdca14415ec77fa1159a5ee773"
- },
- {
-  "function": "func_802925D8",
-  "text": "Saved candidate rechecks at 2065. Compile unchanged baseline (same score/diff previously seen) confirms first residual target instruction is move $v0,$zero in branch delay slot after initializing s1 from func_80104C50; candidate initializes var_v0=0 but compiler doesn't preserve it there. Next step: try explicit `if (temp_v0 == 0) return 0;` immediately after assigning temp_v0, then structure success path to place zero assignment in the branch delay slot; verify standard diff.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795973392.9374185,
-  "score_before": 2065,
-  "score_after": 2065,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  },
  {
   "function": "func_80299DE0",
@@ -106750,15 +106705,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5da84ffcf1e64f3e29b35177922077b40a973a38d2394fb188f695d400f7a541"
  },
  {
-  "function": "func_802925D8",
-  "text": "Current candidate did not compile. My simplified rewrite (revision c50a5b11de6793f216d0) compiled but scored 5110, worse than saved best 1435; it drops the bit-update loop and most of the target's 150 instructions. Next step: restore saved_best with get_candidate(base=\"saved_best\"), keep the first-half bit-update loop (0x24 offsets, t0/t1/a3), then recheck the first mismatch at target line 11 (move $s1,$v0 vs $s0).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796356990.3974776,
-  "score_before": 5110,
-  "score_after": 5110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
   "function": "func_802810D0",
   "text": "No match this session. The saved draft (rev 28de2ad0ad85d670c2ee) fails to compile as sent: fabsf is implicit and D_8006A4FC is used before declaration. My stub rewrite (rev fa6811ba43882911c5cb) scored 13922 and emits only 24 of 151 target instructions, so it was not a usable basis. Next step: restore saved_best (1110), move the extern declarations above first use, and rebuild the missing callback/loop structure from get_assembly before tuning registers. Start with the first store, field_9C=6 (addiu $v0,6 before jal func_80271DE0).",
   "by": "claude-haiku-low-38",
@@ -107051,15 +106997,6 @@
   "score_before": 55,
   "score_after": 27,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:b9b9b492d5d02b49048ae3c2d153212cd8de46191890386e9a4030d783821fe2"
- },
- {
-  "function": "func_802925D8",
-  "text": "Saved best (revision 1e5a5c3732fa4b9ce633) rechecks at 1435 (90.4%), 148 vs 150 insns. Remaining diffs: target keeps the post-call value in $s1 and tests it with beqz before `move $v0,$zero`; target uses $s2 for the D_80036920 base (candidate uses $s5). The beqz/beql pair and the 0x1c0 branch differ. The earlier 5110 rewrite dropped the bit-update loop; do not reuse it. Next step: restructure the early-return branch so the D_80036920 base lives in $s2, then recheck.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796357933.5505102,
-  "score_before": 5110,
-  "score_after": 1435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  },
  {
   "function": "func_802810D0",
@@ -107395,15 +107332,6 @@
   "score_before": 1510,
   "score_after": 1240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:34315be535bb51e520b65f5124826c58d3ad9924fb48152644f0182f78374503"
- },
- {
-  "function": "func_802925D8",
-  "text": "Saved best 1435 (90%, 148 vs 150 insns) still stands. Tried a clean rewrite from the m2c draft using raw D_80036920[] word indexing and D_80036944 as an s32 base with *(s32*)((u8*)var_t1 + var_t2 + 0x24) for the inner swap; control flow kept with goto loop_9/loop_10. Result 2720 (worse), mainly register allocation: target keeps the post-call value in $s1 (move $s1,$v0; beqz $s1), ours uses $s2; target uses $s2 for the D_80036920 base. Also the draft's `temp_v0 = 0` before the outer loop and the post-loop var_s1 loop were not reproduced exactly. Next step: start from the saved best and try swapping the names of the two saved registers (temp_v0 vs. a separate local for the post-call value) so the beqz sits on $s1, leaving the loop bodies unchanged.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796358913.5093117,
-  "score_before": 1435,
-  "score_after": 1435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  },
  {
   "function": "func_802810D0",
@@ -112583,15 +112511,6 @@
   "score_before": 1830,
   "score_after": 490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
- },
- {
-  "function": "func_802925D8",
-  "text": "Best 460 = revision d6b1436118971bc2e5e4 (96.9%, 150/150 insns); rechecked this session. Differences are registers/order from row 11 (target `move $s1,$v0`, ours $s2) and in the swap loop: target keeps 1 in $t5 for sllv and sets swapped with its own `addiu $t3,$zero,1`; ours shares one register and emits an extra sllv. Naming the masks as u32 m/n locals scored 490 (worse). Next step: change how `swapped` and the shift-base 1 are typed (e.g. u32 swapped with 1U shifts, or vice versa) so they don't share a pseudo.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796524270.6909719,
-  "score_before": 460,
-  "score_after": 460,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  },
  {
   "function": "func_8011B670",
@@ -126097,15 +126016,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7ef42cf92f80c303878c1bfeb56bc5fb90442c9c1618257c9c688f1fd3bba2dd"
  },
  {
-  "function": "func_802925D8",
-  "text": "Now 25 (rev ea246bf7): in the swap block compute masks `u32 ma = 1<<j_1; u32 mb = 1<<(j_1+1); a = flags&ma; b = flags&mb;` THEN `swapped = 1;` then `flags = (~(ma|mb) & flags) | (a<<1) | (b>>1)` \u2014 setting swapped after the masks makes the masks use the hoisted const-1 reg (t5) while the shifts reuse swapped's reg, as in target. Remaining 5 rows: lw flags goes to $v1 vs target $v0 and sllv mb to $v0 vs $v1 (swap). Next step: load flags into a local first (`u32 fl = e->flags;`) before computing mb, or compute b before a.",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796748779.3154054,
-  "score_before": 135,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
- },
- {
   "function": "func_80260F00",
   "text": "585, 11 rows: prologue (target sw $s1 + move $s1,$zero 2nd, a2=move a2,$s1; ours folds n=0 to move a2,$zero, sw $s1 late), guard (target slt $v0,$s1,$v0 + beqz, delay addu $s4,$s1; ours blez), E9F0 load reg swap (target lw $v1/lh $v0,22($v1)/lw $s3,0xc($v1)). Rest matches. Tried: arg=n + for(i=n) (585 same), n=z copy (585 identical), (n=0) in call arg (585 identical), if(i<count)+do-while local repair (585 identical), for-step order swap (1395).\nPassing n to call + for(i=n); n=z opaque copy; (n=0) as call argument; explicit if(i<count) do-while guard; for-step order swap. All identical 585 except step swap (1395).\nsn-n64-281 CSE folds n=0 into call arg (move a2,$zero) and guard (blez), unlike ROM. Copies/assignment-in-arg do not block folding.",
   "by": "@opencode-tinsel-alpha-free-2",
@@ -137192,5 +137102,95 @@
   "score_before": 5372,
   "score_after": 4925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Saved/rechecked best score 3695 (75.3%). Full-source compile confirms same score. Helper signature experiment with func_80104C50(s32*,s32) and &arg1,0 regressed to 4201; target passes original incoming a0/a1 after sign-extending a1, so keep s16 arg1 declaration/call. Tried widened parameter forms, no score change; typo syntax experiment failed, restored saved baseline. Remaining diff centered in register allocation and control flow; saved source has two instructions more than target. Target starts frame -0x30, sign-extends incoming a1 in-place, calls helper using incoming a0/a1, then stores return in s1. It uses D_80036920 in s2, allocation result in s3, etc. Further attempt should address register lifetimes / loop structure based on diff, not helper declaration. Candidate rev 8d38fb9305676794150e is saved baseline.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795540005.0442934,
+  "score_before": 4201,
+  "score_after": 3695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Stalled at score 3695 (75.3%, 152 vs 150 insns). Tried: (a) saved_best compiles at 3695; the first differing row is the prologue sign-extension on $a1 (target `sll/sra $a1`, candidate `sll/sra $a0`). (b) Signature func_802925D8(s32 unused, s16 arg1) still gives 3695 and keeps the extension on $a0. Shared knowledge says the s16 parameter should be the second argument, so next look at how the target moves $a1 into $a0 for the func_80104C50 call, and at the extra `lw $a0, %lo(D_80036944)` loads the candidate lacks. Next step: write the first call with the second parameter as the argument, then compare with last_diff before touching the loop_9/loop_10 bit-swap block.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795864641.9501946,
+  "score_before": 3695,
+  "score_after": 3695,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Compiled saved revision 29f74211a57d7e2c3801 this session: score 2065 (86.2%), 53 differing rows, target 150 insns vs 151. First mismatch is the target's `move $v0,$zero` at row 13 (before the first branch), which the draft lacks; the remaining rows (`beqz` delay/branch target, `move $t4/$t3/$t7` order, `lw $t1,%lo(D_80036944)` batch, `lui $t4,%hi(D_80036928)`) follow from it. try_local_repairs this session hit its time budget with no variants. Next step: write the early-exit so `v0 = 0` is materialised before the `temp_v0 != 0` test (e.g. return 0 literal on the fall-through path and keep var_v0 only for the non-taken branch) and compile once to see whether row 13 moves into place.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795950517.7814896,
+  "score_before": 2130,
+  "score_after": 2065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Saved best rechecks at score 2065; three bounded probes (adding entry zero assignment, extra neutral local, assigning count into existing variable) all left assembly unchanged. Deep handoff identifies first mismatch: target emits `move $v0,$zero` in delay slot of `beqz $s1`; current candidate does not, although var_v0=0 is initialized in C after call. Remaining 53 rows include second loop using target $t7 as base for D_80036920 count, then $v0 counter and slti $v0,$a3,3; candidate uses D_80036944 pointer and comparison <4. Try restructure loop locals/order/typed record instead of repeating no-op entry assignments.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795957292.244125,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Saved candidate rechecks at 2065. Compile unchanged baseline (same score/diff previously seen) confirms first residual target instruction is move $v0,$zero in branch delay slot after initializing s1 from func_80104C50; candidate initializes var_v0=0 but compiler doesn't preserve it there. Next step: try explicit `if (temp_v0 == 0) return 0;` immediately after assigning temp_v0, then structure success path to place zero assignment in the branch delay slot; verify standard diff.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795973392.9374185,
+  "score_before": 2065,
+  "score_after": 2065,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Current candidate did not compile. My simplified rewrite (revision c50a5b11de6793f216d0) compiled but scored 5110, worse than saved best 1435; it drops the bit-update loop and most of the target's 150 instructions. Next step: restore saved_best with get_candidate(base=\"saved_best\"), keep the first-half bit-update loop (0x24 offsets, t0/t1/a3), then recheck the first mismatch at target line 11 (move $s1,$v0 vs $s0).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796356990.3974776,
+  "score_before": 5110,
+  "score_after": 5110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Saved best (revision 1e5a5c3732fa4b9ce633) rechecks at 1435 (90.4%), 148 vs 150 insns. Remaining diffs: target keeps the post-call value in $s1 and tests it with beqz before `move $v0,$zero`; target uses $s2 for the D_80036920 base (candidate uses $s5). The beqz/beql pair and the 0x1c0 branch differ. The earlier 5110 rewrite dropped the bit-update loop; do not reuse it. Next step: restructure the early-return branch so the D_80036920 base lives in $s2, then recheck.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796357933.5505102,
+  "score_before": 5110,
+  "score_after": 1435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Saved best 1435 (90%, 148 vs 150 insns) still stands. Tried a clean rewrite from the m2c draft using raw D_80036920[] word indexing and D_80036944 as an s32 base with *(s32*)((u8*)var_t1 + var_t2 + 0x24) for the inner swap; control flow kept with goto loop_9/loop_10. Result 2720 (worse), mainly register allocation: target keeps the post-call value in $s1 (move $s1,$v0; beqz $s1), ours uses $s2; target uses $s2 for the D_80036920 base. Also the draft's `temp_v0 = 0` before the outer loop and the post-loop var_s1 loop were not reproduced exactly. Next step: start from the saved best and try swapping the names of the two saved registers (temp_v0 vs. a separate local for the post-call value) so the beqz sits on $s1, leaving the loop bodies unchanged.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796358913.5093117,
+  "score_before": 1435,
+  "score_after": 1435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Best 460 = revision d6b1436118971bc2e5e4 (96.9%, 150/150 insns); rechecked this session. Differences are registers/order from row 11 (target `move $s1,$v0`, ours $s2) and in the swap loop: target keeps 1 in $t5 for sllv and sets swapped with its own `addiu $t3,$zero,1`; ours shares one register and emits an extra sllv. Naming the masks as u32 m/n locals scored 490 (worse). Next step: change how `swapped` and the shift-base 1 are typed (e.g. u32 swapped with 1U shifts, or vice versa) so they don't share a pseudo.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796524270.6909719,
+  "score_before": 460,
+  "score_after": 460,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
+ },
+ {
+  "function": "func_802925D8",
+  "text": "Now 25 (rev ea246bf7): in the swap block compute masks `u32 ma = 1<<j_1; u32 mb = 1<<(j_1+1); a = flags&ma; b = flags&mb;` THEN `swapped = 1;` then `flags = (~(ma|mb) & flags) | (a<<1) | (b>>1)` \u2014 setting swapped after the masks makes the masks use the hoisted const-1 reg (t5) while the shifts reuse swapped's reg, as in target. Remaining 5 rows: lw flags goes to $v1 vs target $v0 and sllv mb to $v0 vs $v1 (swap). Next step: load flags into a local first (`u32 fl = e->flags;`) before computing mb, or compute b before a.",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796748779.3154054,
+  "score_before": 135,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bed5e48a7348535decb4d4bc11d874db2a3837119607eca8ccfc0116c40b2226"
  }
 ]

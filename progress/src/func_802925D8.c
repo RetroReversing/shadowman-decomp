@@ -79,7 +79,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
                       u32 a = e->flags & ma;
                       u32 b = e->flags & mb;
                       swapped = 1;
-                      e->flags = (((~(ma | mb)) & e->flags) | (a << 1)) | (b >> 1);
+                      e->flags = ((e->flags & (~(ma | mb))) | (a << 1)) | (b >> 1);
                     }
                   }
                 }
