@@ -63,8 +63,8 @@ void func_8024ACE0(Arg *a0)
   switch (s->state)
   {
     case 3:
-      pos = &obj->pos;
-    {
+        pos = &obj->pos;
+        {
       f32 d = func_802369D8(D_8007558C, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < d)
@@ -84,13 +84,13 @@ void func_8024ACE0(Arg *a0)
         }
       }
     }
-      break;
+        break;
 
     case 2:
-      old = s->t;
-      D_8002DC40 = 1;
-      s->t -= D_80074BC0 * (*((f32 *) 0x202E34));
-      if (s->t <= 0.0f)
+        old = s->t;
+        D_8002DC40 = 1;
+        s->t -= D_80074BC0 * (*((f32 *) 0x202E34));
+        if (s->t <= 0.0f)
     {
       s->t = 0.0f;
       s->state = 0;
@@ -106,16 +106,23 @@ void func_8024ACE0(Arg *a0)
       }
       break;
     }
-      if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < old)) && (s->t <= (*((f32 *) 0x202E38))))
+        if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < old)) && (s->t <= (*((f32 *) 0x202E38))))
     {
       func_80109318(0x182, &obj->pos, 0);
     }
-      goto update;
+        v.x = s->t * info->off.x;
+        v.y = s->t * info->off.y;
+        v.z = s->t * info->off.z;
+        rotate(&out, &v, obj->m);
+        obj->pos.x = s->pos.x + out.x;
+        obj->pos.y = s->pos.y + out.y;
+        obj->pos.z = s->pos.z + out.z;
+        break;
 
     case 1:
-      s->t += D_80074BC0 * (*((f32 *) 0x202E3C));
-      D_8002DC40 = 1;
-      if ((*((f32 *) 0x202E40)) <= s->t)
+        s->t += D_80074BC0 * (*((f32 *) 0x202E3C));
+        D_8002DC40 = 1;
+        if ((*((f32 *) 0x202E40)) <= s->t)
     {
       s->t = *((f32 *) 0x202E40);
       s->state = 3;
@@ -129,14 +136,15 @@ void func_8024ACE0(Arg *a0)
         s->snd = 0;
       }
     }
-      update:
-    v.x = s->t * info->off.x;
+        v.x = s->t * info->off.x;
+        v.y = s->t * info->off.y;
+        v.z = s->t * info->off.z;
+        rotate(&out, &v, obj->m);
+        obj->pos.x = s->pos.x + out.x;
+        obj->pos.y = s->pos.y + out.y;
+        obj->pos.z = s->pos.z + out.z;
+        break;
 
- do { v.y = s->t * info->off.y; v.z = s->t * info->off.z; rotate(&out, &v, obj->m); obj->pos.x = s->pos.x + out.x; } while (0);
-      obj->pos.y = s->pos.y + out.y;
-      obj->pos.z = s->pos.z + out.z;
-      break;
-
-  }
+}
 
 }
