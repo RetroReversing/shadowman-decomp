@@ -125803,15 +125803,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:72d09b6a9fdb532e20a5653b21b3edb0ae23af4b59265da4bf622a71fa47dbcb"
  },
  {
-  "function": "func_80245E4C",
-  "text": "Saved best improved from 7493 to 7125. Explicit backedge on second loop scored 7313; reducing first local byte stride 0x50 to 20 scored 7125. Reducing local frame array 128 to 72 matched the target 0x80 frame but subsequent best was 7275. Other local repair variants did not improve. Address mismatch persists at target 0x8002D4CC vs candidate 0x8006A9D8 near row 174; attempted symbol declaration substitution caused undeclared symbol compile error, restored last compiling candidate. Main remaining issue prologue uses s7/frame offsets rather than target s6 and 0x78 layout. Next step: inspect assembly and correct D_8002D4CC / D_8006A9D8 data references and arg/local layouts, preserving both improved loop forms.\nexplicit backedge and frame size correction; pointer stride 0x50 to 20 was judged equal at saved best score 7125\nBest score 7125, diff still stack layout and symbol address mismatch; no further change compiled.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795541136.0800982,
-  "score_before": 7783,
-  "score_after": 7125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
- },
- {
   "function": "func_80277BF0",
   "text": "Releasing now, not at the compile limit: this session cannot get closer. The target is a 200-instruction body and the draft has no matching control flow. Best so far is 14671. Next step: restore saved_best, then rebuild the 0x50 frame and the func_8026E2F4(0x8A) gate from get_assembly, then the D_8002D4B4 switch (0, 1, other), before touching the struct copies from 0x2142E8/0x2142F4.",
   "by": "claude-haiku-low-3",
@@ -126196,15 +126187,6 @@
   "score_after": 15356
  },
  {
-  "function": "func_80245E4C",
-  "text": "Stopped at low effort. Both my compiles were stubs and scored worse than the saved best. The first compile failed on undeclared D_8002D484 and D_8006A9D8, and the second compiled to 17764 against a saved best of 2465 (28 of 199 target insns). The loop body (0x50-byte records from D_8006A9D8, calls to func_80246168/func_80245898/func_802457D0/func_80245DE0, switch on field 0x00) is not written yet. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the 0x80 frame and the s0-s6 save sequence, and keep the loop body in clean C with the externs D_8002D484, D_8006A9D8, D_8002D4CC, D_80074BB0 declared.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795957171.441671,
-  "score_before": 4607,
-  "score_after": 4607,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
- },
- {
   "function": "func_8025CF80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 9155 (rev d208a0441978896288fe), not compiled this session. The draft is m2c output with M2C macros and a for(;;) inside a block. The main gap is structural in the sp10/sp20 float loop (count from D_80052770+4). Next step: rewrite that loop as a plain for with explicit f32 temporaries, drop the goto/for(;;) form, then compile_and_diff. Matched neighbours func_8025349C and func_802534B0 are safe to keep. Prototype caveat: matched func_8023934C is void(void**) but the draft calls it with s32.",
   "by": "claude-haiku-low-2",
@@ -126471,15 +126453,6 @@
   "score_before": 6025,
   "score_after": 6025,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
- },
- {
-  "function": "func_80245E4C",
-  "text": "Not matched. Saved best 6393 (get_candidate base=saved_best). The m2c draft has undeclared D_8002D4CC/D_80074BB0 and a broken loop; my stub (one loop over 0x50-byte records from D_8006A9D8, 4-slot local) scored 14842 because it emits only 61 of 199 target insns. Target frame is 0x80 (sp+0x78 saves s6, ra at 0x7c, s5 at 0x74), while the draft uses 0x38. Next step: restore saved_best, keep the draft's record-field writes (offsets 0x00-0x34 from sp40/sp44..sp5C stack args), and rebuild the missing loop-body call sequence and the D_8002D500/D_8002D4FC compare blocks before touching the frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425220.0679643,
-  "score_before": 14842,
-  "score_after": 14842,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
  },
  {
   "function": "func_80277BF0",
@@ -126785,15 +126758,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
  },
  {
-  "function": "func_80245E4C",
-  "text": "The saved best stays at 6393. Three local repairs gave no gain: nested if, switch case order and variable reuse. The frame is 0x88 against the target's 0x80. Next step: replace the sp[80] byte array and the sp-offset macros with a real struct for the scratch area, and use a record struct for the 0x50-byte entries from D_8006A9D8. Shrink the frame by 8 bytes.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796527857.8495746,
-  "score_before": 6393,
-  "score_after": 6393,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
- },
- {
   "function": "func_80263DFC",
   "text": "Compiled only a stub (20660); the saved best is 3945 from the m2c draft. The draft uses literal ROM float addresses (0x20DDCC..0x20DDE0) and 0x80060000 and doesn't compile. Next step: restore saved_best, replace the literals with extern f32 constants, and replace sp[48] with a local struct.",
   "by": "claude-sonnet-5-5-low-1",
@@ -126988,15 +126952,6 @@
   "score_before": 13858,
   "score_after": 2395,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:90306980ae217526d1c03ad0f4249937c19a6c4986bf0a1b04ef7266ccecce88"
- },
- {
-  "function": "func_80245E4C",
-  "text": "Best C (rev c2505c8a1b43fda2f244, score 1505, 199/199 insns) is saved_best with Scratch/Record structs. Two reordered blocks from target remain (plus one regalloc operand mismatch): (1) Loop init: target computes D_8002D4CC base into s5 and sets s4=0x1E BEFORE computing rec/rec_c from D_8006A9D8; ours emits rec address math before D_8002D4CC/s4 setup because rec init precedes the if body. Reordering declarations or computing rec/rec_c inside loop didn't change. (2) Loop tail: target increments i (s1) BEFORE loading D_8002D484 for the loop test; ours loads D_8002D484 then increments. try_local_repairs explicit_loop_backedge not among generated variants (6 cap), may be worth forcing if available. (3) sp.f40==0x10 block: target uses beql + reload s0->0xC and keeps reloaded value in v0 (`lw a0` style); ours uses plain beqz v1/nop and no reload. Straight temp declaration moved load before branch; exact GCC shape not found. (4) Second loop: target order is D_8002D4CC base, s3=0x7F, s2=D_8002D484 base, D_8006A9D8 base; ours does D_8006A9D8 base first then D_8002D4CC base. permute of lines 156-161 timed out but should be retried focused on this pre-loop block. Register names in target s0=rec, s1=i, s2=rec_c, s5=D_8002D4CC, s4=0x1E match the C types; remaining diffs are pure instruction scheduling.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796638213.9818199,
-  "score_before": 1505,
-  "score_after": 1505,
-  "handoff_inputs": "4ffd92866a5d93446b39af1cf816dc0372085a2d5df8abcdf8243373d3be2d4d:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
  },
  {
   "function": "func_8025CF80",
@@ -137217,5 +137172,50 @@
   "score_before": 38938,
   "score_after": 13212,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
+ },
+ {
+  "function": "func_80245E4C",
+  "text": "Saved best improved from 7493 to 7125. Explicit backedge on second loop scored 7313; reducing first local byte stride 0x50 to 20 scored 7125. Reducing local frame array 128 to 72 matched the target 0x80 frame but subsequent best was 7275. Other local repair variants did not improve. Address mismatch persists at target 0x8002D4CC vs candidate 0x8006A9D8 near row 174; attempted symbol declaration substitution caused undeclared symbol compile error, restored last compiling candidate. Main remaining issue prologue uses s7/frame offsets rather than target s6 and 0x78 layout. Next step: inspect assembly and correct D_8002D4CC / D_8006A9D8 data references and arg/local layouts, preserving both improved loop forms.\nexplicit backedge and frame size correction; pointer stride 0x50 to 20 was judged equal at saved best score 7125\nBest score 7125, diff still stack layout and symbol address mismatch; no further change compiled.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795541136.0800982,
+  "score_before": 7783,
+  "score_after": 7125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
+ },
+ {
+  "function": "func_80245E4C",
+  "text": "Stopped at low effort. Both my compiles were stubs and scored worse than the saved best. The first compile failed on undeclared D_8002D484 and D_8006A9D8, and the second compiled to 17764 against a saved best of 2465 (28 of 199 target insns). The loop body (0x50-byte records from D_8006A9D8, calls to func_80246168/func_80245898/func_802457D0/func_80245DE0, switch on field 0x00) is not written yet. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then rebuild the 0x80 frame and the s0-s6 save sequence, and keep the loop body in clean C with the externs D_8002D484, D_8006A9D8, D_8002D4CC, D_80074BB0 declared.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795957171.441671,
+  "score_before": 4607,
+  "score_after": 4607,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
+ },
+ {
+  "function": "func_80245E4C",
+  "text": "Not matched. Saved best 6393 (get_candidate base=saved_best). The m2c draft has undeclared D_8002D4CC/D_80074BB0 and a broken loop; my stub (one loop over 0x50-byte records from D_8006A9D8, 4-slot local) scored 14842 because it emits only 61 of 199 target insns. Target frame is 0x80 (sp+0x78 saves s6, ra at 0x7c, s5 at 0x74), while the draft uses 0x38. Next step: restore saved_best, keep the draft's record-field writes (offsets 0x00-0x34 from sp40/sp44..sp5C stack args), and rebuild the missing loop-body call sequence and the D_8002D500/D_8002D4FC compare blocks before touching the frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425220.0679643,
+  "score_before": 14842,
+  "score_after": 14842,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
+ },
+ {
+  "function": "func_80245E4C",
+  "text": "The saved best stays at 6393. Three local repairs gave no gain: nested if, switch case order and variable reuse. The frame is 0x88 against the target's 0x80. Next step: replace the sp[80] byte array and the sp-offset macros with a real struct for the scratch area, and use a record struct for the 0x50-byte entries from D_8006A9D8. Shrink the frame by 8 bytes.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796527857.8495746,
+  "score_before": 6393,
+  "score_after": 6393,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
+ },
+ {
+  "function": "func_80245E4C",
+  "text": "Best C (rev c2505c8a1b43fda2f244, score 1505, 199/199 insns) is saved_best with Scratch/Record structs. Two reordered blocks from target remain (plus one regalloc operand mismatch): (1) Loop init: target computes D_8002D4CC base into s5 and sets s4=0x1E BEFORE computing rec/rec_c from D_8006A9D8; ours emits rec address math before D_8002D4CC/s4 setup because rec init precedes the if body. Reordering declarations or computing rec/rec_c inside loop didn't change. (2) Loop tail: target increments i (s1) BEFORE loading D_8002D484 for the loop test; ours loads D_8002D484 then increments. try_local_repairs explicit_loop_backedge not among generated variants (6 cap), may be worth forcing if available. (3) sp.f40==0x10 block: target uses beql + reload s0->0xC and keeps reloaded value in v0 (`lw a0` style); ours uses plain beqz v1/nop and no reload. Straight temp declaration moved load before branch; exact GCC shape not found. (4) Second loop: target order is D_8002D4CC base, s3=0x7F, s2=D_8002D484 base, D_8006A9D8 base; ours does D_8006A9D8 base first then D_8002D4CC base. permute of lines 156-161 timed out but should be retried focused on this pre-loop block. Register names in target s0=rec, s1=i, s2=rec_c, s5=D_8002D4CC, s4=0x1E match the C types; remaining diffs are pure instruction scheduling.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796638213.9818199,
+  "score_before": 1505,
+  "score_after": 1505,
+  "handoff_inputs": "4ffd92866a5d93446b39af1cf816dc0372085a2d5df8abcdf8243373d3be2d4d:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:9d9f33ca12ef05524be0bd7c4c91835d9bcc9298a713ec55d5b32d5965688596"
  }
 ]

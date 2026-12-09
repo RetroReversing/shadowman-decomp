@@ -65,8 +65,8 @@ void func_80245E4C(Arg0 *arg0) {
         for (; i < D_8002D484; i++) {
             func_80246168(&sp, h);
             func_8011BA20(&D_8006A9D8[i], 0, 0x50);
-            D_8006A9D8[i].f8 = 0;
             D_8006A9D8[i].flags = sp.flags;
+            D_8006A9D8[i].f8 = 0;
             kind = func_80245898(&sp, &D_8006A9D8[i].owner);
             D_8006A9D8[i].kind = kind;
             if (D_8006A9D8[i].owner != NULL && kind == 2) {
