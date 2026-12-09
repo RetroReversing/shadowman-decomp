@@ -135443,15 +135443,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:5e799cdbd965192ff9a14580baecf28c33e4674420c38d874a96fdd054773f72"
  },
  {
-  "function": "func_802BE3D8",
-  "text": "Not matched. This session's stub compile scored 105860 (2 of 1060 insns); the saved best is 44333 from an earlier attempt, which is the one to restore with get_candidate(base=\"saved_best\"). The m2c draft (about 4240 bytes) has many guessed externs and M2C_FIELD casts, plus a placeholder f64 expression near the end, so it does not compile as-is. Next step: restore saved_best, fix the placeholder expression, and split the draft into verified blocks (start with the top-level `if (D_80074BF4 & 1)` branch) before tuning registers.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795547049.5375187,
-  "score_before": 105860,
-  "score_after": 105860,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
- },
- {
   "function": "func_80117044",
   "text": "Not matched. Best saved 710 (from earlier attempt); this session's struct-based C scored 860. Mismatch: the target has no stack frame (no addiu $sp), but the C version needs an $s0 spill, so the candidate's local-variable/call structure is wrong. The target reloads D_800285E0 and D_800285D8 as separate lui/lw pairs with no $s0 use. Next step: remove the saved_mask/new_var locals and the OSThreadRec pointer cache, write each global access inline (D_800285E0->priority, D_800285D8->priority), and check whether the saved_mask call can be a tail-position argument.",
   "by": "claude-haiku-low-1",
@@ -135695,14 +135686,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5e799cdbd965192ff9a14580baecf28c33e4674420c38d874a96fdd054773f72"
  },
  {
-  "function": "func_802BE3D8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; I did not compile it. Saved best is 44333 per the earlier handoff (the stub compile of 105860 is not useful). The draft is a 4240-byte m2c output with many guessed externs and an f64 placeholder. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function at its top-level `if (D_80074BF4 & 1)` / `if (D_80074BF4 & 2)` blocks and compile each block as its own helper to find the first mismatch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880144.8577,
-  "score_before": 39917,
-  "score_after": 39917
- },
- {
   "function": "func_802C1034",
   "text": "Not matched. The m2c draft now compiles (score 7369, about 66%). Measured: target frame is 0x60 and saves s0-s5 plus ra; candidate frame is 0x58 with s0-s4 and s6. Target also loads D_8004567C into s5 (`lui $s5,%hi`) and keeps `move $s4,$a0`. The float block (sp30 and the 3x3 dot products on D_80045680 / D_80075568) is still unsplit. The literal-address constants 0x218288/0x21828C/0x218290/0x218294/0x218298 are unverified guesses. Next step: add a local or array to reach a 0x60 frame and keep `s4 = arg0` as a copy, then re-diff the stack rows before touching registers.",
   "by": "claude-haiku-low-9",
@@ -135943,23 +135926,6 @@
   "score_before": 8691,
   "score_after": 4153,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f52a017b78ec9e340026fb133a8a523495788fcb77c9aadfd71b112bdc5b7419"
- },
- {
-  "function": "func_802BE3D8",
-  "text": "The held candidate was empty at revision e3b0c44298fc1c149afb. get_function(section=\"work\") showed the 39559 attempt was a compile error from an empty source; no current C or baseline exists. Assembly spans 1120 lines and uses many globals/calls, so reconstructing from scratch needs a fresh claim/draft. Next step: claim func_802BE3D8 again with a fresh lease and call redraft to recover an actual machine draft before compiling.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796235348.1571581,
-  "score_before": 38059,
-  "score_after": 38059
- },
- {
-  "function": "func_802BE3D8",
-  "text": "Best c55cd5d9724fb79a12be verifies at 18626 (1064 vs 1060 insns), down from 39559. Typed 12-byte vector assignments fixed the grouped word copies and 0x90 frame. Corrected func_8022EF10 to four floats, u8, s32, color pointer; a 16-byte union fits the color buffer and vector step at sp+0x30. Typed D_80075518 damping fields restored repeated pointer/float loads. Rewriting the color loops to index colors[i * 4 + channel] worsened to 22043 with extra induction and 0x98 frame; tool auto-released after five compiles. Next step: model D_8003A4F4 as a typed global record with word fields at 0xB04 and 0xB3C and capture D_80044E8C before the stores. Check whether it retains the target record base and fills the early delay slot.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261447.1430771,
-  "score_before": 39559,
-  "score_after": 18626,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
  },
  {
   "function": "func_802DB324",
@@ -136414,15 +136380,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:41aa85db6e0d0b613f2fdc3139f839dcb6f2c621e916af962ac4fe856061fb6b"
  },
  {
-  "function": "func_802BE3D8",
-  "text": "Best 16671 (84%), rev 07ef119336fd9a8ce11d. M2C_FIELD(&sym, ..., bigoff) folds into one lui/%lo (e.g. D_8003AFF8); writing `s32 *p = (s32*)&D_8003A4F4; p[0x2C1]=0; p[0x2CF]=0;` reproduces target's addiu+offset stores (18496->17636); same for D_8002DBD0/D_8006A4F0 (->16671). Still differs: target keeps &D_8003A4F4 in $v0 (mine $a2), and does D_8006A5B8=0 store before loading D_8002DBD0 base. Next step: apply pointer-local style to remaining M2C_FIELD(&D_..) sites (D_80030E40, D_8007BE08, D_8007BE50/D_8006A510) and move D_8006A5B8 store ahead.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543224.9604578,
-  "score_before": 18496,
-  "score_after": 16671,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
- },
- {
   "function": "func_802C1034",
   "text": "Profile probe: this saved C scores 4376 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 4900 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -136733,5 +136690,48 @@
   "score_before": 2530,
   "score_after": 1295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
+ },
+ {
+  "function": "func_802BE3D8",
+  "text": "Not matched. This session's stub compile scored 105860 (2 of 1060 insns); the saved best is 44333 from an earlier attempt, which is the one to restore with get_candidate(base=\"saved_best\"). The m2c draft (about 4240 bytes) has many guessed externs and M2C_FIELD casts, plus a placeholder f64 expression near the end, so it does not compile as-is. Next step: restore saved_best, fix the placeholder expression, and split the draft into verified blocks (start with the top-level `if (D_80074BF4 & 1)` branch) before tuning registers.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795547049.5375187,
+  "score_before": 105860,
+  "score_after": 105860,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
+ },
+ {
+  "function": "func_802BE3D8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; I did not compile it. Saved best is 44333 per the earlier handoff (the stub compile of 105860 is not useful). The draft is a 4240-byte m2c output with many guessed externs and an f64 placeholder. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function at its top-level `if (D_80074BF4 & 1)` / `if (D_80074BF4 & 2)` blocks and compile each block as its own helper to find the first mismatch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880144.8577,
+  "score_before": 39917,
+  "score_after": 39917
+ },
+ {
+  "function": "func_802BE3D8",
+  "text": "The held candidate was empty at revision e3b0c44298fc1c149afb. get_function(section=\"work\") showed the 39559 attempt was a compile error from an empty source; no current C or baseline exists. Assembly spans 1120 lines and uses many globals/calls, so reconstructing from scratch needs a fresh claim/draft. Next step: claim func_802BE3D8 again with a fresh lease and call redraft to recover an actual machine draft before compiling.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796235348.1571581,
+  "score_before": 38059,
+  "score_after": 38059
+ },
+ {
+  "function": "func_802BE3D8",
+  "text": "Best c55cd5d9724fb79a12be verifies at 18626 (1064 vs 1060 insns), down from 39559. Typed 12-byte vector assignments fixed the grouped word copies and 0x90 frame. Corrected func_8022EF10 to four floats, u8, s32, color pointer; a 16-byte union fits the color buffer and vector step at sp+0x30. Typed D_80075518 damping fields restored repeated pointer/float loads. Rewriting the color loops to index colors[i * 4 + channel] worsened to 22043 with extra induction and 0x98 frame; tool auto-released after five compiles. Next step: model D_8003A4F4 as a typed global record with word fields at 0xB04 and 0xB3C and capture D_80044E8C before the stores. Check whether it retains the target record base and fills the early delay slot.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261447.1430771,
+  "score_before": 39559,
+  "score_after": 18626,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
+ },
+ {
+  "function": "func_802BE3D8",
+  "text": "Best 16671 (84%), rev 07ef119336fd9a8ce11d. M2C_FIELD(&sym, ..., bigoff) folds into one lui/%lo (e.g. D_8003AFF8); writing `s32 *p = (s32*)&D_8003A4F4; p[0x2C1]=0; p[0x2CF]=0;` reproduces target's addiu+offset stores (18496->17636); same for D_8002DBD0/D_8006A4F0 (->16671). Still differs: target keeps &D_8003A4F4 in $v0 (mine $a2), and does D_8006A5B8=0 store before loading D_8002DBD0 base. Next step: apply pointer-local style to remaining M2C_FIELD(&D_..) sites (D_80030E40, D_8007BE08, D_8007BE50/D_8006A510) and move D_8006A5B8 store ahead.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543224.9604578,
+  "score_before": 18496,
+  "score_after": 16671,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
  }
 ]

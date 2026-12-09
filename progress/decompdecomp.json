@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796774136.507489,
- "revision": 36807,
+ "saved_at": 1796774987.9887428,
+ "revision": 36814,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -20782,8 +20782,8 @@
   },
   "func_802BE3D8": {
    "vram": 2150360024,
-   "best_score": 910,
-   "best_by": "manual-a694a98df6fb4249"
+   "matched_by": "manual-a694a98df6fb4249",
+   "readable": false
   },
   "func_802BF468": {
    "vram": 2150364264,
