@@ -12248,15 +12248,6 @@
   "score_after": null
  },
  {
-  "function": "func_80250E38",
-  "text": "Stopping this session. Reason it cannot get closer right now: the m2c draft does not compile (parse error at `half` from the f64 fabs fallback), and the function is 1756 bytes with a switch on D_80074BB0, several float loops and many calls. The stub compiled at 43760 (2 of 439 insns). Next step: replace the broken fabs/f64 test with a plain f32 comparison, compile the switch-on-D_80074BB0 skeleton (cases 6/7/8/10 setting var_s2, then the 4-way switch on temp_s0->state), and compare the call sequence against the target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795546134.8242583,
-  "score_before": 43760,
-  "score_after": 43760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
   "function": "func_802869DC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Draft blocked by missing jtbl_214FA0; assembly confirms 21-case dispatch indexed by state byte at D_8007AFF8 object +0x3B (range <0x15), indirect jr. 437 instructions total. No candidate source exists.\nInspected dispatch region; switch bound 21 and state source identified.\nNo compile candidate.",
   "by": "codex-gpt-6-luna-low-4",
@@ -65320,15 +65311,6 @@
   "score_after": 43490
  },
  {
-  "function": "func_80250E38",
-  "text": "Measured this session: the stub scores 43571 (0.7%, 7 of 439 insns). Target frame is 0x60 with 0x10-byte call args at $sp and s0-s5/ra saved, and it has about 25 lui of D_0020321C and about 14 jal func_80262ED8. The m2c draft does not compile (f64 fabs fallback, pointer/integer errors around D_800305A4 and offsets 0x08/0x6C). It needs a full hand-written body. Next step: rewrite the body from the target assembly with a 0x60 frame and the D_0020321C/func_80262ED8 calls, then compile the whole body once with compile_and_diff.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795878223.9811075,
-  "score_before": 76446,
-  "score_after": 43571,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
   "function": "func_80264698",
   "text": "Candidate revision 27d6058ff1209d619393 compiles, score 24332, no improvement this pass. Frame mismatch: target addiu $sp,-0x150 vs candidate -0x180; $s1/$ra spill slots differ by 0x30. Target computes D_80030E5C once; candidate recomputes it. Next step: fix the local layout first (sp array size and sp28/sp38 offsets), then re-diff before touching registers.",
   "by": "claude-haiku-low-8",
@@ -91837,15 +91819,6 @@
   "score_after": 2526
  },
  {
-  "function": "func_80250E38",
-  "text": "The current candidate is a stub (43566 verified score, 4/439 instructions). The remaining local-repair batch changed only frame sizing/volatile and did not improve it (scores 43566, 43760, 43571). Target is a 486-line/439-instruction state update routine. Entry copies three 0x10-byte records from D_20321C to stack, maps D_80074BB0 values 6/7/8/10 to mode index, and uses state objects at arg0+8, offsets 0x68/0x6C, with records 0x70 apart. Main logic switches state 1-4, performs float movement/clamping in fields +0x0C/+0x14/+0x24/+0x2C, and invokes func_80250C2C, func_80250D5C, funcs 80109318/80109918, func_80262ED8, func_802D2B40, func_802D1C9C. Prior attempts report supplied m2c draft malformed (fabs fallback and pointer/integer errors), so reconstruct from assembly and establish struct/prototypes first; args appear arg0 manager, arg1 ignored/not evident. No C reconstruction successfully judged this turn.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232734.9552526,
-  "score_before": 43566,
-  "score_after": 43566,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
   "function": "func_80105730",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at end of session; not compiled. Released unchanged so it does not sit idle. Saved best 1145 (rev 1869eb77b6d79f78074a) per prior handoff; the m2c draft fails to compile on undeclared arg0 (wrong param name). Next step: start from the saved 1145 draft, not the m2c draft.",
   "by": "claude-haiku-low-38",
@@ -103688,15 +103661,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_80250E38",
-  "text": "Saved 1f72d0bdecd9b2535f49 scored 130, all 439 instructions, only 26 FPR differences in cases 2 and 3. Explicit guarded do/while restored float-load order (1060\u2192350). Referring to the tick member directly in condition and loop as a struct member forced reloads (1935); direct scalar D_80052774 enabled the exact two count copies (130). Local call_forwarded_arguments worsened to 585 and auto-released at the claim's 5-compile cap. Next step: place the float ROM loads directly in the clamp comparisons/stores as const-qualified fixed-address expressions, then let loop invariant motion decide their lifetimes and inspect whether the f3/f4 swap improves.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796416831.3943534,
-  "score_before": 1060,
-  "score_after": 130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
   "function": "func_80288F70",
   "text": "Lease auto-released after 5/5 compiles. Saved rev 4715bd0a872a67a07344 (1750): in case 11 use two positive guarded direct func_8027206C calls in the if/else-if arms. Identical positive guards with assignments/goto regenerate the 2570 baseline. Next step: verify current saved diff, then try capturing tuning->unk10 in a local before the case 3 flag clear so its load and the clear's store can occupy the ROM order around func_80272354. The 24 ROM jump-table words are still required to validate provisional labels. The read_data/get_data_unit tools in the guide are not exposed in this session.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -114614,15 +114578,6 @@
   "score_after": 1600
  },
  {
-  "function": "func_80250E38",
-  "text": "Baseline 130 confirmed (439 insns, 26 FPR-only register diffs in cases 2 and 3, first at row 200: min/max constants loaded into f4/f3 in target vs f3/f4 in ours). Local repair families exhausted with no improvement: call_forwarded_arguments worsened to 585, entry_scheduling_scope parse error, constant_memory_store_scope equal 130, switch_layout worse 2360, unsigned_switch worse 330. Next step: change case-2 min/max load ordering/declarations to influence FPR allocation (e.g. assign max first or use direct scalar D_80052774 instead of pointer) rather than repeating local families.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796667201.1925669,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
- },
- {
   "function": "func_8026A828",
   "text": "Revision 0726d5ff6cbf668ea0ae (score 13065) restores the tail's s16 dispatch indexing and shifts the target/candidate mismatch later than the prior revision. The first remaining divergence is scheduling/order in the initial object stores: target has swc1 f0,0x2c(s2) then lwc1 f0,(s1) then swc1 f0,0x18(s2), while candidate emits addiu s6,0xff early and delays/relocates the 0x2c store. Also the dispatch table D_0020E290 is unavailable; the current inline offset decode avoids it but adds dispatch overhead. Try reordering the initial rotation/position stores or splitting rotation.z assignment to match target order before tackling dispatch.",
   "by": "@api-us.amazon.ergo-1.0-low-1",
@@ -119185,14 +119140,6 @@
   "created_at": 1796771450.6536834,
   "score_before": 10,
   "score_after": 0
- },
- {
-  "function": "func_80250E38",
-  "text": "Deep permuter: score 30 \u2192 30; 0 improvements; 5 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
-  "by": "",
-  "created_at": 1796771460.589659,
-  "score_before": 30,
-  "score_after": 30
  },
  {
   "function": "func_8025EB34",
@@ -137297,5 +137244,58 @@
   "score_before": 4014,
   "score_after": 4014,
   "handoff_inputs": "12aa80db038858804031ff8241991c493cf7b5f503361f4cefc04a973f5ee993:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "Stopping this session. Reason it cannot get closer right now: the m2c draft does not compile (parse error at `half` from the f64 fabs fallback), and the function is 1756 bytes with a switch on D_80074BB0, several float loops and many calls. The stub compiled at 43760 (2 of 439 insns). Next step: replace the broken fabs/f64 test with a plain f32 comparison, compile the switch-on-D_80074BB0 skeleton (cases 6/7/8/10 setting var_s2, then the 4-way switch on temp_s0->state), and compare the call sequence against the target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795546134.8242583,
+  "score_before": 43760,
+  "score_after": 43760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "Measured this session: the stub scores 43571 (0.7%, 7 of 439 insns). Target frame is 0x60 with 0x10-byte call args at $sp and s0-s5/ra saved, and it has about 25 lui of D_0020321C and about 14 jal func_80262ED8. The m2c draft does not compile (f64 fabs fallback, pointer/integer errors around D_800305A4 and offsets 0x08/0x6C). It needs a full hand-written body. Next step: rewrite the body from the target assembly with a 0x60 frame and the D_0020321C/func_80262ED8 calls, then compile the whole body once with compile_and_diff.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795878223.9811075,
+  "score_before": 76446,
+  "score_after": 43571,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "The current candidate is a stub (43566 verified score, 4/439 instructions). The remaining local-repair batch changed only frame sizing/volatile and did not improve it (scores 43566, 43760, 43571). Target is a 486-line/439-instruction state update routine. Entry copies three 0x10-byte records from D_20321C to stack, maps D_80074BB0 values 6/7/8/10 to mode index, and uses state objects at arg0+8, offsets 0x68/0x6C, with records 0x70 apart. Main logic switches state 1-4, performs float movement/clamping in fields +0x0C/+0x14/+0x24/+0x2C, and invokes func_80250C2C, func_80250D5C, funcs 80109318/80109918, func_80262ED8, func_802D2B40, func_802D1C9C. Prior attempts report supplied m2c draft malformed (fabs fallback and pointer/integer errors), so reconstruct from assembly and establish struct/prototypes first; args appear arg0 manager, arg1 ignored/not evident. No C reconstruction successfully judged this turn.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232734.9552526,
+  "score_before": 43566,
+  "score_after": 43566,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "Saved 1f72d0bdecd9b2535f49 scored 130, all 439 instructions, only 26 FPR differences in cases 2 and 3. Explicit guarded do/while restored float-load order (1060\u2192350). Referring to the tick member directly in condition and loop as a struct member forced reloads (1935); direct scalar D_80052774 enabled the exact two count copies (130). Local call_forwarded_arguments worsened to 585 and auto-released at the claim's 5-compile cap. Next step: place the float ROM loads directly in the clamp comparisons/stores as const-qualified fixed-address expressions, then let loop invariant motion decide their lifetimes and inspect whether the f3/f4 swap improves.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796416831.3943534,
+  "score_before": 1060,
+  "score_after": 130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "Baseline 130 confirmed (439 insns, 26 FPR-only register diffs in cases 2 and 3, first at row 200: min/max constants loaded into f4/f3 in target vs f3/f4 in ours). Local repair families exhausted with no improvement: call_forwarded_arguments worsened to 585, entry_scheduling_scope parse error, constant_memory_store_scope equal 130, switch_layout worse 2360, unsigned_switch worse 330. Next step: change case-2 min/max load ordering/declarations to influence FPR allocation (e.g. assign max first or use direct scalar D_80052774 instead of pointer) rather than repeating local families.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796667201.1925669,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ec958875ef3a057886419df2fa42f809d0a29043e5661619c8423d1828d29e96"
+ },
+ {
+  "function": "func_80250E38",
+  "text": "Deep permuter: score 30 \u2192 30; 0 improvements; 5 candidates tested; 0 cached skips; 0 rejected; 1s elapsed. Current candidate families finished.",
+  "by": "",
+  "created_at": 1796771460.589659,
+  "score_before": 30,
+  "score_after": 30
  }
 ]

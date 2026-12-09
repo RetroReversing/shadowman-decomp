@@ -65,7 +65,6 @@ void func_80250E38(Actor50 *arg0) {
     s32 mode;
     f32 x;
     f32 z;
-    f32 before;
     f32 after;
     f32 min;
 f32 __repair_phase_min;
@@ -181,7 +180,8 @@ f32 __repair_phase_min;
         }
         x = state->saved.x - entity->position.x;
         z = state->saved.z - entity->position.z;
-        before = x * x + z * z;
+        min = x * x;
+        min += z * z;
         i = 0;
         if (D_80052774 > 0) {
             scale = *(f32 *)0x203260;
@@ -209,7 +209,7 @@ f32 __repair_phase_min;
         z = state->saved.z - entity->position.z;
         after = x * x + z * z;
         radius = *(f32 *)0x20326C;
-        if (radius < before && after <= radius)
+        if (radius < min && after <= radius)
             func_80109318(0x187, &entity->position, 0);
         epsilon = *(f64 *)0x203270;
         if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
