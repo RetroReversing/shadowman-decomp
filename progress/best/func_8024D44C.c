@@ -88,7 +88,7 @@ void func_8024D44C(MotionEvent *event)
                     goto scan_sound;
                 }
             found_sound:
-                sound = &table[i];
+                sound = (void *) (i * (s32) sizeof(table[0]) + (s32) table);
                 soundId = 0;
                 if (sound->id != -1) {
                     soundId = sound->sound;
@@ -139,7 +139,7 @@ void func_8024D44C(MotionEvent *event)
                 } else {
                     motion->phase = 3;
                 }
-                x = (f32)motion->ramp * factor;
+                x = (f32)motion->ramp * (&factor)[0];
                 motion->velocity.x = motion->fullVelocity.x * x;
                 motion->velocity.y = motion->fullVelocity.y * x;
                 motion->velocity.z = motion->fullVelocity.z * x;

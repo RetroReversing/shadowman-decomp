@@ -113,35 +113,23 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     ProjectNormal *normal;
     ProjectVertex *vertices;
     ProjectVertex *out;
-    ProjectTexture *texture;
-    ProjectCamera *camera;
     ProjectVec *corner;
-    f32 x_1;
-    f32 x_2;
-    f32 y_1;
-    f32 y_2;
-    f32 z_1;
-    f32 z_2;
-f32 __repair_phase_z;
     f32 w;
     f32 h;
     f32 scale;
-    f32 nudge;
     f32 hit;
     f64 depth;
     s32 clip;
     s32 i;
 
     project_transform(&work.start, point, &D_8005EA2C->view);
-    x_1 = work.start.x;
-    y_1 = work.start.y;
-    z_1 = work.start.z;
     clip = 0;
-    if (z_1 < x_1) clip = 1;
-    if (z_1 < y_1) clip |= 8;
-    z_2 = -z_1;
-    if (x_1 < z_2) clip |= 2;
-    if (y_1 < z_2) clip |= 4;
+    do {
+        if ((work.start.z) < (work.start.x)) clip = 1;
+    } while (0);
+    if ((work.start.z) < (work.start.y)) clip |= 8;
+    if ((work.start.x) < (-(work.start.z))) clip |= 2;
+    if ((work.start.y) < (-(work.start.z))) clip |= 4;
     if (clip & ~8) return;
 
     work.end = *point;
@@ -165,11 +153,8 @@ f32 __repair_phase_z;
     work.center.x = result->origin.x;
     work.center.y = result->origin.y;
     work.center.z = result->origin.z;
-    x_2 = normal->direction.x;
-    __repair_phase_z = normal->direction.z;
-    y_2 = -normal->direction.y;
     scale = *(f64 *)0x215DF8 - depth;
-    work.angles.x = func_8011B7E0(__builtin_sqrtf(x_2 * x_2 + __repair_phase_z * __repair_phase_z), y_2);
+    work.angles.x = func_8011B7E0(__builtin_sqrtf((normal->direction.x) * (normal->direction.x) + (normal->direction.z) * (normal->direction.z)), (-normal->direction.y));
     work.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
     work.angles.z = 0;
     func_8025DAB8(&work.angles, work.rotation);
@@ -177,8 +162,8 @@ f32 __repair_phase_z;
         func_80239974(work.rotation, result->link->frame->matrix, work.rotation);
     }
 
-    w = halfWidth * scale;
-    do { do { h = halfHeight * scale; } while (0); } while (0);
+    { { w = halfWidth * scale; } }
+    { { h = halfHeight * scale; } }
     work.corners[0].x = -w;
     work.corners[0].z = -h;
     work.corners[1].x = w;
@@ -188,24 +173,21 @@ f32 __repair_phase_z;
     work.corners[3].x = -w;
     work.corners[3].z = h;
 
-    nudge = *(f32 *)0x215E00;
-    work.center.x -= normal->direction.x * nudge;
-    work.center.y -= normal->direction.y * nudge;
-    work.center.z -= normal->direction.z * nudge;
+    work.center.x -= normal->direction.x * (*(f32 *)0x215E00);
+    work.center.y -= normal->direction.y * (*(f32 *)0x215E00);
+    work.center.z -= normal->direction.z * (*(f32 *)0x215E00);
 
-    camera = D_8005EA2C;
     i = 0;
     do {
         work.projected.x = work.corners[i].x * work.rotation[0] + work.corners[i].z * work.rotation[2] + work.center.x;
         work.projected.y = work.corners[i].x * work.rotation[3] + work.corners[i].z * work.rotation[5] + work.center.y;
         work.projected.z = work.corners[i].x * work.rotation[6] + work.corners[i].z * work.rotation[8] + work.center.z;
-        vertices[i].x = (s32)(work.projected.x - camera->origin.x);
-        vertices[i].y = (s32)(work.projected.y - camera->origin.y);
-        vertices[i].z = (s32)(work.projected.z - camera->origin.z);
+        vertices[i].x = (s32)(work.projected.x - D_8005EA2C->origin.x);
+        vertices[i].y = (s32)(work.projected.y - D_8005EA2C->origin.y);
+        vertices[i].z = (s32)(work.projected.z - D_8005EA2C->origin.z);
         ++i;
     } while (i < 4);
 
-    texture = D_8002C1B0;
     vertices[0].flag = 0;
     vertices[0].t = 0;
     vertices[0].s = 0;
@@ -214,15 +196,15 @@ f32 __repair_phase_z;
     vertices[1].t = 0;
     vertices[1].rgba = -0x80;
     vertices[2].flag = 0;
-    vertices[1].s = texture->width << 6;
-    vertices[2].s = texture->width << 6;
+    vertices[1].s = D_8002C1B0->width << 6;
+    vertices[2].s = D_8002C1B0->width << 6;
     vertices[2].rgba = -0x80;
     vertices[3].flag = 0;
     vertices[3].s = 0;
-    vertices[2].t = texture->height << 6;
+    vertices[2].t = D_8002C1B0->height << 6;
     vertices[3].rgba = -0x80;
-    vertices[3].t = texture->height << 6;
-    if (texture) {
-        func_8021E81C(vertices, 0, 0, 4, 0, texture);
+    vertices[3].t = D_8002C1B0->height << 6;
+    if (D_8002C1B0) {
+        func_8021E81C(vertices, 0, 0, 4, 0, D_8002C1B0);
     }
 }

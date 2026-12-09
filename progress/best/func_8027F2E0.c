@@ -34,6 +34,7 @@ void func_8027F9B0(void);
 #define CAM D_8006A4FC
 
 void func_8027F2E0(s32 left, s32 center, s32 right) {
+    s32 held;
     Vec target;
     f32 yaw, pitch, delta, step;
     f64 magnitude;
@@ -80,13 +81,15 @@ reset:
                 if (delta < 0.0f)
                     goto turnLeft;
                 do { do { do { func_80271FAC(right, -1, 50); } while (0); } while (0); } while (0);
-                ACT->direction = 3;
+                held = 3;
+                ACT->direction = held;
                 return;
             }
         } else if (CD(0x214908) < magnitude) {
             if (delta < 0.0f) {
-                func_80271FAC(right, -1, 50);
-                ACT->direction = 3;
+                do { func_80271FAC(right, -1, 50); } while (0);
+                held = 3;
+                ACT->direction = held;
                 return;
             }
             goto turnLeft;
@@ -110,24 +113,28 @@ reset:
         magnitude = fabs((f64)delta);
         if (CD(0x214920) < magnitude) {
             if (CD(0x214928) - magnitude < CD(0x214930)) {
-                ACT->direction = 2;
-                do { func_80271FAC(center, -1, 50); } while (0);
+                held = 2;
+                ACT->direction = held;
+                func_80271FAC(center, -1, 50);
                 return;
             }
             if (0.0f <= delta) {
                 func_80271FAC(right, -1, 50);
-                ACT->direction = 3;
+                held = 3;
+                ACT->direction = held;
                 return;
             }
         } else {
             if (magnitude < CD(0x214938)) {
-                ACT->direction = 2;
+                held = 2;
+                ACT->direction = held;
                 func_80271FAC(center, -1, 50);
                 return;
             }
             if (delta < 0.0f) {
                 func_80271FAC(right, -1, 50);
-                ACT->direction = 3;
+                held = 3;
+                ACT->direction = held;
                 return;
             }
         }
@@ -150,7 +157,8 @@ reset:
         if (CD(0x214950) < magnitude) {
             if (CD(0x214958) - magnitude < CD(0x214960)) {
                 func_80271FAC(center, -1, 50);
-                ACT->direction = 2;
+                held = 2;
+                ACT->direction = held;
                 return;
             }
             if (delta < 0.0f)
@@ -158,13 +166,15 @@ reset:
         } else {
             if (magnitude < CD(0x214968)) {
                 func_80271FAC(center, -1, 50);
-                ACT->direction = 2;
+                held = 2;
+                ACT->direction = held;
                 return;
             }
             if (0.0f <= delta) {
 turnLeft:
                 func_80271FAC(left, -1, 50);
-                ACT->direction = 1;
+                held = 1;
+                ACT->direction = held;
                 return;
             }
         }

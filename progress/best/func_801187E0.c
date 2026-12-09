@@ -27,7 +27,7 @@ s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
     s32 *__base_D_102690;
     s8 *__base_D_102698;
     S_func_80118D24_arg0 sp10;
-    char sp48[0x20];
+    char sp48[0x18];
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_v0;
@@ -57,12 +57,12 @@ s32 func_801187E0(s32 (*arg0)(s32, u8 *, s32), s32 arg1, u8 *arg2, s32 arg3) {
 for (;;)
 {
     var_s1 = *var_a1;
-    var_s2 = var_a1;
+    do { var_s2 = var_a1; } while (0);
     if (var_s1 != 0) {
 loop_3:
         var_s0 = var_s2 - var_a1;
         if (var_s1 != 0x25) {
-            var_s2 += 1;
+            do { var_s2 += 1; } while (0);
             var_s1 = *var_s2;
             if (var_s1 == 0) {
                 goto block_5;
@@ -81,7 +81,7 @@ block_5:
         }
     } else {
 block_9:
-        var_s2 += 1;
+        do { var_s2 += 1; } while (0);
         if (var_s1 != 0) {
             var_v0_entry = 0;
             sp10.unk_30 = 0;
@@ -90,8 +90,8 @@ __base_D_102690 = &D_102690;
     {
             temp_v0 = func_80118778(__base_D_102690, *var_s2);
             if (temp_v0 != 0) {
-                var_s2 += 1;
                 __base_D_102698 = D_102698;
+                var_s2 += 1;
                 sp10.unk_30 |= *(s32 *)(((temp_v0 - (s32) __base_D_102690) * 4) + __base_D_102698);
                 continue;
             }
@@ -108,14 +108,14 @@ do {
                     sp10.unk_30 |= 4;
 } while (0);
 }
-                var_s2 += 1;
+                do { var_s2 += 1; } while (0);
             } else {
                 sp10.unk_28 = 0;
                 for (;;) {
                     if ((u32) (*var_s2 - 0x30) >= 0xAU) {
                         break;
                     }
-                    var_s2 += 1;
+                    do { var_s2 += 1; } while (0);
                     if (sp10.unk_28 < 0x3E7) {
                         sp10.unk_28 = ((sp10.unk_28 * 0xA) + var_s2[-1]) - 0x30;
                     }
@@ -124,16 +124,16 @@ do {
             if (*var_s2 != 0x2E) {
                 sp10.unk_24 = -1;
             } else {
-                var_s2 += 1;
+                do { var_s2 += 1; } while (0);
                 if (*var_s2 == 0x2A) {
-                    var_s2 += 1;
+                    do { var_s2 += 1; } while (0);
                     temp_v0_3 = (arg3 + 3) & ~3;
                     { sp10.unk_24 = *(s32 *)temp_v0_3; }
                     arg3 = temp_v0_3 + 4;
                 } else {
                     sp10.unk_24 = 0;
                     while ((u32) (*var_s2 - 0x30) < 0xAU) {
-                        var_s2 += 1;
+                        do { var_s2 += 1; } while (0);
                         if (sp10.unk_24 < 0x3E7) {
                             sp10.unk_24 = ((sp10.unk_24 * 0xA) + var_s2[-1]) - 0x30;
                         }
@@ -141,7 +141,7 @@ do {
                 }
             }
             if (func_80118778(&D_1026B0, *var_s2) != 0) {
-                var_s2 += 1;
+                do { var_s2 += 1; } while (0);
                 var_v0_2 = var_s2[-1];
             }
             sp10.unk_34 = var_v0_2;
@@ -150,7 +150,7 @@ do {
             if (temp_v1 == 0x6C) {
                 if (*var_s2 == temp_v1) {
                     sp10.unk_34 = 0x4C;
-                    var_s2 += 1;
+                    do { var_s2 += 1; } while (0);
                 }
             }
             func_80118D24(&sp10, &arg3, *var_s2, sp48);

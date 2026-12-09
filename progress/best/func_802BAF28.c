@@ -129,6 +129,7 @@ void func_802BAF28(void)
   f32 movement;
   f32 direction;
   f32 limit;
+  s16 temp;
   if ((((state->loaded == 0) || (state->active == 0)) || (!(D_80075518.scenes[D_80075518.index].flags & 1))) || ((state->otherLoaded != 0) && (state->otherActive != 0)))
   {
     return;
@@ -152,16 +153,19 @@ void func_802BAF28(void)
       u8 count;
       f32 top;
       f32 relative;
-      if ((owner->loaded == 0) || (owner->active == 0))
+      S_D_80044EB0 *temp;
+      temp = (S_D_80044EB0 *) cursor;
+      temp = owner->loaded;
+      if ((temp == 0) || (owner->active == 0))
       {
         goto next_entry;
       }
-      mesh = ((S_D_80044EB0 *) cursor)->entries[0].mesh;
+      mesh = temp->entries[0].mesh;
       if (mesh == ((Mesh *) (-1)))
       {
         break;
       }
-      region = ((S_D_80044EB0 *) cursor)->entries[0].region;
+      do { region = ((S_D_80044EB0 *) cursor)->entries[0].region; } while (0);
       if (region == NULL)
       {
         break;
@@ -183,16 +187,17 @@ void func_802BAF28(void)
       }
       else
       {
-        if (object->type->type == 5)
+        if (object->type->type != 5)
         {
-          goto next_entry;
-        }
         local.x = vertex->pos.x;
         local.y = vertex->pos.y;
         local.z = vertex->pos.z;
         do { transform(&transformed, &local, ((S_D_80044EB0 *) cursor)->entries[0].object->matrix); } while (0);
         height = transformed.y;
       }
+        else {
+          goto next_entry;
+        }}
       if (!(__builtin_fabs(height) < F64_AT(0x217F68)))
       {
         goto next_entry;
@@ -235,7 +240,7 @@ void func_802BAF28(void)
       {
         second = base * F32_AT(0x217F78);
         first = relative + F32_AT(0x217F7C);
-        goto play;
+        { func_802BAC20(first, second); return; }
       }
       next_entry:
       i++;
@@ -281,8 +286,7 @@ void func_802BAF28(void)
     first = distance;
     second = F32_AT(0x217F9C);
   }
-  play:
-  func_802BAC20(first, second);
+    func_802BAC20(first, second);
 
 }
 

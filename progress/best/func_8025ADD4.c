@@ -68,8 +68,8 @@ void func_8025ADD4(void *arg0)
       *((s32 *) (((char *) temp_s0) + 0)) = 3;
       return;
     }
-      *((s32 *) (((char *) temp_s0) + 0)) = 1;
       *((s32 *) (((char *) temp_s0) + 4)) = (s32) (*((s32 *) (((char *) ((inline_fn(delays.values) + (((s32) (temp_a0 << 16)) >> 14)) - 0x310)) + 0)));
+      *((s32 *) (((char *) temp_s0) + 0)) = 1;
       return;
 
     case 1:
@@ -144,8 +144,7 @@ void func_8025ADD4(void *arg0)
           temp_fs1 = *((f32 *) 0x2039D4);
           temp_fv0f = sp38[2] + func_8022EBE8(temp_fs0f2);
           temp_fs0f = *((f32 *) 0x2039D8);
-          sp28[2] = 0.0f;
-          sp28[0] = 0.0f;
+          sp28[0] = sp28[2] = 0.0f;
           sp38[2] = temp_fv0f;
           sp28[1] = func_8022EC3C(temp_fs1);
           temp_fs0 = func_8022EC3C(temp_fs0f) + (*((f32 *) 0x2039DC));

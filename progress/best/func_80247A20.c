@@ -15,6 +15,7 @@ void func_8025B6C0(void *);
 void func_8025BF10(void *);
 
 void func_80247A20(FragObject *obj) {
+    s32 once_0, once_1, once_2, once_3;
     volatile FragVec center, rotated, offset;
     FragModel *model;
     FragMesh *mesh;
@@ -33,7 +34,8 @@ void func_80247A20(FragObject *obj) {
         if (mesh->count) {
             f32 scale = D_80074BC0;
             velocity = D_80072D18;
-            rotationOffset = i;
+            do {
+rotationOffset = i;
             loop_0: {
                 FragIndex *start = &mesh->indices[face->index];
                 volatile FragIndex *idx;
@@ -46,17 +48,19 @@ void func_80247A20(FragObject *obj) {
                       if (i < 128) {
                         FragVertex *v;
                         FragVertex * v2;
-                        v = &verts[idx->vertex];
+                        FragVertex * v22;
+                        v = (void *) ((idx->vertex) * (s32) sizeof(verts[0]) + (s32) verts);
                         v->x = (s16)(v->x + velf->x * scale);
-                        v2 = &verts[idx->vertex];
+                        v2 = (void *) ((idx->vertex) * (s32) sizeof(verts[0]) + (s32) verts);
                         v2->y = (s16)(v2->y + velf->y * scale);
-                        v2 = &verts[idx->vertex];
-                        v2->z = (s16)(v2->z + velf->z * scale);
+                        v22 = (void *) ((idx->vertex) * (s32) sizeof(verts[0]) + (s32) verts);
+                        v22->z = (s16)(v22->z + velf->z * scale);
                       }
                       idx++;
                       j++;
                     } while (j < face->count);
                 }
+join_0:
                 if (i < 128) {
                     f32 zero = 0.0f;
                     center.z = zero;
@@ -73,11 +77,13 @@ void func_80247A20(FragObject *obj) {
                         j++;
                       } while (j < face->count);
                     }
+join_1:
                     if (face->count) {
                         center.x /= face->count;
                         center.y /= face->count;
                         center.z /= face->count;
                     }
+join_2:
                     j = 0;
                     if (face->count) {
                       FragRotation *rotation = (FragRotation *)((u8 *)D_80073390 + rotationOffset);
@@ -97,6 +103,7 @@ void func_80247A20(FragObject *obj) {
                         j++;
                       } while (j < face->count);
                     }
+join_3:
                     {
                         s32 steps = D_80052774;
                         j = 0;
@@ -115,13 +122,26 @@ void func_80247A20(FragObject *obj) {
                             } while (j < steps);
                         }
                     }
+                do { once_1 = 0; } while (0); if (once_1) goto join_1;
+                do { once_2 = 0; } while (0); if (once_2) goto join_2;
+                do { once_3 = 0; } while (0); if (once_3) goto join_3;
                 }
                 velocity++;
                 rotationOffset += sizeof(FragRotation);
                 i++;
                 face++;
                 mesh = model->mesh;
+            loop_goto_1:
+            {
+ once_0 = 0;
+            }
+            if (0)
+            {
+                goto loop_goto_1;
+            }
+ if (once_0) goto join_0;
             } if (i < mesh->count) { goto loop_0; }
+} while (0);
         }
         func_8025B6C0(obj);
         D_8002DC48 -= D_80052770[1];

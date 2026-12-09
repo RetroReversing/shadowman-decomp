@@ -77,7 +77,7 @@ void func_802341E4(void *arg0)
     *((f32 *) (((s8 *) (&D_8005EA20)) + 4)) = temp_fv0f_1;
     *((f32 *) (((s8 *) (&D_8005EA20)) + 8)) = temp_fv1;
     *((f32 *) (((s8 *) arg0) + 0)) = (f32) (D_80075568.pos.x + temp_ft0f);
-    ((S_func_8029706C_arg1 *) arg0)->unk_04 = (f32) (D_80075568.pos.y + temp_fv0f_1);
+    ((S_func_8029706C_arg1 *) arg0)->unk_04 = (f32) (D_80075568.pos.y + sp20[1]);
     sp20[0] = temp_ft0f;
     *((f32 *) (((s8 *) arg0) + 8)) = (f32) (D_80075568.pos.z + sp20[2]);
     func_80236A18(arg0, &D_80075568.pos.x, sp20);

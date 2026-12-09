@@ -94,7 +94,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
             EffectColor *color;
             color = &D_80074E18[index];
 
-            do { effect = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0); } while (0);
+            do { { long long phantom_wide = kind; } effect = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0); } while (0);
         }
         break;
     }

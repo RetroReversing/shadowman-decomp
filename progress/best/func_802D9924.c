@@ -157,7 +157,7 @@ cancel:
             defaultLabel = D_2D6E28;
             one = 1;
             row = loopState->rows + rowIndex * 0x3C;
-            rowArg = (loopState->rows + 0x20) + rowIndex * 0x3C;
+            { s32 __add_a = (loopState->rows + 0x20); s32 __add_b = rowIndex * 0x3C; rowArg = __add_b + __add_a; }
             rowNumber = rowIndex + one;
             do {
                 if (rowIndex >= 16) {
@@ -197,8 +197,8 @@ unnamed:
                                   *(s16 *)(row + 0x58) == one ? label : defaultLabel); } while (0);
                 }
                 item = item->previous;
-                row += 0x3C;
-                rowArg += 0x3C;
+                do { row += 0x3C; } while (0);
+                do { rowArg += 0x3C; } while (0);
                 rowNumber++;
                 rowIndex++;
             } while (item != NULL);

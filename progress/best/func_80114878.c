@@ -35,20 +35,29 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     u8 probe[32];
     MotorPacket packet;
     MotorPacket *pkt;
-    s32 ret, i;
+MotorPacket *__repair_phase_pkt;
+    s32 ret;
+    s32 lit_FE;
+    s32 i;
+s32 __repair_phase_i;
     u8 *bytes;
-    u8 *fill0, *fill1;
+u8 *__repair_phase_bytes;
+    u8 *fill0;
+    u8 *fill1;
     u32 *words;
-    u8 *start, *stop;
+u32 *__repair_phase_words;
+    u8 *start;
+    u8 *stop;
 
     pak->queue = queue;
     pak->channel = channel;
     pak->status = 0;
     pak->activeBank = 0x80;
-    bytes = &probe[31];
+    lit_FE = 0xFE;
     i = 31;
+    bytes = &probe[31];
     do {
-        *bytes = 0xFE;
+        *bytes = lit_FE;
         --i;
         --bytes;
     } while (i >= 0);
@@ -71,12 +80,12 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
         return 11;
     }
 
-    bytes = &probe[31];
+    __repair_phase_bytes = &probe[31];
     i = 31;
     do {
-        *bytes = 0x80;
+        *__repair_phase_bytes = 0x80;
         --i;
-        --bytes;
+        --__repair_phase_bytes;
     } while (i >= 0);
 
     ret = func_80115120(queue, channel, 0x400, probe, 0);
@@ -110,7 +119,7 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     } while (i < 32);
 
     pkt = &packet;
-    start = (u8 *)D_8004EE40[channel];
+    do { do { start = (u8 *)D_8004EE40[channel]; } while (0); } while (0);
     i = 14;
     words = (u32 *)(start + 0x38);
     do {
@@ -138,33 +147,33 @@ s32 func_80114878(void *queue, Pak *pak, s32 channel)
     *(BytePacket *)start = *(BytePacket *)pkt;
     start[40] = 0xFE;
 
-    pkt = &packet;
+    __repair_phase_pkt = &packet;
     stop = (u8 *)D_8004EF60[channel];
-    words = (u32 *)(stop + 0x38);
+    __repair_phase_words = (u32 *)(stop + 0x38);
     i = 14;
     do {
-        *words = 0;
+        *__repair_phase_words = 0;
         --i;
-        --words;
+        --__repair_phase_words;
     } while (i >= 0);
     ((u32 *)stop)[15] = 1;
-    pkt->dummy = 0xFF;
-    pkt->txsize = 0x23;
-    pkt->rxsize = 1;
-    pkt->command = 3;
-    pkt->address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
-    pkt->dataCrc = 0xFF;
-    i = 0;
+    __repair_phase_pkt->dummy = 0xFF;
+    __repair_phase_pkt->txsize = 0x23;
+    __repair_phase_pkt->rxsize = 1;
+    __repair_phase_pkt->command = 3;
+    __repair_phase_pkt->address = (0x600 << 5) | (func_801154E0(0x600) & 0xFF);
+    __repair_phase_pkt->dataCrc = 0xFF;
+    __repair_phase_i = 0;
     do {
-        pkt->data[i] = *fill1++;
-        i++;
-    } while (i < 32);
+        __repair_phase_pkt->data[__repair_phase_i] = *fill1++;
+        __repair_phase_i++;
+    } while (__repair_phase_i < 32);
     if (channel != 0) {
         for (i = 0; i < channel; i++) {
             *stop++ = 0;
         }
     }
-    *(BytePacket *)stop = *(BytePacket *)pkt;
+    *(BytePacket *)stop = *(BytePacket *)__repair_phase_pkt;
     stop[40] = 0xFE;
     D_80027700[channel] = 1;
     __shared_return_0:

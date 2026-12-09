@@ -76,6 +76,7 @@ inline static void createLights51EAC(State51EAC *state, Actor51EAC *actor, Vec51
 
 void func_80251EAC(Object51EAC *object)
 {
+  s32 offset;
   s32 groups[2];
   Vec51EAC pos;
   Actor51EAC *actor;
@@ -98,9 +99,12 @@ void func_80251EAC(Object51EAC *object)
 
     case 3:
     {
-      s32 offset = 0;
-      State51EAC *entry = (State51EAC *) (((s8 *) state) + offset);
-      Object51EAC **heads = D_80030C58;
+      
+      State51EAC *entry;
+      Object51EAC **heads;
+      offset = 0;
+      entry = (State51EAC *) (((s8 *) state) + offset);
+      heads = D_80030C58;
       group = groups;
       do
       {
@@ -179,27 +183,30 @@ void func_80251EAC(Object51EAC *object)
         state->state = 4;
       }
     }
-      actor->event = 0x80;
+      { Actor51EAC *m;
+ m = actor;
+      m->event = 0x80;
       break;
 
     case 4:
-      createLights51EAC(state, actor, &pos);
+      createLights51EAC(state, m, &pos);
+      }
       state->state = 1;
       break;
 
     case 1:
       if (actor->event == 1)
     {
-      s32 sound;
+      
       actor->event = 0;
       state->selected ^= 1;
       actor->pos = state->origin;
-      sound = 7;
+      offset = 7;
       if (state->selected != 0)
       {
-        sound = 5;
+        offset = 5;
       }
-      func_802D2B40(sound);
+      func_802D2B40(offset);
       state->state = 2;
     }
       break;

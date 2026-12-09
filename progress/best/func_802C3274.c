@@ -220,9 +220,8 @@ void func_802C3274(void)
   else
   {
     D_800458B8 = 0;
-    if (((((*((f32 *) (((char *) (&D_8007BE68)) + 0))) * (*((f32 *) (((char *) (&D_8007BE68)) + 0)))) + ((*((f32 *) (((char *) (&D_8007BE68)) + 4))) * (*((f32 *) (((char *) (&D_8007BE68)) + 4))))) + (inline_fn((char *) (&D_8007BE68)) * inline_fn((char *) (&D_8007BE68)))) < (*((f32 *) 0x2183E0)))
+    var_a2 = __base_D_80044EB0; if (((((*((f32 *) (((char *) (&D_8007BE68)) + 0))) * (*((f32 *) (((char *) (&D_8007BE68)) + 0)))) + ((*((f32 *) (((char *) (&D_8007BE68)) + 4))) * (*((f32 *) (((char *) (&D_8007BE68)) + 4))))) + (inline_fn((char *) (&D_8007BE68)) * inline_fn((char *) (&D_8007BE68)))) < (*((f32 *) 0x2183E0)))
     {
-      var_a2 = __base_D_80044EB0;
       var_t0 = 0;
       temp_fv1f = *((f32 *) 0x2183E4);
       for (;;)
@@ -262,6 +261,7 @@ void func_802C3274(void)
                 temp_fv1f_2 = ((Rec_func_802C3274_temp_a0 *) temp_a0)->m0;
                 temp_ft0f = ((Rec_func_802C3274_temp_a0 *) temp_a0)->m4;
                 temp_v0_4 = temp_v0_3 + 0x34;
+                (void)&temp_ft0;
                 temp_ft0 = ((Rec_func_802C3274_temp_a0 *) temp_a0)->m8;
                 sp18[0] = ((temp_fv1f_2 * ((Rec_func_802C3274_temp_v0_3 *) temp_v0_3)->m34) + (temp_ft0f * ((Rec_func_802C3274_temp_v0_4 *) temp_v0_4)->m4)) + (temp_ft0 * ((Rec_func_802C3274_temp_v0_4 *) (temp_v0_3 + 0x34))->m8);
                 do
@@ -302,7 +302,10 @@ void func_802C3274(void)
 
             if (var_t0 >= 5)
             {
-              goto block_34;
+              var_a2 = (&D_80052770) + 1;
+
+      
+              goto block_35;
             }
             continue;
           }
@@ -312,10 +315,10 @@ void func_802C3274(void)
       }
 
       block_34:
-      var_v0 = (&D_80052770) + 1;
+      var_a2 = (&D_80052770) + 1;
 
       block_35:
-      temp_v1_3 = D_800458B4 + (*var_v0);
+      temp_v1_3 = D_800458B4 + (*var_a2);
 
       D_800458B4 = temp_v1_3;
       if ((temp_v1_3 >= 0x10) && (D_800458B0 < 2))
