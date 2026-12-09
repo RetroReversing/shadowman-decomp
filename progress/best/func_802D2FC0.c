@@ -21,6 +21,7 @@ extern u8 D_8007DB78[];
 s32 func_802D2FC0(void) {
     s32 idx = 0;
     u8 *s2;
+    Ent12 *__fence_e;
     Ent12 *e;
     s32 sum;
     s32 a, b;
@@ -56,12 +57,10 @@ s32 func_802D2FC0(void) {
         if (sum > 0) func_8026E26C(0x13);
         if (sum >= 2) func_8026E26C(0x14);
         if (sum >= 3) func_8026E26C(0x15);
-        e = &D_218F8C[idx];
-        while (e->list != 0) {
+        while ((e = &D_218F8C[idx])->list != 0) {
             if (func_802D2E34(e->list) != 0) {
                 if (e->code != 0) func_8026E26C(e->code);
                 s2[2] = e->b8;
-                s2[3] = e->b9;
                 D_8007C32A = func_80228FE0(D_8007C340, D_219F50);
                 return 1;
             }

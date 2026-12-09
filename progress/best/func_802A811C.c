@@ -24,7 +24,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   f32 sp28[3];
   f32 sp38[3];
   f32 sp48[4];
-  char sp58[0x38];
+  char sp58[0x30];
   f32 sp88[3];
   f32 sp98;
   f32 temp_f0;
@@ -45,6 +45,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   void *temp_s0;
   void *temp_s0_2;
   s32 *temp;
+    { long long phantom_wide = arg1; }
   if (arg1 == 1)
   {
     s32 *temp;

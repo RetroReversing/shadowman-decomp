@@ -62,6 +62,7 @@ void func_802C0C1C(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_8024D0B0(Obj *arg0)
 {
+    f32 __repair_pin_0 = 0.0f;
   Actor *a = arg0->actor;
   CamState *s = a->state;
   V3 rot;
@@ -72,7 +73,7 @@ void func_8024D0B0(Obj *arg0)
   f32 diff;
   f32 speed;
   s32 dir;
-  Entry *e;
+  int e_index;
   f32 dx;
   f32 dy;
   f32 dz;
@@ -84,14 +85,15 @@ void func_8024D0B0(Obj *arg0)
     dz = a->pos.z - D_80075568.pos.z;
     if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
-      e = D_8005EA80;
-      e += D_80044EB0.unk178;
-      D_80061A10 = e->a;
-      if (e->actor == a)
+      e_index = 0;
+      e_index += D_80044EB0.unk178;
+      D_80061A10 = D_8005EA80[e_index].a;
+      if (D_8005EA80[e_index].actor == a)
       {
         delta.x = a->pos.x - D_80075568.pos.x;
         delta.z = a->pos.z - D_80075568.pos.z;
         rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
+        (void)&full;
         full = RO(0x202FDC);
         diff = fabsf(D_80075568.rotY - rot.y);
         if (full < diff)
@@ -107,7 +109,7 @@ void func_8024D0B0(Obj *arg0)
             diff -= full;
           }
 
-          while (diff < 0.0f)
+          while (diff < (__repair_pin_0 = 0.0f))
           {
             diff += RO(0x202FE8);
           }
@@ -117,7 +119,7 @@ void func_8024D0B0(Obj *arg0)
             s->state = 2;
             s->target = a->unk24;
             func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
- do { D_80075568.rotY = a->rotY - RO(0x202FF4); speed = RO(0x202FF8); } while (0);
+ do { D_80075568.rotY = a->rotY - RO(0x202FF4); } while (0); speed = RO(0x202FF8);
             dir = 1;
           }
           else

@@ -73,6 +73,7 @@ f32 __repair_phase_k;
             {
                 u8 __repair_i;
                 for (__repair_i = 0; __repair_i < 3; __repair_i++) {
+                    { long long phantom_wide = var_s2; }
                     f.spA0.x = f.spA0.x - (2.0f * a->v6C.x);
                     f.spA0.y = f.spA0.y - (2.0f * a->v6C.y);
                     f.spA0.z = f.spA0.z - (2.0f * a->v6C.z);
@@ -109,10 +110,10 @@ f32 __repair_phase_k;
             func_8025DAB8(&f.sp28.x, f.sp44);
             func_8025DCDC(var_s2, var_s2, var_s2, var_s2);
             func_8025DD7C(f.sp10, 6, 0x46, -1);
-            __repair_phase_k = *(f32 *)0x216A90;
-            f.sp28.x = f.sp28.x + __repair_phase_k;
-            f.sp28.y = f.sp28.y + __repair_phase_k;
-            f.sp28.z = f.sp28.z + __repair_phase_k;
+            
+            f.sp28.x = f.sp28.x + (*(f32 *)0x216A90);
+            f.sp28.y = f.sp28.y + (*(f32 *)0x216A90);
+            f.sp28.z = f.sp28.z + (*(f32 *)0x216A90);
             func_8025DAB8(&f.sp28.x, f.sp44);
             func_8025DD7C(f.sp10, 6, 0x46, -1);
         }

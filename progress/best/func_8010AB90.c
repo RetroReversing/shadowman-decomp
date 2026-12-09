@@ -64,13 +64,14 @@ void osCreateMesgQueue(void *, void *, s32);
 extern char D_10AF18[];
 extern char D_10B31C[];
 extern u64 D_80046560[];
+extern u64 data_80046630[];
 extern u64 D_80046630[];
 extern u64 D_80049970[];
-extern s32 D_8004E060;
-extern s32 D_8004E064;
+extern s32 D_8004E060[];
+extern s32 D_8004E064[];
 extern AMInfo D_8004E070[];
 extern char D_8004E0CC[];
-extern volatile u8 D_8004E120;
+extern volatile u8 D_8004E120[];
 extern AMDMABuffer D_8004E130[];
 extern char D_8004E5E0[];
 extern char D_8004E608[];
@@ -82,7 +83,7 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
 {
   s32 i;
   f32 fsize;
-  D_8004E120 = 0;
+  D_8004E120[0] = 0;
   c->dmaproc = D_10B31C;
   c->outputRate = func_80113D80(amc->outputRate);
   {
@@ -94,14 +95,14 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
     }
     fsize = (((f32) d) * ((f32) c->outputRate)) * (*((f32 *) 0x100798));
   }
-  D_8004E060 = (s32) fsize;
-  if (((f32) D_8004E060) < fsize)
+  D_8004E060[0] = (s32) fsize;
+  if (((f32) D_8004E060[0]) < fsize)
   {
-    D_8004E060++;
+    D_8004E060[0]++;
   }
-  if (D_8004E060 & 0xF)
+  if (D_8004E060[0] & 0xF)
   {
-    D_8004E060 = (D_8004E060 & (~0xF)) + 0x10;
+    D_8004E060[0] = (D_8004E060[0] & (~0xF)) + 0x10;
   }
   func_8010EFB0(D_8004E0CC, c);
   D_8004E130[0].node.prev = 0;
@@ -118,16 +119,16 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
     D_8004E070[0].acmd[i] = func_8010EED0(0, 0, c->heap, 1, amc->maxACMDSize * 8);
   }
 
-  D_8004E064 = amc->maxACMDSize;
+  D_8004E064[0] = amc->maxACMDSize;
   for (i = 0; i < 3; i++)
   {
-    D_8004E070[i].data = func_8010EED0(0, 0, c->heap, 1, D_8004E060 * 4);
+    D_8004E070[i].data = func_8010EED0(0, 0, c->heap, 1, D_8004E060[0] * 4);
     D_8004E070[i].mq = D_8004EB10;
     D_8004E070[i].unk14 = 0;
     D_8004E070[i].task = func_8010EED0(0, 0, c->heap, 1, 0x40);
     D_8004E070[i].task->type = 2;
     D_8004E070[i].task->ucode_boot = D_80046560;
-    D_8004E070[i].task->ucode_boot_size = ((u32) D_80046630) - ((char) ((u32) D_80046560));
+    D_8004E070[i].task->ucode_boot_size = ((u32) data_80046630) - ((char) ((u32) D_80046560));
     D_8004E070[i].task->flags = 0;
     D_8004E070[i].task->ucode = D_80046630;
     D_8004E070[i].task->ucode_size = 0x1000;

@@ -101,19 +101,19 @@ void func_8029FE00(void *arg0)
     temp_a0_2 = temp_a0 >> 1;
     ;
     temp_f21 = (*((f32 *) (((char *) arg0) + 4))) + (func_801132A0(((f32) ((*var_s0) * 4)) * temp_f21) * temp_f20_2);
-    temp_f23 = D_8002D200 + ((f32) (0xA0 / ((s32) temp_a0)));
+    temp_f21_own = D_8002D200 + ((f32) (0xA0 / ((s32) temp_a0)));
     temp_f24 = D_8002D204 + ((f32) (0xA0 / ((s32) temp_a1)));
-    func_8021F8CC(temp_f22 - ((f32) ((s32) temp_a0_2)), temp_f21 - ((f32) ((s32) (temp_a1 >> 1))), temp_f22, temp_f21, temp_f23, temp_f24, (s32) p->b4, (s32) p->b5, p->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, var_s1 & 0xFF);
+    func_8021F8CC(temp_f22 - ((f32) ((s32) temp_a0_2)), temp_f21 - ((f32) ((s32) (temp_a1 >> 1))), temp_f22, temp_f21, temp_f21_own, temp_f24, (s32) p->b4, (s32) p->b5, p->wC, 0, 0, 3, 0xFF, 0xFF, 0xFF, var_s1 & 0xFF);
     if ((*((f32 *) (((char *) arg0) + 0x54))) < (*((f32 *) 0x215E60)))
     {
       temp_f20_3 = func_8022EC3C(*((f32 *) 0x215E64));
       var_f0_3 = func_8022EC3C(*((f32 *) 0x215E68));
-      var_f5 = temp_f23 + temp_f20_3;
+      var_f5 = temp_f21_own + temp_f20_3;
     }
     else
     {
       var_f5 = 0.0f;
-      var_f5 += temp_f23;
+      var_f5 += temp_f21_own;
       var_f0_3 = 0.0f;
     }
     p2 = D_8002C1B0;

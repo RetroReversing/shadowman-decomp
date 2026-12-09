@@ -35,7 +35,7 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
         y1 = (arg1->x * m->m[1][0] + arg1->y * m->m[1][1] + arg1->z * m->m[1][2] + m->t[1]) * D_8005EA2C->scaleY;
         x1 = arg1->x * m->m[0][0] + arg1->y * m->m[0][1] + arg1->z * m->m[0][2] + m->t[0];
         do { dx = x1 - x0; } while (0);
-        dy = y1 - y0;
+        do { dy = y1 - y0; } while (0);
         if (dx != 0.0f && dy != 0.0f) {
             f32 k;
             f32 inv;
@@ -45,13 +45,13 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
             k = *(f32 *)0x20213C;
             inv = k / __builtin_sqrtf(dx * dx + dy * dy);
             color = arg4 & 0xFF;
-            f1 = dx * inv * arg2;
+            dx = dx * inv * arg2;
             f0 = dy * inv;
             f0 = f0 * arg2;
-            func_80222C6C(vtx, x1 - f0, y1 + f1, z1, 0, k, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
-            func_80222C6C(vtx + 0x10, x0 - f0, y0 + f1, z0, 0, k, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
-            func_80222C6C(vtx + 0x20, x0 + f0, y0 - f1, z0, 0, 0.0f, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
-            func_80222C6C(vtx + 0x30, x1 + f0, y1 - f1, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
+            func_80222C6C(vtx, x1 - f0, y1 + dx, z1, 0, k, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
+            func_80222C6C(vtx + 0x10, x0 - f0, y0 + dx, z0, 0, k, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
+            func_80222C6C(vtx + 0x20, x0 + f0, y0 - dx, z0, 0, 0.0f, k, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
+            func_80222C6C(vtx + 0x30, x1 + f0, y1 - dx, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], color, D_8002C1B0 + arg3 * 0x10);
             func_8021E81C(vtx, 0, D_80058E68, 4, 2, (u32 *)(D_8002C1B0 + arg3 * 0x10));
         }
     }

@@ -13,11 +13,12 @@ typedef struct E {
 } E;
 
 void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
+  s32 __repair_entry_n;
     E *p;
     u32 i, k;
     u16 off;
     s32 n;
-    s32 cnt;
+    
     u16 c;
     f32 half;
     n = func_8023648C(D_8005E9FC);
@@ -26,7 +27,6 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
     off = 0;
     for (i = 0; i < D_800458E0; i++) arg0[i].type = -1;
     for (i = 0; i < (u32)n; i++) {
-        half = *(f32 *)0x218898;
         p = &arg0[i];
         p->type = func_8023646C(D_8005E9FC) & 0xFF;
         p->s = func_8023646C(D_8005E9FC) & 0xFF;
@@ -38,7 +38,8 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p->h = p->a; p->i = p->b; p->j = p->c;
         p->d = func_8023648C(D_8005E9FC);
         p->e = func_80236544(D_8005E9FC);
-        p->f = func_8023648C(D_8005E9FC) * half;
+        half = *(f32 *)0x218898;
+        p->f = func_8023648C(D_8005E9FC) * (*(f32 *)0x218898);
         p->o = func_8023648C(D_8005E9FC) * half;
         p->p = func_8023648C(D_8005E9FC) * half;
         p->q = func_8023648C(D_8005E9FC);
@@ -46,15 +47,16 @@ void func_802D1180(E *arg0, s32 arg1, s32 arg2, s32 arg3) {
         p->k = func_8023648C(D_8005E9FC) * half;
         p->l = func_8023648C(D_8005E9FC) * half;
         p->g = func_80233D40(D_8005E9FC);
-        cnt = p->type;
-        if ((int)cnt < 6) {
-            if ((int)cnt >= 2) {
-                cnt = func_8023648C(D_8005E9FC);
+        n = p->type;
+        if ((int)n < 6) {
+            if ((int)n >= 2) {
+                __repair_entry_n = n;
+                n = func_8023648C(D_8005E9FC);
+                p->cnt = n;
                 p->vp = (VE *)(*(&arg2) + off);
-                off += cnt * 8;
-                p->cnt = cnt;
+                off += n * 8;
                 while (off & 3) off++;
-                for (k = 0; k < (u32)cnt; k++) {
+                for (k = 0; k < (u32)__repair_entry_n; k++) {
                     p->vp[k].p = *(&arg3) + (func_8023648C(D_8005E9FC) << 3);
                     p->vp[k].f = func_8023648C(D_8005E9FC) * half;
                 }

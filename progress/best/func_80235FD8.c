@@ -30,17 +30,17 @@ s32 func_80235FD8(void *arg0, void *arg1, f32 arg2, u16 arg3)
   f32 temp_fv1f;
   f32 var_fs0;
   s32 var_fp;
-  s32 var_s3;
+  s32 var_s3 = 0;
   void *temp_a1;
   void *temp_s0;
   void *temp_s0_2;
   void *temp_s1;
   void *temp_s2;
   void *var_s7;
-  var_fp = 0;
+  var_fp -= 1;
   var_s7 = NULL;
   sp46 = arg3;
-  for (var_s3 = 0; var_s3 < D_8006196C; var_s3++) {
+  for (; var_s3 < D_8006196C; var_s3++) {
     var_s4 = (char *)&D_8005EA80 + var_s3 * 0xC;
     temp_s2 = *((s32 **) (var_s4 + 8));
     temp_a1 = *((s32 **) (var_s4 + 0));
@@ -92,15 +92,17 @@ s32 func_80235FD8(void *arg0, void *arg1, f32 arg2, u16 arg3)
                 var_fp = 1;
                 if (D_8005EA5C & 8) {
                   D_8006197C = var_s3;
-                  return var_fp;
+                  break;
                 }
                 if (!(D_80061974 <= var_fs0)) {
                   D_80061974 = var_fs0;
-                  D_80061970 = var_fs0;
+                  do {
+        D_80061970 = var_fs0;
+    } while (0);
                   D_8006197C = var_s3;
                   D_80061980 = (s32) ((s16) sp46);
                   if (var_fs0 == 0.0f) {
-                    return var_fp;
+                    break;
                   }
                 }
               }

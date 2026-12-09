@@ -32,7 +32,7 @@ void func_8029E6A8(void *arg0)
 {
   f32 sp30[3];
   
-  u8 sp40[16];
+  u8 sp40[0x8];
   s32 unksp50;
   f32 temp_f0;
   f32 temp_f0_2;
@@ -111,9 +111,10 @@ void func_8029E6A8(void *arg0)
   temp_s1 = *((s32 **) (((char *) arg0) + 0x44));
   if (temp_s1 != NULL)
   {
-    var_s0 = 0;
+    /*__repair_loop_weight*/do {do {do { var_s0 = 0; } while (0);} while (0);} while (0);
     if ((*((u32 *) (((char *) temp_s1) + 0))) != 0)
     {
+      
       do
       {
         temp_a0 = *((s32 *) ((var_s0 * 4) + (*((s32 *) (((char *) temp_s1) + 4)))));
@@ -135,13 +136,13 @@ void func_8029E6A8(void *arg0)
       f32 var_f0_1;
       temp_f0_7 = ((*((f32 *) (((char *) arg0) + 0x54))) / (*((f32 *) (((char *) arg0) + 0x50)))) * inline_fn(0x215D8C);
       temp_f9_2 = inline_fn(0x215D90);
-      if (temp_f9_2 <= temp_f0_7)
+      if (!(temp_f9_2 >= temp_f0_7))
       {
-        var_v1 = ((s32) (temp_f0_7 - temp_f9_2)) | 0x80000000;
+        var_v1 = (s32) temp_f0_7;
       }
       else
       {
-        var_v1 = (s32) temp_f0_7;
+        var_v1 = ((s32) (temp_f0_7 - temp_f9_2)) | 0x80000000;
       }
       var_f0_1 = inline_fn(0x215D94);
       var_t0 = var_v1;

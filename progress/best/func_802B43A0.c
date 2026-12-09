@@ -70,7 +70,8 @@ void func_802B43A0(void *arg0) {
         goto block_7;
     }
     if (temp_s1 == 1) {
-        sp28 = r->v54;
+        do { { long long phantom_wide2 = temp_s1; }
+        sp28 = r->v54; } while (0);
         staged_value = sp28.x - 2.0f * r->v6C.x;
         sp28.x = staged_value;
         staged_value = sp28.y - 2.0f * r->v6C.y;
