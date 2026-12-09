@@ -27,7 +27,7 @@ s32 func_802BA1A0();
 s32 func_802BA1E4();
 extern s32 D_80036B1C;
 extern s32 D_80036DE4;
-extern s32 D_8006A510;
+extern const s32 D_8006A510;
 extern s32 D_8007BD50;
 
 /* Warning: Gap in callee-saved word stack region.
@@ -97,7 +97,7 @@ __repair_addr = (char *)((s8 *)D_8006A510 + 0x88);
         temp_fs1f = *(f32 *)0x216940;
         temp_fs0_6 = func_8022EC3C(temp_fs2) + temp_fs1f;
         temp_fs1 = *(f32 *)0x21693C;
-        temp_fs0f_2 = *(f32 *)0x216944;
+        do { do { temp_fs0f_2 = *(f32 *)0x216944; } while (0); } while (0);
         do { do { func_80299D50(3, sp18, &D_80036DE4, temp_fs0_6, func_8022EC3C(temp_fs1) + temp_fs0f_2, 1); } while (0); } while (0);
         temp_fs0_7 = func_8022EC3C(temp_fs2) + temp_fs1f;
         loop_goto_1:

@@ -196,13 +196,12 @@ void func_8029D5E0(void)
       do
       {
         *((Rec_func_8029D5E0_temp_v0_3 *) temp_v0_3) = *((Rec_func_8029D5E0_temp_v0_3 *) ((((char *) var_s2) + (var_s3 * 0x300)) + 0x2E8));
-        *((f32 *) (((char *) (inline_fn2(var_s2, var_s3) + inline_fn(*D_8007BB24))) + 0x168)) = (f32) ((((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2E8 - temp_f8) * temp_f21);
-        *((f32 *) (((char *) (inline_fn2(var_s2, var_s3) + inline_fn(*D_8007BB24))) + 0x16C)) = (f32) ((((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2EC - oldY) * temp_f21);
-      }
-      while (0);
+        *((f32 *) (((char *) (inline_fn2(var_s2, var_s3) + inline_fn(*D_8007BB24))) + 0x168)) = (f32) ((((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2E8 - temp_f8) * temp_f21); }
+      while (0); *((f32 *) (((char *) (inline_fn2(var_s2, var_s3) + inline_fn(*D_8007BB24))) + 0x16C)) = (f32) ((((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2EC - oldY) * temp_f21);
       *((f32 *) (((char *) ((((char *) var_s2) + (var_s3 * 0x300)) + inline_fn(*D_8007BB24))) + 0x170)) = (f32) ((((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2F0 - oldZ) * temp_f21);
       dx = (((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2E8 - ((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2F4) * var_f9;
-      dy = (((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2EC - ((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2F8) * var_f9;
+      dy = (((Rec_func_8029D5E0_var_s0 *) (((char *) var_s2) + (var_s3 * 0x300)))->m2EC - ((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2F8);
+      dy *= var_f9;
       dz = (((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2F0 - ((Rec_func_8029D5E0_var_s0 *) inline_fn2(var_s2, var_s3))->m2FC) * var_f9;
       var_v1 = 0x1E;
       var_a0 = *D_8007BB24;

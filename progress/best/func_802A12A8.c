@@ -14,7 +14,7 @@ inline static char *inline_fn(void *arg0)
 void func_802A12A8(void *arg0)
 {
   s32 key;
-  u32 sp10;
+  u32 sp10[2];
   f32 temp_f0;
   f32 temp_f0_2;
   f32 temp_f0_3;
@@ -91,12 +91,12 @@ void func_802A12A8(void *arg0)
     if (!(temp_f7_3 <= temp_f0_3))
     {
       var_v1 = (s32) temp_f0_3;
-      sp10 = var_v1;
+      sp10[0] = var_v1;
     }
     else
     {
       var_v1 = ((s32) (temp_f0_3 - temp_f7_3)) | 0x80000000;
-      sp10 = var_v1;
+      sp10[0] = var_v1;
     }
     if (var_v1 != 0)
     {
@@ -154,10 +154,11 @@ void func_802A12A8(void *arg0)
         }
         *((s16 *) (inline_fn(temp_v0_2) + 6)) = 0;
         *((s16 *) (((char *) temp_v0_2) + 0x16)) = 0;
-        *((s16 *) (((char *) temp_v0_2) + 0xA)) = 0;
-        temp_v1 = (((var_v1_2 << 0x18) + ((var_a0 & 0xFF) << 0x10)) + ((var_t0 & 0xFF) << 8)) + *((volatile u8 *) &sp10 + 3);
+        temp_v1 = (((var_v1_2 << 0x18) + ((var_a0 & 0xFF) << 0x10)) + ((var_t0 & 0xFF) << 8));
+        temp_v1 += *((u8 *) sp10 + 3);
         *((s32 *) (inline_fn(temp_v0_2) + 0xC)) = temp_v1;
-        temp_a2 = ((*var_v0)) + ((var_a3 * 0x10));
+        *((s16 *) (((char *) temp_v0_2) + 0xA)) = 0;
+        temp_a2 = ((*var_v0)) + ((var_a3 + (var_a3 * 0xF)));
         *((s16 *) (inline_fn(temp_v0_2) + 8)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
         *((s16 *) (inline_fn(temp_v0_2) + 0x18)) = (s16) ((*((u8 *) (inline_fn(temp_a2) + 4))) << 6);
         *((s32 *) (inline_fn(temp_v0_2) + 0x1C)) = temp_v1;

@@ -33,8 +33,7 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
     void *temp_s0;
 
     if (arg1 == 1) {
-        temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
-        temp_s0 = M2C_FIELD(temp_a1, M2C_UNK **, 0x6C);
+        temp_s0 = M2C_FIELD((temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8)), M2C_UNK **, 0x6C);
         func_802BA1E4(temp_s0, temp_a1, arg0);
         *(Words3 *)sp28 = *(Words3 *)&D_8007BD50;
         if (func_802BA1A0(M2C_FIELD(temp_s0, u8 *, 0x40)) != 2) {
@@ -64,11 +63,9 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
         sp18[1] = D_8006A510.unk84 + func_8022EBE8(temp_fs0);
         sp18[2] = D_8006A510.unk88 + func_8022EBE8(temp_fs0);
         temp_fs2 = *(f32 *)0x2168E4;
-        temp_fs1f = *(f32 *)0x2168EC;
-        temp_fs0 = func_8022EC3C(temp_fs2) + temp_fs1f;
+        temp_fs0 = func_8022EC3C(temp_fs2) + (temp_fs1f = *(f32 *)0x2168EC);
         temp_fs1 = *(f32 *)0x2168E8;
-        temp_fs0f = *(f32 *)0x2168F0;
-        func_80299D50(3, sp18, &D_80036DE4, temp_fs0, func_8022EC3C(temp_fs1) + temp_fs0f, 1);
+        func_80299D50(3, sp18, &D_80036DE4, temp_fs0, func_8022EC3C(temp_fs1) + (temp_fs0f = *(f32 *)0x2168F0), 1);
         temp_fs0 = func_8022EC3C(temp_fs2) + temp_fs1f;
         func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0, func_8022EC3C(temp_fs1) + temp_fs0f, 3);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;

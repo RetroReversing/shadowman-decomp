@@ -23,7 +23,7 @@ extern State *D_8007AFF8;
 extern u16 D_80036270[];
 extern s32 jtbl_2153C0[];
 extern Node *D_80036944;
-extern Obj *D_8006A4FC;
+extern Obj *D_8006A4FC[];
 extern u16 D_8007B240;
 extern u8 D_8007B242;
 extern u16 D_8007B244;
@@ -35,7 +35,7 @@ extern s32 func_80271F88(s32, s32);
 void func_8028C94C(void) {
     u16 temp_v0_2;
     u16 temp_v1;
-    s32 temp_a1;
+    u16 temp_a1;
     s16 n;
 
     temp_v0_2 = D_80036270[D_8007AFF8->unk9A * 3];
@@ -44,11 +44,11 @@ void func_8028C94C(void) {
         D_8007AFF8->unk9A = 0;
         D_8007AFF8->unk9E = D_80036270[0];
     }
-    temp_v1 = D_8007AFF8->unk9A;
-    D_8007AFF8->unkA0 = D_80036270[temp_v1 * 3 + 1];
-    temp_a1 = D_8007AFF8->unk9E;
+    
+    D_8007AFF8->unkA0 = ((struct { struct { u8 _p0[0x1]; u8 f; u8 _p1[0x1]; } items[1]; } *)D_80036270)->items[(D_8007AFF8->unk9A)].f;
     D_8007AFF8->unk9A = D_8007AFF8->unk9A + 1;
-    D_8007AFF8->unkA2 = D_80036270[temp_v1 * 3 + 2];
+    D_8007AFF8->unkA2 = D_80036270[(D_8007AFF8->unk9A) * 3 + 2];
+    temp_a1 = D_8007AFF8->unk9E;
     if ((u32) temp_a1 >= 6U) {
         return;
     }
@@ -74,16 +74,16 @@ void func_8028C94C(void) {
         D_8007AFF8->pos.x = D_80036944[n].pos.x;
         D_8007AFF8->pos.y = D_80036944[n].pos.y;
         D_8007AFF8->pos.z = D_80036944[n].pos.z;
-        if (D_8007AFF8->unkA0 != D_8007B240) {
+        if (D_8007AFF8->unkA0 == D_8007B240) {
+            if (D_8007AFF8->unk96 != D_8007B244) {
+                break;
+            }
+            if ((u8) func_8028D200(*(f32 *) 0x2153D8) == 1) {
+                D_8007AFF8->unk9E = -1; break;
+            }
             break;
         }
-        if (D_8007AFF8->unk96 != D_8007B244) {
             break;
-        }
-        if ((u8) func_8028D200(*(f32 *) 0x2153D8) == 1) {
-            D_8007AFF8->unk9E = -1; break;
-        }
-        break;
     case 1:
         if (D_8007AFF8->unkC0 != 0.0f) {
             D_8007AFF8->unk9E = -1;
@@ -106,22 +106,22 @@ void func_8028C94C(void) {
         func_8028CD34();
         D_8007AFF8->unk94 = D_8007AFF8->unkA0;
         n = D_8007AFF8->table[(u16) D_8007AFF8->unkA0][D_8007AFF8->unk96];
-        D_8007AFF8->pos.x = D_8006A4FC->pos.x;
-        D_8007AFF8->pos.z = D_8006A4FC->pos.z;
+        D_8007AFF8->pos.x = D_8006A4FC[0]->pos.x;
+        D_8007AFF8->pos.z = D_8006A4FC[0]->pos.z;
         D_8007AFF8->pos.y = D_80036944[n].pos.y;
-        if (D_8007AFF8->unkA0 != D_8007B242) {
+        if (D_8007AFF8->unkA0 == D_8007B242) {
+            if (D_8007AFF8->unk94 != D_8007B242) {
+                func_80271F88(5, 100);
+                break;
+            }
+            if ((u8) func_8028D200(*(f32 *) 0x2153DC) != 1) {
+                func_80271F88(5, 100);
+                break;
+            }
+            D_8007AFF8->unk9E = -1; break;
+        }
             func_80271F88(5, 100);
             break;
-        }
-        if (D_8007AFF8->unk94 != D_8007B242) {
-            func_80271F88(5, 100);
-            break;
-        }
-        if ((u8) func_8028D200(*(f32 *) 0x2153DC) != 1) {
-            func_80271F88(5, 100);
-            break;
-        }
-        D_8007AFF8->unk9E = -1; break;
     case 3:
     case 4:
     case 5:

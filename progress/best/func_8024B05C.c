@@ -154,7 +154,7 @@ block_41:
         temp_ft0 = (var_fv1f * (*(f32 *)((s8 *)temp_s0 + 0x34))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 4))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 8)));
         sp20[0] = temp_ft0;
         sp20[1] = (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0xC))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x10))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 0x14)));
-        sp20[2] = (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x18))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x1C))) + (temp_ft0f * (*(f32 *)((s8 *)temp_v0_2 + 0x20)));
+        do { f32 *t = sp20; t[2] = (var_fv1f * (*(f32 *)((s8 *)temp_v0_2 + 0x18))) + (temp_ft1 * (*(f32 *)((s8 *)temp_v0_2 + 0x1C))) + ((*(f32 *)((s8 *)temp_v0_2 + 0x20)) * temp_ft0f); } while (0);
         (*(f32 *)((s8 *)temp_s0 + 0x24)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0xC)) + temp_ft0);
         (*(f32 *)((s8 *)temp_s0 + 0x28)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0x10)) + sp20[1]);
         (*(f32 *)((s8 *)temp_s0 + 0x2C)) = (f32) ((*(f32 *)((s8 *)temp_s1 + 0x14)) + sp20[2]);

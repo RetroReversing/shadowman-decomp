@@ -68,8 +68,7 @@ extern Vec5 D_2D6D80;
 extern s32 D_2D7DD0;
 extern s32 D_2D8010;
 extern u32 D_80000318;
-extern u16 D_80000320;
-extern u16 D_80000322;
+extern u16 D_80000320[2];
 extern s8 D_8001E400;
 extern s8 D_8002C1BC;
 extern s32 D_8002D18C;
@@ -102,7 +101,7 @@ void func_802D810C(void)
   D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, sp18.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
-  D_80000320 = 0;
+  D_80000320[0] = 0;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
   func_8022E66C();
@@ -138,7 +137,7 @@ void func_802D810C(void)
     case 0:
       func_80107D8C(0, 0x4B, 0, 0x7F);
       func_8022DDD0(1, 0x1E, 0, 0, 0);
-      D_80000322 = 0;
+      D_80000320[1] = 0;
       D_8007DB78.f90 = 1;
       D_8007DB78.f2 = 1;
       D_8007DB78.fA = 1;
@@ -195,9 +194,9 @@ void func_802D810C(void)
 
   }
 
-  if (D_80059818 != D_80000322)
+  if (D_80059818 != D_80000320[1])
   {
-    func_8022DAF0(D_80000322);
+    func_8022DAF0(D_80000320[1]);
   }
   func_80229470(D_8007DB68.ptr->unk4);
   func_802DA500();

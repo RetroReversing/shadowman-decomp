@@ -90,7 +90,6 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
   SpawnNode *freeNode;
   SpawnDef *info = def;
   SpawnEntry *entry;
-  SpawnEntry *entry_w2;
   u32 i;
   u32 count;
   f32 scale;
@@ -113,7 +112,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
     {
       if (info->entries[0].sound4C.word != (-1))
       {
-        func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0);
+        do { func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0); } while (0);
       }
       fail:
       node = NULL;
@@ -147,13 +146,15 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
     }
     if (dir != NULL)
     {
+do {
       node->dir = *dir; node->flags = flags;
-    }
+} while (0);
+}
     else
     {
       node->dir = D_80036B1C; node->flags = flags;
     }
-    node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = ((u8) flags) & 0xFB;
+    do { node->def = def; node->unk4E = 0; node->unk51 = 0; node->unk18 = 0; node->flags = ((u8) flags) & 0xFB;
     if (info->entries[node->index].flags & 1)
     {
       func_8025D960(&node->dir);
@@ -184,16 +185,15 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s8 flags, 
       }
       node->unk3C = converted;
     }
-    node->unk24 = info->entries[node->index].unk08; subtype = info->subtype; node->subtype = subtype;
+    node->unk24 = info->entries[node->index].unk08; } while (0); subtype = info->subtype; node->subtype = subtype;
   }
   while (0);
   if ((D_800458F0 == 0) || (((s16) subtype) != 2))
   {
     func_802A64B0(node, 0);
-    entry_w2 = node->index + node->def->entries;
-    if (entry_w2->sound38.word != (-1))
+    if ((node->index + node->def->entries)->sound38.word != (-1))
     {
-      node->sound = func_80109918((s32) (&node->pos), 0x7F, entry_w2->sound38.half.low);
+      node->sound = func_80109918((s32) (&node->pos), 0x7F, (node->index + node->def->entries)->sound38.half.low);
     }
   }
   node->next = D_8007BD64;

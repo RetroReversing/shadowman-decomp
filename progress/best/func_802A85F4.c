@@ -53,6 +53,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
   void *temp_s0;
   void *temp_s0_2;
   f32 temp;
+    { long long phantom_wide = arg1; }
   if (arg1 == 1)
   {
     f32 temp_f21_arm;
@@ -62,13 +63,14 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp98 = D_8007BD50;
     if (func_802BA1A0(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
     {
+      f32 temp_f21_arm_a1;
       temp_f20 = *(f32 *)0x216354;
       sp98.x += func_8022EBE8(temp_f20);
       sp98.y += func_8022EBE8(temp_f20);
       sp98.z += func_8022EBE8(temp_f20);
-      temp_f21_arm = func_8022EC3C(*(f32 *)0x216358) + *(f32 *)0x21635C;
+      temp_f21_arm_a1 = func_8022EC3C(*(f32 *)0x216358) + *(f32 *)0x21635C;
       temp_f20_2 = *(f32 *)0x216360;
-      func_8029CFA0(&sp98.x, &D_80036B1C, temp_f21_arm, func_8022EC3C(temp_f20_2) + temp_f20_2);
+      func_8029CFA0(&sp98.x, &D_80036B1C, temp_f21_arm_a1, func_8022EC3C(temp_f20_2) + temp_f20_2);
       *(s32 *)((char *)arg0 + 0x30) = 0;
       return;
     }
@@ -117,19 +119,19 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp58.f[0] = temp_f0_2;
     temp_f0_3 = *(f32 *)((char *)temp_s0_2 + 4);
     sp58.f[1] = temp_f0_3;
-    temp_f0_4 = *(f32 *)((char *)temp_s0_2 + 8);
-    sp58.f[2] = temp_f0_4;
+    
+    sp58.f[2] = (*(f32 *)((char *)temp_s0_2 + 8));
     temp_f2_2 = *(f32 *)((char *)temp_s0_2 + 0xC);
-    temp_f1_2 = (((temp_f1 * temp_f0_2) + (temp_f2 * temp_f0_3)) + (temp_f9 * temp_f0_4) + temp_f2_2) * (*(f32 *)0x216378);
+    temp_f1_2 = (((temp_f1 * temp_f0_2) + (temp_f2 * temp_f0_3)) + (temp_f9 * (*(f32 *)((char *)temp_s0_2 + 8))) + temp_f2_2) * (*(f32 *)0x216378);
     sp58.f[3] = temp_f2_2;
     sp28.x = d0 - (*(f32 *)((char *)temp_s0_2 + 0) * temp_f1_2);
     sp28.y = d1 - (*(f32 *)((char *)temp_s0_2 + 4) * temp_f1_2);
     temp_f21_2 = *(f32 *)0x21637C;
     spA8 = temp_f1_2;
     temp = 0.0f;
+    sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);
     sp38.z = temp;
     sp38.x = temp;
-    sp28.z = d2 - (*(f32 *)((char *)temp_s0_2 + 8) * temp_f1_2);
     temp_f20_5 = *(f32 *)0x216384;
     sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;
     temp_f21 = func_8022EC3C(temp_f20_5) + *(f32 *)0x216388;

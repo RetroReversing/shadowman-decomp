@@ -103,7 +103,7 @@ void func_802CCD90(void) {
     w.z += v.z;
     func_802BAAF8(&v, &w, rad);
     pl = &D_8006A510;
-    if (pl->x78 != 0) {
+    do { if (pl->x78 != 0) {
         D_80061A10 = pl->x8C;
         if (fabsf(pl->x8C->x1C[pl->x90->x8].y) < K(0x2187B0)) {
             w.y += K(0x2187B4);
@@ -122,6 +122,6 @@ void func_802CCD90(void) {
                 D_80075568.x10 *= K(0x2187BC);
             }
         }
-    }
+    } } while (0);
     if (D_8002D424 & 0x80) func_8023DF7C(&D_80075568, &D_80075518, 0x28, 0xA, 0, 2);
 }

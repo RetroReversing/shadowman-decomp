@@ -133,7 +133,7 @@ void func_8029F6F8(FlareSource *source) {
                 if (!(limit <= intensity)) {
                     alpha = (s32)intensity;
                 } else {
-                    alpha = (s32)(intensity - limit) | 0x80000000;
+                    alpha = (s32)(intensity - limit); alpha = alpha | 0x80000000;
                 }
                 size = *(f32 *)0x215E28;
                 func_8021E990(source->pos.x, source->pos.y, source->pos.z, size, size,
