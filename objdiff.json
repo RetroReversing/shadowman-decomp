@@ -11759,9 +11759,10 @@
       "name": "code_80255E40/func_80259AB8",
       "target_path": "build/asm/nonmatchings/code_80255E40/func_80259AB8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80255E40/func_80259AB8.c"
+      },
+      "base_path": "build/src/code_80255E40/func_80259AB8.o"
     },
     {
       "name": "code_80255E40/func_80259F34",
