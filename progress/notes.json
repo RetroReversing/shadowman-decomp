@@ -13970,15 +13970,6 @@
   "score_after": 28105
  },
  {
-  "function": "func_80276424",
-  "text": "Best score 8353 (revision 00072455e577c98db3e7). The draft's broken f64 expression is fixed (line ~346 now a plain f32 sum of offsets 0x24/0x28/0x2C). Remaining diff: frame size is -0x30 in candidate vs -0x70 in target, so the target has many more saved locals; the target stores s-registers at 0x50..0x6C while candidate stores them at 0x10..0x2C. Also the target has 3x `lui $s5, %hi(D_8007AFF8)` and the candidate loads D_8007AFF8 via `lui $s3`. Next step: enlarge the local stack by declaring more live temporaries across the calls (e.g. make temp_v0_3..temp_v0_11 and temp_s0_2 live across func_8023CEE0), then recompile and recheck register order.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795546912.3780134,
-  "score_before": 8353,
-  "score_after": 8353,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
- },
- {
   "function": "func_802234F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile yet. The machine draft fails on `round.w.s` (unknown to m2c), so there is no usable C. Next step: write the C by hand from get_assembly, starting with the floating-point rounding block (round.w.s, then s16 field stores at offsets -0xD and -0xB), then compile_and_diff the whole function.",
   "by": "claude-haiku-low-1",
@@ -69269,14 +69260,6 @@
   "score_after": 35791
  },
  {
-  "function": "func_80276424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved draft (revision 00072455e577c98db3e7) fails to parse with the SN64 compiler: func.sn.i:416-437 (`data definition has no type or storage class`, parse error before `s32`). Those lines are the extern declarations after `extern M2C_UNK D_212078;`, and the m2c `M2C_UNK (*temp_s0)();` local and the `temp_v0_2 = ... , M2C_FIELD(...) = ...` comma expression in the if-condition are likely culprits too. Next step: fix the parse errors first (declare `temp_s0` as a plain function pointer, split the comma-assignment in the `if` into separate statements), then compile once to get a real baseline. Target frame is -0x70; the saved best has -0x30, so the s-register spill block is missing.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879885.4572272,
-  "score_before": 8353,
-  "score_after": 8353
- },
- {
   "function": "func_802234F4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Claimed func_802234F4 (2648 bytes, 662 insns). No candidate C exists; the m2c draft fails on round.w.s (three occurrences, used for s16 stores at offsets -0xD and -0xB). Hand-writing the whole function from get_assembly is too large for one low-effort session. Next step: write the first block (prologue, stack args at 0x60/0x67/0x6B, the sh $s4 0x26($sp) init) and the round.w.s block as a standalone C snippet, compile_and_diff just that, then extend.",
   "by": "claude-haiku-low-2",
@@ -90758,15 +90741,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e1b8f5deab244ec3e922c06fe88b15a5e69faeb7e346398ab7fa6e7a1443a2f9"
  },
  {
-  "function": "func_80276424",
-  "text": "Not attempted in depth (2716 bytes). Saved draft fails to parse with SN64 because of goto labels and stray extern lines. Next step: rewrite the m2c draft without gotos, using structured if/else. Compile the first block first and check that the frame is -0x70.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796189985.4656801,
-  "score_before": 8166,
-  "score_after": 8166,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
- },
- {
   "function": "func_8023F818",
   "text": "A clean rewrite with `extern f32 sqrtf(f32)` in the style of the matched donor func_80234B70 scored 2075. It still emits the sqrtf call, a stack frame and saved registers. The target has no frame and no call. Next step: look at how the donor's generated code gets inline sqrt.s. The donor tests n != 0, so check whether a zero guard or a compare against a constant is what lets GCC drop the fallback call.",
   "by": "claude-sonnet-5-5-low-2",
@@ -99800,14 +99774,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0ac1846e7acff725144d696388ed67c93d9202444048f768aa149aeb06b0e07d"
  },
  {
-  "function": "func_80276424",
-  "text": "Inherited candidate is empty (revision e3b0c44298fc1c149afb). Redraft without declarations was refused; get_function supplied a machine draft, but its compile is blocked by unresolved `?` typedef and malformed generated syntax (errors around func.sn.i:452-473). No compile_and_diff candidate could be submitted. Next step: recover complete machine draft from get_function(section=\"candidate\") and repair declarations/syntax, then compile.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234758.6465428,
-  "score_before": 4130,
-  "score_after": 4130
- },
- {
   "function": "func_802234F4",
   "text": "Best current revision fd9b58ac3eaa4733544a scores 35040 after changing texture_cmd temp_t4 from s32 to u16 (improved from 35220). Large 603-row mismatch remains, initially move $t8,$a3 vs move $t9,$zero and early frame/prologue divergence. Local repair batch tried loop_goto_form (35220) and clean_rewrite (35510); wide_local_to_halfword selected at 35040. Next step: inspect get_assembly focus=mismatch against current source around the prologue and infer parameter/local allocation/control flow. More than 60 generated repair options remain but the repair batch only tested three.",
   "by": "codex-gpt-6-luna-low-21",
@@ -101226,15 +101192,6 @@
   "score_before": 59887,
   "score_after": 14262,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
-  "function": "func_80276424",
-  "text": "Saved revision 91f52108d4af37de1a15 scored 2535 (cap auto-release). Confirmed func_80276148 is u16(void) from its matched body. Corrected its phantom arguments, the 0x6C callback-table stride, and both paths to D_8007B09C, then tested a single shared tail cast. Remaining structure includes duplicated tail shifts, first matrix transform scheduling, and byte tag compares. Next step: try placing the first m7E clear after calculating the Z expression in a float local and before storing Z; target executes lhu/andi/sh after preparing Z. The other proposed tail variants were not run at the cap.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262937.6903298,
-  "score_before": 2630,
-  "score_after": 2535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
  },
  {
   "function": "func_802630C8",
@@ -119575,14 +119532,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_80276424",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft has `data definition has no type or storage class` at the extern block (typedef'd UpdateEntry/D_00212078 and the `M2C_UNK (*temp_s0)()` local). Next step: replace those with plain `extern struct {...} D_212078[]` and `void (*fn)(void)`, then compile the draft and fix the goto-heavy flow (block_53/55/92/93) into if/else.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544230.3176136,
-  "score_before": 2535,
-  "score_after": 2535
- },
- {
   "function": "func_802630C8",
   "text": "Best saved 15712 (rev 5b137d2b0dec4ab75d28, target 677 insns / mine 674). Fix found: split the 3 id compares into nested ifs (`if (id != 0x76) if (id != 0x77) if (id != 0x78) if (...)`) so GCC doesn't fold them into a range test (16862 -> 15712). Remaining first diff at row 79: target computes the 3x3 matrix*vector with x/y rows interleaved. Tried: `extern f32 D_8002D390[3][3]` plus a plain `static` helper xform3(f32(*m)[3],CameraVec*in,CameraVec*out): NOT inlined (jal emitted, score 17117). Next step: declare D_8002D390 as f32[3][3], make the helper `static inline` (or hand-expand with m[r][c]), and apply to all 3 matrix blocks (sp50 in->out, sp40->sp10, focus->sp10). D_80030CD4 (target +0x80030CD4, mine +0x80030CD8) likely needs a typed struct instead of M2C_FIELD offsets.",
   "by": "claude-sonnet-high-1",
@@ -119815,15 +119764,6 @@
   "score_before": 9750,
   "score_after": 9560,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
- },
- {
-  "function": "func_80276424",
-  "text": "679 insns, goto-heavy; m2c draft doesn't compile as-is (typedef'd D_00212078/UpdateEntry and `M2C_UNK (*temp_s0)(void)` give parse errors). Only a stub compiled (67517). Next step: use `extern struct { char pad0[0x60]; void (*update)(void); char pad64[8]; } D_212078[];` and `void (*fn)(void)`, restructure as if(D_80074BF4 & 1){...} if(D_80074BF4 & 2){...} func_802763B4((s16)temp_s6), then compile once to measure.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545345.8084657,
-  "score_before": 2535,
-  "score_after": 2535,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
  },
  {
   "function": "func_8029E4BC",
@@ -136733,5 +136673,65 @@
   "score_before": 3775,
   "score_after": 2865,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
+ },
+ {
+  "function": "func_80276424",
+  "text": "Best score 8353 (revision 00072455e577c98db3e7). The draft's broken f64 expression is fixed (line ~346 now a plain f32 sum of offsets 0x24/0x28/0x2C). Remaining diff: frame size is -0x30 in candidate vs -0x70 in target, so the target has many more saved locals; the target stores s-registers at 0x50..0x6C while candidate stores them at 0x10..0x2C. Also the target has 3x `lui $s5, %hi(D_8007AFF8)` and the candidate loads D_8007AFF8 via `lui $s3`. Next step: enlarge the local stack by declaring more live temporaries across the calls (e.g. make temp_v0_3..temp_v0_11 and temp_s0_2 live across func_8023CEE0), then recompile and recheck register order.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795546912.3780134,
+  "score_before": 8353,
+  "score_after": 8353,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
+ },
+ {
+  "function": "func_80276424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved draft (revision 00072455e577c98db3e7) fails to parse with the SN64 compiler: func.sn.i:416-437 (`data definition has no type or storage class`, parse error before `s32`). Those lines are the extern declarations after `extern M2C_UNK D_212078;`, and the m2c `M2C_UNK (*temp_s0)();` local and the `temp_v0_2 = ... , M2C_FIELD(...) = ...` comma expression in the if-condition are likely culprits too. Next step: fix the parse errors first (declare `temp_s0` as a plain function pointer, split the comma-assignment in the `if` into separate statements), then compile once to get a real baseline. Target frame is -0x70; the saved best has -0x30, so the s-register spill block is missing.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879885.4572272,
+  "score_before": 8353,
+  "score_after": 8353
+ },
+ {
+  "function": "func_80276424",
+  "text": "Not attempted in depth (2716 bytes). Saved draft fails to parse with SN64 because of goto labels and stray extern lines. Next step: rewrite the m2c draft without gotos, using structured if/else. Compile the first block first and check that the frame is -0x70.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796189985.4656801,
+  "score_before": 8166,
+  "score_after": 8166,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
+ },
+ {
+  "function": "func_80276424",
+  "text": "Inherited candidate is empty (revision e3b0c44298fc1c149afb). Redraft without declarations was refused; get_function supplied a machine draft, but its compile is blocked by unresolved `?` typedef and malformed generated syntax (errors around func.sn.i:452-473). No compile_and_diff candidate could be submitted. Next step: recover complete machine draft from get_function(section=\"candidate\") and repair declarations/syntax, then compile.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234758.6465428,
+  "score_before": 4130,
+  "score_after": 4130
+ },
+ {
+  "function": "func_80276424",
+  "text": "Saved revision 91f52108d4af37de1a15 scored 2535 (cap auto-release). Confirmed func_80276148 is u16(void) from its matched body. Corrected its phantom arguments, the 0x6C callback-table stride, and both paths to D_8007B09C, then tested a single shared tail cast. Remaining structure includes duplicated tail shifts, first matrix transform scheduling, and byte tag compares. Next step: try placing the first m7E clear after calculating the Z expression in a float local and before storing Z; target executes lhu/andi/sh after preparing Z. The other proposed tail variants were not run at the cap.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262937.6903298,
+  "score_before": 2630,
+  "score_after": 2535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
+ },
+ {
+  "function": "func_80276424",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The m2c draft has `data definition has no type or storage class` at the extern block (typedef'd UpdateEntry/D_00212078 and the `M2C_UNK (*temp_s0)()` local). Next step: replace those with plain `extern struct {...} D_212078[]` and `void (*fn)(void)`, then compile the draft and fix the goto-heavy flow (block_53/55/92/93) into if/else.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544230.3176136,
+  "score_before": 2535,
+  "score_after": 2535
+ },
+ {
+  "function": "func_80276424",
+  "text": "679 insns, goto-heavy; m2c draft doesn't compile as-is (typedef'd D_00212078/UpdateEntry and `M2C_UNK (*temp_s0)(void)` give parse errors). Only a stub compiled (67517). Next step: use `extern struct { char pad0[0x60]; void (*update)(void); char pad64[8]; } D_212078[];` and `void (*fn)(void)`, restructure as if(D_80074BF4 & 1){...} if(D_80074BF4 & 2){...} func_802763B4((s16)temp_s6), then compile once to measure.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545345.8084657,
+  "score_before": 2535,
+  "score_after": 2535,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:38e078aeaba90918797d5816377cd075596abc4a46ae4e9e49271efa06d6bcf9"
  }
 ]
