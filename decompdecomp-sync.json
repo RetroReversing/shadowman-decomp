@@ -2028,7 +2028,11 @@
     "src/code_8026C95C_1E66AA0/func_80276EC0.c": "08f168f5a734394a57d43accce0166b045e1d6825e4a8bcd85ee08c639aab532",
     "src/code_80103060_0044FC/func_801038FC.c": "f4f964c516634b8836a72889a1568bf735b8b151669837f4ff9f1966e762347d",
     "src/code_80255E40/func_80257A6C.c": "3d6ac4f1f640945f579f474f921f14276b52639b898feb2fc8ed7f7dfc998bfe",
-    "src/code_80103060_00E090/func_8010D64C.c": "1a27104051d1fff271566d824f9353b541aa94a659a457338206a776ed99d0ee"
+    "src/code_80103060_00E090/func_8010D64C.c": "1a27104051d1fff271566d824f9353b541aa94a659a457338206a776ed99d0ee",
+    "src/code_8021D4C0_1E424AC/func_802528CC.c": "47fdabe17277ea7dc82b3229a7735c29c315266d92b4c3e3ab5a655b4e915b62",
+    "src/code_802B9794/func_802BE3D8.c": "2b521a66481ce353c6c7b3bfeb326482b5b9fa0dfe2c8a894ce398fb14383e64",
+    "src/code_80103060_01A070/func_801198C4.c": "f78e4997037f1d9ca75ced9dddc2da8f65072e138bbb7adf3e672f404ee0a40a",
+    "src/code_802D7DD0/func_802DD200.c": "56d2a1f9786170ad4dced5f4c8ad22dbd0c31eba16163410bd2407d430013590"
   },
   "accepted": [
     "__allocParam",
@@ -2348,6 +2352,7 @@
     "func_80118D24",
     "func_80119190",
     "func_80119470",
+    "func_801198C4",
     "func_80119E54",
     "func_8011A8C4",
     "func_8011ABB4",
@@ -2901,6 +2906,7 @@
     "func_802525C8",
     "func_8025260C",
     "func_802527F4",
+    "func_802528CC",
     "func_80252BF8",
     "func_80252E84",
     "func_80253024",
@@ -3689,6 +3695,7 @@
     "func_802BDFA8",
     "func_802BE0A8",
     "func_802BE2D0",
+    "func_802BE3D8",
     "func_802BF468",
     "func_802BF5B4",
     "func_802BF78C",
@@ -4037,6 +4044,7 @@
     "func_802DCF28",
     "func_802DCFB4",
     "func_802DD030",
+    "func_802DD200",
     "func_802DD63C",
     "func_802DD8F0",
     "func_802DDA6C",
@@ -4230,14 +4238,6 @@
       "reason": "Function is not yet byte-identical."
     },
     {
-      "function": "func_802296C4",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_80229840",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "func_8022F17C",
       "reason": "Function is not yet byte-identical."
     },
@@ -4294,31 +4294,7 @@
       "reason": "Function is not yet byte-identical."
     },
     {
-      "function": "func_8024F920",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_8024FB70",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "func_80251BD4",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_802536E8",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_80253BA0",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_80253F08",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_802594A4",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -4335,10 +4311,6 @@
     },
     {
       "function": "func_80261CFC",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_80267AF4",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -4406,14 +4378,6 @@
       "reason": "Function is not yet byte-identical."
     },
     {
-      "function": "func_802D9F5C",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_802DA048",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "func_802DA2BC",
       "reason": "Function is not yet byte-identical."
     },
@@ -4446,6 +4410,14 @@
       "reason": "func.sn.i:157: conflicting types for `func_8011B7E0'\nfunc.sn.i:40: previous declaration of `func_8011B7E0'\nSN64 compilation failed: Command '/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo' returned non-zero exit status exit status: 33.\n"
     },
     {
+      "function": "func_802296C4",
+      "reason": "func_802296C4: not identical yet\n  - the ROM has no bytes at jtbl_201DB0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DB0 (36 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_80229840",
+      "reason": "func_80229840: not identical yet\n  - the ROM has no bytes at jtbl_201DE0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DE0 (36 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_8022A984",
       "reason": "func_8022A984: not identical yet\n  - unverified constant at 0x00201E44 (4 bytes); add a reviewed data mapping"
     },
@@ -4458,24 +4430,64 @@
       "reason": "func_80236A18: not identical yet"
     },
     {
+      "function": "func_8024F920",
+      "reason": "func_8024F920: not identical yet\n  - the ROM has no bytes at jtbl_203110 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00203110 (28 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_8024FB70",
+      "reason": "func_8024FB70: not identical yet\n  - the ROM has no bytes at jtbl_203140 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00203140 (28 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_802536E8",
+      "reason": "func_802536E8: not identical yet\n  - the ROM has no bytes at jtbl_203380 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00203380 (20 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_80253BA0",
+      "reason": "func_80253BA0: not identical yet\n  - the ROM has no bytes at jtbl_2033A8 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002033A8 (20 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_80253F08",
+      "reason": "func_80253F08: not identical yet\n  - the ROM has no bytes at jtbl_2033D8 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002033D8 (28 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_802594A4",
+      "reason": "func_802594A4: not identical yet\n  - the ROM has no bytes at jtbl_2038B0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002038B0 (24 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_8025C2B0",
       "reason": "func_8025C2B0: not identical yet"
+    },
+    {
+      "function": "func_80267AF4",
+      "reason": "func_80267AF4: not identical yet\n  - the ROM has no bytes at jtbl_20DF50 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x0020DF50 (20 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_80268678",
       "reason": "func_80268678: not identical yet"
     },
     {
+      "function": "func_8026BA68",
+      "reason": "20E450 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E454 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E458 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E45C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E460 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E464 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E468 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E46C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E470 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E474 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E478 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E47C (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E480 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E484 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E488 (4 bytes); add a reviewed data mapping\n  - unverified constant at 0x0020E48C (4 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_8027E300",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nje9cvf3/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nje9cvf3/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ioxbgohx/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ioxbgohx/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_8027EC00",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nje9cvf3/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-nje9cvf3/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ioxbgohx/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-ioxbgohx/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_802D69E0",
       "reason": "func_802D69E0: not identical yet"
+    },
+    {
+      "function": "func_802D9F5C",
+      "reason": "func_802D9F5C: not identical yet\n  - the ROM has no bytes at jtbl_2D6E60 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002D6E60 (264 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_802DA048",
+      "reason": "func_802DA048: not identical yet\n  - the ROM has no bytes at jtbl_2D6F68 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002D6F68 (260 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_802DED94",
@@ -4483,7 +4495,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 2132,
+  "matched_app": 2137,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
