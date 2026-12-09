@@ -4128,6 +4128,10 @@
       "reason": "No corresponding repository function boundary."
     },
     {
+      "function": "func_80279A60",
+      "reason": "No corresponding repository function boundary."
+    },
+    {
       "function": "func_8027E380",
       "reason": "No corresponding repository function boundary."
     },
@@ -4236,18 +4240,6 @@
       "reason": "Extra function bodies could not be isolated safely; preserve assembly and review helper linkage."
     },
     {
-      "function": "func_80222088",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_802296C4",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
-      "function": "func_80229840",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "func_8022F17C",
       "reason": "Function is not yet byte-identical."
     },
@@ -4348,7 +4340,15 @@
       "reason": "Function is not yet byte-identical."
     },
     {
+      "function": "func_802B3758",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
       "function": "func_802B6E54",
+      "reason": "Function is not yet byte-identical."
+    },
+    {
+      "function": "func_802B7A44",
       "reason": "Function is not yet byte-identical."
     },
     {
@@ -4416,6 +4416,18 @@
       "reason": "func.sn.i:157: conflicting types for `func_8011B7E0'\nfunc.sn.i:40: previous declaration of `func_8011B7E0'\nSN64 compilation failed: Command '/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo' returned non-zero exit status exit status: 33.\n"
     },
     {
+      "function": "func_80222088",
+      "reason": "func_80222088: not identical yet\n  - the ROM has no bytes at jtbl_200150 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00200150 (28 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_802296C4",
+      "reason": "func_802296C4: not identical yet\n  - the ROM has no bytes at jtbl_201DB0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DB0 (36 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_80229840",
+      "reason": "func_80229840: not identical yet\n  - the ROM has no bytes at jtbl_201DE0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00201DE0 (36 bytes); add a reviewed data mapping"
+    },
+    {
       "function": "func_8022A984",
       "reason": "func_8022A984: not identical yet\n  - unverified constant at 0x00201E44 (4 bytes); add a reviewed data mapping"
     },
@@ -4446,6 +4458,10 @@
     {
       "function": "func_8024FB70",
       "reason": "func_8024FB70: not identical yet\n  - the ROM has no bytes at jtbl_203140 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x00203140 (28 bytes); add a reviewed data mapping"
+    },
+    {
+      "function": "func_80250834",
+      "reason": "func_80250834: not identical yet\n  - the ROM has no bytes at jtbl_2031E8 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x002031E8 (28 bytes); add a reviewed data mapping"
     },
     {
       "function": "func_802536E8",
@@ -4481,11 +4497,11 @@
     },
     {
       "function": "func_8027E300",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-w2byc6g3/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-w2byc6g3/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_8027EC00",
-      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-w2byc6g3/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-w2byc6g3/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
+      "reason": "Traceback (most recent call last):\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1995, in one\n    return check_function(name, inputs, include_dirs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/vd/7k46m_qx67lbdndlsxqhgbsh0000gn/T/decomp-repository-sync-rkgj_l2z/build.py\", line 1884, in check_function\n    target = match.target_from_split(rf, table.resolve, big, B.get(\"gp\") or 0)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/rom/match.py\", line 125, in target_from_split\n    code = b\"\".join(ln.word.to_bytes(4, \"big\" if big_endian else \"little\") for ln in fn.lines)\n                                                                                     ^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'lines'\n"
     },
     {
       "function": "func_80290BE0",
@@ -4513,7 +4529,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 2142,
+  "matched_app": 2147,
   "build_tools": {
     "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
