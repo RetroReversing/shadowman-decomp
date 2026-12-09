@@ -129,14 +129,15 @@ s32 __repair_phase_i;
     f32 minSpeed;
     f32 slowDown;
     f32 period;
+    f32 mark;
 
     PuzzleModel *keepPlatform;
     switch (state->mode) {
     case 0:
         state->index = model->command;
+        state->speed = PUZZLE_FLOAT(0x2036D0);
         state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
         state->mode = 1;
-        state->speed = PUZZLE_FLOAT(0x2036D0);
         break;
     case 1:
         node = *D_80030C58[model->room];
@@ -166,10 +167,10 @@ s32 __repair_phase_i;
                     break;
                 case 3:
                     if (partModel->group == state->index) {
-                        D_8005EA0C = partModel->room;
                         state->arm1 = partModel;
-                        i++;
+                        D_8005EA0C = partModel->room;
                         state->sound1 = func_80109918((s32)&partModel->pos, 0x7F, 0x19D);
+                        i++;
                     }
                     break;
                 case 4:
@@ -180,10 +181,10 @@ s32 __repair_phase_i;
                     break;
                 case 5:
                     if (partModel->group == state->index) {
-                        D_8005EA0C = partModel->room;
                         state->arm2 = partModel;
-                        i++;
+                        D_8005EA0C = partModel->room;
                         state->sound2 = func_80109918((s32)&partModel->pos, 0x7F, 0x19E);
+                        i++;
                     }
                     break;
                 case 14:
@@ -198,7 +199,13 @@ s32 __repair_phase_i;
             node = node->next;
         }
         D_8005EA0C = room;
-        if (i != 4 || !state->parts[0] || !state->parts[1] || !state->parts[2]) {
+        if (i != 4) {
+            state->mode = 6;
+        } else if (!state->parts[0]) {
+            state->mode = 6;
+        } else if (!state->parts[1]) {
+            state->mode = 6;
+        } else if (!state->parts[2]) {
             state->mode = 6;
         } else if (func_8026E2F4(flags.flag[state->index])) {
             for (i = 0; i < 3; i++) {
@@ -225,10 +232,15 @@ s32 __repair_phase_i;
             }
             model->command = 0;
         }
-        if (state->speed < PUZZLE_FLOAT(0x20371C)) {
-            state->speed += D_80074BC0 * PUZZLE_FLOAT(0x203720);
-            if (PUZZLE_FLOAT(0x20371C) < state->speed) {
-                state->speed = PUZZLE_FLOAT(0x20371C);
+        {
+            f32 cur;
+            do { cur = state->speed; } while (0);
+            if (cur < PUZZLE_FLOAT(0x20371C)) {
+                f32 next = cur + D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                state->speed = next;
+                if (PUZZLE_FLOAT(0x20371C) < next) {
+                    state->speed = PUZZLE_FLOAT(0x20371C);
+                }
             }
         }
         state->angle += state->speed * D_80074BC0;
@@ -264,12 +276,13 @@ s32 __repair_phase_i;
                         state->angle = angle - period;
                     }
                 } else {
-                    prevAngle = state->angle;
-                    state->angle = prevAngle + minSpeed;
+                    speed = state->angle;
+                    mark = PUZZLE_FLOAT(0x203734);
+                    state->angle = speed + minSpeed;
                     if (period <= state->angle) {
                         state->angle -= period;
                     }
-                    if (prevAngle < PUZZLE_FLOAT(0x203734) && PUZZLE_FLOAT(0x203734) <= state->angle) {
+                    if (speed < mark && mark <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);
@@ -309,36 +322,21 @@ s32 __repair_phase_i;
             effect->oldPos.z = effect->pos.z;
             effect->pos.x = state->pos.x;
             effect->pos.y = state->pos.y;
+            effect->pos.z = state->pos.z;
             effect->type = 6;
+            effect->unk10 = PUZZLE_FLOAT(0x203740);
             effect->unk14 = PUZZLE_FLOAT(0x20373C);
             effect->red = 255;
             effect->green = 255;
             effect->blue = 255;
-            effect->unk10 = PUZZLE_FLOAT(0x203740);
-            effect->pos.z = state->pos.z;
         }
     }
     if (effect != NULL) {
         effect->stamp = D_80069738 + 1;
         if (state->mode != 3) {
-            {
-                u32 t;
-                if (!(PUZZLE_FLOAT(0x203744) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203744)) | 0x80000000;
-                effect->red = t;
-            }
-            {
-                u32 t;
-                if (!(PUZZLE_FLOAT(0x203748) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x203748)) | 0x80000000;
-                effect->green = t;
-            }
-            {
-                u32 t;
-                if (!(PUZZLE_FLOAT(0x20374C) <= state->brightness)) t = (s32)state->brightness;
-                else t = (s32)(state->brightness - PUZZLE_FLOAT(0x20374C)) | 0x80000000;
-                effect->blue = t;
-            }
+            effect->red = (u32)state->brightness;
+            effect->green = (u32)state->brightness;
+            effect->blue = (u32)state->brightness;
             state->brightness -= (f32)D_80052770[1];
             if (state->brightness <= 0.0f) {
                 func_80237470(state->effect);

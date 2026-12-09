@@ -13563,14 +13563,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f2099bd6eb938f2126e66b6bc9aecec8c628688d4a57ea50712e5b4ead78ea72"
  },
  {
-  "function": "func_8025676C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compiling draft exists: m2c fails at the indirect jr because jtbl_2036B0 bytes are absent from the project data, so no C candidate can yet be measured. Target dispatch uses state value at *(s32 *)(*(u8 *)arg0 + 8 + 0x6c) and bounds-checks <7 before indexing jtbl_2036B0. Available lines show cases begin at 0x802567D8 and default at 0x80256DF0, but full function reconstruction is blocked by missing table entries. Next step: recover/add the jtbl_2036B0 data bytes or reconstruct all seven case targets from the later assembly branch labels, then write the switch and compile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795546594.8526847,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802C5D04",
   "text": "Cannot get closer in this session: the m2c draft (about 500 instructions of float math) does not compile, so there is no measurable body to tune. Compile errors: fabsf is implicitly declared, and a pointer/integer mismatch at line 192 from (f32 *)0x3F800000. Next step: rewrite the body from the assembly, not the draft. Start with the D_80075568/D_80075598 vec blocks and the func_8023DF7C call signature, and replace the (f32 *)0x3F800000 argument with a static float constant.",
   "by": "claude-haiku-low-6",
@@ -67992,15 +67984,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f75a9af57b50acd77cd9e85c3feaaeae093f0d0f35072b9346b0824b3c48f5f"
  },
  {
-  "function": "func_8025676C",
-  "text": "No real attempt this session. I compiled a 10-instruction stub (score 57030), which is worse than the saved best (47498, the recorded attempt 30064832969). Restore the saved best with get_candidate(base=\"saved_best\") before continuing. The m2c draft fails at the indirect jr because jtbl_2036B0 is absent from project data. Next step: import the jump table bytes (memory_regions for this overlay), regenerate the draft, then write the switch on (u32)state with cases in ROM layout order.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879510.2711482,
-  "score_before": 47638,
-  "score_after": 47638,
-  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
- },
- {
   "function": "func_802DB808",
   "text": "Session check: I re-read the saved-best draft (revision 9226d002c8a27510446e, historical 51695, unverified) and tried one rewrite from it. The rewrite failed to compile: `temp_fs1_2`, `temp_fs0f`, `temp_fs0f_2` were used without declarations. The rewrite also restructured the m2c `__repair_rows` loop into a do-while over byte offsets, which I did not verify. Nothing matched. Next experiment: declare those three f32 temps and the other undeclared locals, then compile once to get a real baseline score before any other change. Target frame is 0x130 and the draft uses 0x1f0, so start with frame layout (the 0x10 pad trick in the memory list may help). Given repeated low-yield attempts across sessions, a fresh restart from the target assembly may be cheaper than patching the m2c draft.",
   "by": "claude-haiku-low-6",
@@ -97172,15 +97155,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_8025676C",
-  "text": "Compiled saved_best revision b70ff6d65b9cab55fe57 unchanged. It compiles but scores 45914: only 176 of 575 target instructions (20.1%). The draft is a stub because jump-table jtbl_2036B0 cases are unavailable; it also has frame size 0x28 vs target 0x80 and unresolved address discrepancies. Local register/scheduling tuning cannot help until missing control flow is rebuilt. Need recover table/cases or redraft the switch from target assembly first.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796234287.8531358,
-  "score_before": 45914,
-  "score_after": 45914,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
- },
- {
   "function": "func_8010BABC",
   "text": "claude-haiku-low-37: tried the suggested hoist of D_8006A4FC into a local `pl` (C89: declared `off` at top). Score 260, worse than saved 80. Target now has lw $s1 from D_8006A4FC after the lui/lwc1 pair, and the register allocation swaps $s1/$s2/$s3. Saved best 80 stands (c205c08d82c5ad31577e). Next step (untested): keep the saved C and try compile_patch on the single `off` load, moving `*(f32 *)0x101F64` after the `pl` load.\nhoist D_8006A4FC into local pl before the f32 off load\nscore 260, worse than saved 80; register allocation swapped",
   "by": "claude-haiku-low-37",
@@ -106132,15 +106106,6 @@
   "score_before": 6506,
   "score_after": 4416,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
- },
- {
-  "function": "func_8025676C",
-  "text": "Recovered both switch bodies and corrected the callback to void, candidate 9b660f1c4bd9421f3c86 (2920, 575 instructions). Both jump table mappings remain provisional because the project reports their data missing: top cases 0 init, 1 setup, 3 trigger, 4 slowdown follow state transitions; nested cases 0, 2, 3, 4, 5, 14 follow case-body order but intermediate IDs require ROM table confirmation. Typed matrix helper matches all transform operations. Explicit cast split with raw addresses gave 3630 and bc1f tails. Direct (u32) casts gave 2935 with correct instruction count and branch likely, but unmapped .rdata+0x5C/+0x60/+0x64 (original thresholds 0x203744/48/4C). Split case labels unchanged; swapping speed sum operands 2940; splitting the first loop counter yielded 2920. Next step: resolve the target tables and map the three thresholds from ROM data before any exact verdict. The lease ended during a three-variant local-repair comparison.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796319403.7453628,
-  "score_before": 3630,
-  "score_after": 2920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
  },
  {
   "function": "func_802C3E58",
@@ -115807,14 +115772,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:28f5a37d26070a56bbd84eaea109840353116383386405d166c45152ed5eae96"
  },
  {
-  "function": "func_8025676C",
-  "text": "Not recompiled this session; the held candidate (2785) was only read. Prologue mismatch: the target saves s0-s7, fp and 3 FP regs (sdc1 at 0x68/0x70/0x78), with `object` in $s7 and `model` in $s5. The candidate's `object` is in $s6, so it uses fewer or different callee-saved registers. Around 1000 automatic local repairs were already tried and none helped. Next step: hold more values live across the switch. For example, keep the 3 case-4 float constants (minSpeed, slowDown, period) in locals that are live from function entry. The target's 3 FP saves suggest 3 FP values live across calls, and the three PUZZLE_FLOAT locals in case 4 are the likely candidates. Also keep `state` and `model` in separate locals and check which one ends up in $s7.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544606.0459745,
-  "score_before": 2785,
-  "score_after": 2785
- },
- {
   "function": "func_802B2A48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior best is 18002 (explicit patch), with about 509 mismatch rows. The loop is a 472-byte-frame ribbon draw with 4 func_80222C6C calls per iteration. The m2c sp150[] scratch array and the goto loop_11 are artifacts. Next step: replace sp150[] with real locals (counter, vertex-index, byte offsets 0xC and 0x40 as pointer increments) and turn the goto into a for (pass = 0; pass < 2; pass++) loop. Then compare the frame size and the saved-register set against the target prologue before polishing the body.",
   "by": "claude-sonnet-high-1",
@@ -115951,15 +115908,6 @@
   "created_at": 1796545571.8700233,
   "score_before": 17815,
   "score_after": 17815
- },
- {
-  "function": "func_8025676C",
-  "text": "Best 2160 (rev ddbc89565bfca6984e59), improved from 2785. Fix: the effect->red/green/blue byte stores use separate ROM float limits 0x203744/0x203748/0x20374C; write each as a block-local `u32 t; if (!(LIM <= state->brightness)) t=(s32)b; else t=(s32)(b-LIM)|0x80000000; effect->X=t;` instead of (u32)state->brightness. Remaining: prologue (target object in $s7, model $s5; mine $s6), target loads state->brightness (lwc1 0x40($s0)) before `lui $at` limit load, D_8005EA0C accessed as -0x15f4($s4). Next step: hold more values live across the switch (base pointer for D_8005EA0C region).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545605.3451598,
-  "score_before": 2785,
-  "score_after": 2160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
  },
  {
   "function": "func_802B2A48",
@@ -137123,5 +137071,57 @@
   "created_at": 1796604073.528219,
   "score_before": 30294,
   "score_after": 30294
+ },
+ {
+  "function": "func_8025676C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compiling draft exists: m2c fails at the indirect jr because jtbl_2036B0 bytes are absent from the project data, so no C candidate can yet be measured. Target dispatch uses state value at *(s32 *)(*(u8 *)arg0 + 8 + 0x6c) and bounds-checks <7 before indexing jtbl_2036B0. Available lines show cases begin at 0x802567D8 and default at 0x80256DF0, but full function reconstruction is blocked by missing table entries. Next step: recover/add the jtbl_2036B0 data bytes or reconstruct all seven case targets from the later assembly branch labels, then write the switch and compile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795546594.8526847,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8025676C",
+  "text": "No real attempt this session. I compiled a 10-instruction stub (score 57030), which is worse than the saved best (47498, the recorded attempt 30064832969). Restore the saved best with get_candidate(base=\"saved_best\") before continuing. The m2c draft fails at the indirect jr because jtbl_2036B0 is absent from project data. Next step: import the jump table bytes (memory_regions for this overlay), regenerate the draft, then write the switch on (u32)state with cases in ROM layout order.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879510.2711482,
+  "score_before": 47638,
+  "score_after": 47638,
+  "handoff_inputs": "891e78ec20eaada0271badb0c159d6c52eac6e8e5c808068cfae6603a2c8a7c0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
+ },
+ {
+  "function": "func_8025676C",
+  "text": "Compiled saved_best revision b70ff6d65b9cab55fe57 unchanged. It compiles but scores 45914: only 176 of 575 target instructions (20.1%). The draft is a stub because jump-table jtbl_2036B0 cases are unavailable; it also has frame size 0x28 vs target 0x80 and unresolved address discrepancies. Local register/scheduling tuning cannot help until missing control flow is rebuilt. Need recover table/cases or redraft the switch from target assembly first.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796234287.8531358,
+  "score_before": 45914,
+  "score_after": 45914,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
+ },
+ {
+  "function": "func_8025676C",
+  "text": "Recovered both switch bodies and corrected the callback to void, candidate 9b660f1c4bd9421f3c86 (2920, 575 instructions). Both jump table mappings remain provisional because the project reports their data missing: top cases 0 init, 1 setup, 3 trigger, 4 slowdown follow state transitions; nested cases 0, 2, 3, 4, 5, 14 follow case-body order but intermediate IDs require ROM table confirmation. Typed matrix helper matches all transform operations. Explicit cast split with raw addresses gave 3630 and bc1f tails. Direct (u32) casts gave 2935 with correct instruction count and branch likely, but unmapped .rdata+0x5C/+0x60/+0x64 (original thresholds 0x203744/48/4C). Split case labels unchanged; swapping speed sum operands 2940; splitting the first loop counter yielded 2920. Next step: resolve the target tables and map the three thresholds from ROM data before any exact verdict. The lease ended during a three-variant local-repair comparison.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796319403.7453628,
+  "score_before": 3630,
+  "score_after": 2920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
+ },
+ {
+  "function": "func_8025676C",
+  "text": "Not recompiled this session; the held candidate (2785) was only read. Prologue mismatch: the target saves s0-s7, fp and 3 FP regs (sdc1 at 0x68/0x70/0x78), with `object` in $s7 and `model` in $s5. The candidate's `object` is in $s6, so it uses fewer or different callee-saved registers. Around 1000 automatic local repairs were already tried and none helped. Next step: hold more values live across the switch. For example, keep the 3 case-4 float constants (minSpeed, slowDown, period) in locals that are live from function entry. The target's 3 FP saves suggest 3 FP values live across calls, and the three PUZZLE_FLOAT locals in case 4 are the likely candidates. Also keep `state` and `model` in separate locals and check which one ends up in $s7.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544606.0459745,
+  "score_before": 2785,
+  "score_after": 2785
+ },
+ {
+  "function": "func_8025676C",
+  "text": "Best 2160 (rev ddbc89565bfca6984e59), improved from 2785. Fix: the effect->red/green/blue byte stores use separate ROM float limits 0x203744/0x203748/0x20374C; write each as a block-local `u32 t; if (!(LIM <= state->brightness)) t=(s32)b; else t=(s32)(b-LIM)|0x80000000; effect->X=t;` instead of (u32)state->brightness. Remaining: prologue (target object in $s7, model $s5; mine $s6), target loads state->brightness (lwc1 0x40($s0)) before `lui $at` limit load, D_8005EA0C accessed as -0x15f4($s4). Next step: hold more values live across the switch (base pointer for D_8005EA0C region).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545605.3451598,
+  "score_before": 2785,
+  "score_after": 2160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4005abcc9ec55f41f8577ce268db82af28b6cdba04cebdf38b64e330c7abc573"
  }
 ]
