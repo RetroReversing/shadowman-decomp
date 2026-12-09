@@ -68,7 +68,7 @@ s32 func_80249B2C(Arg *arg0)
     case 0:
         id = arg0->unk14;
         if (id == 0x1A6) {
-            return id;
+            return;
         }
         s0->unk4 = s1->unk1C;
         if (!(dist < K_202DB4)) {

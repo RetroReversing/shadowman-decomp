@@ -25,7 +25,7 @@ extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern AnimObj D_80075518;
 extern PlayerObj D_80075568;
-extern u8 D_8007DB85;
+extern u8 D_8007DB85[];
 extern f32 D_20DDCC;
 extern f32 D_20DDD0;
 extern f32 D_20DDD4;
@@ -37,6 +37,7 @@ void func_80263DFC(CamState *cam) {
     Vec3f dir;
     Vec3f out;
     Vec3f r;
+    Vec3f *__fence_d;
     Vec3f *d;
     f32 dy;
     f32 dx;
@@ -60,7 +61,7 @@ void func_80263DFC(CamState *cam) {
         dx = 0.0f;
     }
     cam->unk28 -= dy;
-    if (D_8007DB85 == 1) {
+    if (*(u8 *) D_8007DB85 == 1) {
         cam->unk24 -= dx;
     } else {
         cam->unk24 += dx;
@@ -68,9 +69,7 @@ void func_80263DFC(CamState *cam) {
     func_8023E724(&D_80075518, 5, &dir, &out);
     out.y -= D_20DDD4;
     func_80239A3C(D_80075568.unk1C);
-    d = &dir;
-    d->y = 0.0f;
-    d->z = D_20DDD8;
+    (d = &dir)->y = 0.0f;
     d->x = 0.0f;
     r.x = d->y * D_8002D390[0][1] + d->z * D_8002D390[0][2];
     r.y = d->y * D_8002D390[1][1] + d->z * D_8002D390[1][2];

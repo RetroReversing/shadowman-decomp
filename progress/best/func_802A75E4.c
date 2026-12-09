@@ -57,9 +57,9 @@ void func_802A75E4(void *arg0, void *arg1) {
         temp_ft0 = ((__repair_record_arg0*)arg0)->field_6C * (*var_v0);
         temp_fv0f = ((__repair_record_arg0*)arg0)->field_70 * (*var_v0);
         temp_fv1 = ((__repair_record_arg0*)arg0)->field_74 * (*var_v0);
+        sp20.z += temp_fv1;
         sp20.x += temp_ft0;
         sp20.y += temp_fv0f;
-        sp20.z += temp_fv1;
         temp_fs0 = sqrtf((temp_ft0 * temp_ft0) + (temp_fv0f * temp_fv0f) + (temp_fv1 * temp_fv1));
         sp30.x = ((__repair_record_arg0*)arg0)->field_6C / temp_fs0;
         sp30.y = ((__repair_record_arg0*)arg0)->field_70 / temp_fs0;
@@ -72,7 +72,7 @@ void func_802A75E4(void *arg0, void *arg1) {
         D_80061A10 = (*(s32 *)((s8 *)arg1 + 4));
         temp_fs0f_2 = temp_fs0 - temp_fs0f;
         func_80235F38((void *)(*(s32 *)((s8 *)arg1 + 8)));
-        temp_fv0f_3 = (sp30.x * D_8005EA4C) + (sp30.z * D_8005EA44);
+        temp_fv0f_3 = ((sp30.z * D_8005EA44)) + ((sp30.x * D_8005EA4C));
         temp_ft3 = -D_8005EA4C;
         temp_fv0 = -D_8005EA48;
         temp_fv1_2 = -((sp30.y * D_8005EA40) + (temp_fv0f_3 * temp_fv0));

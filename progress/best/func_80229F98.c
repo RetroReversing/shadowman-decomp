@@ -109,5 +109,5 @@ void *func_80229F98(void) {
         }
         var_v0 = func_80229BF8(hoist_D_800596B0);
     }
-    return var_v0;
+    return;
 }

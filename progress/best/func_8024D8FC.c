@@ -42,7 +42,12 @@ void func_8024D8FC(Arg_D8FC *arg0) {
     Obj_D8FC *obj = arg0->obj;
     Src_D8FC *src = arg0->src;
     State_D8FC *st = obj->st;
-    f32 k;
+    f32 k_1;
+    f32 k_2;
+    f32 k_3;
+    f32 k_4;
+    f32 k_5;
+    f32 k_6;
     f32 t;
     f32 v;
     s32 i;
@@ -51,15 +56,15 @@ void func_8024D8FC(Arg_D8FC *arg0) {
     switch (st->state) {
     case 0:
         if (obj->m7C != 0) {
-            k = *(f32 *)0x203030;
-            st->dir.x = -src->v.x * k;
-            st->dir.y = -src->v.y * k;
-            st->dir.z = -src->v.z * k;
+            k_1 = *(f32 *)0x203030;
+            st->dir.x = -src->v.x * k_1;
+            st->dir.y = -src->v.y * k_1;
+            st->dir.z = -src->v.z * k_1;
         } else {
-            k = *(f32 *)0x203034;
-            st->dir.x = src->v.x * k;
-            st->dir.y = src->v.y * k;
-            st->dir.z = src->v.z * k;
+            
+            st->dir.x = src->v.x * (*(f32 *)0x203034);
+            st->dir.y = src->v.y * (*(f32 *)0x203034);
+            st->dir.z = src->v.z * (*(f32 *)0x203034);
         }
         if (func_8026E2F4(0x8F) == 0) {
             st->state = 1;
@@ -87,14 +92,14 @@ void func_8024D8FC(Arg_D8FC *arg0) {
         break;
     case 2:
         n = D_80052770[1];
-        k = *(f32 *)0x203038;
-        for (i = 0; i < n; i++) {
+        
+        for (i = 0; i < n; i++) { k_3 = *(f32 *)0x203038;
             if (st->timer < 0x12C) {
                 st->timer++;
             } else {
                 st->state = 3;
             }
-            t = st->timer * k;
+            t = st->timer * k_3;
             st->vel.x = st->dir.x * t;
             st->vel.y = st->dir.y * t;
             st->vel.z = st->dir.z * t;
@@ -110,24 +115,24 @@ void func_8024D8FC(Arg_D8FC *arg0) {
         break;
     }
     v = obj->pos.x;
-    k = *(f32 *)0x20303C;
-    if (v > k) {
-        obj->pos.x = v - k;
+    k_4 = *(f32 *)0x20303C;
+    if (v > k_4) {
+        obj->pos.x = v - k_4;
     } else if (v < 0.0f) {
-        obj->pos.x = v + k;
+        obj->pos.x = v + k_4;
     }
     v = obj->pos.y;
-    k = *(f32 *)0x203040;
-    if (v > k) {
-        obj->pos.y = v - k;
+    k_5 = *(f32 *)0x203040;
+    if (v > k_5) {
+        obj->pos.y = v - k_5;
     } else if (v < 0.0f) {
-        obj->pos.y = v + k;
+        obj->pos.y = v + k_5;
     }
     v = obj->pos.z;
-    k = *(f32 *)0x203044;
-    if (v > k) {
-        obj->pos.z = v - k;
+    k_6 = *(f32 *)0x203044;
+    if (v > k_6) {
+        obj->pos.z = v - k_6;
     } else if (v < 0.0f) {
-        obj->pos.z = v + k;
+        obj->pos.z = v + k_6;
     }
 }

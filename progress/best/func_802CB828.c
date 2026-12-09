@@ -59,7 +59,6 @@ s32 func_802CB828(void)
   f32 a;
   f32 y;
   Pt802CB828 *p;
-  Cam802CB828 *cam;
   lo = *((f32 *) 0x2186A4);
   hi = *((f32 *) 0x2186A8);
   scale = *((f32 *) 0x2186AC);
@@ -67,7 +66,6 @@ s32 func_802CB828(void)
   full = *((f32 *) 0x2186B0);
   snd = -1;
   q1 = *((f32 *) 0x2186B4);
-  cam = &D_80075568;
   q2 = *((f32 *) 0x2186B8);
   for (i = 0; i < 5; i++)
   {
@@ -93,7 +91,7 @@ s32 func_802CB828(void)
       }
       if ((p->y < hi) && (lo < p->y))
       {
-        a = (sqrtf(p->x, p->z) * scale) - cam->rotY;
+        a = (sqrtf(p->x, p->z) * scale) - (&D_80075568)->rotY;
         while (a < zero)
         {
           a += full;
@@ -139,7 +137,7 @@ s32 func_802CB828(void)
       }
       if ((y < hi) && (lo < y))
       {
- do { a = (sqrtf(p->x, p->z) * scale) - cam->rotY; while (a < zero) { a += full; } while (full < a) { a -= full; } if (((*((f32 *) 0x2186C4)) < a) && (a < q1)) { snd = 0x6D; } else if ((q1 <= a) && (a < q2)) { snd = 0x6E; } else if ((q2 <= a) && (a < (*((f32 *) 0x2186C8)))) { snd = 0x6C; } else { snd = 0x6B; } } while (0);
+ do { a = (sqrtf(p->x, p->z) * scale) - (&D_80075568)->rotY; while (a < zero) { a += full; } while (full < a) { a -= full; } if (((*((f32 *) 0x2186C4)) < a) && (a < q1)) { snd = 0x6D; } else if ((q1 <= a) && (a < q2)) { snd = 0x6E; } else if ((q2 <= a) && (a < (*((f32 *) 0x2186C8)))) { snd = 0x6C; } else { snd = 0x6B; } } while (0);
       }
     }
   }

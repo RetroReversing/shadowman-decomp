@@ -61,7 +61,9 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
     f32 scale;
     CollisionData *cd;
     s16 *src;
+s16 *__repair_phase_src;
 
+    { long long phantom_wide = start; }
     cd = a->coll;
     sa[0] = cd->x;
     src = &cd->x;
@@ -73,10 +75,10 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
     }
     cd = b->coll;
     sb[0] = cd->x;
-    src = &cd->x;
-    sb[1] = src[1];
-    sb[2] = src[2];
-    sb[3] = (u16)src[3];
+    __repair_phase_src = &cd->x;
+    sb[1] = __repair_phase_src[1];
+    sb[2] = __repair_phase_src[2];
+    sb[3] = (u16)__repair_phase_src[3];
 
     sa[3] += sqrtf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
     func_8023A0DC(sa[0], sa[1], sa[2], rel, a->mtx);
@@ -95,8 +97,8 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
         CollRecord *rec;
         CollPlane *planes;
         f32 rad = sa[3];
-        f32 lx = loc[0];
         f32 ly = loc[1];
+        f32 lx = loc[0];
         f32 lz = loc[2];
         cd = b->coll;
         D_80061A10 = cd;
@@ -104,9 +106,9 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
         rec += start;
         planes = cd->planes;
         for (; count != -1; count--) {
-            if (!(rec->flags & 1)) {
+            do { do { if (!(rec->flags & 1)) {
                 CollPlane *p = &planes[rec->planeIndex];
-                if (__builtin_fabsf(p->nx * lx + p->ny * ly + p->nz * lz + p->d) < rad) {
+                if (__builtin_fabsf(p->d + (p->nx * lx + p->ny * ly + p->nz * lz)) < rad) {
                     rr = rec->radius;
                     rr = rr * rr;
                     dx = lx - rec->x;
@@ -122,7 +124,7 @@ void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
                         D_8006196C++;
                     }
                 }
-            }
+            } } while (0); } while (0);
             rec++;
         }
     }

@@ -36,6 +36,8 @@ typedef struct {
 } T1;
 
 void func_802A4940(void *arg0) {
+    f32 __repair_fzero = 0.0f;
+
     Arg0 *a = (Arg0 *) arg0;
     f32 temp_fv0;
     f32 temp_fv0f;
@@ -62,7 +64,7 @@ void func_802A4940(void *arg0) {
     temp_fv0f_2 = a->mC;
     if (temp_fv0f_2 <= 0.0f) {
         var_s2 = 0;
-        if (var_s1 != 0) {
+        if (var_s1 > var_s2) {
             temp_fs1 = *(f32 *)0x216184;
             temp_fs0f = *(f32 *)0x216188;
             temp_fs2 = *(f32 *)0x21618C;
@@ -135,7 +137,7 @@ void func_802A4940(void *arg0) {
     a->m54 = a->m54 + *(f32 *)((s8 *) &D_8007DB88 + 4);
     if (a->m73 == 2) {
         func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
-        a->m54 = 0.0f;
-        a->m50 = 0.0f;
+        a->m54 = __repair_fzero;
+        a->m50 = __repair_fzero;
     }
 }

@@ -77,7 +77,7 @@ void func_802AF97C(s8 *arg0) {
                 i = 0;
                 if (*(u16 *)(tex + 0x3A) != 0) {
                     u32 v_a1;
-                    p = *(u8 **)(tex + 0x28) + 5;
+                    v = *(u8 **)(tex + 0x28); p = v + 5;
                     scale_1 = *(f32 *)0x216820;
                     lim2 = *(f32 *)0x216824;
                     do {
@@ -128,15 +128,13 @@ void func_802AF97C(s8 *arg0) {
     } else {
         list = *(s32 **)(arg0 + 0xC);
         if (list != NULL) {
-            list_gc = list;
             list = NULL;
             j = 0;
             do {
-                if (list_gc[0xC] != 0) {
-                    func_802AFE30(list_gc[0xC], arg0);
+                if (((s32 *) (list) + j * 1)[0xC] != 0) {
+                    func_802AFE30(((s32 *) (list) + j * 1)[0xC], arg0);
                 }
                 j++;
-                list_gc++;
             } while (j < 0xA);
         }
     }

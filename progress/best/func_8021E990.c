@@ -25,10 +25,10 @@ extern s32 D_80058E0C;
 extern s32 D_80058E20;
 extern void *D_8005EA2C;
 
-void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u32 *arg10) {
+void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7, f32 unused_parameter, s32 arg8, s32 arg9_in, u32 *arg10) {
+  s32 arg9;
     void *p8005EA2C;
-    s32 sp10;
-    s32 sp14;
+    s32 sp10[2];
     f32 temp_ft0f;
     f32 temp_ft1;
     f32 temp_ft1f;
@@ -44,9 +44,11 @@ void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
     s32 temp_s0;
     u32 temp_v0;
     void *temp_v0_2;
+  arg9 = arg9_in;
+  arg9_in = 0;
 
-    sp10 = arg7;
-    sp14 = arg8;
+    sp10[1] = arg8;
+    sp10[0] = arg7;
     if ((arg9 & 0xFF) && (D_80058E08 < 0x180)) {
         temp_ft1f = ((*(f32 *)((s8 *)D_80058E20 + 8)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x18)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x28)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x38));
         if (!(temp_ft1f <= *(f32 *)0x200070)) {
@@ -72,7 +74,6 @@ void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
                     temp_s2 = (s32) (((((((*(f32 *)((s8 *)D_80058E20 + 0)) * arg0) + ((*(f32 *)((s8 *)D_80058E20 + 0x10)) * arg1) + ((*(f32 *)((s8 *)D_80058E20 + 0x20)) * arg2) + (*(f32 *)((s8 *)D_80058E20 + 0x30))) / temp_ft2) * temp_fv1f) + (*(f32 *)((s8 *)p8005EA2C + 0xE0))) * temp_ft1) - (temp_a1 >> 0x11);
                     temp_s1 = temp_ft3f - ((s32) (temp_ft3f_3 << 0x10) >> 0x11);
                     if ((temp_s2 < D_800569F2) && (temp_s1 < D_800569F0) && ((temp_s2 + (s16) temp_ft3f_2) >= 4) && ((temp_s1 + (s16) temp_ft3f_3) >= 4) && !(temp_ft0f < fabsf(temp_ft0))) {
-      s32 unksp13;
                         temp_s0 = (s32) (temp_ft0 * *(f32 *)0x20007C);
                         func_8021E744(arg10, temp_a1, temp_ft3f, (s16) temp_ft3f_3);
                         temp_v0 = *arg10;
@@ -85,7 +86,7 @@ void func_8021E990(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
                         (*(s16 *)((s8 *)temp_v0_2 + 0xA)) = (s16) temp_ft3f_2;
                         (*(s16 *)((s8 *)temp_v0_2 + 0xC)) = (s16) temp_ft3f_3;
                         (*(s8 *)((s8 *)temp_v0_2 + 0xE)) = (s8) arg6;
-                        (*(u8 *)((s8 *)temp_v0_2 + 0xF)) = unksp13;
+                        (*(u8 *)((s8 *)temp_v0_2 + 0xF)) = (u8) sp10[0];
                         (*(s8 *)((s8 *)temp_v0_2 + 0x11)) = (s8) arg9;
                         (*(u8 *)((s8 *)temp_v0_2 + 0x10)) = arg6;
                         D_80058E0C += 6;

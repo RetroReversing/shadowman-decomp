@@ -30,6 +30,7 @@ typedef struct {
     Vec3 v90;
 } Rec;
 void func_802B43A0(void *arg0) {
+    f32 staged_value;
     Vec3 sp18;
     Vec3 sp28;
     Vec3 sp38;
@@ -52,6 +53,7 @@ void func_802B43A0(void *arg0) {
         r->v84.y = r->v84.y + r->v90.y;
         r->v84.z = r->v84.z + r->v90.z;
         if (r->m50 & 2) {
+            { long long phantom_wide = temp_s1; }
             sp38.x = D_80075568.v24.x - r->v54.x;
             sp38.y = D_80075568.v24.y - r->v54.y;
             sp38.z = D_80075568.v24.z - r->v54.z;
@@ -69,9 +71,12 @@ void func_802B43A0(void *arg0) {
     }
     if (temp_s1 == 1) {
         sp28 = r->v54;
-        sp28.x = sp28.x - 2.0f * r->v6C.x;
-        sp28.y = sp28.y - 2.0f * r->v6C.y;
-        sp28.z = sp28.z - 2.0f * r->v6C.z;
+        staged_value = sp28.x - 2.0f * r->v6C.x;
+        sp28.x = staged_value;
+        staged_value = sp28.y - 2.0f * r->v6C.y;
+        sp28.y = staged_value;
+        staged_value = sp28.z - 2.0f * r->v6C.z;
+        sp28.z = staged_value;
         temp_fs1f = *(f32 *)0x216A70;
         temp_fs0f = *(f32 *)0x216A6C;
         temp_fv1_2 = *(f32 *)0x216A74;

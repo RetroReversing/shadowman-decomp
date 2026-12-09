@@ -3,16 +3,16 @@ inline static float inline_fn(f32 arg0)
   return arg0 * (*((f32 *) 0x200098));
 }
 
-void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
+void *func_8021ECEC(void *arg0, void *arg1, f32 arg2_in_in, f32 arg3)
 {
+  f32 arg2_in;
+  f32 arg2;
   s8 *in;
   s8 *out;
   s8 *p0;
   s8 *p1;
   s8 *p2;
   s8 *p3;
-  s8 *p4;
-  s8 *p5;
   f32 temp_ft0f;
   f32 temp_ft1;
   f32 temp_ft3;
@@ -38,13 +38,17 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   s16 temp_v1;
   u32 conv;
   s32 var_v0;
-  u16 var_v0_2;
+  s32 var_v0_2 ;
   s32 var_v0_3;
   s32 var_v0_4;
   s32 var_v1;
   s32 var_v1_2;
   s32 var_v1_3;
   s32 var_v1_4;
+  arg2_in = arg2_in_in;
+    { long long phantom_wide = temp_a0; }
+  arg2 = arg2_in;
+  arg2_in = 0;
 
   in = (s8 *) arg0;
   out = (s8 *) arg1;
@@ -62,13 +66,12 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   temp_ft3f = arg3 / (temp_ft1 - var_fv1f);
   if (var_fv1 < 0.0f)
   {
-    var_fv1 = 0.0f;
-    var_ft2f = arg2 * ((-var_fv1) / ((f32) temp_a0));
-  }
+do {
+    var_fv1 = 0.0f; } while (0); var_ft2f = arg2 * ((-var_fv1) / ((f32) temp_a0));
+}
   p0 = out;
-  if (var_fv1f < 0.0f)
+  temp_fv0_2 = -var_fv1f; if (var_fv1f < 0.0f)
   {
-    temp_fv0_2 = -var_fv1f;
     var_fv1f = 0.0f;
     var_ft0 = arg3 * (temp_fv0_2 / ((f32) temp_v0_2));
   }
@@ -90,11 +93,10 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   }
   else
   {
-    conv = (u32) ((s32) (temp_ft0f - var_fv0)) | 0x80000000;
+    conv = (u32) ((s32) (temp_ft0f - var_fv0)); conv = conv | 0x80000000;
     var_fv0 = *((f32 *) 0x200084);
   }
-  var_v0 = conv & 0xFFF;
-  var_v0 = var_v0 << 0xC;
+  var_v0 = (conv & 0xFFF) << 0xC;
   if (!(var_fv0 <= temp_ft1))
   {
     conv = (u32) ((s32) temp_ft1);
@@ -105,7 +107,7 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   }
   var_v0_2 = conv & 0xFFF;
   var_fv0_2 = *((f32 *) 0x200088);
-  *((s32 *) (p2 + 0)) = (s32) (var_v0 | (var_v0_2 | 0xE4000000));
+  *((s32 *) (p2 + 0)) = (s32) (0xE4000000 | var_v0 | var_v0_2);
 
   if (!(var_fv0_2 <= var_fv1))
   {
@@ -116,8 +118,7 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
     conv = (u32) ((s32) (var_fv1 - var_fv0_2)) | 0x80000000;
     var_fv0_2 = *((f32 *) 0x20008C);
   }
-  var_v0_3 = conv & 0xFFF;
-  var_v0_3 = var_v0_3 << 0xC;
+  var_v0_3 = (conv & 0xFFF) << 0xC;
   if (!(var_fv0_2 <= var_fv1f))
   {
     var_v1 = (s32) var_fv1f;
@@ -153,13 +154,13 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
   {
     var_v1_3 = ((s32) (temp_fv0_4 - temp_fv0f_2)) | 0x80000000;
   }
-  p4 = out;
+  p2 = out;
   out += 8;
   var_v1_3 = var_v1_3 & 0xFFFF;
   temp_fv0_5 = temp_ft3 * (*((f32 *) 0x2000A0));
   temp_fv0f_3 = *((f32 *) 0x2000A4);
   *((s32 *) (p3 + 8)) = (s32) (var_v1_2 | var_v1_3);
-  *((s32 *) (p4 + 0)) = 0xF1000000;
+  *((s32 *) (p2 + 0)) = 0xF1000000;
   if (!(temp_fv0f_3 <= temp_fv0_5))
   {
     var_v1_4 = (s32) temp_fv0_5;
@@ -180,9 +181,9 @@ void *func_8021ECEC(void *arg0, void *arg1, f32 arg2, f32 arg3)
     conv = (u32) ((s32) (temp_fv0_6 - temp_fv0f_4)) | 0x80000000;
   }
   var_v0_4 = conv & 0xFFFF;
-  *((s32 *) (p4 + 4)) = (s32) (var_v1_4 | var_v0_4);
-  p5 = out;
-  *((s32 *) (p5 + 0)) = 0xE0000000;
-  *((s32 *) (p5 + 4)) = 0;
-  return p5 + 8;
+  *((s32 *) (p2 + 4)) = (s32) (var_v1_4 | var_v0_4);
+  p2 = out;
+  *((s32 *) (p2 + 0)) = 0xE0000000;
+  *((s32 *) (p2 + 4)) = 0;
+  return p2 + 8;
 }
