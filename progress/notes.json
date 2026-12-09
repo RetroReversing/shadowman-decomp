@@ -13589,14 +13589,6 @@
   "score_after": null
  },
  {
-  "function": "func_80271370",
-  "text": "Two compile attempts, neither produced a measured mismatch. (1) The m2c draft (rev 060d1353df1e21258158) fails at func.sn.i:236: `(second half of f64)` and `fabs((f64)...)` are not valid C; needs a plain f32 compare. It also uses raw literal addresses (*(f32 *)0x213F98 etc.) and (f32 **)0x80080000-style pointers, which need named globals. (2) My trimmed rewrite (rev ade44fe72598403200ad) failed because it used M2C_FIELD without defining it and declared locals after statements (C89). Next step: add the M2C_FIELD macro from the draft's header, or replace M2C_FIELD with plain struct casts, move declarations to the top of each block, then compile the whole function. The object is D_8007AFF8 (~0x110 bytes); 0x40 indexes a 0x6C-stride table at D_212078. Not yet tried: any part of the logic beyond the first branch.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795546736.6123881,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802AF0B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft does not build: undeclared temp_a0_4, a placeholder '(second half of f64)' expression, and the f64 constant in case 2 is misread. The switch on arg0+0x51 is marked irregular and is probably a jump table whose bytes are not in the project data, which may block matching as it did for func_80288F6C. Next step: check whether that switch is a jump table; if it is, add the table to memory_regions first. Then fix the compile errors and rewrite case by case from get_assembly.",
   "by": "claude-haiku-low-6",
@@ -67905,15 +67897,6 @@
   "score_after": 29773
  },
  {
-  "function": "func_80271370",
-  "text": "Compiled a 4-instruction stub only to confirm the pipeline (score 56320, not meaningful). The m2c draft was not compiled, since it does not parse as C.\nNo real measurement of the draft. Target is 565 instructions with a 0x68 frame, saving s0-s4, fp regs f20-f22.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879442.7929144,
-  "score_before": 56320,
-  "score_after": 56320,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
- },
- {
   "function": "func_802DDB08",
   "text": "Stopping this session: the best is score 410 (revision 910acfd6052d463e98ca). The earlier note that D_8007E680 is the count is wrong: the target copies records from D_8007E680 (the lwl/lwr struct copy) and loads the count from D_8004EDEC. Remaining diff is register use only: the target builds the record pointer in $a3 and the count address in $v1, while the candidate uses $v0 for the hi part. Tried: a __OSContRequesFormat* cast for ptr (615, worse). Next step: try a local `u8 *cnt = &D_8004EDEC`-style hoist of the count read before the loop, or compile_patch on the ptr init to force $a3.",
   "by": "claude-haiku-low-2",
@@ -97006,15 +96989,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
-  "function": "func_80271370",
-  "text": "Continuation local-repair trial on baseline a858e3adfc9c6c00fdba: callee_arity_trim improved score 23348->23050 by removing the final two args to func_8023A0DC at the second call. Branch orientation improved to 23228; float triple struct copy worsened to 24916. Best continuation revision is 716cb9b3880cc03d916e (variant 1, score 23050), claim no longer held. First mismatch remains frame size target -0x68 vs candidate -0x78, then saved-register offsets. Next step: reconstruct function-local stack objects/callee prototypes from target assembly and callers; function 8023A0DC's shortened arity is promising.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234257.7154398,
-  "score_before": 23348,
-  "score_after": 23050,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
- },
- {
   "function": "func_801096B0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released to avoid holding the claim. Draft does not compile (D_80030C58 and D_8002E0A0 undeclared). Saved best 120. Next step: declare the two data symbols as s32 externs and recompile the saved best to re-check the sb-before-beq placement.",
   "by": "claude-haiku-low-38",
@@ -109530,15 +109504,6 @@
   "score_after": 501
  },
  {
-  "function": "func_80271370",
-  "text": "Revision ed1a8edd056f9c2cbdc2 scored 6276 (88.8%, 563 vs 565 instructions) on the fifth trial and auto-released. Tried: fixed both func_8023A0DC calls to the matched five-arg float prototype, passed the position by value to func_802738C8, used the typed 0x6C table and real globals, and converted state fields to typed members with shared float temporaries. Plain unsigned casts scored 8692 but leave two unresolved .rdata references; explicit signed splits using 0x213FA8/0x213FBC clear these. Remaining first mismatch is initial state/flags load and scheduling. Next step: use a separate flags test read and read the angle before testing unk51 in the first branch, then check target instructions 17\u201336 for the second lw and early lwc1. Keep the demonstrated five-argument transform calls and the 0x68 frame.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796412773.864755,
-  "score_before": 15682,
-  "score_after": 6276,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
- },
- {
   "function": "func_8010EFB0",
   "text": "Best raw-cast store-before-call score 350 (rev 1782cbdbb27f14c519c6). Residual: target uses lui %hi + addiu %lo into $v1 with 0($v1) load/store and sw in jal delay slot; candidate folds to %lo($v1). Tried extern symbol store-before-call (810), store-after-call (1331), local pointer both orders (810/1331). No improvement in 4 compiles.\nExtern symbol and local-pointer address spellings; GCC folds address into %lo($v1) displacement form.\nBest stayed 350; alternatives scored 810 or 1331.",
   "by": "api-global.amazon.ergo-1.0-2",
@@ -115584,15 +115549,6 @@
   "created_at": 1796544726.1365309,
   "score_before": 615,
   "score_after": 615
- },
- {
-  "function": "func_80271370",
-  "text": "Best 5791 (rev f1a1b8d609203a76ea69), down from 6276. Head is now `D_8007AFF8->unk54 = 0;` then `D_8007AFF8->unk44 |= 1;` placed after the unk74 store and before unk78, with no temp_a0. A local pointer `st = D_8007AFF8` scored 7096, so keep the global form. The target computes `ori $a0,$v1,1` right after a second `lw 0x44` and the `lw D_8006A4FC`, and stores it after the unk74 swc1. Ours puts the ori later and uses $a0 for D_8006A4FC where the target uses $v0. The temp_a0 form scored 5836. Next step: read D_8006A4FC into a local `Motion71370 *m` before the unk44 test and keep the `|=` after unk74.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544801.2125638,
-  "score_before": 6276,
-  "score_after": 5791,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
  },
  {
   "function": "func_8023F210",
@@ -137123,5 +137079,49 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:cd6f49d357e5f0581e38dd26e8fd80c055ab8ea5d56297af4a4830be11f71ef5"
+ },
+ {
+  "function": "func_80271370",
+  "text": "Two compile attempts, neither produced a measured mismatch. (1) The m2c draft (rev 060d1353df1e21258158) fails at func.sn.i:236: `(second half of f64)` and `fabs((f64)...)` are not valid C; needs a plain f32 compare. It also uses raw literal addresses (*(f32 *)0x213F98 etc.) and (f32 **)0x80080000-style pointers, which need named globals. (2) My trimmed rewrite (rev ade44fe72598403200ad) failed because it used M2C_FIELD without defining it and declared locals after statements (C89). Next step: add the M2C_FIELD macro from the draft's header, or replace M2C_FIELD with plain struct casts, move declarations to the top of each block, then compile the whole function. The object is D_8007AFF8 (~0x110 bytes); 0x40 indexes a 0x6C-stride table at D_212078. Not yet tried: any part of the logic beyond the first branch.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795546736.6123881,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80271370",
+  "text": "Compiled a 4-instruction stub only to confirm the pipeline (score 56320, not meaningful). The m2c draft was not compiled, since it does not parse as C.\nNo real measurement of the draft. Target is 565 instructions with a 0x68 frame, saving s0-s4, fp regs f20-f22.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879442.7929144,
+  "score_before": 56320,
+  "score_after": 56320,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
+ },
+ {
+  "function": "func_80271370",
+  "text": "Continuation local-repair trial on baseline a858e3adfc9c6c00fdba: callee_arity_trim improved score 23348->23050 by removing the final two args to func_8023A0DC at the second call. Branch orientation improved to 23228; float triple struct copy worsened to 24916. Best continuation revision is 716cb9b3880cc03d916e (variant 1, score 23050), claim no longer held. First mismatch remains frame size target -0x68 vs candidate -0x78, then saved-register offsets. Next step: reconstruct function-local stack objects/callee prototypes from target assembly and callers; function 8023A0DC's shortened arity is promising.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234257.7154398,
+  "score_before": 23348,
+  "score_after": 23050,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
+ },
+ {
+  "function": "func_80271370",
+  "text": "Revision ed1a8edd056f9c2cbdc2 scored 6276 (88.8%, 563 vs 565 instructions) on the fifth trial and auto-released. Tried: fixed both func_8023A0DC calls to the matched five-arg float prototype, passed the position by value to func_802738C8, used the typed 0x6C table and real globals, and converted state fields to typed members with shared float temporaries. Plain unsigned casts scored 8692 but leave two unresolved .rdata references; explicit signed splits using 0x213FA8/0x213FBC clear these. Remaining first mismatch is initial state/flags load and scheduling. Next step: use a separate flags test read and read the angle before testing unk51 in the first branch, then check target instructions 17\u201336 for the second lw and early lwc1. Keep the demonstrated five-argument transform calls and the 0x68 frame.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796412773.864755,
+  "score_before": 15682,
+  "score_after": 6276,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
+ },
+ {
+  "function": "func_80271370",
+  "text": "Best 5791 (rev f1a1b8d609203a76ea69), down from 6276. Head is now `D_8007AFF8->unk54 = 0;` then `D_8007AFF8->unk44 |= 1;` placed after the unk74 store and before unk78, with no temp_a0. A local pointer `st = D_8007AFF8` scored 7096, so keep the global form. The target computes `ori $a0,$v1,1` right after a second `lw 0x44` and the `lw D_8006A4FC`, and stores it after the unk74 swc1. Ours puts the ori later and uses $a0 for D_8006A4FC where the target uses $v0. The temp_a0 form scored 5836. Next step: read D_8006A4FC into a local `Motion71370 *m` before the unk44 test and keep the `|=` after unk74.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544801.2125638,
+  "score_before": 6276,
+  "score_after": 5791,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:52c7704d8280d200a2bf530366570e6092351e2d5049efbb022fc60ba46a4452"
  }
 ]
