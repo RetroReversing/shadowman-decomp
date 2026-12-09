@@ -33,7 +33,10 @@ extern f64 func_8011BDB0(f64);
 
 void func_802D2254(void)
 {
-    SBF58 *s;
+    SBF58 *s_1;
+    SBF58 *s_2;
+    SBF58 *s_3;
+    SBF58 *s_4;
     Vec3 a;
     Vec3 b;
     void *p;
@@ -47,45 +50,45 @@ void func_802D2254(void)
         break;
     case 1:
         func_802D2688();
-        s = &D_8007BF58;
+        s_1 = &D_8007BF58;
         func_802D27D0();
-        a = s->v1E8;
-        b = *D_80045930[s->idx].v;
-        func_80236A18(&a.x, &b.x, &s->v20C.x);
-        s->v20C.x = -s->v20C.x;
-        s->v20C.y = -s->v20C.y;
+        a = s_1->v1E8;
+        b = *D_80045930[s_1->idx].v;
+        func_80236A18(&a.x, &b.x, &s_1->v20C.x);
+        s_1->v20C.x = -s_1->v20C.x;
+        s_1->v20C.y = -s_1->v20C.y;
         func_802D282C();
-        s = (SBF58 *)&s->v1E8;
-        func_80233F78(s);
+        s_1 = (SBF58 *)&s_1->v1E8;
+        func_80233F78(s_1);
         break;
     case 2:
-        s = (SBF58 *)D_800753E8;
-        func_80263CB0(s);
-        func_80233F78(s);
+        s_2 = (SBF58 *)D_800753E8;
+        func_80263CB0(s_2);
+        func_80233F78(s_2);
         break;
     case 3:
         func_802D2688();
-        s = &D_8007BF58;
+        s_3 = &D_8007BF58;
         func_802D27D0();
-        a = s->v1E8;
-        b = *D_80045930[s->idx].v;
-        func_80236A18(&a.x, &b.x, &s->v20C.x);
-        s->v20C.x = -s->v20C.x;
-        s->v20C.y = -s->v20C.y;
+        a = s_3->v1E8;
+        b = *D_80045930[s_3->idx].v;
+        func_80236A18(&a.x, &b.x, &s_3->v20C.x);
+        s_3->v20C.x = -s_3->v20C.x;
+        s_3->v20C.y = -s_3->v20C.y;
         func_802D282C();
-        s = (SBF58 *)&s->v1E8;
-        func_80233F78(s);
+        s_3 = (SBF58 *)&s_3->v1E8;
+        func_80233F78(s_3);
         break;
     case 4:
         func_802D25C0();
-        s = &D_8007BF58;
-        a = s->p0;
-        b = s->q0;
-        func_80236A18(&a.x, &b.x, &s->v200.x);
-        s->v200.x = -s->v200.x;
-        s->v200.y = -s->v200.y;
-        s->v1E8 = s->p0;
-        func_80233F78(&s->v1E8);
+        s_4 = &D_8007BF58;
+        a = s_4->p0;
+        b = s_4->q0;
+        func_80236A18(&a.x, &b.x, &s_4->v200.x);
+        s_4->v200.x = -s_4->v200.x;
+        s_4->v200.y = -s_4->v200.y;
+        s_4->v1E8 = s_4->p0;
+        func_80233F78(&s_4->v1E8);
         break;
     }
 
