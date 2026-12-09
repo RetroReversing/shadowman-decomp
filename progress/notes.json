@@ -13493,14 +13493,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:36f651fc75c07b1c86f5e0b6ed89e7115275ef7ec0cc9aaf2c3de52ea4b38189"
  },
  {
-  "function": "func_802ABC34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 2128-byte function; machine draft is goto-heavy and uses raw literal addresses (0x216xxx, 0x2165xx) for float constants and fields, so it needs many compiles. Next step: map the float constants from the .rodata/literal pool first, then rebuild the top-level if/else on arg1 (==1 vs ==2 vs 0) before the goto blocks.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795547230.8945985,
-  "score_before": 20272,
-  "score_after": 20272
- },
- {
   "function": "func_802D3CC4",
   "text": "Tried rewriting with a u8 temp for the index (idx = D_80045C3C; store idx+1; table loads via idx*4). Scored 2720, worse than saved best 960. The target's index is loaded as lbu and not masked, but the candidate emits andi 0xff, and it reloads the index from memory before the table reads. Do not repeat the u8-temp approach. Next step: restore saved_best (960) and try changing only the store ordering so the i+1 store comes before the two table loads, using a plain s32 index as in the notes.",
   "by": "claude-haiku-low-4",
@@ -67469,14 +67461,6 @@
   "score_after": 51695
  },
  {
-  "function": "func_802ABC34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. I only read the saved machine draft (revision b5f6f8899a490fc9cda4, historical 20272, unverified). It is 2128 bytes, goto-heavy, and uses raw literal addresses (0x216xxx, 0x2165xx, 0x2165xx) for float constants and fields. Next step: map those float constants from the literal pool first. Then rebuild the top-level if/else on arg1 (==1, ==2, 0) before the goto blocks (block_38/39/40/41/49/54). Expect many compiles, so start with the arg1==2 branch, which is the smallest.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795879594.206278,
-  "score_before": 16525,
-  "score_after": 16525
- },
- {
   "function": "func_802BFE08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best candidate revision 40096d4fce41e759cd56 (score 22043, from 6 local-repair trials). Remaining diff is about 238 rows. Stack frame is 0x30 where the target uses 0x38, so fix the frame size first (see the 0x10 pad trick in shared knowledge). The first instruction's lui ordering differs. The m2c draft has a func_802BF8EC pointer-type warning and a void* dereference at the start of the function; fix those before further register work. Next step: fix the frame size on revision 40096d4fce41e759cd56, then re-run try_local_repairs.",
   "by": "claude-haiku-low-2",
@@ -95074,14 +95058,6 @@
   "score_after": 10509
  },
  {
-  "function": "func_802ABC34",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved candidate is the raw m2c draft with goto blocks and literal-pool addresses (0x216xxx, 0x2165xx), so it needs a full rewrite from assembly. Next step: map the float constants from the .rodata literal pool, then rebuild the top-level branch on arg1 (1 / 2 / 0) before the goto blocks.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796230951.7860065,
-  "score_before": 10255,
-  "score_after": 10255
- },
- {
   "function": "func_80222D10",
   "text": "func_80222D10 (505 target insns, display-list builder): saved best 23660 has the right overall shape but wrong register/order. My quick partial rewrite scored 47339 (stub, 80 insns) and was discarded. The saved draft compiles with its declared externs; the earlier \"undeclared D_8005387C\" note is stale. Next step: start from saved_best, not a stub, and check the frame size first (target addiu $sp,-0xa0 with s4/s7/ra spills), then the do/while nesting around the display-list writes.",
   "by": "claude-haiku-low-38",
@@ -95114,14 +95090,6 @@
   "created_at": 1796231006.2635381,
   "score_before": 24280,
   "score_after": 24280
- },
- {
-  "function": "func_802ABC34",
-  "text": "No real attempt made this session. I compiled a placeholder source by mistake (a comment only, no function definition). That used one of the 3 no-improvement compiles, so the budget is now 3/3 used on this revision (8c834bdeb0292a34e387). Nothing was learned about the target from it. Current best is still 12050 (revision 0ec12b47859da80d384c). Untested next step: start from the saved best, and check the m2c artifact where sqrt calls are written as `__builtin_sqrtf(sqrtf(...), -x)` with a two-argument prototype. Matched neighbour sqrtf is a one-argument call, so the draft's sqrt shape may be wrong. Verify against the assembly before changing anything else.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796231031.9723387,
-  "score_before": 10255,
-  "score_after": 10255
  },
  {
   "function": "func_80225E2C",
@@ -122654,15 +122622,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a2768acb9aeee91d216a14767a17c1f949d0acbd7aa93177a6511baa4465477a"
  },
  {
-  "function": "func_802ABC34",
-  "text": "Session 40: claim arrived already ended/not held after the fold, so no further controlled work was possible. One patch against inherited revision f44891e1827dcc2d0c4e replaced the inner one-argument sqrtf at the sp20 calculation with the two-argument matched callee `func_8011B7E0(sum, 0.0f)`; judged worse: score 5840 vs saved best 5335. Do not repeat that spelling. Saved best remains the correct starting point. Next worker: reclaim and inspect current saved_best first, then continue its measured first mismatch rather than the raw m2c draft.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796673907.7842062,
-  "score_before": 5335,
-  "score_after": 5335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:725a1aa57e15157bd23f2cd27e3074169b882d867f134f1587f410c156d6c37c"
- },
- {
   "function": "func_802BFE08",
   "text": "Session 40: improved saved best 4433 -> 4231 (revision 05253788eaf7ff8dd12f). Winning change: move `hoist_D_80075568 = &D_80075568;` to after the D_80045930 stores (target forms D_80045930 base before cached state pointer). Also added char frame_pad[8] (needed for 0x38 frame, neutral alone). FAILED: re-hoisting D_80075568 before func_8023DF7C plus duplicate f6C store -> 4481. Local repair join_copy_sink -> 4421. Remaining diffs: frame RA/s5 slot mismatch, target keeps state base in $s0/$a0 directly rather than copy, D_80075518 pointer in $s1 with %hi base in $s3, and several branch/control-flow layout diffs around D_80030E54 jump and loop counter. Next step: try replacing `hoist_D_80075568` indirection with a plain `PtrRec_hoist_D_80075568 *state = &D_80075568;` used consistently, so GCC keeps the base in one callee-saved register instead of copy chains.",
   "by": "@api-us.amazon.ergo-1.0-low-1",
@@ -137192,5 +137151,46 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6c7e1223383d8994acd1e1c0e47763a71607db16d1de0546d0d45d7598f1e822"
+ },
+ {
+  "function": "func_802ABC34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 2128-byte function; machine draft is goto-heavy and uses raw literal addresses (0x216xxx, 0x2165xx) for float constants and fields, so it needs many compiles. Next step: map the float constants from the .rodata/literal pool first, then rebuild the top-level if/else on arg1 (==1 vs ==2 vs 0) before the goto blocks.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795547230.8945985,
+  "score_before": 20272,
+  "score_after": 20272
+ },
+ {
+  "function": "func_802ABC34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. I only read the saved machine draft (revision b5f6f8899a490fc9cda4, historical 20272, unverified). It is 2128 bytes, goto-heavy, and uses raw literal addresses (0x216xxx, 0x2165xx, 0x2165xx) for float constants and fields. Next step: map those float constants from the literal pool first. Then rebuild the top-level if/else on arg1 (==1, ==2, 0) before the goto blocks (block_38/39/40/41/49/54). Expect many compiles, so start with the arg1==2 branch, which is the smallest.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795879594.206278,
+  "score_before": 16525,
+  "score_after": 16525
+ },
+ {
+  "function": "func_802ABC34",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved candidate is the raw m2c draft with goto blocks and literal-pool addresses (0x216xxx, 0x2165xx), so it needs a full rewrite from assembly. Next step: map the float constants from the .rodata literal pool, then rebuild the top-level branch on arg1 (1 / 2 / 0) before the goto blocks.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796230951.7860065,
+  "score_before": 10255,
+  "score_after": 10255
+ },
+ {
+  "function": "func_802ABC34",
+  "text": "No real attempt made this session. I compiled a placeholder source by mistake (a comment only, no function definition). That used one of the 3 no-improvement compiles, so the budget is now 3/3 used on this revision (8c834bdeb0292a34e387). Nothing was learned about the target from it. Current best is still 12050 (revision 0ec12b47859da80d384c). Untested next step: start from the saved best, and check the m2c artifact where sqrt calls are written as `__builtin_sqrtf(sqrtf(...), -x)` with a two-argument prototype. Matched neighbour sqrtf is a one-argument call, so the draft's sqrt shape may be wrong. Verify against the assembly before changing anything else.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796231031.9723387,
+  "score_before": 10255,
+  "score_after": 10255
+ },
+ {
+  "function": "func_802ABC34",
+  "text": "Session 40: claim arrived already ended/not held after the fold, so no further controlled work was possible. One patch against inherited revision f44891e1827dcc2d0c4e replaced the inner one-argument sqrtf at the sp20 calculation with the two-argument matched callee `func_8011B7E0(sum, 0.0f)`; judged worse: score 5840 vs saved best 5335. Do not repeat that spelling. Saved best remains the correct starting point. Next worker: reclaim and inspect current saved_best first, then continue its measured first mismatch rather than the raw m2c draft.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796673907.7842062,
+  "score_before": 5335,
+  "score_after": 5335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:725a1aa57e15157bd23f2cd27e3074169b882d867f134f1587f410c156d6c37c"
  }
 ]

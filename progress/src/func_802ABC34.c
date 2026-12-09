@@ -1,0 +1,211 @@
+f32 func_8011B7E0(f32, f32);
+extern f32 sqrtf(f32);
+void *func_80109918(void *, s32, s16);
+void func_80109A1C(void *);
+s32 func_80113AD0(void);
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
+s32 func_80296698(s32);
+void func_80299D50(s32, void *, void *, f32, f32, s32);
+void func_80299FB0(s32, f32 *, f32 *, f32);
+void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
+void func_802A6508(void *, s32);
+void func_802A6588(void *, void *);
+s32 func_802B6E08(void);
+s32 func_802BA118(u8, s32);
+void func_802BA1E4(void *, void *, void *);
+extern s32 D_80036B1C;
+extern s32 D_800458F0;
+extern s16 D_00216BFE;
+typedef struct { f32 x, y, z; } Vec3f;
+extern Vec3f *D_8005EA2C;
+typedef struct { u8 pad[0x80]; Vec3f position; void *mesh; void *selection; } PositionSource;
+extern PositionSource D_8006A510;
+extern Vec3f D_8007BD50;
+
+typedef struct { void *a; void *b; s8 c; } Link;
+typedef struct {
+    u8 pad_0[0xC];
+    Link *link;
+    u8 pad_10[0xC];
+    void *sound;
+    u8 pad_20[0x8];
+    f32 f28;
+    f32 f2C;
+    f32 f30;
+    u8 pad_34[0x1C];
+    u8 flags;
+    s8 count;
+    u8 pad_52[2];
+    u8 f54[0xC];
+    Vec3f pos;
+} Obj;
+
+void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
+    f32 rot[3];
+    f32 at[3];
+    f32 dir[3];
+    Vec3f pt;
+    f32 v[3];
+    u8 flag;
+    u32 i;
+    void *s5;
+    void *s4;
+    void *s3;
+    Link *link;
+    f32 *m;
+    f32 *vtx;
+    f32 r;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 d;
+
+    flag = 0;
+    if (arg1 == 1 && obj->count == 0) {
+        if (!(obj->flags & 4)) {
+            s5 = ((void **)arg2)[2];
+            s4 = *(void **)((u8 *)s5 + 0x6C);
+            func_802BA1E4(s4, s5, obj);
+            if (!(func_802B6E08() & 0xFF)) {
+                for (i = 0; i < 3; i++) {
+                    pt.x = D_8007BD50.x + func_8022EBE8(30.0f);
+                    pt.y = D_8007BD50.y + func_8022EBE8(30.0f);
+                    pt.z = D_8007BD50.z + func_8022EBE8(30.0f);
+                    func_80299D50(0x24, &D_8007BD50, &D_80036B1C, 4.0f, func_8022EC3C(0.1f) + 0.15f, 3);
+                }
+                pt = D_8007BD50;
+                for (i = 0; i < 0x10; i++) {
+                    dir[0] = func_8022EBE8(10.0f);
+                    dir[1] = func_8022EBE8(10.0f);
+                    dir[2] = func_8022EBE8(10.0f);
+                    r = func_8022EC3C(20.0f) + 30.0f;
+                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, func_8022EC3C(func_80296698(0x23) - 1), 3);
+                }
+            }
+            if ((func_80113AD0() % 10) >= 7) {
+                flag = 1;
+            }
+            if ((*((u8 *)s4 + 0x3B) == 0xE && *(s16 *)((u8 *)s4 + 0x5A) == 1) || *((u8 *)s4 + 0x40) == 0x19 || flag) {
+                switch (func_802BA118(*((u8 *)s4 + 0x40), 2)) {
+                case 4:
+                case 5:
+                case 6:
+                    if (obj->f28 < 5.0f) {
+                        link = obj->link;
+                        if (link == NULL) {
+                            return;
+                        }
+                        link->a = s4;
+                        link->b = s5;
+                        link->c = 1;
+                        obj->pos = *(Vec3f *)s5;
+                        obj->count++;
+                        obj->f30 = obj->f2C = 200.0f;
+                        if (obj->sound != NULL) {
+                            func_80109A1C(obj->sound);
+                        }
+                        if (D_800458F0 == 0) {
+                            obj->sound = func_80109918(obj->f54, 0x7F, D_00216BFE);
+                        }
+                    } else {
+                        obj->pos = *D_8005EA2C;
+                        obj->f30 = obj->f2C = 80.0f;
+                    }
+                    break;
+                default:
+                    d = func_8022EBE8(150.0f);
+                    if (d < 0.0f) {
+                        d -= 70.0f;
+                    } else {
+                        d += 70.0f;
+                    }
+                    obj->pos.x = D_8005EA2C->x + d;
+                    d = func_8022EBE8(150.0f);
+                    if (d < 0.0f) {
+                        d -= 70.0f;
+                    } else {
+                        d += 70.0f;
+                    }
+                    obj->pos.y = D_8005EA2C->y + d;
+                    d = func_8022EBE8(150.0f);
+                    if (d < 0.0f) {
+                        d -= 70.0f;
+                    } else {
+                        d += 70.0f;
+                    }
+                    obj->pos.z = D_8005EA2C->z + d;
+                    obj->f30 = obj->f2C = 80.0f;
+                    break;
+                }
+            } else {
+                d = func_8022EBE8(150.0f);
+                if (d < 0.0f) {
+                    d -= 70.0f;
+                } else {
+                    d += 70.0f;
+                }
+                obj->pos.x = D_8005EA2C->x + d;
+                d = func_8022EBE8(150.0f);
+                if (d < 0.0f) {
+                    d -= 70.0f;
+                } else {
+                    d += 70.0f;
+                }
+                obj->pos.y = D_8005EA2C->y + d;
+                d = func_8022EBE8(150.0f);
+                if (d < 0.0f) {
+                    d -= 70.0f;
+                } else {
+                    d += 70.0f;
+                }
+                obj->pos.z = D_8005EA2C->z + d;
+                obj->f30 = obj->f2C = 80.0f;
+            }
+            obj->flags |= 4;
+            if (!(func_802B6E08() & 0xFF)) {
+                func_80299D50(0, obj->f54, &D_80036B1C, 4.0f, 0.3f, 3);
+            }
+        }
+    } else if (!(obj->flags & 4)) {
+        if (arg1 == 2) {
+            s3 = arg2[2];
+            func_802A6588(obj, arg2);
+            if (!(func_802B6E08() & 0xFF)) {
+                vtx = (f32 *)(*(u8 **)((u8 *)D_8006A510.mesh + 0x1C) + *(u16 *)((u8 *)D_8006A510.selection + 8) * 0x10);
+                m = (f32 *)((u8 *)s3 + 0x34);
+                x = vtx[0];
+                y = vtx[1];
+                z = vtx[2];
+                v[0] = x * m[0] + y * m[1] + z * m[2];
+                v[1] = x * m[3] + y * m[4] + z * m[5];
+                v[2] = x * m[6] + y * m[7] + z * m[8];
+                rot[0] = func_8011B7E0(sqrtf(v[0] * v[0] + v[2] * v[2]), -v[1]);
+                rot[1] = func_8011B7E0(-v[0], -v[2]);
+                rot[2] = 0.0f;
+                at[0] = D_8006A510.position.x;
+                at[1] = D_8006A510.position.y;
+                at[2] = D_8006A510.position.z;
+                func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
+                if (D_800458F0 == 0) {
+                    func_802A6508(obj, 0x1C);
+                }
+            }
+        }
+        obj->f30 = 0.0f;
+    }
+    if (!(obj->flags & 4) && arg1 == 0 && !(func_802B6E08() & 0xFF)) {
+        vtx = (f32 *)(*(u8 **)((u8 *)arg2[0] + 0x1C) + *(u16 *)((u8 *)arg2[1] + 8) * 0x10);
+        rot[0] = func_8011B7E0(sqrtf(vtx[0] * vtx[0] + vtx[2] * vtx[2]), -vtx[1]);
+        rot[1] = func_8011B7E0(-vtx[0], -vtx[2]);
+        rot[2] = 0.0f;
+        at[0] = D_8006A510.position.x;
+        at[1] = D_8006A510.position.y;
+        at[2] = D_8006A510.position.z;
+        func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
+        if (D_800458F0 == 0) {
+            func_802A6508(obj, 0x1C);
+        }
+    }
+    obj->flags |= 4;
+}
