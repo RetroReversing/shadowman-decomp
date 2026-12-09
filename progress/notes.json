@@ -11997,15 +11997,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:063b98317579d8e915f760e87666949dad7cc5a37dbd0fe709c50f773245341b"
  },
  {
-  "function": "func_80259AB8",
-  "text": "Released at session end, unmatched. The machine draft is a switch-heavy state machine with goto/block labels and bogus sp-offset tables, so it cannot be used as C directly. My one compile was a stub (4 of 287 insns, score 28520, worse than the saved best 15767). Saved best is untouched.\nNext step: get_candidate(base=\"saved_best\") to restore the baseline, then rebuild from get_assembly. Start with the state switch on the byte at arg0->+8->+0x6C (cases 0x0, 0x1, 0x2, 0x3, 0x4, 0x64), the two 6-word tables at D_2038E4 and D_2038FC indexed by (field4*8 + field0xC*4), and the sp-frame of 0x50 bytes. Compile after each case.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795543967.865493,
-  "score_before": 28520,
-  "score_after": 28520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
- },
- {
   "function": "func_80245898",
   "text": "Compiled after fixing the m2c placeholder (f64 split replaced with f32 subtraction, and D_80030C58 / D_80030C5C typed as pointer arrays). Score 4365 (84.5%), not matched. Differences are mostly control flow: target uses `bc1tl` and `beql`/`bnez` (likely `if (cond) goto` with the branch sense inverted), and the first list loop in the draft iterates node->next incorrectly. Next step: rewrite the four list searches as explicit `for (node = head; node; node = node->next)` loops with the same field offsets (+8 item, +0 next) and check the 0x202948/0x20294C/0x202958/0x20295C/0x202960 float constants. Also temp_fv0 is used uninitialised in the 0x2000/0x20000 loop; declare it as a plain local.",
   "by": "claude-haiku-low-3",
@@ -65438,15 +65429,6 @@
   "score_after": 9710
  },
  {
-  "function": "func_80259AB8",
-  "text": "Hand-written compact rewrite of the state machine, one compile.\n79 of 287 insns, score 27543, worse than saved best 15033. Cannot get closer in this session: the body is a 287-insn, six-case state machine with three nested calls, and the rewrite covers only cases 0x0, 0x2, 0x64.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795874177.5186212,
-  "score_before": 28402,
-  "score_after": 27543,
-  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
- },
- {
   "function": "func_8025A550",
   "text": "Best candidate 6736c7e1345fa16e0aca scores 11338 (60%): 284 target insns vs 217 mine. Main gap is the frame: target addiu $sp,-0xf0 with saves at 0xb0..0xe8; mine -0x90 with saves at 0x50..0x88. The 0x60 difference points to missing locals. Next step: enlarge the local layout by 0x60 (dead local array or one struct for sp40..sp50 and sp98..spAF), then recheck save slots before tuning registers. Warning: D_8002C1B0 assignment is an incompatible pointer type.",
   "by": "claude-haiku-low-6",
@@ -75098,14 +75080,6 @@
   "score_before": 11338,
   "score_after": 11338,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
- },
- {
-  "function": "func_80259AB8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, released unworked at low effort. The saved best (about 15033) is far better than the current machine-draft candidate (no matching body yet). The target is a 287-insn six-case state machine with three nested calls; the draft's switch on the state byte at 0x6C of arg0's child is probably right, but the sp-offset tables and goto blocks need rebuilding by hand. Next step: restore saved_best, then write the case 0x0 and 0x64 arms as in the draft and compare the first differing block before touching the 0x2/0x3/0x4 arms.\nno compile this session\nnot run",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959537.536076,
-  "score_before": 15033,
-  "score_after": 15033
  },
  {
   "function": "func_802CA45C",
@@ -87176,15 +87150,6 @@
   "score_before": 695,
   "score_after": 635,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bee148f4eada60dc4a3ac92a9b34d3999b7813775baef7a383a0702391770664"
- },
- {
-  "function": "func_80259AB8",
-  "text": "Saved candidate bd0ff8e3e25c8f9ae4c4 rechecks at 12907. Local repair trial generated six families; the first three all tied 12907 and changed no displayed mismatch rows; symbol_address_local and field_width edits specifically were neutral. Current move-on indicator 3/4, claim has expired. Next step: reclaim func_80259AB8 and try a targeted source rewrite for global table loads/stores based on first full assembly mismatch, or claim next eligible function if held-claim capacity prevents it.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796198334.944903,
-  "score_before": 12907,
-  "score_after": 12907,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
  },
  {
   "function": "func_802C5B44",
@@ -105609,15 +105574,6 @@
   "score_after": 10188
  },
  {
-  "function": "func_80259AB8",
-  "text": "Current machine-draft candidate does not compile (extern/declaration misuse in sn-n64-281). I replaced it with a 10-insn stub while testing (score 28240). Saved best is 11541; restore it with get_candidate(base=\"saved_best\") before further work. Target is a 287-insn six-case state machine with nested calls; no matching body yet. Next step: rebuild the switch from the target assembly, starting with the 0x64 and case 2 arms, without relying on the old draft's externs.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432998.8464136,
-  "score_before": 28240,
-  "score_after": 28240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
- },
- {
   "function": "func_8024C7BC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft cannot compile: its switch jump tables (jtbl_202EF8, jtbl_202F50) are not in the project data, so the draft is cut at both `jr` sites. Function is 292 insns with a dispatch on lh 0x16(a0) against 0x10. Next step: import the jump-table bytes (memory_regions or the .s input), then redraft.",
   "by": "claude-haiku-low-38",
@@ -108098,15 +108054,6 @@
   "score_before": 9425,
   "score_after": 670,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "func_80259AB8",
-  "text": "Saved best 325 at revision 2a2dda55e5f51e5708b3 (restore saved_best). Typed 3x2 ROM table structs, actor fields and nested switches improved 11541\u21922025; duplicating the state/0x15D call in mode cases 3 and 4 improved to 325 and fixed dispatch allocation. Moving the case-0 height load before event clear did not help (2180 alone; 480 with the duplicate cases); splitting nextHeight assignment alone scored 2240. Claim auto-released at five compiles. Next experiment: in mode case 2's setSurface tail only, load column into a separate s32 local before row and use the locals in the table expression, targeting the reversed lw/sll/ addu around target row 132. Check last_diff against the restored 325 revision first.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796532478.5457003,
-  "score_before": 28240,
-  "score_after": 325,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
  },
  {
   "function": "func_80234F44",
@@ -137297,5 +137244,58 @@
   "score_before": 14276,
   "score_after": 14276,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b1f9c3c1d7224b7d3030deeacb43e381d1bbc811dc9fd7eb21cc72e6dbc638c3"
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "Released at session end, unmatched. The machine draft is a switch-heavy state machine with goto/block labels and bogus sp-offset tables, so it cannot be used as C directly. My one compile was a stub (4 of 287 insns, score 28520, worse than the saved best 15767). Saved best is untouched.\nNext step: get_candidate(base=\"saved_best\") to restore the baseline, then rebuild from get_assembly. Start with the state switch on the byte at arg0->+8->+0x6C (cases 0x0, 0x1, 0x2, 0x3, 0x4, 0x64), the two 6-word tables at D_2038E4 and D_2038FC indexed by (field4*8 + field0xC*4), and the sp-frame of 0x50 bytes. Compile after each case.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795543967.865493,
+  "score_before": 28520,
+  "score_after": 28520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "Hand-written compact rewrite of the state machine, one compile.\n79 of 287 insns, score 27543, worse than saved best 15033. Cannot get closer in this session: the body is a 287-insn, six-case state machine with three nested calls, and the rewrite covers only cases 0x0, 0x2, 0x64.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795874177.5186212,
+  "score_before": 28402,
+  "score_after": 27543,
+  "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, released unworked at low effort. The saved best (about 15033) is far better than the current machine-draft candidate (no matching body yet). The target is a 287-insn six-case state machine with three nested calls; the draft's switch on the state byte at 0x6C of arg0's child is probably right, but the sp-offset tables and goto blocks need rebuilding by hand. Next step: restore saved_best, then write the case 0x0 and 0x64 arms as in the draft and compare the first differing block before touching the 0x2/0x3/0x4 arms.\nno compile this session\nnot run",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959537.536076,
+  "score_before": 15033,
+  "score_after": 15033
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "Saved candidate bd0ff8e3e25c8f9ae4c4 rechecks at 12907. Local repair trial generated six families; the first three all tied 12907 and changed no displayed mismatch rows; symbol_address_local and field_width edits specifically were neutral. Current move-on indicator 3/4, claim has expired. Next step: reclaim func_80259AB8 and try a targeted source rewrite for global table loads/stores based on first full assembly mismatch, or claim next eligible function if held-claim capacity prevents it.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796198334.944903,
+  "score_before": 12907,
+  "score_after": 12907,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "Current machine-draft candidate does not compile (extern/declaration misuse in sn-n64-281). I replaced it with a 10-insn stub while testing (score 28240). Saved best is 11541; restore it with get_candidate(base=\"saved_best\") before further work. Target is a 287-insn six-case state machine with nested calls; no matching body yet. Next step: rebuild the switch from the target assembly, starting with the 0x64 and case 2 arms, without relying on the old draft's externs.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432998.8464136,
+  "score_before": 28240,
+  "score_after": 28240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
+ },
+ {
+  "function": "func_80259AB8",
+  "text": "Saved best 325 at revision 2a2dda55e5f51e5708b3 (restore saved_best). Typed 3x2 ROM table structs, actor fields and nested switches improved 11541\u21922025; duplicating the state/0x15D call in mode cases 3 and 4 improved to 325 and fixed dispatch allocation. Moving the case-0 height load before event clear did not help (2180 alone; 480 with the duplicate cases); splitting nextHeight assignment alone scored 2240. Claim auto-released at five compiles. Next experiment: in mode case 2's setSurface tail only, load column into a separate s32 local before row and use the locals in the table expression, targeting the reversed lw/sll/ addu around target row 132. Check last_diff against the restored 325 revision first.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796532478.5457003,
+  "score_before": 28240,
+  "score_after": 325,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
  }
 ]

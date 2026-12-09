@@ -47,7 +47,7 @@ extern u32 D_8002D4B4;
 extern s32 D_80052774;
 extern HeightState80259 *D_8005EA2C;
 extern s32 D_80072C3C;
-extern Scene80259 *D_80075558;
+extern Scene80259 *D_80075558[];
 extern Actor80259 D_80075568;
 extern Position80259 D_8007558C;
 extern Position80259 D_8007BDB8;
@@ -151,7 +151,7 @@ void func_80259AB8(Node80259 *node)
         D_8007BDB8 = player->pos;
         heightState = D_8005EA2C;
         heightState->height = heightState->nextHeight += delta;
-        D_80075558->height += delta;
+        D_80075558[0]->height += delta;
         state->phase = 3;
         state->timer = 0x15E;
         player->surface = surfaces.value[state->row][state->column];
