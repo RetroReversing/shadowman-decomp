@@ -25,6 +25,7 @@ static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
 }
 
 void func_802387D8(Obj387D8 *obj) {
+    s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;
     s32 n;
     f32 d0;
@@ -53,7 +54,8 @@ void func_802387D8(Obj387D8 *obj) {
             l = D_80069758;
             i--;
             if (i != -1) {
-                do {
+                loop_literal0 = -1;
+    do {
                     dot387D8(v->n, l->dir, &d1, k);
                     if (d1 > 0.0f) {
                         d1 *= l->scale;
@@ -62,7 +64,7 @@ void func_802387D8(Obj387D8 *obj) {
                         b += d1 * l->b;
                     }
                     l++;
-                } while (--i != -1);
+                } while (--i != loop_literal0);
             }
             ib = b;
             if (ib > 0xFF) {
