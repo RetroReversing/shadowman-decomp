@@ -7,7 +7,7 @@ void func_8023FC14(f32 *quat, f32 *out, s32 order) {
     f32 n, nn;
     f32 y0, x0, y1, x1, y2, x2;
 
-    y0 = y1 = y2 = x0 = x1 = x2 = 0.0f;
+    x2 = x1 = x0 = y2 = y1 = y0 = 0.0f;
     x = quat[1];
     y = quat[2];
     z = quat[3];
@@ -50,7 +50,8 @@ void func_8023FC14(f32 *quat, f32 *out, s32 order) {
     case 2:
         y0 = (zx - yw) * *(f32 *)0x202710;
         y2 = (yz - xw) * *(f32 *)0x202710;
-        y1 = (xy + zw) * 2.0f;
+        y1 = xy + zw;
+        y1 = y1 * 2.0f;
         x0 = ww + xx - yy - zz;
         x2 = ww - xx + yy - zz;
         x1 = __builtin_sqrtf(nn - y1 * y1);

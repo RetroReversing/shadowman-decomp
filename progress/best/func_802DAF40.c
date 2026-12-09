@@ -25,13 +25,13 @@ static inline u32 toU32(f32 x, const f32 *limit) {
 void func_802DAF40(Obj *obj) {
     u8 alpha;
 
-    do { if (!(obj->flags & 0x80)) {
+    do { do { if (!(obj->flags & 0x80)) {
         if (D_80046394 == 0) {
             D_80046394 = func_80236450(D_8004AE08, D_2D70B0[D_80046391].id);
             D_80046392 = 0;
         }
         D_80046392++;
-        if (D_80046392 < 30) {
+        do { if (D_80046392 < 30) {
             alpha = toU32(D_80046392 * *(const f32 *)0x2D70E4, (const f32 *)0x2D70E8);
         } else if (D_80046392 > *(const f32 *)0x2D70EC) {
             alpha = toU32(*(const f32 *)0x2D70F4 - (D_80046392 - *(const f32 *)0x2D70EC) * *(const f32 *)0x2D70F0, (const f32 *)0x2D70F8);
@@ -41,7 +41,7 @@ void func_802DAF40(Obj *obj) {
                 D_80046392 = 0xD1;
             }
             alpha = 0xFF;
-        }
+        } } while (0);
         func_8021FB8C(D_2D70B0[D_80046391].x, D_2D70B0[D_80046391].y,
                       D_2D70B0[D_80046391].w * D_8002D200[0], D_2D70B0[D_80046391].h * D_8002D200[1],
                       D_2D70B0[D_80046391].w, D_2D70B0[D_80046391].h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
@@ -58,5 +58,5 @@ void func_802DAF40(Obj *obj) {
                 D_80046391++;
             }
         }
-    } } while (0);
+    } } while (0); } while (0);
 }

@@ -30,7 +30,7 @@ SndNode *func_802B7354();
 void func_802B7394(SndNode *, s32);
 s32 func_802BA118(u8, s32);
 s32 func_802BA180(s8);
-extern s32 D_8007AFAC;
+extern s32 D_8007AFAC[];
 extern s32 D_8007BD80;
 extern SndNode *D_8007BD88;
 extern s32 D_8007BD8C;
@@ -46,9 +46,9 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
     f32 *p;
     f32 k;
 
-    ret = exists = 0;
     found = node = NULL;
     n = D_8007BD88;
+    ret = exists = 0;
     while (n != NULL) {
         next = n->next;
         if (n->owner == actor) {
@@ -78,7 +78,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
             node->unk08 = arg2;
             node->unk20 = 0;
             node->unk1C = *(f32 *)0x217CA0;
-            node->unk04 = D_8007AFAC;
+            node->unk04 = D_8007AFAC[0];
             idx = func_802BA180(actor->unk55);
             if (idx != -1) {
                 idx = func_802BA118(actor->unk40, idx);
@@ -101,13 +101,13 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
             node->unk17 = 1;
             node->owner = actor;
             node->unk08 = arg2;
+            node->unk1C = *(f32 *)0x217CA4;
             node->unk20 = 0;
             node->unk16 = 0;
             node->unk18 = 0;
             node->unk14 = 0;
             node->unk15 = 0;
             node->unk19 = 0;
-            node->unk1C = *(f32 *)0x217CA4;
             if (type == 6) {
                 node->unk10 = 1;
             } else if (type == 7) {
@@ -123,7 +123,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
                 p[1] = k;
                 node->unk16 = 1;
             }
-            node->unk04 = D_8007AFAC;
+            node->unk04 = D_8007AFAC[0];
             node->next = D_8007BD88;
             if (D_8007BD88 != NULL) {
                 D_8007BD88->prev = node;
@@ -143,8 +143,8 @@ check:
         switch (type) {
         case 2:
             if (node->unk15 == 0) {
-                node->unk15 = 1;
                 ret = 1;
+                node->unk15 = 1;
             }
             break;
         case 1:

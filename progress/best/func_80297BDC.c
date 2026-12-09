@@ -80,27 +80,27 @@ void func_80297BDC(Obj97BDC *arg0) {
     c = (u8)q.n - 0x100;
     for (i = 3; i != -1; i--) {
         mtxVec(&tmp, &q.v[i], D_8002D390);
-        vtx[i].x = tmp.x + arg0->pos.x - D_8005EA2C->x;
+        vtx[i].x = arg0->pos.x + tmp.x - D_8005EA2C->x;
         vtx[i].y = tmp.y + arg0->pos.y - D_8005EA2C->y;
         vtx[i].z = tmp.z + arg0->pos.z - D_8005EA2C->z;
     }
     p = D_8002C1B0;
     vtx[0].f6 = 0;
-    vtx[0].t = 0;
     vtx[0].s = 0;
+    vtx[0].t = 0;
     vtx[0].c = c;
     vtx[1].f6 = 0;
     vtx[1].t = 0;
     vtx[1].c = c;
-    vtx[1].s = p[4] << 6;
+    { u8 *__fence_p; { __fence_p = p; } vtx[1].s = __fence_p[4] << 6; }
     vtx[2].f6 = 0;
     vtx[2].s = p[4] << 6;
-    vtx[2].c = c;
     vtx[2].t = p[5] << 6;
+    vtx[2].c = c;
     vtx[3].f6 = 0;
     vtx[3].s = 0;
-    vtx[3].c = c;
     vtx[3].t = p[5] << 6;
+    vtx[3].c = c;
     if (p != NULL) {
         func_8021E81C(vtx, 0, 0, 4, 0, p);
     }

@@ -35,7 +35,6 @@ void func_80258170(void *arg0)
   f32 temp_fv0f;
   f32 temp_fv0f_2;
   f32 temp_fv1;
-  f32 temp_fv1f;
   f32 temp_fv1f_2;
   f32 var_fv0f;
   char *var_a0;
@@ -63,15 +62,15 @@ void func_80258170(void *arg0)
       if ((*((s16 *) (((char *) D_8005E9F0) + 0x22))) > 0)
       {
         var_v1 = var_a0 + 0x14;
-        temp_fv1f = *((f32 *) 0x203804);
+        temp_fv0f_2 = *((f32 *) 0x203804);
         for (;;)
         {
           {
-            if ((((*((s16 *) var_a0)) == 2) && (temp_fv1f < ((*((f32 *) (((char *) var_v1) + (-0xC)))) - inline_fn(*((f32 *) (((char *) var_v1) + (-0x10))))))) && (temp_fv1f < ((*((f32 *) (((char *) var_v1) + 4))) - (*((f32 *) (((char *) var_v1) + 0))))))
+            if ((((*((s16 *) var_a0)) == 2) && (temp_fv0f_2 < ((*((f32 *) (((char *) var_v1) + (-0xC)))) - inline_fn(*((f32 *) (((char *) var_v1) + (-0x10))))))) && (temp_fv0f_2 < ((*((f32 *) (((char *) var_v1) + 4))) - (*((f32 *) (((char *) var_v1) + 0))))))
             {
               ((__repair_record_temp_s0 *) temp_s0)->field_C = var_a0;
             }
-            var_v1 += 0x1C;
+            { s32 old, add, sum; do { do { do { do { old = var_v1; } while (0); } while (0); } while (0); } while (0);add = 0x1C;sum = old + add;do { do { var_v1 = sum; } while (0); } while (0); }
             var_a0 += 0x1C;
             var_a1 += 1;
           }
@@ -166,6 +165,7 @@ void func_80258170(void *arg0)
             }
           }
           ((__repair_record_temp_s0 *) temp_s0)->field_10 += ((__repair_record_temp_s0 *) temp_s0)->field_14;
+            do { var_a1 -= 1; } while (0);
         }
         else
         {
@@ -175,8 +175,8 @@ void func_80258170(void *arg0)
             ((__repair_record_temp_s0 *) temp_s0)->field_0 = 3;
           }
           while (0);
+            do { var_a1 -= 1; } while (0);
         }
-        var_a1 -= 1;
         if (var_a1 != 0)
         {
           goto loop_26;

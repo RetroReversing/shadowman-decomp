@@ -61,8 +61,8 @@ s32 func_8010CACC(s32 arg0, Act *arg1, V3 *arg2) {
     end.z = D_8006A4FC->pos.z + step.z;
     tr.radius = D_212078[D_8007AFF8->type].radius;
     tr.start.x = old.x;
-    tr.start.y = old.y;
     tr.start.z = old.z;
+    tr.start.y = old.y;
     tr.dir.x = arg2->x;
     tr.dir.y = arg2->y;
     tr.dir.z = arg2->z;
@@ -78,8 +78,8 @@ s32 func_8010CACC(s32 arg0, Act *arg1, V3 *arg2) {
     pm.unk8 = *(f32 *)0x101FEC;
     pm.unkC = 0;
     pm.unk14 = 4;
-    pm.unk10 = D_212078[D_8007AFF8->type].radius;
     tr.params = &pm;
+    pm.unk10 = D_212078[D_8007AFF8->type].radius;
     dist.f = len + *(f64 *)0x101FF0;
     func_80234CDC(tr.list);
     func_80234CE8(&end, dist.i);

@@ -58,7 +58,7 @@ extern s32 D_800755F8;
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
 s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
-s32 func_80268E6C(f32, s32, s32);
+s32 func_80268E6C(s32, s32);
 s32 func_802A1FCC(f32, void *, s32, s32);
 s32 func_802A52E4(s32, s32);
 s32 func_802C9C58(void)
@@ -170,7 +170,7 @@ s32 func_802C9C58(void)
       {
         if (func_80108B30() == 0)
         {
-          func_80268E6C(fs0, 1, -1000);
+          func_80268E6C(1, -1000);
           func_80109DB4(0);
         }
         func_802A1FCC(fs0, strs, 9, 0);

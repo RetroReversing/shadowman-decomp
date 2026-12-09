@@ -45,8 +45,11 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
 {
   f32 pos[3];
   f32 r;
+f32 __repair_phase_r;
   f32 s;
+f32 __repair_phase_s;
   f32 t;
+f32 __repair_phase_t;
   f32 u;
   u32 i;
   f32 *v;
@@ -63,11 +66,11 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       r = *((f32 *) 0x216714);
       s = *((f32 *) 0x216718);
       func_802BA1E4(p[0x6C / 4], p, obj);
- do { func_802A6508(obj, 6); } while (0);
-      pos[0] = obj->x;
+ { func_802A6508(obj, 6); }
+      { f32 *t1 = pos; t1[0] = obj->x; }
       t = *((f32 *) 0x21671C);
-      pos[1] = obj->y;
       pos[2] = obj->z;
+      pos[1] = obj->y;
       func_80299D50(0x29, pos, &D_80036B1C, 8.0f, func_8022EC3C(t) + t, msg);
       for (i = 0; i < 6; i++)
       {
@@ -84,9 +87,9 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
     if (msg == 0)
     {
       v = &arg2->a->verts[arg2->b->idx * 4];
-      r = *((f32 *) 0x21672C);
-      s = *((f32 *) 0x216730);
-      t = *((f32 *) 0x216734);
+      __repair_phase_r = *((f32 *) 0x21672C);
+      __repair_phase_s = *((f32 *) 0x216730);
+      __repair_phase_t = *((f32 *) 0x216734);
       obj->unk_84 = ((Atan2Fn) sqrtf)(__builtin_fabsf((v[0] * v[0]) + (v[2] * v[2])), -v[1]);
       obj->unk_88 = ((Atan2Fn) sqrtf)(-v[0], -v[2]);
       u = *((f32 *) 0x216738);
@@ -96,10 +99,10 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       obj->unk_30 = u;
       for (i = 0; i < 6; i++)
       {
-        pos[0] = obj->x + func_8022EBE8(r);
-        pos[1] = obj->y + func_8022EBE8(r);
-        pos[2] = obj->z + func_8022EBE8(r);
-        func_80299D50(0x29, pos, &D_80036B1C, func_8022EC3C(*((f32 *) 0x21673C)) + s, func_8022EC3C(*((f32 *) 0x216740)) + t, 1);
+        pos[0] = obj->x + func_8022EBE8(__repair_phase_r);
+        pos[1] = obj->y + func_8022EBE8(__repair_phase_r);
+        pos[2] = obj->z + func_8022EBE8(__repair_phase_r);
+        func_80299D50(0x29, pos, &D_80036B1C, func_8022EC3C(*((f32 *) 0x21673C)) + __repair_phase_s, func_8022EC3C(*((f32 *) 0x216740)) + __repair_phase_t, 1);
       }
 
     }

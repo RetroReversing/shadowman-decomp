@@ -1,5 +1,5 @@
 f32 func_801132A0(void);
-f32 func_80113BE0();
+f32 func_80113BE0(f32);
 void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
 {
   f32 __repair_entry_temp_fs0f;
@@ -40,7 +40,6 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
   void *temp_v0;
   void *temp_v1;
   void *temp_v1_2;
-  void *temp_v1_3;
   void *var_s2;
   temp_v0 = *((void **) (((s8 *) arg0) + 0x64));
   temp_fv0 = *((f32 *) 0x20E4EC);
@@ -68,13 +67,14 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
       temp_fs0 = (f32) (*((s16 *) (((s8 *) temp_a0) + 0)));
       temp_s5 = *((u16 *) (((s8 *) var_s2) + 0));
       temp_s1 = *((u16 *) (((s8 *) var_s2) + 2));
-      temp_fs0f = -sqrtf((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1));
-      temp_v1 = (temp_s1 * 8) + temp_s6;
+      temp_fs0f = -sqrtf((temp_fs1 * temp_fs1) + (temp_fs0 * temp_fs0));
+      temp_v1 = (temp_s1 * 8);
       do
       {
         temp_fa0 = (temp_fs5 + __repair_entry_temp_fs0f) * temp_fs3;
       }
       while (0);
+      temp_v1 += temp_s6;
       temp_a0_2 = *((s16 *) (((s8 *) temp_a0) + 2));
       temp_fs1f = (f32) temp_a0_2;
       *((s8 *) (((s8 *) temp_v1) + 4)) = 0x14;
@@ -85,7 +85,7 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
         do
         {
           var_v1 = key; var_v1 = var_v1 | 0x80000000;
-          var_v0 = arg2 & 0xFF;
+          var_v0 = (u8)arg2;
         }
         while (0);
       }
@@ -120,9 +120,9 @@ void func_8026CF68(void *arg0, f32 arg1, s32 arg2)
       var_s2 += 6;
       var_s4 += 1;
       temp_fs0_3 = (temp_fs0_2 + ((-func_801132A0()) * temp_fs4f)) * temp_fs4;
-      temp_v1_3 = (temp_s5 * 4) + sp14;
-      *((s16 *) (((s8 *) temp_v1_3) + 0)) = (s16) ((s32) (temp_fs0f_3 * temp_fs4));
-      *((s16 *) (((s8 *) temp_v1_3) + 2)) = (s16) ((s32) temp_fs0_3);
+      var_s2 = (temp_s5 * 4) + sp14;
+      *((s16 *) (((s8 *) var_s2) + 0)) = (s16) ((s32) (temp_fs0f_3 * temp_fs4));
+      *((s16 *) (((s8 *) var_s2) + 2)) = (s16) ((s32) temp_fs0_3);
       do
       {
         var_s3 += 6;

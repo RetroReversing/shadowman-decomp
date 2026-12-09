@@ -5,7 +5,7 @@ extern s32 func_8023B630(void *, void *, void *);
 extern s32 func_8029F170(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
-extern s32 D_80052768;
+extern u32 D_80052768;
 extern s32 D_80074BB0;
 extern s32 D_80074BF4;
 
@@ -49,11 +49,14 @@ void func_80249EA8(Arg *arg0) {
             st->init = 1;
         }
         if ((D_80074BB0 == 9 && o->b71 == 0xC) || (D_80074BB0 == 0xC && o->b71 == 0x14)) {
-            r = (D_80052768 + o->h7A) % D_8002DC58;
-            b = st->base.x;
-            b += func_8011BDB0(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];
-            v = b;
-            if (o->p18.x < v) {
+            f64 b_a1;
+            f32 v_a1;
+            s32 r_a1;
+            r_a1 = (D_80052768 + o->h7A) % D_8002DC58;
+            b_a1 = st->base.x;
+            b_a1 += func_8011BDB0(((f32)r_a1 / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];
+            v_a1 = b_a1;
+            if (o->p18.x < v_a1) {
                 if (st->dir == -1) {
                     func_80109318(0x1B1, &o->p24, 0);
                     st->init = 1;
@@ -66,7 +69,7 @@ void func_80249EA8(Arg *arg0) {
                 }
                 st->dir = -1;
             }
-            o->p18.x = v;
+            o->p18.x = v_a1;
             func_8023B630(&o->p18, &o->p34, &o->p24);
         } else {
             r = (D_80052768 + o->h7A) % D_8002DC58;

@@ -41,7 +41,7 @@ void func_8025CF80(void) {
     Vec3 step;
     Vec3 pos;
     f32 n;
-    s32 i;
+    
     s32 count;
     u8 *flags;
 
@@ -59,7 +59,7 @@ void func_8025CF80(void) {
     }
     D_8007B000 = 0;
     D_800305BC = (D_800305BC + 1) % 10;
-    D_80074BC8[D_800305BC] = D_8002D424;
+    do { s32 *t = D_80074BC8; t[D_800305BC] = D_8002D424; } while (0);
     func_8023C450(&D_80074BC8[D_800305BC]);
     func_802D0B28(D_8005EA14, D_8002D2B4, 0);
     func_80242BDC();
@@ -73,7 +73,7 @@ void func_8025CF80(void) {
             step.y = (D_80075568.pos.y - D_8007BDB8.y) / n;
             step.z = (D_80075568.pos.z - D_8007BDB8.z) / n;
             pos = D_8007BDB8;
-            for (i = 0; i < D_80052774; i++) {
+            for (count = 0; count < D_80052774; count++) {
                 pos.x += step.x;
                 pos.y += step.y;
                 pos.z += step.z;

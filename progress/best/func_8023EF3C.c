@@ -16,9 +16,9 @@ void func_8023EF3C(f32 *m, f32 *q) {
     m0 = m[0]; m3 = m[3]; m6 = m[6];
     m1 = m[1]; m4 = m[4]; m7 = m[7];
     m2 = m[2]; m5 = m[5]; m8 = m[8];
+    l0 = m0 * m0 + m3 * m3 + m6 * m6;
     temp = m1 * m1;
     l1 = m7 * m7 + (temp + m4 * m4);
-    l0 = m0 * m0 + m3 * m3 + m6 * m6;
     l2 = m2 * m2 + m5 * m5 + m8 * m8;
     w = x = y = z = 0.0f;
     c640 = *(f32 *)0x202640;
@@ -27,8 +27,8 @@ void func_8023EF3C(f32 *m, f32 *q) {
                          + (c640 - l2) * (c640 - l2)) {
         c648 = *(f32 *)0x202648;
         if (c648 < l0) {
-            s0 = c640 / (f32)__builtin_fsqrt(l0);
-            m0 *= s0; m3 *= s0; m6 *= s0;
+            l0 = c640 / (f32)__builtin_fsqrt(l0);
+            m0 *= l0; m3 *= l0; m6 *= l0;
         }
         if (c648 < l1) {
             s1 = c640 / (f32)__builtin_fsqrt(l1);
@@ -40,7 +40,7 @@ void func_8023EF3C(f32 *m, f32 *q) {
         }
     }
     c64C = *(f32 *)0x20264C;
-    p = c64C + m0;
+    p = m0 + c64C;
     qq = c64C - m0;
     best = p + m4 + m8;
     t1 = p - m4 - m8;
@@ -69,26 +69,26 @@ void func_8023EF3C(f32 *m, f32 *q) {
     switch (i) {
     case 0:
         w = best;
-        x = m7 - m5;
         y = m2 - m6;
+        x = m7 - m5;
         z = m3 - m1;
         break;
     case 1:
         w = m7 - m5;
         z = m2 + m6;
-        x = best;
         y = m3 + m1;
+        x = best;
         break;
     case 2:
         w = m2 - m6;
-        x = m3 + m1;
         y = best;
+        x = m3 + m1;
         z = m7 + m5;
         break;
     case 3:
         w = m3 - m1;
-        x = m2 + m6;
         y = m7 + m5;
+        x = m2 + m6;
         z = best;
         break;
     }

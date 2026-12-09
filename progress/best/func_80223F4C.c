@@ -71,7 +71,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
       return;
     }
     func_8011365C(mf, h);
-    if (rec->m40) {
+    do { if (rec->m40) {
       dl_1 = func_8021E344(rec->m40);
       if (dl_1 == 0) {
         return;
@@ -87,7 +87,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
       m->w1 = h;
       data = func_802234F4(dl_1 + 1, data, rec, verts, rec->m46, 0, 1);
       verts += rec->m46 * 0x12;
-    }
+    } } while (0);
     if (rec->m42) {
       dl_2 = func_8021E344(rec->m42);
       if (dl_2 == 0) {

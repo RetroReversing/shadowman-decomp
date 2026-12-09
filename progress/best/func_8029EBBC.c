@@ -95,8 +95,8 @@ void func_8029EBBC(Obj *arg0) {
         b.f64[0] = func_802968C0(0xB, 0);
         b.f64[2] = 0;
         b.f64[1] = 0;
-        b.f70 = 0xFF;
         b.f30 = arg0->f4C;
+        b.f70 = 0xFF;
         func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&b, 4, 6, 0);
     }
