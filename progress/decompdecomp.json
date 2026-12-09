@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796789323.3768268,
- "revision": 37042,
+ "saved_at": 1796790474.308112,
+ "revision": 37065,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -9202,6 +9202,23 @@
    "timeout": 20,
    "function": "func_802548FC",
    "vram": 2149927164
+  },
+  "32142884:2150332996": {
+   "vram": 2150332996,
+   "function": "func_802B7A44",
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64",
+    "-mno-check-zero-division"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -9916,7 +9933,8 @@
   "code_8021D4C0_1E2CC10": "common_code_8021D4C0_1E2CC10.h",
   "code_8026C95C_1E807C0": "common_code_8026C95C_1E807C0.h",
   "code_8026C95C_1E66004": "common_code_8026C95C_1E66004.h",
-  "local_source_42949675158": "common_local_source_42949675158.h"
+  "local_source_42949675158": "common_local_source_42949675158.h",
+  "local_source_42949675197": "common_local_source_42949675197.h"
  },
  "functions": {
   "func_80103060": {
@@ -20876,8 +20894,8 @@
   },
   "func_802B7A44": {
    "vram": 2150332996,
-   "best_score": 1325,
-   "best_by": "claude-sonnet-high-1"
+   "matched_by": "manual-103de9e7ccc543f6",
+   "readable": false
   },
   "func_802B83F4": {
    "vram": 2150335476,

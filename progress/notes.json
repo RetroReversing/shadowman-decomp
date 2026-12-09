@@ -13821,15 +13821,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:413be2badefa96c1546aecafc4ea3a6c32a26ce9bb25ac39fea69961b4b0753c"
  },
  {
-  "function": "func_802B7A44",
-  "text": "Cannot get closer from the current draft without a full re-read of the 620-instruction target: the loop nesting and call sites differ structurally (target has about 250 more instructions and a -0xc0 frame with 12 saved registers, mine is -0x70). Baseline revision 06773b1ece6f340fa25c, score 37154. Compile errors from the machine draft were fixed (no invalid '(second half of f64)' text, no M2C_FIELD, no redefined typedefs). Next step: read get_assembly for the outer loop and the first call block, rebuild the loop nest from that, then match the frame size before registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795546894.4830322,
-  "score_before": 37154,
-  "score_after": 37154,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
- },
- {
   "function": "func_802BFE08",
   "text": "Compiled bounded address/type corrections. Best remains 26886 (528/539 instructions). Verified f32 constant reads at 0x2181D8/DC/E0 into D_80075568 offsets 0x24/28/2C improved score 27376\u219226886. Raw address mismatch at row 29 improved after shifting D_21A15C base bytewise -4, but no exact result; a follow-up offset experiment regressed and saved best was restored. Remaining early diff shows wrong 0x00209898 base vs target 0x00209890, table index shift / lh offset, and target global destination addressing. Local repair search had no untried applicable variants. Needs full source/assembly reconstruction, not further speculative scalar-pointer arithmetic.",
   "by": "codex-gpt-6-luna-low-1",
@@ -68495,14 +68486,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fc13602ec72284b3d44728bd3f16a50afbf94b94c73eade499b64c9a8f15fe10"
  },
  {
-  "function": "func_802B7A44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile attempted. The inherited candidate does not compile: `second` and `half` are undeclared and there is a parse error at line 176, and `D_8007AFF8` is undeclared at line 277. The target is 620 insns with a -0xc0 frame and 12 saved registers; the candidate frame is -0x70 and its loop nesting differs. Next step: fix the declarations and parse errors, compile once to get a baseline, then rebuild the loop structure from the target assembly.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879793.3292403,
-  "score_before": 37154,
-  "score_after": 37154
- },
- {
   "function": "func_802B50D0",
   "text": "Compiled a prologue-only stub this session (score 59520, 79 of 612 insns): it matches the frame and the first constant loads only. The stub is not a usable base. The loop body (4 outer iterations, inner do-while over spF8[1]-1 with 0x40-byte row stores, then a second 4-at-a-time loop) is still unwritten. Next step: write the outer do/while and the inner row loop from the target assembly, then compile the full candidate once before tuning registers.",
   "by": "claude-haiku-low-8",
@@ -89676,15 +89659,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "func_802B7A44",
-  "text": "Verified baseline 5265 (rev 91200c56b5f686df2919). Local repairs: __repair_rows loop label 5310, reusing temp_ret for temp_ret_3 5545, signedness of m8 no change. The func_80113AD0 \"(x/360)*3\" arguments are likely m2c artifacts of the mod-360 sequence. Next step: remove those args (call func_80113AD0() with none) and the extra arg to func_8022EBE8(temp_f21, ...), then recheck. Not tested.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796190129.7526588,
-  "score_before": 8384,
-  "score_after": 5265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
- },
- {
   "function": "func_802A9130",
   "text": "Best still 10 (lui/lh base reg $a2 vs target $v0). This session: *(const s16*)0x216C26, ((const s16*)0x216BC4)[0x31] and a #define absolute D_216BC4 each scored 10; absolute struct-member ->v at 0x216BC4+0x62 scored 130; symbolic const D_216BC4[0x31] scored 350 (right $v0 base, but relocation text differs / load order). Next step: in the symbolic const D_216BC4[0x31] form (revision ebf53d441f64fb99a906), check whether only the address constant differs and try an absolute-address form that keeps that allocation, e.g. a const struct containing the s16 table cast at 0x210000.",
   "by": "claude-sonnet-5-5-low-2",
@@ -98300,15 +98274,6 @@
   "created_at": 1796234569.0788736,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "func_802B7A44",
-  "text": "Verified baseline 5265 (623 emitted vs 620 target). Local repair families copy_back_set, narrow_widening, loop_test_snapshot all score 5265 with unchanged diffs. A no-op patch also unchanged. Trial declaring func_8022EBE8(f32) failed: draft has an erroneous 2-arg call; restore variadic/unspecified declaration. Mismatch likely calling convention/callee signature, with target calls using mov.s $f12,$f24 while candidate uses mov.d and cvt.d.s. Next step: inspect assembly around first func_8022EBE8 calls and compare formal argument float type/prototype, then correct C source to remove the spurious second argument and target single-precision arg passing.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234590.3098705,
-  "score_before": 5265,
-  "score_after": 5265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
  },
  {
   "function": "func_80296BC0",
@@ -117582,15 +117547,6 @@
   "score_before": 63748,
   "score_after": 63748,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:72069627a02a56cb7320aa986c417246cfbdc65aa07ca44c65049a06db16eb14"
- },
- {
-  "function": "func_802B7A44",
-  "text": "Best is 1475 (97.6%), revision 862ccc7fb256685b57c8; start from it. The float-to-u32 conversion helped (1910 \u2192 1475). I wrote it as `if (!(lim <= x)) v=(s32)x; else v=((s32)(x-lim))|0x80000000;`. Remaining diff is mostly registers: the target keeps arg1 in $fp, with `move $fp,$a1` 4 times, and holds the arg0->0x20 pointer in $v0 before moving it to $s7. There are two structural differences. First, mine emits `bnez/break 7` for the u32 division var_s3/temp_a0, which the target lacks. Second, the target has `addiu $a0,$t1,0x24` where mine has 0x90. func_802A6548(arg2 + 0x24, ..) scales by 4 because arg2 is s32*. Next step: use (char*)arg2 + 0x24, then handle the zero-check.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544500.7292988,
-  "score_before": 1875,
-  "score_after": 1475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
  },
  {
   "function": "func_802B50D0",
@@ -136973,5 +136929,49 @@
   "created_at": 1796789282.9211984,
   "score_before": 3115,
   "score_after": 2455
+ },
+ {
+  "function": "func_802B7A44",
+  "text": "Cannot get closer from the current draft without a full re-read of the 620-instruction target: the loop nesting and call sites differ structurally (target has about 250 more instructions and a -0xc0 frame with 12 saved registers, mine is -0x70). Baseline revision 06773b1ece6f340fa25c, score 37154. Compile errors from the machine draft were fixed (no invalid '(second half of f64)' text, no M2C_FIELD, no redefined typedefs). Next step: read get_assembly for the outer loop and the first call block, rebuild the loop nest from that, then match the frame size before registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795546894.4830322,
+  "score_before": 37154,
+  "score_after": 37154,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
+ },
+ {
+  "function": "func_802B7A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile attempted. The inherited candidate does not compile: `second` and `half` are undeclared and there is a parse error at line 176, and `D_8007AFF8` is undeclared at line 277. The target is 620 insns with a -0xc0 frame and 12 saved registers; the candidate frame is -0x70 and its loop nesting differs. Next step: fix the declarations and parse errors, compile once to get a baseline, then rebuild the loop structure from the target assembly.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879793.3292403,
+  "score_before": 37154,
+  "score_after": 37154
+ },
+ {
+  "function": "func_802B7A44",
+  "text": "Verified baseline 5265 (rev 91200c56b5f686df2919). Local repairs: __repair_rows loop label 5310, reusing temp_ret for temp_ret_3 5545, signedness of m8 no change. The func_80113AD0 \"(x/360)*3\" arguments are likely m2c artifacts of the mod-360 sequence. Next step: remove those args (call func_80113AD0() with none) and the extra arg to func_8022EBE8(temp_f21, ...), then recheck. Not tested.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796190129.7526588,
+  "score_before": 8384,
+  "score_after": 5265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
+ },
+ {
+  "function": "func_802B7A44",
+  "text": "Verified baseline 5265 (623 emitted vs 620 target). Local repair families copy_back_set, narrow_widening, loop_test_snapshot all score 5265 with unchanged diffs. A no-op patch also unchanged. Trial declaring func_8022EBE8(f32) failed: draft has an erroneous 2-arg call; restore variadic/unspecified declaration. Mismatch likely calling convention/callee signature, with target calls using mov.s $f12,$f24 while candidate uses mov.d and cvt.d.s. Next step: inspect assembly around first func_8022EBE8 calls and compare formal argument float type/prototype, then correct C source to remove the spurious second argument and target single-precision arg passing.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234590.3098705,
+  "score_before": 5265,
+  "score_after": 5265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
+ },
+ {
+  "function": "func_802B7A44",
+  "text": "Best is 1475 (97.6%), revision 862ccc7fb256685b57c8; start from it. The float-to-u32 conversion helped (1910 \u2192 1475). I wrote it as `if (!(lim <= x)) v=(s32)x; else v=((s32)(x-lim))|0x80000000;`. Remaining diff is mostly registers: the target keeps arg1 in $fp, with `move $fp,$a1` 4 times, and holds the arg0->0x20 pointer in $v0 before moving it to $s7. There are two structural differences. First, mine emits `bnez/break 7` for the u32 division var_s3/temp_a0, which the target lacks. Second, the target has `addiu $a0,$t1,0x24` where mine has 0x90. func_802A6548(arg2 + 0x24, ..) scales by 4 because arg2 is s32*. Next step: use (char*)arg2 + 0x24, then handle the zero-check.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544500.7292988,
+  "score_before": 1875,
+  "score_after": 1475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b597893a9068571eb36f5d2571713708c44ca49edd511ce67f36c13901dd36f5"
  }
 ]
