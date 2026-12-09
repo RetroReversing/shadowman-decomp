@@ -14037,15 +14037,6 @@
   "score_after": null
  },
  {
-  "function": "func_8026BA68",
-  "text": "Cannot get closer: the machine draft is blocked because the `jr` at func_8026BA68.s line 31 needs a jump table absent from the imported data. Stub scored 95505 (2 of 957 insns). Next step: add the table bytes to memory_regions.json (overlay), then redraft and write the body from the brief.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795547009.589015,
-  "score_before": 95505,
-  "score_after": 95505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
- },
- {
   "function": "func_802B5D68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft does not compile: it has broken `(second half of f64)` expressions, a bad `M2C_BITWISE(f64, ...)` cast, and stray `half` tokens. Its control flow and float constants (0x216B04 to 0x216B40) are a starting point only. Next step: rewrite the body by hand from get_assembly, starting with the 0x80-byte unrolled store loop (var_s1 < 0x1F) and the two nested loops after it, using `s16` stores at 0,2,4 and 0x10..0x70 offsets. Use the sp-offset macros only after checking the frame size of 392 bytes.",
   "by": "claude-haiku-low-1",
@@ -69397,14 +69388,6 @@
   "score_after": 68418
  },
  {
-  "function": "func_8026BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same blocker as func_8022C730: the indirect jr at line 31 needs a jump table that is not in the imported game data, so m2c can't draft the body. The saved candidate is a stub (2 of 957 insns). Next step: import the table bytes (memory_regions.json overlay), then redraft and write the body from the assembly.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880065.396737,
-  "score_before": 95365,
-  "score_after": 95365
- },
- {
   "function": "func_802B5D68",
   "text": "Not matched. The saved m2c draft fails to compile (f64 'second half' expressions, M2C_BITWISE(f64,...) casts, stray half tokens). Structure: setup block, a 0x80-byte-per-iteration unrolled store loop (do/while var_s1 < 0x1F), a second unrolled loop (var_a1 up to temp_v0_3+0xF80), then loop_19 with 0x60 allocations and two inner do/while loops (0x18 and 4 iterations). Float constants are at 0x216B04..0x216B40. My one stub compile overwrote the candidate; the saved best is 74205.\nStub compile (empty body) to get a measured baseline\nScore 94060, stub only; this overwrote the working candidate. Restore the saved best with get_candidate(base=\"saved_best\") (score 74205) before continuing.",
   "by": "claude-haiku-low-2",
@@ -100143,14 +100126,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
  },
  {
-  "function": "func_8026BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed the machine draft remains a 35-instruction stub for a 957-instruction body because jtbl_20E360 at 0x0020E360 is absent. Existing stub had 2 compiles; no look-alikes. A fresh redraft with D_80030F74/D_80030F78 declarations still reports the jump table missing and cuts out all cases. Assembly shows initial indexed dispatch on ((D_8002DBD0 + arg0*16)->word1 - 2), then subsequent case blocks begin at 0x8026BA68+0x88; remaining implementation is a large case switch. Next step: restore/import the dispatch table bytes, then redraft or reconstruct the switch branches from target assembly.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796235247.730118,
-  "score_before": 92920,
-  "score_after": 92920
- },
- {
   "function": "func_802B5D68",
   "text": "Tried try_local_repairs(compare=true), which tested loop_address_hoist, call_initialization, and masked_value_reuse; all remained at 93567. No candidate improvement. Target function is 958 assembly lines and uses a 0x188 stack frame while m2c candidate uses 0x100; candidate has many uninitialized generated locals (e.g. unksp11C/unkspE0), so it is structurally unreliable. Entry setup assembly confirms real arg0 is $s2 and compiler loads fields from 0x54 etc. Further local tweaks to this draft are unlikely to help.",
   "by": "codex-gpt-6-luna-low-21",
@@ -100158,14 +100133,6 @@
   "score_before": 93567,
   "score_after": 93567,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
-  "function": "func_8026BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited source is a 35-instruction stub against a 957-instruction function; m2c explicitly reports the dispatch table jtbl_20E360 missing. This assignment's code target has 1008 instructions on raw assembly and indexed dispatch at lines 52+: load field at record offset 4, subtract 2, bound <0x1D, then load a word from jtbl_20E360 and jr. The next available body block begins at default label .L8026C8EC. Existing source guesses beyond the dispatch were not validated. No usable candidate improvement made.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235333.9044297,
-  "score_before": 92920,
-  "score_after": 92920
  },
  {
   "function": "func_80293208",
@@ -101347,15 +101314,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
-  "function": "func_8026BA68",
-  "text": "Recompiled the inherited C under the current SN64 profile: 92920, 35 of 957 instructions. The source returns a jump-table word as a pointer, whereas the target jumps to it. Reviewed the body and confirmed multiple unlabeled entries after unconditional case exits, so case order alone cannot recover the 29 indices. The matched caller passes a sign-extended halfword and zero in a1 and drops the result; the target epilogue does not set a return value. The shared tail advances the indexed float at D_8007DB78 + 0x40 + 4*index by the float at +0x14 when bit 0 of byte +0x2C+index is clear.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261649.0170655,
-  "score_before": 92920,
-  "score_after": 92920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
- },
- {
   "function": "func_802B5D68",
   "text": "Saved c439cd63726f41a84fd3, score 25480 vs rechecked 30336. Explicit unsigned-float conversion split loads all three raw threshold addresses and removes unmapped .rdata diagnostics. Separate sparkBase, scalar secondary-loop vector writes and call-first jitter expressions recover the 0x188 frame and improve geometry. Remaining vectors mostly 8 bytes early; vertex writes are folded to negative offsets from a biased induction pointer where target uses each vertex base. Tested advancing v++ after each position write: score 39009, worse, so baseline retained. Auto-release at tool cap 5/5. Next step: test deriving the main position loop group pointer from count (v = vertices + count, no v += 8) against c439cd63726f41a84fd3; it was queued but never compiled.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -101399,15 +101357,6 @@
   "score_before": 51664,
   "score_after": 8774,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
-  "function": "func_8026BA68",
-  "text": "The raw assembly has unlabeled case entries and several early exits, so address ordering does not establish selector values. No exposed tool supplies the missing table bytes.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262588.1796143,
-  "score_before": 92920,
-  "score_after": 92920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
  },
  {
   "function": "func_80227064",
@@ -101462,15 +101411,6 @@
   "score_before": 15625,
   "score_after": 15320,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
- },
- {
-  "function": "func_8026BA68",
-  "text": "A typed redraft again confirmed the 29-entry jump table is absent from the imported project. Verified the common tail increments the elapsed float at 0x40 + index*4 by dt at 0x14 if flag byte 0x2C + index has bit 0 clear. A void prefix/tail-only probe scored 94400 (22/957 instructions), worse than the retained 92920 stub. Next step: import 116 bytes at 0x0020E360 and redraft the dispatch. Case entry addresses alone cannot identify selector values.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796263632.680015,
-  "score_before": 92920,
-  "score_after": 92920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
  },
  {
   "function": "func_80248210",
@@ -119716,14 +119656,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cef33d450744c879497be3ce02706adcb0c820fca5d71c7dae9eee58a5743a5d"
  },
  {
-  "function": "func_8026BA68",
-  "text": "Stub only (best 92920, ~93k diff points): the 29-case switch (jtbl_20E360, sltiu bound 0x1D on D_8002DBD0[arg0].type-2) was never written, so every arm is missing. A match needs a full rewrite of the arms. The code is 957 insns with many arms that call func_8029BF00, func_8011BA20, func_8023E724, func_8029FB2C, func_80299D50 and func_8022EC3C. Arm 1 (first case) reads D_8007DB78[arg0+0x48] and the pointer at D_8007DB78+arg0*4+0x38. Arm 2 is the func_80113AD0 %10 >= 8 effect spawner. Every arm falls through to the common tail at func_8026C8EC/C8F0. The switch cases should be written in ROM order, with a plain break in each arm and the tail after the switch. Don't use the inline_fn/volatile/__repair_rows stub; it is only a score-gaming artifact.\nPrevious attempts only reproduced the dispatch prologue and tail, never the arms\nNo arm bodies exist in any candidate",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543493.7268155,
-  "score_before": 92920,
-  "score_after": 92920
- },
- {
   "function": "func_802B5D68",
   "text": "Best is revision d7f531da4be1403ba5b8 at score 21076, found by moving the `u8 __repair_narrow_0` declaration after `TrailRender render` (the previous recheck was 25480). Target is 942 insns, mine 919. What still differs: (1) The target's attribute loops (the 31-iteration TRAIL_ATTR loop and the 24-iteration loop) address each vertex through a fresh pointer, `addiu $v1,$a1,0x10; sh $zero,6($v1); sh .. 8($v1); sw $a2,0xc($v1); sh .. 0xa($v1)`, with v[0] at 6($a1) directly. Mine folds to v+const offsets. (2) The target computes color as `andi; addu $a2,$v0,$t3`, but mine emits `or`. (3) The target does `div.s; mov.s $f21,$f0`, so `fraction` is a copy of the quotient while a separate register holds the quotient. The constant loads are ordered differently: mine loads 0x216B24/0x216B28 before the div, and the target loads 0x216B24 then 0x216B28 around the div. (4) The stack layout differs: the target puts s2=obj and s1=loop counter, mine swaps them, and the target spills sideA/sideB 8 bytes higher. Tried: static inline helpers trailPos/trailAttr taking a TrailVertex* (revision dabe7cb33fac5417061b, score 22097). That is worse, because the folded offsets are still emitted as constant-base offsets. Next step: try making the vertex index itself a distinct pointer pseudo, e.g. `TrailVertex *p1 = v + 1;` kept live across the stores in the attribute loops, and make `fraction` a separate f32 copy of the div result.\nstatic inline trailPos/trailAttr helper taking TrailVertex* (score 22097, worse than 21076)\nOffsets stay folded as constant-base (-0x74($a0)) instead of the target's addiu $v1,$a1,0x10 per vertex",
   "by": "claude-sonnet-high-1",
@@ -119764,14 +119696,6 @@
   "created_at": 1796543920.2245288,
   "score_before": 18347,
   "score_after": 18347
- },
- {
-  "function": "func_8026BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-inspected, not compiled. 957 insns, 29-case switch (jtbl_20E360, type-2 < 0x1D) with arms never written; saved candidate is a 35-insn stub (score 92920). Needs full rewrite of each arm from get_assembly. Next step: write arms one at a time in ROM order using compile_and_diff on the whole function, starting from the first arm (reads D_8007DB78[arg0+0x48]).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543948.4107342,
-  "score_before": 92920,
-  "score_after": 92920
  },
  {
   "function": "func_8023D030",
@@ -119995,14 +119919,6 @@
   "created_at": 1796544857.752633,
   "score_before": 18347,
   "score_after": 18347
- },
- {
-  "function": "func_8026BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: 957-insn function, 29-case jump-table switch whose arms are all unwritten (stub only). Needs arm-by-arm rewrite from get_assembly in ROM order with a plain C switch (no jtbl extern).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544861.4900863,
-  "score_before": 92920,
-  "score_after": 92920
  },
  {
   "function": "func_8023F210",
@@ -136733,5 +136649,89 @@
   "score_before": 18496,
   "score_after": 16671,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:055389ff63178ebe05be65efb7a9fd7a208d15d8f31f4424dfb6795c5063dbb9"
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "Cannot get closer: the machine draft is blocked because the `jr` at func_8026BA68.s line 31 needs a jump table absent from the imported data. Stub scored 95505 (2 of 957 insns). Next step: add the table bytes to memory_regions.json (overlay), then redraft and write the body from the brief.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795547009.589015,
+  "score_before": 95505,
+  "score_after": 95505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same blocker as func_8022C730: the indirect jr at line 31 needs a jump table that is not in the imported game data, so m2c can't draft the body. The saved candidate is a stub (2 of 957 insns). Next step: import the table bytes (memory_regions.json overlay), then redraft and write the body from the assembly.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880065.396737,
+  "score_before": 95365,
+  "score_after": 95365
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed the machine draft remains a 35-instruction stub for a 957-instruction body because jtbl_20E360 at 0x0020E360 is absent. Existing stub had 2 compiles; no look-alikes. A fresh redraft with D_80030F74/D_80030F78 declarations still reports the jump table missing and cuts out all cases. Assembly shows initial indexed dispatch on ((D_8002DBD0 + arg0*16)->word1 - 2), then subsequent case blocks begin at 0x8026BA68+0x88; remaining implementation is a large case switch. Next step: restore/import the dispatch table bytes, then redraft or reconstruct the switch branches from target assembly.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796235247.730118,
+  "score_before": 92920,
+  "score_after": 92920
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited source is a 35-instruction stub against a 957-instruction function; m2c explicitly reports the dispatch table jtbl_20E360 missing. This assignment's code target has 1008 instructions on raw assembly and indexed dispatch at lines 52+: load field at record offset 4, subtract 2, bound <0x1D, then load a word from jtbl_20E360 and jr. The next available body block begins at default label .L8026C8EC. Existing source guesses beyond the dispatch were not validated. No usable candidate improvement made.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235333.9044297,
+  "score_before": 92920,
+  "score_after": 92920
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "Recompiled the inherited C under the current SN64 profile: 92920, 35 of 957 instructions. The source returns a jump-table word as a pointer, whereas the target jumps to it. Reviewed the body and confirmed multiple unlabeled entries after unconditional case exits, so case order alone cannot recover the 29 indices. The matched caller passes a sign-extended halfword and zero in a1 and drops the result; the target epilogue does not set a return value. The shared tail advances the indexed float at D_8007DB78 + 0x40 + 4*index by the float at +0x14 when bit 0 of byte +0x2C+index is clear.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261649.0170655,
+  "score_before": 92920,
+  "score_after": 92920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "The raw assembly has unlabeled case entries and several early exits, so address ordering does not establish selector values. No exposed tool supplies the missing table bytes.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262588.1796143,
+  "score_before": 92920,
+  "score_after": 92920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "A typed redraft again confirmed the 29-entry jump table is absent from the imported project. Verified the common tail increments the elapsed float at 0x40 + index*4 by dt at 0x14 if flag byte 0x2C + index has bit 0 clear. A void prefix/tail-only probe scored 94400 (22/957 instructions), worse than the retained 92920 stub. Next step: import 116 bytes at 0x0020E360 and redraft the dispatch. Case entry addresses alone cannot identify selector values.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796263632.680015,
+  "score_before": 92920,
+  "score_after": 92920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:27f6791ade2223cd38bebe6029f225d41b88f13ef1048ba8930bbca91f18eb26"
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "Stub only (best 92920, ~93k diff points): the 29-case switch (jtbl_20E360, sltiu bound 0x1D on D_8002DBD0[arg0].type-2) was never written, so every arm is missing. A match needs a full rewrite of the arms. The code is 957 insns with many arms that call func_8029BF00, func_8011BA20, func_8023E724, func_8029FB2C, func_80299D50 and func_8022EC3C. Arm 1 (first case) reads D_8007DB78[arg0+0x48] and the pointer at D_8007DB78+arg0*4+0x38. Arm 2 is the func_80113AD0 %10 >= 8 effect spawner. Every arm falls through to the common tail at func_8026C8EC/C8F0. The switch cases should be written in ROM order, with a plain break in each arm and the tail after the switch. Don't use the inline_fn/volatile/__repair_rows stub; it is only a score-gaming artifact.\nPrevious attempts only reproduced the dispatch prologue and tail, never the arms\nNo arm bodies exist in any candidate",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543493.7268155,
+  "score_before": 92920,
+  "score_after": 92920
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-inspected, not compiled. 957 insns, 29-case switch (jtbl_20E360, type-2 < 0x1D) with arms never written; saved candidate is a 35-insn stub (score 92920). Needs full rewrite of each arm from get_assembly. Next step: write arms one at a time in ROM order using compile_and_diff on the whole function, starting from the first arm (reads D_8007DB78[arg0+0x48]).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543948.4107342,
+  "score_before": 92920,
+  "score_after": 92920
+ },
+ {
+  "function": "func_8026BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: 957-insn function, 29-case jump-table switch whose arms are all unwritten (stub only). Needs arm-by-arm rewrite from get_assembly in ROM order with a plain C switch (no jtbl extern).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544861.4900863,
+  "score_before": 92920,
+  "score_after": 92920
  }
 ]
