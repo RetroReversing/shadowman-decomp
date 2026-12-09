@@ -266,13 +266,12 @@ void func_802A2E54(void *arg0)
               *((s16 *) (((s8 *) temp_v1_4) + 2)) = (s16) ((s32) sp50[1]);
               var_t0 += 1;
               *((s16 *) (((s8 *) temp_v1_4) + 4)) = (s16) ((s32) sp50[2]);
-              var_a0_2 += 0x40;
             }
 
-            if (var_t0 < ((u32) ((*((u32 *) (((s8 *) temp_s0) + 4))) - 1)))
+            do { var_a0_2 += 0x40; if (var_t0 < ((u32) ((*((u32 *) (((s8 *) temp_s0) + 4))) - 1)))
             {
               goto loop_0;
-            }
+            } } while (0);
           }
           var_a0_3 = 0;
           var_a3 = 0xFF;

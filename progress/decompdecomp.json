@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796818432.9460008,
- "revision": 37748,
+ "saved_at": 1796818876.885622,
+ "revision": 37770,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -11844,6 +11844,278 @@
    "timeout": 20,
    "function": "func_80250E38",
    "vram": 2149912120
+  },
+  "31930304:2150120416": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80283BE0",
+   "vram": 2150120416
+  },
+  "120404:2148649556": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8011CA54",
+   "vram": 2148649556
+  },
+  "32276936:2150467048": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802D85E8",
+   "vram": 2150467048
+  },
+  "31938800:2150128912": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80285D10",
+   "vram": 2150128912
+  },
+  "32000752:2150190864": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80294F10",
+   "vram": 2150190864
+  },
+  "31942080:2150132192": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802869E0",
+   "vram": 2150132192
+  },
+  "32166636:2150356748": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802BD70C",
+   "vram": 2150356748
+  },
+  "31628776:2149818888": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8023A208",
+   "vram": 2149818888
+  },
+  "31801976:2149992088": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80264698",
+   "vram": 2149992088
+  },
+  "31688952:2149879064": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80248D18",
+   "vram": 2149879064
+  },
+  "31630464:2149820576": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8023A8A0",
+   "vram": 2149820576
+  },
+  "31949664:2150139776": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80288780",
+   "vram": 2150139776
+  },
+  "32086276:2150276388": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802A9D24",
+   "vram": 2150276388
+  },
+  "31669788:2149859900": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8024423C",
+   "vram": 2149859900
+  },
+  "31826952:2150017064": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8026A828",
+   "vram": 2150017064
+  },
+  "31969920:2150160032": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_8028D6A0",
+   "vram": 2150160032
+  },
+  "32057908:2150248020": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_802A2E54",
+   "vram": 2150248020
   }
  },
  "instructions": "",
@@ -14660,8 +14932,8 @@
   },
   "func_801187E0": {
    "vram": 2148632544,
-   "best_score": 4030,
-   "best_by": "permuter-42949673431"
+   "best_score": 3970,
+   "best_by": ""
   },
   "func_80118D24": {
    "vram": 2148633892,
@@ -14920,7 +15192,7 @@
   },
   "func_8011CA54": {
    "vram": 2148649556,
-   "best_score": 11275,
+   "best_score": 10635,
    "best_by": ""
   },
   "func_8011D03C": {
@@ -16510,8 +16782,8 @@
   },
   "func_802341E4": {
    "vram": 2149794276,
-   "best_score": 1740,
-   "best_by": "permuter-42949673820"
+   "best_score": 735,
+   "best_by": ""
   },
   "func_80234780": {
    "vram": 2149795712,
@@ -17010,8 +17282,8 @@
   },
   "func_8023A208": {
    "vram": 2149818888,
-   "best_score": 17830,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 17040,
+   "best_by": ""
   },
   "func_8023A864": {
    "vram": 2149820516,
@@ -17020,8 +17292,8 @@
   },
   "func_8023A8A0": {
    "vram": 2149820576,
-   "best_score": 3375,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 2710,
+   "best_by": ""
   },
   "func_8023AF20": {
    "vram": 2149822240,
@@ -17580,8 +17852,8 @@
   },
   "func_8024423C": {
    "vram": 2149859900,
-   "best_score": 1950,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 1490,
+   "best_by": "permuter-42949674036"
   },
   "func_80244924": {
    "vram": 2149861668,
@@ -17900,8 +18172,8 @@
   },
   "func_80248D18": {
    "vram": 2149879064,
-   "best_score": 3775,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 1830,
+   "best_by": ""
   },
   "func_8024938C": {
    "vram": 2149880716,
@@ -19375,8 +19647,8 @@
   },
   "func_80264698": {
    "vram": 2149992088,
-   "best_score": 16550,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 14525,
+   "best_by": ""
   },
   "func_80264CF8": {
    "vram": 2149993720,
@@ -19840,8 +20112,8 @@
   },
   "func_8026A828": {
    "vram": 2150017064,
-   "best_score": 10965,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 9468,
+   "best_by": "permuter-42949674489"
   },
   "func_8026AF1C": {
    "vram": 2150018844,
@@ -20960,8 +21232,8 @@
   },
   "func_8027F2E0": {
    "vram": 2150101728,
-   "best_score": 2505,
-   "best_by": "permuter-42949674708"
+   "best_score": 1930,
+   "best_by": ""
   },
   "func_8027F888": {
    "vram": 2150103176,
@@ -21150,8 +21422,8 @@
   },
   "func_80283BE0": {
    "vram": 2150120416,
-   "best_score": 870,
-   "best_by": "permuter"
+   "best_score": 570,
+   "best_by": ""
   },
   "func_802841B4": {
    "vram": 2150121908,
@@ -21245,8 +21517,8 @@
   },
   "func_80285D10": {
    "vram": 2150128912,
-   "best_score": 3780,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 3355,
+   "best_by": ""
   },
   "func_8028633C": {
    "vram": 2150130492,
@@ -21295,8 +21567,8 @@
   },
   "func_802869E0": {
    "vram": 2150132192,
-   "best_score": 17928,
-   "best_by": "autopilot"
+   "best_score": 16560,
+   "best_by": ""
   },
   "func_8028702C": {
    "vram": 2150133804,
@@ -21365,8 +21637,8 @@
   },
   "func_80288780": {
    "vram": 2150139776,
-   "best_score": 770,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 470,
+   "best_by": ""
   },
   "func_80288E2C": {
    "vram": 2150141484,
@@ -21555,8 +21827,8 @@
   },
   "func_8028D6A0": {
    "vram": 2150160032,
-   "best_score": 23263,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 23025,
+   "best_by": "permuter-42949674801"
   },
   "func_8028DD98": {
    "vram": 2150161816,
@@ -21800,8 +22072,8 @@
   },
   "func_80294F10": {
    "vram": 2150190864,
-   "best_score": 1814,
-   "best_by": "codex-gpt-6.2-sol-high-1"
+   "best_score": 1370,
+   "best_by": ""
   },
   "func_80295544": {
    "vram": 2150192452,
@@ -22480,8 +22752,8 @@
   },
   "func_802A2E54": {
    "vram": 2150248020,
-   "best_score": 8450,
-   "best_by": "permuter"
+   "best_score": 8010,
+   "best_by": "permuter-42949674985"
   },
   "func_802A3554": {
    "vram": 2150249812,
@@ -22855,8 +23127,8 @@
   },
   "func_802A9D24": {
    "vram": 2150276388,
-   "best_score": 8413,
-   "best_by": "permuter"
+   "best_score": 7598,
+   "best_by": ""
   },
   "func_802AA3E0": {
    "vram": 2150278112,
@@ -23855,8 +24127,8 @@
   },
   "func_802BD70C": {
    "vram": 2150356748,
-   "best_score": 5555,
-   "best_by": "permuter"
+   "best_score": 4258,
+   "best_by": ""
   },
   "func_802BDD60": {
    "vram": 2150358368,
@@ -25625,8 +25897,8 @@
   },
   "func_802D85E8": {
    "vram": 2150467048,
-   "best_score": 1305,
-   "best_by": "permuter"
+   "best_score": 735,
+   "best_by": ""
   },
   "func_802D8C10": {
    "vram": 2150468624,

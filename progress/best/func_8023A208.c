@@ -42,8 +42,11 @@ void func_80104EC4(void *, s32, s32, s32);
 s32 func_8023646C(s32);
 s32 func_8023648C(s32);
 s32 func_802364D0(s32);
+static inline int repair_nonzero(int value) { return value != 0; }
 void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
 {
+    s16 record_index;
+    int unused_choice;
   PatchA208 patch;
   s32 sp18;
   u8 *temp_fp;
@@ -105,17 +108,17 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
   temp_v0 = func_801043F8(temp_s0_3 + temp_s6, 3, 0);
   temp_fp = (u8 *) ((((u32) temp_v0) + 0x5B) & (~7U));
   var_s0 = temp_fp;
-  if (temp_s3 != 0)
+  if (repair_nonzero(temp_s3))
   {
     temp_v0->unk40 = temp_fp;
     var_s0 = temp_fp + temp_s3;
   }
-  if (temp_s2 != 0)
+  if (repair_nonzero(temp_s2))
   {
     temp_v0->unk44 = var_s0;
     var_s0 += temp_s2;
   }
-  if (temp_s1 != 0)
+  if (repair_nonzero(temp_s1))
   {
     temp_v0->unk48 = var_s0;
     var_s0 += temp_s1;
@@ -126,13 +129,13 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
   temp_v0->unk12 = func_8023648C(arg1);
   temp_v0->unk4C = (u8 *) ((((u32) var_s0) + 0xF) & (~0xFU));
   temp_v0->unk3C = 0xF;
-  temp_v0_2 = func_8023646C(arg1);
+  do { temp_v0_2 = func_8023646C(arg1); } while (0);
   temp_v0->unk3C = (u32) ((((((s32) temp_v0->unk3C) & (~0x80)) | (temp_v0_2 & 0x80)) & (~0x7F)) | (temp_v0_2 & 0x7F));
   temp_s0_3 = func_8023646C(arg1) & 0xFF;
   sp18 = func_80104EA4(arg1);
   func_80104EC4(temp_fp, (temp_s3 + temp_s2) + temp_s1, 1, arg1);
   func_80104EC4(temp_v0->unk4C, temp_s6, 1, arg1);
-  if (temp_s0_3 != 0)
+  if (repair_nonzero(temp_s0_3))
   {
     var_s0_2 = temp_s0_3 - 1;
     do
@@ -153,11 +156,13 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
           *((u32 *) (temp_t2_2 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | ((((u32) temp_t3->size.word) >> 4) & 0xF0));
           temp_t2_4 = temp_t2_3 + 8;
           *((u32 *) (temp_t2_2 + 0x8)) = 0xF2000000;
-          *((u32 *) (temp_t2_3 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[1] - 1) * 4) & 0xFFF));
+          record_index = 1;
+          unused_choice = arg0 ? 1 : 2;
+          *((u32 *) (temp_t2_3 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[record_index] - 1) * 4) & 0xFFF));
           *((u32 *) (temp_t2_3 + 0x8)) = 0xFD180000;
           temp_t2_5 = temp_t2_4 + 8;
           *((u32 *) (temp_t2_4 + 0x4)) = (s32) temp_t3->unkC;
-          var_a2 = temp_t2_5 + 8;
+          do { var_a2 = temp_t2_5 + 8; } while (0);
           *((u32 *) (temp_t2_4 + 0x8)) = 0xE6000000;
           *((u32 *) (temp_t2_5 + 0x4)) = 0;
           *((u32 *) (temp_t2_5 + 0x8)) = 0xF3000000;
@@ -168,7 +173,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
         {
           var_v1 = var_a1 + 0x7FF;
         }
-          var_a0 = (temp_a0 * temp_t3->size.bytes[1]) - 1;
+          var_a0 = (temp_a0 * temp_t3->size.bytes[record_index]) - 1;
           if (var_a0 >= 0x800)
         {
           var_a0 = 0x7FF;
@@ -191,7 +196,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
           *((u32 *) (temp_t2 + 0x0)) = 0xFD180000;
           temp_t2_6 = temp_t2 + 8;
           *((u32 *) (temp_t2 + 0x4)) = (s32) temp_t3->unkC;
-          var_a2 = temp_t2_6 + 8;
+          do { var_a2 = temp_t2_6 + 8; } while (0);
           *((u32 *) (temp_t2 + 0x8)) = 0xE6000000;
           *((u32 *) (temp_t2_6 + 0x4)) = 0;
           *((u32 *) (temp_t2_6 + 0x8)) = 0xF3000000;
@@ -202,7 +207,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
         {
           var_v1 = var_a1 + 0x7FF;
         }
-          var_a0_3 = (temp_a0_2 * temp_t3->size.bytes[1]) - 1;
+          var_a0_3 = (temp_a0_2 * temp_t3->size.bytes[record_index]) - 1;
           if (var_a0_3 >= 0x800)
         {
           var_a0_3 = 0x7FF;
@@ -229,7 +234,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
           *((u32 *) (temp_t2_7 + 0x4)) = (u32) (((temp_t3->size.bytes[3] & 0xF) << 0xE) | ((((u32) temp_t3->size.word) >> 4) & 0xF0));
           var_a2_2 = temp_t2_12;
           *((u32 *) (temp_t2_7 + 0x8)) = 0xF2000000;
-          *((u32 *) (temp_t2_8 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[1] - 1) * 4) & 0xFFF));
+          *((u32 *) (temp_t2_8 + 0x4)) = (u32) (((((temp_t3->size.bytes[0] - 1) * 4) & 0xFFF) << 0xC) | (((temp_t3->size.bytes[record_index] - 1) * 4) & 0xFFF));
           *((u32 *) ((temp_t2_7 + 8) + 0x8)) = 0xF5000100;
           *((u32 *) (temp_t2_9 + 0x4)) = 0x06000000;
           *((u32 *) (temp_t2_9 + 0x8)) = 0xFD100000;
@@ -241,11 +246,11 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
           temp_a0_3 = temp_t3->size.bytes[0];
           var_a1_2 = temp_a0_3 >> 4;
           var_v1_2 = 0x800;
-          if (var_a1_2 != 0)
+          if (repair_nonzero(var_a1_2))
         {
           var_v1_2 = var_a1_2 + 0x7FF;
         }
-          var_a0_4 = (((s32) ((temp_a0_3 * temp_t3->size.bytes[1]) + 3)) >> 2) - 1;
+          var_a0_4 = (((s32) ((temp_a0_3 * temp_t3->size.bytes[record_index]) + 3)) >> 2) - 1;
           if (var_a0_4 >= 0x800)
         {
           var_a0_4 = 0x7FF;
@@ -287,17 +292,17 @@ void func_8023A208(LoadObjectA208 *arg0, s32 arg1)
           temp_a0_4 = temp_t3->size.bytes[0];
           var_a1_2 = temp_a0_4 >> 4;
           var_v1_2 = 0x800;
-          if (var_a1_2 != 0)
+          if (repair_nonzero(var_a1_2))
         {
           var_v1_2 = var_a1_2 + 0x7FF;
         }
-          var_a0_6 = (((s32) ((temp_a0_4 * temp_t3->size.bytes[1]) + 3)) >> 2) - 1;
+          var_a0_6 = (((s32) ((temp_a0_4 * temp_t3->size.bytes[record_index]) + 3)) >> 2) - 1;
           if (var_a0_6 >= 0x800)
         {
           var_a0_6 = 0x7FF;
         }
           var_a0_5 = ((var_a0_6 & 0xFFF) << 0xC) | 0x07000000;
-          if (var_a1_2 != 0)
+          if (repair_nonzero(var_a1_2))
         {
           goto block_40;
         }

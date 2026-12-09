@@ -33,12 +33,14 @@ void func_8027F9B0(void);
 #define ACT D_8007AFF8
 #define CAM D_8006A4FC
 
-void func_8027F2E0(s32 left, s32 center, s32 right) {
+void func_8027F2E0(s32 left, s32 center_in, s32 right) {
+  s32 center;
     s32 held;
     Vec target;
     f32 yaw, pitch, delta, step;
     f64 magnitude;
     u16 direction;
+  center = center_in;
 
     if (ACT->phase == 1) {
         if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, CF(0x2148DC)) != CF(0x2148E0)) {
@@ -79,7 +81,10 @@ reset:
         if (CD(0x2148F0) < magnitude) {
             if (CD(0x214900) < CD(0x2148F8) - magnitude) {
                 if (delta < 0.0f)
-                    goto turnLeft;
+                    { func_80271FAC(left, -1, 50);
+                held = 1;
+                ACT->direction = held;
+                return; }
                 do { do { do { func_80271FAC(right, -1, 50); } while (0); } while (0); } while (0);
                 held = 3;
                 ACT->direction = held;
@@ -87,12 +92,15 @@ reset:
             }
         } else if (CD(0x214908) < magnitude) {
             if (delta < 0.0f) {
-                do { func_80271FAC(right, -1, 50); } while (0);
+                func_80271FAC(right, -1, 50);
                 held = 3;
                 ACT->direction = held;
                 return;
             }
-            goto turnLeft;
+            { do { func_80271FAC(left, -1, 50); } while (0);
+                held = 1;
+                ACT->direction = held;
+                return; }
         }
     } else if (direction == 1) {
         step = CF(0x214910);
@@ -162,7 +170,10 @@ reset:
                 return;
             }
             if (delta < 0.0f)
-                goto turnLeft;
+                { func_80271FAC(left, -1, 50);
+                held = 1;
+                ACT->direction = held;
+                return; }
         } else {
             if (magnitude < CD(0x214968)) {
                 func_80271FAC(center, -1, 50);
@@ -171,7 +182,6 @@ reset:
                 return;
             }
             if (0.0f <= delta) {
-turnLeft:
                 func_80271FAC(left, -1, 50);
                 held = 1;
                 ACT->direction = held;

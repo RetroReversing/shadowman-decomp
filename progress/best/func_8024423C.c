@@ -123,7 +123,7 @@ s32 func_8024423C(EventState *event)
         }
         break;
     case 2:
-        D_8006A9D0 += D_80052774;
+        do { D_8006A9D0 += D_80052774; } while (0);
         if (D_8006A9D0 > 75) {
         if (D_8006A9C4 == 255) {
             func_80293208(event);
@@ -215,7 +215,7 @@ s32 func_8024423C(EventState *event)
                 func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
                               0, 3, shade, shade, shade, shade);
             }
-            D_8006A9C4 -= (D_80052774 + 1) * 2;
+            do { D_8006A9C4 -= (D_80052774 + 1) * 2; } while (0);
             if (D_8006A9C4 <= 0) {
                 event->state = 999;
                 func_80293208(event);

@@ -64,7 +64,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(void *, Actor48D18 **, s32, s32);
+s32 func_8026E698(void *,  Actor48D18 **);
 void func_8026E82C(void *, s32);
 void func_802D1C9C(void);
 void func_802D2B40(s32);
@@ -96,7 +96,7 @@ void func_80248D18(Object48D18 *object) {
     TrackPlayer48D18 *player = actor->player;
     s32 i;
 s32 __repair_phase_i;
-    s16 trigger;
+    int trigger ;
     s32 handle;
     s32 selection;
     u8 *position_1;
@@ -110,14 +110,20 @@ u8 *__repair_phase_position;
     s32 mode;
 
     if (D_8007DB98 != 0) {
-        trigger = actor->trigger;
-        if (trigger == 1) {
+        int trigger_a1;
+        trigger_a1 = actor->trigger;
+        if (trigger_a1 == 1) {
             if (state != NULL) {
-                D_80073330.mode = trigger;
+                D_80073330.mode = trigger_a1;
                 state->active = state->selection;
             }
             actor->trigger = 0;
-            goto finish;
+            { if (D_8002DC50 != 0) {
+                func_802D1C9C();
+                D_8002DC50 = 0;
+            }
+            func_80109318(0x163, (s32)ACTOR_POS(actor), 0);
+            func_80109A78(D_80072C20); return; }
         }
         return;
     }
@@ -129,9 +135,9 @@ u8 *__repair_phase_position;
     if (mode == 2) goto modeTwo;
     return;
 modeZero:
+        out = state->actors;
         entry = *D_80030C58[actor->listIndex];
         __repair_phase_i = 0;
-        out = state->actors;
         while (entry != NULL) {
             if (__repair_phase_i >= 2) {
                 break;
@@ -150,7 +156,7 @@ modeZero:
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]), out, __repair_phase_i, 1) + 1) < 2U) {
+        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0]),  out) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
@@ -262,7 +268,6 @@ modeTwo:
             state->mode = 1;
             state->active = state->selection;
             actor->trigger = 0;
-finish:
             if (D_8002DC50 != 0) {
                 func_802D1C9C();
                 D_8002DC50 = 0;

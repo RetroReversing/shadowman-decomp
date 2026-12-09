@@ -76,9 +76,9 @@ extern SpawnMode D_00209890[];
 extern u32 D_0020E290[];
 extern char D_0025B6C0[];
 extern s32 D_8002C1B0;
-extern s32 D_8002C684;
-extern s32 D_8002C7C4;
-extern s32 D_8002C7D4;
+extern s32 D_8002C684[];
+extern s32 D_8002C7C4[];
+extern s32 D_8002C7D4[];
 extern s32 D_80074BB0;
 extern u16 D_80075B40[];
 extern u8 D_8007DB78[];
@@ -100,7 +100,7 @@ typedef struct
   u8 pad2D[0x1B];
   u8 unk48;
   u8 pad49;
-  u8 unk4A;
+  s8 unk4A;
 } SpawnSlotBytes;
 typedef struct 
 {
@@ -117,10 +117,6 @@ typedef struct
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot)
 {
   SpawnDefinition *tab1;
-  SpawnDefinition *tab2;
-  SpawnDefinition *tab4;
-  SpawnDefinition *tab5;
-  SpawnDefinition *tab6;
   SpawnObject *obj;
   SpawnDefinition *def;
   SpawnDefinition *__repair_phase_def;
@@ -133,6 +129,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   s32 **nodes;
   f32 zero;
   u32 dispatch = 0;
+    { long long phantom_wide = type; }
   obj = func_8023C3E0();
   obj->unk84 = 0;
   obj->position.x = position->x;
@@ -140,7 +137,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
   obj->position.z = position->z;
   obj->rotation.x = rotation->x;
   obj->rotation.y = rotation->y;
-  obj->unk70 = 255;
+  { int repair_store_value = 255; obj->unk70 = repair_store_value; }
   obj->unk0C = 0;
   obj->unk10 = 0;
   obj->unk14 = 0;
@@ -158,7 +155,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       zero = 0.0f;
       obj->model = (SpawnModel *) func_802968C0(4, zero);
       resourceIndex = 4;
-      obj->resource = func_80296738(D_8002C684);
+      obj->resource = func_80296738(D_8002C684[0]);
       SLOT_WORDS->elapsed = zero;
       SLOT_BYTES->active = 1;
       SLOT_BYTES->unk48 = 0;
@@ -189,8 +186,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 0x6F:
       resourceIndex = -1;
-      tab2 = D_00203A10;
-      def = tab2 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 6;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -231,8 +228,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 0xBE:
       resourceIndex = -1;
-      tab4 = D_00203A10;
-      def = tab4 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 4;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -245,8 +242,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 0xD6:
       resourceIndex = -1;
-      tab5 = D_00203A10;
-      def = tab5 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 7;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -263,8 +260,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
     case 0xF4:
       resourceIndex = -1;
-      tab6 = D_00203A10;
-      def = tab6 + type;
+      tab1 = D_00203A10;
+      def = tab1 + type;
       SLOT_WORDS->mode = 8;
       SLOT_WORDS->elapsed = 0;
       SLOT_BYTES->unk48 = 0;
@@ -285,7 +282,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       SLOT_WORDS->mode = 9;
       obj->model = (SpawnModel *) func_802968C0(24, 0.0f);
       resourceIndex = 24;
-      resourceId = D_8002C7C4;
+      resourceId = D_8002C7C4[0];
       obj->resource = func_80296738(resourceId);
       break;
 
@@ -297,7 +294,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       SLOT_WORDS->mode = 10;
       obj->model = (SpawnModel *) func_802968C0(25, 0.0f);
       resourceIndex = 25;
-      resourceId = D_8002C7D4;
+      resourceId = D_8002C7D4[0];
       obj->resource = func_80296738(resourceId);
       break;
 
@@ -314,7 +311,6 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
 
   {
     SpawnDefinition *definitions = D_00203A10;
-    SpawnSelector *selector = &D_8005EA0C;
     u8 selectorByte;
     f32 setting;
     def = &definitions[type];
@@ -324,7 +320,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
       obj->model->flags &= ~8;
     }
     setting = *((f32 *) 0x20E30C);
-    selectorByte = selector->bytes[3];
+    selectorByte = (&D_8005EA0C)->bytes[3];
     effect = def->effect;
     obj->flags = flags & (~1);
     obj->unk7A = tag;

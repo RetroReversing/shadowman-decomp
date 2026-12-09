@@ -69,17 +69,15 @@ void func_802D85E8(s32 arg0)
   u8 *slotRecord;
   u8 *itemRecord;
   u8 *settings;
-  volatile unsigned char headerByte0;
+  unsigned char headerByte0;
   u32 j;
   s32 i;
-  s32 result;
+  
   D_80075F20[0] = D_80074BB3;
   buffer = func_8021E320(0x4900);
   out = buffer + 4;
   *((s32 *) buffer) = 0x11;
-  headerByte0 = D_80000325;
-  header.bytes[1] = D_80075B13;
-  header.bytes[0] = headerByte0;
+  header.bytes[0] = (D_80000325); header.bytes[1] = D_80075B13;
   settings = D_8007DB78;
   header.bits.enabledA = settings[0xC] != 0;
   header.bits.enabledB = settings[0xD] != 0;
@@ -146,23 +144,23 @@ void func_802D85E8(s32 arg0)
   switch (func_802D9EC4(message))
   {
     case 2:
-      result = D_8007E03C;
+      j = D_8007E03C;
       break;
 
     case 3:
-      result = D_8007E050;
+      j = D_8007E050;
       break;
 
     case 4:
-      result = D_8007E064;
+      j = D_8007E064;
       break;
 
     default:
-      result = *((volatile s32 *) (((((((0x8007E060 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF));
+      j = *((volatile s32 *) (((((((0x8007E060 & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF));
       break;
 
   }
 
-  func_802295C0(arg0, result);
+  func_802295C0(arg0, j);
 }
 

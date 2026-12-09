@@ -39,9 +39,11 @@ s32 func_8028D6A0(void)
   u8 temp_v1;
   void **var_s0;
   void *temp_v0_2;
+  s32 temp;
+    { long long phantom_wide = temp_ret; }
   func_80270E5C();
-  temp_v1_2 = *((s32 *) (((s8 *) (*((s32 **) (((s8 *) (&D_8007AFF8)) + 0)))) + 0x44));
-  var_v0 = -0x41;
+  temp = *((s32 *) (((s8 *) (*((s32 **) (((s8 *) (&D_8007AFF8)) + 0)))) + 0x44));
+  temp_v1_2 = temp;
   if (!(temp_v1_2 & 0x10000000))
   {
     temp_v1_2 &= ~0x40;
@@ -49,7 +51,7 @@ s32 func_8028D6A0(void)
     var_v0 = func_8026F8FC(*((s32 **) (((s8 *) (&D_8007AFF8)) + 0))) & 0xFF;
     if (var_v0 != 0)
     {
-      temp_v0 = (*((u16 *) (((s8 *) (*((s32 **) (((s8 *) (&D_8007AFF8)) + 0)))) + 0xA0))) - D_80052776;
+      temp_v0 = -(D_80052776) + (*((u16 *) (((s8 *) (*((s32 **) (((s8 *) (&D_8007AFF8)) + 0)))) + 0xA0)));
       *((u16 *) (((s8 *) (*((s32 **) (((s8 *) (&D_8007AFF8)) + 0)))) + 0xA0)) = __repair_store_halfword(temp_v0);
       if (((s16) temp_v0) < 0)
       {
@@ -135,6 +137,10 @@ s32 func_8028D6A0(void)
       var_v0 = func_8023B094(D_8006A4FC);
       return var_v0;
     }
+  }
+  else
+  {
+    var_v0 = -0x41;
   }
   return var_v0;
 }

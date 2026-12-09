@@ -170,7 +170,7 @@ void func_802A9D24(void *arg0)
   s32 temp_a3;
   s32 var_a0;
   s32 var_a0_3;
-  s32 var_a0_4;
+  
   s32 var_a1;
   u32 var_a2;
   s32 var_a3;
@@ -199,11 +199,14 @@ void func_802A9D24(void *arg0)
   float temp;
   int late_zero;
   s32 __repair_narrow_var_t8;
-  do
+  loop_goto_1:
   {
     temp_v0 = func_80296738(D_8002C7A4);
   }
-  while (0);
+  if (0)
+  {
+      goto loop_goto_1;
+  }
   draw.displayList = temp_v0;
   if (temp_v0 != 0)
   {
@@ -248,7 +251,7 @@ void func_802A9D24(void *arg0)
           late_zero = 0;
           if (temp_a3 > late_zero)
           {
-            spA8[0] = (*(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0)))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
+            do { volatile f32 *t1 = spA8; t1[0] = (*(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0)))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54; } while (0);
             spA8[1] = (*((f32 *) (((char *) (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0)))) + 4))) - ((Rec_func_802A9D24_arg0 *) arg0)->m58;
             spA8[2] = (*((f32 *) (((char *) (*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 0)))) + 8))) - ((Rec_func_802A9D24_arg0 *) arg0)->m5C;
             spB8[0] = (*(*((f32 **) (((char *) ((Rec_func_802A9D24_temp_t1 *) temp_t1)->m20) + 4)))) - ((Rec_func_802A9D24_arg0 *) arg0)->m54;
@@ -258,7 +261,8 @@ void func_802A9D24(void *arg0)
             if (temp_a3 != 0)
             {
               var_a0_2 = temp_v0_2;
-              var_a1 = 0;
+              do {
+var_a1 = 0;
               loop_0:
               {
                 var_a0_2[0].x = (s16) ((s32) spA8[0]);
@@ -301,6 +305,7 @@ void func_802A9D24(void *arg0)
               {
                 goto loop_0;
               }
+} while (0);
             }
             temp_f0_6 = (((Rec_func_802A9D24_arg0 *) arg0)->m30 / ((Rec_func_802A9D24_arg0 *) arg0)->m2C) * (*((f32 *) 0x21644C));
             var_f3 = 0.0f;
@@ -332,26 +337,26 @@ void func_802A9D24(void *arg0)
             if (!(temp_f7_4 <= temp_f0_8))
             {
               var_a2 = (s32) temp_f0_8;
-              var_a0_4 = var_t4 & 0xFF;
             }
             else
             {
               var_a2 = (s32) (temp_f0_8 - temp_f7_4); var_a2 = var_a2 | 0x80000000;
-              var_a0_4 = var_t4 & 0xFF;
             }
+            var_a0_3 = var_t4 & 0xFF;
             var_t2 = var_a2;
-            var_t6 = var_t4;
             var_a3 = var_a2;
+            var_t6 = var_t4;
             var_t9 = 0;
             var_t8 = 0;
             var_a2 = 0;
-            spDF = (u8) (var_a0_4 / temp_a3);
+            spDF = (u8) (var_a0_3 / temp_a3);
             spD7 = (u8) (((s32) (var_t3 & 0xFF)) / temp_a3);
             var_t7 = var_t3;
             spCF = (u8) (((s32) (var_t2 & 0xFF)) / temp_a3);
             if (var_a2 < var_s1)
             {
-              var_a2_2 = temp_v0_2;
+              do {
+var_a2_2 = temp_v0_2;
               loop_1:
               {
                 if (var_a2 == 1)
@@ -380,8 +385,8 @@ void func_802A9D24(void *arg0)
                 if (var_a2 == (((Rec_func_802A9D24_temp_t1 *) temp_t1)->m0 - 2))
                 {
                   var_t7 = 0;
-                  var_t6 = 0;
                   var_a3 = 0;
+                  var_t6 = 0;
                 }
                 temp_v1_5 = var_a2_2 + 0x20;
                 temp_a0 = var_a2_2 + 0x30;
@@ -411,6 +416,7 @@ void func_802A9D24(void *arg0)
               {
                 goto loop_1;
               }
+} while (0);
             }
             func_80222D10(temp_v0_2, var_s1, 4, D_8002C1B0 + 0x30, arg0 + 0x54);
           }

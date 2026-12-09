@@ -164,7 +164,7 @@ loop_42:
                 if (var_v0_2 != 0) {
                     var_s0 = var_s1_2;
                 }
-                if (var_s0 <= 0) {
+                if (var_s0 == 0) {
                     var_s1_2 -= var_s0;
                     goto block_49;
                 }

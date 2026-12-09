@@ -69,7 +69,16 @@ p = temp + arg0 * sizeof(Vec64698);
 sp18 = ((Vec64698 *)p)->x;
 sp1C = ((Vec64698 *)p)->y;
 sp20 = ((Vec64698 *)p)->z;
-if(arg0==0){a1=9;goto L0;} if(arg0==1){a1=13;L0:func_8023E724(&D_80075518,a1,&sp18,&sp28);}
+switch (arg0) {
+    case 0:
+        a1=9;
+        func_8023E724(&D_80075518,a1,&sp18,&sp28);
+        break;
+    case 1:
+        a1=13;
+        func_8023E724(&D_80075518,a1,&sp18,&sp28);
+        break;
+}
 if(D_80044FB8)sp2C+=*(f32*)0x20DE2C;
 fs0=*(f32*)0x20DE30;sp18=0;sp1C=0;sp20=fs0;
 if(D_800752D0){frame.position=*(Vec64698 *)D_8005EA2C;func_80265E80(&sp28,arg0);sp38=M2C_FIELD(&D_8007BB10,f32*,0)-sp28;sp3C=M2C_FIELD(&D_8007BB10,f32*,4)-sp2C;sp40=M2C_FIELD(&D_8007BB10,f32*,8)-sp30;}
@@ -78,8 +87,7 @@ else if (!D_800755F8) {
     f32 (*rot)[3] = (f32 (*)[3])((u8 *)&D_80075598 + 4);
     f32 y = frame.input.y, z = frame.input.z;
     frame.direction.x = y * rot[0][1] + z * rot[0][2];
-    frame.direction.y = y * rot[1][1] + z * rot[1][2];
-    frame.direction.z = y * rot[2][1] + z * rot[2][2];
+    frame.direction.z = (z * rot[2][2]) + (y * rot[2][1]); frame.direction.y = ((y * rot[1][1])) + ((z * rot[1][2]));
 } else {
     f32 x, y, z;
     f32 (*rot)[3] = frame.matrix;
@@ -119,8 +127,9 @@ if(s0){func_8011BA20(&sp118,0,12);switch (arg0) {
         frame.point=*(Vec64698*)0x20DE38;
         break;
 }
-if(arg0==0){func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BC8<<6)+M2C_FIELD(&D_80075518,s32*,0x40)+i*4);}
-else if(arg0==1){func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BCC<<6)+M2C_FIELD(&D_80075518,s32*,0x40)+i*4);}
+if (arg0 != 0) {
+if(arg0==1){func_8023E724(&D_80075518,D_80072BCC,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BCC<<6)+M2C_FIELD(&D_80075518,s32*,0x40)+i*4);}
+} else {func_8023E724(&D_80075518,D_80072BC8,&sp78,&sp118);for(i=0;i<12;i++)((f32*)&sp88)[i]=*(f32*)((D_80072BC8<<6)+M2C_FIELD(&D_80075518,s32*,0x40)+i*4);}
 frame.parameters=*(Vec64698 *)&D_20DE20;func_80299D50(3,&sp118,&sp128,0x40000000,*(f32*)0x20DE4C,1);}
 #undef sp18
 #undef sp1C
