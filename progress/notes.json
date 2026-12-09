@@ -135077,14 +135077,6 @@
   "score_after": 12429
  },
  {
-  "function": "func_8023567C",
-  "text": "Candidate failed initial compilation. Adding an explicit `f32 fabsf(f32)` prototype got past the implicit builtin mismatch but exposed multiple real type errors: pointer values are used where floats are expected around calls to func_8023A154/func_8023A0DC, and one pointer conversion is invalid. The m2c draft also has nonsensical pointer arithmetic: `var_s2 += 0x58` while var_s2 is s32*, plus incompatible pointer assignment warnings. Next step: correct types around arg0 offsets 0x18 and 0x2C and the `temp_a1+0x34`/`M2C_FIELD(...+0x34)` arguments before attempting a score.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795546621.5052953,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802B2A48",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. The m2c draft (candidate revision c2a7f0a877cc88f63b40) is a 2280-byte function with a 472-byte stack frame and many sp-offset macros, mixed f32/f64 expressions, and a goto loop. It is far from a matching first pass. Next step: compile the draft once to get a baseline score, then reconstruct the loop (the `do/while` over sp150 with a stride of 0x40 in the 0x190 buffer) and fix the f64 temporaries at sp100/sp128 before touching register allocation.",
   "by": "claude-haiku-low-3",
@@ -135320,15 +135312,6 @@
   "created_at": 1795877460.2014332,
   "score_before": 10515,
   "score_after": 10515
- },
- {
-  "function": "func_8023567C",
-  "text": "No real attempt this session. My stub compile (score 55760) replaced the draft; the m2c draft is recorded at revision 417f973b5a01f46a0427 and does not compile as-is. Next step: restore that draft, add `f32 fabsf(f32)`, fix the call prototypes from matched callees (func_8023A0DC, func_8023A154), and change the `var_s2 += 0x58` / `var_s1 += 0x58` pointer steps to byte offsets before judging the diff.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795879561.6952944,
-  "score_before": 55760,
-  "score_after": 55760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
   "function": "func_802B2A48",
@@ -136248,15 +136231,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:1098fd5d953f34416e7d502cdcb5840a5757b453a38ad3e04a80ca1e3300d1b6"
  },
  {
-  "function": "func_8023567C",
-  "text": "Saved 069732a337a9ab5908d9 scores 14282 (574 vs 559 instructions) and replaces the stub. Target func_80235FD8 takes start/end pointers in a0/a1, f32 parameter bits in a2 (callee starts mtc1), and s16 probe index in a3 (callee stores sh). Saved C uses s32 for the last two arguments; its lw for a2 gives the correct bits. A combined typed-callee, scalar-offset, shifted result base and scalar-hit rewrite scored worse (21662) despite 552 insns. Isolated scalar offsets with separate output vector scored 14454 and widening the result alone 14342. Next step: on 069732a337a9ab5908d9 test a single chained normal assignment `sweep->planeNormal = D_8005EA50 = -D_80061A10->planes[hit.hit->plane][1];` to reproduce the ROM's global store before the object store. Target stack layout has separate rotation outputs at 0x18 and 0x28 and start/end at 0x38/0x48.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796413105.315167,
-  "score_before": 55760,
-  "score_after": 14282,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
- },
- {
   "function": "func_80116410",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: reviewed the brief and the saved best (11438, rev 8e72ba8169afd9b6ac98). The m2c draft fails to compile (undeclared D_80027780 / D_A4400000). The saved best still has the wrong frame and register allocation (target saves $fp/$s7/$s6/$s5/$s4 and uses $fp as the base for the 0x2C/0x20 fields). Next step: declare the three data symbols as extern, then compile the m2c draft's first block alone to isolate frame setup before touching the copy loop at the end.",
   "by": "claude-haiku-low-38",
@@ -136477,15 +136451,6 @@
   "created_at": 1796545610.0466592,
   "score_before": 17751,
   "score_after": 17751
- },
- {
-  "function": "func_8023567C",
-  "text": "Best stays 12327 (rev 2ea840e70c28cbde33b5; 574 vs 559 insns, frame 0xf8 vs target 0xe8). Tried: s16 pass/i -> s32 (15327, target uses sll/sra 16 so s16 is right); computing `result = &probe->contacts[pass]` inside the loop (18176, worse). Diffs: target uses D_80061968/D_8005EA40 loads in a different order than mine (rows ~350/373), and the struct copy `hit = D_8005EA80[idx]` stores via $t2/$t3/$t0 to 0x1c/0x20/0x24($s1) in the target. Next step: keep the saved best and reorder the post-hit float loads (cosPitch = D_8005EA40 before sinPitch/cosYaw loads) and drop the `hit` local in favor of reading D_8005EA80[idx] fields directly.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545629.2133038,
-  "score_before": 15327,
-  "score_after": 12327,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  },
  {
   "function": "func_802673F0",
@@ -137192,5 +137157,40 @@
   "score_before": 5335,
   "score_after": 5335,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:725a1aa57e15157bd23f2cd27e3074169b882d867f134f1587f410c156d6c37c"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Candidate failed initial compilation. Adding an explicit `f32 fabsf(f32)` prototype got past the implicit builtin mismatch but exposed multiple real type errors: pointer values are used where floats are expected around calls to func_8023A154/func_8023A0DC, and one pointer conversion is invalid. The m2c draft also has nonsensical pointer arithmetic: `var_s2 += 0x58` while var_s2 is s32*, plus incompatible pointer assignment warnings. Next step: correct types around arg0 offsets 0x18 and 0x2C and the `temp_a1+0x34`/`M2C_FIELD(...+0x34)` arguments before attempting a score.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795546621.5052953,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8023567C",
+  "text": "No real attempt this session. My stub compile (score 55760) replaced the draft; the m2c draft is recorded at revision 417f973b5a01f46a0427 and does not compile as-is. Next step: restore that draft, add `f32 fabsf(f32)`, fix the call prototypes from matched callees (func_8023A0DC, func_8023A154), and change the `var_s2 += 0x58` / `var_s1 += 0x58` pointer steps to byte offsets before judging the diff.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795879561.6952944,
+  "score_before": 55760,
+  "score_after": 55760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Saved 069732a337a9ab5908d9 scores 14282 (574 vs 559 instructions) and replaces the stub. Target func_80235FD8 takes start/end pointers in a0/a1, f32 parameter bits in a2 (callee starts mtc1), and s16 probe index in a3 (callee stores sh). Saved C uses s32 for the last two arguments; its lw for a2 gives the correct bits. A combined typed-callee, scalar-offset, shifted result base and scalar-hit rewrite scored worse (21662) despite 552 insns. Isolated scalar offsets with separate output vector scored 14454 and widening the result alone 14342. Next step: on 069732a337a9ab5908d9 test a single chained normal assignment `sweep->planeNormal = D_8005EA50 = -D_80061A10->planes[hit.hit->plane][1];` to reproduce the ROM's global store before the object store. Target stack layout has separate rotation outputs at 0x18 and 0x28 and start/end at 0x38/0x48.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796413105.315167,
+  "score_before": 55760,
+  "score_after": 14282,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
+ },
+ {
+  "function": "func_8023567C",
+  "text": "Best stays 12327 (rev 2ea840e70c28cbde33b5; 574 vs 559 insns, frame 0xf8 vs target 0xe8). Tried: s16 pass/i -> s32 (15327, target uses sll/sra 16 so s16 is right); computing `result = &probe->contacts[pass]` inside the loop (18176, worse). Diffs: target uses D_80061968/D_8005EA40 loads in a different order than mine (rows ~350/373), and the struct copy `hit = D_8005EA80[idx]` stores via $t2/$t3/$t0 to 0x1c/0x20/0x24($s1) in the target. Next step: keep the saved best and reorder the post-hit float loads (cosPitch = D_8005EA40 before sinPitch/cosYaw loads) and drop the `hit` local in favor of reading D_8005EA80[idx] fields directly.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545629.2133038,
+  "score_before": 15327,
+  "score_after": 12327,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3cf33be7337b63bf1e0aee5cc29959867c53392e3ec7b2894a40405cc08c75c8"
  }
 ]

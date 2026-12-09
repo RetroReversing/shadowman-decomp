@@ -46,7 +46,7 @@ extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
 extern SweepContact D_8005EA80[];
 extern f32 D_80061960, D_80061964, D_80061968, D_80061970, D_80061974;
-extern union { s32 index; struct { u16 hi, lo; } half; } D_8006197C;
+extern s32 D_8006197C;
 extern s32 D_80061980;
 extern u16 D_80061982;
 extern SweepMesh *D_80061A10;
@@ -86,13 +86,15 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         SweepVec rotated;
         f32 fraction, remainder;
         f32 fx, fy, fz;
-        f32 mx, my, mz, my2, nx, ny, nz, ny2;
+        f32 mx, my, mz, my2, nx, ny, nz, ny2, nsy, nsp, mz2, mx2, nz2, nx2;
+        f32 t2,t5,t8,t9,t7,t16,t11,t17,t26,t32,t33,t34,t29,t18,t37,t19,t38;
+        f32 u20,u13,u22,u36,u23,u40,u30,u41,u45,u47,u48,u49,u51,u43,u52,u28,u53;
         x = D_8005EA64;
         y = D_8005EA68;
         z = D_8005EA6C;
         probe = sweep->probes;
         i = 0;
-        D_8006197C.index = -1;
+        D_8006197C = -1;
         D_80061974 = *(f32 *)0x2023B0;
         if (sweep->count > 0) {
             do {
@@ -101,7 +103,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     f32 oy = probe->offset.y;
                     f32 oz = probe->offset.z;
                     SweepVec start, end;
-                    s32 previous = D_8006197C.index;
+                    s32 previous = D_8006197C;
                     s16 flags;
                     if (ox != 0.0f || oz != 0.0f) {
                         func_8023A0DC(ox, oy, oz, &turned, sweep->matrix);
@@ -120,9 +122,9 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     flags |= probe->result;
                     probe->result = flags;
                     if (flags) {
-                        s32 index = D_8006197C.index;
+                        s32 index = D_8006197C;
                         if (index != -1) {
-                            probe->surface = D_8006197C.half.lo;
+                            probe->surface = ((u16 *)&D_8006197C)[1];
                             probe->contacts[pass] = D_8005EA80[index];
                         } else {
                             probe->contacts[pass].mesh = 0;
@@ -130,7 +132,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                             probe->contacts[pass].hit = 0;
                         }
                         if (D_8005EA5C & 8) {
-                            D_8006197C.index = previous;
+                            D_8006197C = previous;
                         }
                     } else {
                         probe->contacts[pass].mesh = (SweepMesh *)-1;
@@ -140,15 +142,14 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                 i++;
             } while (i < sweep->count);
         }
-        if (D_8006197C.index == -1) {
+        if (D_8006197C == -1) {
             break;
         }
         {
-            SweepContact *c = &D_8005EA80[D_8006197C.index];
-            SweepMesh *mesh = c->mesh;
+            SweepMesh *mesh = D_8005EA80[D_8006197C].mesh;
             SweepHit *hit;
-            transform = c->transform;
-            hit = c->hit;
+            transform = D_8005EA80[D_8006197C].transform;
+            hit = D_8005EA80[D_8006197C].hit;
             D_80061A10 = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
@@ -187,28 +188,30 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             z = D_80061968 + fz;
             func_80235F38(hit);
         }
+        /*A*/
         cosYaw = D_8005EA44;
         sinYaw = D_8005EA4C;
         cosPitch = D_8005EA40;
         sinPitch = D_8005EA48;
         mx = dx * cosYaw + dz * -sinYaw;
-        mz = dx * sinYaw + dz * cosYaw;
-        my = dy * cosPitch + mz * -sinPitch;
-        mz = dy * sinPitch + mz * cosPitch;
+        
+        my = dy * cosPitch + (dx * sinYaw + dz * cosYaw) * -sinPitch;
+        mz2 = dy * sinPitch + (dx * sinYaw + dz * cosYaw) * cosPitch;
         my = -(my * bounce);
-        my2 = my * -sinPitch + mz * cosPitch;
-        dy = my * cosPitch + mz * sinPitch;
-        dx = mx * cosYaw + my2 * sinYaw;
-        dz = mx * -sinYaw + my2 * cosYaw;
-        nx = vx * cosYaw + vz * -sinYaw;
-        nz = vx * sinYaw + vz * cosYaw;
-        ny = vy * cosPitch + nz * -sinPitch;
-        nz = vy * sinPitch + nz * cosPitch;
-        ny = -(ny * bounce);
-        ny2 = ny * -sinPitch + nz * cosPitch;
-        vy = ny * cosPitch + nz * sinPitch;
-        vx = nx * cosYaw + ny2 * sinYaw;
-        vz = nx * -sinYaw + ny2 * cosYaw;
+        mx2 = my * -sinPitch + mz2 * cosPitch;
+        dx = mx * cosYaw + mx2 * sinYaw;
+        dy = my * cosPitch + mz2 * sinPitch;
+        dz = mx * -sinYaw + mx2 * cosYaw;
+        mx = vx * cosYaw + vz * -sinYaw;
+        mz = vx * sinYaw + vz * cosYaw;
+        my = vy * cosPitch + mz * -sinPitch;
+        mz2 = vy * sinPitch + mz * cosPitch;
+        my = -(my * bounce);
+        nx2 = my * -sinPitch + mz2 * cosPitch;
+        vx = mx * cosYaw + nx2 * sinYaw;
+        vy = my * cosPitch + mz2 * sinPitch;
+        vz = mx * -sinYaw + nx2 * cosYaw;
+        /*B*/
         if (D_80061A10->flags & 2) {
             func_8023A0DC(x, y, z, &rotated, D_8005EA60->matrix);
             x = rotated.x + D_8005EA60->origin.x;
