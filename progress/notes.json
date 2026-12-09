@@ -128444,14 +128444,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
  },
  {
-  "function": "func_8025B6C0",
-  "text": "I attempted compact whole-function rewrites but both failed parsing at trailing braces; saved machine draft remains untouched and has historical score 2061, unverified this lease. No usable compile evidence beyond that.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795541503.773621,
-  "score_before": 2061,
-  "score_after": 2061
- },
- {
   "function": "func_8024249C",
   "text": "Stalled: whole-function compact rewrites failed parsing at final brace; restored machine-draft saved best. Two failed attempts. Handoff: inspect brace nesting; target draft has ending braces uncertain; no valid compile yet. Likely fix outer if/function closing count then compile.",
   "by": "codex-gpt-6-luna-low-1",
@@ -128705,14 +128697,6 @@
   "score_after": 5670
  },
  {
-  "function": "func_8025B6C0",
-  "text": "Current candidate (rev 61400d09a831, score 2826) is worse than saved best (2061). Still open: target reuses one lui $v0,%hi(D_80074BF4) for all five accesses, my C reloads via $v1; s2/s3 stack slots swapped (0x18/0x1C); target lh $s3,0x14($s2) vs mine lhu $s4,0x14($s3). Next step: restore get_candidate(base=\"saved_best\"), keep m2c control flow, fix the D_80074BF4 access pattern and slot order before arithmetic.\nRewrite of m2c draft for func_8025B6C0 (score 2826)\nWorse than saved best 2061; lui $v1 instead of $v0 and swapped s2/s3 slots",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795868927.95581,
-  "score_before": 2061,
-  "score_after": 2061
- },
- {
   "function": "func_8024D0B0",
   "text": "Not closer this session. Two attempts failed to build, so no new score: (1) the saved C with explicit byte-offset casts dropped the shared-header externs (D_80075568, D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_8007BE08) and the __repair_words3 typedef; (2) pasting the full m2c draft, including its extern and typedef block, broke parsing because the draft's M2C_* defines and prototypes clash with the header that compile_and_diff already includes. Saved best is still 9227 (216/231 insns). Next step: call get_context(function=\"func_8024D0B0\") and compile only the function body, with no prototypes or defines, relying on the header. Then fix the frame size (-0x30 vs -0x70) by adding local arrays, and only then look at the global-pointer relocations.",
   "by": "claude-haiku-low-2",
@@ -128893,15 +128877,6 @@
   "score_before": 4600,
   "score_after": 4388,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7d6fcc0f6f3a1bc0cc55eb7f9c75c27f513708cc5ebcf2de7f0777f567b14ba7"
- },
- {
-  "function": "func_8025B6C0",
-  "text": "Stalled at low effort. Saved best 1639 (rev b7253fcf8d6e7ef1101d). Gap: target frame is addiu $sp,-0x28 (s2/s3 saves at 0x18/0x1c, ra at 0x20); candidate uses -0x30. Target reuses one lui $v0 for all D_80074BF4 loads; candidate reloads via $v1. try_local_repairs batch (6 variants) gave only worse results (best 2273); none improved. Next step: start from saved best, try shrinking the frame to 0x28 by dropping one local/temp (e.g. temp_v0_5 as s32 or merging temp_v1_3), before changing arithmetic.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795957530.0966163,
-  "score_before": 1639,
-  "score_after": 1639,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
  },
  {
   "function": "func_80267B80",
@@ -129662,15 +129637,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
  },
  {
-  "function": "func_8025B6C0",
-  "text": "Replaced the invented __repair_store_halfword shim with a plain u16 store and declared D_8007DB98/D_8002D2B4 as extern. Revision 87f61cfb5c91d8c91777 scores 1635 (was 1639); the draft now compiles cleanly. Remaining diff: target loads D_80074BF4 with lui $v0 then lw $v0,%lo($v0) in the entry block; candidate uses lui $v1 and a separate addiu $s2,$v1,%lo(D_80074BF4) for the &D_80074BF4 pointer (var_v0 alias), which shifts the saved-register order (target saves $s2 at 0x18 then $s3 at 0x1c; candidate saves $s3 first). Also the target keeps lh $s3,0x14(arg0) live at entry, which the candidate loads later.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425438.3939996,
-  "score_before": 1635,
-  "score_after": 1635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
- },
- {
   "function": "func_8024249C",
   "text": "Not matched. Saved best 4981 (rechecked) is still the starting point. Tried a cleaned-up rewrite of the m2c block_14 structure with plain pointer-cast stores and explicit s32 externs. It compiled but scored 13273 (worse). Its frame is -0x18 against the target's -0x20, and it has no ra/s1/s2 saves, so the prologue and FP/stack layout are wrong. Also, D_8006A9A8 and D_8002D460 are loaded in the wrong order. Next step (untested): rebuild the 0x20 frame first by saving $ra, $s2 and $s1 at 0x1C/0x18/0x14 and using a local struct for the three saved values, then fix the argument order at the three func_80242380 call sites.",
   "by": "claude-haiku-low-38",
@@ -129714,14 +129680,6 @@
   "score_after": 220
  },
  {
-  "function": "func_8025B6C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at low effort. Saved best 1635 (rev 87f61cfb5c91d8c91777). Diff: 44 rows, mainly entry-block register choice (target: lui $v0 + lw $v0,%lo(D_80074BF4) reused; candidate: lui $v1 and separate addiu for &D_80074BF4) and frame size (target addiu $sp,-0x28 with s2/s3 saves at 0x18/0x1c, ra at 0x20; candidate -0x30). Next step: read the flag test directly from D_80074BF4 instead of through the var_v0 pointer, so the lui is reused and the frame drops to 0x28; then check get_assembly(focus=\"mismatch\").",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426588.5772426,
-  "score_before": 1635,
-  "score_after": 1635
- },
- {
   "function": "func_8024249C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (claim taken automatically after the previous release; released unworked to avoid holding it). Start from saved best 4981 (rev 2bb1a174d0293654816d is the m2c-based candidate at 9573/13273 in earlier attempts; the extern block in the candidate is required before compiling). The display-list section reassigns D_8005387C to temporaries; the target keeps one display-list cursor. Next step: rebuild the display-list writes as one cursor pointer advanced by 8 per command, then check the frame size against the target's -0x20.",
   "by": "claude-haiku-low-38",
@@ -129762,15 +129720,6 @@
   "created_at": 1796427477.9244123,
   "score_before": 220,
   "score_after": 220
- },
- {
-  "function": "func_8025B6C0",
-  "text": "Stalled at 1635 (best rev 87f61cfb5c91d8c91777). Tried: recompile of saved best (no change); hoisting the flag test to `*var_v0 & 1` (same 1635, same diff). Entry-block lui/addiu split for &D_80074BF4 persists and frame is -0x30 vs target -0x28. Next step: restructure so the flag load is the only use of D_80074BF4 in the entry block (e.g. read the flag through one `s32 flag = D_80074BF4;` and take the address only inside the branches).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427510.6248841,
-  "score_before": 1635,
-  "score_after": 1635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
  },
  {
   "function": "func_8024249C",
@@ -129921,15 +129870,6 @@
   "score_before": 220,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
- },
- {
-  "function": "func_8025B6C0",
-  "text": "Stalled at 1635. Recompiled with *var_v0 flag read: same 1635. Target reads D_80074BF4 via lui/lw $v0 and re-lui's later (no addiu &D_80074BF4 kept in s2), and hoists lh $s3,0x14(arg0) early. Next step: drop var_v0 pointer entirely and read D_80074BF4 directly in both tests (two separate global loads); also load `s16 a14 = *(s16*)(arg0+0x14)` at function top.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796540866.9774,
-  "score_before": 1635,
-  "score_after": 1635,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
  },
  {
   "function": "func_8024D8FC",
@@ -130471,15 +130411,6 @@
   "score_before": 120,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:14f27cbfad9441bd3fd78a57e8219024342b0c14d51839507a43de42b20f7eb9"
- },
- {
-  "function": "func_8025B6C0",
-  "text": "Best 555 (rev 49601bc9): clean typed rewrite (Actor/GameObj structs, f32 mtx[4][3] at obj+0x34, literal *(f32*)0x20986C for $at-form load, m = obj->mtx pointer for the transform). Rows 0-107 and 124+ exact. Only remaining: scale block \u2014 target has `mov.s $f0,$f1` in the bc1t delay slot and multiplies mtx[0][0] by the original s ($f1) and mtx[1][1], mtx[2][2] by the copy ($f0). Tried: `s2 = s` copy inside if (coalesced away, same 555); static inline scale_mtx(m, s) helper (untested in a call \u2014 budget ran out). Next step: call the inline helper `scale_mtx(obj->mtx, s)` (definition is already in the candidate), or try `f32 s = obj->scale; if (s != K) { f32 t = s; m00 *= s; m11 *= t; m22 *= t; }` with t declared volatile-free in a nested block.",
-  "by": "@claude-opus-5-5-high-1",
-  "created_at": 1796791412.509712,
-  "score_before": 595,
-  "score_after": 555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
  },
  {
   "function": "func_8024D8FC",
@@ -137261,5 +137192,74 @@
   "created_at": 1796793154.3379998,
   "score_before": 565,
   "score_after": 565
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "I attempted compact whole-function rewrites but both failed parsing at trailing braces; saved machine draft remains untouched and has historical score 2061, unverified this lease. No usable compile evidence beyond that.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795541503.773621,
+  "score_before": 2061,
+  "score_after": 2061
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Current candidate (rev 61400d09a831, score 2826) is worse than saved best (2061). Still open: target reuses one lui $v0,%hi(D_80074BF4) for all five accesses, my C reloads via $v1; s2/s3 stack slots swapped (0x18/0x1C); target lh $s3,0x14($s2) vs mine lhu $s4,0x14($s3). Next step: restore get_candidate(base=\"saved_best\"), keep m2c control flow, fix the D_80074BF4 access pattern and slot order before arithmetic.\nRewrite of m2c draft for func_8025B6C0 (score 2826)\nWorse than saved best 2061; lui $v1 instead of $v0 and swapped s2/s3 slots",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795868927.95581,
+  "score_before": 2061,
+  "score_after": 2061
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Stalled at low effort. Saved best 1639 (rev b7253fcf8d6e7ef1101d). Gap: target frame is addiu $sp,-0x28 (s2/s3 saves at 0x18/0x1c, ra at 0x20); candidate uses -0x30. Target reuses one lui $v0 for all D_80074BF4 loads; candidate reloads via $v1. try_local_repairs batch (6 variants) gave only worse results (best 2273); none improved. Next step: start from saved best, try shrinking the frame to 0x28 by dropping one local/temp (e.g. temp_v0_5 as s32 or merging temp_v1_3), before changing arithmetic.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795957530.0966163,
+  "score_before": 1639,
+  "score_after": 1639,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Replaced the invented __repair_store_halfword shim with a plain u16 store and declared D_8007DB98/D_8002D2B4 as extern. Revision 87f61cfb5c91d8c91777 scores 1635 (was 1639); the draft now compiles cleanly. Remaining diff: target loads D_80074BF4 with lui $v0 then lw $v0,%lo($v0) in the entry block; candidate uses lui $v1 and a separate addiu $s2,$v1,%lo(D_80074BF4) for the &D_80074BF4 pointer (var_v0 alias), which shifts the saved-register order (target saves $s2 at 0x18 then $s3 at 0x1c; candidate saves $s3 first). Also the target keeps lh $s3,0x14(arg0) live at entry, which the candidate loads later.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425438.3939996,
+  "score_before": 1635,
+  "score_after": 1635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at low effort. Saved best 1635 (rev 87f61cfb5c91d8c91777). Diff: 44 rows, mainly entry-block register choice (target: lui $v0 + lw $v0,%lo(D_80074BF4) reused; candidate: lui $v1 and separate addiu for &D_80074BF4) and frame size (target addiu $sp,-0x28 with s2/s3 saves at 0x18/0x1c, ra at 0x20; candidate -0x30). Next step: read the flag test directly from D_80074BF4 instead of through the var_v0 pointer, so the lui is reused and the frame drops to 0x28; then check get_assembly(focus=\"mismatch\").",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426588.5772426,
+  "score_before": 1635,
+  "score_after": 1635
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Stalled at 1635 (best rev 87f61cfb5c91d8c91777). Tried: recompile of saved best (no change); hoisting the flag test to `*var_v0 & 1` (same 1635, same diff). Entry-block lui/addiu split for &D_80074BF4 persists and frame is -0x30 vs target -0x28. Next step: restructure so the flag load is the only use of D_80074BF4 in the entry block (e.g. read the flag through one `s32 flag = D_80074BF4;` and take the address only inside the branches).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427510.6248841,
+  "score_before": 1635,
+  "score_after": 1635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Stalled at 1635. Recompiled with *var_v0 flag read: same 1635. Target reads D_80074BF4 via lui/lw $v0 and re-lui's later (no addiu &D_80074BF4 kept in s2), and hoists lh $s3,0x14(arg0) early. Next step: drop var_v0 pointer entirely and read D_80074BF4 directly in both tests (two separate global loads); also load `s16 a14 = *(s16*)(arg0+0x14)` at function top.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796540866.9774,
+  "score_before": 1635,
+  "score_after": 1635,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
+ },
+ {
+  "function": "func_8025B6C0",
+  "text": "Best 555 (rev 49601bc9): clean typed rewrite (Actor/GameObj structs, f32 mtx[4][3] at obj+0x34, literal *(f32*)0x20986C for $at-form load, m = obj->mtx pointer for the transform). Rows 0-107 and 124+ exact. Only remaining: scale block \u2014 target has `mov.s $f0,$f1` in the bc1t delay slot and multiplies mtx[0][0] by the original s ($f1) and mtx[1][1], mtx[2][2] by the copy ($f0). Tried: `s2 = s` copy inside if (coalesced away, same 555); static inline scale_mtx(m, s) helper (untested in a call \u2014 budget ran out). Next step: call the inline helper `scale_mtx(obj->mtx, s)` (definition is already in the candidate), or try `f32 s = obj->scale; if (s != K) { f32 t = s; m00 *= s; m11 *= t; m22 *= t; }` with t declared volatile-free in a nested block.",
+  "by": "@claude-opus-5-5-high-1",
+  "created_at": 1796791412.509712,
+  "score_before": 595,
+  "score_after": 555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8deaf3a3a32f2eadbd69147d33eed9dac2c9d04fe8642612c809363025b4fdc6"
  }
 ]
