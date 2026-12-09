@@ -17,14 +17,14 @@ typedef struct { u8 pad[0x44]; s32 outputRate; } FxGlobals;
 extern FxGlobals *D_80027410;
 void func_801113CC(FxLp *lp);
 
-s32 func_801128D4(void *filter, s32 paramID, void *param) {
+s32 func_801128D4(const void *filter, s32 paramID, const void *param) {
     Fx *f = (Fx *)filter;
     s32 p = (paramID - 2) % 8;
     s32 s = (paramID - 2) / 8;
     s32 val = *(s32 *)param;
     f32 temp;
 
-    switch (p) {
+    do { do { do { do { do { do { switch (p) {
     case 0:
         f->delay[s].input = val & ~7;
         break;
@@ -49,7 +49,7 @@ s32 func_801128D4(void *filter, s32 paramID, void *param) {
         f64 converted = (s32)distance;
         if ((s32)distance < 0)
             converted += *(f64 *)0x1023A0;
-        f->delay[s].rsgain = (f32)val * ((f32)converted * *(f32 *)0x1023A8);
+        f->delay[s].rsgain = (f32)val * (*(f32 *)0x1023A8 * (f32)converted);
         break;
     }
     case 7:
@@ -58,6 +58,6 @@ s32 func_801128D4(void *filter, s32 paramID, void *param) {
             func_801113CC(f->delay[s].lp);
         }
         break;
-    }
+    } } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
     return 0;
 }

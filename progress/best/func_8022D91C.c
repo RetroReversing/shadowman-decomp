@@ -10,9 +10,10 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     u16 origY, origZ;
     volatile s32 *p = D_8002D210;
     s32 oldX, newX, halfW, left, right, top, bottom, width, height, screenHeight;
+    { long long phantom_wide = x; }
+    left = p[12];
     x = -(x + D_800597B0.x);
     oldX = p[7];
-    left = p[12];
     outY.word = left;
     oldY.word = left;
     y = -(y + D_800597B0.y);
@@ -42,9 +43,9 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     width = (p[11] & 0xffff0000) | (width & 0xffff);
     height = (screenHeight << 10) / ((s16)newX - (newX >> 16));
     outZ.half.lo = bottom;
-    if ((s16)origY < (s16)right)
+    if ((s16)right > (s16)origY)
         outY.half.lo = origY;
-    if ((s16)origZ < (s16)bottom)
+    if ((s16)bottom > (s16)origZ)
         outZ.half.lo = origZ;
     if ((s16)oldX < (s16)newX)
         newX = (newX & 0xffff0000) | (oldX & 0xffff);

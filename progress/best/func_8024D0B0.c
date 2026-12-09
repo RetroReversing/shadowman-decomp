@@ -1,123 +1,164 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-f32 sqrtf(f32, f32);                   /* extern */
-s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32); /* extern */
-s32 func_8024D390();                            /* extern */
-s32 func_802C0C1C(s32);                     /* extern */
-extern s32 D_80044EB0;
-extern u8 D_8005EA80[];
-extern s32 D_80061A10;
+#define RO(addr) (*(f32 *)(addr))
+typedef struct 
+{
+  f32 x;
+  f32 y;
+  f32 z;
+} V3;
+typedef struct 
+{
+  s32 state;
+  s32 unk04;
+  s32 dir;
+  V3 target;
+} CamState;
+typedef struct 
+{
+  V3 pos;
+  u8 pad0C[0x10];
+  f32 rotY;
+  u8 pad20[4];
+  V3 unk24;
+  u8 pad30[4];
+  f32 mtx[3][3];
+  u8 pad58[0x14];
+  CamState *state;
+} Actor;
+typedef struct 
+{
+  u8 pad00[8];
+  Actor *actor;
+} Obj;
+typedef struct 
+{
+  u8 pad00[0x1C];
+  f32 rotY;
+  u8 pad20[4];
+  V3 pos;
+} Cam;
+typedef struct 
+{
+  s32 a;
+  Actor *actor;
+  s32 c;
+} Entry;
+typedef struct 
+{
+  u8 pad000[0x160];
+  s32 unk160;
+  u8 pad164[0x12];
+  s16 unk176;
+  s16 unk178;
+} Game;
+extern Cam D_80075568;
 extern s32 D_80075518;
-extern s32 D_80075568;
-extern s32 D_8007BE08;
-
-typedef struct { s32 w[3]; } __repair_words3;
-typedef struct { float field_0; float field_4; float field_8; unsigned char pad_C[16]; float field_1C; unsigned char pad_20[76]; void * field_6C; } __repair_record_temp_s1;
-void func_8024D0B0(void *arg0) {
-    s32 *__base_D_80044EB0;
-    f32 sp38[3];
-    f32 sp48;
-    f32 sp50;
-    f32 temp_fa0;
-    f32 temp_fa1;
-    f32 temp_fs0;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0f_2;
-    f32 temp_fv0f_3;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    f32 var_fv0f;
-    f32 var_fv0f_2;
-    s32 temp_a0;
-    s32 temp_v1;
-    void *temp_s1;
-    void *temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
-    u8 *__base_D_8005EA80;
-
-    __base_D_8005EA80 = D_8005EA80;
-
-    temp_s1 = (*(void **)((s8 *)arg0 + 8));
-    temp_s2 = (((__repair_record_temp_s1*)temp_s1)->field_6C);
-    temp_v1 = (*(s32 *)((s8 *)temp_s2 + 0));
-    if (((temp_v1 == 0) || (temp_v1 == 7)) && (temp_fv1 = (((__repair_record_temp_s1*)temp_s1)->field_4) - (*(f32 *)((s8 *)&D_80075568 + 0x28)), temp_fv0 = (((__repair_record_temp_s1*)temp_s1)->field_8) - (*(f32 *)((s8 *)&D_80075568 + 0x2C)), (((((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24))) * ((((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24)))) + (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0)) < *(f32 *)0x202FD4)) && ((*(s32 *)((s8 *)(__base_D_80044EB0 = &D_80044EB0) + 0x160)) != 0) && ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x176)) != 0) && (temp_v0 = ((*(s16 *)((s8 *)__base_D_80044EB0 + 0x178)) * 0xC) + __base_D_8005EA80, temp_a0 = (*(s32 *)((s8 *)temp_v0 + 4)), D_80061A10 = (*(s32 *)((s8 *)temp_v0 + 0)), (temp_a0 == temp_s1))) {
-        temp_fa0 = (((__repair_record_temp_s1*)temp_s1)->field_0) - (*(f32 *)((s8 *)&D_80075568 + 0x24));
-        sp48 = temp_fa0;
-        temp_fa1 = (((__repair_record_temp_s1*)temp_s1)->field_8) - (*(f32 *)((s8 *)&D_80075568 + 0x2C));
-        sp50 = temp_fa1;
-        (void)&temp_fs0;
-        temp_fs0 = *(f32 *)0x202FDC;
-        var_fv0f = fabsf((*(f32 *)((s8 *)&D_80075568 + 0x1C)) - (sqrtf(temp_fa0, temp_fa1) * *(f32 *)0x202FD8));
-        if (temp_fs0 < var_fv0f) {
-            var_fv0f -= temp_fs0;
+extern Game D_80044EB0;
+extern Entry D_8005EA80[];
+extern s32 D_80061A10;
+extern V3 D_8007BE08;
+f32 sqrtf(f32, f32);
+f32 fabsf(f32);
+void func_802C0C1C(s32);
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void func_8024D0B0(Obj *arg0)
+{
+  Actor *a = arg0->actor;
+  CamState *s = a->state;
+  V3 rot;
+  V3 v;
+  V3 out;
+  V3 delta;
+  f32 full;
+  f32 diff;
+  f32 speed;
+  s32 dir;
+  Entry *e;
+  f32 dx;
+  f32 dy;
+  f32 dz;
+  f32(*m)[3];
+  if ((s->state == 0) || (s->state == 7))
+  {
+    dx = a->pos.x - D_80075568.pos.x;
+    dy = a->pos.y - D_80075568.pos.y;
+    dz = a->pos.z - D_80075568.pos.z;
+    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
+    {
+      e = D_8005EA80;
+      e += D_80044EB0.unk178;
+      D_80061A10 = e->a;
+      if (e->actor == a)
+      {
+        delta.x = a->pos.x - D_80075568.pos.x;
+        delta.z = a->pos.z - D_80075568.pos.z;
+        rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
+        full = RO(0x202FDC);
+        diff = fabsf(D_80075568.rotY - rot.y);
+        if (full < diff)
+        {
+          diff -= full;
         }
-        if ((var_fv0f < *(f32 *)0x202FE0) || (*(f32 *)0x202FE4 < var_fv0f)) {
-            func_802C0C1C(1);
-            var_fv0f_2 = fabsf((*(f32 *)((s8 *)&D_80075568 + 0x1C)) - (((__repair_record_temp_s1*)temp_s1)->field_1C));
-            if (temp_fs0 <= var_fv0f_2) {
-                do {
-                    var_fv0f_2 -= temp_fs0;
-                } while (temp_fs0 <= var_fv0f_2);
+        if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
+        {
+          func_802C0C1C(1);
+          diff = fabsf(D_80075568.rotY - a->rotY);
+          while (full <= diff)
+          {
+            diff -= full;
+          }
+
+          while (diff < 0.0f)
+          {
+            diff += RO(0x202FE8);
+          }
+
+          if ((diff < RO(0x202FEC)) && (RO(0x202FF0) < diff))
+          {
+            s->state = 2;
+            s->target = a->unk24;
+            func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
+ do { D_80075568.rotY = a->rotY - RO(0x202FF4); speed = RO(0x202FF8); } while (0);
+            dir = 1;
+          }
+          else
+            if ((diff < RO(0x202FFC)) || (RO(0x203000) < diff))
+          {
+            do
+            {
+              s->state = 2;
+              s->target = a->unk24;
+              func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
             }
-            if (var_fv0f_2 < 0.0f) {
-                do {
-                    var_fv0f_2 += *(f32 *)0x202FE8;
-                } while (var_fv0f_2 < 0.0f);
+            while (0);
+            do
+            {
+              D_80075568.rotY = a->rotY;
             }
-            if ((var_fv0f_2 < *(f32 *)0x202FEC) && (*(f32 *)0x202FF0 < var_fv0f_2)) {
-                (*(s32 *)((s8 *)temp_s2 + 0)) = 2;
-                (*(__repair_words3 *)((s8 *)temp_s2 + 0xC)) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x24);
-                func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-                (*(f32 *)((s8 *)&D_80075568 + 0x1C)) = (f32) ((((__repair_record_temp_s1*)temp_s1)->field_1C) - *(f32 *)0x202FF4);
-                func_8024D390();
-                return;
-            }
-            if ((var_fv0f_2 < *(f32 *)0x202FFC) || (*(f32 *)0x203000 < var_fv0f_2)) {
-                (*(s32 *)((s8 *)temp_s2 + 0)) = 2;
-                (*(__repair_words3 *)((s8 *)temp_s2 + 0xC)) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x24);
-                func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-                (*(f32 *)((s8 *)&D_80075568 + 0x1C)) = (f32) (((__repair_record_temp_s1*)temp_s1)->field_1C);
-                temp_fv0_2 = *(f32 *)0x203004;
-                (*(s32 *)((s8 *)temp_s2 + 8)) = -1;
-                temp_v0_2 = temp_s1 + 0x34;
-                temp_fv0f_2 = (*(f32 *)((s8 *)temp_v0_2 + 8)) * temp_fv0_2;
-                sp38[0] = temp_fv0f_2;
-                temp_fv1_2 = (*(f32 *)((s8 *)temp_v0_2 + 0x14)) * temp_fv0_2;
-                sp38[1] = temp_fv1_2;
-                temp_fv1f = (*(f32 *)((s8 *)temp_v0_2 + 0x20)) * temp_fv0_2;
-                sp38[2] = temp_fv1f;
-                temp_fv0f_3 = temp_fv0f_2 + (((__repair_record_temp_s1*)temp_s1)->field_0);
-                sp38[0] = temp_fv0f_3;
-                temp_fv1_3 = temp_fv1_2 + (((__repair_record_temp_s1*)temp_s1)->field_4);
-                sp38[1] = temp_fv1_3;
-                temp_fv1f = temp_fv1f + (((__repair_record_temp_s1*)temp_s1)->field_8);
-                (*(f32 *)((s8 *)&D_8007BE08 + 0)) = (f32) (temp_fv0f_3 - (*(f32 *)((s8 *)&D_80075568 + 0x24)));
-                temp_fv0_3 = temp_fv1f - (*(f32 *)((s8 *)&D_80075568 + 0x2C));
-                (*(f32 *)((s8 *)&D_8007BE08 + 4)) = (f32) (temp_fv1_3 - (*(f32 *)((s8 *)&D_80075568 + 0x28)));
-                sp38[2] = temp_fv1f;
-                (*(f32 *)((s8 *)&D_80075568 + 0x24)) = sp38[0];
-                (*(f32 *)((s8 *)&D_80075568 + 0x28)) = sp38[1];
-                (*(f32 *)((s8 *)&D_80075568 + 0x2C)) = sp38[2];
-                (*(f32 *)((s8 *)&D_8007BE08 + 8)) = temp_fv0_3;
-            }
+            while (0);
+            speed = RO(0x203004);
+            dir = -1;
+          }
+          else
+          {
+            return;
+          }
+          s->dir = dir;
+          v.x = 0.0f;
+          v.y = 0.0f;
+          v.z = speed;
+          m = a->mtx;
+          out.x = m[0][2] * v.z;
+          out.y = m[1][2] * v.z;
+          out.z = m[2][2] * v.z;
+          out.x += a->pos.x;
+          out.y += a->pos.y;
+          out.z += a->pos.z;
+          D_8007BE08.x = out.x - D_80075568.pos.x;
+          D_8007BE08.y = out.y - D_80075568.pos.y;
+          D_8007BE08.z = out.z - D_80075568.pos.z;
+          D_80075568.pos = out;
         }
+      }
     }
+  }
 }

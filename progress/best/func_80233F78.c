@@ -98,7 +98,7 @@ void func_80233F78(void *arg0)
       do
       {
         {
-          temp_f11 = ((Rec_func_80233F78_arg0 *) arg0)->mFC * (temp_f2 = *((f32 *) 0x2022F4));
+          temp_f11 = ((Rec_func_80233F78_arg0 *) arg0)->mFC * *((f32 *) 0x2022F4);
         }
       }
       while (0);

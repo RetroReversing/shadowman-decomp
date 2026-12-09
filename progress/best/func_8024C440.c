@@ -68,8 +68,8 @@ void func_8024C440(void *arg0)
     }
     while (0);
     *((f32 *) (inline_fn(temp_s1) + 0x28)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x28))) + sp20[1]);
-    *((u16 *) (inline_fn(temp_s1) + 0x7A)) = 0U;
     *((f32 *) (inline_fn(temp_s1) + 0x2C)) = (f32) ((*((f32 *) (inline_fn(temp_s1) + 0x2C))) + sp20[2]);
+    *((u16 *) (inline_fn(temp_s1) + 0x7A)) = 0U;
   }
   temp_v1 = *((s32 *) (inline_fn(temp_s0) + 0));
   if (((u32) (temp_v1 - 2)) < 2U)
