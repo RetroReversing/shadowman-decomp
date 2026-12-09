@@ -11180,9 +11180,10 @@
       "name": "code_8021D4C0_1E40A18/func_80250E38",
       "target_path": "build/asm/nonmatchings/code_8021D4C0_1E40A18/func_80250E38.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8021D4C0_1E40A18/func_80250E38.c"
+      },
+      "base_path": "build/src/code_8021D4C0_1E40A18/func_80250E38.o"
     },
     {
       "name": "code_8021D4C0_1E410F4/func_80251514",

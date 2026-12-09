@@ -1,0 +1,234 @@
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
+#line 1 "func.c"
+typedef struct {
+    f32 x, y, z;
+} Vec50;
+
+typedef struct {
+    u32 state;
+    s32 slots[8];
+    u8 pad24[0x60];
+    s32 timer;
+    Vec50 saved;
+} State50;
+
+typedef struct {
+    u8 pad00[0xC];
+    Vec50 velocity;
+    u8 pad18[0xC];
+    Vec50 position;
+    u8 pad30[0x38];
+    s32 *selection;
+    State50 *state;
+    u8 pad70[0xA];
+    s16 selected;
+} Entity50;
+
+typedef struct {
+    u8 pad00[8];
+    Entity50 *entity;
+} Actor50;
+
+typedef struct {
+    s32 level, area, alternate;
+} Entry50;
+
+typedef struct {
+    Entry50 entries[4];
+} Table50;
+
+extern Table50 D_20321C;
+extern Vec50 D_8002DCC8[];
+extern Entity50 D_80075568;
+extern Vec50 D_80074F70;
+extern State50 *D_80072D10;
+extern s32 D_80074BB0, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
+extern s8 D_80075F21;
+extern struct { s32 mode, area; } D_800458F0;
+extern s32 D_80052774;
+extern void *D_80072C48;
+extern void func_80262ED8(void);
+extern void func_80250C2C(Entity50 *, State50 *);
+extern void func_80250D5C(Entity50 *, State50 *);
+extern void func_802D2B40(s32);
+extern s32 func_80109318(s16, Vec50 *, s32);
+extern void *func_80109918(Vec50 *, s32, u16);
+extern void func_80109A1C(void *);
+extern void func_802D1C9C(void);
+
+void func_80250E38(Actor50 *arg0) {
+    Table50 table = D_20321C;
+    Entity50 *entity = arg0->entity;
+    State50 *state = entity->state;
+    s32 *selection = entity->selection;
+    s32 index = -1;
+    s32 i;
+    s32 ticks;
+    s32 mode;
+    f32 x;
+    f32 z;
+    f32 after;
+    f32 min;
+f32 __repair_phase_min;
+    f32 max;
+    f32 scale;
+    f32 radius;
+    f64 epsilon;
+
+    switch (D_80074BB0) {
+    case 6: index = 0; break;
+    case 7: index = 1; break;
+    case 8: index = 2; break;
+    case 10: index = 3; break;
+    }
+
+    if (index == -1)
+        return;
+    if (D_800458F0.mode == 1 && D_800458F0.area != table.entries[index].area &&
+        D_800458F0.area != table.entries[index].alternate)
+        return;
+
+    if (state->state == 0) {
+        D_80072D10 = state;
+        if (D_800305A4 == table.entries[index].level &&
+            D_80075F21 == table.entries[index].area) {
+            state->state = 3;
+            state->timer = 0;
+        } else {
+            state->state = 1;
+        }
+        *selection = 0;
+    }
+    switch (state->state) {
+    case 1:
+        index = entity->selected;
+        if (index == state->state) {
+            if (D_80030E34 < 3) {
+                D_80030C74 = index;
+                D_80030E3C = D_80030E34;
+                D_80030E34 = 5;
+                func_80262ED8();
+            }
+            if (D_8002D4B0 == 2) {
+                state->timer = 20;
+                state->state = 4;
+                if (D_80030E34 < 3) {
+                    D_80030C74 = index;
+                    D_80030E3C = D_80030E34;
+                    D_80030E34 = 5;
+                    func_80262ED8();
+                }
+                *selection = index;
+                func_80109318(0x188, &entity->position, 0);
+            }
+        }
+        return;
+    case 4:
+        state->timer -= D_80052774;
+        if (state->timer <= 0) {
+            func_80250C2C(entity, state);
+            state->state = 2;
+            state->saved = D_8002DCC8[index];
+            func_802D2B40(0);
+            entity->selected = 0;
+            func_80109318(0x186, &entity->position, 0);
+            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+        }
+        return;
+    case 2:
+        if (D_80030E34 == 5)
+            D_80030E34 = D_80030E3C;
+        i = 0;
+        if (D_80052774 > 0) {
+            min = *(f32 *)0x20324C;
+            max = *(f32 *)0x203250;
+            do {
+                entity->velocity.x += state->saved.x;
+                entity->velocity.z += state->saved.z;
+                if (entity->velocity.x < min)
+                    entity->velocity.x = min;
+                else if (max < entity->velocity.x)
+                    entity->velocity.x = max;
+                if (entity->velocity.z < min)
+                    entity->velocity.z = min;
+                else if (max < entity->velocity.z)
+                    entity->velocity.z = max;
+                entity->position.x += entity->velocity.x;
+                entity->position.z += entity->velocity.z;
+                i++;
+            } while (i < D_80052774);
+        }
+        break;
+    case 3:
+        if (state->timer == 0) {
+            func_80250C2C(entity, state);
+            mode = D_80074BB0;
+            state->saved = entity->position;
+            switch (mode) {
+            case 6:
+            case 10:
+                entity->position.z += *(f32 *)0x203254;
+                break;
+            case 8:
+                entity->position.z -= *(f32 *)0x203258;
+                break;
+            case 7:
+                entity->position.x += *(f32 *)0x20325C;
+                break;
+            }
+            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+            state->timer = 1;
+            return;
+        }
+        x = state->saved.x - entity->position.x;
+        z = state->saved.z - entity->position.z;
+        min = x * x;
+        min += z * z;
+        i = 0;
+        if (D_80052774 > 0) {
+            scale = *(f32 *)0x203260;
+            max = *(f32 *)0x203264;
+            __repair_phase_min = *(f32 *)0x203268;
+            do {
+                x = (state->saved.x - entity->position.x) * scale;
+                entity->velocity.x = x;
+                if (max < x)
+                    entity->velocity.x = max;
+                else if (x < __repair_phase_min)
+                    entity->velocity.x = __repair_phase_min;
+                entity->position.x += entity->velocity.x;
+                z = (state->saved.z - entity->position.z) * scale;
+                entity->velocity.z = z;
+                if (max < z)
+                    entity->velocity.z = max;
+                else if (z < __repair_phase_min)
+                    entity->velocity.z = __repair_phase_min;
+                entity->position.z += entity->velocity.z;
+                i++;
+            } while (i < D_80052774);
+        }
+        x = state->saved.x - entity->position.x;
+        z = state->saved.z - entity->position.z;
+        after = x * x + z * z;
+        radius = *(f32 *)0x20326C;
+        if (radius < min && after <= radius)
+            func_80109318(0x187, &entity->position, 0);
+        epsilon = *(f64 *)0x203270;
+        if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
+            __builtin_fabs((f64)entity->velocity.x) < epsilon) {
+            entity->position = state->saved;
+            func_80250D5C(entity, state);
+            for (i = 7; i >= 0; i--)
+                state->slots[i] = 0;
+            state->state = 1;
+            func_80109A1C(D_80072C48);
+            func_802D1C9C();
+            D_80074F70 = D_80075568.position;
+            return;
+        }
+        break;
+    default:
+        return;
+    }
+    func_80250D5C(entity, state);
+}
