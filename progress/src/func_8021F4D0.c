@@ -54,8 +54,8 @@ void func_8021F4D0(void)
   }
   GCMD(D_80056998++, 0xDE000000, (u32) gdl);
   GCMD(gdl++, 0xE200001C, 0x504A50);
-  mode = 2;
   func_8011365C(&D_80058EA8, mtx);
+  mode = 2;
   GCMD(gdl++, 0xDA380000, mtx);
   D_80058E60 = 0;
   for (node = D_80058E04; node != NULL; node = node->next)

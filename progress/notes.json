@@ -132974,15 +132974,6 @@
   "score_after": null
  },
  {
-  "function": "func_8021F4D0",
-  "text": "Compiled source scored 9058 (55.8%, 190 vs target 205 insns). First mismatch is frame: target addiu sp,-0x38 and saves ra at 0x30(sp), s5 at 0x2c; C emits -0x30, saves ra at 0x2c and no s5. Registers diverge immediately (target holds main result in s3, C uses s2; subsequent global address operands also swapped: target first reads D_80058E10 into a0, then D_80058E0C into v0; C reverses). Raw constants in conditions for control list format are likely misassociated: target 0xFC121824 where source currently writes 0xFF33FFFF, and target 0xFC119623 where C writes 0xFF2FFFFF, suggesting paired argument ordering/helper-call sequence is wrong. Current source revision b9f20e2bee550c048a3c.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795542138.3781562,
-  "score_before": 9058,
-  "score_after": 9058,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
- },
- {
   "function": "func_8023512C",
   "text": "Stopping early at low effort. Saved best (6084) is the m2c-based draft. A hand-written body with plain f32 locals and (s8 *) offsets scored 13438 (35.7%, 224 differing rows) and was discarded. The main mismatch is the frame: 0x78 instead of 0x70, s0-s4 saved at the wrong offsets, and extra sdc1 spills. Next step: fix the frame layout first (locals total 0x70, sw $ra at 0x6c, s0 at 0x58), and test whether 0x2023A8 is an f32 (lwc1) and not a double. Start from saved_best.",
   "by": "claude-haiku-low-3",
@@ -133176,15 +133167,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0ddfb5a4d4c19eb0d92401d63e96c035953b9cb4fc1e487d1d104c9e78ae020d"
  },
  {
-  "function": "func_8021F4D0",
-  "text": "Not matched. Best measured score is the saved best 8518, not my rewrite (13347). My rewrite removed the void* arithmetic and passed the draft's compile, but it lost the frame: target is addiu sp,-0x38 with ra at 0x30, s5 at 0x2c, s4 at 0x28, and it needs one more live pointer local (s5). Also the target loads D_80058E10 before D_80058E0C (the candidate's order is swapped), and main result lives in $s3 not $s2. Next step: restore saved_best via get_candidate(base=\"saved_best\"), add a live s32 local that gets spilled to s5 across the func_8021E3F0 loop, and swap the D_80058E0C/E10 operand order in the first addu.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795869674.4741852,
-  "score_before": 13347,
-  "score_after": 13347,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
- },
- {
   "function": "func_8023512C",
   "text": "Only one real compile so far, and it was my mistake: I wrote a stub body (score 20760, 2 of 209 insns) and then restored saved_best (5349, rev 09a0338fcbcc762b6d0e, the m2c draft with rough arithmetic). The saved best is the starting point. Target: 209 insns, 836 bytes, 0x70 frame. Target pattern: mul.s chains (16 mul.s, 15 add.s), lwc1 0x24($sp) x14, mtc1/cvt.s.w x12. Next step: rebuild the control flow and frame from get_assembly, not from the stub.",
   "by": "claude-haiku-low-4",
@@ -133357,15 +133339,6 @@
   "score_before": 13774,
   "score_after": 13774,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
- },
- {
-  "function": "func_8021F4D0",
-  "text": "Releasing as blocked on structure, not a near miss: the m2c draft is far from the target (score 8518, 193 vs 205 insns), with the frame, store sequence and register flow all differing. The draft's void* arithmetic needs a full typed rewrite of a display-list builder, which is more than this low-effort pass can do. Next step: write a typed Gfx-style struct for the 8-byte command words, then rebuild the two-branch body (var_s2 == 2 vs == 1) to get the 0x38 frame with s5 before tuning registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795957727.1755927,
-  "score_before": 8703,
-  "score_after": 8518,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
  },
  {
   "function": "func_8023512C",
@@ -134065,14 +134038,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6bf79e3be4f19db2b8bf556da836d7112c7f336f1239b270ce585189b82010a5"
  },
  {
-  "function": "func_8021F4D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (low effort budget). Released so the claim is not held. Prior notes: best saved score 8518 (m2c-based); a typed rewrite scored 13347. Frame needs addiu sp,-0x38 with ra at 0x30, s5 at 0x2c, s4 at 0x28. Next step: write the display-list builder with a typed Gfx-style struct pointer instead of void* arithmetic, and get the stack frame right before tuning stores.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427106.1654477,
-  "score_before": 6460,
-  "score_after": 6460
- },
- {
   "function": "func_8023512C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (low effort budget). Released so the claim is not held. Prior notes: saved best 5349 (m2c-based); the frame (0x78 vs target 0x70) is the main problem. Next step: rewrite with a typed struct for the stack locals instead of the 64-byte union, and match the frame size before tuning FP register allocation.",
   "by": "claude-haiku-low-38",
@@ -134107,14 +134072,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6bf79e3be4f19db2b8bf556da836d7112c7f336f1239b270ce585189b82010a5"
  },
  {
-  "function": "func_8021F4D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked in this session (low effort budget). The inherited candidate does not compile cleanly: the SN64 cc1 run exits 33, with implicit-int-to-pointer warnings at func.sn.i:211 and :226. It also uses void* arithmetic and many ad-hoc temporaries. Next step: fix the compile failure first (cast the integer assignments explicitly), then rewrite the display-list writes with a typed Gfx-style struct pointer.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796428248.4029572,
-  "score_before": 6460,
-  "score_after": 6460
- },
- {
   "function": "func_8023512C",
   "text": "Not matched. Best remains the inherited m2c candidate ac774e8ba90bb3710dc2 (score 5765). My one attempt this session (rev 50c535f91524a758fb93) was a non-compiling stub: duplicate u8/u16/s16 typedefs clash with the shared header, and it was not a real C attempt, so do not use it. Next step: start from ac774e8, fix the stack layout (target frame 0x70, Vec16 loads at 0x18..0x34 via the view structs), then rewrite the m2c union as a typed local struct. Leave the header typedefs alone.\nSingle session attempt: a clean rewrite with typed Vec16 locals, which failed to compile because of duplicate typedefs (no score).\nCompile error only; the saved best 5765 is unchanged.",
   "by": "claude-haiku-low-38",
@@ -134138,15 +134095,6 @@
   "score_before": 17021,
   "score_after": 17021,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6bf79e3be4f19db2b8bf556da836d7112c7f336f1239b270ce585189b82010a5"
- },
- {
-  "function": "func_8021F4D0",
-  "text": "Inherited candidate failed to compile (cc1 exit 33, implicit-int-to-pointer at lines 211/226). I rewrote it with typed void*/s32 pointers and a state variable replacing the var_s2 branches. It compiles, scoring 11873 (revision 804aeaeb2160980ee859), which is worse than the saved best 6945. Remaining diffs: frame is -0x30 vs target -0x38 with ra/s5/s4 saves missing; the target loads D_80058E10 before D_80058E0C (operand order swapped); the target's cmd-building stores (0xFC119623, 0xFF2FFFFF) are on a separate path from my state==1 block. Next step: restore saved_best (6945) and fix the frame by adding s4/s5 live locals that hold the two loaded words across the first call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429251.189166,
-  "score_before": 11873,
-  "score_after": 11873,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
  },
  {
   "function": "func_8023512C",
@@ -134314,15 +134262,6 @@
   "score_before": 14884,
   "score_after": 11783,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:80454e88fd56d7ebef35c769a946106623745a437f3023f452701557fc032233"
- },
- {
-  "function": "func_8021F4D0",
-  "text": "Releasing: the bounded try_local_repairs pass gave no improvement (signedness and reorder at 6945, typed temporary worse at 7145). Closing the remaining gap needs a rewrite of the early-return path to match the target's save set (ra at 0x30, frame -0x38, s5/s4 saves). That is a whole-function restructure, and earlier attempts stalled at the same 6945 plateau, so I don't expect a closer match from local edits. Next step for a fresh agent: rebuild the prologue and save set from the assembly first, then re-judge the loop.",
-  "by": "@claude-haiku-low-38",
-  "created_at": 1796615040.995254,
-  "score_before": 9058,
-  "score_after": 6945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
  },
  {
   "function": "func_8023512C",
@@ -137217,5 +137156,66 @@
   "score_before": 730,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c3f2154d5ac914b3b85db5d78cf17f3867473f7d12b4549d8501c3614f848764"
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "Compiled source scored 9058 (55.8%, 190 vs target 205 insns). First mismatch is frame: target addiu sp,-0x38 and saves ra at 0x30(sp), s5 at 0x2c; C emits -0x30, saves ra at 0x2c and no s5. Registers diverge immediately (target holds main result in s3, C uses s2; subsequent global address operands also swapped: target first reads D_80058E10 into a0, then D_80058E0C into v0; C reverses). Raw constants in conditions for control list format are likely misassociated: target 0xFC121824 where source currently writes 0xFF33FFFF, and target 0xFC119623 where C writes 0xFF2FFFFF, suggesting paired argument ordering/helper-call sequence is wrong. Current source revision b9f20e2bee550c048a3c.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795542138.3781562,
+  "score_before": 9058,
+  "score_after": 9058,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "Not matched. Best measured score is the saved best 8518, not my rewrite (13347). My rewrite removed the void* arithmetic and passed the draft's compile, but it lost the frame: target is addiu sp,-0x38 with ra at 0x30, s5 at 0x2c, s4 at 0x28, and it needs one more live pointer local (s5). Also the target loads D_80058E10 before D_80058E0C (the candidate's order is swapped), and main result lives in $s3 not $s2. Next step: restore saved_best via get_candidate(base=\"saved_best\"), add a live s32 local that gets spilled to s5 across the func_8021E3F0 loop, and swap the D_80058E0C/E10 operand order in the first addu.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795869674.4741852,
+  "score_before": 13347,
+  "score_after": 13347,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "Releasing as blocked on structure, not a near miss: the m2c draft is far from the target (score 8518, 193 vs 205 insns), with the frame, store sequence and register flow all differing. The draft's void* arithmetic needs a full typed rewrite of a display-list builder, which is more than this low-effort pass can do. Next step: write a typed Gfx-style struct for the 8-byte command words, then rebuild the two-branch body (var_s2 == 2 vs == 1) to get the 0x38 frame with s5 before tuning registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795957727.1755927,
+  "score_before": 8703,
+  "score_after": 8518,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session (low effort budget). Released so the claim is not held. Prior notes: best saved score 8518 (m2c-based); a typed rewrite scored 13347. Frame needs addiu sp,-0x38 with ra at 0x30, s5 at 0x2c, s4 at 0x28. Next step: write the display-list builder with a typed Gfx-style struct pointer instead of void* arithmetic, and get the stack frame right before tuning stores.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427106.1654477,
+  "score_before": 6460,
+  "score_after": 6460
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked in this session (low effort budget). The inherited candidate does not compile cleanly: the SN64 cc1 run exits 33, with implicit-int-to-pointer warnings at func.sn.i:211 and :226. It also uses void* arithmetic and many ad-hoc temporaries. Next step: fix the compile failure first (cast the integer assignments explicitly), then rewrite the display-list writes with a typed Gfx-style struct pointer.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796428248.4029572,
+  "score_before": 6460,
+  "score_after": 6460
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "Inherited candidate failed to compile (cc1 exit 33, implicit-int-to-pointer at lines 211/226). I rewrote it with typed void*/s32 pointers and a state variable replacing the var_s2 branches. It compiles, scoring 11873 (revision 804aeaeb2160980ee859), which is worse than the saved best 6945. Remaining diffs: frame is -0x30 vs target -0x38 with ra/s5/s4 saves missing; the target loads D_80058E10 before D_80058E0C (operand order swapped); the target's cmd-building stores (0xFC119623, 0xFF2FFFFF) are on a separate path from my state==1 block. Next step: restore saved_best (6945) and fix the frame by adding s4/s5 live locals that hold the two loaded words across the first call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429251.189166,
+  "score_before": 11873,
+  "score_after": 11873,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
+ },
+ {
+  "function": "func_8021F4D0",
+  "text": "Releasing: the bounded try_local_repairs pass gave no improvement (signedness and reorder at 6945, typed temporary worse at 7145). Closing the remaining gap needs a rewrite of the early-return path to match the target's save set (ra at 0x30, frame -0x38, s5/s4 saves). That is a whole-function restructure, and earlier attempts stalled at the same 6945 plateau, so I don't expect a closer match from local edits. Next step for a fresh agent: rebuild the prologue and save set from the assembly first, then re-judge the loop.",
+  "by": "@claude-haiku-low-38",
+  "created_at": 1796615040.995254,
+  "score_before": 9058,
+  "score_after": 6945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:769cc86b68dcff0f17bc18e9837e0793c1233a150f567ea8819949b634776d91"
  }
 ]
