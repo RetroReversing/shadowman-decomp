@@ -68,7 +68,7 @@ void func_80235470(s32 arg0, f32 radius, void *owner) {
     dy = s->y - y;
     z = pos.z;
     dz = s->z - z;
-    if (dx * dx + dy * dy + dz * dz < rr + ext) {
+    if (dz * dz + (dx * dx + dy * dy) < rr + ext) {
         collect47(obj, owner, x, y, z, radius, ext);
     }
 }

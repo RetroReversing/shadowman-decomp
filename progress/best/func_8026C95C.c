@@ -27,7 +27,7 @@ typedef struct
   s32 prev;
   u8 pad6C[0xC];
 } Work;
-void func_8011BA20(void *, s32, s32);
+void func_8011BA20(s32, void *, s32, s32);
 s32 func_80296738(s32);
 s32 func_802968C0(s32, f32);
 void func_8026CB74(Handle *, u8, s32, s32, f32);
@@ -48,7 +48,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   Mtx34 tmp;
   Mtx34 scale;
   u8 *p;
-  func_8011BA20(&scale, 0, 0x30);
+  func_8011BA20(arg0, &scale, 0, 0x30);
   work.pos = *arg5;
   work.rot.x = 0;
   work.rot.y = 0;

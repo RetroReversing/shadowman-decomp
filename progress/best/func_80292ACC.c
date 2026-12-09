@@ -61,7 +61,7 @@ s32 func_80292ACC(s32 arg0, s32 arg1)
   if (isOpen(arg0, arg1) == 1)
   {
     Entry *a = &D_80036944[arg0];
-    Entry *b = &D_80036944[arg1];
+    Entry *b = (void *) (arg1 * (s32) sizeof(D_80036944[0]) + (s32) D_80036944);
     dx = a->x - b->x;
     dy = a->y - b->y;
     dz = a->z - b->z;
@@ -80,7 +80,7 @@ s32 func_80292ACC(s32 arg0, s32 arg1)
     else if (n >= D_80036920.fC)
       n = D_80036920.fC - 1;
     slot = (D_80036948 + n) % D_80036920.fC;
-    cnt = &D_80036940[slot];
+    cnt = (s32 *) (slot * 4 + (s32) D_80036940);
     c = *cnt;
     *cnt = c + 1;
     D_80036950 += 1;

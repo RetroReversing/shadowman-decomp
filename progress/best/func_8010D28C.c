@@ -34,7 +34,8 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
   i = count;
   if (0 != i)
   {
-    f32 radius = *((f32 *) 0x102010);
+    f32 radius;
+    radius = *((f32 *) 0x102010);
     do
     {
       i--;
@@ -58,6 +59,7 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
             {
  do { best = dist; } while (0);
               result = *p;
+ do { } while (0);
             }
           }
         }

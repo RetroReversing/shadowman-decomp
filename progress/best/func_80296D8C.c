@@ -51,29 +51,31 @@ void func_80296D8C(void)
   obj = D_8007BAF4[0];
   while (obj != NULL)
   {
-    next = *(char **)(obj + 0x3C);
-    if (*(char **)(obj + 0x48) != 0)
+    { char *m = obj;
+    next = *(char **)(m + 0x3C);
+    if (*(char **)(m + 0x48) != 0)
     {
-      if (isListed(obj) == 1 && D_8007DB78[0x23] == 0)
+      if (isListed(m) == 1 && D_8007DB78[0x23] == 0)
       {
         if (D_8007DB78[0x20] == 1)
         {
-          type = *(char **)(obj + 0x48);
+          type = *(char **)(m + 0x48);
           if (type == D_80036C00 || type == D_80036C08 || type == D_80036C20 || type == D_80036C10 || type == D_80036D50 || type == D_80036D48 || type == D_80036D58)
           {
-            (**(void (***)(char *))(obj + 0x48))(obj);
+            (**(void (***)(char *))(m + 0x48))(m);
           }
         }
         else
         {
-          (**(void (***)(char *))(obj + 0x48))(obj);
+          (**(void (***)(char *))(m + 0x48))(m);
         }
       }
-      else if (*(f32 *)(obj + 0x50) != *(f32 *)0x2158F0)
+      else if (*(f32 *)(m + 0x50) != *(f32 *)0x2158F0)
       {
-        *(s32 *)(obj + 0x54) = 0;
+        *(s32 *)(m + 0x54) = 0;
       }
-      (*(void (***)(char *))(obj + 0x48))[1](obj);
+      (*(void (***)(char *))(m + 0x48))[1](m);
+    }
     }
     obj = next;
   }

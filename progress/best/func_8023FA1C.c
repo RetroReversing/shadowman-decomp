@@ -9,7 +9,7 @@ void func_8023FA1C(Vec3f *a, Vec3f *b, Quatf *q)
     f32 zz = a->z * a->z;
     f32 lenA = xx + yy + zz;
     f32 k = lenA * (b->x * b->x + b->y * b->y + b->z * b->z);
-    f32 d = a->x * b->x + a->y * b->y + a->z * b->z;
+    f32 d = a->x * b->x + b->y * a->y + a->z * b->z;
     f32 temp;
 
     if (d * d < k) {
@@ -34,26 +34,26 @@ void func_8023FA1C(Vec3f *a, Vec3f *b, Quatf *q)
             axis = 2;
         }
         f = *(f32 *)0x2026CC / sqrtf(lenA);
-        temp = a->y * f;
+        do { do { do { do { temp = a->y * f; } while (0); } while (0); } while (0); } while (0);
         x = a->x * f;
-        y = temp;
-        z = a->z * f;
+        temp = temp;
+        f = a->z * f;
         q->w = 0.0f;
         switch (axis) {
         case 0:
             q->x = x;
-            q->y = -z;
-            q->z = y;
+            q->y = -f;
+            q->z = temp;
             break;
         case 1:
-            q->x = z;
-            q->y = y;
+            q->x = f;
+            q->y = temp;
             q->z = -x;
             break;
         case 2:
-            q->x = -y;
+            q->x = -temp;
             q->y = x;
-            q->z = z;
+            q->z = f;
             break;
         }
     } else {

@@ -50,7 +50,7 @@ extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
 extern f32 D_8002D390[];
 extern f32 D_8002D360[];
-extern s32 D_80030E40;
+extern s32 D_80030E40[];
 f32 func_8011BA50(f32, f32);
 void func_802399E4(f32);
 void func_80239A3C(f32);
@@ -95,10 +95,10 @@ void func_802673F0(Obj_673F0 *obj)
   f32 s;
   x = obj->vel.x;
   y = obj->vel.y;
-  row = &D_80075518.unk30[D_80075518.unk4];
+  row = ((__typeof__(&(D_80075518.unk30)[0])) ((D_80075518.unk4) * sizeof((D_80075518.unk30)[0]) + (u32) (D_80075518.unk30)));
   z = obj->vel.z;
   decay = func_8011BA50(row->unk24, D_80074BB0.dt);
-  func_802399E4(D_80075568.unk18);
+  do { func_802399E4(D_80075568.unk18); } while (0);
   func_80239A3C(D_80075568.unk1C);
   func_802398C8(D_8002D390, D_8002D360, mtx);
   do
@@ -114,7 +114,7 @@ void func_802673F0(Obj_673F0 *obj)
     dz = s * dir.z;
   }
   while (0);
-  D_80030E40 = 0;
+  D_80030E40[0] = 0;
   obj->vel.x = z + dx;
   obj->vel.y = x + dy;
   obj->vel.z = dz + az;

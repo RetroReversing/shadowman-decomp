@@ -41,8 +41,7 @@ void func_80278B74(s32 arg0) {
     v = func_801043F8(0x168, 2, 0);
     D_8007AFF8->unk94 = v;
     D_8007AFF8->unk92 = v >> 16;
-    o = (O78B74 *)func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92);
-    D_8007B0C0 = o;
+    D_8007B0C0 = (o = (O78B74 *)func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92));
     D_8004EC84 = 0;
     D_8004EC28 = -1;
     o->unk0 = 4;

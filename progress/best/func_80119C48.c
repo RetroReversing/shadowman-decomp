@@ -12,18 +12,21 @@ void func_80118630(u32, s32);
 #define aLoad(pkt, s) { Acmd19C48 *_a = (Acmd19C48 *)pkt; _a->words.w0 = SHL(4, 24, 8); _a->words.w1 = (u32)(s); }
 #define aMove(pkt, i, o, c) { Acmd19C48 *_a = (Acmd19C48 *)pkt; _a->words.w0 = SHL(10, 24, 8) | SHL(i, 0, 24); _a->words.w1 = SHL(o, 16, 16) | SHL(c, 0, 16); }
 
-Acmd19C48 *func_80119C48(S19C48 *arg0, s16 *arg1, s32 count, s32 arg3, Acmd19C48 *p) {
-    s32 dmem = *arg1;
+Acmd19C48 *func_80119C48(S19C48 *arg0_in, s16 *arg1, s32 count, s32 arg3, Acmd19C48 *p) {
+  S19C48 * arg0;
+    s32 dmem;
     s32 n;
     s32 len;
     s32 off;
     s32 pad;
+  arg0 = arg0_in;
+    do { dmem = *arg1; } while (0);
 
     if (*arg0->unk_28 == 0) {
         aClear(p, dmem, count << 1);
         return p + 1;
     }
-    while (count != 0) {
+    do { while (count != 0) {
         n = count;
         do { do { do { if (arg0->unk_38 == 0) {
             CUR = func_8011B51C();
@@ -34,7 +37,7 @@ Acmd19C48 *func_80119C48(S19C48 *arg0, s16 *arg1, s32 count, s32 arg3, Acmd19C48
             func_80118630(CUR, 0x200);
             arg0->unk_38 = 0x100;
         } } while (0); } while (0); } while (0);
-        if (arg0->unk_38 < n) {
+        do { if (arg0->unk_38 < n) {
             n = arg0->unk_38;
         }
         off = CUR & 7;
@@ -50,9 +53,9 @@ Acmd19C48 *func_80119C48(S19C48 *arg0, s16 *arg1, s32 count, s32 arg3, Acmd19C48
             aMove(p++, dmem + off + pad, dmem, n << 1);
         }
         count -= n;
-        dmem += n << 1;
+        dmem += n << 1; } while (0);
         D_800286A0 += n << 1;
         arg0->unk_38 -= n;
-    }
+    } } while (0);
     return p;
 }
