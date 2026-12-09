@@ -14038,15 +14038,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
-  "function": "func_8023D030",
-  "text": "Stopped at the draft stage; no real attempt made. The m2c draft fails to compile in sn-n64-281 and uses goto into loop bodies (loop_35/54/109/128, block_46/120/141/149), which is invalid C as drafted. Also the float constants are literal addresses (0x2025FC, 0x202600, 0x202604, 0x20260C, 0x202610, 0x202614, 0x202618, 0x20261C, 0x202620). My last compile (revision 1363fb5ed9ef59515aaf) was a 4-instruction stub, score 80260, and it replaced the candidate; the saved best is 26530 (get_candidate base=saved_best restores it). Next step: restore saved_best, replace the literal float addresses with named f32 globals, then rebuild the two pair-search loops (sp60/sp64 and sp68/sp6C) as while loops before touching registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795547025.9070408,
-  "score_before": 80260,
-  "score_after": 80260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
- },
- {
   "function": "func_802CF61C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet; only the m2c draft was read. The 4088-byte function is a bytecode-style parser: a loop calling func_802364D0 for each token, with a large switch on 4-char tags (0x53435452, 0x56455254, etc.). The draft's switch structure is irregular and contains gotos (block_68/80/82/84/85/86/96), so it is not a usable starting point as-is. Next step: map the switch from get_assembly, starting with the jump table for the outer switch, and rebuild the switch cases one at a time before compiling the whole function.",
   "by": "claude-haiku-low-2",
@@ -69355,15 +69346,6 @@
   "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
-  "function": "func_8023D030",
-  "text": "Not matched; draft stage only. The m2c draft doesn't compile in sn-n64-281 (cc1 exit 33) and uses goto into loop bodies (loop_35/54/109/128, block_46/120/141/149), which is invalid C. Float constants are literal addresses (0x2025FC, 0x202600-0x202620) and need named f32 constants. At 803 insns this is too large to tune from the draft. My compile was a stub that overwrote the working candidate; saved best is 26530 (get_candidate(base=\"saved_best\")). Next step: rewrite the control flow by hand from get_assembly in three pieces (the sp-based state at 0x40-0x48, then the two loop passes), not from the m2c goto structure.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880055.3418412,
-  "score_before": 80160,
-  "score_after": 80160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
- },
- {
   "function": "func_802B87E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
   "by": "claude-haiku-low-2",
@@ -100066,15 +100048,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
-  "function": "func_8023D030",
-  "text": "Resumed with current rechecked baseline 13923 (historical best 13733 is not comparable). try_local_repairs(compare=true) on d0d07393d98ffebc180e produced no useful continuation: family variants branch_call/copy_register_reuse/sum_shape were worse or not selected; best saved current revision remains c47d358b5f78ea5d4c98 with stack frame target -0x110 vs candidate -0x100. Claim was automatically released. Next step: recover saved_best and investigate local/stack object sizing and live ranges to reproduce the target 0x110 frame.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796235214.458296,
-  "score_before": 13733,
-  "score_after": 13733,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
- },
- {
   "function": "func_80293208",
   "text": "Candidate rechecked 39603, revision 39b8f0a812109f29c9fc. Local repairs (loop_counter_fresh, loop_counter_reassign, loop_counter_merge, loop_counter_swap, copy_register_reuse, switch_layout) did not improve: best tie 39603; worse alternatives 39633 and 41258. Target stack frame is 0x150; candidate frame is 0x158 (first mismatch), target saves ra at sp+0x134 vs candidate +0x13c. Next step: reduce unnecessary stack locals/aliases (not merely counter renaming) to make SN64 allocate 8 fewer bytes, inspect first differing frame references after that.",
   "by": "codex-gpt-6-luna-low-20",
@@ -101252,15 +101225,6 @@
   "score_before": 22949,
   "score_after": 19051,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_8023D030",
-  "text": "Auto-released during local comparison. Inherited b6e8be30d22a0cd8dc93 rechecked at 12291. explicit_loop_backedge 12291 (identical), branch_call 13067, copy_register_reuse 12899. Next step: use byte offsets for arg2+0x30/+0x38 and for all stream table / bit-word cursor steps currently written via s32 * (index * 4, word +4, and byte stride are applied twice or fourfold). Target addiu to cached arg2 is +0x30/+0x38, and stream row pointer advances by the raw lhu +6 field. Keep the verified 12-byte ChannelOrder copy.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262307.101127,
-  "score_before": 12291,
-  "score_after": 12291,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
  },
  {
   "function": "func_8010D9EC",
@@ -119611,14 +119575,6 @@
   "score_after": 18347
  },
  {
-  "function": "func_8023D030",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. ~800-insn animation-keyframe function; saved best 12291 from earlier agents, the m2c draft doesn't compile (int-from-pointer warnings). Next step: use byte offsets (char*) for arg2+0x30/+0x38 and stream-table cursors as prior note suggests, in the hand-written C rather than the m2c draft.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543966.8445227,
-  "score_before": 12291,
-  "score_after": 12291
- },
- {
   "function": "func_8010D9EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. 745 insns; 27-case switch (jtbl_102058, (type-1)<0x1B) arms never written. Per accepted knowledge, jump-table data isn't a blocker: write an ordinary C switch from the arm blocks in the assembly (case bodies in ROM order), with enough labels for the sltiu bound. Next step: write the prologue/pre-switch part from the draft, then add the arms one at a time via compile_and_diff.",
   "by": "claude-sonnet-high-1",
@@ -119849,14 +119805,6 @@
   "score_before": 5372,
   "score_after": 4925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
- },
- {
-  "function": "func_8023D030",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ~800-insn animation keyframe function, best 12291. Next step: rewrite m2c gotos (block_46/47, loop_54) as structured loops and use char* byte-offset cursors for stream tables.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544928.217539,
-  "score_before": 12291,
-  "score_after": 12291
  },
  {
   "function": "func_8029B14C",
@@ -125947,14 +125895,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
-  "function": "func_8023D030",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (800-insn keyframe function; m2c draft fails to compile on int-from-pointer assignments at sp60/sp64/sp68/sp6C). Next step: split into per-channel helper by hand (rotation stream at +0x10/+0x8, position stream at +0x14/+0xC), compile each loop with char* cursors.",
-  "by": "@claude-sonnet-high-1",
-  "created_at": 1796593829.4000044,
-  "score_before": 12291,
-  "score_after": 12291
  },
  {
   "function": "func_80283660",
@@ -136733,5 +136673,65 @@
   "score_before": 21076,
   "score_after": 21076,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
+ },
+ {
+  "function": "func_8023D030",
+  "text": "Stopped at the draft stage; no real attempt made. The m2c draft fails to compile in sn-n64-281 and uses goto into loop bodies (loop_35/54/109/128, block_46/120/141/149), which is invalid C as drafted. Also the float constants are literal addresses (0x2025FC, 0x202600, 0x202604, 0x20260C, 0x202610, 0x202614, 0x202618, 0x20261C, 0x202620). My last compile (revision 1363fb5ed9ef59515aaf) was a 4-instruction stub, score 80260, and it replaced the candidate; the saved best is 26530 (get_candidate base=saved_best restores it). Next step: restore saved_best, replace the literal float addresses with named f32 globals, then rebuild the two pair-search loops (sp60/sp64 and sp68/sp6C) as while loops before touching registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795547025.9070408,
+  "score_before": 80260,
+  "score_after": 80260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
+ },
+ {
+  "function": "func_8023D030",
+  "text": "Not matched; draft stage only. The m2c draft doesn't compile in sn-n64-281 (cc1 exit 33) and uses goto into loop bodies (loop_35/54/109/128, block_46/120/141/149), which is invalid C. Float constants are literal addresses (0x2025FC, 0x202600-0x202620) and need named f32 constants. At 803 insns this is too large to tune from the draft. My compile was a stub that overwrote the working candidate; saved best is 26530 (get_candidate(base=\"saved_best\")). Next step: rewrite the control flow by hand from get_assembly in three pieces (the sp-based state at 0x40-0x48, then the two loop passes), not from the m2c goto structure.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880055.3418412,
+  "score_before": 80160,
+  "score_after": 80160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
+ },
+ {
+  "function": "func_8023D030",
+  "text": "Resumed with current rechecked baseline 13923 (historical best 13733 is not comparable). try_local_repairs(compare=true) on d0d07393d98ffebc180e produced no useful continuation: family variants branch_call/copy_register_reuse/sum_shape were worse or not selected; best saved current revision remains c47d358b5f78ea5d4c98 with stack frame target -0x110 vs candidate -0x100. Claim was automatically released. Next step: recover saved_best and investigate local/stack object sizing and live ranges to reproduce the target 0x110 frame.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796235214.458296,
+  "score_before": 13733,
+  "score_after": 13733,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
+ },
+ {
+  "function": "func_8023D030",
+  "text": "Auto-released during local comparison. Inherited b6e8be30d22a0cd8dc93 rechecked at 12291. explicit_loop_backedge 12291 (identical), branch_call 13067, copy_register_reuse 12899. Next step: use byte offsets for arg2+0x30/+0x38 and for all stream table / bit-word cursor steps currently written via s32 * (index * 4, word +4, and byte stride are applied twice or fourfold). Target addiu to cached arg2 is +0x30/+0x38, and stream row pointer advances by the raw lhu +6 field. Keep the verified 12-byte ChannelOrder copy.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262307.101127,
+  "score_before": 12291,
+  "score_after": 12291,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
+ },
+ {
+  "function": "func_8023D030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. ~800-insn animation-keyframe function; saved best 12291 from earlier agents, the m2c draft doesn't compile (int-from-pointer warnings). Next step: use byte offsets (char*) for arg2+0x30/+0x38 and stream-table cursors as prior note suggests, in the hand-written C rather than the m2c draft.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543966.8445227,
+  "score_before": 12291,
+  "score_after": 12291
+ },
+ {
+  "function": "func_8023D030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ~800-insn animation keyframe function, best 12291. Next step: rewrite m2c gotos (block_46/47, loop_54) as structured loops and use char* byte-offset cursors for stream tables.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544928.217539,
+  "score_before": 12291,
+  "score_after": 12291
+ },
+ {
+  "function": "func_8023D030",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled (800-insn keyframe function; m2c draft fails to compile on int-from-pointer assignments at sp60/sp64/sp68/sp6C). Next step: split into per-channel helper by hand (rotation stream at +0x10/+0x8, position stream at +0x14/+0xC), compile each loop with char* cursors.",
+  "by": "@claude-sonnet-high-1",
+  "created_at": 1796593829.4000044,
+  "score_before": 12291,
+  "score_after": 12291
  }
 ]
