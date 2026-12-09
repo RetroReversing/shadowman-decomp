@@ -14029,14 +14029,6 @@
   "score_after": null
  },
  {
-  "function": "func_802B5D68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft does not compile: it has broken `(second half of f64)` expressions, a bad `M2C_BITWISE(f64, ...)` cast, and stray `half` tokens. Its control flow and float constants (0x216B04 to 0x216B40) are a starting point only. Next step: rewrite the body by hand from get_assembly, starting with the 0x80-byte unrolled store loop (var_s1 < 0x1F) and the two nested loops after it, using `s16` stores at 0,2,4 and 0x10..0x70 offsets. Use the sp-offset macros only after checking the frame size of 392 bytes.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795547018.0600383,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802B3758",
   "text": "Compiled once after making the draft parse (f64 placeholder replaced with f32 expression, revision 51bbcf6bd078fbfddbe5). Score 41813 (36% match). Target frame is 0x1c0; candidate is 0x250, so the candidate keeps too many locals live. Target has 655 insns vs candidate 605. Also the candidate has an extra prologue load of D_2169F0 that the target does not start with. The inner loop bodies (16-bit stores at var_s0 offsets) and the 4-iteration outer loop are structurally off. Next step: shrink the local set to match frame 0x1c0 (remove the duplicate temp_fv* variables and the sp[448] array size), then check the prologue order, then the loop body.",
   "by": "claude-haiku-low-3",
@@ -69372,15 +69364,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
  },
  {
-  "function": "func_802B5D68",
-  "text": "Not matched. The saved m2c draft fails to compile (f64 'second half' expressions, M2C_BITWISE(f64,...) casts, stray half tokens). Structure: setup block, a 0x80-byte-per-iteration unrolled store loop (do/while var_s1 < 0x1F), a second unrolled loop (var_a1 up to temp_v0_3+0xF80), then loop_19 with 0x60 allocations and two inner do/while loops (0x18 and 4 iterations). Float constants are at 0x216B04..0x216B40. My one stub compile overwrote the candidate; the saved best is 74205.\nStub compile (empty body) to get a measured baseline\nScore 94060, stub only; this overwrote the working candidate. Restore the saved best with get_candidate(base=\"saved_best\") (score 74205) before continuing.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880108.0557833,
-  "score_before": 74205,
-  "score_after": 74205,
-  "handoff_inputs": "53dedb70c952fe247a74be46489ba368c0615770ffeb633ee95101ae70b9d73f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
   "function": "func_802B87E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
   "by": "claude-haiku-low-2",
@@ -100092,15 +100075,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4079754efc1c0aa070e63c054faf8a2a5b3b0e79e7fb3d312135b00349fe323a"
  },
  {
-  "function": "func_802B5D68",
-  "text": "Tried try_local_repairs(compare=true), which tested loop_address_hoist, call_initialization, and masked_value_reuse; all remained at 93567. No candidate improvement. Target function is 958 assembly lines and uses a 0x188 stack frame while m2c candidate uses 0x100; candidate has many uninitialized generated locals (e.g. unksp11C/unkspE0), so it is structurally unreliable. Entry setup assembly confirms real arg0 is $s2 and compiler loads fields from 0x54 etc. Further local tweaks to this draft are unlikely to help.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235315.5094345,
-  "score_before": 93567,
-  "score_after": 93567,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
   "function": "func_80293208",
   "text": "Candidate rechecked 39603, revision 39b8f0a812109f29c9fc. Local repairs (loop_counter_fresh, loop_counter_reassign, loop_counter_merge, loop_counter_swap, copy_register_reuse, switch_layout) did not improve: best tie 39603; worse alternatives 39633 and 41258. Target stack frame is 0x150; candidate frame is 0x158 (first mismatch), target saves ra at sp+0x134 vs candidate +0x13c. Next step: reduce unnecessary stack locals/aliases (not merely counter renaming) to make SN64 allocate 8 fewer bytes, inspect first differing frame references after that.",
   "by": "codex-gpt-6-luna-low-20",
@@ -101278,15 +101252,6 @@
   "score_before": 22949,
   "score_after": 19051,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_802B5D68",
-  "text": "Saved c439cd63726f41a84fd3, score 25480 vs rechecked 30336. Explicit unsigned-float conversion split loads all three raw threshold addresses and removes unmapped .rdata diagnostics. Separate sparkBase, scalar secondary-loop vector writes and call-first jitter expressions recover the 0x188 frame and improve geometry. Remaining vectors mostly 8 bytes early; vertex writes are folded to negative offsets from a biased induction pointer where target uses each vertex base. Tested advancing v++ after each position write: score 39009, worse, so baseline retained. Auto-release at tool cap 5/5. Next step: test deriving the main position loop group pointer from count (v = vertices + count, no v += 8) against c439cd63726f41a84fd3; it was queued but never compiled.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261914.5799916,
-  "score_before": 30336,
-  "score_after": 25480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
  },
  {
   "function": "func_8023D030",
@@ -119613,15 +119578,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:cef33d450744c879497be3ce02706adcb0c820fca5d71c7dae9eee58a5743a5d"
  },
  {
-  "function": "func_802B5D68",
-  "text": "Best is revision d7f531da4be1403ba5b8 at score 21076, found by moving the `u8 __repair_narrow_0` declaration after `TrailRender render` (the previous recheck was 25480). Target is 942 insns, mine 919. What still differs: (1) The target's attribute loops (the 31-iteration TRAIL_ATTR loop and the 24-iteration loop) address each vertex through a fresh pointer, `addiu $v1,$a1,0x10; sh $zero,6($v1); sh .. 8($v1); sw $a2,0xc($v1); sh .. 0xa($v1)`, with v[0] at 6($a1) directly. Mine folds to v+const offsets. (2) The target computes color as `andi; addu $a2,$v0,$t3`, but mine emits `or`. (3) The target does `div.s; mov.s $f21,$f0`, so `fraction` is a copy of the quotient while a separate register holds the quotient. The constant loads are ordered differently: mine loads 0x216B24/0x216B28 before the div, and the target loads 0x216B24 then 0x216B28 around the div. (4) The stack layout differs: the target puts s2=obj and s1=loop counter, mine swaps them, and the target spills sideA/sideB 8 bytes higher. Tried: static inline helpers trailPos/trailAttr taking a TrailVertex* (revision dabe7cb33fac5417061b, score 22097). That is worse, because the folded offsets are still emitted as constant-base offsets. Next step: try making the vertex index itself a distinct pointer pseudo, e.g. `TrailVertex *p1 = v + 1;` kept live across the stores in the attribute loops, and make `fraction` a separate f32 copy of the div result.\nstatic inline trailPos/trailAttr helper taking TrailVertex* (score 22097, worse than 21076)\nOffsets stay folded as constant-base (-0x74($a0)) instead of the target's addiu $v1,$a1,0x10 per vertex",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543567.1342337,
-  "score_before": 21076,
-  "score_after": 21076,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
- },
- {
   "function": "func_80105730",
   "text": "Saved best ecbd27fa0629eb522e9e remains exact structural C at score 300: target 55 insns, ours 58. Sole substantive mismatch is asn64's zero-divisor expansion after the bare divu (bnez/nop/break 7), plus shifted loop branch offsets. Accepted project knowledge confirms no C division spelling can avoid this under sn-n64-281; -mno-check-zero-division, -mno-divide-checks, -Wa and -mmips-as are rejected. This session's explicit `if (inc != 0) q = code / inc; else q = 0;` was worse at 560, adding a branch and still leaving the assembler trap. Do not repeat C rewrites; needs an alternate asn64/compiler profile that emits bare divu.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -136733,5 +136689,49 @@
   "score_before": 66656,
   "score_after": 5151,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
+ },
+ {
+  "function": "func_802B5D68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft does not compile: it has broken `(second half of f64)` expressions, a bad `M2C_BITWISE(f64, ...)` cast, and stray `half` tokens. Its control flow and float constants (0x216B04 to 0x216B40) are a starting point only. Next step: rewrite the body by hand from get_assembly, starting with the 0x80-byte unrolled store loop (var_s1 < 0x1F) and the two nested loops after it, using `s16` stores at 0,2,4 and 0x10..0x70 offsets. Use the sp-offset macros only after checking the frame size of 392 bytes.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795547018.0600383,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802B5D68",
+  "text": "Not matched. The saved m2c draft fails to compile (f64 'second half' expressions, M2C_BITWISE(f64,...) casts, stray half tokens). Structure: setup block, a 0x80-byte-per-iteration unrolled store loop (do/while var_s1 < 0x1F), a second unrolled loop (var_a1 up to temp_v0_3+0xF80), then loop_19 with 0x60 allocations and two inner do/while loops (0x18 and 4 iterations). Float constants are at 0x216B04..0x216B40. My one stub compile overwrote the candidate; the saved best is 74205.\nStub compile (empty body) to get a measured baseline\nScore 94060, stub only; this overwrote the working candidate. Restore the saved best with get_candidate(base=\"saved_best\") (score 74205) before continuing.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880108.0557833,
+  "score_before": 74205,
+  "score_after": 74205,
+  "handoff_inputs": "53dedb70c952fe247a74be46489ba368c0615770ffeb633ee95101ae70b9d73f:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
+ },
+ {
+  "function": "func_802B5D68",
+  "text": "Tried try_local_repairs(compare=true), which tested loop_address_hoist, call_initialization, and masked_value_reuse; all remained at 93567. No candidate improvement. Target function is 958 assembly lines and uses a 0x188 stack frame while m2c candidate uses 0x100; candidate has many uninitialized generated locals (e.g. unksp11C/unkspE0), so it is structurally unreliable. Entry setup assembly confirms real arg0 is $s2 and compiler loads fields from 0x54 etc. Further local tweaks to this draft are unlikely to help.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235315.5094345,
+  "score_before": 93567,
+  "score_after": 93567,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
+ },
+ {
+  "function": "func_802B5D68",
+  "text": "Saved c439cd63726f41a84fd3, score 25480 vs rechecked 30336. Explicit unsigned-float conversion split loads all three raw threshold addresses and removes unmapped .rdata diagnostics. Separate sparkBase, scalar secondary-loop vector writes and call-first jitter expressions recover the 0x188 frame and improve geometry. Remaining vectors mostly 8 bytes early; vertex writes are folded to negative offsets from a biased induction pointer where target uses each vertex base. Tested advancing v++ after each position write: score 39009, worse, so baseline retained. Auto-release at tool cap 5/5. Next step: test deriving the main position loop group pointer from count (v = vertices + count, no v += 8) against c439cd63726f41a84fd3; it was queued but never compiled.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261914.5799916,
+  "score_before": 30336,
+  "score_after": 25480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
+ },
+ {
+  "function": "func_802B5D68",
+  "text": "Best is revision d7f531da4be1403ba5b8 at score 21076, found by moving the `u8 __repair_narrow_0` declaration after `TrailRender render` (the previous recheck was 25480). Target is 942 insns, mine 919. What still differs: (1) The target's attribute loops (the 31-iteration TRAIL_ATTR loop and the 24-iteration loop) address each vertex through a fresh pointer, `addiu $v1,$a1,0x10; sh $zero,6($v1); sh .. 8($v1); sw $a2,0xc($v1); sh .. 0xa($v1)`, with v[0] at 6($a1) directly. Mine folds to v+const offsets. (2) The target computes color as `andi; addu $a2,$v0,$t3`, but mine emits `or`. (3) The target does `div.s; mov.s $f21,$f0`, so `fraction` is a copy of the quotient while a separate register holds the quotient. The constant loads are ordered differently: mine loads 0x216B24/0x216B28 before the div, and the target loads 0x216B24 then 0x216B28 around the div. (4) The stack layout differs: the target puts s2=obj and s1=loop counter, mine swaps them, and the target spills sideA/sideB 8 bytes higher. Tried: static inline helpers trailPos/trailAttr taking a TrailVertex* (revision dabe7cb33fac5417061b, score 22097). That is worse, because the folded offsets are still emitted as constant-base offsets. Next step: try making the vertex index itself a distinct pointer pseudo, e.g. `TrailVertex *p1 = v + 1;` kept live across the stores in the attribute loops, and make `fraction` a separate f32 copy of the div result.\nstatic inline trailPos/trailAttr helper taking TrailVertex* (score 22097, worse than 21076)\nOffsets stay folded as constant-base (-0x74($a0)) instead of the target's addiu $v1,$a1,0x10 per vertex",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543567.1342337,
+  "score_before": 21076,
+  "score_after": 21076,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:37a489acf878321f32a96a5cd2a7ba08c1ef1da6d7f84562ff8143751cdc1973"
  }
 ]
