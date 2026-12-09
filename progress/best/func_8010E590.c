@@ -14,7 +14,7 @@ typedef struct {
 typedef struct { u8 pad[0x40]; u8 *mtx; } M8010E590;
 typedef struct { u8 pad[0x40]; u8 unk40; u8 pad41[0xCB]; M8010E590 *model; } G8010E590;
 f64 func_8011B910(f64);
-void func_80234B70(V8010E590 *);
+void func_80234B70(A8010E590 *, V8010E590 *);
 void func_8023E724(M8010E590 *, s32, A8010E590 *, V8010E590 *);
 void func_802A1A98(V8010E590 *, V8010E590 *, V8010E590 *, s32, f32, f32, u32);
 void func_802A5EC4(V8010E590 *, V8010E590 *, void *, s32, s32, s32);
@@ -45,19 +45,19 @@ void func_8010E590(A8010E590 *arg0, V8010E590 *arg1)
     d.x = arg1->x - pos.x;
     d.y = arg1->y - pos.y;
     d.z = arg1->z - pos.z;
-    func_80234B70(&d);
+    func_80234B70(arg0, &d);
     if ((f32)func_8011B910(arg0->angle * *(f32 *)0x1020D0) <= __builtin_fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
         dir = &d;
       func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
     } else {
         dir = &axis;
-      func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40);
+      do { do { do { func_802A5EC4(&pos, dir, D_2177EC[arg0->type], 0, 1, D_8007AFF8->unk40); } while (0); } while (0); } while (0);
     }
     vel.x = 0.0f;
     vel.y = arg0->len;
     vel.z = 0.0f;
     if (arg0->fx != -1) {
-        func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
-                      !(*(f32 *)0x1020D4 <= arg0->c) ? (s32)arg0->c : (s32)(arg0->c - *(f32 *)0x1020D4) | 0x80000000);
+        do { do { do { func_802A1A98(&pos, &axis, &vel, arg0->fx, arg0->a, arg0->b,
+                      !(*(f32 *)0x1020D4 <= arg0->c) ? (s32)arg0->c : (s32)(arg0->c - *(f32 *)0x1020D4) | 0x80000000); } while (0); } while (0); } while (0);
     }
 }

@@ -53,10 +53,14 @@ void func_802A17E0(O17 *obj)
     if ((t->head--) == 0)
     {
       t->head = 11;
- } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((D_8002C1B0 = func_80296738(0x26)) != 0) { s32 idx = t->head; u32 i; for (i = 0; i < (t->count - 1); i++) { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (func_80113AD0() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
+ } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((D_8002C1B0 = func_80296738(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
+if (i < (t->count - 1)) {
+do { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (func_80113AD0() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
         }
         func_8022E848(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
-      }
+i++;
+} while (i < (t->count - 1));
+}
 
     }
   }

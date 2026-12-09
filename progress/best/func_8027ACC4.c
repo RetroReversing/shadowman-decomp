@@ -49,18 +49,18 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     if (*(f32 *)0x2144E8 < ang) {
         ang -= *(f32 *)0x2144E8;
     }
-    if (*(f32 *)0x2144EC < ang && ang < *(f32 *)0x2144F0) {
+    do { do { if (*(f32 *)0x2144EC < ang && ang < *(f32 *)0x2144F0) {
         s32 n = 20;
         a = (s32)((u32)func_80113AD0() % (u32)n) + 1;
         t = a;
         b = (s32)((u32)func_80113AD0() % (u32)n) + 1;
         t -= *(f32 *)0x2144F4;
         out.x = D_80075568.pos.x - D_8006A4FC->pos.x + t;
-        out.y = D_80075568.pos.y - D_8006A4FC->pos.y + (b - *(f32 *)0x2144F4);
+        out.y = ((b - *(f32 *)0x2144F4)) + (D_80075568.pos.y - D_8006A4FC->pos.y);
         out.z = D_80075568.pos.z - D_8006A4FC->pos.z - t;
     } else {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, D_8006A4FC->rot);
-    }
+    } } while (0); } while (0);
     func_802A5EC4(&off, &out, D_217B6C, 0, 1, D_8007AFF8[0x40]);
     func_80270E0C(*(f32 *)0x2144F8);
 }

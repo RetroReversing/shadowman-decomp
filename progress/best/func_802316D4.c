@@ -62,14 +62,15 @@ void func_802316D4(Mdl316D4 *m)
             d = dx * dx + dy * dy + dz * dz;
             if (best < d) best = d;
         }
-        r = __builtin_fabsf(best);
+        do { r = __builtin_fabsf(best); } while (0);
         g->cx = cx;
         g->cy = cy;
         g->cz = cz;
         if (!(threshC <= r)) {
             tmp = (s32)r;
         } else {
-            tmp = (s32)(r - threshC) | 0x80000000;
+            tmp = 0x80000000;
+            tmp |= ((s32)(r - threshC));
         }
         g->radius = tmp;
     }

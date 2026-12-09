@@ -49,7 +49,9 @@ void func_802AE290(Obj_AE290 *arg0)
   f32 f;
   u32 c;
 
-  path = arg0->path;
+    { long long phantom_wide2 = i; }
+    { long long phantom_wide = i; }
+  do { path = arg0->path; } while (0);
   D_8002C1B0 = func_80296738(0x26);
   if (D_8002C1B0 == 0) {
     return;
@@ -59,14 +61,14 @@ void func_802AE290(Obj_AE290 *arg0)
       return;
     }
     for (i = 0; i < path->count - 1; i++) {
-      type = 0;
+      do { type = 0; } while (0);
       if (i != 0) {
         type = 3;
         if (i != path->count - 2) {
           type = 1;
         }
       }
-      v = 0x20 - ((i << 5) / path->count);
+      do { do { do { v = 0x20 - ((i << 5) / path->count); } while (0); } while (0); } while (0);
       d = (f64)v;
       if (v < 0) {
         d += *(f64 *)0x216700;

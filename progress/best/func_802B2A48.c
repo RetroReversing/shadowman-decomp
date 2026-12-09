@@ -134,7 +134,7 @@ void func_802B2A48(RibbonActor *arg0) {
     u = *(f32 *)0x216A08;
     j = 0;
 next:
-    {
+    do {
         buf = (RibbonVtx *)func_8021E37C(0x190);
         if (buf == 0) {
             return;
@@ -208,6 +208,6 @@ next:
         }
         angle += halfTurn;
         j++;
-        if (j < count) goto next;
-    }
+    } while (0);
+    if (j < count) goto next;
 }

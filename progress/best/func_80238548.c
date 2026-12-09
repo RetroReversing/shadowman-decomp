@@ -16,8 +16,7 @@ static inline void transform(Vec *out, SVec *in, f32 (*m)[3]) {
     f32 z = in->z;
     f32 ox = x * m[0][0] + y * m[0][1] + z * m[0][2] + m[3][0];
     f32 oy = x * m[1][0] + y * m[1][1] + z * m[1][2] + m[3][1];
-    out->x = ox;
-    out->y = oy;
+    out->y = oy; out->x = ox;
     out->z = x * m[2][0] + y * m[2][1] + z * m[2][2] + m[3][2];
 }
 
@@ -27,13 +26,14 @@ void func_80238548(Obj *obj) {
     Light *light;
     LightOut *out;
     u32 i;
-    f32 one = *(const f32 *)0x202470;
+    f32 one;
+    do { one = *(const f32 *)0x202470; } while (0);
 
-    transform(&pos, (SVec *)(obj->data + 0xC), obj->mtx);
+    do { transform(&pos, (SVec *)(obj->data + 0xC), obj->mtx);
     out = D_80069758;
     i = 0;
     if (i < D_8006973C) {
-        light = D_800698A0;
+        light = D_800698A0; do { } while (0);
         for (; i < D_8006973C; i++) {
             if (D_8006989C < 8) {
                 if (light->id != -1) {
@@ -66,5 +66,5 @@ void func_80238548(Obj *obj) {
                 light++;
             }
         }
-    }
+    } } while (0);
 }

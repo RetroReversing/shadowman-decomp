@@ -80,7 +80,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
         mtx = arg1->matrices;
         flag = 0;
         for (i = 0; i < info->count; i++, part++, mtx += 0x40) {
-            func_802398C8(D_8005EA2C->mtx, mtx, buf);
+            do { func_802398C8(D_8005EA2C->mtx, mtx, buf);
             mask &= func_8023E4F8(part->verts, buf, part->num, &flag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
@@ -88,7 +88,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
                     func_802398C8(D_8005EA2C->mtx, child->mtx, buf);
                     mask &= func_8023E4F8(child->verts, buf, child->num, &flag);
                 }
-            }
+            } } while (0);
         }
         if (arg0 == (Obj8023E2AC *) D_80075568) {
             func_802BD278();

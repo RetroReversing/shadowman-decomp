@@ -11,11 +11,13 @@ void func_8023EF3C(f32 *m, f32 *q) {
     f32 p, qq;
     f32 best, t1, t2, t3;
     s32 i;
+    f32 temp;
 
     m0 = m[0]; m3 = m[3]; m6 = m[6];
     m1 = m[1]; m4 = m[4]; m7 = m[7];
     m2 = m[2]; m5 = m[5]; m8 = m[8];
-    l1 = m1 * m1 + m4 * m4 + m7 * m7;
+    temp = m1 * m1;
+    l1 = m7 * m7 + (temp + m4 * m4);
     l0 = m0 * m0 + m3 * m3 + m6 * m6;
     l2 = m2 * m2 + m5 * m5 + m8 * m8;
     w = x = y = z = 0.0f;

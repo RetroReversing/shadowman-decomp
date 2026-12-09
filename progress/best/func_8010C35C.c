@@ -31,37 +31,30 @@ s32 func_8010C35C(R_C35C *r) {
         if (r->m28 == r->m2C) {
             return 1;
         } else {
-            s16 other = r->m2A;
-            s16 cur = r->m2C;
-            char *p = D_80036944 + other * 0x34;
-            f32 dx = *(f32 *)(p + 4) - *(f32 *)(D_8006A4FC + 0x24);
-            f32 dy = *(f32 *)(p + 8) - *(f32 *)(D_8006A4FC + 0x28);
-            f32 dz = *(f32 *)(p + 0xC) - *(f32 *)(D_8006A4FC + 0x2C);
             V3_C35C d;
-            f32 d2;
 
-            if (dx * dx + dy * dy + dz * dz < C1F80) {
-                if (other == cur) {
+            if ((*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 4) - *(f32 *)(D_8006A4FC + 0x24)) * (*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 4) - *(f32 *)(D_8006A4FC + 0x24)) + (*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 8) - *(f32 *)(D_8006A4FC + 0x28)) * (*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 8) - *(f32 *)(D_8006A4FC + 0x28)) + (*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 0xC) - *(f32 *)(D_8006A4FC + 0x2C)) * (*(f32 *)(((void *)((u32)((r->m2A) * 0x34) + (u32)D_80036944)) + 0xC) - *(f32 *)(D_8006A4FC + 0x2C)) < C1F80) {
+                if ((r->m2A) == (r->m2C)) {
                     return 1;
                 }
                 r->m28 = r->m2A;
-                func_8010C170(r, cur);
+                func_8010C170(r, (r->m2C));
             }
             d.x = r->m30 - *(f32 *)(D_8006A4FC + 0x24);
             d.y = 0.0f;
             d.z = r->m38 - *(f32 *)(D_8006A4FC + 0x2C);
-            d2 = d.x * d.x + d.z * d.z;
-            if (d2 != 0.0f) {
+            if ((d.x * d.x + d.z * d.z) != 0.0f) {
                 V3_C35C n;
                 V3_C35C zero;
                 f32 inv, dot, v, t, lim, k;
 
-                inv = C1F88 / __builtin_sqrt((f64)d2);
-                n.x = d.x * inv;
                 n.y = 0.0f;
+                do { inv = C1F88 / __builtin_sqrt((f64)(d.x * d.x + d.z * d.z)); } while (0);
+                n.x = d.x * inv;
                 n.z = d.z * inv;
                 do { dot = r->m4 * n.x + r->mC * n.z; } while (0);
-                v = 2.0f * (C1F98 - (dot + C1F90) * C1F94);
+                do { do { do { do { v = (C1F98 - (dot + C1F90) * C1F94);
+ v *= 2.0f; } while (0); } while (0); } while (0); } while (0);
                 if (v > C1F98) {
                     v = C1F98;
                 }

@@ -30,7 +30,7 @@ s32 func_802D0868(void) {
         }
     }
     if (D_80075568.unk71 != -1) {
-        for (i = 0; i <= D_8005E9D4; i++) {
+        do { do { do { do { for (i = 0; i <= D_8005E9D4; i++) {
             if (D_8007BEF0[i].a != 0 && D_8007BEF0[i].unk1C != -1 && D_80075568.unk71 != i) {
                 s8 v = D_8007BEF0[i].unk1C;
                 D_8007BEF0[i].a->unk18 = 0;
@@ -47,7 +47,7 @@ s32 func_802D0868(void) {
                 D_800458D0 = D_800458D4;
                 return D_800458D4;
             }
-        }
+        } } while (0); } while (0); } while (0); } while (0);
     } else {
         for (i = 0; i <= D_8005E9D4; i++) {
             if (D_8007BEF0[i].a != 0 && D_8007BEF0[i].unk1C != -1 && D_8002D2B4 != i) {

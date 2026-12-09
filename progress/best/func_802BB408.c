@@ -104,6 +104,7 @@ void func_802BB408(void)
     S_802BB408_44EB0 *q;
     S_802BB408_75568 *r;
     S_802BB408_453D8 *s;
+    Vec3_802BB408 *__fence_b;
     Vec3_802BB408 *b;
     f32 sp10[4];
     f32 sp20[4];
@@ -173,8 +174,8 @@ void func_802BB408(void)
     d.z = temp_fv0f;
     b->x = r->unk24 + d.x;
     b->y = r->unk28 + d.y;
-    b->z = r->unk2C + d.z;
-    D_8007BDDC = __builtin_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) + *(f32 *)0x217FA4;
+    D_8007BDDC = __builtin_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
+    D_8007BDDC += *(f32 *)0x217FA4;
     func_80234CE8(b, D_8007BDDC);
     func_8023641C(b, D_8007BDDC);
     s->unk04 = r->unk24;

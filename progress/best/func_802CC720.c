@@ -17,14 +17,15 @@ extern S75568 D_80075568;
 
 #define sqrtf(v) __builtin_fabsf(v)
 void func_802CC720(f32 arg0) {
+    f32 len;
     s32 i;
     if (D_8002D420 & 4) {
-        f32 len = sqrtf(D_80075568.unkC * D_80075568.unkC + D_80075568.unk10 * D_80075568.unk10 + D_80075568.unk14 * D_80075568.unk14);
+        len = sqrtf(D_80075568.unkC * D_80075568.unkC + D_80075568.unk10 * D_80075568.unk10 + D_80075568.unk14 * D_80075568.unk14);
         D_80075568.unk1C -= D_80074BC0 * (arg0 * *(f32 *)0x218718) * D_8002D410;
-        D_80044E94 += D_80074BC0 * len * arg0 * D_8002D414;
+        D_80044E94 += len * D_80074BC0 * arg0 * D_8002D414;
     }
     if (D_8002D420 & 8) {
-        f32 len = sqrtf(D_80075568.unkC * D_80075568.unkC + D_80075568.unk10 * D_80075568.unk10 + D_80075568.unk14 * D_80075568.unk14);
+        len = sqrtf(D_80075568.unkC * D_80075568.unkC + D_80075568.unk10 * D_80075568.unk10 + D_80075568.unk14 * D_80075568.unk14);
         D_80075568.unk1C += D_80074BC0 * (arg0 * *(f32 *)0x21871C) * D_8002D414;
         D_80044E94 -= len * D_80074BC0 * arg0 * D_8002D414;
     }
