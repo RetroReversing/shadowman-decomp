@@ -134914,15 +134914,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
-  "function": "func_80293208",
-  "text": "Cannot get closer in this session, so releasing now. 5548-byte function (1387 insns). The current candidate is a 2-instruction stub (score 138560); saved best is 66581 from an earlier attempt, so restore it with get_candidate(base=\"saved_best\"). The m2c draft fails to compile in sn-n64-281 with \"invalid type argument of unary *\" at three lines, from the pointer-to-pointer chain through D_80030C58 and D_8002C1B0. The draft also has a switch on a u32 (cases 0x1, 0x2, 0x3E7) and gotos into loops (loop_45, loop_77, block_75, block_90). Next step: declare D_80030C58 as a table of pointers to fix the `*(s32*)*(s32*)` chain, split the case 0x1 body into its own helper, then rebuild the case 0x2 loop nest from get_assembly before any register work.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795547145.453578,
-  "score_before": 138560,
-  "score_after": 138560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
- },
- {
   "function": "func_802CC460",
   "text": "Current brief requested one first-mismatch compile. Attempted an incomplete source rewrite without helper declarations; it failed C89 compilation. Full rewrite with declarations/helpers produced score 7131 vs historical 7126, still worse; restoring saved_best revision 7604ab815574d80c493a. No repair verified.",
   "by": "codex-gpt-6-luna-low-1",
@@ -135171,14 +135162,6 @@
   "created_at": 1795880134.9891696,
   "score_before": 30819,
   "score_after": 30819
- },
- {
-  "function": "func_80293208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. The m2c draft fails to compile in sn-n64-281 (invalid type argument of unary * at the M2C_FIELD casts around `*(s32 *)*(s32 *)(...)` and `*(s32 *)*(var_s4_6*4 + D_80036A88)`). The current candidate is a 2-instruction stub (score 138560). Saved best is 66581; restore with get_candidate(base=\"saved_best\"). 1387 instructions across a 0x3E7-keyed switch with 0x1, 0x2 cases. Next step: fix the casts so the draft compiles, then rebuild the 0x150-byte frame before the body.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880208.4287076,
-  "score_before": 57123,
-  "score_after": 57123
  },
  {
   "function": "func_8010C5E8",
@@ -135462,14 +135445,6 @@
   "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:93c853595ba03db971176460373b7eeb27136781be8aadde9f1a0314251c023c"
  },
  {
-  "function": "func_80293208",
-  "text": "This function is proving very difficult to match exactly. The current C produces a score of 39603, and while minor adjustments have been tried, there's no obvious path forward to a perfect match. The function is complex with a loop structure involving multiple function calls and conditional logic. I've made some changes related to operand ordering, but the main structural differences remain. The issue seems to be related to control flow or scheduling that I'm unable to identify by inspection alone.\noperand orderings, struct accesses, minor control flow adjustments\nscore 39603 (best historical score 30294)",
-  "by": "api-qwen3-coder-30b-1",
-  "created_at": 1796179954.6641533,
-  "score_before": 30294,
-  "score_after": 30294
- },
- {
   "function": "func_802CC460",
   "text": "Sound C (attempts 30064884058, score 1830, 121 vs 120 insns, frame 0xa8 correct): D_80075568 is a struct accessed directly (f32 x,y,z at 0xC/0x10/0x14, h at 0x28), not a pointer. `u32 n=3; count=arg0/n; for(i=0;i<n;i++)` gives target's `divu $zero,$a0,$s4` + `sltu $s1,$s4`. `f32 zero=0.0f` used for the sp30 stores and the compare gives $f22. Words3 {s32 v[3]} sp50=sp60, sp60.v filled from D_80072BD4/BD8/C18; call sp50.v[i]; D_8005E6E8 as f32 3rd arg of func_802978E4. No pad needed. Residual: SN's `bnez $s4; nop; break 7` guard after divu, which splits the entry block and reorders the prologue. Adding `rem=arg0%n` changes nothing; `arg0>>n` probe not informative (2255). The saved best (1610) reads an uninitialized divisor: not sound.\nsound rewrite with variable divisor n=3, with and without %\n1830; only guard plus resulting prologue scheduling differ",
   "by": "claude-sonnet-5-5-low-1",
@@ -135719,15 +135694,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:dfc9ed942e42753c9018c36d61188e975ed20aa74bc7f01ac25245b1055ad0c8"
  },
  {
-  "function": "func_80293208",
-  "text": "Candidate rechecked 39603, revision 39b8f0a812109f29c9fc. Local repairs (loop_counter_fresh, loop_counter_reassign, loop_counter_merge, loop_counter_swap, copy_register_reuse, switch_layout) did not improve: best tie 39603; worse alternatives 39633 and 41258. Target stack frame is 0x150; candidate frame is 0x158 (first mismatch), target saves ra at sp+0x134 vs candidate +0x13c. Next step: reduce unnecessary stack locals/aliases (not merely counter renaming) to make SN64 allocate 8 fewer bytes, inspect first differing frame references after that.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796235471.7673001,
-  "score_before": 40113,
-  "score_after": 39603,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
- },
- {
   "function": "func_8010C5E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: target has a bare sqrt.d, and many earlier notes show sn-n64-281 at current flags emits a call (unresolved sqrt) for sqrt/__builtin_sqrt. This is a compiler-flag/intrinsic question (also func_8023F210, func_8011B5E0) needing user review or flag tools; more source edits under current flags are unlikely to help. Next step: test -ffast-math on this function.",
   "by": "claude-sonnet-5-5-low-1",
@@ -135779,15 +135745,6 @@
   "score_before": 19259,
   "score_after": 10715,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
- },
- {
-  "function": "func_80293208",
-  "text": "Auto-released at 5/5. Saved 6762fc79f77639b3fa8b (39408): u16 at nested +0x3C yields the target ori 0xfff7 and sh. Aligning scratch via union left frame 0x158 vs target 0x150 and first temp correctly at 0xf8. Changing first case-1 position loop to local Vec93208 pointers scored 40094 and retained the unwanted base-plus-8 IV. Counter-local compare options were 39618/40778/39603 from 39603. Next step: replace the two scratch-backed scalar macros sp108 and sp10C with ordinary position-array and particle-array iterators and compare the resulting spill slots, preserving scratch vector offsets.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261194.4590938,
-  "score_before": 39603,
-  "score_after": 39408,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
  },
  {
   "function": "func_802B87E8",
@@ -136464,24 +136421,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:81588f16cfac012e2ca85ba9785b958690f2625da9f77d50a9beb44b55df020f"
  },
  {
-  "function": "func_80293208",
-  "text": "5.5KB function at 71% match; local edits can't close it. Saved best 39395 (rev 0d02391f). Case-1 Vec copy loop: Vec93208 *pv field += and ((f32*)p)[i] += both give identical output 39786 (worse); compiler still builds a base+8 induction pointer and swaps s1/s2/s4 roles vs target (target: s1=D_8007BA28, s2=D_80036980, s4=counter). Needs a structural rewrite (typed structs for 0x48-byte D_8007B660 entries and 0x14-byte D_8007B930 entries, real locals instead of the scratch-union sp macros).\ncase-1 position loop via Vec93208 *pv field += and via ((f32*)p)[i] +=\nboth 39395 -> 39786, identical output, base+8 giv persists",
-  "by": "claude-opus-high-2",
-  "created_at": 1796542419.9315233,
-  "score_before": 39395,
-  "score_after": 39395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
- },
- {
-  "function": "func_80293208",
-  "text": "The saved best of 39395 is unchanged. A patch that removed the `do{var_s6_2=3;}while(0)` wrapper scored 39420, which is worse. This 5.5KB function is at 71.5% and needs a structural rewrite, not local edits. Case 1 mismatch: target has s1=D_8007BA28, s2=D_80036980, s4=counter, while mine builds a base+8 induction pointer. Raw-address diffs at D_80036980, D_8007B2CC, D_8007B3CC and D_8007B370 suggest several symbols/arrays have wrong extents or base offsets. Next step: replace the raw `*(f32*)0x2158xx` constants with extern f32 symbols, add typed structs for the 0x48-byte D_8007B660 entries and the 0xC vec arrays, then compile case 1 alone and match it first.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796542726.2571602,
-  "score_before": 39395,
-  "score_after": 39395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
- },
- {
   "function": "func_802B87E8",
   "text": "Best 18347 (81.7%), rev 1763288136915760ddad. Gains: declared D_00212078 extern char[] (compile fix); in first do/while, `var_s0 = temp_v0 + (var_s3 * 0xC);` at loop top (and keep var_s0 += 0xC removed or redundant) cut the +0xC4 strength reduction (18777->18347). Still: frame 0x1e8 vs target 0x1f0 (8 bytes short; widening sp30/40/50 to [4], sp178 to s32[3] changed nothing); temp_v0 should live in $s5 (target: move $s5,$v0 after beqz) and loop counter $s3 / mult const in $s2; u32->f64 conversions emit own .rdata constants (0x217DE0, 0x217E00 doubles) so linker notes remain. Next step: remove the now-redundant `var_s0 += 0xC;` and also derive var_s1 from var_s3*4 so s0/s1 pointers don't both need counters; then hunt the missing 8-byte local (maybe an f64 temp spilled).",
   "by": "claude-sonnet-high-1",
@@ -136491,28 +136430,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
-  "function": "func_80293208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] I did not touch this function this session. It is a 5.5KB switch-style function at about 71% (best 39395). The two earlier agents' conclusion still holds: local edits can't close it. It needs a structural rewrite with typed structs for the 0x48-byte D_8007B660 particle entries and the 0xC-byte Vec arrays (D_8007BA28, D_80036980).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543905.5226438,
-  "score_before": 30294,
-  "score_after": 30294
- },
- {
   "function": "func_802B87E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I stopped because the session's context allowance is nearly used. Best remains 18347 (81.7%), rev 1763288136915760ddad. The earlier handoff still stands: the frame is 0x1e8 against the target's 0x1f0, and `temp_v0` should live in a callee-saved register across the loops. Next step: compare the stack slots of sp30/sp40/sp50/sp178/sp188 against the target's spill offsets with last_diff(focus=stack), and add one 8-byte local at the right slot (e.g. a dummy f32[2] between sp188 and sp198).",
   "by": "claude-sonnet-high-1",
   "created_at": 1796543920.2245288,
   "score_before": 18347,
   "score_after": 18347
- },
- {
-  "function": "func_80293208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. This is a 5.5KB switch-style function with a machine draft that does not compile (D_8007B310 undeclared; raw `*(f32 *)0x2158xx` constants). The saved best of 39395 comes from earlier agents, who concluded that local edits can't close it. It needs a full structural rewrite: a typed 0x48-byte particle struct for D_8007B660, Vec3f arrays for D_8007BA28 and D_80036980, and named f32 globals for the 0x2158xx constants. Next step: rewrite only case 1 (the init branch, about 1/4 of the function) as a standalone function and match it first.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544831.5216212,
-  "score_before": 30294,
-  "score_after": 30294
  },
  {
   "function": "func_802B87E8",
@@ -136606,22 +136529,6 @@
   "created_at": 1795977253.316402,
   "score_before": 3530,
   "score_after": 3130
- },
- {
-  "function": "func_80293208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. 5.5KB, ~1400 insns; m2c draft doesn't compile (D_8007B310 declared as char[] but used oddly; raw *(f32*)0x2158xx constants). Needs full structural rewrite with typed structs (0x48-byte particle at D_8007B660, Vec3 arrays). Not a good use of a short session.",
-  "by": "@claude-sonnet-high-1",
-  "created_at": 1796594827.7775664,
-  "score_before": 30294,
-  "score_after": 30294
- },
- {
-  "function": "func_80293208",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. 5.5KB (~1400 insns); m2c draft fails to compile; needs full structural rewrite with typed particle struct (0x48 bytes at D_8007B660) and Vec3 arrays. Too large for a session; skip unless nothing else is available.",
-  "by": "@claude-sonnet-high-1",
-  "created_at": 1796604073.528219,
-  "score_before": 30294,
-  "score_after": 30294
  },
  {
   "function": "func_8024ACE0",
@@ -137123,5 +137030,98 @@
   "created_at": 1796792307.984062,
   "score_before": 405,
   "score_after": 405
+ },
+ {
+  "function": "func_80293208",
+  "text": "Cannot get closer in this session, so releasing now. 5548-byte function (1387 insns). The current candidate is a 2-instruction stub (score 138560); saved best is 66581 from an earlier attempt, so restore it with get_candidate(base=\"saved_best\"). The m2c draft fails to compile in sn-n64-281 with \"invalid type argument of unary *\" at three lines, from the pointer-to-pointer chain through D_80030C58 and D_8002C1B0. The draft also has a switch on a u32 (cases 0x1, 0x2, 0x3E7) and gotos into loops (loop_45, loop_77, block_75, block_90). Next step: declare D_80030C58 as a table of pointers to fix the `*(s32*)*(s32*)` chain, split the case 0x1 body into its own helper, then rebuild the case 0x2 loop nest from get_assembly before any register work.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795547145.453578,
+  "score_before": 138560,
+  "score_after": 138560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_80293208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. The m2c draft fails to compile in sn-n64-281 (invalid type argument of unary * at the M2C_FIELD casts around `*(s32 *)*(s32 *)(...)` and `*(s32 *)*(var_s4_6*4 + D_80036A88)`). The current candidate is a 2-instruction stub (score 138560). Saved best is 66581; restore with get_candidate(base=\"saved_best\"). 1387 instructions across a 0x3E7-keyed switch with 0x1, 0x2 cases. Next step: fix the casts so the draft compiles, then rebuild the 0x150-byte frame before the body.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880208.4287076,
+  "score_before": 57123,
+  "score_after": 57123
+ },
+ {
+  "function": "func_80293208",
+  "text": "This function is proving very difficult to match exactly. The current C produces a score of 39603, and while minor adjustments have been tried, there's no obvious path forward to a perfect match. The function is complex with a loop structure involving multiple function calls and conditional logic. I've made some changes related to operand ordering, but the main structural differences remain. The issue seems to be related to control flow or scheduling that I'm unable to identify by inspection alone.\noperand orderings, struct accesses, minor control flow adjustments\nscore 39603 (best historical score 30294)",
+  "by": "api-qwen3-coder-30b-1",
+  "created_at": 1796179954.6641533,
+  "score_before": 30294,
+  "score_after": 30294
+ },
+ {
+  "function": "func_80293208",
+  "text": "Candidate rechecked 39603, revision 39b8f0a812109f29c9fc. Local repairs (loop_counter_fresh, loop_counter_reassign, loop_counter_merge, loop_counter_swap, copy_register_reuse, switch_layout) did not improve: best tie 39603; worse alternatives 39633 and 41258. Target stack frame is 0x150; candidate frame is 0x158 (first mismatch), target saves ra at sp+0x134 vs candidate +0x13c. Next step: reduce unnecessary stack locals/aliases (not merely counter renaming) to make SN64 allocate 8 fewer bytes, inspect first differing frame references after that.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796235471.7673001,
+  "score_before": 40113,
+  "score_after": 39603,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_80293208",
+  "text": "Auto-released at 5/5. Saved 6762fc79f77639b3fa8b (39408): u16 at nested +0x3C yields the target ori 0xfff7 and sh. Aligning scratch via union left frame 0x158 vs target 0x150 and first temp correctly at 0xf8. Changing first case-1 position loop to local Vec93208 pointers scored 40094 and retained the unwanted base-plus-8 IV. Counter-local compare options were 39618/40778/39603 from 39603. Next step: replace the two scratch-backed scalar macros sp108 and sp10C with ordinary position-array and particle-array iterators and compare the resulting spill slots, preserving scratch vector offsets.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261194.4590938,
+  "score_before": 39603,
+  "score_after": 39408,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_80293208",
+  "text": "5.5KB function at 71% match; local edits can't close it. Saved best 39395 (rev 0d02391f). Case-1 Vec copy loop: Vec93208 *pv field += and ((f32*)p)[i] += both give identical output 39786 (worse); compiler still builds a base+8 induction pointer and swaps s1/s2/s4 roles vs target (target: s1=D_8007BA28, s2=D_80036980, s4=counter). Needs a structural rewrite (typed structs for 0x48-byte D_8007B660 entries and 0x14-byte D_8007B930 entries, real locals instead of the scratch-union sp macros).\ncase-1 position loop via Vec93208 *pv field += and via ((f32*)p)[i] +=\nboth 39395 -> 39786, identical output, base+8 giv persists",
+  "by": "claude-opus-high-2",
+  "created_at": 1796542419.9315233,
+  "score_before": 39395,
+  "score_after": 39395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_80293208",
+  "text": "The saved best of 39395 is unchanged. A patch that removed the `do{var_s6_2=3;}while(0)` wrapper scored 39420, which is worse. This 5.5KB function is at 71.5% and needs a structural rewrite, not local edits. Case 1 mismatch: target has s1=D_8007BA28, s2=D_80036980, s4=counter, while mine builds a base+8 induction pointer. Raw-address diffs at D_80036980, D_8007B2CC, D_8007B3CC and D_8007B370 suggest several symbols/arrays have wrong extents or base offsets. Next step: replace the raw `*(f32*)0x2158xx` constants with extern f32 symbols, add typed structs for the 0x48-byte D_8007B660 entries and the 0xC vec arrays, then compile case 1 alone and match it first.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796542726.2571602,
+  "score_before": 39395,
+  "score_after": 39395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0515d6163af71f620fb11988c517e24999049ccef0174f80a49754ffb13f6584"
+ },
+ {
+  "function": "func_80293208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] I did not touch this function this session. It is a 5.5KB switch-style function at about 71% (best 39395). The two earlier agents' conclusion still holds: local edits can't close it. It needs a structural rewrite with typed structs for the 0x48-byte D_8007B660 particle entries and the 0xC-byte Vec arrays (D_8007BA28, D_80036980).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543905.5226438,
+  "score_before": 30294,
+  "score_after": 30294
+ },
+ {
+  "function": "func_80293208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. This is a 5.5KB switch-style function with a machine draft that does not compile (D_8007B310 undeclared; raw `*(f32 *)0x2158xx` constants). The saved best of 39395 comes from earlier agents, who concluded that local edits can't close it. It needs a full structural rewrite: a typed 0x48-byte particle struct for D_8007B660, Vec3f arrays for D_8007BA28 and D_80036980, and named f32 globals for the 0x2158xx constants. Next step: rewrite only case 1 (the init branch, about 1/4 of the function) as a standalone function and match it first.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544831.5216212,
+  "score_before": 30294,
+  "score_after": 30294
+ },
+ {
+  "function": "func_80293208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. 5.5KB, ~1400 insns; m2c draft doesn't compile (D_8007B310 declared as char[] but used oddly; raw *(f32*)0x2158xx constants). Needs full structural rewrite with typed structs (0x48-byte particle at D_8007B660, Vec3 arrays). Not a good use of a short session.",
+  "by": "@claude-sonnet-high-1",
+  "created_at": 1796594827.7775664,
+  "score_before": 30294,
+  "score_after": 30294
+ },
+ {
+  "function": "func_80293208",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. 5.5KB (~1400 insns); m2c draft fails to compile; needs full structural rewrite with typed particle struct (0x48 bytes at D_8007B660) and Vec3 arrays. Too large for a session; skip unless nothing else is available.",
+  "by": "@claude-sonnet-high-1",
+  "created_at": 1796604073.528219,
+  "score_before": 30294,
+  "score_after": 30294
  }
 ]

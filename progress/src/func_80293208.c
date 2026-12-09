@@ -164,7 +164,7 @@ void func_80293208(void *arg0) {
     f32 dy;
     f32 dz;
     s16 *temp_v0_4;
-    void *var_s0_6;
+
     char *var_s1_3;
     char *var_s0_7;
     Part93208 *var_s1_4;
@@ -270,8 +270,8 @@ void func_80293208(void *arg0) {
             var_s4_3 = 0;
             var_s1_2 = &D_8007B550;
             var_s0 = &D_8007B450;
-            temp_fs0f = *(f32 *)0x215814;
-            temp_fs1 = *(f32 *)0x215818;
+            temp_fs0f = -32.0f;
+            temp_fs1 = 0.5f;
             do {
                 temp_fs0 = (f32) var_s4_3;
                 *(f32 *)var_s0 = func_80113BE0(temp_fs0) * temp_fs0f;
@@ -281,8 +281,8 @@ void func_80293208(void *arg0) {
                 var_s1_2 += 4;
             } while (var_s4_3 < 0x40);
             var_s4_3 = 0;
-            temp_fs1_2 = *(f32 *)0x21581C;
-            temp_fs0f_2 = *(f32 *)0x215820;
+            temp_fs1_2 = -32.0f;
+            temp_fs0f_2 = 32.0f;
             do {
                 ((Rec660 *)D_8007B660)[var_s4_3].a = func_80113AD0() % 64;
                 ((Rec660 *)D_8007B660)[var_s4_3].b = func_80113AD0() % 64;
@@ -331,9 +331,9 @@ void func_80293208(void *arg0) {
         if (var_s7 > 10) {
             var_s7 = 10;
         }
-        temp_fv1_3 = ((S2B0 *)&D_8007B2B0)->b4 + *(f32 *)0x215824;
-        temp_fv0f_2 = ((S2B0 *)&D_8007B2B0)->b0 + *(f32 *)0x215824;
-        temp_fv1f = *(f32 *)0x215828;
+        temp_fv1_3 = ((S2B0 *)&D_8007B2B0)->b4 + 16.0f;
+        temp_fv0f_2 = ((S2B0 *)&D_8007B2B0)->b0 + 16.0f;
+        temp_fv1f = 360.0f;
         ((S2B0 *)&D_8007B2B0)->b4 = temp_fv1_3;
         ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2;
         if (temp_fv1f < temp_fv1_3) {
@@ -356,10 +356,9 @@ void func_80293208(void *arg0) {
                 }
                 pts[0] = ((Vec93208 *)D_8007BA28)[var_s6];
                 end = *(Vec93208 *)&D_8007B2C0;
-                temp_fv1_4 = *(f32 *)0x21582C;
-                dx = (end.x - pts[0].x) * temp_fv1_4;
-                dy = (end.y - pts[0].y) * temp_fv1_4;
-                dz = (end.z - pts[0].z) * temp_fv1_4;
+                dx = (end.x - pts[0].x) * 0.125f;
+                dy = (end.y - pts[0].y) * 0.125f;
+                dz = (end.z - pts[0].z) * 0.125f;
                 var_s0_5 = ((Rec660 *)temp_s1)->a;
                 for (var_s4_3 = 1; var_s4_3 < 8; var_s4_3++) {
                     var_s0_5 &= 0x3F;
@@ -371,7 +370,7 @@ void func_80293208(void *arg0) {
                     pts[var_s4_3].z = pts[0].z + dz * temp_fv1_5 - temp_fv1f_2;
                     var_s0_5--;
                 }
-                temp_fs0_2 = *(f32 *)0x215830;
+                temp_fs0_2 = 64.0f;
                 ((Rec660 *)temp_s1)->a = (((Rec660 *)temp_s1)->a - ((Rec660 *)temp_s1)->d) & 0x3F;
                 func_80293068(pts, 8, &D_8007B388, 4, (Vec93208 *)&D_8007B3C0, 0xC);
                 var_s4_3 = 0;
@@ -486,8 +485,8 @@ void func_80293208(void *arg0) {
                     tri[2].y += temp_s1->v2.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[2].z += temp_s1->v2.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
                     if (D_8002C1B0 != NULL) {
-                        temp_fs0_3 = *(f32 *)0x215834;
-                        temp_fs0f_3 = *(f32 *)0x215838;
+                        temp_fs0_3 = 8.0f;
+                        temp_fs0f_3 = 1.0f;
                         func_8021E990(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], D_8002C1B0);
                         if (D_8002C1B0 != NULL) {
                             func_8021E990(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], D_8002C1B0);
@@ -500,7 +499,7 @@ void func_80293208(void *arg0) {
                         temp_a3 = temp_s1->cnt << 5;
                         if (D_8002C1B0 != NULL) {
                             temp_fv0_5 = temp_a3;
-                            func_8021E990(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, *(f32 *)0x21583C, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)D_8002C1B0 + temp_s1->cnt * 0x10);
+                            func_8021E990(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)D_8002C1B0 + temp_s1->cnt * 0x10);
                         }
                         temp_s1->cnt++;
                         if (temp_s1->cnt == 8) {
@@ -516,11 +515,11 @@ void func_80293208(void *arg0) {
                 if (D_8002C1B0 == NULL) {
                     return;
                 }
-                var_s0_6 = func_8021E37C(0xC);
-                if (var_s0_6 != NULL) {
-                    temp_fs0_4 = *(f32 *)0x215840;
+                temp_v0_4 = func_8021E37C(0xC);
+                if (temp_v0_4 != NULL) {
+                    temp_fs0_4 = 32.0f;
                     func_8023E724(D_80075518, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
-                    for (var_s6 = 3; var_s6 > 0; var_s6--, var_s0_6 = (char *)var_s0_6 + 0x40) {
+                    for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
                     vC8.z = func_80113AD0() % 360;
                     func_80239AEC(&vC8, D_8007B310);
                     tri[0].x = func_80113AD0() % 32 - 16;
@@ -530,52 +529,52 @@ void func_80293208(void *arg0) {
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
-                    ((Vtx16 *)var_s0_6)[0].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
-                    ((Vtx16 *)var_s0_6)[0].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
-                    ((Vtx16 *)var_s0_6)[0].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
+                    ((Vtx16 *)temp_v0_4)[0].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
+                    ((Vtx16 *)temp_v0_4)[0].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
+                    ((Vtx16 *)temp_v0_4)[0].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
                     tri[0].y += temp_fs0_4;
-                    tri[0].z -= *(f32 *)0x215844;
+                    tri[0].z -= 16.0f;
                     func_80239F50(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
-                    ((Vtx16 *)var_s0_6)[1].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
-                    ((Vtx16 *)var_s0_6)[1].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
-                    ((Vtx16 *)var_s0_6)[1].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
+                    ((Vtx16 *)temp_v0_4)[1].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
+                    ((Vtx16 *)temp_v0_4)[1].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
+                    ((Vtx16 *)temp_v0_4)[1].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
                     tri[0].z += temp_fs0_4;
                     func_80239F50(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
-                    ((Vtx16 *)var_s0_6)[2].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
-                    ((Vtx16 *)var_s0_6)[2].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
-                    ((Vtx16 *)var_s0_6)[2].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
+                    ((Vtx16 *)temp_v0_4)[2].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
+                    ((Vtx16 *)temp_v0_4)[2].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
+                    ((Vtx16 *)temp_v0_4)[2].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
                     tri[0].y -= temp_fs0_4;
                     func_80239F50(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
-                    ((Vtx16 *)var_s0_6)[3].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
-                    ((Vtx16 *)var_s0_6)[3].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
-                    ((Vtx16 *)var_s0_6)[3].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
-                    ((Vtx16 *)var_s0_6)[0].f = 0;
-                    ((Vtx16 *)var_s0_6)[0].s = (s16) (((Tex93208 *)D_8002C1B0)->w << 6);
-                    ((Vtx16 *)var_s0_6)[0].t = 0;
-                    ((Vtx16 *)var_s0_6)[0].c = -0x80;
-                    ((Vtx16 *)var_s0_6)[1].f = 0;
-                    ((Vtx16 *)var_s0_6)[1].t = 0;
-                    ((Vtx16 *)var_s0_6)[1].s = 0;
-                    ((Vtx16 *)var_s0_6)[1].c = -0x80;
-                    ((Vtx16 *)var_s0_6)[2].f = 0;
-                    ((Vtx16 *)var_s0_6)[2].s = 0;
-                    ((Vtx16 *)var_s0_6)[2].t = (s16) (((Tex93208 *)D_8002C1B0)->h << 6);
-                    ((Vtx16 *)var_s0_6)[2].c = -0x80;
-                    ((Vtx16 *)var_s0_6)[3].f = 0;
-                    ((Vtx16 *)var_s0_6)[3].s = (s16) (((Tex93208 *)D_8002C1B0)->w << 6);
-                    ((Vtx16 *)var_s0_6)[3].t = (s16) (((Tex93208 *)D_8002C1B0)->h << 6);
-                    ((Vtx16 *)var_s0_6)[3].c = -0x80;
+                    ((Vtx16 *)temp_v0_4)[3].x = vD8.x - ((Vec93208 *)D_8005EA2C)->x;
+                    ((Vtx16 *)temp_v0_4)[3].y = vD8.y - ((Vec93208 *)D_8005EA2C)->y;
+                    ((Vtx16 *)temp_v0_4)[3].z = vD8.z - ((Vec93208 *)D_8005EA2C)->z;
+                    ((Vtx16 *)temp_v0_4)[0].f = 0;
+                    ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)D_8002C1B0)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[0].t = 0;
+                    ((Vtx16 *)temp_v0_4)[0].c = -0x80;
+                    ((Vtx16 *)temp_v0_4)[1].f = 0;
+                    ((Vtx16 *)temp_v0_4)[1].t = 0;
+                    ((Vtx16 *)temp_v0_4)[1].s = 0;
+                    ((Vtx16 *)temp_v0_4)[1].c = -0x80;
+                    ((Vtx16 *)temp_v0_4)[2].f = 0;
+                    ((Vtx16 *)temp_v0_4)[2].s = 0;
+                    ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)D_8002C1B0)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[2].c = -0x80;
+                    ((Vtx16 *)temp_v0_4)[3].f = 0;
+                    ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)D_8002C1B0)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)D_8002C1B0)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[3].c = -0x80;
                     if (D_8002C1B0 != NULL) {
-                        func_8021E81C(var_s0_6, 0, 0, 4, 0, (char *)D_8002C1B0 + 0x10);
+                        func_8021E81C(temp_v0_4, 0, 0, 4, 0, (char *)D_8002C1B0 + 0x10);
                     }
                     }
                 }
@@ -583,7 +582,6 @@ void func_80293208(void *arg0) {
         }
         D_8002C1B0 = func_80296738(0x1C);
         if (D_8002C1B0 != NULL) {
-            temp_fs0_5 = *(f32 *)0x215848;
             var_s4_3 = 12;
             var_s1_4 = (Part93208 *)&D_8007B930;
             tbl93 = (s32 **)D_80036A88;
@@ -605,7 +603,7 @@ void func_80293208(void *arg0) {
                 var_s1_4->pos.y += var_s1_4->speed;
                 var_s1_4->life--;
                 if (D_8002C1B0 != NULL) {
-                    func_8021E990(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, temp_fs0_5, temp_fs0_5, *(f32 *)0x21584C, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], D_8002C1B0);
+                    func_8021E990(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], D_8002C1B0);
                 }
             }
         }
