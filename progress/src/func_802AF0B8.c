@@ -1,0 +1,204 @@
+typedef struct {
+    f32 x, y, z;
+} Vec3;
+
+typedef struct {
+    Vec3 pos;
+    Vec3 prev;
+    char pad18[0xC];
+    Vec3 rot;
+} Part;
+
+typedef struct {
+    char pad0[0x30];
+    Part *parts[10];
+} PartList;
+
+typedef struct Obj Obj;
+
+typedef struct {
+    char pad0[0x18];
+    void (*fn)(Obj *);
+} ObjVt;
+
+struct Obj {
+    char pad0[0x8];
+    ObjVt *vt;
+    PartList *list;
+    char pad10[0xC];
+    s32 handle;
+    f32 m20;
+    char pad24[0x8];
+    f32 m2C;
+    f32 timer;
+    char pad34[0x1D];
+    s8 state;
+    char pad52[0x2];
+    Vec3 pos;
+    char pad60[0x28];
+    f32 m88;
+};
+
+s32 func_80109918(Vec3 *, s32, s32);
+void func_80109A1C(s32);
+f32 func_801132A0(f32);
+f32 func_80113BE0(f32);
+f32 func_8011BA50(f32, f32);
+void func_8022B114(s32, f32, f32, f32);
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
+void func_80239AEC(Vec3 *, f32 *);
+void func_80297254(Part *);
+void func_80299D50(s32, Vec3 *, s32 *, f32, f32, s32);
+void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
+void func_802A6448(Obj *);
+void func_802A64B0(Obj *, s32);
+void func_802A6508(Obj *, s32);
+void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
+void func_802AFD70(Part *, Obj *);
+extern s32 D_80036B1C;
+extern s16 D_00216BC6;
+extern f32 D_8007DB78[];
+
+void func_802AF0B8(Obj *arg0) {
+    f32 sp20[3];
+    Vec3 sp30;
+    Vec3 sp40;
+    Vec3 sp50;
+    f32 sp60[11];
+    PartList *list;
+    ObjVt *vt;
+    Part *p;
+    u32 i;
+    f32 x, y, z;
+
+    list = arg0->list;
+    vt = arg0->vt;
+    if (list == NULL) {
+        func_802A6448(arg0);
+        return;
+    }
+    arg0->timer -= D_8007DB78[5];
+    if (arg0->timer <= 0.0f) {
+        arg0->timer = 0.0f;
+    }
+    switch (arg0->state) {
+    case 0:
+        if (arg0->handle == 0) {
+            arg0->handle = func_80109918(&arg0->pos, 0x7F, D_00216BC6);
+        }
+        for (i = 0; i < 10; i++) {
+            if (list->parts[i] != NULL) {
+                p = list->parts[i];
+                p->prev = p->pos;
+                sp50 = p->pos;
+                p->rot.x += D_8007DB78[5] * 0.008f;
+                p->rot.y += D_8007DB78[5] * 0.008f;
+                p->rot.z += D_8007DB78[5] * 0.008f;
+                if (arg0->timer >= 260.0f) {
+                    f32 f = func_8011BA50(1.1f, D_8007DB78[5]);
+                    sp50.x *= f;
+                    sp50.y *= f;
+                    sp50.z *= f;
+                }
+                func_80239AEC(&p->rot, sp60);
+                x = sp50.x;
+                y = sp50.y;
+                z = sp50.z;
+                p->pos.x = x * sp60[0] + y * sp60[1] + z * sp60[2];
+                p->pos.y = x * sp60[3] + y * sp60[4] + z * sp60[5];
+                p->pos.z = x * sp60[6] + y * sp60[7] + z * sp60[8];
+                func_802AFD70(p, arg0);
+            }
+        }
+        if (arg0->timer <= 1.0f) {
+            arg0->state++;
+            arg0->timer = arg0->m2C = 80.0f;
+        }
+        break;
+    case 1:
+        if (arg0->handle != 0) {
+            func_80109A1C(arg0->handle);
+            arg0->handle = 0;
+            func_802A6508(arg0, 2);
+        }
+        for (i = 0; i < 10; i++) {
+            if (list->parts[i] != NULL) {
+                f32 f;
+                p = list->parts[i];
+                p->prev = p->pos;
+                f = func_8011BA50(0.925f, D_8007DB78[5]);
+                p->pos.x *= f;
+                p->pos.y *= f;
+                p->pos.z *= f;
+                func_802AFD70(p, arg0);
+            }
+        }
+        if (arg0->timer <= 1.0f) {
+            arg0->state++;
+            arg0->timer = arg0->m2C = 80.0f;
+            func_802A6508(arg0, 3);
+        }
+        break;
+    case 2:
+        if (arg0->timer <= 80.0f) {
+            func_802A64B0(arg0, 2);
+            arg0->m20 = 0.0f;
+            arg0->state++;
+            for (i = 0; i < 6; i++) {
+                sp30 = arg0->pos;
+                sp30.x += func_80113BE0(i * 1.0471977f) * 60.0f;
+                sp30.z -= func_801132A0(i * 1.0471977f) * 60.0f;
+                sp20[1] = 20.0f;
+                sp20[0] = (sp30.x - arg0->pos.x) * 0.52f;
+                sp20[2] = (sp30.z - arg0->pos.z) * 0.52f;
+                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+                sp20[1] = 30.0f;
+                sp20[0] = (sp30.x - arg0->pos.x) * 0.15f;
+                sp20[2] = (sp30.z - arg0->pos.z) * 0.15f;
+                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+            }
+            func_8022B114(1, 90.0f, 15.0f, 20.0f);
+            func_80299D50(0x29, &arg0->pos, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+            for (i = 0; i < 6; i++) {
+                sp30 = arg0->pos;
+                sp30.x += func_8022EBE8(75.0f);
+                sp30.y += func_8022EBE8(75.0f);
+                sp30.z += func_8022EBE8(75.0f);
+                func_80299D50(0x29, &sp30, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+            }
+            func_802A7E94(&arg0->pos, &D_80036B1C, 500.0f, 500, 40, 10, 0);
+        }
+        break;
+    case 3:
+        if (arg0->timer > 10.0f) {
+            if (func_8022EC3C(10.0f) > 7.0f) {
+                sp30 = arg0->pos;
+                sp30.x += func_8022EBE8(240.0f);
+                sp30.y += func_8022EBE8(240.0f);
+                sp30.z += func_8022EC3C(140.0f);
+                func_80299D50(0x29, &sp30, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+                for (i = 0; i < 6; i++) {
+                    sp40 = sp30;
+                    sp40.x += func_8022EBE8(75.0f);
+                    sp40.y += func_8022EBE8(75.0f);
+                    sp40.z += func_8022EBE8(75.0f);
+                    func_80299D50(0x29, &sp40, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+                }
+            }
+        }
+        arg0->m20 += D_8007DB78[5] * 0.15f;
+        arg0->m88 += D_8007DB78[5] * 20.0f;
+        break;
+    }
+    if (arg0->timer <= 0.0f) {
+        for (i = 0; i < 10; i++) {
+            if (list->parts[i] != NULL) {
+                func_80297254(list->parts[i]);
+            }
+        }
+        if (vt->fn != NULL) {
+            vt->fn(arg0);
+        }
+    }
+}

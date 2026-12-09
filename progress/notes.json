@@ -13432,14 +13432,6 @@
   "score_after": null
  },
  {
-  "function": "func_802AF0B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft does not build: undeclared temp_a0_4, a placeholder '(second half of f64)' expression, and the f64 constant in case 2 is misread. The switch on arg0+0x51 is marked irregular and is probably a jump table whose bytes are not in the project data, which may block matching as it did for func_80288F6C. Next step: check whether that switch is a jump table; if it is, add the table to memory_regions first. Then fix the compile errors and rewrite case by case from get_assembly.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795546762.008368,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80248210",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. 2560 bytes / 640 insns, with a `jr` switch at func_80248210.s line 540 whose jump table is absent from the imported data, so m2c produces no draft. Blocker: the jump table must be added (memory_regions or input .s) before the switch can be written. Prologue: frame -0x90, saves $fp/$s1/$ra; loads D_8007BD48 into $s1. Next step: locate the jump table in the ROM, add it to the input, then redraft.",
   "by": "claude-haiku-low-1",
@@ -67537,14 +67529,6 @@
   "score_after": 16525
  },
  {
-  "function": "func_802AF0B8",
-  "text": "Cannot get closer in this session: the only compile of the m2c draft (rev 31ce6f4b44f9e3e8c1dc) crashed the SN64 compiler with SIGSEGV, so no diff was measured. Next agent: define M2C_FIELD and the M2C typedefs in the source, then split the function by temp_v1 arm (0, 1, 2, 3) to find which construct triggers the crash before tuning anything else. Dispatch is on byte arg0+0x51; the loops run 6 or 10 times; the float constants live at 0x2167xx-0x2168xx.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879647.0735004,
-  "score_before": 40377,
-  "score_after": 40377
- },
- {
   "function": "func_802BFE08",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best candidate revision 40096d4fce41e759cd56 (score 22043, from 6 local-repair trials). Remaining diff is about 238 rows. Stack frame is 0x30 where the target uses 0x38, so fix the frame size first (see the 0x10 pad trick in shared knowledge). The first instruction's lui ordering differs. The m2c draft has a func_802BF8EC pointer-type warning and a void* dereference at the start of the function; fix those before further register work. Next step: fix the frame size on revision 40096d4fce41e759cd56, then re-run try_local_repairs.",
   "by": "claude-haiku-low-2",
@@ -96204,15 +96188,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c127155efd6a00cf4fa0bde16422ac7d1a0a314be6f9a4267732feb7a129984e"
  },
  {
-  "function": "func_802AF0B8",
-  "text": "Compiled current candidate revision 88a4d323ca2d9aad05f4 unchanged. It reproduces score 32504 (554/561 instructions, 42.0%); fresh baseline equals saved best. Main issue is a shifted frame layout: target frame 0xF0 vs candidate 0xE0, saved-register slots are mostly 8-16 bytes low, and 471 of 726 diff rows are reorderings. The draft already builds and contains the broad control flow. Next step should inspect stack local layout around sp+0x30 (candidate emits many swc1/lwc1 there while target loads lw t0 from that slot) and correct the actual producer/type before further register tuning.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796234310.2420866,
-  "score_before": 32504,
-  "score_after": 32504,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
- },
- {
   "function": "func_80118230",
   "text": "claude-haiku-low-37: Tried the handoff's fix (NULL path sets t = D_800285E0 and falls into the unlink block, no goto). Scored 970, worse than the saved best 770, so the 770 candidate remains the best. Remaining target difference: the NULL path reloads D_800285E0 and jumps to the unlink start (0x4c); the unlink block reuses $v1 = &D_800285DC for both the load and the store. Next step: start from saved best 770 and try a local `T **head = &D_800285DC;` used for both the compare and the `*head = t->tlnext` store.",
   "by": "claude-haiku-low-37",
@@ -108193,15 +108168,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_802AF0B8",
-  "text": "Saved b440bd49887ef5faf81d scores 5432 (560/561, 90.3%). Repairs: D_8007DB78 is a direct object (31189), use 12-byte vector assignments together with switch cases 0,1,2,3 (the same vector assignments with nested ifs worsened to 44817), and retain case 2's timer guard. Next step: before more scheduling, remove the artificial case-0 assignment to temp_s6 and write the transform's x result through temp_a0. ROM $s6 is loaded from arg0+0xC and remains the original cleanup-list base, while $s0 holds each list item and receives all three transform stores. Remaining frame 0xE8 vs 0xF0; target sp50 coordinates live across func_80239AEC and the transform loads each once.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796412896.7606487,
-  "score_before": 31789,
-  "score_after": 5432,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
- },
- {
   "function": "func_802BFE08",
   "text": "Lease auto-released at its compile cap. Saved 9a802f63690b704aa78c scored 4433 from rechecked 8678 by typing the late global records D_8007DB78, D_80075F58, D_8007BE98, D_8007BDE8 and D_8002DBD0 and using member accesses. Independent typed D_80075568 variant scored 7448 and the SceneIndex union plus volatile zero-arm read regressed to 8688. Remaining work includes missing $s5 save/restore (0x38 target versus 0x30 predecessor), state-base rematerializations and the separate signed/unsigned index loads. Next experiment (revision 9a802f63690b704aa78c): combine the saved typed late records with a typed D_80075568 global in place of hoist_D_80075568. The independent improvement exists, the combination is untested. The max-tries auto-release prevented attaching a structured next_experiment.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -114022,15 +113988,6 @@
   "created_at": 1796544862.2337716,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_802AF0B8",
-  "text": "Best 4925 (91.2%), rev 15d618f76fca7502668f. Gains: func_802A7E94 prototype (s32,s32,f32,s32,s32,s32,s32) with 500.0f (-60); sp60[9]->sp60[11] fixes frame 0xe8->0xf0 (-32); case 3: `temp_f0 = arg0->m30;` loaded before `temp_f12 = *(f32*)0x2167E8;` then `temp_f12 < temp_f0` (-415). Still differs: target keeps arg0 in $s3 (mine $s4); target 561 insns vs 560; case 3 constant addresses are one slot off after 0x2167F0 (target 0x2167F4.. vs mine 0x2167F8..), likely a missing/extra float load there. Next step: apply the same 'load field into temp first' ordering at function top (m30 - D_8007DB78[5], target uses $f0=m30,$f1=D[5]) and to the case 3 hoisted constants.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544927.0830061,
-  "score_before": 5372,
-  "score_after": 4925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
  },
  {
   "function": "func_8029B14C",
@@ -137192,5 +137149,48 @@
   "score_before": 5593,
   "score_after": 3215,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f1240ea4a1583a65d21bff61f47e02912d712d892151bf981d136d78266f2fb8"
+ },
+ {
+  "function": "func_802AF0B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft does not build: undeclared temp_a0_4, a placeholder '(second half of f64)' expression, and the f64 constant in case 2 is misread. The switch on arg0+0x51 is marked irregular and is probably a jump table whose bytes are not in the project data, which may block matching as it did for func_80288F6C. Next step: check whether that switch is a jump table; if it is, add the table to memory_regions first. Then fix the compile errors and rewrite case by case from get_assembly.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795546762.008368,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802AF0B8",
+  "text": "Cannot get closer in this session: the only compile of the m2c draft (rev 31ce6f4b44f9e3e8c1dc) crashed the SN64 compiler with SIGSEGV, so no diff was measured. Next agent: define M2C_FIELD and the M2C typedefs in the source, then split the function by temp_v1 arm (0, 1, 2, 3) to find which construct triggers the crash before tuning anything else. Dispatch is on byte arg0+0x51; the loops run 6 or 10 times; the float constants live at 0x2167xx-0x2168xx.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879647.0735004,
+  "score_before": 40377,
+  "score_after": 40377
+ },
+ {
+  "function": "func_802AF0B8",
+  "text": "Compiled current candidate revision 88a4d323ca2d9aad05f4 unchanged. It reproduces score 32504 (554/561 instructions, 42.0%); fresh baseline equals saved best. Main issue is a shifted frame layout: target frame 0xF0 vs candidate 0xE0, saved-register slots are mostly 8-16 bytes low, and 471 of 726 diff rows are reorderings. The draft already builds and contains the broad control flow. Next step should inspect stack local layout around sp+0x30 (candidate emits many swc1/lwc1 there while target loads lw t0 from that slot) and correct the actual producer/type before further register tuning.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796234310.2420866,
+  "score_before": 32504,
+  "score_after": 32504,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
+ },
+ {
+  "function": "func_802AF0B8",
+  "text": "Saved b440bd49887ef5faf81d scores 5432 (560/561, 90.3%). Repairs: D_8007DB78 is a direct object (31189), use 12-byte vector assignments together with switch cases 0,1,2,3 (the same vector assignments with nested ifs worsened to 44817), and retain case 2's timer guard. Next step: before more scheduling, remove the artificial case-0 assignment to temp_s6 and write the transform's x result through temp_a0. ROM $s6 is loaded from arg0+0xC and remains the original cleanup-list base, while $s0 holds each list item and receives all three transform stores. Remaining frame 0xE8 vs 0xF0; target sp50 coordinates live across func_80239AEC and the transform loads each once.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796412896.7606487,
+  "score_before": 31789,
+  "score_after": 5432,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
+ },
+ {
+  "function": "func_802AF0B8",
+  "text": "Best 4925 (91.2%), rev 15d618f76fca7502668f. Gains: func_802A7E94 prototype (s32,s32,f32,s32,s32,s32,s32) with 500.0f (-60); sp60[9]->sp60[11] fixes frame 0xe8->0xf0 (-32); case 3: `temp_f0 = arg0->m30;` loaded before `temp_f12 = *(f32*)0x2167E8;` then `temp_f12 < temp_f0` (-415). Still differs: target keeps arg0 in $s3 (mine $s4); target 561 insns vs 560; case 3 constant addresses are one slot off after 0x2167F0 (target 0x2167F4.. vs mine 0x2167F8..), likely a missing/extra float load there. Next step: apply the same 'load field into temp first' ordering at function top (m30 - D_8007DB78[5], target uses $f0=m30,$f1=D[5]) and to the case 3 hoisted constants.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544927.0830061,
+  "score_before": 5372,
+  "score_after": 4925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:65044adb2a4db0c71ae2f95138c010b21d89bcffbde8f553e5f60b0f4548d6aa"
  }
 ]
