@@ -13996,15 +13996,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_80290BE0",
-  "text": "Stub compile scored 70005 (2 of 702 insns). Machine draft fails: the `jr` at func_80290BE0.s line 145 needs a jump table that is not in the imported data. Writing the 702-instruction body by hand without the table is not feasible in this session. Next step: add the jump table bytes to memory_regions.json (overlay), then redraft with get_function(section=\"brief\") and build the switch from the table.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795546974.0423002,
-  "score_before": 70005,
-  "score_after": 70005,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
- },
- {
   "function": "func_8029931C",
   "text": "Initial compile attempt accidentally submitted an empty source and replaced the working candidate; recovery bases were unavailable. No useful measured mismatch. Candidate revision e3b0c44298fc1c149afb has no function definition. Next step: recover a compiling source from function history or redraft the function, then measure.",
   "by": "codex-gpt-6-luna-low-1",
@@ -69320,14 +69311,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a59b9eb4fc4bf54114564b6fc07cc7c8f91803dcc68b3ac3281fd0c65ded63a3"
  },
  {
-  "function": "func_80290BE0",
-  "text": "Blocked: the 702-insn body ends in a `jr` through jtbl_215718 (func_80290BE0.s line 145), and the table's bytes are not in the imported game data, so m2c cannot draft the switch cases. My one compile (minimal stub without declarations) failed on undefined globals D_8007AFBC, D_800458F0, D_8006A4FC; it was not a real baseline. Next step: add the jump table bytes to memory_regions.json (overlay region), regenerate the draft, then add the extern declarations from the candidate and compile the switch arms one at a time.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795879963.2835712,
-  "score_before": 67796,
-  "score_after": 67796
- },
- {
   "function": "func_8010D9EC",
   "text": "Cannot get closer in this session: 745-insn body with a `jr` through jtbl_102058 (func_8010D9EC.s line 208); the table bytes are not in the imported data, so the switch arms cannot be drafted. My compile was a stub (score 74365, worse than saved best 54879); do not continue from it. Next step: add the jump table location to memory_regions.json (overlay), regenerate the draft, then restore saved_best before editing. func_80290BE0 has the same missing-table problem, so one import may unblock both.",
   "by": "claude-haiku-low-8",
@@ -99911,15 +99894,6 @@
   "score_after": 990
  },
  {
-  "function": "func_80290BE0",
-  "text": "Current recheck baseline score 61009, draft emits 119/702 target instructions due missing switch jump-table data (jr at +0x... resolves 25 cases into a huge body). Target frame 0x38 vs draft 0x20. Tested no-op compile; unchanged. Tried removing base pointer declaration but it failed because body still referenced __base_D_80052770, then restored; unchanged. try_local_repairs variants shared_assignment_inline, stray_global_call_argument, loop_fence_unwrap scored 61314, 61209, 61404 (all worse); retained baseline. Next step: obtain/import jtbl_215718 bytes then redraft switch cases; without jump table, repair library only touches irrelevant stub.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234954.1177483,
-  "score_before": 61009,
-  "score_after": 61009,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
- },
- {
   "function": "func_80277400",
   "text": "Draft with D_212078/D_8006A4FC/D_8007AFF8 declared compiles. Score 2280, worse than saved best 1245. Target reloads D_8007AFF8 into $a1 and forms the ent address in $a1 before the lbu at +0x40; candidate reuses $a0. The flag masking (0x44 & 0x40 then and-store) differs. Not iterated further. Next step: restart from saved best 1245 and fix the register reload of D_8007AFF8 before the +0x40 load.",
   "by": "claude-haiku-low-38",
@@ -119592,15 +119566,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:91d70562d6eff76bba1023744ce615fd2eaeadd178b3b13dbb17e417271806f8"
  },
  {
-  "function": "func_80290BE0",
-  "text": "Best 2865 (rev 0192210112a18987f295), full rebuild: struct Obj for D_8007AFF8, plain 25-case switch (cases 0..18 + 24 on the last arm, arms in ROM order, goto L27C from case 5 into the case-15 body), 701 vs 702 insns. Remaining diffs: (1) preamble: target stores D_8007B264/B268, loads D_8007AFF8, then stores B26C; try `p = D_8007AFF8;` between the B268 and B26C stores. (2) flag x = D_8002DBD0[3] != 0: target `sltu v0,zero,v0; move s0,v0`, mine sltu s0,s0,v0; try a temp. (3) case 2 `lhu s0,0x20(a1)`: I made it (u16) cast, untested (max tries hit). (4) case 14 fabs compare gives bc1tl vs target bc1t. (5) case 15 block: I added an extra `p->f20 = 0;` that the target lacks; remove it. jtbl ref D_00215718 vs .rdata is expected. Next step: remove the extra store and fix the preamble order.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544209.2588644,
-  "score_before": 3775,
-  "score_after": 2865,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
- },
- {
   "function": "func_80227064",
   "text": "sscanf-style worker. Saved best 9564 (non-volatile `start` gives 9750, 715 vs 690 insns, worse). Target keeps $s7=zero/charsRead and $fp=&buffer (sp+0xd8); mine puts buffer at sp+0xdc. Different local declaration order / stack layout (buffer, end, volatile out) is the first diff. Next step: reorder locals so `end`/`out` sit below buffer, and try removing `register` from isShort.",
   "by": "claude-sonnet-high-1",
@@ -136733,5 +136698,40 @@
   "created_at": 1796593829.4000044,
   "score_before": 12291,
   "score_after": 12291
+ },
+ {
+  "function": "func_80290BE0",
+  "text": "Stub compile scored 70005 (2 of 702 insns). Machine draft fails: the `jr` at func_80290BE0.s line 145 needs a jump table that is not in the imported data. Writing the 702-instruction body by hand without the table is not feasible in this session. Next step: add the jump table bytes to memory_regions.json (overlay), then redraft with get_function(section=\"brief\") and build the switch from the table.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795546974.0423002,
+  "score_before": 70005,
+  "score_after": 70005,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
+ },
+ {
+  "function": "func_80290BE0",
+  "text": "Blocked: the 702-insn body ends in a `jr` through jtbl_215718 (func_80290BE0.s line 145), and the table's bytes are not in the imported game data, so m2c cannot draft the switch cases. My one compile (minimal stub without declarations) failed on undefined globals D_8007AFBC, D_800458F0, D_8006A4FC; it was not a real baseline. Next step: add the jump table bytes to memory_regions.json (overlay region), regenerate the draft, then add the extern declarations from the candidate and compile the switch arms one at a time.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795879963.2835712,
+  "score_before": 67796,
+  "score_after": 67796
+ },
+ {
+  "function": "func_80290BE0",
+  "text": "Current recheck baseline score 61009, draft emits 119/702 target instructions due missing switch jump-table data (jr at +0x... resolves 25 cases into a huge body). Target frame 0x38 vs draft 0x20. Tested no-op compile; unchanged. Tried removing base pointer declaration but it failed because body still referenced __base_D_80052770, then restored; unchanged. try_local_repairs variants shared_assignment_inline, stray_global_call_argument, loop_fence_unwrap scored 61314, 61209, 61404 (all worse); retained baseline. Next step: obtain/import jtbl_215718 bytes then redraft switch cases; without jump table, repair library only touches irrelevant stub.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234954.1177483,
+  "score_before": 61009,
+  "score_after": 61009,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
+ },
+ {
+  "function": "func_80290BE0",
+  "text": "Best 2865 (rev 0192210112a18987f295), full rebuild: struct Obj for D_8007AFF8, plain 25-case switch (cases 0..18 + 24 on the last arm, arms in ROM order, goto L27C from case 5 into the case-15 body), 701 vs 702 insns. Remaining diffs: (1) preamble: target stores D_8007B264/B268, loads D_8007AFF8, then stores B26C; try `p = D_8007AFF8;` between the B268 and B26C stores. (2) flag x = D_8002DBD0[3] != 0: target `sltu v0,zero,v0; move s0,v0`, mine sltu s0,s0,v0; try a temp. (3) case 2 `lhu s0,0x20(a1)`: I made it (u16) cast, untested (max tries hit). (4) case 14 fabs compare gives bc1tl vs target bc1t. (5) case 15 block: I added an extra `p->f20 = 0;` that the target lacks; remove it. jtbl ref D_00215718 vs .rdata is expected. Next step: remove the extra store and fix the preamble order.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544209.2588644,
+  "score_before": 3775,
+  "score_after": 2865,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4904fb1ab66a7591ad06a41c8a31ecb731c483485f761fcf1014127bf1c566a8"
  }
 ]
