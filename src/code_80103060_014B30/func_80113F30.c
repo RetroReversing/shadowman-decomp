@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to ai_fifo_full in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80113F30(void) {

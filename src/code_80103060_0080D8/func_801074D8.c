@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80117538 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */

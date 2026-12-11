@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to alMainBusNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */

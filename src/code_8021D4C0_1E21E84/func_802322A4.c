@@ -1,44 +1,31 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+void func_802322A4(f32 *arg0)
+{
+    f32 temp_fv0;
+    f32 temp_fv0f;
+    f32 temp_fv0_2;
+    f32 temp_fv0_2f;
+    f32 temp_fv0_3;
+    f32 temp_fv0_3f;
 
-void func_802322A4(void *arg0) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f3_3;
-
-    temp_f3 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f0 = M2C_FIELD(arg0, f32 *, 4);
-    if (temp_f0 < temp_f3) {
-        M2C_FIELD(arg0, f32 *, 0) = temp_f0;
-        M2C_FIELD(arg0, f32 *, 4) = temp_f3;
+    temp_fv0f = arg0[0];
+    temp_fv0 = arg0[1];
+    if (temp_fv0 < temp_fv0f) {
+        arg0[0] = temp_fv0;
+        arg0[1] = temp_fv0f;
     }
-    temp_f3_2 = M2C_FIELD(arg0, f32 *, 8);
-    temp_f0_2 = M2C_FIELD(arg0, f32 *, 0xC);
-    if (temp_f0_2 < temp_f3_2) {
-        M2C_FIELD(arg0, f32 *, 8) = temp_f0_2;
-        M2C_FIELD(arg0, f32 *, 0xC) = temp_f3_2;
+    temp_fv0_2f = arg0[2];
+    temp_fv0_2 = arg0[3];
+    if (temp_fv0_2 < temp_fv0_2f) {
+        arg0[2] = temp_fv0_2;
+        arg0[3] = temp_fv0_2f;
     }
-    temp_f3_3 = M2C_FIELD(arg0, f32 *, 0x10);
-    temp_f0_3 = M2C_FIELD(arg0, f32 *, 0x14);
-    if (temp_f0_3 < temp_f3_3) {
-        M2C_FIELD(arg0, f32 *, 0x10) = temp_f0_3;
-        M2C_FIELD(arg0, f32 *, 0x14) = temp_f3_3;
+    temp_fv0_3f = arg0[4];
+    temp_fv0_3 = arg0[5];
+    if (temp_fv0_3 < temp_fv0_3f) {
+        arg0[4] = temp_fv0_3;
+        arg0[5] = temp_fv0_3f;
     }
 }
 

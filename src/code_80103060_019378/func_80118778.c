@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* identical to func_802A3D48 in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #42949673429 in project #10; rechecked locally. */

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_cb5e42b88aae284348d3.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_801144F0 (matched), with its names changed by decompdecomp */
+/* identical to func_801144F0 (matched), with its names changed by decompdecomp */
 extern s32 D_80027700[];
 extern u8 D_8004EE40[];
 extern u8 D_8007E680[];
@@ -41,3 +41,4 @@ u32 func_801146B4(s32 *a)
   func_801157D0();
   return r;
 }
+

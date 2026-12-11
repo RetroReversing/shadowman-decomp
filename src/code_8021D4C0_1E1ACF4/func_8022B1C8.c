@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 extern f32 func_80113BE0(f32);
 extern s32 func_80116EB0(void *, void *, s32);

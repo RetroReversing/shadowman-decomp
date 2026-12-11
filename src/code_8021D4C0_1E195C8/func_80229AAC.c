@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 typedef struct N { char pad[0x34]; struct N *next; } N;
 typedef struct H { int pad; N *head; N *tail; } H;

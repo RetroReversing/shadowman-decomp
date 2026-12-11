@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_cb5e42b88aae284348d3.h"
+#include "decompdecomp_sync_5c72f78a49c1f0b6d18e.h"
 #line 1 "func.c"
 /* adapted from similar verified C in alLoadNew in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to alLoadNew in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
