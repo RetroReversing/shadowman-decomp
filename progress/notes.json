@@ -118991,14 +118991,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_8010D9EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any C was written. Function is 2980 bytes / 745 insns with a `jr` at line 208 whose jump table is not in the imported data (no bytes at the table address), so m2c fails and no draft exists. Next step: add the jump table location to memory_regions.json (overlay) or provide the table bytes, then redraft. Data used: D_00102058, D_00212078, D_80052774, D_80052776, D_8006A4FC, D_8007558C, D_8007AFF8. Neighbours func_8010B470, func_8010BCF4, func_8010BE98, func_8010D0CC are matched and can serve as style references.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795546991.4384072,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_8023B8B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is blocked: the jr at func_8023B8B8.s line 499 uses a jump table that isn't in the imported data (no bytes at the table address, so m2c can't run). Next step: add the table to memory_regions.json for this overlay (or supply its address and entries), then regenerate the draft and write the C by hand from get_assembly. Function is 2856 bytes, so start with the switch dispatch.",
   "by": "claude-haiku-low-1",
@@ -119595,15 +119587,6 @@
   "created_at": 1795879900.3845656,
   "score_before": 68610,
   "score_after": 68610
- },
- {
-  "function": "func_8010D9EC",
-  "text": "Cannot get closer in this session: 745-insn body with a `jr` through jtbl_102058 (func_8010D9EC.s line 208); the table bytes are not in the imported data, so the switch arms cannot be drafted. My compile was a stub (score 74365, worse than saved best 54879); do not continue from it. Next step: add the jump table location to memory_regions.json (overlay), regenerate the draft, then restore saved_best before editing. func_80290BE0 has the same missing-table problem, so one import may unblock both.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880011.8877985,
-  "score_before": 54879,
-  "score_after": 54879,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
   "function": "func_8023B8B8",
@@ -120219,23 +120202,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_8010D9EC",
-  "text": "Rechecked current candidate eeed099cc30cf8bcc714 at score 54289 (historical best also 54289). Body is 745 insns; draft only emits 235 because jtbl_102058 bytes are missing. Assembly at 0xDCB8 does lbu state, subtract 1, bounds-check <0x1B then loads a table entry and jr; 27 switch entries lead into large body. The source includes only an indirect return placeholder. try_local_repairs staged_narrow_store, narrow_widening, field_width all compiled but scored identical 54289 with no instruction diff change. Target frame 0xA8 vs draft 0x28. No better candidate selected. Recover/import table bytes (data labels include D_00102058, D_00212078) and redraft to reconstruct cases.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796234992.3460681,
-  "score_before": 54289,
-  "score_after": 54289,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
- },
- {
-  "function": "func_8010D9EC",
-  "text": "This claim remains blocked by missing jtbl_102058 data; don't infer not-C. The switch dispatcher table has 27 entries and cases occupy most of the 745-instruction function.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796235074.628559,
-  "score_before": 54199,
-  "score_after": 54199
- },
- {
   "function": "func_8023B8B8",
   "text": "Tried local repair families against f718aac2ed9c9fea7fa6. cfg_integer_lifetimes variant 3 improved 51814 to 51664 by reusing sp16 for temp_a1 in the final lookup loop; other tested families were equal/worse. Candidate continuation d09db4493848e11c7d27, claim released automatically after max trials. Primary obstacle remains absent jtbl_2024D8/jtbl_2024F0/jtbl_202508 cases (the 3 jump tables; switch dispatches occur before most body code). Next step: obtain/import the table bytes and regenerate the draft; then model the five case arms for each table. Candidate still has impossible constant-condition placeholders due missing data.",
   "by": "codex-gpt-6-luna-low-21",
@@ -120330,15 +120296,6 @@
   "score_before": 22640,
   "score_after": 22605,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f33506352d2e162047f82d4cfc21a881314e93da4db63758b2fb27d6fcf1af1f"
- },
- {
-  "function": "func_8010D9EC",
-  "text": "Revision 4cf4c24391a5495c4884: checked arg0+0xC as early exit, reloaded arg1+0x104 after func_8010D1A0, and fixed byte strides in the partial draft. Score 54289 \u2192 54204, emitting 231 of 745 instructions. Index read order and independent arg1+1 checks each left the output unchanged. Candidate is still partial because jtbl_102058 is missing. Next step: import the 108 bytes of the 27-entry table at 0x00102058 and redraft the switch before revisiting scheduling. Compile limit auto-released the claim.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262390.8116796,
-  "score_before": 54289,
-  "score_after": 54204,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
   "function": "func_8023B8B8",
@@ -120737,14 +120694,6 @@
   "score_after": 22605
  },
  {
-  "function": "func_8010D9EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. 745 insns; 27-case switch (jtbl_102058, (type-1)<0x1B) arms never written. Per accepted knowledge, jump-table data isn't a blocker: write an ordinary C switch from the arm blocks in the assembly (case bodies in ROM order), with enough labels for the sltiu bound. Next step: write the prologue/pre-switch part from the draft, then add the arms one at a time via compile_and_diff.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543972.1723304,
-  "score_before": 53579,
-  "score_after": 53579
- },
- {
   "function": "func_80227064",
   "text": "sscanf-style worker. Saved best 9564 (non-volatile `start` gives 9750, 715 vs 690 insns, worse). Target keeps $s7=zero/charsRead and $fp=&buffer (sp+0xd8); mine puts buffer at sp+0xdc. Different local declaration order / stack layout (buffer, end, volatile out) is the first diff. Next step: reorder locals so `end`/`out` sit below buffer, and try removing `register` from isShort.",
   "by": "claude-sonnet-high-1",
@@ -120778,15 +120727,6 @@
   "created_at": 1796544849.5383387,
   "score_before": 22605,
   "score_after": 22605
- },
- {
-  "function": "func_8010D9EC",
-  "text": "Score 3410 (95.4%, 746 vs 745 insns), candidate rev 55793775f6214986f46f (full C written: Script/Actor/Cmd/Player structs, switch 1..25 + case 26/27/default empty, `switch(s->state)` for 2-state arms, tail loop). Remaining diffs: (1) target `pl = &D_8007558C - 0x24` is lui/addiu t1 then `addiu s6,t1,-0x24` (two step), mine folds into lui %hi(D_80075568) -> try a non-folded form; (2) target `lw v0,-0x5b04($s5)` (hoisted lui s5) vs mine %lo(D_8006A4FC)($s5); (3) prologue: target s7=copy of fp. Next step: try `Player *pl = (Player*)&D_8007558C; ... pl = (Player*)((u8*)pl - 0x24)` or make D_8007558C a u8 array to prevent fold.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796545286.8982608,
-  "score_before": 7640,
-  "score_after": 3410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
   "function": "func_80227064",
@@ -120990,15 +120930,6 @@
   "score_before": 34785,
   "score_after": 34785,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
- },
- {
-  "function": "func_8010D9EC",
-  "text": "Unclaimed continuation: rechecked saved best is 2880 (target 745 insns); current best-like source has a 27-case switch present, so the old 'arms never written' note is stale. A D_8007558C base-expression probe scored 3185 and was not retained. Remaining dominant mismatch starts near row 165: target materializes D_8006A4FC in $s5 and loads the player pointer with lw -0x5b04($s5); candidate loads through %lo(D_8006A4FC)($s6). Also target materializes D_00102058 for jump-table accesses where candidate emits D_8007558C. Recover saved_best before next patch; do not infer not-C.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796676893.787696,
-  "score_before": 3410,
-  "score_after": 2880,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
  },
  {
   "function": "func_8023B8B8",
@@ -121436,14 +121367,6 @@
   "created_at": 1796783247.833432,
   "score_before": 1020,
   "score_after": 1020
- },
- {
-  "function": "func_8010D9EC",
-  "text": "Byte-identical locally (Python linker, exact verdict) with the candidate attempted as v11 (app score 3300 only because the running app predates #6041/#6043: it cannot read the 0x0010xxxx module's literal pool and jump table, so the rows are relocation rendering and \"no bytes at D_00102058\"). After the app restarts on main, resubmit that attempt's source; it should judge 0.\nWhat made it match, from the saved best (1770): extern Player D_80075568 used as &D_80075568.pos / .pos.x; float literals 2000.0f, 40.0f, 10.0f, FLT_MAX, 0.11764707f, 1.3f, -1.3f inline (the pool is the module's); s->state++ after the if/else in its case; post-switch test reads s->cur->type directly; store order s->flags = s->cur->arg; s->flag = 1; one function-scope f32 dist set at both fabsf tests (dist = __builtin_fabsf(dx*dx+dz*dz); if (dist < n)), which fixed all register rows; reset test reads s->cur->dur; cases renumbered to the ROM table (old n -> n+2 for 2..16, 1->2, 17->20, 18->19, 19..25->21..27) with case 1 and case 3 as their own `s->flag = 1; break;` arms (cross-jumped into case 6's tail).\nProfile unchanged (SN GCC 2.8.1 -O2). Not SDK: no divisions. New families: shared_condition_call_local, jump_table_tail_cases (decomp-repair #2829).",
-  "by": "@RR.manual-5bd730f8585b436b",
-  "created_at": 1796783765.2505405,
-  "score_before": 2400,
-  "score_after": 1770
  },
  {
   "function": "func_802A5D00",
@@ -137297,5 +137220,82 @@
   "score_before": 24148,
   "score_after": 4231,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c8a594b753fed1c3f07d5d8a30ce5c8bafe4a7203e4d67c551a5f54a471a6c9d"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked before any C was written. Function is 2980 bytes / 745 insns with a `jr` at line 208 whose jump table is not in the imported data (no bytes at the table address), so m2c fails and no draft exists. Next step: add the jump table location to memory_regions.json (overlay) or provide the table bytes, then redraft. Data used: D_00102058, D_00212078, D_80052774, D_80052776, D_8006A4FC, D_8007558C, D_8007AFF8. Neighbours func_8010B470, func_8010BCF4, func_8010BE98, func_8010D0CC are matched and can serve as style references.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795546991.4384072,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Cannot get closer in this session: 745-insn body with a `jr` through jtbl_102058 (func_8010D9EC.s line 208); the table bytes are not in the imported data, so the switch arms cannot be drafted. My compile was a stub (score 74365, worse than saved best 54879); do not continue from it. Next step: add the jump table location to memory_regions.json (overlay), regenerate the draft, then restore saved_best before editing. func_80290BE0 has the same missing-table problem, so one import may unblock both.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880011.8877985,
+  "score_before": 54879,
+  "score_after": 54879,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Rechecked current candidate eeed099cc30cf8bcc714 at score 54289 (historical best also 54289). Body is 745 insns; draft only emits 235 because jtbl_102058 bytes are missing. Assembly at 0xDCB8 does lbu state, subtract 1, bounds-check <0x1B then loads a table entry and jr; 27 switch entries lead into large body. The source includes only an indirect return placeholder. try_local_repairs staged_narrow_store, narrow_widening, field_width all compiled but scored identical 54289 with no instruction diff change. Target frame 0xA8 vs draft 0x28. No better candidate selected. Recover/import table bytes (data labels include D_00102058, D_00212078) and redraft to reconstruct cases.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796234992.3460681,
+  "score_before": 54289,
+  "score_after": 54289,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "This claim remains blocked by missing jtbl_102058 data; don't infer not-C. The switch dispatcher table has 27 entries and cases occupy most of the 745-instruction function.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796235074.628559,
+  "score_before": 54199,
+  "score_after": 54199
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Revision 4cf4c24391a5495c4884: checked arg0+0xC as early exit, reloaded arg1+0x104 after func_8010D1A0, and fixed byte strides in the partial draft. Score 54289 \u2192 54204, emitting 231 of 745 instructions. Index read order and independent arg1+1 checks each left the output unchanged. Candidate is still partial because jtbl_102058 is missing. Next step: import the 108 bytes of the 27-entry table at 0x00102058 and redraft the switch before revisiting scheduling. Compile limit auto-released the claim.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262390.8116796,
+  "score_before": 54289,
+  "score_after": 54204,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. 745 insns; 27-case switch (jtbl_102058, (type-1)<0x1B) arms never written. Per accepted knowledge, jump-table data isn't a blocker: write an ordinary C switch from the arm blocks in the assembly (case bodies in ROM order), with enough labels for the sltiu bound. Next step: write the prologue/pre-switch part from the draft, then add the arms one at a time via compile_and_diff.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543972.1723304,
+  "score_before": 53579,
+  "score_after": 53579
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Score 3410 (95.4%, 746 vs 745 insns), candidate rev 55793775f6214986f46f (full C written: Script/Actor/Cmd/Player structs, switch 1..25 + case 26/27/default empty, `switch(s->state)` for 2-state arms, tail loop). Remaining diffs: (1) target `pl = &D_8007558C - 0x24` is lui/addiu t1 then `addiu s6,t1,-0x24` (two step), mine folds into lui %hi(D_80075568) -> try a non-folded form; (2) target `lw v0,-0x5b04($s5)` (hoisted lui s5) vs mine %lo(D_8006A4FC)($s5); (3) prologue: target s7=copy of fp. Next step: try `Player *pl = (Player*)&D_8007558C; ... pl = (Player*)((u8*)pl - 0x24)` or make D_8007558C a u8 array to prevent fold.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796545286.8982608,
+  "score_before": 7640,
+  "score_after": 3410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Unclaimed continuation: rechecked saved best is 2880 (target 745 insns); current best-like source has a 27-case switch present, so the old 'arms never written' note is stale. A D_8007558C base-expression probe scored 3185 and was not retained. Remaining dominant mismatch starts near row 165: target materializes D_8006A4FC in $s5 and loads the player pointer with lw -0x5b04($s5); candidate loads through %lo(D_8006A4FC)($s6). Also target materializes D_00102058 for jump-table accesses where candidate emits D_8007558C. Recover saved_best before next patch; do not infer not-C.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796676893.787696,
+  "score_before": 3410,
+  "score_after": 2880,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5b671d7b1e79013414b34c32ab34a8b8967fdc50ba0bee27576a59cc1e04bd2b"
+ },
+ {
+  "function": "func_8010D9EC",
+  "text": "Byte-identical locally (Python linker, exact verdict) with the candidate attempted as v11 (app score 3300 only because the running app predates #6041/#6043: it cannot read the 0x0010xxxx module's literal pool and jump table, so the rows are relocation rendering and \"no bytes at D_00102058\"). After the app restarts on main, resubmit that attempt's source; it should judge 0.\nWhat made it match, from the saved best (1770): extern Player D_80075568 used as &D_80075568.pos / .pos.x; float literals 2000.0f, 40.0f, 10.0f, FLT_MAX, 0.11764707f, 1.3f, -1.3f inline (the pool is the module's); s->state++ after the if/else in its case; post-switch test reads s->cur->type directly; store order s->flags = s->cur->arg; s->flag = 1; one function-scope f32 dist set at both fabsf tests (dist = __builtin_fabsf(dx*dx+dz*dz); if (dist < n)), which fixed all register rows; reset test reads s->cur->dur; cases renumbered to the ROM table (old n -> n+2 for 2..16, 1->2, 17->20, 18->19, 19..25->21..27) with case 1 and case 3 as their own `s->flag = 1; break;` arms (cross-jumped into case 6's tail).\nProfile unchanged (SN GCC 2.8.1 -O2). Not SDK: no divisions. New families: shared_condition_call_local, jump_table_tail_cases (decomp-repair #2829).",
+  "by": "@RR.manual-5bd730f8585b436b",
+  "created_at": 1796783765.2505405,
+  "score_before": 2400,
+  "score_after": 1770
  }
 ]

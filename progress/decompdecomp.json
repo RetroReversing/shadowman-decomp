@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1796820332.027477,
- "revision": 37835,
+ "saved_at": 1797022856.943159,
+ "revision": 37898,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -13124,7 +13124,8 @@
   "code_8021D4C0_1E0F0B0": "common_code_8021D4C0_1E0F0B0.h",
   "code_802D0614_1EC1E34": "common_code_802D0614_1EC1E34.h",
   "code_8021D4C0_1E3A8C0": "common_code_8021D4C0_1E3A8C0.h",
-  "code_8021D4C0_1E40A18": "common_code_8021D4C0_1E40A18.h"
+  "code_8021D4C0_1E40A18": "common_code_8021D4C0_1E40A18.h",
+  "code_80103060_00E588": "common_code_80103060_00E588.h"
  },
  "functions": {
   "func_80103060": {
@@ -14199,8 +14200,8 @@
   },
   "func_8010D9EC": {
    "vram": 2148588012,
-   "best_score": 1770,
-   "best_by": "manual-5bd730f8585b436b"
+   "matched_by": "manual-e1caeedfcef344d5",
+   "readable": false
   },
   "func_8010E590": {
    "vram": 2148590992,
