@@ -26,8 +26,8 @@ extern s32 func_8023646C(s32);
 extern s32 func_8023648C(s32);
 extern s32 func_802364D0(s32);
 extern void *memcpy(void *, const void *, u32);
-extern s32 D_8002D400;
-extern s32 D_8002D404;
+extern const s32 D_8002D400;
+extern const s32 D_8002D404;
 extern s32 D_8005E9FC;
 extern s32 D_800619D0;
 extern u8 D_8007DB7D;
@@ -60,6 +60,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
   s32 stream;
   s32 magic;
   s32 size;
+  s32 cnt;
   u32 i;
   if (modelId == (-1))
   {
@@ -89,7 +90,6 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 n4;
     s32 n3;
     s32 n0;
-    s32 n1;
     s32 n2;
     s32 o18;
     s32 o20;
@@ -99,17 +99,17 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 savedStream;
     func_802364D0(stream);
     n0 = (s16) func_8023648C(stream);
-    n1 = (s16) func_8023648C(stream);
+    cnt = (s16) func_8023648C(stream);
     n2 = (s16) func_8023648C(stream);
     n3 = (s16) func_8023648C(stream);
     n4 = (s16) func_8023648C(stream);
     n5 = (s16) func_8023648C(stream);
-    if ((D_800619D0 < n1) && (D_8007DB7D == 0))
+    if ((D_800619D0 < cnt) && (D_8007DB7D == 0))
     {
-      D_800619D0 = n1;
+      D_800619D0 = cnt;
     }
     o18 = 0x54 + ALIGNED(n0 * 18, 4);
-    o20 = o18 + ALIGNED(n1 * 6, 4);
+    o20 = o18 + ALIGNED(cnt * 6, 4);
     o24 = o20 + ALIGNED(n2 * 6, 4);
     o28 = o24 + ALIGNED(n5 * 4, 4);
     o1C = o28 + ALIGNED(n4 * 8, 4);
@@ -138,11 +138,12 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       func_80104DE0(stream);
       return;
     }
-    do
+    model = buffer;
+    if (((((u16) n0) >> 16) != 0) && ((((u16) n2) >> 16) != 0))
     {
-      model = buffer;
+      I32(model, 0x2C) = 0;
+    D_8002D400++;
     }
-    while (0);
     PTR(model, 0x14) = buffer + 0x54;
     PTR(model, 0x18) = buffer + o18;
     PTR(model, 0x20) = buffer + o20;
@@ -150,13 +151,13 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     PTR(model, 0x28) = buffer + o28;
     PTR(model, 0x1C) = buffer + o1C;
     S16(model, 0x30) = n0;
-    S16(model, 0x32) = n1;
+    S16(model, 0x32) = cnt;
     S16(model, 0x36) = n2;
     S16(model, 0x38) = n5;
     S16(model, 0x3A) = n4;
+    S16(model, 0x34) = n3;
     S16(model, 0x3C) = 15;
     I32(model, 0x2C) = 0;
-    S16(model, 0x34) = n3;
     D_8002D400++;
     D_8002D404 += size;
     S16(model, 0x46) = func_8023648C(stream);
@@ -201,17 +202,15 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
   }
   else if (format == 1)
   {
-    u8 *cursor;
     u8 *start;
     s32 packed;
     s32 n2u;
-    s32 n0;
     s32 n1;
     s32 n2;
     s32 n3;
     func_802364D0(stream);
-    n0 = func_8023648C(stream);
-    size = ((u16) n0) + 0x58;
+    format = func_8023648C(stream);
+    size = ((u16) format) + 0x58;
     n1 = func_8023648C(stream);
     size += (u16) n1;
     n2 = func_8023648C(stream);
@@ -244,37 +243,37 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       return;
     }
     model = aux;
-    cursor = (u8 *) ALIGNED((u32) (model + 0x54), 8);
-    start = cursor;
-    n0 = (u16) n0;
-    if (n0 != 0)
+    aux = (u8 *) ALIGNED((u32) (model + 0x54), 8);
+    start = aux;
+    format = (u16) format;
+    if (format != 0)
     {
-      PTR(model, 0x40) = cursor;
-      cursor += n0;
+      PTR(model, 0x40) = aux;
+      /*__repair_update_run*/do { aux += format; } while (0);
     }
     n1 = (u16) n1;
     n2u = (u16) n2;
     if (n1 != 0)
     {
-      PTR(model, 0x44) = cursor;
-      cursor += n1;
+      PTR(model, 0x44) = aux;
+      aux += n1;
     }
     if (n2u != 0)
     {
-      PTR(model, 0x48) = cursor;
-      cursor += n2u;
+      PTR(model, 0x48) = aux;
+      aux += n2u;
     }
     S16(model, 0xC) = func_8023648C(stream);
     S16(model, 0xE) = func_8023648C(stream);
     S16(model, 0x10) = func_8023648C(stream);
     S16(model, 0x12) = func_8023648C(stream);
-    cursor = (u8 *) ALIGNED((u32) cursor, 16);
-    PTR(model, 0x4C) = cursor;
+    aux = (u8 *) ALIGNED((u32) aux, 16);
+    PTR(model, 0x4C) = aux;
     S16(model, 0x3C) = 15;
     packed = func_8023646C(stream);
     I32(model, 0x3C) = (((I32(model, 0x3C) & (~0x80)) | (packed & 0x80)) & (~0x7F)) | (packed & 0x7F);
     func_8023646C(stream);
-    func_80104EC4(start, (n0 + n1) + n2u, 1, stream);
+    func_80104EC4(start, (format + n1) + n2u, 1, stream);
     func_80104EC4(PTR(model, 0x4C), (u16) n3, 1, stream);
     func_80104DE0(stream);
   }
@@ -288,9 +287,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     ModelAttribute *attributes;
     ModelIndexTriple *modelTriples;
     s32 n0;
-    s32 n1;
     s32 n2;
-    s32 n3;
+    s32 n1;
     s32 skinSize;
     if (flags != 4)
     {
@@ -301,11 +299,11 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     n0 = func_8023648C(stream);
     n1 = func_8023648C(stream);
     n2 = func_8023648C(stream);
-    n3 = (s16) func_8023648C(stream);
-    {
-      s32 t = (((u16) n0) * 4) + 0x1C;
-      skinSize = (t + (((u16) n0) * 12)) + (((u16) n1) * 60);
-    }
+    cnt = (s16) func_8023648C(stream);
+    skinSize = 0x1C;
+    skinSize += ((u16) n0) * 4;
+    skinSize += ((u16) n0) * 12;
+    skinSize += ((u16) n1) * 60;
     switch (flags & 7)
     {
       case 0:
@@ -330,33 +328,37 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       return;
     }
     skin = aux;
-    i = 0;
     aux = skin + 0x1C;
+    i = 0;
     S16(skin, 0) = n0;
     PTR(skin, 0x18) = aux;
-    aux += ((u16) n0) * 4;
+    aux += U16(skin, 0) * 4;
     S16(skin, 4) = n2;
     PTR(skin, 8) = aux;
-    aux += ((u16) n0) * 12;
+    aux += U16(skin, 0) * 12;
     S16(skin, 2) = n1;
     PTR(skin, 0xC) = aux;
-    PTR(skin, 0x10) = func_802304E0(((u16) n2) * 2);
-    PTR(skin, 0x14) = func_802304E0(n3 * 6);
+    PTR(skin, 0x10) = func_802304E0(U16(skin, 4) * 2);
+    PTR(skin, 0x14) = func_802304E0(cnt * 6);
     func_80104EC4(PTR(skin, 0x18), 4, U16(skin, 0), stream);
     func_80104EC4(PTR(skin, 8), 12, U16(skin, 0), stream);
     records = PTR(skin, 0xC);
-    for (; i < U16(skin, 2); i++, records++)
+    if (U16(skin, 2) != 0)
     {
-      records->unk00 = func_802364D0(stream);
-      records->unk04 = func_8023648C(stream);
-      records->unk06 = func_8023648C(stream);
-      records->unk08 = func_8023648C(stream);
-      func_80104EC4(records->payload, 4, 12, stream);
+      do
+      {
+        records->unk00 = func_802364D0(stream);
+        records->unk04 = func_8023648C(stream);
+        records->unk06 = func_8023648C(stream);
+        records->unk08 = func_8023648C(stream);
+        func_80104EC4(records->payload, 4, 12, stream);
+        i++, records++;
+      } while (i < U16(skin, 2));
     }
     func_80104EC4(PTR(skin, 0x10), 2, U16(skin, 4), stream);
-    triples = func_802304E0(n3 * 6);
-    func_80104EC4(triples, 6, n3, stream);
-    for (i = 0; i < ((u32) n3); i++)
+    triples = func_802304E0(cnt * 6);
+    func_80104EC4(triples, 6, cnt, stream);
+    for (i = 0; i < ((u32) cnt); i++)
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];
     }

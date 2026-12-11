@@ -118991,14 +118991,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is blocked: the jr at func_8023B8B8.s line 499 uses a jump table that isn't in the imported data (no bytes at the table address, so m2c can't run). Next step: add the table to memory_regions.json for this overlay (or supply its address and entries), then regenerate the draft and write the C by hand from get_assembly. Function is 2856 bytes, so start with the switch dispatch.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795546991.7430327,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802548FC",
   "text": "Cannot get closer yet, so releasing now. 5444-byte function (1361 insns). The m2c draft cannot be generated: the `jr` at func_802548FC.s line 736 uses a jump table whose bytes are not in the imported game data. The stub compile (score 135905) is not a real attempt. Next step: add the table to memory_regions.json (or the overlay's data), regenerate the draft, then map the switch by hand before any register work.",
   "by": "claude-haiku-low-4",
@@ -119587,15 +119579,6 @@
   "created_at": 1795879900.3845656,
   "score_before": 68610,
   "score_after": 68610
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Blocked by missing data. The jr at func_8023B8B8 (around .s line 499) dispatches through jump tables jtbl_2024D8, jtbl_2024F0, jtbl_202508, which are not in the imported data, so m2c cannot draft the switch cases. Not matched. My one compile was a 2-instruction stub that overwrote the working candidate; the saved best is 50884 (use get_candidate(base=\"saved_best\")). Next step: import the table bytes for this overlay (memory_regions.json or table address and entries), regenerate the draft, then hand-write the C from get_assembly.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880011.9338915,
-  "score_before": 50884,
-  "score_after": 50884,
-  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_802548FC",
@@ -120202,15 +120185,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d4794965d48fbe9fc1d131cbb765ba97b3e414ef4fe46dc3af2048e61a4e1e73"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Tried local repair families against f718aac2ed9c9fea7fa6. cfg_integer_lifetimes variant 3 improved 51814 to 51664 by reusing sp16 for temp_a1 in the final lookup loop; other tested families were equal/worse. Candidate continuation d09db4493848e11c7d27, claim released automatically after max trials. Primary obstacle remains absent jtbl_2024D8/jtbl_2024F0/jtbl_202508 cases (the 3 jump tables; switch dispatches occur before most body code). Next step: obtain/import the table bytes and regenerate the draft; then model the five case arms for each table. Candidate still has impossible constant-condition placeholders due missing data.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796235139.653347,
-  "score_before": 52209,
-  "score_after": 51664,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_8010635C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: agree with earlier notes, six `break 1,2` sites have no known pure-C form (probably an assert macro using asm). Needs user decision.",
   "by": "claude-sonnet-5-5-low-1",
@@ -120296,15 +120270,6 @@
   "score_before": 22640,
   "score_after": 22605,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f33506352d2e162047f82d4cfc21a881314e93da4db63758b2fb27d6fcf1af1f"
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Saved revision 809ee1135615d765189a, score 8774 (prior stub 51664). Rebuilt both model formats and auxiliary path from assembly, including the three five-way allocation switches. Case 4 is confirmed by caller-owned output buffers, and matched caller func_802308A4 confirms mode 3 with a packed tag. Cases 0\u20132 use assembly arm order, pending confirmation from table bytes. All three known callers discard the result; candidate is void. Inverting the magic condition and nesting the other tag check improved 10079\u21928774. A union array for 32-bit stack counts/16-bit reads scored 9859; the auxiliary allocation size regrouping was unchanged at 10079. Next step: isolate and verify the allocation case numbering from the three 20-byte tables at 0x2024D8, 0x2024F0 and 0x202508, then tune the saved-register allocation and the first header's stack counts.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796262550.8180068,
-  "score_before": 51664,
-  "score_after": 8774,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
  },
  {
   "function": "func_80227064",
@@ -120932,15 +120897,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:fd85a4106d21b4eb6dc18d044cd55b5e6ee8b249a04a38deb990ab60c1a2f287"
  },
  {
-  "function": "func_8023B8B8",
-  "text": "Rechecked best is 5126; local repair batch retained baseline (best variants equal 5126, no improvement). Remaining diffs have concrete fixes to try: (1) format 1 size must be `((0x58 + (u16)n0 + (u16)n1_2 + (u16)n2 + 0xF) & ~0xF) + (u16)n3` (target adds n3 after the 16-byte ALIGN, current ALIGNs the sum including n3). (2) format 1 cursor starts at `(model+0x54+7)&~7`, but `start` should be recomputed as `(model+0x54+7)&~7` at the first func_80104EC4 call, not held in the long-lived local; target computes `addiu a0,s3,0x5b; and s7,...` only after four reads. (3) store `0x4C` should be `(cursor + 0xF) & ~0xF`, not `cursor & ~0xF`; target has addiu a0,s4,0xf; the store 0x12 is scheduled before the and result/store 0x4C. (4) aux record loop target sets up a1=2/a3=stream before the loop-top lhu/lw and updates pointer/counter before reload; model as do/while/manual cursor loop. (5) third lookup loop reloads aux->0x10 and aux count inside each iteration; target hoists aux 0x10 for the first search and repeats loads around the second. Branch offset mismatch is downstream of extra lw scheduling.",
-  "by": "@api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796676993.4122827,
-  "score_before": 51814,
-  "score_after": 5126,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
- },
- {
   "function": "func_802798C0",
   "text": "Best 1020 with u32 divisor var (no C way to get bare div/mfhi; target uses signed `div` but no break 7 zero-check). s32 divisor gives divu-independent signed div + break 7/break 6 guards (1820), u32 gives divu + break 7 (1020). Only blocker is the sn-n64-281 div output template's zero/overflow checks; needs compiler profile fix for this unit. Register diff mtc1 $v1,$f1 vs $f0 follows from the trap sequence placement.\n\nConfirmed prior finding with one compile: s32 divisor reproduces target's signed `div` but score worsens 1020 -> 1820 because sn-n64-281's output template adds break 7/break 6 zero+overflow guards (not foldable RTL). u32 divisor saved best 1020 keeps unsigned divu and only 4 f-register diffs. No C spelling removes template guards; needs unit compiler-profile fix for bare div/mfhi, then use s32 divisor and fix 4 f-reg renames.",
   "by": "@api-us.amazon.ergo-1.0-low-1",
@@ -121407,14 +121363,6 @@
   "created_at": 1796786232.633283,
   "score_before": 2277,
   "score_after": 1198
- },
- {
-  "function": "func_8023B8B8",
-  "text": "Saved best 2245. Remaining: (1) format 0 at 0x210-0x388 (~1300): target's sums read the switch result ($s1) while the stores go through the copy model ($s3); cse merges them whenever `model = buffer` is visible in the same extended block (cse1 and cse2). Tried and failed: do{}while(0) fence, redundant null tests, goto shapes, out-of-line else, copy in every arm (cse swaps the adjacent `buffer = f(); model = buffer;`). Fixing it also raises the buffer's priority so it takes $s1 and the format flag $s2 (regions 0-1). See docs/learnings/experiment/switch-result-copy-unseen-by-cse.md. (2) phase 2 header at 0x76c (~835): target sets i = 0 (move $s1,$zero) right after `sh $s0,0($s2)` and gives n2 $fp, n1 $s7; a guarded do-while keeps i = 0 early but swaps n1/n2 (2260).",
-  "by": "@RR.manual-c5130016fac643d5",
-  "created_at": 1796786788.9072394,
-  "score_before": 5126,
-  "score_after": 2245
  },
  {
   "function": "func_8023F898",
@@ -137305,5 +137253,57 @@
   "created_at": 1796793423.897975,
   "score_before": 18071,
   "score_after": 4400
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is blocked: the jr at func_8023B8B8.s line 499 uses a jump table that isn't in the imported data (no bytes at the table address, so m2c can't run). Next step: add the table to memory_regions.json for this overlay (or supply its address and entries), then regenerate the draft and write the C by hand from get_assembly. Function is 2856 bytes, so start with the switch dispatch.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795546991.7430327,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Blocked by missing data. The jr at func_8023B8B8 (around .s line 499) dispatches through jump tables jtbl_2024D8, jtbl_2024F0, jtbl_202508, which are not in the imported data, so m2c cannot draft the switch cases. Not matched. My one compile was a 2-instruction stub that overwrote the working candidate; the saved best is 50884 (use get_candidate(base=\"saved_best\")). Next step: import the table bytes for this overlay (memory_regions.json or table address and entries), regenerate the draft, then hand-write the C from get_assembly.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880011.9338915,
+  "score_before": 50884,
+  "score_after": 50884,
+  "handoff_inputs": "0eff71c39d65b975af1905364240c5955c890d35f9a4edca2f9c70a7590f7ad3:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Tried local repair families against f718aac2ed9c9fea7fa6. cfg_integer_lifetimes variant 3 improved 51814 to 51664 by reusing sp16 for temp_a1 in the final lookup loop; other tested families were equal/worse. Candidate continuation d09db4493848e11c7d27, claim released automatically after max trials. Primary obstacle remains absent jtbl_2024D8/jtbl_2024F0/jtbl_202508 cases (the 3 jump tables; switch dispatches occur before most body code). Next step: obtain/import the table bytes and regenerate the draft; then model the five case arms for each table. Candidate still has impossible constant-condition placeholders due missing data.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796235139.653347,
+  "score_before": 52209,
+  "score_after": 51664,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Saved revision 809ee1135615d765189a, score 8774 (prior stub 51664). Rebuilt both model formats and auxiliary path from assembly, including the three five-way allocation switches. Case 4 is confirmed by caller-owned output buffers, and matched caller func_802308A4 confirms mode 3 with a packed tag. Cases 0\u20132 use assembly arm order, pending confirmation from table bytes. All three known callers discard the result; candidate is void. Inverting the magic condition and nesting the other tag check improved 10079\u21928774. A union array for 32-bit stack counts/16-bit reads scored 9859; the auxiliary allocation size regrouping was unchanged at 10079. Next step: isolate and verify the allocation case numbering from the three 20-byte tables at 0x2024D8, 0x2024F0 and 0x202508, then tune the saved-register allocation and the first header's stack counts.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796262550.8180068,
+  "score_before": 51664,
+  "score_after": 8774,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Rechecked best is 5126; local repair batch retained baseline (best variants equal 5126, no improvement). Remaining diffs have concrete fixes to try: (1) format 1 size must be `((0x58 + (u16)n0 + (u16)n1_2 + (u16)n2 + 0xF) & ~0xF) + (u16)n3` (target adds n3 after the 16-byte ALIGN, current ALIGNs the sum including n3). (2) format 1 cursor starts at `(model+0x54+7)&~7`, but `start` should be recomputed as `(model+0x54+7)&~7` at the first func_80104EC4 call, not held in the long-lived local; target computes `addiu a0,s3,0x5b; and s7,...` only after four reads. (3) store `0x4C` should be `(cursor + 0xF) & ~0xF`, not `cursor & ~0xF`; target has addiu a0,s4,0xf; the store 0x12 is scheduled before the and result/store 0x4C. (4) aux record loop target sets up a1=2/a3=stream before the loop-top lhu/lw and updates pointer/counter before reload; model as do/while/manual cursor loop. (5) third lookup loop reloads aux->0x10 and aux count inside each iteration; target hoists aux 0x10 for the first search and repeats loads around the second. Branch offset mismatch is downstream of extra lw scheduling.",
+  "by": "@api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796676993.4122827,
+  "score_before": 51814,
+  "score_after": 5126,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b2d256a581173813b53c16f9cbd4ff1fcae7bf3ccf21b38a46f369803142efaf"
+ },
+ {
+  "function": "func_8023B8B8",
+  "text": "Saved best 2245. Remaining: (1) format 0 at 0x210-0x388 (~1300): target's sums read the switch result ($s1) while the stores go through the copy model ($s3); cse merges them whenever `model = buffer` is visible in the same extended block (cse1 and cse2). Tried and failed: do{}while(0) fence, redundant null tests, goto shapes, out-of-line else, copy in every arm (cse swaps the adjacent `buffer = f(); model = buffer;`). Fixing it also raises the buffer's priority so it takes $s1 and the format flag $s2 (regions 0-1). See docs/learnings/experiment/switch-result-copy-unseen-by-cse.md. (2) phase 2 header at 0x76c (~835): target sets i = 0 (move $s1,$zero) right after `sh $s0,0($s2)` and gives n2 $fp, n1 $s7; a guarded do-while keeps i = 0 early but swaps n1/n2 (2260).",
+  "by": "@RR.manual-c5130016fac643d5",
+  "created_at": 1796786788.9072394,
+  "score_before": 5126,
+  "score_after": 2245
  }
 ]

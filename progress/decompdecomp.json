@@ -13127,7 +13127,8 @@
   "code_8021D4C0_1E3A8C0": "common_code_8021D4C0_1E3A8C0.h",
   "code_8021D4C0_1E40A18": "common_code_8021D4C0_1E40A18.h",
   "code_80103060_00E588": "common_code_80103060_00E588.h",
-  "local_source_42949675199": "common_local_source_42949675199.h"
+  "local_source_42949675199": "common_local_source_42949675199.h",
+  "code_8021D4C0_1E2B498": "common_code_8021D4C0_1E2B498.h"
  },
  "functions": {
   "func_80103060": {
@@ -17617,8 +17618,8 @@
   },
   "func_8023B8B8": {
    "vram": 2149824696,
-   "best_score": 2245,
-   "best_by": "manual-c5130016fac643d5"
+   "matched_by": "manual-0900c733adda40cd",
+   "readable": false
   },
   "func_8023C3E0": {
    "vram": 2149827552,
