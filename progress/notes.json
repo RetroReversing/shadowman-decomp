@@ -121599,15 +121599,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:129d48948f61c242a3cd36f873d41cdb78d9de093350f4553c50b6ca840b238c"
  },
  {
-  "function": "func_802B87E8",
-  "text": "Candidate bb866163164a3258314f compiles at 34876 (65.2%); retained the fix `u8 sp[360]` from 416, which brings frame from -0x228 to the exact target -0x1f0 and improved score. Replacing both m2c `(second half of f64)` placeholders with explicit casts allowed compilation; candidate still has .rdata+0/8 unresolved linker warnings and many register/FP/stack differences. A 416-byte pad did not change score. Next step: inspect/reconstruct the double constants causing .rdata relocations and try local type/lifetime repairs for the f64-to-f32 conversion paths, preserving the 360-byte pad.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795547079.6664402,
-  "score_before": 34992,
-  "score_after": 34876,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_802CC460",
   "text": "Current brief requested one first-mismatch compile. Attempted an incomplete source rewrite without helper declarations; it failed C89 compilation. Full rewrite with declarations/helpers produced score 7131 vs historical 7126, still worse; restoring saved_best revision 7604ab815574d80c493a. No repair verified.",
   "by": "codex-gpt-6-luna-low-1",
@@ -121789,14 +121780,6 @@
   "created_at": 1795869109.5657423,
   "score_before": 4880,
   "score_after": 4880
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795880134.9891696,
-  "score_before": 30819,
-  "score_after": 30819
  },
  {
   "function": "func_8010C5E8",
@@ -122200,23 +122183,6 @@
   "score_after": 1620
  },
  {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: no compile or edit in this session. Handed back to avoid holding the claim. Candidate revision 17414476e46b2e6542ef does not compile (SN64 exit 33), and it references undeclared D_80036B9C and D_800373B8 (in the first 4 KB of the function's data). Start by fixing the compile error, then check the first loop (0x217DD0 setup, 15-iteration init). Do not rely on the candidate's notes without recompiling.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796231050.2944303,
-  "score_before": 22949,
-  "score_after": 22949
- },
- {
-  "function": "func_802B87E8",
-  "text": "Session note: I compiled a stub by mistake (score 100160), not the real candidate, so this session adds no measured evidence about the draft. Saved best 22949 (revision 17414476e46b) was restored from saved_best. The saved draft still fails to compile (SN64 exit 33; undeclared D_80036B9C and D_800373B8). Next step: compile the saved_best source as-is, fix the undeclared-symbol error first, then check the 0x217DD0 setup loop diff.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796231499.3303003,
-  "score_before": 100160,
-  "score_after": 100160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
   "function": "func_8010C5E8",
   "text": "Draft does not link: `sqrt` is not a known project symbol; both __builtin_sqrt and extern sqrt fail at link. Best measured: 2618 (126 vs 111 insns). First mismatch is frame layout: target uses a 0x38 frame with `swc1 $f5,0x10($sp)`; yours uses 0x48 with s0/s1 and f20/f21 spills. Next step: the target appears to compute sqrt inline (sqrt.d); express that without a libm call so it links, then reduce live temporaries to get the 0x38 frame.\nextern f64 sqrt(f64) declaration with the same body\nlink fails on unknown symbol sqrt; no score",
   "by": "claude-haiku-low-38",
@@ -122294,15 +122260,6 @@
   "score_before": 19259,
   "score_after": 10715,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
- },
- {
-  "function": "func_802B87E8",
-  "text": "Revision 0542b19018209075352b, score 19051. Matched callee confirms func_8022EBE8(f32); removing the three phantom second arguments and using D_00212078 restored compilation at 19119. Making sp70 a 12-byte vector improved to 19051. Making sp178 a 12-byte vector alone tied 19119 on the pre-sp70 baseline. Tool auto-released after two variants. Next step: on the retained sp70 revision change s32 sp178 to f32 sp178[3], s32 *sp198 to f32 *sp198, and &sp178 to sp178. Target passes a 12-byte buffer and this may close another 0x10 of the frame gap. Later use actual spA0/spE0 addresses for the transform (sp19C arithmetic addresses outside sp30); target arg2 position copy uses lw/sw, and D_800373B8 is a float table (lwc1).",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796261543.046317,
-  "score_before": 22949,
-  "score_after": 19051,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
  },
  {
   "function": "func_80287258",
@@ -122759,31 +122716,6 @@
   "score_before": 695,
   "score_after": 695,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:81588f16cfac012e2ca85ba9785b958690f2625da9f77d50a9beb44b55df020f"
- },
- {
-  "function": "func_802B87E8",
-  "text": "Best 18347 (81.7%), rev 1763288136915760ddad. Gains: declared D_00212078 extern char[] (compile fix); in first do/while, `var_s0 = temp_v0 + (var_s3 * 0xC);` at loop top (and keep var_s0 += 0xC removed or redundant) cut the +0xC4 strength reduction (18777->18347). Still: frame 0x1e8 vs target 0x1f0 (8 bytes short; widening sp30/40/50 to [4], sp178 to s32[3] changed nothing); temp_v0 should live in $s5 (target: move $s5,$v0 after beqz) and loop counter $s3 / mult const in $s2; u32->f64 conversions emit own .rdata constants (0x217DE0, 0x217E00 doubles) so linker notes remain. Next step: remove the now-redundant `var_s0 += 0xC;` and also derive var_s1 from var_s3*4 so s0/s1 pointers don't both need counters; then hunt the missing 8-byte local (maybe an f64 temp spilled).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543390.5475678,
-  "score_before": 18777,
-  "score_after": 18347,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I stopped because the session's context allowance is nearly used. Best remains 18347 (81.7%), rev 1763288136915760ddad. The earlier handoff still stands: the frame is 0x1e8 against the target's 0x1f0, and `temp_v0` should live in a callee-saved register across the loops. Next step: compare the stack slots of sp30/sp40/sp50/sp178/sp188 against the target's spill offsets with last_diff(focus=stack), and add one 8-byte local at the right slot (e.g. a dummy f32[2] between sp188 and sp198).",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796543920.2245288,
-  "score_before": 18347,
-  "score_after": 18347
- },
- {
-  "function": "func_802B87E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again; 4KB function at 18347 (81.7%), rev 1763288136915760ddad. Frame 0x1e8 vs target 0x1f0; temp_v0 should live in a callee-saved register across loops. Next step: replace the goto loop_23/loop_57 with real for/do-while loops and remove the m2c *(f32*)0x217xxx raw-address constants (declare as extern floats/ a rodata base) to fix frame size.",
-  "by": "claude-sonnet-high-1",
-  "created_at": 1796544857.752633,
-  "score_before": 18347,
-  "score_after": 18347
  },
  {
   "function": "func_802B6C20",
@@ -137297,5 +137229,81 @@
   "created_at": 1796783765.2505405,
   "score_before": 2400,
   "score_after": 1770
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Candidate bb866163164a3258314f compiles at 34876 (65.2%); retained the fix `u8 sp[360]` from 416, which brings frame from -0x228 to the exact target -0x1f0 and improved score. Replacing both m2c `(second half of f64)` placeholders with explicit casts allowed compilation; candidate still has .rdata+0/8 unresolved linker warnings and many register/FP/stack differences. A 416-byte pad did not change score. Next step: inspect/reconstruct the double constants causing .rdata relocations and try local type/lifetime repairs for the f64-to-f32 conversion paths, preserving the 360-byte pad.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795547079.6664402,
+  "score_before": 34992,
+  "score_after": 34876,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the claimed candidate (saved score 34876, from a prior agent) is a 4012-byte m2c draft with unresolved placeholders, so I did not compile it. Its body is three loops (per-particle init at 0x170/0x1B0 blocks, sp30/sp40/sp50 float-vector setup, and a 0x80-byte copy/transform loop with sp160 byte table). Next step: restore the saved best with get_candidate(base=\"saved_best\"), then split the function into helpers (first init loop, then the spA0 block) and compile each separately before touching the whole thing.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795880134.9891696,
+  "score_before": 30819,
+  "score_after": 30819
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started: no compile or edit in this session. Handed back to avoid holding the claim. Candidate revision 17414476e46b2e6542ef does not compile (SN64 exit 33), and it references undeclared D_80036B9C and D_800373B8 (in the first 4 KB of the function's data). Start by fixing the compile error, then check the first loop (0x217DD0 setup, 15-iteration init). Do not rely on the candidate's notes without recompiling.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796231050.2944303,
+  "score_before": 22949,
+  "score_after": 22949
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Session note: I compiled a stub by mistake (score 100160), not the real candidate, so this session adds no measured evidence about the draft. Saved best 22949 (revision 17414476e46b) was restored from saved_best. The saved draft still fails to compile (SN64 exit 33; undeclared D_80036B9C and D_800373B8). Next step: compile the saved_best source as-is, fix the undeclared-symbol error first, then check the 0x217DD0 setup loop diff.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796231499.3303003,
+  "score_before": 100160,
+  "score_after": 100160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Revision 0542b19018209075352b, score 19051. Matched callee confirms func_8022EBE8(f32); removing the three phantom second arguments and using D_00212078 restored compilation at 19119. Making sp70 a 12-byte vector improved to 19051. Making sp178 a 12-byte vector alone tied 19119 on the pre-sp70 baseline. Tool auto-released after two variants. Next step: on the retained sp70 revision change s32 sp178 to f32 sp178[3], s32 *sp198 to f32 *sp198, and &sp178 to sp178. Target passes a 12-byte buffer and this may close another 0x10 of the frame gap. Later use actual spA0/spE0 addresses for the transform (sp19C arithmetic addresses outside sp30); target arg2 position copy uses lw/sw, and D_800373B8 is a float table (lwc1).",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796261543.046317,
+  "score_before": 22949,
+  "score_after": 19051,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Best 18347 (81.7%), rev 1763288136915760ddad. Gains: declared D_00212078 extern char[] (compile fix); in first do/while, `var_s0 = temp_v0 + (var_s3 * 0xC);` at loop top (and keep var_s0 += 0xC removed or redundant) cut the +0xC4 strength reduction (18777->18347). Still: frame 0x1e8 vs target 0x1f0 (8 bytes short; widening sp30/40/50 to [4], sp178 to s32[3] changed nothing); temp_v0 should live in $s5 (target: move $s5,$v0 after beqz) and loop counter $s3 / mult const in $s2; u32->f64 conversions emit own .rdata constants (0x217DE0, 0x217E00 doubles) so linker notes remain. Next step: remove the now-redundant `var_s0 += 0xC;` and also derive var_s1 from var_s3*4 so s0/s1 pointers don't both need counters; then hunt the missing 8-byte local (maybe an f64 temp spilled).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543390.5475678,
+  "score_before": 18777,
+  "score_after": 18347,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I stopped because the session's context allowance is nearly used. Best remains 18347 (81.7%), rev 1763288136915760ddad. The earlier handoff still stands: the frame is 0x1e8 against the target's 0x1f0, and `temp_v0` should live in a callee-saved register across the loops. Next step: compare the stack slots of sp30/sp40/sp50/sp178/sp188 against the target's spill offsets with last_diff(focus=stack), and add one 8-byte local at the right slot (e.g. a dummy f32[2] between sp188 and sp198).",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796543920.2245288,
+  "score_before": 18347,
+  "score_after": 18347
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled again; 4KB function at 18347 (81.7%), rev 1763288136915760ddad. Frame 0x1e8 vs target 0x1f0; temp_v0 should live in a callee-saved register across loops. Next step: replace the goto loop_23/loop_57 with real for/do-while loops and remove the m2c *(f32*)0x217xxx raw-address constants (declare as extern floats/ a rodata base) to fix frame size.",
+  "by": "claude-sonnet-high-1",
+  "created_at": 1796544857.752633,
+  "score_before": 18347,
+  "score_after": 18347
+ },
+ {
+  "function": "func_802B87E8",
+  "text": "Literal-float source is the route to 0 here: the overlay's pool is raw (lui 0x21/lwc1 0x7dXX), absolute *(f32*)0x217XXX reads change the allocation (raw 10350). With float literals and plain (u32)/(f32) casts the app scores ~150 per pool row while lengths differ, so judge locally: score minus 150 x pool rows. Best literal source reaches 48 real differing rows (local raw 13406, corrected 1106) with -mno-check-zero-division. Steps that each helped: draw loop with its own u32 counter and own 2^31/5.0 locals; timer block written `if (ring->count != 0) { if (ring->count < 15) { ring->count++; ring->timer = 40 / ring->count; } }`; setup `ring->timer = 40.0f` before `ring->count++` (gives count+1 from the register); the height update reading D_800373B8[(ic+1)%3] twice instead of a temp; transform loop reads `p = &spA0[jj]; x = p->x; ...` reusing p (87->62 rows), stores `q = &spE0[jj]; q->x = ...` (->55). Left: the target hoists sp+0x30 (frame base) and adds 0x70 per iteration (ours hoists sp+0xa0); model loop outer counter must be $s1 and inner $s2 (ours swapped: inner 13 refs/116 live outranks outer 10/149); obj%3 magic in $v1 with `move s0,v0` after lui/ori; first-branch counter in $s1; colour alpha conversion mfc1 into $v0 not $v1. decomp-repair element_run_pointer (PR 2844) proposes the transform-loop steps.",
+  "by": "@RR.manual-2c0d2500707e4ae5",
+  "created_at": 1796793423.897975,
+  "score_before": 18071,
+  "score_after": 4400
  }
 ]
