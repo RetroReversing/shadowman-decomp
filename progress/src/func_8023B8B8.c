@@ -13,7 +13,7 @@ extern void *func_801043F8(s32, s32, s32);
 extern void *func_80103878(s32, s32, s32);
 extern void *func_802304E0(s32);
 extern void *func_80230AA8(s32, u16);
-extern void func_8011BA20(void *, s32, s32);
+extern void memsetBytes(void *, s32, s32);
 extern void func_8022FE7C(void *);
 extern void func_80231380(void *, void *);
 extern void func_80232DD0(void *, u16);
@@ -130,7 +130,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         break;
       case 4:
         buffer = *modelOut;
-        func_8011BA20(buffer, 0, size);
+        memsetBytes(buffer, 0, size);
         break;
     }
     if (buffer == NULL)
@@ -234,7 +234,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         break;
       case 4:
         aux = *modelOut;
-        func_8011BA20(aux, 0, size);
+        memsetBytes(aux, 0, size);
         break;
     }
     if (aux == NULL)
@@ -320,7 +320,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         break;
       case 4:
         aux = *auxOut;
-        func_8011BA20(aux, 0, skinSize);
+        memsetBytes(aux, 0, skinSize);
         break;
     }
     if (aux == NULL)

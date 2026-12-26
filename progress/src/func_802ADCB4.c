@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x98]; s32 owner; } Q_ADCB4;
 typedef struct { u8 pad0[0xC]; Q_ADCB4 *unkC; } R_ADCB4;
 f32 randomFloatRange(f32);
 s32 func_80240418(V_ADCB4 *, V_ADCB4 *, f32, s32);
-R_ADCB4 *func_802A5EC4(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
+R_ADCB4 *spawnEffectNode(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 sweepFilterFlags;
 extern I_ADCB4 *gPlayerActor;
@@ -34,7 +34,7 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
                 vel.x = randomFloatRange(range);
                 vel.z = randomFloatRange(range);
                 vel.y = height;
-                obj = func_802A5EC4(&D_8007BD4C->pos, &vel, D_00217A0C, 0, 0, 0);
+                obj = spawnEffectNode(&D_8007BD4C->pos, &vel, D_00217A0C, 0, 0, 0);
                 if (obj != NULL) {
                     if (obj->unkC != NULL) {
                         obj->unkC->owner = arg0;

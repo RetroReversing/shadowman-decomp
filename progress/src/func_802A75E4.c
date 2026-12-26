@@ -12,7 +12,7 @@ extern s32 sweepMesh;
 extern s8 D_8007BD5C;
 extern EffectBank *D_8007BD70;
 extern Vec3f D_8007DB88;
-void func_802A64B0(Effect *, s32);
+void playSweepSlotSound(Effect *, s32);
 void func_80235F38(s32);
 
 void func_802A75E4(Effect *effect, Hit *hit)
@@ -63,7 +63,7 @@ void func_802A75E4(Effect *effect, Hit *hit)
         effect->vel.y = y * len * bounce;
         effect->vel.z = z * len * bounce;
         if (!(effect->flags & 4)) {
-            func_802A64B0(effect, 3);
+            playSweepSlotSound(effect, 3);
         }
         D_8007BD5C = 1;
     }

@@ -3,7 +3,7 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_8025DAB8(f32 *, f32 (*)[3]);
 s32 spawnEffect(s32, f32 *, s32 *, f32, f32, s32);
-s32 func_8029CFA0(f32 *, s32 *, f32, f32);
+s32 spawnParticleAt(f32 *, s32 *, f32, f32);
 s32 func_802A6588(void *, void *);
 s32 func_802B6E54(void *);
 s32 func_802BA1A0(u8);
@@ -59,7 +59,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
       sp88[2] += randomFloatRange(temp_f20);
       temp_f21 = randomFloatUpTo(*((f32 *) 0x216324)) + (*((f32 *) 0x216328));
       temp_f20_2 = *((f32 *) 0x21632C);
-      func_8029CFA0(sp88, &effectSourcePoints, temp_f21, randomFloatUpTo(temp_f20_2) + temp_f20_2);
+      spawnParticleAt(sp88, &effectSourcePoints, temp_f21, randomFloatUpTo(temp_f20_2) + temp_f20_2);
       *((s32 *) (((char *) arg0) + 0x30)) = 0;
       return;
     }

@@ -23,7 +23,7 @@ typedef struct { Model *model; Object *object; Face *face; } Candidate;
 typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } Surface;
 typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; Surface *surfaces; } World;
 
-void func_80239FCC(Vec3f *, Vec3f *, f32 *);
+void mtxRotateVec(Vec3f *, Vec3f *, f32 *);
 void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
 s32 func_802BA800(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
@@ -95,7 +95,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 local.x = pos[i].x - D_8005EA80[n].object->pos.x;
                 local.y = pos[i].y - D_8005EA80[n].object->pos.y;
                 local.z = pos[i].z - D_8005EA80[n].object->pos.z;
-                func_80239FCC(&local, &local, obj->rot);
+                mtxRotateVec(&local, &local, obj->rot);
             }
             plane = &sweepMesh->planes[D_8005EA80[n].face->plane];
             if (!(flags[i] & 1)) {

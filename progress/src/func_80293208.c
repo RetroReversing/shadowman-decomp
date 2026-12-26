@@ -46,7 +46,7 @@ s32 playPositionalSound();
 s32 stopSoundHandle();
 s32 randomInt();
 f32 sinRadians(f32);                             /* extern */
-s32 func_8011BA20();
+s32 memsetBytes();
 s16 *func_8021E37C();
 s32 func_8021E81C();
 s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
@@ -315,7 +315,7 @@ void func_80293208(void *arg0) {
             temp_v0_2 = randomInt();
             ((S2B0 *)&D_8007B2B0)->b8 = 0;
             ((S2B0 *)&D_8007B2B0)->b0 = (f32) (temp_v0_2 % 360);
-            func_8011BA20(&D_8007B930, 0, 0xF0);
+            memsetBytes(&D_8007B930, 0, 0xF0);
             D_8007B2CC = -1;
             D_8007B2D4 = playPositionalSound(-1, stepperSoundPos, 0);
             D_8007B2D8 = -1;

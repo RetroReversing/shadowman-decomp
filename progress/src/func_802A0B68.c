@@ -2,7 +2,7 @@
 s32 playPositionalSound(s32, void *, s32);
 s32 func_80232BD8(void *, s32, s32);
 f32 func_8023B800(void *, s32 *);
-s32 func_80267F78(f32, void *, s32, s32);
+s32 spawnSurfaceEffect(f32, void *, s32, s32);
 s32 func_802A0D54(void *);
 extern u8 stepperSoundPos[];
 extern u8 D_8007DB88[];
@@ -54,7 +54,7 @@ void func_802A0B68(u8 *p)
       {
         var_s1 = 1;
       }
- do { if (var_s1 != 0) { func_80267F78(*((f32 *) 0x215F14), arg0, 3, -1); *((f32 *) (p + 0x14)) = *((f32 *) 0x215F18); } } while (0);
+ do { if (var_s1 != 0) { spawnSurfaceEffect(*((f32 *) 0x215F14), arg0, 3, -1); *((f32 *) (p + 0x14)) = *((f32 *) 0x215F18); } } while (0);
     }
   }
   temp_fv0f = *((f32 *) (p + 0x14));

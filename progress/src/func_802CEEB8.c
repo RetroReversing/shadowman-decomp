@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8011BA20(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK transformPointByMatrix(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
-s32 func_802A5EC4(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+s32 spawnEffectNode(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK playSpiritSound(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_21792C;
 extern s32 D_80072BCC;
@@ -24,9 +24,9 @@ void func_802CEEB8(void) {
     char sp18[0x10];
     char sp28[0x10];
 
-    func_8011BA20(sp18, 0, 0xC);
+    memsetBytes(sp18, 0, 0xC);
     transformPointByMatrix(&effectMatrices, D_80072BCC, sp18, sp28);
-    if (func_802A5EC4(sp28, sp18, &D_21792C, 0, 0, 0) == 0) {
+    if (spawnEffectNode(sp28, sp18, &D_21792C, 0, 0, 0) == 0) {
         playSpiritSound(sp28, 0x48);
     }
 }

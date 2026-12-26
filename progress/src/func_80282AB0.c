@@ -151,12 +151,12 @@ extern u8 D_8007B008;
 extern char D_00214C30[];
 extern char D_00214C4C[];
 
-void func_8011BA20(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 void func_8010B5DC(void);
 void func_80276050(void);
 void func_802D2180(Obj *);
 s32 gameFlagIsSet(s32);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_802D2B40(s32);
 void applyActorScale(Obj *);
 s32 func_8010B5CC(s32, s32);
@@ -196,7 +196,7 @@ void func_80282AB0(void) {
     u8 v;
     Ctl *q;
 
-    func_8011BA20(&buf, 0, 0xC);
+    memsetBytes(&buf, 0, 0xC);
     if (D_8005E9F0->m14->m3E != 2) {
         return;
     }
@@ -207,7 +207,7 @@ void func_80282AB0(void) {
         return;
     }
     if (gameFlagIsSet(0x71) == 0) {
-        func_80270E5C();
+        updatePlayerDamage();
         if (gPlayerActor->m48 & 0x10000) {
             func_802D2B40(8);
             D_8004EC26 = 1;
@@ -293,7 +293,7 @@ void func_80282AB0(void) {
         }
     }
     if (!(gPlayerActor->m3B == 0xD || gPlayerActor->m3B == 0xE) || D_00209890[D_80074BB0].m8 == 1) {
-        func_80270E5C();
+        updatePlayerDamage();
     }
     switch (gPlayerActor->m3B) {
     case 0:

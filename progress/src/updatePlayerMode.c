@@ -40,7 +40,7 @@ s32 randomInt(void);
 void func_80270090(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 u8 func_80272144(f32, u8);
 void func_802745C4(s32, s32, s32, s32);
 void func_802776D8(u8);
@@ -74,7 +74,7 @@ extern Obj effectAnchor;
     if (gPlayerActor->field98 != 0) {
         gPlayerActor->field98--;
     }
-    func_80270E5C();
+    updatePlayerDamage();
     switch (gPlayerActor->mode) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

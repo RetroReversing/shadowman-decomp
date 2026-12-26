@@ -2,7 +2,7 @@ typedef struct { s8 n[3]; u8 pad; u32 color; } Vtx387D8;
 typedef struct { f32 dir[3]; f32 r, g, b; f32 scale; } Light387D8;
 typedef struct { u8 unk0[0x28]; Vtx387D8 *verts; u8 unk2C[0xE]; u16 count; } Model387D8;
 typedef struct { u8 unk0[0x64]; Model387D8 *model; } Obj387D8;
-void func_80237B58(Obj387D8 *, void *);
+void applySpotlight(Obj387D8 *, void *);
 extern Light387D8 D_80069758[];
 extern f32 D_80069878;
 extern f32 D_8006987C;
@@ -83,9 +83,9 @@ void func_802387D8(Obj387D8 *obj) {
         } while (--n != -1);
     }
     if (D_80072BFC != 0) {
-        func_80237B58(obj, &D_8002DBF0);
+        applySpotlight(obj, &D_8002DBF0);
     }
     if (D_8007B0F8 != 0) {
-        func_80237B58(obj, &D_80031C50);
+        applySpotlight(obj, &D_80031C50);
     }
 }

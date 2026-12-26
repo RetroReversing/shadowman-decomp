@@ -5,7 +5,7 @@ typedef struct { s32 kind; } DataE094;
 typedef struct { u8 pad0[0x24]; f32 pos[3]; u8 pad30[0x3C]; DataE094 *data; } ObjE094;
 typedef struct { u8 pad0[8]; ObjE094 *obj; InfoE094 *info; } ArgE094;
 u32 randomInt(void);
-void func_80267F78(f32, void *, s32, s32);
+void spawnSurfaceEffect(f32, void *, s32, s32);
 extern u8 D_24D44C[];
 extern s32 D_80052768;
 extern s32 D_80072C24;
@@ -24,6 +24,6 @@ void func_8024E094(ArgE094 *arg0) {
     }
     if (D_80052768 > D_80072C24 + 30 || D_80052768 < D_80072C24) {
         D_80072C24 = D_80052768;
-        func_80267F78((f32)(n * 100), obj->pos, 0, -1);
+        spawnSurfaceEffect((f32)(n * 100), obj->pos, 0, -1);
     }
 }

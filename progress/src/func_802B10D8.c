@@ -10,8 +10,8 @@ typedef struct { u8 pad[0x80]; f32 unk80; f32 unk84; f32 unk88; } S_D_8006A510;
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 M2C_UNK spawnEffect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
-M2C_UNK func_8029CFA0(f32 *, M2C_UNK *, f32, f32);
-M2C_UNK func_802A64B0(void *, M2C_UNK);
+M2C_UNK spawnParticleAt(f32 *, M2C_UNK *, f32, f32);
+M2C_UNK playSweepSlotSound(void *, M2C_UNK);
 M2C_UNK func_802A6588(void *, void *);
 M2C_UNK func_802B6E54(void *);
 s32 func_802BA1A0(u8);
@@ -45,7 +45,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
             sp28[2] += randomFloatRange(temp_fs0);
             temp_fs0f = randomFloatUpTo(*(f32 *)0x216914) + *(f32 *)0x216918;
             temp_fs0 = *(f32 *)0x21691C;
-            func_8029CFA0(sp28, &effectSourcePoints, temp_fs0f, randomFloatUpTo(temp_fs0) + temp_fs0);
+            spawnParticleAt(sp28, &effectSourcePoints, temp_fs0f, randomFloatUpTo(temp_fs0) + temp_fs0);
         } else {
             temp_fs0 = *(f32 *)0x216920;
             sp28[0] += randomFloatRange(temp_fs0);
@@ -54,7 +54,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
             temp_fs0 = randomFloatUpTo(*(f32 *)0x216924) + *(f32 *)0x216928;
             spawnEffect(0x2D, sp28, &effectSourcePoints, temp_fs0, randomFloatUpTo(*(f32 *)0x21692C) + *(f32 *)0x216930, 1);
         }
-        func_802A64B0(arg0, 5);
+        playSweepSlotSound(arg0, 5);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;
     }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8023204C(f32, f32, f32);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_80270E0C(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
@@ -76,7 +76,7 @@ void func_8027FCC0(void) {
     s32 mode_1;
 s32 __repair_result_mode;
 
-    func_80270E5C();
+    updatePlayerDamage();
     D_8007B120 = func_802737A4();
     if (D_8007B120 == NULL && gPlayerActor->scanTicks-- <= 0) {
         p8007AFF8 = gPlayerActor;

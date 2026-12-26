@@ -16,7 +16,7 @@ typedef struct Node_8021F4D0
 } Node_8021F4D0;
 void func_8011365C(s32 *, s32);
 s32 func_8021D4C0(void);
-GfxF1FC *func_8021E344(s32);
+GfxF1FC *allocGfxWords(s32);
 GfxF1FC *func_8021E3F0(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *func_8021F1FC(GfxF1FC *, Node_8021F4D0 *);
 GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
@@ -47,7 +47,7 @@ void func_8021F4D0(void)
   {
     return;
   }
-  gdl = func_8021E344(inline_fn(4));
+  gdl = allocGfxWords(inline_fn(4));
   if (gdl == NULL)
   {
     return;

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_8011BA20();
+s32 memsetBytes();
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix();
 s32 spawnEffect(s32, s32 *, s32 *, f32, f32, s32);
@@ -25,7 +25,7 @@ void func_802B9794(s32 arg0, void *arg1)
   f32 temp_fs1f;
   u32 var_s0;
   void *temp_s1;
-  func_8011BA20(sp28, 0, 0xC);
+  memsetBytes(sp28, 0, 0xC);
   temp_s1 = *((void **) (((char *) arg1) + 0x10C));
   if (temp_s1 != NULL)
   {

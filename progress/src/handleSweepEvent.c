@@ -1,0 +1,101 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+typedef struct { s32 a, b, c; } Words3;
+typedef struct { u8 pad[0x80]; f32 unk80; f32 unk84; f32 unk88; } S_D_8006A510;
+
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+M2C_UNK spawnEffect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
+M2C_UNK spawnParticleAt(f32 *, M2C_UNK *, f32, f32);
+M2C_UNK playSweepSlotSound(void *, M2C_UNK);
+M2C_UNK func_802A6588(void *, void *);
+M2C_UNK func_802B6E54(void *);
+s32 func_802BA1A0(u8);
+M2C_UNK func_802BA1E4(void *, void *, void *);
+extern M2C_UNK effectSourcePoints;
+extern M2C_UNK D_80036DE4;
+extern S_D_8006A510 sweepState;
+extern M2C_UNK D_8007BD50;
+
+/* Spawns sweep hit or death effects for an event type (0, 1 or 2), then clears the effect's pending flag. */ void handleSweepEvent(void *effect, s32 eventType, void *hitInfo) {
+    f32 sweepPos[3];
+    f32 effectPos[3];
+    f32 randA;
+    f32 baseB;
+    f32 randB;
+    f32 rangeB;
+    f32 baseA;
+    f32 rangeA;
+    void *owner;
+    void *ownerTarget;
+
+    if (eventType == 1) {
+        owner = M2C_FIELD(hitInfo, M2C_UNK **, 8);
+        ownerTarget = M2C_FIELD(owner, M2C_UNK **, 0x6C);
+        func_802BA1E4(ownerTarget, owner, effect);
+        *(Words3 *)effectPos = *(Words3 *)&D_8007BD50;
+        if (func_802BA1A0(M2C_FIELD(ownerTarget, u8 *, 0x40)) != 2) {
+            randA = *(f32 *)0x2168BC;
+            effectPos[0] += randomFloatRange(randA);
+            effectPos[1] += randomFloatRange(randA);
+            effectPos[2] += randomFloatRange(randA);
+            baseB = randomFloatUpTo(*(f32 *)0x2168C0) + *(f32 *)0x2168C4;
+            randA = *(f32 *)0x2168C8;
+            spawnParticleAt(effectPos, &effectSourcePoints, baseB, randomFloatUpTo(randA) + randA);
+        } else {
+            randA = *(f32 *)0x2168CC;
+            effectPos[0] += randomFloatRange(randA);
+            effectPos[1] += randomFloatRange(randA);
+            effectPos[2] += randomFloatRange(randA);
+            randA = randomFloatUpTo(*(f32 *)0x2168D0) + *(f32 *)0x2168D4;
+            spawnEffect(0x2D, effectPos, &effectSourcePoints, randA, randomFloatUpTo(*(f32 *)0x2168D8) + *(f32 *)0x2168DC, 1);
+        }
+        playSweepSlotSound(effect, 5);
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
+        return;
+    }
+    if (eventType == 2) {
+        randA = *(f32 *)0x2168E0;
+        func_802A6588(effect, hitInfo);
+        sweepPos[0] = sweepState.unk80 + randomFloatRange(randA);
+        sweepPos[1] = sweepState.unk84 + randomFloatRange(randA);
+        sweepPos[2] = sweepState.unk88 + randomFloatRange(randA);
+        rangeA = *(f32 *)0x2168E4;
+        randA = randomFloatUpTo(rangeA);
+        rangeB = *(f32 *)0x2168E8;
+        baseA = *(f32 *)0x2168EC;
+        randA = randA + baseA;
+        randB = randomFloatUpTo(rangeB);
+        baseB = *(f32 *)0x2168F0;
+        spawnEffect(3, sweepPos, &D_80036DE4, randA, randB + baseB, 1);
+        randA = randomFloatUpTo(rangeA) + baseA;
+        spawnEffect(0x34, sweepPos, &D_80036DE4, randA, randomFloatUpTo(rangeB) + baseB, 3);
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
+        return;
+    }
+    if (eventType == 0) {
+        randA = *(f32 *)0x2168F4;
+        sweepPos[0] = sweepState.unk80 + randomFloatRange(randA);
+        sweepPos[1] = sweepState.unk84 + randomFloatRange(randA);
+        sweepPos[2] = sweepState.unk88 + randomFloatRange(randA);
+        rangeA = *(f32 *)0x2168F8;
+        randA = randomFloatUpTo(rangeA);
+        rangeB = *(f32 *)0x2168FC;
+        baseA = *(f32 *)0x216900;
+        randA = randA + baseA;
+        randB = randomFloatUpTo(rangeB);
+        baseB = *(f32 *)0x216904;
+        spawnEffect(3, sweepPos, &D_80036DE4, randA, randB + baseB, 1);
+        randA = randomFloatUpTo(rangeA) + baseA;
+        spawnEffect(0x34, sweepPos, &D_80036DE4, randA, randomFloatUpTo(rangeB) + baseB, 3);
+        if (!(M2C_FIELD(effect, u8 *, 0x50) & 4)) {
+            func_802B6E54(effect);
+            M2C_FIELD(effect, u8 *, 0x50) = (u8) (M2C_FIELD(effect, u8 *, 0x50) | 4);
+        }
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
+    }
+}

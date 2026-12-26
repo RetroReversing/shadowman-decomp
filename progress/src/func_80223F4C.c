@@ -15,7 +15,7 @@ s32 func_802250C4();
 s32 func_80224820();
 s32 func_802228F0();
 s32 func_8021D4C0();
-LGfx *func_8021E344();
+LGfx *allocGfxWords();
 s32 func_802234F4();
 extern s32 D_8002C0F0;
 extern LGfx *D_8005387C;
@@ -68,11 +68,11 @@ void func_80223F4C(LObj *obj, u8 arg1)
   }
   m = func_8021D4C0();
   if (m == 0) {
-    func_8021E3BC(data);
+    releaseVertexScratch(data);
     return;
   }
   func_8011365C(mf, m);
-  if (rec->m40) { LGfx *dl; dl = func_8021E344(rec->m40); gfx = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m46, 0, 1); verts += rec->m46 * 0x12; }
-  if (rec->m42) { LGfx *dl; dl = func_8021E344(rec->m42); gfx = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(D_80056998++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m48, 1, 1); verts += rec->m48 * 0x12; }
-  if (rec->m44) { LGfx *dl; dl = func_8021E344(rec->m44); gfx = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m4A, 2, 1); verts += rec->m4A * 0x12; }
+  if (rec->m40) { LGfx *dl; dl = allocGfxWords(rec->m40); gfx = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m46, 0, 1); verts += rec->m46 * 0x12; }
+  if (rec->m42) { LGfx *dl; dl = allocGfxWords(rec->m42); gfx = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(D_80056998++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m48, 1, 1); verts += rec->m48 * 0x12; }
+  if (rec->m44) { LGfx *dl; dl = allocGfxWords(rec->m44); gfx = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m4A, 2, 1); verts += rec->m4A * 0x12; }
 }

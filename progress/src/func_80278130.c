@@ -67,11 +67,11 @@ typedef struct {
     u8 pad0A[0x2A];
 } Row209890;
 
-void func_8011BA20();
+void memsetBytes();
 void func_80276050();
 void func_802D2180();
 s32 gameFlagIsSet();
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void applyActorScale();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
@@ -146,7 +146,7 @@ void func_80278130(void)
     u8 temp_v1;
     static void *const keep[] = { &&case0_lbl, &&case1_lbl, &&case2_lbl, &&case3_lbl, &&case4_lbl, &&case5_lbl, &&case6_lbl, &&default_lbl };
 
-    func_8011BA20(origin, 0, 0xC);
+    memsetBytes(origin, 0, 0xC);
     sp88 = 0;
     if (D_800458F0 == 1) {
         actor_1 = gPlayerActor;
@@ -157,7 +157,7 @@ void func_80278130(void)
     }
     if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
         if (gameFlagIsSet(0x6F) != 0) {
-            func_80270E5C();
+            updatePlayerDamage();
         }
         *(s16 *)(*(u8 **)((u8 *)gPlayerMotion + 0x64) + 0x0C) = 0;
         *(s16 *)(*(u8 **)((u8 *)gPlayerMotion + 0x64) + 0x0E) = 0;
@@ -183,7 +183,7 @@ void func_80278130(void)
         func_8010B5DC();
         temp_a1 = gPlayerActor->mode;
         if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
-            func_80270E5C();
+            updatePlayerDamage();
         }
         if ((func_8026F8FC() & 0xFF) == 0) {
             return;

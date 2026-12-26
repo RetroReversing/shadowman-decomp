@@ -59,7 +59,7 @@ void applyActorScale(Obj *);
 s32 gameFlagIsSet(s32);
 u8 func_8026F8FC(void);
 void func_80270090(u8);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_80271F88(s32, s32);
 void func_80272260(void);
 void func_802737DC(void);
@@ -132,7 +132,7 @@ void func_802869E0(void)
         D_8007B1E0->field170++;
     }
     if ((gPlayerActor->mode != 0xD && gPlayerActor->mode != 0xE) || D_209890[D_80074BB0].field8 == 1) {
-        func_80270E5C();
+        updatePlayerDamage();
     }
     if (func_8026F8FC() == 0) {
         return;

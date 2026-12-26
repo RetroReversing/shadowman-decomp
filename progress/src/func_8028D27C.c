@@ -8,7 +8,7 @@ extern P8028D *gPlayerActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
 void func_8023A0DC(f32, f32, f32, V8028D *, void *);
-void func_802A5EC4(V8028D *, V8028D *, void *, s32, s32, s32);
+void spawnEffectNode(V8028D *, V8028D *, void *, s32, s32, s32);
 
 void func_8028D27C(void) {
     V8028D p;
@@ -34,9 +34,9 @@ void func_8028D27C(void) {
     d.y += effectAnchor.vel.y * scale;
     d.z += effectAnchor.vel.z * scale;
     if (gPlayerActor->unk98 == 0) {
-        func_802A5EC4(&p, &d, D_217BEC, 0, 1, gPlayerActor->unk40);
+        spawnEffectNode(&p, &d, D_217BEC, 0, 1, gPlayerActor->unk40);
     } else {
-        func_802A5EC4(&p, &d, D_217C4C, 0, 1, gPlayerActor->unk40);
+        spawnEffectNode(&p, &d, D_217C4C, 0, 1, gPlayerActor->unk40);
     }
 }
 

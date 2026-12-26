@@ -5,7 +5,7 @@ f32 func_80236880(V3 *, V3 *);
 void func_8023A0DC(f32, f32, f32, V3 *, void *);
 void func_80270E0C(f32);
 void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
-void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
+void spawnEffectNode(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *gPlayerMotion;
 extern Obj effectAnchor;
@@ -61,7 +61,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     } else {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, gPlayerMotion->rot);
     } } while (0); } while (0);
-    func_802A5EC4(&off, &out, D_217B6C, 0, 1, gPlayerActor[0x40]);
+    spawnEffectNode(&off, &out, D_217B6C, 0, 1, gPlayerActor[0x40]);
     func_80270E0C(*(f32 *)0x2144F8);
 }
 

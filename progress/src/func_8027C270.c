@@ -65,7 +65,7 @@ void func_80272314(s16, s32);
 u16 func_80273800(void);
 void func_8023204C(f32, f32, f32);
 u8 func_8026F8FC(void);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_80273E28(void);
 void func_8027CBC8(void);
 void func_802745C4(s32, s32, s32, s32);
@@ -91,7 +91,7 @@ void func_8027C270(void) {
     if (gPlayerMotion->m28 > gPlayerActor->mB4) {
         gPlayerMotion->m28 = gPlayerActor->mB4;
     }
-    func_80270E5C();
+    updatePlayerDamage();
     switch (gPlayerActor->m3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

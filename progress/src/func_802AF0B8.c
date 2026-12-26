@@ -52,7 +52,7 @@ void func_80297254(Part *);
 void spawnEffect(s32, Vec3 *, s32 *, f32, f32, s32);
 void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
 void func_802A6448(Obj *);
-void func_802A64B0(Obj *, s32);
+void playSweepSlotSound(Obj *, s32);
 void func_802A6508(Obj *, s32);
 void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
@@ -142,7 +142,7 @@ void func_802AF0B8(Obj *arg0) {
         break;
     case 2:
         if (arg0->timer <= 80.0f) {
-            func_802A64B0(arg0, 2);
+            playSweepSlotSound(arg0, 2);
             arg0->m20 = 0.0f;
             arg0->state++;
             for (i = 0; i < 6; i++) {

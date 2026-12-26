@@ -45,7 +45,7 @@ extern ActorTuning D_00212078[];
 extern u8 D_80035400[], D_80035408[];
 
 void func_80273BCC(void);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 s32 func_8026EE9C(s32);
 s32 func_8026F8FC(void);
 f32 func_80272260(void);
@@ -87,7 +87,7 @@ void func_80288F70(void) {
     s32 actionId, actionFrames;
 
     func_80273BCC();
-    func_80270E5C();
+    updatePlayerDamage();
     if (gPlayerActor->unk3B != 0x17) {
         func_8026EE9C(0x17);
     }

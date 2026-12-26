@@ -6,7 +6,7 @@ extern char *cameraTargets;
 extern float D_80075584;
 extern int D_8007B0F8;
 extern char D_8002DC0C[];
-void func_80237F4C();
+void addSpotLightToRooms();
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_80239A3C(f32);
@@ -16,7 +16,7 @@ void func_80247518(void) {
     float *p;
     int *q;
     int i;
-    if (D_8007B0F8 != 0) func_80237F4C(D_80031C50);
+    if (D_8007B0F8 != 0) addSpotLightToRooms(D_80031C50);
     D_80072BFC = 0;
     if (D_8002DBD0[1] == 0xE) {
         i = 0xD;
@@ -37,6 +37,6 @@ body:
         q[-7] = *(int *)&sp10[0];
         q[-6] = *(int *)&sp10[1];
         q[-5] = *(int *)&sp10[2];
-        do { func_80237F4C(q - 7, *(int *)&sp10[0], *(int *)&sp10[1], *(int *)&sp10[2]); } while (0);
+        do { addSpotLightToRooms(q - 7, *(int *)&sp10[0], *(int *)&sp10[1], *(int *)&sp10[2]); } while (0);
     }
 }

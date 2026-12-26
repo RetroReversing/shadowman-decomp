@@ -8,8 +8,8 @@ typedef struct {
 } StreamHeader;
 extern StreamHeader D_800512D8;
 extern s16 D_80028828;
-extern s16 D_8002882A;
-extern s16 D_8002882C;
+extern s16 huffBitWindow;
+extern s16 huffBitsLeft;
 extern s16 D_8002882E;
 extern s16 D_80028830;
 
@@ -23,8 +23,8 @@ s32 func_8011B460(s32 *data, u32 clock, s32 *frames) {
     D_8002882E = 0;
     D_80028830 = 0;
     D_80028828 = 0;
-    D_8002882A = 0;
-    D_8002882C = 0;
+    huffBitWindow = 0;
+    huffBitsLeft = 0;
     *frames = D_800512D8.frames;
     return (u64)((s64)D_800512D8.samples * 256000000) / clock;
 }

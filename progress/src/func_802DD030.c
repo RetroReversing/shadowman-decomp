@@ -30,7 +30,7 @@ s32 func_80114D60(void *, s32, s32, void *);
 void func_80115764(void);
 void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
-s32 func_802DD200(Pfs802DD030 *);
+s32 pfsRepairCorruptDirs(Pfs802DD030 *);
 s32 func_802DE330(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
 void func_802DEC84(u16 *, u16 *, u16 *);
@@ -95,7 +95,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     if (ret != 0) {
         return ret;
     }
-    ret = func_802DD200(pfs);
+    ret = pfsRepairCorruptDirs(pfs);
     pfs->status |= 1;
     return ret;
 }

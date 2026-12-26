@@ -21,7 +21,7 @@ typedef struct
   V2BCB58 pos;
 } P2BCB58;
 f32 func_8011B7E0(f32, f32);
-s32 func_8011BA20(void *, s32, s32);
+s32 memsetBytes(void *, s32, s32);
 extern s32 D_800458F0;
 extern s32 gFragTimeSteps[];
 extern E2BCB58 *D_8007555C;
@@ -44,7 +44,7 @@ void func_802BCB58(void)
   s32 j;
   E2BCB58 *e;
   V2BCB58 *p;
-  func_8011BA20(&v, 0, 0xC);
+  memsetBytes(&v, 0, 0xC);
   i = 5;
   if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
   {

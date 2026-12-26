@@ -25,7 +25,7 @@ void func_8022DDD0(s32, s32, s32, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 Puff *func_802A3AD0(void *, s32);
-Debris *func_802A5EC4(void *, s32 *, s32 *, s32, s32, s32);
+Debris *spawnEffectNode(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 effectSourcePoints;
 extern Vec3A4D64 *D_80045AA0;
@@ -55,7 +55,7 @@ void func_802A4D64(Emitter *arg0) {
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
-                debris = func_802A5EC4(arg0, &effectSourcePoints, &D_21782C, 0, 1, 0);
+                debris = spawnEffectNode(arg0, &effectSourcePoints, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
                         debris->vel.x = randomFloatRange(4.0f);

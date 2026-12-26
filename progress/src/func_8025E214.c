@@ -25,7 +25,7 @@ extern s32 func_801186D0(char *, const char *, ...);
 extern void func_8011BFB0(char *, const char *);
 extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80221CE8(const void *, char *, s32, s32, s32, Color, f32, f32);
+extern void drawTextString(const void *, char *, s32, s32, s32, Color, f32, f32);
 extern const char *func_802DB2C4(u16);
 extern const u8 D_100F80[];
 extern const char D_20B078[], D_20B210[], D_20B280[];
@@ -98,7 +98,7 @@ void func_8025E214(void) {
             }
             break;
         }
-        func_80221CE8(D_100F80, text, 0, textY, 1, color, 1.0f, 1.0f);
+        drawTextString(D_100F80, text, 0, textY, 1, color, 1.0f, 1.0f);
     }
 
     i = 0;

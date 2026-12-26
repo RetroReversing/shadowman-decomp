@@ -1,5 +1,5 @@
 s32 *func_801043F8();
-s32 func_8011BA20();
+s32 memsetBytes();
 void *func_80233CD8();
 extern s32 *D_80030C54;
 extern s32 gPointBucketLast;
@@ -33,7 +33,7 @@ char *out;
                 if (rec == NULL) goto next_record;
                 {
                     tbl = *(void **)((char *)rec + 0x6C);
-                    func_8011BA20(base, -1, 0x20);
+                    memsetBytes(base, -1, 0x20);
                     if (tbl != NULL) {
                         cnt = 0;
                         j = 0;

@@ -15,7 +15,7 @@ typedef struct {
 
 void getLookAngles(f32 *, f32 *, f32 *);
 void func_802399E4(f32);
-void func_80239FCC(void *, void *, void *);
+void mtxRotateVec(void *, void *, void *);
 extern f32 D_8002D2E0[];
 extern f32 D_8002D2F0[];
 extern f32 D_8002D300[];
@@ -145,7 +145,7 @@ void cameraUpdate(void *camera)
         if ((stick < 0 ? -stick : stick) >= 31) {
             cam->tgt[0] -= stick * *(f32 *)0x20232C;
         }
-        func_80239FCC(cam->vel, step, cam->unk6C);
+        mtxRotateVec(cam->vel, step, cam->unk6C);
         cam->pos[0] += step[0];
         cam->pos[1] += step[1];
         cam->pos[2] += step[2];

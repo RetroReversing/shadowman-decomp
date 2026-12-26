@@ -4,7 +4,7 @@ s32 randomInt();
 f32 randomFloatUpTo(f32);
 s32 func_80232BD8(s32, f32, s32);
 f32 func_8023B800();
-s32 func_80267F78(f32, void *, s32, s32);
+s32 spawnSurfaceEffect(f32, void *, s32, s32);
 s32 func_802A1140(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char stepperSoundPos[];
 extern char D_8007DB88[];
@@ -58,7 +58,7 @@ void func_802A088C(void *arg0)
       {
         if ((*((f32 *) (((s8 *) arg0) + 0x10))) <= 0.0f)
         {
-          func_80267F78(*((f32 *) 0x215EE4), arg0, 0, -1);
+          spawnSurfaceEffect(*((f32 *) 0x215EE4), arg0, 0, -1);
           *((f32 *) (((s8 *) arg0) + 0x10)) = *((f32 *) 0x215EE8);
         }
       }

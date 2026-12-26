@@ -36,7 +36,7 @@ s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK updateObjectVelocity(M2C_UNK *);                   /* extern */
 M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80267600();                            /* extern */
+M2C_UNK updateWaterSurfaceEffects();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 effectGetHandle(M2C_UNK);                         /* extern */
 void drawGroundShadow(void *, f32, f32, f32, s32); /* extern */
@@ -460,7 +460,7 @@ block_19:
             func_802BAB68();
             func_802BE0A8(effectAnchor.position.x, effectAnchor.position.y, effectAnchor.position.z);
             if (D_8007DB9B == 0) {
-                func_80267600();
+                updateWaterSurfaceEffects();
                 func_802CC1F0();
             }
             func_802BD2B0();

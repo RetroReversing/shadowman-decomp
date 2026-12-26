@@ -67,7 +67,7 @@ s32 func_8026FDD8(f32, s32);
 void func_80270090(u8);
 s32 func_80270430(s32);
 void func_802705B8(s32);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_80271370(void);
 u8 func_80271F04(s32, s32, s32);
 s32 func_80271F88(s32, s32);
@@ -112,7 +112,7 @@ void func_80288780(void) {
     func_80273BCC();
     actor = gPlayerActor;
     if (actor->unk90 == 0) {
-        func_80270E5C();
+        updatePlayerDamage();
     } else {
         if (actor->unk10C->unk04 != 4 && actor->unk1C != 0) {
             if (D_8007DB80 == 1) {

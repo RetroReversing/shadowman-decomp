@@ -36,7 +36,7 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
 }
 
 static inline Player64180 *player64180(void) { return &effectAnchor; }
-void updateCameraOrbit(Camera64180 *camera) {
+/* Per-frame camera update: picks the desired eye position and look target for cameraMode, eases the camera toward it, and writes look angles to camera->output. */ void updateCameraOrbit(Camera64180 *camera) {
     Vec64180 desired;
     Vec64180 target;
     Vec64180 weights;

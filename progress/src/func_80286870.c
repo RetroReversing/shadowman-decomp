@@ -26,7 +26,7 @@ typedef struct
 u32 randomInt(void);
 void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
-unsigned int func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
+unsigned int spawnEffectNode(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *gPlayerMotion;
 extern G_6870 effectAnchor;
 extern I_6870 *gPlayerActor;
@@ -64,7 +64,7 @@ void func_80286870(void)
   vel.y = (effectAnchor.pos.y - gPlayerMotion->pos.y) + temp;
   vel.z = (effectAnchor.pos.z - gPlayerMotion->pos.z) - a;
   vel.y = inline_fn(vel.y);
-  func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, gPlayerActor->unk40);
+  spawnEffectNode(&pos, &vel, D_00217C0C, 0, 1, gPlayerActor->unk40);
 }
 
 

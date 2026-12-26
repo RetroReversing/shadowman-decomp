@@ -35,7 +35,7 @@ void func_8022D6A8(s32, s32, s32);
 void func_8022D91C(s32, s32, s32, s32);
 void func_8022D538(void);
 void osViSwapBuffer(s32);
-void func_8011BA20(s32, s32, s32, s32);
+void memsetBytes(s32, s32, s32, s32);
 void osWritebackDCacheAll(void);
 void func_80116200(VidRegs *);
 void func_80116250(s32);
@@ -74,7 +74,7 @@ void func_8022DAF0(s32 mode)
   D_8002D200 = D_8002C110 * 0.003125f; D_8002D204 = D_8002C112 * 0.004166667f; D_8002D208 = 1.0f / D_8002D200; D_8002D20C = 1.0f / D_8002D204;
   osViSwapBuffer(D_8002C114[D_8002C240]);
   next = D_8002C240 + 1; next -= next / 2 * 2; D_8002C240 = next;
-  func_8011BA20(D_8002C114[0], 0, (D_8002C110 * D_8002C112) * 4, D_8002C110);
+  memsetBytes(D_8002C114[0], 0, (D_8002C110 * D_8002C112) * 4, D_8002C110);
   if (changed)
   {
     osWritebackDCacheAll();

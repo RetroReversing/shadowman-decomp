@@ -66,7 +66,7 @@ s32 func_80268AF8(s32);
 s32 gameFlagIsSet(s32);
 u8 func_8026F8FC(void);
 void func_80270090(u8);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 void func_80272260(void);
 void func_80273BCC(void);
 void func_80273E28(void);
@@ -101,7 +101,7 @@ void func_80274204(s32);
 void func_8027206C(s32, s32);
 u8 func_802757B4(s32, f32);
 void applyActorScale(void *);
-void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
+void updateEntryAim(s32, s32, void *, void *, void *, void *, f32);
 
 void func_80290BE0(void) {
     Obj *p8007AFF8;
@@ -129,7 +129,7 @@ void func_80290BE0(void) {
     }
     func_80273BCC();
     if (!func_8026F8FC()) return;
-    func_80270E5C();
+    updatePlayerDamage();
     func_80272260();
     f = -90.0f;
     D_8007B264 = f;
@@ -307,9 +307,9 @@ L27C:
             func_8026F078(0x16);
             if (func_80272354(7, D_212078[gPlayerActor->f40].f10) == 1) break;
         }
-        func_802BC4F0(7, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
-        func_802BC4F0(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
-        func_802BC4F0(9, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B268);
+        updateEntryAim(7, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
+        updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
+        updateEntryAim(9, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B268);
         gPlayerActor->f54 = 0xA;
         func_80272100(6);
         return;

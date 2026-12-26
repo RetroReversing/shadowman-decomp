@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomInt();                                /* extern */
-M2C_UNK func_8011BA20(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 f32 randomFloatRange(f32);                             /* extern */
 f32 randomFloatUpTo(f32);                             /* extern */
 M2C_UNK func_8029ACC8(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
@@ -29,7 +29,7 @@ void func_802825E4(void) {
     f32 temp_fs0;
     f32 temp_fs0_2;
 
-    func_8011BA20(sp60, 0, 0xC);
+    memsetBytes(sp60, 0, 0xC);
     sp20[0] = M2C_FIELD(gPlayerMotion, f32 *, 0x24);
     temp_fs0 = *(f32 *)0x214BE4;
     sp20[1] = M2C_FIELD(gPlayerMotion, f32 *, 0x28) + *(f32 *)0x214BE0;

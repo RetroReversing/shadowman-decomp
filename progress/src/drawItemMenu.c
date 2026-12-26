@@ -38,7 +38,7 @@ extern f32 D_8002D200;
 extern f32 D_8002D204;
 void func_80104980(s32, s32, s32, s32);
 s32 func_801186D0(u8 *, u8 *, ...);
-void func_80221CE8(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
+void drawTextString(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
 /* Draws the item menu: frame, selected item's label and stats, the item grid with selection highlight, and the cursor. */ void drawItemMenu(void)
@@ -52,18 +52,18 @@ void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u
   func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
   if (D_80074C39 < 17) {
     if (D_800309F0[D_80074C39].enabled) {
-      func_80221CE8(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
+      drawTextString(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
       func_801186D0(text, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][1]);
-      func_80221CE8(D_100F80, text, 207, 188, 2, textColor, 1.0f, 1.0f);
+      drawTextString(D_100F80, text, 207, 188, 2, textColor, 1.0f, 1.0f);
       func_801186D0(text, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][0]);
-      func_80221CE8(D_100F80, text, 220, 210, 2, textColor, 1.0f, 1.0f);
+      drawTextString(D_100F80, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
   } else if (D_80074C39 == 19) {
-    func_80221CE8(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
+    drawTextString(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
   }
   func_801186D0(text, D_20B3BC, D_80075F48);
-  func_80221CE8(D_100F80, text, 233, 188, 0, textColor, 1.0f, 1.0f);
-  func_80221CE8(D_100F80, D_20B3C4, 246, 210, 0, textColor, 1.0f, 1.0f);
+  drawTextString(D_100F80, text, 233, 188, 0, textColor, 1.0f, 1.0f);
+  drawTextString(D_100F80, D_20B3C4, 246, 210, 0, textColor, 1.0f, 1.0f);
   itemIndex = 0;
   for (row = 0; row < 5; row++) {
     for (col = 0; col < 4; col++, itemIndex++) {

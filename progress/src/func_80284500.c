@@ -6,14 +6,14 @@ f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 s32 playPositionalSound();
 u32 randomInt(void);
 void func_80270E0C(f32);
-void func_80270E5C(void);
+void updatePlayerDamage(void);
 s32 func_802745C4(s32, s32, s32, s32);
 void func_80284744(void);
 void func_80284A00(void);
 void func_80284B3C(void);
 
 void func_80284500(void) {
-    func_80270E5C();
+    updatePlayerDamage();
     switch (gPlayerActor->state) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

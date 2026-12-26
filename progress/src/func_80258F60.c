@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec58F60;
 typedef struct { s32 state; Vec58F60 pos; f32 angle; s32 sound; } Data58F60;
 typedef struct { u8 pad0[0x24]; Vec58F60 pos; u8 pad30[4]; u8 unk34[0x38]; Data58F60 *data; u8 pad70[0xA]; s16 flag; } Obj58F60;
 typedef struct { u8 pad0[8]; Obj58F60 *obj; } Arg58F60;
-s8 *func_8011BA20(void *, s8, s32);
+s8 *memsetBytes(void *, s8, s32);
 void func_80239F50(void *, void *, void *);
 s32 func_80109918(void *, s32, s32);
 void func_8026E4E8(void *, s32);
@@ -13,7 +13,7 @@ void func_80258F60(Arg58F60 *arg0) {
     Obj58F60 *obj;
     Data58F60 *data;
 
-    func_8011BA20(&rot, 0, sizeof(rot));
+    memsetBytes(&rot, 0, sizeof(rot));
     obj = arg0->obj;
     data = obj->data;
     switch (data->state) {

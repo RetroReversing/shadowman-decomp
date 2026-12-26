@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec65F64;
 typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent65F64;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65F64 *table; } Hdr65F64;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65F64;
-void func_8011BA20(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
 s32 func_8022B114(s32, f32, f32, s32);
@@ -12,7 +12,7 @@ void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
-s32 func_802A5EC4(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
+s32 spawnEffectNode(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
 void playSpiritSound(void *, s32);
 extern char D_2179AC[];
 extern s8 D_80030E59;
@@ -47,8 +47,8 @@ void func_80265F64(s32 arg0) {
     Vec65F64 second;
     f32 speed;
 
-    func_8011BA20(&first, 0, 0xC);
-    func_8011BA20(&second, 0, 0xC);
+    memsetBytes(&first, 0, 0xC);
+    memsetBytes(&second, 0, 0xC);
     switch (arg0) {
     case 0:
         dir = first;
@@ -90,7 +90,7 @@ void func_80265F64(s32 arg0) {
             pos.z = sweepState.z;
         }
     }
-    if (func_802A5EC4(&pos, &vel, D_2179AC, 0, 0, 0) != 0) {
+    if (spawnEffectNode(&pos, &vel, D_2179AC, 0, 0, 0) != 0) {
         f32 temp;
         func_8026B618(arg0, 1);
         func_8026B718(arg0, 0);

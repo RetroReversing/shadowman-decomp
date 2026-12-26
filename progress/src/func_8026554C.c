@@ -9,7 +9,7 @@ void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s8);
 void func_8026B718(s32, s8);
-void func_802A5EC4(void *, void *, void *, s32, s32, s32);
+void spawnEffectNode(void *, void *, void *, s32, s32, s32);
 extern u8 D_0021790C[];
 extern f32 D_0020DEC0;
 extern u8 D_80030E8C[];
@@ -89,8 +89,8 @@ void func_8026554C(s32 arg0) {
             pos.z = sweepState.pos.z;
         }
     }
-    func_802A5EC4(&pos, &dir, D_0021790C, 0, 0, 0);
-    func_802A5EC4(&pos, &dir, D_0021790C + 0x120, 0, 0, 0);
+    spawnEffectNode(&pos, &dir, D_0021790C, 0, 0, 0);
+    spawnEffectNode(&pos, &dir, D_0021790C + 0x120, 0, 0, 0);
     func_8026B618(arg0, 1);
     func_8026B718(arg0, 0);
 }

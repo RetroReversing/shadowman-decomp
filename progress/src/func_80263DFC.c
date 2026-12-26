@@ -12,7 +12,7 @@ typedef struct { u8 pad00[4]; u16 flags; u8 pad06[0x32]; } AnimEntry;
 typedef struct { u8 pad00[4]; s16 cur; u8 pad06[0x2A]; AnimEntry *entries; } AnimObj;
 typedef struct { u8 pad00[4]; f32 unk04; u8 pad08[0x14]; f32 unk1C; u8 pad20[4]; Vec3f pos; } PlayerObj;
 
-void func_8011BA20(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 void func_80239A3C(f32);
 void transformPointByMatrix(AnimObj *, s32, Vec3f *, Vec3f *);
 extern f32 D_8002D390[3][3];
@@ -43,7 +43,7 @@ void func_80263DFC(CamState *cam) {
     s32 v;
     s32 temp;
 
-    func_8011BA20(&dir, 0, sizeof(Vec3f));
+    memsetBytes(&dir, 0, sizeof(Vec3f));
     v = D_80059098;
     if (v > 10) {
         temp = v - 10;

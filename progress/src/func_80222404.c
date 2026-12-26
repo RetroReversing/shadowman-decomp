@@ -1,4 +1,4 @@
-void func_8011BA20(void *, u32, u32);
+void memsetBytes(void *, u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void func_801069C0(void *, s32, s32, s32);
 void func_80116EB0(void *, void *, s32);
@@ -11,10 +11,10 @@ void func_80222404(void) {
     u8 *s2;
 
     s2 = D_80058EF0;
-    func_8011BA20(s2, 0, 0x18);
+    memsetBytes(s2, 0, 0x18);
     *(s32 *)(s2 + 0) = 1;
     *(s32 *)(s2 + 0xC) = 2;
-    func_8011BA20(gControllerState, 0, 0x1C8);
+    memsetBytes(gControllerState, 0, 0x1C8);
     s0 = gControllerState + 0x114;
     osCreateMesgQueue(s0, gControllerState + 0x12C, 0x14);
     func_801069C0(D_222258, 0x100, 0x78, 8);

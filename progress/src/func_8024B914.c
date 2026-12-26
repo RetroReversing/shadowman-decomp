@@ -1,5 +1,5 @@
 void playPositionalSound(s32, void *, s32);
-void func_802A5EC4(void *, void *, void *, s32, s32, s32);
+void spawnEffectNode(void *, void *, void *, s32, s32, s32);
 extern s32 D_21788C;
 extern s32 gFragDecaySteps;
 typedef struct { f32 x, y, z; } V8024B914;
@@ -65,14 +65,14 @@ void func_8024B914(A8024B914 *arg0) {
             p.x += dir.x;
             p.y += dir.y;
             p.z += dir.z;
-            func_802A5EC4(&p, &dir, &D_21788C, 0, 2, 0);
+            spawnEffectNode(&p, &dir, &D_21788C, 0, 2, 0);
             dir.x = -dir.x;
             dir.z = -dir.z;
             p = saved;
             p.x += dir.x;
             p.y += dir.y;
             p.z += dir.z;
-            func_802A5EC4(&p, &dir, &D_21788C, 0, 2, 0);
+            spawnEffectNode(&p, &dir, &D_21788C, 0, 2, 0);
         }
         if (data->timer > data->f14) {
             data->f18 = 0;

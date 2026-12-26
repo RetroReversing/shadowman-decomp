@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x34]; Vec_AA41C pos; u8 pad
 s32 func_80109918(Vec_AA41C *, s32, s16);
 void func_80239A94(f32);
 void func_802A5D00(void *, f32 *);
-void func_802A5EC4(Vec_AA41C *, Vec_AA41C *, void *, s32, s32, s32);
+void spawnEffectNode(Vec_AA41C *, Vec_AA41C *, void *, s32, s32, s32);
 extern const s16 D_216C26;
 extern u8 D_217A8C[];
 extern f32 D_8002D3C0[9];
@@ -35,7 +35,7 @@ void func_802AA41C(Obj_AA41C *obj)
     mul_AA41C(&a, src, D_8002D3C0);
     angle += step;
     mul_AA41C(&b, &a, m);
-    func_802A5EC4(&obj->pos, &b, D_217A8C, 2, 0, 0);
+    spawnEffectNode(&obj->pos, &b, D_217A8C, 2, 0, 0);
   }
   obj->unk1C = func_80109918(&obj->pos, 0x7F, D_216C26);
 }

@@ -78,7 +78,7 @@ s32 func_80296A04(s32);
 void drawSpiritTrail(void *);
 void playSpiritSound(void *, s32);
 
-void updateSpiritHoming(SpiritObject *obj) {
+/* Homes a spirit object toward the player once it is close enough, then animates it, draws its trail and billboard, and updates its alpha. */ void updateSpiritHoming(SpiritObject *obj) {
     SpiritVec delta;
     SpiritDraw draw;
     SpiritAttachment *attachment = obj->attachment;

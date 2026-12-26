@@ -16,7 +16,7 @@ typedef struct {
     V3_4AD4 unk84;
 } O_4AD4;
 extern V3_4AD4 effectSourcePoints;
-void func_802A64B0(void *, s32);
+void playSweepSlotSound(void *, s32);
 void func_802A6508(s32, s32);
 void func_802A6588(s32, void *);
 
@@ -45,7 +45,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         arg0->unk84.z = 0.0f;
         arg0->flags |= 4;
         arg0->unk6C = effectSourcePoints;
-        func_802A64B0(arg0, 2);
+        playSweepSlotSound(arg0, 2);
         {
             u8 state = arg0->state;
             f32 value = *(f32 *)0x216A9C;

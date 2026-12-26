@@ -42,8 +42,8 @@ s32 randomInt(void);
 s32 func_8022DEA0(void);
 s32 applyActorScale(G8028C4B0 *);
 s32 gameFlagIsSet(s32);
-void func_80270E5C(void);
-void func_8028C94C(void);
+void updatePlayerDamage(void);
+void stepPlayerSequence(void);
 void func_80270090(s32);
 void func_8028C79C(void);
 void func_80274A90(s32, void *, s32);
@@ -89,12 +89,12 @@ void func_8028C4B0(void) {
         playPositionalSound(0x12, (s32)gPlayerMotion + 0x24, 0, r / 127);
     }
     if (gPlayerActor->m9E == -1) {
-        func_8028C94C();
+        stepPlayerSequence();
     }
     if ((s16)D_212078[gPlayerActor->m40].m4 / 2 >= gPlayerActor->m5A) {
         gPlayerActor->mC0 = 1.0f;
     }
-    func_80270E5C();
+    updatePlayerDamage();
     gPlayerMotion->m64->mC = 0;
     gPlayerMotion->m64->mE = 0;
     gPlayerMotion->m64->m10 = 0;

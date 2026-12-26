@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80108AAC();
 s32 func_80108B30();
 s32 randomInt();
-s32 func_80267B80();
+s32 playStepperEffect();
 s32 func_80268AF8();
 s32 func_80268E6C();
 extern char D_209890[];
@@ -67,7 +67,7 @@ block_15:
                     }
                 }
                 if ((temp_s0 == 0) && (D_8007DB7F == 0) && (D_8007551C != 0x66)) {
-                    func_80267B80(stepperSoundPos, 0xA, -1);
+                    playStepperEffect(stepperSoundPos, 0xA, -1);
                 }
             }
         } else {

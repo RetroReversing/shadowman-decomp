@@ -7,7 +7,7 @@ void func_802401D0(void *, void *, f32);
 void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s8);
-s32 func_802A5EC4(Vec65858 *, Vec65858 *, void *, s32, s32, s32);
+s32 spawnEffectNode(Vec65858 *, Vec65858 *, void *, s32, s32, s32);
 void playSpiritSound(Vec65858 *, s32);
 extern char D_21784C[];
 extern u8 D_80030EA4[];
@@ -81,7 +81,7 @@ void func_80265858(s32 arg0) {
             pos.z = sweepState.z;
         }
     }
-    if (func_802A5EC4(&pos, &vel, D_21784C, 0, 0, 0) == 0) {
+    if (spawnEffectNode(&pos, &vel, D_21784C, 0, 0, 0) == 0) {
         playSpiritSound(&pos, 0x48);
         D_80030EA4[arg0] = 0;
     } else {

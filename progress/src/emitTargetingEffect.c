@@ -42,7 +42,7 @@ extern f32 D_8007559C[3][3];
 extern s32 func_80108B30(void);
 extern void func_80109DB4(s32);
 extern s32 randomInt(void);
-extern s8 *func_8011BA20(s8 *, s8, s32);
+extern s8 *memsetBytes(s8 *, s8, s32);
 extern void func_8022B114(s32, f32, f32, f32);
 extern f32 randomFloatRange(f32);
 extern f32 randomFloatUpTo(f32);
@@ -52,7 +52,7 @@ extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
 extern void *func_802A1140(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
-extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
+extern s32 spawnEffectNode(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void playSpiritSound(void *, s32);
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
 {
@@ -78,8 +78,8 @@ void emitTargetingEffect(s32 mode)
   Vec3f effectDirection;
   f32 scale;
   u32 i;
-  func_8011BA20((s8 *) (&left), 0, sizeof(left));
-  func_8011BA20((s8 *) (&right), 0, sizeof(right));
+  memsetBytes((s8 *) (&left), 0, sizeof(left));
+  memsetBytes((s8 *) (&right), 0, sizeof(right));
   left.x = D_80030E74.x;
   left.y = D_80030E74.y;
   left.z = D_80030E74.z;
@@ -143,7 +143,7 @@ void emitTargetingEffect(s32 mode)
       position.z = sweepState.position.z;
     }
   }
-  if (func_802A5EC4(&position, &direction, D_21780C, 0, 0, 0) == 0)
+  if (spawnEffectNode(&position, &direction, D_21780C, 0, 0, 0) == 0)
   {
     if (func_80108B30() == 0)
     {

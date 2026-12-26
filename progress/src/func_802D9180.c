@@ -1,7 +1,7 @@
 typedef s32 M2C_UNK;
 M2C_UNK func_80116D80(M2C_UNK *, s32 *, M2C_UNK);
 M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
-s32 func_8021E320(M2C_UNK);
+s32 allocVertexScratch(M2C_UNK);
 M2C_UNK func_802295C0(s32, s32);
 M2C_UNK loadSaveFile(s32, s32);
 u32 mapSaveStatus(s32);
@@ -18,7 +18,7 @@ void func_802D9180(s32 arg0) {
     s32 temp_v0;
     u32 r;
 
-    temp_v0 = func_8021E320(0x4900);
+    temp_v0 = allocVertexScratch(0x4900);
     *(s32 *)((s8 *)&saveRequest + 0) = 6;
     *(s16 *)((s8 *)&saveRequest + 6) = 0;
     *(s32 *)((s8 *)&saveRequest + 0xC) = 0;

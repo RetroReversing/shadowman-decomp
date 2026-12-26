@@ -4,7 +4,7 @@ typedef struct { u8 p0[0x2C]; } Info61DB8;
 typedef struct { u8 p0[8]; s16 unk8; u8 pA[0x2A]; } Row61DB8;
 void *func_80109918(s32, s32, s32);
 u32 randomInt(void);
-s8 *func_8011BA20(s8 *, s8, s32);
+s8 *memsetBytes(s8 *, s8, s32);
 void *func_80233CD8(s32, s32);
 Obj61DB8 *spawnObjectFromDef(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
@@ -60,7 +60,7 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
         if (obj->unk16 != 0x10) {
             func_802D20C0(arg1, obj);
             if (arg1 == 0x19B) {
-                func_8011BA20(D_80073330, 0, 0x18);
+                memsetBytes(D_80073330, 0, 0x18);
                 D_80072CB0 = obj;
             }
             if (func_8026D7D0(D_20DC7C) == arg0->unk20) {

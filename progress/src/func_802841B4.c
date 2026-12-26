@@ -1,5 +1,5 @@
 void transformPointByMatrix(s32, s32, s32 *, s32 *, f32, f32, s32);
-void func_80267F78(f32, s32, s32, s32);
+void spawnSurfaceEffect(f32, s32, s32, s32);
 void func_80298994(s32 *, s32 *);
 extern s32 D_212078;
 extern s32 D_80033A00;
@@ -24,5 +24,5 @@ void func_802841B4(void)
   temp_fa0 = (f32) (temp_v1[0x24] * 0x64);
   temp_fv0f = (temp_fa0 * (*((f32 *) (temp_v1 + 0x34)))) * (*((f32 *) 0x214D90));
   gPlayerActor[0x41] = (unsigned short) ((u8) (gPlayerActor[0x41] + (((s32) temp_fv0f) / 100)));
-  func_80267F78(temp_fa0, gPlayerMotion + 0x24, 4, -1);
+  spawnSurfaceEffect(temp_fa0, gPlayerMotion + 0x24, 4, -1);
 }

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x3E]; s16 count; } Model;
 typedef struct { s32 unk0; u8 pad4[4]; s32 unk8; u8 padC[4]; u32 type; u8 pad14[2]; u8 unk16; u8 pad17[0xD]; Timer *timer; } Effect;
 typedef struct { u8 pad0[0x10C]; Model *model; } Actor;
 extern f32 D_8007DB88[];
-s8 *func_8011BA20(void *, s32, s32);
+s8 *memsetBytes(void *, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void transformPointByMatrix(void *, s32, void *, void *);
@@ -20,8 +20,8 @@ void func_802B9940(Effect *arg0, Actor *arg1) {
         s32 count;
         s32 i;
 
-        func_8011BA20(&offset, 0, sizeof(Vec3));
-        func_8011BA20(&dir, 0, sizeof(Vec3));
+        memsetBytes(&offset, 0, sizeof(Vec3));
+        memsetBytes(&dir, 0, sizeof(Vec3));
         timer = arg0->timer;
         model = arg1->model;
         if (timer->cur > 0.0f) {

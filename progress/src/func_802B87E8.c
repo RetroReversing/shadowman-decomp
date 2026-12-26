@@ -65,7 +65,7 @@ extern f32 effectAmountRate;
 extern u8 D_8007DB98;
 
 s32 randomInt(void);
-void func_8011BA20(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 s32 func_8021E37C(s32);
 void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
 void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
@@ -75,7 +75,7 @@ void mtxFromAngles(Vec3f *, f32 *);
 void transformPointByMatrix(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
-void func_8029CFA0(Vec3f *, Vec3f *, f32, f32);
+void spawnParticleAt(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
 void playSpiritSound(Vec3f *, s32);
@@ -191,7 +191,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       }
       if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->flags[0] == 0)
       {
-        func_8011BA20(&sp60, 0, 12);
+        memsetBytes(&sp60, 0, 12);
         gPlayerActor = arg1;
         arg1->flags |= 0x10;
         ring->flags[0] = 1;
@@ -269,7 +269,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
               sp30.x = sp30.y = sp30.z = 0.0f;
               sp30.y = randomFloatUpTo(0.6f) + 0.15f;
               t = randomFloatUpTo(4.5f) + 3.0f;
-              func_8029CFA0(&sp70, &sp30, t, randomFloatUpTo(200.0f) + 180.0f);
+              spawnParticleAt(&sp70, &sp30, t, randomFloatUpTo(200.0f) + 180.0f);
               i++;
             }
             while (i < model->count);
@@ -310,7 +310,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           model = arg1->model;
           if (model != NULL)
           {
-            func_8011BA20(&sp178, 0, 12);
+            memsetBytes(&sp178, 0, 12);
             transformPointByMatrix(model, 0, &sp178, &sp120);
           }
           else

@@ -44,7 +44,7 @@ extern u8 D_8005901C[];
 extern s32 D_2D70A8[];
 s32 func_80116D80(void *, void *, s32);
 s32 func_80116EB0(void *, void *, s32);
-void func_8011BA20(void *, s32, s32);
+void memsetBytes(void *, s32, s32);
 s32 mapSaveStatus(s32);
 void func_802DA198(void *, void *);
 u8 func_802DA654(void);
@@ -77,7 +77,7 @@ s32 func_802DA6E0(void)
         e_1 = (PEntry *) (gMenuState.index << 4);
         e_2 = (PEntry *) ((u32) e_1 - gMenuState.index);
         e_3 = (PEntry *) ((u32) gMenuState.entries + ((u32) e_2 << 2));
-        func_8011BA20(e_3, 0, sizeof(PEntry));
+        memsetBytes(e_3, 0, sizeof(PEntry));
         __builtin_memcpy(e_3->name, D_2D70A8, 6);
         e_3->unk3B = 0;
         e_3->pages = 0;

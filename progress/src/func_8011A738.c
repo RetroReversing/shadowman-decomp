@@ -10,8 +10,8 @@ typedef struct {
     s16 scale[0x50];
     s16 coef[0x100];
 } Block;
-s16 func_8011A160(s16 *, s32, s32, s32, Block *);
-s16 func_8011A334(Entry *, s16 *, s32, s16 *, Block *);
+s16 readStreamBits(s16 *, s32, s32, s32, Block *);
+s16 huffDecodeSymbols(Entry *, s16 *, s32, s16 *, Block *);
 extern s16 D_8002882E;
 extern Entry D_800288D4[];
 extern s16 D_800506B0[];
@@ -26,7 +26,7 @@ s32 func_8011A738(Block *block) {
 
     if (D_8002882E == 0) {
         D_8002882E = 1;
-        prev = func_8011A160(block->scale, 6, 16, 0, block);
+        prev = readStreamBits(block->scale, 6, 16, 0, block);
         if (prev <= 0) goto fail;
         entry->unkC += 0x60;
         for (i = 0; i < 16; i++) {
@@ -36,12 +36,12 @@ s32 func_8011A738(Block *block) {
             entry++;
         }
     } else {
-        n = func_8011A334(entry, block->scale, 16, &index, block);
+        n = huffDecodeSymbols(entry, block->scale, 16, &index, block);
         if (n != 16) return -1;
         entry += index;
         for (i = 0; i < 16; i++) { D_800506B0[i] = block->scale[i] += (prev = D_800506B0[i]); }
     }
-    n = func_8011A334(entry, block->coef, 256, &index, block);
+    n = huffDecodeSymbols(entry, block->coef, 256, &index, block);
     if (n != 256) {
 fail:   return -1;
     }

@@ -17,7 +17,7 @@ s32 func_802299E8(void *, f32);
 void *func_80229BF8(s32 *);
 void *func_80229EDC(void *, void *);
 void *func_80229F2C(void *, void *);
-s32 func_8022A3B4(s32 *, s16, s16, s32, void *, s32);
+s32 drawTextLines(s32 *, s16, s16, s32, void *, s32);
 s32 func_8022A7EC(s32 *, s32, s16);
 s32 func_8022A984(s32 *, s32, s16);
 extern s32 gControllerState;
@@ -90,12 +90,12 @@ void *func_80229F98(void) {
             }
             if ((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x100) {
                 func_8022A7EC(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0 + 0xC)), (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
-                func_8022A3B4(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0 + 0x10)), (*(s16 *)((s8 *)temp_s0 + 0x12)), (*(s32 *)((s8 *)temp_s0 + 4)), var_s1, (s32) (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
+                drawTextLines(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0 + 0x10)), (*(s16 *)((s8 *)temp_s0 + 0x12)), (*(s32 *)((s8 *)temp_s0 + 4)), var_s1, (s32) (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
                 var_a2 = (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38));
               func_8022A984(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0 + 0)), var_a2);
             } else {
                 func_8022A7EC(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0 + 0xC)), 0);
-                func_8022A3B4(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0 + 0x10)), (*(s16 *)((s8 *)temp_s0 + 0x12)), (*(s32 *)((s8 *)temp_s0 + 4)), var_s1, 0);
+                drawTextLines(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0 + 0x10)), (*(s16 *)((s8 *)temp_s0 + 0x12)), (*(s32 *)((s8 *)temp_s0 + 4)), var_s1, 0);
                 var_a2 = 0;
               func_8022A984(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0 + 0)), var_a2);
             }
@@ -107,7 +107,7 @@ void *func_80229F98(void) {
             temp_v0_2 = (*(s32 (**)(s32 *))((s8 *)temp_s0_2 + 0x18));
             if (temp_v0_2 != NULL) temp_v0_2(hoist_D_800596B0);
             func_8022A7EC(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0_2 + 0xC)), (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
-            func_8022A3B4(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0_2 + 0x10)), (*(s16 *)((s8 *)temp_s0_2 + 0x12)), (*(s32 *)((s8 *)temp_s0_2 + 4)), (*(void **)((s8 *)temp_s0_2 + 8)), (s32) (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
+            drawTextLines(hoist_D_800596B0, (*(s16 *)((s8 *)temp_s0_2 + 0x10)), (*(s16 *)((s8 *)temp_s0_2 + 0x12)), (*(s32 *)((s8 *)temp_s0_2 + 4)), (*(void **)((s8 *)temp_s0_2 + 8)), (s32) (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
             func_8022A984(hoist_D_800596B0, (*(s32 *)((s8 *)temp_s0_2 + 0)), (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)));
             (*(s16 *)((s8 *)hoist_D_800596B0 + 0x38)) = (s16) temp_s1;
         }

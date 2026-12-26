@@ -2,7 +2,7 @@ u32 randomInt(void);
 void func_8023A0DC(f32, f32, f32, f32 *, void *);
 f32 func_802759C4(f32);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
-void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
+void spawnEffectNode(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
 extern u8 *gPlayerMotion;
 extern u8 *gPlayerActor;
@@ -46,6 +46,6 @@ void func_80287D08(void)
     dir.y = (effectAnchor.pos.y - ((O287D08 *)gPlayerMotion)->pos.y - *(f32 *)0x215060) + b;
     dir.z = (effectAnchor.pos.z - ((O287D08 *)gPlayerMotion)->pos.z) - a;
     dir.y = func_802759C4(dir.y);
-    func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, gPlayerActor[0x40]);
+    spawnEffectNode(&pos.x, &dir.x, D_217AAC, 0, 1, gPlayerActor[0x40]);
 }
 

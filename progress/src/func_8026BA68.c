@@ -64,7 +64,7 @@ extern s16 D_216C56;
 
 void *func_8029BF00();
 s32 randomInt();
-void func_8011BA20();
+void memsetBytes();
 void transformPointByMatrix();
 f32 randomFloatUpTo(f32);
 void spawnEffect(s32, void *, void *, f32, f32, s32);
@@ -133,7 +133,7 @@ void func_8026BA68(s32 arg0) {
         }
         if (randomInt() % 10 >= 8) {
             f32 a;
-            func_8011BA20(&v28, 0, 0xC);
+            memsetBytes(&v28, 0, 0xC);
             switch (arg0) {
             case 0:
                 transformPointByMatrix(effectMatrices, D_80072BC8, &v28, &v38);
@@ -150,7 +150,7 @@ void func_8026BA68(s32 arg0) {
         if (D_8005276C & 3) {
             break;
         }
-        func_8011BA20(&v48, 0, 0xC);
+        memsetBytes(&v48, 0, 0xC);
         switch (arg0) {
         case 0:
             transformPointByMatrix(effectMatrices, D_80072BC8, &v48, &v58);
@@ -166,7 +166,7 @@ void func_8026BA68(s32 arg0) {
             break;
         }
         if (effectSlots.unk48[arg0] == 1) {
-            func_8011BA20(&v68, 0, 0xC);
+            memsetBytes(&v68, 0, 0xC);
             if (D_80030F74 < 29) {
                 switch (arg0) {
                 case 0:
@@ -283,7 +283,7 @@ void func_8026BA68(s32 arg0) {
         if (effectSlots.unk48[arg0] != 2) {
             break;
         }
-        func_8011BA20(mtx, 0, 0x30);
+        memsetBytes(mtx, 0, 0x30);
         {
             u32 c = effectSlots.e[arg0].f6C;
             color = c;

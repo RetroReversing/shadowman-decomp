@@ -48,7 +48,7 @@ typedef struct { s32 pad[2]; s16 unk8; s16 unkA; u8 padC[0x28]; } Ent209890;
 
 s32 playPositionalSound();
 u32 randomInt();
-void *func_8011BA20();
+void *memsetBytes();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 mtxFromAngles();
@@ -102,7 +102,7 @@ void func_80248210(Actor *arg0) {
     n = 0;
     game = D_8007BD48;
     total = 0;
-    func_8011BA20(&rot, 0, 0xC);
+    memsetBytes(&rot, 0, 0xC);
     spawned = NULL;
     if (gFragTimer != 0) {
         func_8025BF10(D_80073328);

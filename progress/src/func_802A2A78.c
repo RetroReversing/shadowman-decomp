@@ -16,7 +16,7 @@ typedef struct
   V3_2A78 unk80;
 } G_2A78;
 void func_8022EF10(f32, f32, f32, f32, u8, s32, void *);
-void func_80239FCC(void *, void *, void *);
+void mtxRotateVec(void *, void *, void *);
 void func_802401D0(void *, void *, f32);
 void func_80266C04(s32, void *);
 s32 effectGetHandle(s32);
@@ -43,7 +43,7 @@ void func_802A2A78(void)
   V3_2A78 start;
   V3_2A78 end;
   start = stepHeightState->pos;
-  func_80239FCC(D_80036BD0, &end, stepHeightState->unk3C);
+  mtxRotateVec(D_80036BD0, &end, stepHeightState->unk3C);
   sweepFilterFlags = 3;
   end.x += start.x;
   end.y += start.y;

@@ -1,8 +1,8 @@
 extern void func_802427E8(void);
 extern void func_802428D8(void);
 extern void updateSwirlEffect(void);
-extern void func_8029617C(void);
-extern void func_8029D5E0(void);
+extern void updateSwirlPhases(void);
+extern void updateSpiritMeshes(void);
 extern void func_802A5A30(void);
 typedef struct Obj96D8C Obj96D8C;
 typedef struct {
@@ -34,7 +34,7 @@ void func_80296D8C(void) {
     s32 i;
     s32 found;
 
-    func_8029D5E0();
+    updateSpiritMeshes();
     func_802428D8();
     D_8007BADC = 0;
     if (D_80075F50 & 0x800) {
@@ -72,6 +72,6 @@ void func_80296D8C(void) {
         }
     }
     updateSwirlEffect();
-    func_8029617C();
+    updateSwirlPhases();
     func_802427E8();
 }

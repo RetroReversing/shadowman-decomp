@@ -76,8 +76,8 @@ extern LitMap *D_8005E9F0;
 extern LitColor *D_8005E9F8;
 extern Vec3f D_8005EA30;
 extern LitWorld *sweepMesh;
-extern LitSave D_80061A20[];
-extern u32 D_80069720;
+extern LitSave savedShades[];
+extern u32 savedShadeCount;
 inline static float inline_fn(f32 arg0, f32 arg1)
 {
   return arg0 * arg1;
@@ -176,15 +176,15 @@ void func_80237054(Light *light)
       r = inline_fn(f, light->r);
       g = inline_fn(f, light->g);
       b = inline_fn(f, light->b);
-      if (D_80069720 >= 4000)
+      if (savedShadeCount >= 4000)
       {
         return;
       }
       if (c->used == 0)
       {
-        D_80061A20[D_80069720].color = c;
-        D_80061A20[D_80069720].saved = *((s32 *) (&c->r));
-        D_80069720++;
+        savedShades[savedShadeCount].color = c;
+        savedShades[savedShadeCount].saved = *((s32 *) (&c->r));
+        savedShadeCount++;
         c->used = 1;
       }
       r += c->r;

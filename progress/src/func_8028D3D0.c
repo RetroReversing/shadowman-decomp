@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } V3;
 void func_8023A0DC(f32, f32, f32, V3 *, void *);
-s32 func_802A5EC4();
+s32 spawnEffectNode();
 extern s32 D_217C2C;
 extern char *gPlayerMotion;
 extern char effectAnchor[];
@@ -26,5 +26,5 @@ void func_8028D3D0(void)
     delta.x = *(f32 *)(base + 0x24) - *(f32 *)(gPlayerMotion + 0x24);
     delta.y = *(f32 *)(base + 0x28) - (*(f32 *)(gPlayerMotion + 0x28) - k);
     delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(gPlayerMotion + 0x2C);
-    func_802A5EC4(&out, &delta, &D_217C2C, 0, 1, *(u8 *)(gPlayerActor + 0x40));
+    spawnEffectNode(&out, &delta, &D_217C2C, 0, 1, *(u8 *)(gPlayerActor + 0x40));
 }

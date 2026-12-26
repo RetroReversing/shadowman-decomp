@@ -3,7 +3,7 @@ s32 func_8022DDD0(s32, s32, s32, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *func_802A3AD0(s32 *, s32);
-void *func_802A5EC4(s32 *, s32 *, s32 *, s32, s32, s32);
+void *spawnEffectNode(s32 *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 effectSourcePoints;
 extern s32 effectAnchor;
@@ -85,7 +85,7 @@ for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_
           ((T0 *) temp_v0)->m1C = randomFloatUpTo(20.0f);
           ((T0 *) temp_v0)->m20 = randomFloatRange(temp_fs1);
         }
-        temp_v0_2 = func_802A5EC4(&effectAnchor, &effectSourcePoints, &D_21782C, 0, 1, 0);
+        temp_v0_2 = spawnEffectNode(&effectAnchor, &effectSourcePoints, &D_21782C, 0, 1, 0);
         if (temp_v0_2 != 0)
         {
           if (((u32) var_s1) >= 5U)

@@ -16,7 +16,7 @@ extern Gfx_802245B8 *D_800569A4;
 s32 func_802228F0(s32, f32 *);
 void *func_8021D4C0(void);
 void func_8011365C(f32 *, void *);
-Gfx_802245B8 *func_8021E344(s32);
+Gfx_802245B8 *allocGfxWords(s32);
 Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
 void func_80225660(u16);
@@ -44,14 +44,14 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     }
     func_8011365C(mtx, m);
     if ((obj->flags.half & 8) && D_80069838 != 0) {
-        dl = func_8021E344(D_80069838 + 6);
+        dl = allocGfxWords(D_80069838 + 6);
         if (dl == 0) {
             return;
         }
         gfx = func_80238A54(dl, mtx);
         a = 0x38;
     } else {
-        dl = func_8021E344(4);
+        dl = allocGfxWords(4);
         if (dl == 0) {
             return;
         }

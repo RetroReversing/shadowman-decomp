@@ -10,7 +10,7 @@ typedef struct { B_802B6C20 *unk0; C_802B6C20 *unk4; } A_802B6C20;
 extern V_802B6C20 effectSourcePoints;
 extern s16 D_00216C40;
 s32 func_80109918(void *, s32, s16);
-void func_802A64B0(void *, s32);
+void playSweepSlotSound(void *, s32);
 void func_802A6508(void *, s32);
 void func_802A6588(void *, void *);
 
@@ -33,7 +33,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
             arg0->unk51 = state + 1;
             arg0->unk30 = arg0->unk2C = value;
         }
-        func_802A64B0(arg0, 2);
+        playSweepSlotSound(arg0, 2);
         arg0->unk84 = effectSourcePoints;
     } else if (arg1 == 0) {
         E_802B6C20 *e = &arg2->unk0->unk1C[arg2->unk4->unk8];
@@ -42,7 +42,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
         arg0->unk84.z = 0.0f;
         arg0->unk50 |= 4;
         arg0->unk6C = effectSourcePoints;
-        func_802A64B0(arg0, 2);
+        playSweepSlotSound(arg0, 2);
         {
             u8 state = arg0->unk51;
             f32 value = *(f32 *)0x216B4C;

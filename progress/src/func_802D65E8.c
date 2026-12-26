@@ -12,7 +12,7 @@ void func_8021F1E0(void);
 void func_8021F4D0(void);
 void func_8021FB8C(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
 void func_80220A84(void);
-void func_80220B14(void);
+void drawSpriteList(void);
 void func_802214F8(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
 void func_802428D8(void);
@@ -42,7 +42,7 @@ void func_802D65E8(void)
   gSPSetOtherMode(D_80056998++,0xe2,2,1,4);
   gDPSetCombine(D_80056998++,0x119623,0xFF2FFFFF);
   if (D_800753E4==4 && D_8007DB7A==0 && *(u8 *)((char *)(D_800458F4*0x14+D_8007C440)+0x11)) func_8021F16C(0xF);
-  func_8021F4D0(); func_80220B14(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
+  func_8021F4D0(); drawSpriteList(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
   if (effectSlots.unk2) {
     D_8007DB68.unkC -= D_80052776*2;
     if ((s16)D_8007DB68.unkC < 0) D_8007DB68.unkC += 0xFE;

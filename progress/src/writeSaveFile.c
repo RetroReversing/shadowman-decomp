@@ -20,7 +20,7 @@ extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E064;
 extern f32 D_8004DF10[2];
-extern u8 *func_8021E320(s32);
+extern u8 *allocVertexScratch(s32);
 extern u32 func_801049E4(u8 *, u32);
 extern s32 func_80116EB0(void *, void *, s32);
 extern s32 func_80116D80(void *, s32 *, s32);
@@ -67,7 +67,7 @@ extern s32 D_8007E060;
   s32 i;
 
   D_80075F20[0] = D_80074BB3;
-  saveImage = func_8021E320(0x4900);
+  saveImage = allocVertexScratch(0x4900);
   cursor = saveImage + 4;
   *((s32 *) saveImage) = 0x11;
   header.bytes[0] = (D_80000325);

@@ -1,4 +1,4 @@
-extern s32 func_8029F6F8();
+extern s32 updateLensFlare();
 extern s32 D_8002D2B4;
 extern char D_80036BE8[];
 extern s32 D_80074CF8[];
@@ -36,7 +36,7 @@ void func_8029FC10(void)
     {
       if (isListed(*(s16 *)(obj + 0x70)) == 1 && effectSlots[0x23] == 0 && effectSlots[0xB] == 0)
       {
-        func_8029F6F8(obj);
+        updateLensFlare(obj);
       }
     }
     obj = next;

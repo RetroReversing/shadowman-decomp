@@ -1,5 +1,5 @@
 void func_80238548(void *);
-void func_80238C28(void);
+void buildObjectLights(void);
 void func_80239864(void *, void *);
 void func_80239C38(void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
@@ -22,7 +22,7 @@ extern s32 effectAnchor;
 
 void func_802383C0(u8 *arg0) {
     if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
-        func_80238C28();
+        buildObjectLights();
         return;
     }
     if (arg0 != (u8 *)&effectAnchor) {

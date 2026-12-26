@@ -72,9 +72,9 @@ typedef struct
 void func_80239480(void *);
 void func_8023959C(void *);
 f32 func_8025DA38(f32, f32, f32);
-void func_80267F78(f32, void *, s32, s32);
+void spawnSurfaceEffect(f32, void *, s32, s32);
 void *func_802A1FCC(f32, s32, s32, s32);
-void func_802A64B0(void *, s32);
+void playSweepSlotSound(void *, s32);
 void func_802A6DF4(void *);
 void func_802A73A8(void *);
 void func_802A75E4(void *, CollisionEntry *);
@@ -140,9 +140,9 @@ extern CollisionClock effectSlots;
             {
               converted += *((f64 *) 0x2162D0);
             }
-            func_80267F78((f32) converted, &owner->pos, 5, 0);
+            spawnSurfaceEffect((f32) converted, &owner->pos, 5, 0);
           }
-            func_802A64B0(owner, 2);
+            playSweepSlotSound(owner, 2);
             callback = D_8007BD70->callback;
             if (callback != NULL)
           {
@@ -236,7 +236,7 @@ extern CollisionClock effectSlots;
               {
                 converted += *((f64 *) 0x2162D8);
               }
-              func_80267F78((f32) converted, &owner->pos, 3, best->id + 0x16);
+              spawnSurfaceEffect((f32) converted, &owner->pos, 3, best->id + 0x16);
               func_802A1FCC(*((f32 *) 0x2162E0), (s32) (&effectMatrices), best->id, 0);
             }
             else
@@ -247,10 +247,10 @@ extern CollisionClock effectSlots;
               {
                 converted += *((f64 *) 0x2162E8);
               }
-              func_80267F78((f32) converted, &owner->pos, 5, best->id + 0x16);
+              spawnSurfaceEffect((f32) converted, &owner->pos, 5, best->id + 0x16);
             }
           }
-            func_802A64B0(owner, 2);
+            playSweepSlotSound(owner, 2);
             owner->speed = 0.0f;
             callback = D_8007BD70->callback;
             if (callback != NULL)

@@ -10,7 +10,7 @@ f64 func_8011B910(f64);
 void vecNormalize(Vec *);
 void transformPointByMatrix(Skeleton *, s32, Muzzle *, Vec *);
 void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
-void func_802A5EC4(Vec *, Vec *, Weapon *, s32, s32, s32);
+void spawnEffectNode(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
 extern Camera *gPlayerMotion;
 extern Player effectAnchor;
@@ -50,7 +50,7 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         delta.x += effectAnchor.dir.x * 20.0f;
         delta.y += effectAnchor.dir.y * 20.0f;
         delta.z += effectAnchor.dir.z * 20.0f;
-        func_802A5EC4(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
+        spawnEffectNode(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     } else {
         dir.x = effectAnchor.pos.x - gPlayerMotion->pos.x;
         dir.y = effectAnchor.pos.y - (gPlayerMotion->pos.y + 100.0f);
@@ -58,6 +58,6 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         dir.x += effectAnchor.dir.x * 20.0f;
         dir.y += effectAnchor.dir.y * 20.0f;
         dir.z += effectAnchor.dir.z * 20.0f;
-        func_802A5EC4(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
+        spawnEffectNode(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     }
 }

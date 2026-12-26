@@ -1,11 +1,11 @@
 extern float effectAmountRate;
 u32 randomInt(void);
-s32 func_8011BA20();
+s32 memsetBytes();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix();
 s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
-s32 func_8029CFA0(s32 *, f32 *, f32, f32);
+s32 spawnParticleAt(s32 *, f32 *, f32, f32);
 s32 playSpiritSound();
 s32 func_802B7394();
 s32 func_802BA2B0();
@@ -91,9 +91,9 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     temp_v0 = ((Rec_func_802B7A44_arg0 *) arg0)->m20;
     if (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 == 0)
     {
-      func_8011BA20(sp30, 0, 0xC);
-      func_8011BA20(sp50, 0, 0xC);
-      func_8011BA20(sp60, 0, 0xC);
+      memsetBytes(sp30, 0, 0xC);
+      memsetBytes(sp50, 0, 0xC);
+      memsetBytes(sp60, 0, 0xC);
       temp_s5 = ((Rec_func_802B7A44_arg1 *) arg1)->m10C;
       if (temp_s5 == NULL)
       {
@@ -198,7 +198,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
             sp20[0] = sp20[1] = sp20[2] = 0.0f;
             sp20[1] = randomFloatUpTo(*((f32 *) 0x217D5C)) + (*((f32 *) 0x217D60));
             temp_f20_3 = randomFloatUpTo(*((f32 *) 0x217D64)) + (*((f32 *) 0x217D68));
-            func_8029CFA0(sp40, sp20, temp_f20_3, randomFloatUpTo(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
+            spawnParticleAt(sp40, sp20, temp_f20_3, randomFloatUpTo(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
             var_s1 += 1;
           }
           while (var_s1 < ((u32) ((Rec_func_802B7A44_temp_s5 *) temp_s5)->m3E));

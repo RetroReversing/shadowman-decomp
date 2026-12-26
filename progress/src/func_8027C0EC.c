@@ -5,7 +5,7 @@ typedef struct {
 
 u32 randomInt(void);
 f32 func_802759C4(f32);
-void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
+void spawnEffectNode(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_2178AC[];
 extern Obj8027C0EC *gPlayerMotion;
 extern Obj8027C0EC effectAnchor;
@@ -34,6 +34,6 @@ void func_8027C0EC(void) {
     dir[1] = effectAnchor.y - gPlayerMotion->y - height + b;
     dir[2] = effectAnchor.z - gPlayerMotion->z - a;
     dir[1] = func_802759C4(dir[1]);
-    func_802A5EC4(pos, dir, D_2178AC, 0, 1, gPlayerActor[0x40]);
+    spawnEffectNode(pos, dir, D_2178AC, 0, 1, gPlayerActor[0x40]);
 }
 

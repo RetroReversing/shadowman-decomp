@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80108B30();                                /* extern */
 M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
-M2C_UNK func_8011BA20(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_80268AF8(M2C_UNK);                         /* extern */
 M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -31,7 +31,7 @@ void func_802CE810(void) {
     char sp18[0x10];
 
     if (!(gInputFlags & 0x100) || ((func_80268AF8(9) == 0) && (D_8007552A >= 0x29) && (D_8007DB81 == 0))) {
-        func_8011BA20(sp18, 0, 0xC);
+        memsetBytes(sp18, 0, 0xC);
         if ((D_800752D0 == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
             func_802A3588(sp18, &D_80030EA8, 9);

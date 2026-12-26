@@ -32,8 +32,8 @@ extern f32 D_80058EA8[4][4];
 extern LCam *stepHeightState;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0(void);
-void *func_8021E344(s32);
-void func_8021E3BC(void *);
+void *allocGfxWords(s32);
+void releaseVertexScratch(void *);
 s32 func_802228F0(f32 *, f32 (*)[4]);
 void func_80225910(s32);
 void func_802259B0(s32);
@@ -78,14 +78,14 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
     if (sides & 1) {
         cmds += polys;
     }
-    gfx = func_8021E344((u16) cmds);
+    gfx = allocGfxWords((u16) cmds);
     dl = gfx;
     if (gfx == NULL) {
         return;
     }
     mtx = func_8021D4C0();
     if (mtx == NULL) {
-        func_8021E3BC(dl);
+        releaseVertexScratch(dl);
         return;
     }
     if (offset != NULL) {

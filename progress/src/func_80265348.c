@@ -1,5 +1,5 @@
 typedef struct { s32 a, b, c; } Words3;
-extern void func_80267600();
+extern void updateWaterSurfaceEffects();
 void func_8025368C(s32);
 extern s32 D_20DEA4[];
 extern f32 effectParticleIds;
@@ -15,7 +15,7 @@ void func_80265348(void) {
     Words3 *wp;
 
     *(Words3 *)&w = *(Words3 *)&D_20DEA4[0];
-    func_80267600();
+    updateWaterSurfaceEffects();
     if (D_8007BEB8[1] == 0.0f) {
         if (D_8007BDD4 != 0) {
             func_8025368C(D_8007BDD4);

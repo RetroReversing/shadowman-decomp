@@ -18,7 +18,7 @@ extern s32 D_80074BB0;
 extern Vec3f effectAnchor[];
 extern Vec3f D_8007B650;
 extern void *func_80103878(s32, s32, s32);
-extern void func_8011BA20(void *, s32, s32);
+extern void memsetBytes(void *, s32, s32);
 extern s32 randomInt(void);
 extern void vecNormalize(void *);
 extern void playPositionalSound(s32, void *, s32);
@@ -27,7 +27,7 @@ void func_80295DBC(void) {
     s32 i;
     if (D_80036964 == NULL) {
         D_80036964 = func_80103878(0x201C, 2, 0);
-        func_8011BA20(D_80036964, 0, 0x201C);
+        memsetBytes(D_80036964, 0, 0x201C);
         D_80036964->f = 0x100;
         for (i = 0; i < 256; i++) {
             D_80036964->a[i] = randomInt() % 511;

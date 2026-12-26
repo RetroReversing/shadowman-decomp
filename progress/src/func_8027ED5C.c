@@ -18,7 +18,7 @@ s32 randomInt();
 s32 func_8023A0DC(f32,f32,f32,s32*,void*);
 s32 transformPointByMatrix();
 f32 func_802759C4(f32);
-s32 func_802A5EC4();
+s32 spawnEffectNode();
 extern char D_2178AC[]; extern void *gPlayerMotion; extern char effectAnchor[]; extern s32 D_8007AF84; extern void *gPlayerActor;
 void func_8027ED5C(void) {
  char sp18[0x10]; s32 sp28[3]; f32 sp38[3];
@@ -41,5 +41,5 @@ void func_8027ED5C(void) {
  sp38[1]=temp_fa0_2;
  sp38[2]=(hero[11]-(*(f32*)((s8 *)gPlayerMotion + 0x2C)))-temp_fs0_2;
  sp38[1]=func_802759C4(temp_fa0_2);
- func_802A5EC4(sp18,sp38,D_2178AC,0,1,(s32)(*(u8*)((s8 *)gPlayerActor + 0x40)));
+ spawnEffectNode(sp18,sp38,D_2178AC,0,1,(s32)(*(u8*)((s8 *)gPlayerActor + 0x40)));
 }

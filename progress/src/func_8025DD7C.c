@@ -1,4 +1,4 @@
-s8 *func_8011BA20(s8 *, s8, s32);
+s8 *memsetBytes(s8 *, s8, s32);
 void func_802244AC(void *, s32);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
@@ -20,7 +20,7 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_a0_2;
   void *temp_s1;
   f32 scale;
-  func_8011BA20(&sp40, 0, 0x30);
+  memsetBytes(&sp40, 0, 0x30);
   if (((*((s32 *) (((char *) arg0) + 0x64))) != 0) && ((*((s32 *) (((char *) arg0) + 0x80))) != 0))
   {
     temp_a0 = arg0 + 0x18;

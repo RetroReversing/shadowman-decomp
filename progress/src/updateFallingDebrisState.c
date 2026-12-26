@@ -1,7 +1,7 @@
 f32 cosRadians(f32);
 s32 randomInt(void);
 f32 sinRadians(f32);
-s32 func_8011BA20(f32 *, s32, s32);
+s32 memsetBytes(f32 *, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 gameFlagIsSet(s32);
@@ -126,7 +126,7 @@ inline static s8 *inline_fn(void *arg0)
       *((f32 *) (((char *) temp_s1) + 0x24)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x24))) + (cosRadians((*((f32 *) (((char *) temp_s0) + 0x18))) + (*((f32 *) (((char *) temp_s0) + 0x18)))) * (*((f32 *) 0x2039C8))));
       if ((((u32) (((u16) (*((s16 *) (((char *) arg0) + 0x14)))) - 0xC4)) < 4U) && ((*inline_fn(((char *) temp_s1) + 0x71)) == 0))
     {
-      func_8011BA20(sp28, 0, 0xC);
+      memsetBytes(sp28, 0, 0xC);
       *((F32x3 *) (&sp38[0])) = *((F32x3 *) (((char *) temp_s1) + 0x24));
       temp_ret = randomInt();
       sp38[0] += (f32) ((temp_ret % 6000) - 0xBB8);

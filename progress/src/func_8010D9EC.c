@@ -43,7 +43,7 @@ u8 func_8010C5E8(Actor *, Vec3 *, s32);
 void func_8010CED8(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
 void func_8010D13C(Actor *, u8 *, s32);
-void func_80267F78(f32, Vec3 *, s32, s32);
+void spawnSurfaceEffect(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
 s32 func_8010D9EC(Script *s, Actor *a) {
@@ -210,7 +210,7 @@ s32 __repair_phase_t;
                 f32 dz = effectAnchor.pos.z - gPlayerMotion->pos.z;
                 dist = __builtin_fabsf(dx * dx + dz * dz);
                 if (dist < n) {
-                    func_80267F78((f32)(D_212078[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
+                    spawnSurfaceEffect((f32)(D_212078[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
                     s->flag = 1;
                 }
             }

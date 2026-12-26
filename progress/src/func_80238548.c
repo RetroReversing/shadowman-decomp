@@ -5,7 +5,7 @@ typedef struct { Vec dir; f32 r, g, b, intensity; } LightOut;
 typedef struct { u8 pad0[0xC]; SVec center; } Model;
 typedef struct { u8 pad0[0x34]; f32 mtx[12]; Model *model; } Obj;
 f32 sqrtf(f32);
-void func_80239FCC(Vec *, LightOut *, u8 *);
+void mtxRotateVec(Vec *, LightOut *, u8 *);
 extern u32 D_8006973C;
 extern LightOut D_80069758[];
 extern u8 D_80069848[];
@@ -55,7 +55,7 @@ void func_80238548(Obj *obj) {
                     diff.x *= scale;
                     diff.y *= scale;
                     diff.z *= scale;
-                    func_80239FCC(&diff, out, D_80069848);
+                    mtxRotateVec(&diff, out, D_80069848);
                     t = 1.0f - dist / light->radius;
                     out->r = light->r;
                     out->g = light->g;

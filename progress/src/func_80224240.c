@@ -12,7 +12,7 @@ typedef struct {
     u16 counts[3];
 } Rec224;
 typedef struct { u8 pad0[0x64]; Rec224 *rec; } Obj224;
-Gfx224 *func_8021E344(u16);
+Gfx224 *allocGfxWords(u16);
 s32 func_8021E37C(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
 s32 func_80224CFC(void *, void *, u16, s16, s32);
@@ -52,7 +52,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     }
     if (rec->lists[0] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[0]);
+        dl = allocGfxWords(rec->lists[0]);
         g = dl;
         if (dl == NULL) {
             return;
@@ -65,7 +65,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     }
     if (rec->lists[1] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[1]);
+        dl = allocGfxWords(rec->lists[1]);
         g = dl;
         if (dl == NULL) {
             return;
@@ -78,7 +78,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     }
     if (rec->lists[2] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[2]);
+        dl = allocGfxWords(rec->lists[2]);
         g = dl;
         if (dl == NULL) {
             return;

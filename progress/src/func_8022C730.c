@@ -21,7 +21,7 @@ s32 func_801043F8(s32, s32, s32);
 s32 func_80104E4C(s32 *, s32, s32);
 s32 func_80104EC4(void *, s32, s32, s32 *);
 s32 func_80104F44(s32 *);
-s8 *func_8011BA20(s8 *, s8, s32);
+s8 *memsetBytes(s8 *, s8, s32);
 s32 func_8022C2A0(s32);
 u16 func_8022C360(s32 *, ImageEntry *);
 void func_8022BACC(u8 *);
@@ -143,8 +143,8 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
     D_800597A0 = base + 0x3D00;
     flags = (s8 *)(base + 0x4400);
     transformArgs = (u8 *)(base + 0x4800);
-    func_8011BA20((s8 *)paletteOffsets, 0, clearBytes);
-    func_8011BA20(flags, 0, clearBytes);
+    memsetBytes((s8 *)paletteOffsets, 0, clearBytes);
+    memsetBytes(flags, 0, clearBytes);
     D_8002D1F0++;
     D_8002D1F4 += tableBytes + allocSize;
 
@@ -272,7 +272,7 @@ solidColor:
         case 30:
             col = (u8)func_80104F44(stream);
             cursor += 2;
-            func_8011BA20((s8 *)&entries[i], 0, col * 16);
+            memsetBytes((s8 *)&entries[i], 0, col * 16);
             
             i += col - 1;
             break;

@@ -1,5 +1,5 @@
 s32 func_80239A3C(f32);
-s32 func_80239FCC(f32 *, void *, s32 *);
+s32 mtxRotateVec(f32 *, void *, s32 *);
 extern s32 D_8002D390;
 extern void *stepHeightState;
 extern s32 D_800753E4;
@@ -23,7 +23,7 @@ void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
             v[1] = (f32)arg1->y - p[10];
             v[2] = (f32)arg1->z - p[11];
             func_80239A3C(p[7]);
-            func_80239FCC(v, arg0, &D_8002D390);
+            mtxRotateVec(v, arg0, &D_8002D390);
         }
     } else {
         *arg0 = *arg1;

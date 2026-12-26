@@ -1,5 +1,5 @@
 s32 randomInt();
-s32 func_8011BA20(void *, s32, s32);
+s32 memsetBytes(void *, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 spawnEffect(s32, s32, void *, f32, f32, s32);
@@ -7,7 +7,7 @@ s32 func_802A1140(s32, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802B9FBC(s32 arg0) {
     char sp30[16];
     f32 temp_fs0, temp_fs0_2, temp_fs0f;
-    func_8011BA20(sp30, 0, 0xC);
+    memsetBytes(sp30, 0, 0xC);
     if (!(randomInt() & 1)) {
         temp_fs0 = randomFloatUpTo(*(f32 *)0x217F0C) + *(f32 *)0x217F10;
         spawnEffect(0x2D, arg0, sp30, temp_fs0, randomFloatUpTo(*(f32 *)0x217F14) + *(f32 *)0x217F18, 1);

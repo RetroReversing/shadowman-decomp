@@ -10,7 +10,7 @@ void func_8024953C(void) {
     f32 pos[3];
     s32 i;
 
-    func_8011BA20(vel, 0, 0xC);
+    memsetBytes(vel, 0, 0xC);
         spawnEffect(3, gPlayerMotion, vel, randomFloatUpTo(16.0f) + 4.0f, randomFloatUpTo(0.125f) + 0.1f, 1);
     for (i = 0; i < 8; i++) {
         pos[0] = gPlayerMotion->x + randomFloatRange(gPlayerMotion->info->radius);

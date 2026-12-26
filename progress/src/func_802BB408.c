@@ -84,7 +84,7 @@ typedef struct {
 void func_80234CDC(void);
 s32 func_80234CE8(Vec3_802BB408 *, f32);
 s32 func_8023641C(Vec3_802BB408 *, f32);
-void func_80239FCC(f32 *, f32 *, void *);
+void mtxRotateVec(f32 *, f32 *, void *);
 
 extern S_802BB408_75518 effectMatrices;
 extern S_802BB408_44EB0 D_80044EB0;
@@ -152,7 +152,7 @@ void func_802BB408(void)
         sp10[0] = ((f32 *)temp_v0_2)[9] - effectAnchor.unk24;
         sp10[1] = ((f32 *)temp_v0_2)[10] - effectAnchor.unk28;
         sp10[2] = ((f32 *)temp_v0_2)[11] - effectAnchor.unk2C;
-        func_80239FCC(sp10, sp20, &effectAnchor.unk34);
+        mtxRotateVec(sp10, sp20, &effectAnchor.unk34);
         q->unk3CC = sp20[0];
         q->unk3D0 = sp20[1];
         q->unk3D4 = sp20[2];

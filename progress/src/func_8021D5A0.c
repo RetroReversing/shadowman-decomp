@@ -36,7 +36,7 @@ extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
 extern void func_8021F4D0(void);
 extern void func_80220A84(void);
-extern void func_80220B14(void);
+extern void drawSpriteList(void);
 extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void func_802214F8(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
@@ -174,7 +174,7 @@ void func_8021D5A0(void)
         gCmd(D_80056998++, 0xE2001D00, 4);
         gCmd(D_80056998++, 0xFC119623, 0xFF2FFFFF);
         func_8021F4D0();
-        func_80220B14();
+        drawSpriteList();
         func_8021DFEC();
         func_802226C4(1);
         if (D_8002C1B8 > 0) {

@@ -85,7 +85,7 @@ void func_8023DCBC(void *);
 void queueEffectRequest(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 func_8025FEA0(s32);
-void func_80267600(void);
+void updateWaterSurfaceEffects(void);
 void func_8026E26C(s32);
 void func_802BDFA8(f32, f32, f32);
 void func_802BE0A8(f32, f32, f32);
@@ -188,7 +188,7 @@ void func_802BFE08(void)
     func_802BDFA8(effectAnchor.pos.x, effectAnchor.pos.y, effectAnchor.pos.z);
     func_802BE0A8(effectAnchor.pos.x, effectAnchor.pos.y, effectAnchor.pos.z);
     if (effectSlots.m23 == 0) {
-        func_80267600();
+        updateWaterSurfaceEffects();
         func_802CC1F0();
     }
     if (D_80074BB0 == 0x14 || effectSlots.m8D == 0) {

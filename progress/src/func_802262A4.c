@@ -16,7 +16,7 @@ typedef struct {
     Color262 *colors;
 } Mesh262;
 
-void func_8021E3BC(s32);
+void releaseVertexScratch(s32);
 void func_802421A4(u8, Tex262 *);
 extern Tex262 *effectDrawList;
 extern u16 D_8002C290;
@@ -158,6 +158,6 @@ Vtx262 *func_802262A4(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
     }
     CMD(gfx++, 0xD8380002, 0x40);
     CMD(gfx++, 0xDF000000, 0);
-    func_8021E3BC((s32)gfx);
+    releaseVertexScratch((s32)gfx);
     return vtx;
 }

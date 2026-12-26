@@ -35,7 +35,7 @@ extern u32 D_80074CF0;
 extern EffectColor D_80074E18[];
 extern const Vec3 D_20DCB8;
 void modelSlotRequest(s32, s16, s32);
-s8 *func_8011BA20(s8 *, s8, s32);
+s8 *memsetBytes(s8 *, s8, s32);
 f32 randomFloatUpTo(f32);
 void func_80239C38(Vec3 *, Matrix);
 s32 func_8026E230(s32);
@@ -121,7 +121,7 @@ inline static void scale(Vec3 *v, f32 amount)
     case 8:
     {
       Vec3 v;
-      func_8011BA20((s8 *) (&v), 0, sizeof(v));
+      memsetBytes((s8 *) (&v), 0, sizeof(v));
       v.y = randomFloatUpTo(6.0f) + (4.0f);
       effect = func_802A07D0(&pos, &v, 7.0f, 60.0f);
       break;
@@ -144,7 +144,7 @@ inline static void scale(Vec3 *v, f32 amount)
     {
       Vec3 v;
       Matrix matrix;
-      func_8011BA20((s8 *) (&v), 0, sizeof(v));
+      memsetBytes((s8 *) (&v), 0, sizeof(v));
       func_80239C38(&angles, matrix);
       {
         f32 x = v.x;

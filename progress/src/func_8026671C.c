@@ -9,7 +9,7 @@ extern void func_802667A4();
 extern void func_802667B8();
 extern void func_8026B618();
 extern void func_8026B718();
-extern s32 func_802A5EC4();
+extern s32 spawnEffectNode();
 extern void playSpiritSound();
 extern s32 D_2178CC[];
 extern Triple D_80030F78;
@@ -64,7 +64,7 @@ void func_8026671C(s32 arg0)
   sp38[0] = inline_fn2(temp3[1], temp[1]) + (temp3[2] * m[2]);
   sp38[1] = inline_fn2(inline_fn23(&t)[1], m[4]) + inline_fn(&t, m);
   sp38[2] = inline_fn2((temp4 = inline_fn23(&t))[1], m[7]) + inline_fn2(temp4[2], m[8]);
-  if (func_802A5EC4(sp28, sp38, D_2178CC, 0, 0, 0) == 0)
+  if (spawnEffectNode(sp28, sp38, D_2178CC, 0, 0, 0) == 0)
   {
     playSpiritSound(sp28, 0x48);
   }
