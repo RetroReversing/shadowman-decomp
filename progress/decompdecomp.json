@@ -1064,7 +1064,8 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ]
+   ],
+   "timeout": 20
   },
   "31936836:2150126948": {
    "vram": 2150126948,
@@ -11949,7 +11950,8 @@
   "local_source_42949674508": "common_local_source_42949674508.h",
   "local_source_42949674586": "common_local_source_42949674586.h",
   "local_source_42949675337": "common_local_source_42949675337.h",
-  "local_source_42949675758": "common_local_source_42949675758.h"
+  "local_source_42949675758": "common_local_source_42949675758.h",
+  "code_8026C95C_1E70B94": "common_code_8026C95C_1E70B94.h"
  },
  "functions": {
   "func_80103060": {
