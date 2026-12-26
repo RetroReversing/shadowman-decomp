@@ -15,7 +15,7 @@ typedef struct
   u8 pad10[0x14];
   s32 linked[4];
 } Entry;
-extern Ctx D_80036920;
+extern Ctx gPathNodeHeader;
 extern s32 *D_80036934;
 extern s32 *D_80036940;
 extern Entry *pathNodes;
@@ -44,8 +44,8 @@ static inline u32 clamp(u32 v)
 {
   if (v == 0)
     v = 1;
-  else if (v >= D_80036920.fC)
-    v = D_80036920.fC - 1;
+  else if (v >= gPathNodeHeader.fC)
+    v = gPathNodeHeader.fC - 1;
   return v;
 }
 
@@ -71,19 +71,19 @@ s32 func_80292ACC(s32 arg0, s32 arg1)
     }
     if (n == 0)
       n = 1;
-    else if (n >= D_80036920.fC)
-      n = D_80036920.fC - 1;
+    else if (n >= gPathNodeHeader.fC)
+      n = gPathNodeHeader.fC - 1;
     if (n == 0)
       n = 1;
-    else if (n >= D_80036920.fC)
-      n = D_80036920.fC - 1;
-    slot = (D_80036948 + n) % D_80036920.fC;
+    else if (n >= gPathNodeHeader.fC)
+      n = gPathNodeHeader.fC - 1;
+    slot = (D_80036948 + n) % gPathNodeHeader.fC;
     cnt = (s32 *) (slot * 4 + (s32) D_80036940);
     c = *cnt;
     c = *cnt;
     *cnt = c + 1;
     D_80036950 += 1;
-    D_80036934[slot * D_80036920.f10 + c] = arg1;
+    D_80036934[slot * gPathNodeHeader.f10 + c] = arg1;
     return 1;
   }
   return 0;

@@ -5,14 +5,14 @@ typedef struct { u8 pad0[8]; I73 *items; } L73;
 typedef struct { u8 pad0[0x18]; s32 kind; } T73;
 typedef struct { u8 pad0[0x78]; s32 type; u8 pad7C[4]; f32 a, b, c; s32 d, e; u8 pad94[4]; T73 *obj; f32 f; } H73;
 typedef struct { u8 type; s32 d; s32 e; f32 a, b, c; T73 *obj; s32 pad1C; f32 f; } E73;
-extern L73 *D_8007BD70;
+extern L73 *currentOwnerType;
 extern f32 D_8007DB88[];
 extern s32 activeModelBank;
 extern s32 activeTeam;
 extern s32 sweepFilterFlags;
 extern H73 sweepState;
-extern u32 D_80036E08;
-extern E73 D_8007BBD0[];
+extern u32 collisionEntryCount;
+extern E73 collisionEntries[];
 s32 modelSlotRequest();
 void sweepSegmentAgainstMesh();
 
@@ -24,7 +24,7 @@ void func_802A73A8(A73 *arg0) {
     V73 start;
     V73 end;
 
-    f = D_8007BD70->items[arg0->id].flags;
+    f = currentOwnerType->items[arg0->id].flags;
     flags = nz73(f & 8);
     if (f & 4) {
         flags |= 2;
@@ -40,15 +40,15 @@ void func_802A73A8(A73 *arg0) {
         }
         if (modelSlotRequest(activeModelBank, activeTeam, 0)) {
             sweepFilterFlags = flags;
-            sweepSegmentAgainstMesh(&start, &end, D_8007BD70->items[arg0->id].unk8);
+            sweepSegmentAgainstMesh(&start, &end, currentOwnerType->items[arg0->id].unk8);
             {
                 H73 *h = &sweepState;
                 s32 type = h->type;
-                if (type == 1 && D_80036E08 < 10) {
+                if (type == 1 && collisionEntryCount < 10) {
                     E73 *e;
                     T73 *o;
-                    D_8007BBD0[D_80036E08].type = 0;
-                    e = &D_8007BBD0[D_80036E08];
+                    collisionEntries[collisionEntryCount].type = 0;
+                    e = &collisionEntries[collisionEntryCount];
                     e->d = h->d;
                     e->e = h->e;
                     e->a = h->a;
@@ -58,9 +58,9 @@ void func_802A73A8(A73 *arg0) {
                     o = h->obj;
                     if (o != NULL && o->kind == 2) {
                         e->type = type;
-                        D_8007BBD0[D_80036E08].obj = o;
+                        collisionEntries[collisionEntryCount].obj = o;
                     }
-                    D_80036E08++;
+                    collisionEntryCount++;
                 }
             }
         }

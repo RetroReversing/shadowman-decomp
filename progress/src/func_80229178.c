@@ -1,6 +1,6 @@
 s32 *func_80104C50(s32 *, s32);
-void func_80104DE0(void *);
-s32 func_80104E4C(void *, u32, s32);
+void closeFile(void *);
+s32 seekStream(void *, u32, s32);
 s32 func_80104EA4(char *);
 s32 func_80108AAC(s16, s32, s32);
 s32 func_8011BFE0();
@@ -50,7 +50,7 @@ void func_80229178(s32 arg0, void *arg1)
           }
           else
           {
-            func_80104E4C(temp_v0_2, temp_v0_3, 1);
+            seekStream(temp_v0_2, temp_v0_3, 1);
           }
           goto loop_3;
         }
@@ -58,7 +58,7 @@ void func_80229178(s32 arg0, void *arg1)
       }
       while (0);
     }
-    func_80104DE0(temp_v0_2);
+    closeFile(temp_v0_2);
     D_8002D170 = var_s3;
     D_8002D174 = 0;
     D_8004AEB4 = 0;

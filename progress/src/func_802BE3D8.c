@@ -28,7 +28,7 @@ M2C_UNK applyActorScale(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK updateActorAnimSlots(M2C_UNK *, s32);              /* extern */
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8023E2AC(f32 *, M2C_UNK *);            /* extern */
+M2C_UNK drawObjectIfVisible(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK func_80246720(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
@@ -662,7 +662,7 @@ block_19:
             if ((D_800752D0 == 0) && (stepHeightState != &D_80075078)) {
                 if (effectMatrices.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
-                        func_8023E2AC(temp_s2, (M2C_UNK *)&effectMatrices);
+                        drawObjectIfVisible(temp_s2, (M2C_UNK *)&effectMatrices);
                     }
                 }
                 if (D_80045440 > 0.0f) {

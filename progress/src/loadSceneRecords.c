@@ -43,7 +43,7 @@ s32 findNearbyTargetPoint(Scratch *, Owner **);
 void func_802749F8(s32);
 Node *func_802457D0(Scratch *);
 void func_80245DE0(Record *);
-void func_80104DE0(s32);
+void closeFile(s32);
 void func_80245D04(void *);
 extern s32 D_8002D484;
 extern s32 D_8002D4CC[];
@@ -111,7 +111,7 @@ extern Record D_8006A9D8[];
                 }
             }
         }
-        func_80104DE0(stream);
+        closeFile(stream);
         for (idx = 0; idx < D_8002D484; idx++) {
             curRec = &D_8006A9D8[idx];
             if (curRec->type == D_8002D4CC[12]) {

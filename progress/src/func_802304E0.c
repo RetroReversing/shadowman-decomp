@@ -1,7 +1,7 @@
 void memsetBytes(s32, s32, s32);
 s32 func_8022FBA0(s32);
 s32 func_8022FCBC(s32, s32);
-s32 func_802300F8();
+s32 defragmentCacheSlots();
 extern u16 D_8002D260;
 s32 func_802304E0(s32 arg0) {
   u32 i;
@@ -22,7 +22,7 @@ s32 func_802304E0(s32 arg0) {
     if (i < 0x32U) func_8022FBA0(0);
     else func_8022FBA0(1);
     i++;
-    func_802300F8();
+    defragmentCacheSlots();
   } while (i < 0x64U);
   return 0;
 }

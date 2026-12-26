@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomInt();                                /* extern */
-f32 func_80272260();                                /* extern */
+f32 playerTurnDelta();                                /* extern */
 extern void *gPlayerActor;
 
 void func_8027ABF0(void) {
@@ -23,7 +23,7 @@ void func_8027ABF0(void) {
 
     __base_D_8007AFF8 = &gPlayerActor;
     if ((M2C_FIELD((*__base_D_8007AFF8), u16 *, 0x96) == 0) && (M2C_FIELD((*__base_D_8007AFF8), s16 *, 0xA4) == 0)) {
-        var_fv0f = func_80272260() + *(f32 *)0x2144C4;
+        var_fv0f = playerTurnDelta() + *(f32 *)0x2144C4;
         if (var_fv0f < 0.0f) {
             var_fv0f += *(f32 *)0x2144C8;
         }

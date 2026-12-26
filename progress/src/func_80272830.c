@@ -80,7 +80,7 @@ typedef struct {
     u8 pad6A[2];
 } Type2830;
 
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 s32 randomInt(void);
 s32 func_8021DD0C(s32, s16);
 void *func_80239398(s32, void *, s32, void *, s32);
@@ -188,7 +188,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     if (D_212078[type].unk54 != NULL) {
         obj->unk68 = func_8023B104(D_212078[type].unk54);
     }
-    ai = D_8007AFB0 = func_801043F8(sizeof(Ai2830), 2, 0);
+    ai = D_8007AFB0 = allocZeroedBlock(sizeof(Ai2830), 2, 0);
     D_8007AFB0->pos = obj->unk24;
     D_8007AFB0->unk40 = type;
     D_8007AFB0->unk3F = D_8007B0A8;
@@ -209,7 +209,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
             func_8026E0BC(D_8004ADF8, D_212078[type].unk66, D_8007B018[D_212078[type].unk68], D_212038[type], model);
         }
         func_8023DCBC(model);
-        anim = D_8007AFB0->unk10C = func_801043F8(sizeof(Anim2830), 2, 0);
+        anim = D_8007AFB0->unk10C = allocZeroedBlock(sizeof(Anim2830), 2, 0);
         anim->unk30 = D_8007B018[D_212078[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
@@ -218,7 +218,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         anim->unk48 = func_8023CA10(D_212078[type].unk4C, D_212078[type].unk64);
         func_8023CD3C(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
-        anim->unk40 = func_801043F8(anim->unk3E * 0x40, 2, 0);
+        anim->unk40 = allocZeroedBlock(anim->unk3E * 0x40, 2, 0);
         queueEffectRequest(obj, anim, 0, 0x14, 0, 2);
         applyActorScale(obj);
         func_8023CEE0(obj, anim);

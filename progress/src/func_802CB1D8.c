@@ -25,9 +25,9 @@ s32 func_802C7FF4(void);
 f32 func_802C880C(void *);
 s32 checkStepperEffectClearance(void);
 f32 sweepLevelTargetHeight(Vec3 *);
-f32 func_802CA1E4(Vec3 *);
+f32 probeAimClearance(Vec3 *);
 f32 probeLevelTargetSweep(Vec3 *);
-f32 func_802CA6E0(Vec3 *);
+f32 probeTargetGround(Vec3 *);
 f32 func_802CB0EC(void);
 
 void func_802CB1D8(void) {
@@ -41,7 +41,7 @@ void func_802CB1D8(void) {
     Player *player;
 
     left = (s32)sweepLevelTargetHeight(pos);
-    right = (s32)func_802CA1E4(pos);
+    right = (s32)probeAimClearance(pos);
     D_800458C8 += gFragDecaySteps;
     if (D_800458C8 >= 0x3D) {
         Vec3 *fromPtr = &from;
@@ -163,7 +163,7 @@ void func_802CB1D8(void) {
             }
         }
     } else if ((flags & 8) && right && left) {
-        if (func_802CA6E0(&stepperSoundPos) != 0.0f) {
+        if (probeTargetGround(&stepperSoundPos) != 0.0f) {
             queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &effectMatrices, 0x1D, 0xA, 0x28, 2);
         }
     }

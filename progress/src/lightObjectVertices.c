@@ -24,7 +24,7 @@ static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out *= k;
 }
 
-void lightObjectVertices(Obj387D8 *obj) {
+/* Computes per-vertex colors for an object: ambient plus a directional key light plus the fragment lights facing each normal, clamped to 255, then applies the spotlights. */ void lightObjectVertices(Obj387D8 *obj) {
     s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;
     s32 n;

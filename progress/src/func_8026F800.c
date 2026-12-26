@@ -2,7 +2,7 @@ typedef struct { s32 pad0[3]; s16 *start; s16 *cur; s16 pad14[2]; s16 x18; s16 p
 extern P *gPlayerActor;
 extern u16 lastNearestNode;
 void func_802753F0(void);
-void func_80270090(int);
+void setPlayerState(int);
 void func_8026F800(void) {
     P *p = gPlayerActor;
     s16 *c;
@@ -19,7 +19,7 @@ void func_8026F800(void) {
                 func_802753F0();
                 gPlayerActor->x22 = lastNearestNode;
                 gPlayerActor->x18 = lastNearestNode;
-                func_80270090(4);
+                setPlayerState(4);
                 return;
             }
             p->cur = s + 1;
@@ -29,7 +29,7 @@ void func_8026F800(void) {
         v = *c;
         if (p->x18 == v) {
             p->flags &= 0xFFFF7FFF;
-            func_80270090(0x10);
+            setPlayerState(0x10);
         }
         gPlayerActor->x22 = v;
         gPlayerActor->x18 = v;

@@ -13,7 +13,7 @@ static inline Node9BF8 *advance9BF8(Obj9BF8 *o) {
     return n;
 }
 
-Node9BF8 *advanceTextWindow(Obj9BF8 *o) {
+/* Steps the text window state machine: fades it in, handles close, page and line advance, and the stack push/pop for nested text; returns the node now being shown. */ Node9BF8 *advanceTextWindow(Obj9BF8 *o) {
     Node9BF8 *node = o->cur;
 
     if (o->flags & 0x100) {

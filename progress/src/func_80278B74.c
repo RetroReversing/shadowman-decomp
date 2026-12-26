@@ -11,9 +11,9 @@ typedef struct { u8 pad0[0x134]; s32 unk134; s32 unk138; } G78B74;
 typedef struct { u8 unk0; u8 unk1; } B78B74;
 void func_8027003C(s32);
 void func_8027206C(s32, s32);
-s32 func_801043F8(s32, s32, s32);
+s32 allocZeroedBlock(s32, s32, s32);
 s32 func_8010B5CC(s32, s32);
-void func_80270090(s32);
+void setPlayerState(s32);
 void func_8026F6BC(s32);
 void func_8027006C(void);
 extern G78B74 D_80045930;
@@ -38,14 +38,14 @@ void func_80278B74(s32 arg0) {
     D_8007AFE0.unk1 = 0;
     func_8027206C(0xF, 0);
     gPlayerActor->unk44 |= 0x200208A;
-    v = func_801043F8(0x168, 2, 0);
+    v = allocZeroedBlock(0x168, 2, 0);
     gPlayerActor->unk94 = v;
     gPlayerActor->unk92 = v >> 16;
     D_8007B0C0 = o = (O78B74 *)func_8010B5CC(gPlayerActor->unk94, gPlayerActor->unk92);
     o->unk0 = 4;
     D_8004EC28 = -1;
     D_8004EC84 = 0;
-    func_80270090(2);
+    setPlayerState(2);
     func_8026F6BC(0x2E);
     do { func_8026F6BC(7); } while (0);
     {

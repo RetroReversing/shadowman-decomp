@@ -46,14 +46,14 @@ s32 playPositionalSound(s16, Vec3_D6A0 *, s32);
 s32 randomInt(void);
 void applyActorScale(Actor_D6A0 *);
 s32 func_8026F8FC(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 void func_80270E0C(f32);
 f32 func_802712B0(f32, f32);
 s32 func_80271F88(s32, s32);
 s32 func_8027206C(s32, s32);
 s32 func_80272100(s32);
 f32 func_80272214(f32);
-f32 func_80272260(void);
+f32 playerTurnDelta(void);
 void func_80274A90(s32, s16 *, s32);
 void func_802776D8(s32);
 s32 func_8028DD98(s32, f32);
@@ -94,10 +94,10 @@ void func_8028D6A0(void)
         D_8007B250 = func_80272214(4000.0f);
         if ((u8)func_8028DD98(gPlayerActor->state, dist) == 1 && gPlayerActor->unk14 <= 0) {
             gPlayerActor->unk14 = 0x1E;
-            func_80270090(6);
+            setPlayerState(6);
         }
         if (gPlayerActor->unk92 == 1 || gPlayerActor->unk92 == 2) {
-            a = func_80272260();
+            a = playerTurnDelta();
             WRAP(a)
             if (a > 170.0f && a < 190.0f) {
                 gPlayerActor->turn *= 0.75f;
@@ -135,7 +135,7 @@ void func_8028D6A0(void)
         break;
     case 21:
         func_8026F6BC(0x25);
-        func_80270090(20);
+        setPlayerState(20);
         break;
     case 20:
         gPlayerActor->unkC4 = 15.0f;
@@ -173,7 +173,7 @@ void func_8028D6A0(void)
         if (gPlayerActor->unk92 != 0) {
             gPlayerActor->unk9E = 0;
             gPlayerActor->turn = 0;
-            a = func_80272260();
+            a = playerTurnDelta();
             WRAP(a)
             if (a < 160.0f || a > 200.0f) {
                 gPlayerActor->flags &= ~0x40;
@@ -187,7 +187,7 @@ void func_8028D6A0(void)
         }
         gPlayerActor->flags &= ~0x10000;
         gPlayerActor->flags |= 0x08000000;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 12:
         func_80274A90(2, D_80036410, 2);
@@ -195,7 +195,7 @@ void func_8028D6A0(void)
         break;
     case 6:
         func_8027206C(10, 0x64);
-        func_80270090(10);
+        setPlayerState(10);
         break;
     case 10:
         if ((u8)func_80272100(2) == 1) {

@@ -76,7 +76,7 @@ void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 void func_8026E4CC(EventActor *, s32);
 void func_80293208(EventState *);
-void *func_8029ACC8(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
+void *spawnEffectParticle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void func_802C0C1C(s32);
 
 s32 func_8024423C(EventState *event)
@@ -185,7 +185,7 @@ s32 func_8024423C(EventState *event)
                         variant = randomInt(); variant %= 3;
                         speed = randomFloatUpTo(1.0f) + 0.5f;
                         size = (s32)randomInt() % 50 + 100;
-                        func_8029ACC8(6, variant, &position, &particle, &direction, &particle, speed, size);
+                        spawnEffectParticle(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                 } else {
                     queueEffectRequest(&levelTarget, &effectMatrices, 0x77, 10, 30, 2);

@@ -77,7 +77,7 @@ extern struct { s32 x, y; } gLockOnTargets;
 extern Save pendingLevel;
 extern u8 D_8007DB79, D_8007DC04, D_8007DC05;
 
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 s32 func_8021DD0C(void *, s16);
 void applyActorScale(Instance *);
 void func_8023CEE0(Instance *, Anim *);
@@ -147,14 +147,14 @@ void func_802BFE08(void)
             D_8007BD98 = 0;
         }
     }
-    levelTarget.model = func_801043F8(0x8D40, 2, 0);
-    D_80075560 = func_801043F8(0xA28, 2, 0);
+    levelTarget.model = allocZeroedBlock(0x8D40, 2, 0);
+    D_80075560 = allocZeroedBlock(0xA28, 2, 0);
     levelTarget.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
     if (D_209890[currentLevel].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
     effectMatrices.count = *effectMatrices.m48;
-    effectMatrices.m40 = func_801043F8(effectMatrices.count * 0x40, 2, 0);
-    effectMatrices.m44 = func_801043F8(effectMatrices.count * 0x30, 2, 0);
+    effectMatrices.m40 = allocZeroedBlock(effectMatrices.count * 0x40, 2, 0);
+    effectMatrices.m44 = allocZeroedBlock(effectMatrices.count * 0x30, 2, 0);
     D_80072BE4 = 3;
     D_80072BE0 = 2;
     D_80072BDC = 1;

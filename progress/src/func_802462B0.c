@@ -15,7 +15,7 @@ s32 func_80246610(s32, s16);
 s16 readStreamS16(s32);
 void func_80246460(void *, s32);
 s8 *memsetBytes(s8 *, s8, s32);
-s32 func_80104DE0(void *);
+s32 closeFile(void *);
 
 void func_802462B0(void *arg0) {
     S462Src src;
@@ -50,7 +50,7 @@ void func_802462B0(void *arg0) {
             dst->f54 = src.f4C;
             dst->f58 = src.f50;
         }
-        func_80104DE0((void *)handle);
+        closeFile((void *)handle);
     }
     *(S462Dst **)((s8 *)arg0 + 8) = result;
 }

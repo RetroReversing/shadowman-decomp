@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V2844;
 typedef struct { s32 f0; f32 f4, f8, fC; s32 f10, f14, f18, f1C, f20; s16 f24; } O2844;
 typedef struct { V2844 pos; s32 fC; s32 f10; s32 f14; s32 f18; } M2844;
-M2844 *func_801043F8(s32, s32, s32);
+M2844 *allocZeroedBlock(s32, s32, s32);
 void func_80239398(s32, void *, s32, void *, s32);
 void func_80242ED8(void);
 s32 func_8026D7D0(void *);
@@ -39,7 +39,7 @@ s32 func_80262844(O2844 *obj, s32 msg) {
         }
     }
     if (found) {
-        ev = func_801043F8(0x1C, 2, 0);
+        ev = allocZeroedBlock(0x1C, 2, 0);
         ev->pos = pos;
         ev->f10 = res;
         ev->f14 = obj->f18;

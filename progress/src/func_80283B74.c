@@ -1,4 +1,4 @@
-s32 func_8010E590(s32 *, void *);
+s32 emitBoneEffect(s32 *, void *);
 extern s32 D_8003374C;
 extern void *gPlayerMotion;
 extern u8 levelTarget[];
@@ -16,6 +16,6 @@ void func_80283B74(void)
     if (*((s8 *)(p + 0x71)) == *((s8 *)(q + 0x71))) {
         *(Words3 *)&fr = *(Words3 *)(q + 0x24);
         fr.f14 += *(f32 *)0x214CF8;
-        func_8010E590(&D_8003374C, (void *)&fr);
+        emitBoneEffect(&D_8003374C, (void *)&fr);
     }
 }

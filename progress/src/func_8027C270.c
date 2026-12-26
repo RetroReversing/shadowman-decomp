@@ -58,7 +58,7 @@ extern Rec212 D_212078[];
 s32 randomInt(void);
 s32 func_8026F760(f32);
 s32 func_8026FD80(f32, s32);
-void func_80270090(u8);
+void setPlayerState(u8);
 void func_80270E0C(f32);
 s32 func_80271F88(s32, s32);
 void func_80272314(s16, s32);
@@ -119,11 +119,11 @@ void func_8027C270(void) {
                 if ((randomInt() & 0x1F) >= 0x10) {
                     gPlayerActor->m9E = (randomInt() & 6) - 3;
                     gPlayerActor->mA0 = (randomInt() & 0x14) + 0x14;
-                    func_80270090(0x14);
+                    setPlayerState(0x14);
                 } else {
                     gPlayerActor->m9E = (randomInt() & 4) - 2;
                     gPlayerActor->mA0 = (randomInt() & 0xA) + 0xA;
-                    func_80270090(0x16);
+                    setPlayerState(0x16);
                 }
             }
             if (randomInt() % 100 < 20) {
@@ -137,7 +137,7 @@ void func_8027C270(void) {
             }
         }
         if (gPlayerActor->m54-- <= 0) {
-            func_80270090(4);
+            setPlayerState(4);
         }
         break;
     case 4:
@@ -150,7 +150,7 @@ void func_8027C270(void) {
     case 3:
         func_80270E0C((f32)(randomInt() & 7));
         gPlayerActor->m54 = 10;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 15:
         if (gPlayerActor->m92 == 0) {
@@ -165,7 +165,7 @@ void func_8027C270(void) {
             func_80270E0C(gPlayerActor->m9E);
         } else {
             gPlayerActor->m92 = 0;
-            func_80270090(2);
+            setPlayerState(2);
         }
         gPlayerMotion->mC = 0;
         gPlayerMotion->m10 = 0;
@@ -175,7 +175,7 @@ void func_8027C270(void) {
     case 24:
         if (gPlayerActor->mA2-- <= 0) {
             gPlayerActor->m54 = 0;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 21:
@@ -185,7 +185,7 @@ void func_8027C270(void) {
             gPlayerActor->mBC = 0;
             gPlayerActor->mA2 = r % 25 + 25;
             gPlayerActor->mA0 = randomInt() % 10 + 15;
-            func_80270090(0x18);
+            setPlayerState(0x18);
         }
         break;
     case 20:
@@ -193,7 +193,7 @@ void func_8027C270(void) {
         if (gPlayerActor->mA0-- <= 0) {
             gPlayerActor->m9E -= gPlayerActor->m9E * 2;
             gPlayerActor->mA0 = randomInt() % 10 + 15;
-            func_80270090(0x15);
+            setPlayerState(0x15);
         }
         break;
     case 23:
@@ -201,14 +201,14 @@ void func_8027C270(void) {
         if (gPlayerActor->mA0-- <= 0) {
             gPlayerActor->m9E -= gPlayerActor->m9E * 2;
             gPlayerActor->mA0 = randomInt() % 10 + 15;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 22:
         gPlayerMotion->m1C += gPlayerActor->m9E;
         if (gPlayerActor->mA0-- <= 0) {
             gPlayerActor->mA0 = randomInt() % 10 + 15;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 25:
@@ -264,6 +264,6 @@ void func_8027C270(void) {
     func_80273E28();
     func_8027CBC8();
     if (gPlayerActor->m39 != 0) {
-        func_80270090(0xF);
+        setPlayerState(0xF);
     }
 }

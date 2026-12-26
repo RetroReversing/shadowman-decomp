@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801043F8();
+s32 allocZeroedBlock();
 s32 func_8023904C();
 extern s32 gPointListC;
 extern s32 gPointListA;
@@ -34,7 +34,7 @@ void func_802612A8(void) {
 
     if (gPointBuckets == 0) {
         temp_s1 = gPointBucketLast + 1;
-        temp_v0 = func_801043F8(temp_s1 * 4, 2, 0);
+        temp_v0 = allocZeroedBlock(temp_s1 * 4, 2, 0);
         gPointBuckets = temp_v0;
         if (temp_v0 != 0) {
             var_s0 = 0;
@@ -49,7 +49,7 @@ void func_802612A8(void) {
     }
     if (gPointGroupTable == 0) {
         temp_s1_2 = gPointBucketLast + 1;
-        temp_v0_2 = func_801043F8(temp_s1_2 * 4, 2, 0);
+        temp_v0_2 = allocZeroedBlock(temp_s1_2 * 4, 2, 0);
         gPointGroupTable = temp_v0_2;
         if (temp_v0_2 != 0) {
             var_s0_2 = 0;

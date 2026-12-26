@@ -4,7 +4,7 @@ extern Obj *gPlayerActor;
 extern Row D_00212078[];
 u8 func_80272198(f32, u8);
 u32 randomInt(void);
-void func_80270090(s32);
+void setPlayerState(s32);
 
 s32 func_80274124(s32 arg0, u32 arg1) {
     if (gPlayerActor->b3C != 3) {
@@ -13,7 +13,7 @@ s32 func_80274124(s32 arg0, u32 arg1) {
                 gPlayerActor->b4D = randomInt() % arg1;
                 gPlayerActor->b4D += 0x1F;
                 gPlayerActor->b54 = 10;
-                func_80270090(0x10);
+                setPlayerState(0x10);
                 return 1;
             }
         } else return 0;

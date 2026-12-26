@@ -12,7 +12,7 @@ extern s32 slideSpriteHandle;
 extern u8 D_8004AE08[];
 extern s32 gMenuNavFlags;
 s32 func_80236450(void *, s32);
-void func_80103B98(s32);
+void freeBlock(s32);
 void func_8022953C(void *);
 void queueTexRect(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
@@ -38,7 +38,7 @@ void queueTexRect(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, 
                       D_2D70B0[slideIndex].w * D_8002D200, D_2D70B0[slideIndex].h * D_8002D204,
                       D_2D70B0[slideIndex].w, D_2D70B0[slideIndex].h, slideSpriteHandle, 0, 0, 2, 0xFF, 0xFF, 0xFF, fadeAlpha);
         if (slideFrame >= 240.0f) {
-            func_80103B98(slideSpriteHandle);
+            freeBlock(slideSpriteHandle);
             slideSpriteHandle = 0;
             slideIndex++;
             if (D_2D70B0[slideIndex].id == -1) {

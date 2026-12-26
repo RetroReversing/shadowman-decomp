@@ -9,7 +9,7 @@ extern s32 D_800591E0;
 extern s16 D_8007DB74;
 extern u8 pendingLevel[];
 void func_8022AD94(s32);
-void func_80103B98(s32);
+void freeBlock(s32);
 void func_8022AD04(void *, s32);
 void func_801042FC(void);
 void func_80227B4C(void);
@@ -17,8 +17,8 @@ void func_802255C0(void);
 
 void func_802D8010(void) {
     func_8022AD94(D_8007DB68[0]);
-    func_80103B98(D_8007DB68[2]);
-    func_80103B98(D_8002D180[3]);
+    freeBlock(D_8007DB68[2]);
+    freeBlock(D_8002D180[3]);
     D_8002D180[3] = 0;
     func_8022AD04(D_8004635C, 1);
     func_801042FC();

@@ -10,14 +10,14 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 void func_80239398(s32 *, s32, s32, s32, s32);
 extern s32 gPointListA;
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { unsigned char pad_0[12]; f32 field_C; s16 field_10; s16 field_12; s16 field_14; } __repair_record_temp_v0;
 s32 func_8010BBA8(void *arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
     void *temp_v0;
-    temp_v0 = func_801043F8(0x1C, 2, 0);
+    temp_v0 = allocZeroedBlock(0x1C, 2, 0);
     *(__repair_words3 *)temp_v0 = *(__repair_words3 *)arg0;
     ((__repair_record_temp_v0*)temp_v0)->field_12 = arg3;
     ((__repair_record_temp_v0*)temp_v0)->field_10 = arg1;

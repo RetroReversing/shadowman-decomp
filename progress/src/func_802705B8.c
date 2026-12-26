@@ -46,7 +46,7 @@ extern f32 D_8007B010;
 
 s32 randomInt(void);
 void func_80273FB8(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 s16 func_80274C6C(s16, s16);
 s16 func_80292344(s16);
 s32 func_8029224C(void);
@@ -54,7 +54,7 @@ void func_802776D8(s32);
 void func_8026F800(u8);
 void func_8026FCC4(Vec, Vec, f32);
 u16 func_80276148(void);
-f32 func_80272260(void);
+f32 playerTurnDelta(void);
 f32 func_80272214(f32);
 s32 func_8026EFD4(void);
 
@@ -87,7 +87,7 @@ void func_802705B8(s32 arg0) {
     }
     if (gPlayerActor->unk22 != -1) {
         if (mode != 3) {
-            func_80270090(0xB);
+            setPlayerState(0xB);
             return;
         }
         if (gPlayerActor->unk22 == -2) {
@@ -106,7 +106,7 @@ void func_802705B8(s32 arg0) {
                 gPlayerActor->unk44 &= ~0x8000;
                 gPlayerActor->unk4F = 0;
                 gPlayerActor->unk3C = 2;
-                func_80270090(0x10);
+                setPlayerState(0x10);
                 return;
             }
         }
@@ -173,7 +173,7 @@ void func_802705B8(s32 arg0) {
     if (gPlayerActor->unk44 & 0x1000000) {
         state = mode;
         if (state != 3) {
-            func_80270090(0xB);
+            setPlayerState(0xB);
             return;
         }
         near = func_80292344(gPlayerActor->node);
@@ -213,14 +213,14 @@ void func_802705B8(s32 arg0) {
     gPlayerActor->unk44 &= ~0x40;
     gPlayerActor->unk3C = 4;
     if (func_80276148() == 1) {
-        angle = func_80272260();
+        angle = playerTurnDelta();
         if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
             func_80273FB8();
             return;
         }
     }
     if (func_80276148() == 2) {
-        angle = func_80272260();
+        angle = playerTurnDelta();
         if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
             func_80273FB8();
             return;

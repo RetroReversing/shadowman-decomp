@@ -2,7 +2,7 @@ u32 randomInt(void);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void buildObjectPoseMatrixAlt(void *, void *, void *);      /* extern */
 s32 func_802403D4(f32 *, f32 *, f32);           /* extern */
-void func_80270090(u8);
+void setPlayerState(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
 f32 func_802738C8(Vec3f71370, f32, f32);
 void func_802776D8(s32);
@@ -153,10 +153,10 @@ void func_80271370(void) {
                 gPlayerActor->unk14 = 0x32;
                 gPlayerActor->unk3E = 0;
                 gPlayerActor->unk3D = 0x28;
-                func_80270090(0xF);
+                setPlayerState(0xF);
             } else {
                 gPlayerActor->unk54 = (u8) D_212078[gPlayerActor->unk40].unk45;
-                func_80270090(2);
+                setPlayerState(2);
             }
             return;
         }

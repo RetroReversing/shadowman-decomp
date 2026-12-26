@@ -1,4 +1,4 @@
-s32 func_80270090(s32);
+s32 setPlayerState(s32);
 extern void *gPlayerActor;
 inline static s16 inline_fn(void *arg0)
 {
@@ -13,7 +13,7 @@ s32 func_80272100(s32 arg0)
   {
     if (inline_fn(temp_v0) & 2)
     {
-      func_80270090(arg0 & 0xFF);
+      setPlayerState(arg0 & 0xFF);
       goto block_3;
     }
   }

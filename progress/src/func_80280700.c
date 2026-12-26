@@ -19,7 +19,7 @@ extern State0700 *gPlayerActor;
 void func_8027003C(void);
 void func_8027206C(s32, s32);
 s32 randomInt(void);
-void func_80270090(s32);
+void setPlayerState(s32);
 void func_802700F8(f32, f32, f32, s32, s32);
 void func_8027006C(void);
 
@@ -43,7 +43,7 @@ void func_80280700(void) {
     gPlayerActor->flags &= ~2;
     gPlayerActor->flags2 &= ~0x40;
     gPlayerActor->flags |= 0x20004;
-    func_80270090(2);
+    setPlayerState(2);
     gPlayerActor->flags &= ~0x08000000;
     if (gPlayerActor->count != 0) {
         state = gPlayerActor;

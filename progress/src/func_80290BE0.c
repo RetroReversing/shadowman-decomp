@@ -65,9 +65,9 @@ extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } levelTarget;
 s32 func_80268AF8(s32);
 s32 gameFlagIsSet(s32);
 u8 func_8026F8FC(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 void updatePlayerDamage(void);
-void func_80272260(void);
+void playerTurnDelta(void);
 void func_80273BCC(void);
 void func_80273E28(void);
 s32 func_80275C80(s32);
@@ -130,7 +130,7 @@ void func_80290BE0(void) {
     func_80273BCC();
     if (!func_8026F8FC()) return;
     updatePlayerDamage();
-    func_80272260();
+    playerTurnDelta();
     f = -90.0f;
     D_8007B264 = f;
     D_8007B268 = f;
@@ -154,7 +154,7 @@ void func_80290BE0(void) {
                     q->f92 = s;
                     q->f20 = s;
                     q->fCC = 300.0f;
-                    func_80270090(0xB);
+                    setPlayerState(0xB);
                 }
             }
             }
@@ -176,7 +176,7 @@ void func_80290BE0(void) {
         D_8007AFBC = 1;
         return;
     case 1:
-        func_80270090(0xB);
+        setPlayerState(0xB);
         gPlayerActor->f4F = 5;
         return;
     case 2:
@@ -215,7 +215,7 @@ void func_80290BE0(void) {
         break;
     case 9:
         if (func_8026F078(4) == 1) {
-            func_80270090(2);
+            setPlayerState(2);
             return;
         }
         func_80272100(7);
@@ -241,7 +241,7 @@ void func_80290BE0(void) {
         if (gPlayerActor->f3C == 3) return;
         break;
     case 16:
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 3:
         func_80271370();
@@ -283,7 +283,7 @@ void func_80290BE0(void) {
         func_802917BC();
         if (x == 1) {
 L27C:
-            func_80270090(0x16);
+            setPlayerState(0x16);
             break;
         }
         if ((D_8004EC88[0] == (s32)gPlayerMotion || D_8004EC88[1] == (s32)gPlayerMotion)
@@ -321,7 +321,7 @@ L27C:
             u16 a = p->f92;
             p->f94 = 1;
             p->f20 = a;
-            func_80270090(0xB);
+            setPlayerState(0xB);
         }
         break;
     case 24:
@@ -340,7 +340,7 @@ L27C:
             p->fC4 = p->fC4 - (f32)gFragTimeSteps[1];
             if (p->fC4 < 0.0f) {
                 p->f20 = -1;
-                func_80270090(0xB);
+                setPlayerState(0xB);
                 break;
             }
             if (func_80272100(p->f3B) == 1) {

@@ -75,7 +75,7 @@ f32 func_8025DA38(f32, f32, f32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 void *spawnEffectInstance(f32, s32, s32, s32);
 void playSweepSlotSound(void *, s32);
-void func_802A6DF4(void *);
+void sweepShotAgainstTargets(void *);
 void func_802A73A8(void *);
 void bounceEffectOnSweepHit(void *, CollisionEntry *);
 void func_802A7A58(void *);
@@ -84,14 +84,14 @@ extern u8 D_2A706C;
 extern u8 D_2A793C;
 extern u8 D_2A7B60;
 extern u8 effectMatrices;
-extern u32 D_80036E08;
-extern CollisionEntry D_8007BBD0[];
+extern u32 collisionEntryCount;
+extern CollisionEntry collisionEntries[];
 extern s32 D_8007BD3C;
 extern CollisionOwner *D_8007BD48;
 extern CollisionVec D_8007BD50;
 extern u8 D_8007BD5C;
-extern CollisionOwner *D_8007BD6C;
-extern CollisionClass *D_8007BD70;
+extern CollisionOwner *currentOwner;
+extern CollisionClass *currentOwnerType;
 extern CollisionClock pendingLevel;
 /* Per-frame collision update for one owner: dispatches contact callbacks for the nearest collision entry, then applies the owner's velocity to its position. */ void updateCollisionOwner(CollisionOwner *owner)
 {
@@ -106,29 +106,29 @@ extern CollisionClock pendingLevel;
   f32 distance;
   s32 scale;
   f64 converted;
-  D_8007BD6C = owner;
+  currentOwner = owner;
   D_8007BD5C = 0;
   type = owner->type;
   range = *((f32 *) 0x2162CC);
-  D_80036E08 = 0;
-  D_8007BD70 = type;
+  collisionEntryCount = 0;
+  currentOwnerType = type;
   best = NULL;
   if (type->mode == 4)
   {
     func_802A7A58(owner);
-    if ((D_8007BD70->states[owner->state].flags & 1) && (owner->id != 0x21))
+    if ((currentOwnerType->states[owner->state].flags & 1) && (owner->id != 0x21))
     {
       func_80239480(&D_2A793C);
     }
-    if (D_8007BD70->states[owner->state].flags & 4)
+    if (currentOwnerType->states[owner->state].flags & 4)
     {
       func_8023959C(&D_2A7B60);
     }
-    if (D_80036E08 != 0)
+    if (collisionEntryCount != 0)
     {
-      for (index = 0; index < D_80036E08; index++)
+      for (index = 0; index < collisionEntryCount; index++)
       {
-        best = &D_8007BBD0[index];
+        best = &collisionEntries[index];
         switch (best->kind)
         {
           case 3:
@@ -143,7 +143,7 @@ extern CollisionClock pendingLevel;
             spawnSurfaceEffect((f32) converted, &owner->pos, 5, 0);
           }
             playSweepSlotSound(owner, 2);
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 3, NULL);
@@ -151,7 +151,7 @@ extern CollisionClock pendingLevel;
             break;
 
           case 1:
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 2, best->item);
@@ -169,7 +169,7 @@ extern CollisionClock pendingLevel;
             break;
 
           case 2:
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 1, best->item);
@@ -184,17 +184,17 @@ extern CollisionClock pendingLevel;
   }
   else
   {
-    func_802A6DF4(owner);
-    if (D_8007BD70->states[owner->state].flags & 1)
+    sweepShotAgainstTargets(owner);
+    if (currentOwnerType->states[owner->state].flags & 1)
     {
       func_80239480(&D_2A706C);
     }
     func_802A73A8(owner);
-    if (D_80036E08 != 0)
+    if (collisionEntryCount != 0)
     {
-      for (index = 0; index < D_80036E08; index++)
+      for (index = 0; index < collisionEntryCount; index++)
       {
-        entry = &D_8007BBD0[index];
+        entry = &collisionEntries[index];
         distance = func_8025DA38(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
         if (distance < range)
         {
@@ -209,7 +209,7 @@ extern CollisionClock pendingLevel;
         {
           case 0:
             bounceEffectOnSweepHit(owner, best);
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 0, best->data);
@@ -218,7 +218,7 @@ extern CollisionClock pendingLevel;
 
           case 1:
             bounceEffectOnSweepHit(owner, best);
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 2, best->item);
@@ -228,7 +228,7 @@ extern CollisionClock pendingLevel;
           case 3:
             if (!func_802A7C3C(owner))
           {
-            if (D_8007BD70->mode == 5)
+            if (currentOwnerType->mode == 5)
             {
               scale = owner->scale * 100;
               converted = (f64) scale;
@@ -252,7 +252,7 @@ extern CollisionClock pendingLevel;
           }
             playSweepSlotSound(owner, 2);
             owner->speed = 0.0f;
-            callback = D_8007BD70->callback;
+            callback = currentOwnerType->callback;
             if (callback != NULL)
           {
             callback(owner, 3, NULL);
@@ -267,7 +267,7 @@ extern CollisionClock pendingLevel;
               D_8007BD50 = best->pos;
             }
             while (0);
-            notify = D_8007BD70->callback;
+            notify = currentOwnerType->callback;
             D_8007BD3C = best->id;
             if (notify != NULL)
             {
@@ -281,7 +281,7 @@ extern CollisionClock pendingLevel;
       }
     }
   }
-  if ((owner->speed != 0.0f) && ((!(D_8007BD70->states[owner->state].moveFlags & 2)) || (D_8007BD5C == 0)))
+  if ((owner->speed != 0.0f) && ((!(currentOwnerType->states[owner->state].moveFlags & 2)) || (D_8007BD5C == 0)))
   {
     owner->pos.x += owner->velocity.x * pendingLevel.step;
     owner->pos.y += owner->velocity.y * pendingLevel.step;

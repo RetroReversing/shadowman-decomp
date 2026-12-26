@@ -24,7 +24,7 @@ static inline void mulVec(Vec3 *o, Mat33 *m, Vec3 *v) {
 }
 static inline void setVec(Vec3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline Vec3 makeVec(f32 x, f32 y, f32 z) { Vec3 r; r.x = x; r.y = y; r.z = z; return r; }
-void updateLevelTargetFollow(void) {
+/* Places the level target behind the follow actor at levelTargetDistance, turned by the actor's heading or the animation's rotation. */ void updateLevelTargetFollow(void) {
     Vec3 out;
     Vec3 dir = { 0.0f, 0.0f, levelTargetDistance };
     Vec3 rot;

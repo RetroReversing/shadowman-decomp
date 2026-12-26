@@ -41,7 +41,7 @@ extern Entity *gPlayerActor;
 extern const EntityType D_212078[];
 extern u8 D_8007DB80;
 
-void func_80270090(u8);
+void setPlayerState(u8);
 void func_80274468(void);
 void func_80274574(s32);
 void func_80274A3C(Entity *);
@@ -107,7 +107,7 @@ damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerA
                         return;
                     }
                     gPlayerActor->unk54 = 0;
-                    func_80270090(0xC);
+                    setPlayerState(0xC);
                 }
             } else {
                 if (findSweepTableValue(gPlayerActor->kind) == 1 && gPlayerActor->unk56 != 2) {
@@ -116,10 +116,10 @@ damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerA
                 if ((gPlayerActor->flags & 0x2000) && (gPlayerActor->unk56 != 3 || findSweepTableValue(gPlayerActor->kind) == 1)) {
                     gPlayerActor->flags48 &= ~0x4000;
                     gPlayerActor->flags &= ~1;
-                    func_80270090(0xE);
+                    setPlayerState(0xE);
                 } else {
                     gPlayerActor->unk54 = 0;
-                    func_80270090(0);
+                    setPlayerState(0);
                     gPlayerActor->flags &= ~2;
                     func_80274468();
                 }

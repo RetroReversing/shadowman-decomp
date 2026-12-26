@@ -17,8 +17,8 @@ typedef struct {
 } ImageEntry;
 
 s32 allocZeroed(s32, s32, s32);
-s32 func_801043F8(s32, s32, s32);
-s32 func_80104E4C(s32 *, s32, s32);
+s32 allocZeroedBlock(s32, s32, s32);
+s32 seekStream(s32 *, s32, s32);
 s32 streamRead(void *, s32, s32, s32 *);
 s32 func_80104F44(s32 *);
 s8 *memsetBytes(s8 *, s8, s32);
@@ -59,11 +59,11 @@ extern s32 expandedPalette;
 
 #define READ_INDEXED_LINK(entry, stream, temp, widthMask, withHeader)    \
     fileLink = (entry)->image.offset;                                  \
-    func_80104E4C(stream, fileLink, 0);                                 \
+    seekStream(stream, fileLink, 0);                                 \
     READ_IMAGE_SIZE(entry, stream, temp, widthMask);                    \
     if (withHeader) {                                                  \
         fileLink += 4;                                                 \
-        func_80104E4C(stream, fileLink, 0);                             \
+        seekStream(stream, fileLink, 0);                             \
     }                                                                 \
     streamRead(image, ((entry)->width >> 1) *            \
                          (entry)->height, 1, stream);     \
@@ -73,7 +73,7 @@ extern s32 expandedPalette;
 
 #define READ_RGBA_LINK(entry, stream, temp, widthMask)                  \
     fileLink = (entry)->image.offset;                                  \
-    func_80104E4C(stream, fileLink, 0);                                 \
+    seekStream(stream, fileLink, 0);                                 \
     READ_IMAGE_SIZE(entry, stream, temp, widthMask);                    \
     (entry)->image.data = image;                                       \
     readImageBlock(stream, entry);                                      \
@@ -109,9 +109,9 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
     u32 size;
 
     stream = D_8002D1F8;
-    func_80104E4C(stream, 0, 0);
+    seekStream(stream, 0, 0);
     streamRead(&paletteBase, 4, 1, stream);
-    func_80104E4C(stream, (bank + 1) * 10, 0);
+    seekStream(stream, (bank + 1) * 10, 0);
     streamRead(&cursor, 4, 1, stream);
     count = (u8)func_80104F44(stream);
     if (count == 0) {
@@ -124,7 +124,7 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
         if (arena == 1) {
             entries = (ImageEntry *)allocZeroed(count * 16 + allocSize, 3, 0);
         } else {
-            entries = (ImageEntry *)func_801043F8(count * 16 + allocSize, 3, 0);
+            entries = (ImageEntry *)allocZeroedBlock(count * 16 + allocSize, 3, 0);
         }
     } else {
         entries = destination;
@@ -149,7 +149,7 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
     D_8002D1F4 += tableBytes + allocSize;
 
     for (i = 0; i < count; i++) {
-        func_80104E4C(stream, cursor, 0);
+        seekStream(stream, cursor, 0);
         type = func_80104F44(stream);
         switch ((u8)type) {
         case 0:
@@ -247,7 +247,7 @@ solidColor:
         case 21:
             entries[i].type = 1;
             streamRead(&fileLink, 4, 1, stream);
-            func_80104E4C(stream, fileLink, 0);
+            seekStream(stream, fileLink, 0);
             READ_IMAGE_SIZE((&entries[i]), stream, sizeByte, 0xFFFF7FFF);
             entries[i].image.data = image;
             readImageBlock(stream, &entries[i]);
@@ -361,7 +361,7 @@ indexedWithoutHeader:
 
     for (i = 0; i < count; i++) {
         if (paletteOffsets[i] != 0) {
-            func_80104E4C(stream, paletteOffsets[i], 0);
+            seekStream(stream, paletteOffsets[i], 0);
             streamRead(entries[i].palette, 32, 1, stream);
         }
     }

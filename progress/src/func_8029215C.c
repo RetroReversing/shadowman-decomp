@@ -6,7 +6,7 @@ typedef struct
   s32 fC;
   s32 f10;
 } Ctx;
-extern Ctx D_80036920;
+extern Ctx gPathNodeHeader;
 extern s32 D_8003693C;
 extern s32 D_80036940;
 extern s32 D_80036948;
@@ -17,12 +17,12 @@ s32 func_80292884(void);
 s32 func_80292CDC(s32);
 void func_8029215C(s16 a, s16 b)
 {
-  if ((a < 0) || (((u32) a) >= ((u32) D_80036920.f8)))
+  if ((a < 0) || (((u32) a) >= ((u32) gPathNodeHeader.f8)))
   {
     return;
   }
-  memsetBytes(D_8003694C, -1, D_80036920.f8 * 4);
-  memsetBytes(D_80036940, 0, D_80036920.fC * 4);
+  memsetBytes(D_8003694C, -1, gPathNodeHeader.f8 * 4);
+  memsetBytes(D_80036940, 0, gPathNodeHeader.fC * 4);
   D_80036948 = 0;
   D_8003693C = a;
   ((s32 *) D_8003694C)[a] = 0;

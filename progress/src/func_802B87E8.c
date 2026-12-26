@@ -74,7 +74,7 @@ f32 randomFloatUpTo(f32);
 void mtxFromAngles(Vec3f *, f32 *);
 void transformPointByMatrix(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
-void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
+void spawnEffectParticle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void spawnParticleAt(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
@@ -221,7 +221,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             obj = randomInt();
             obj %= 3;
             t = randomFloatUpTo(1.5f) + 0.5f;
-            func_8029ACC8(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
+            spawnEffectParticle(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
           }
         }
         else
@@ -264,7 +264,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
                 obj_c = randomInt();
                 obj_c %= 3;
                 t = randomFloatUpTo(1.5f) + 0.5f;
-                func_8029ACC8(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
+                spawnEffectParticle(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
               }
               sp30.x = sp30.y = sp30.z = 0.0f;
               sp30.y = randomFloatUpTo(0.6f) + 0.15f;

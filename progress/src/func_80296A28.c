@@ -5,7 +5,7 @@ typedef struct Node80296A28 {
 } Node80296A28;
 typedef struct { u8 r, g, b, a; } Color80296A28;
 typedef struct { s32 unk_0; s32 unk_4; } Pair80296A28;
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 void func_8029D51C();
 extern s8 D_80036AF0;
 extern s32 D_80036B08;
@@ -33,8 +33,8 @@ void func_80296A28(void) {
     func_8029D51C();
     D_8007BAE0 = 0;
     D_8007BB20 = 0;
-    D_8007BAFC = func_801043F8(0x708, 2, 0);
-    pool = func_801043F8(0xB540, 2, 0);
+    D_8007BAFC = allocZeroedBlock(0x708, 2, 0);
+    pool = allocZeroedBlock(0xB540, 2, 0);
     D_8007BB1C = pool;
     D_8007BB28 = pool;
     D_8007BAF4 = 0;

@@ -66,7 +66,7 @@ void func_80248C84(void);
 s32 gameFlagIsSet(s32);
 s32 func_8026E698(void *);
 void func_8026E82C(void *, s32);
-void func_802D1C9C(void);
+void resetLevelRuntime(void);
 void func_802D2B40(s32);
 
 #define ACTOR_POS(actor) ((u8 *)(actor) + 0x24)
@@ -119,7 +119,7 @@ u8 *__repair_phase_position;
             }
             actor->trigger = 0;
             if (D_8002DC50 != 0) {
-                func_802D1C9C();
+                resetLevelRuntime();
                 D_8002DC50 = 0;
             }
             playPositionalSound(0x163, (s32)ACTOR_POS(actor), 0);
@@ -264,7 +264,7 @@ modeTwo:
             state->active = state->selection;
             actor->trigger = 0;
             if (D_8002DC50 != 0) {
-                func_802D1C9C();
+                resetLevelRuntime();
                 D_8002DC50 = 0;
             }
             playPositionalSound(0x163, (s32)ACTOR_POS(actor), 0);

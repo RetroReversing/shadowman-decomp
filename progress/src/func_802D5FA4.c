@@ -1,5 +1,5 @@
 s32 func_80104C50(void *, s32);
-void func_80104DE0(s32);
+void closeFile(s32);
 void streamRead(void *, s32, s32, s32);
 void func_801186D0(void *, void *, s32);
 s32 lookupCodeByName(void *, void *);
@@ -37,7 +37,7 @@ void func_802D5FA4(s32 arg0)
             var_s0 += 1;
         }
         D_8007C900[var_s0] = -1;
-        func_80104DE0(temp_v0);
+        closeFile(temp_v0);
         D_8007C8F4 = 0;
         D_8007DA60 = 0;
     }

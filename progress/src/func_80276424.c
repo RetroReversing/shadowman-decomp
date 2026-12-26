@@ -26,7 +26,7 @@ M2C_UNK updateObjectMotion(void *);                      /* extern */
 M2C_UNK applyActorScale(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK updateActorAnimSlots(void *, void *);              /* extern */
-M2C_UNK func_8023E2AC(void *, void *);              /* extern */
+M2C_UNK drawObjectIfVisible(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
 M2C_UNK func_80246720(void *, void *);              /* extern */
 s32 func_80272100(u8);                              /* extern */
@@ -299,7 +299,7 @@ part2:
             func_8023CEE0(a, gPlayerActor->m10C);
             func_8023E7C4(gPlayerActor->m10C, a);
             XFORM2(a);
-            func_8023E2AC(a, gPlayerActor->m10C);
+            drawObjectIfVisible(a, gPlayerActor->m10C);
             switch (gPlayerActor->m40) {
             case 0x1D:
                 func_80285B4C();

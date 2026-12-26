@@ -1,4 +1,4 @@
-s32 func_801043F8(s32, s32, s32);
+s32 allocZeroedBlock(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
 s32 func_80230EC0(s32, s32);
 s32 func_8023A1D0(s32, s16);
@@ -46,7 +46,7 @@ Inst *func_8023B104(Src *arg0)
     Row14 *rows2;
     s32 i;
 
-    inst = (Inst *)func_801043F8(0x18, 2, 0);
+    inst = (Inst *)allocZeroedBlock(0x18, 2, 0);
     if (arg0->flags & 2) {
         inst->unkC = arg0->unkC;
         rows = arg0->rows;

@@ -12,48 +12,48 @@ extern u16 gfxClipHeight;
 extern s32 spriteListCost;
 extern f32 gTexBytesPerPixel[];
 
-void queueTexRect(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 a6, s32 a7, u16 a8, u16 a9, u8 a10, u8 a11, u8 a12, u8 a13)
+/* Queues a textured rectangle sprite record if it is on screen, splitting large textures into chunks that fit the list budget. */ void queueTexRect(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 layer, s32 compact, u16 fillMode, u16 texFormat, u8 attr0, u8 attr1, u8 attr2, u8 enabled)
 {
-    Rec8021FB8C *r;
-    s32 lim;
-    f32 scale;
-    s16 n;
+    Rec8021FB8C *rec;
+    s32 byteLimit;
+    f32 bytesPerPixel;
+    s16 rowsPerChunk;
 
-    if (a13 == 0) return;
+    if (enabled == 0) return;
     if (w <= 0) return;
     if (h <= 0) return;
     if (x >= gfxClipWidth) return;
     if (x + w < 0) return;
     if (y >= gfxClipHeight) return;
     if (y + h < 0) return;
-    r = allocSpriteRecord(w, h);
-    if (r == NULL) return;
-    r->x = x;
-    r->y = y;
-    r->w = w;
-    r->h = h;
-    r->w2 = w2;
-    r->h2 = h2;
-    r->mC = a6;
-    r->m10 = a7;
-    r->m14 = a8;
-    r->m15 = a9;
-    r->m18 = a10;
-    r->m19 = a11;
-    r->m1A = a12;
-    r->m1B = a13;
-    if (a7 != 0) {
-        lim = 0x800;
+    rec = allocSpriteRecord(w, h);
+    if (rec == NULL) return;
+    rec->x = x;
+    rec->y = y;
+    rec->w = w;
+    rec->h = h;
+    rec->w2 = w2;
+    rec->h2 = h2;
+    rec->mC = layer;
+    rec->m10 = compact;
+    rec->m14 = fillMode;
+    rec->m15 = texFormat;
+    rec->m18 = attr0;
+    rec->m19 = attr1;
+    rec->m1A = attr2;
+    rec->m1B = enabled;
+    if (compact != 0) {
+        byteLimit = 0x800;
         spriteListCost += 12;
     } else {
-        lim = 0x1000;
+        byteLimit = 0x1000;
     }
-    if (lim < w2 * h2 * (scale = gTexBytesPerPixel[a9])) {
-        n = lim / (w2 * scale);
-        r->m16 = 3;
-        spriteListCost += 1 + (s16)((h2 + n - 1) / n) * 11;
+    if (byteLimit < w2 * h2 * (bytesPerPixel = gTexBytesPerPixel[texFormat])) {
+        rowsPerChunk = byteLimit / (w2 * bytesPerPixel);
+        rec->m16 = 3;
+        spriteListCost += 1 + (s16)((h2 + rowsPerChunk - 1) / rowsPerChunk) * 11;
     } else {
-        r->m16 = 2;
+        rec->m16 = 2;
         spriteListCost += 12;
     }
 }

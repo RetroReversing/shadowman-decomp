@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801043F8(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80239398(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 gPointListB;
 
@@ -21,7 +21,7 @@ typedef struct { unsigned char pad_0[12]; short field_C; short field_E; short fi
 s32 func_8010BC54(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
     void *temp_v0;
 
-    temp_v0 = func_801043F8(0x18, 2, 0);
+    temp_v0 = allocZeroedBlock(0x18, 2, 0);
     M2C_FIELD(temp_v0, __repair_words3 *, 0x0) = *(__repair_words3 *) ((s8 *) arg0 + 0x0);
     ((__repair_record_temp_v0*)temp_v0)->field_E = arg3;
     ((__repair_record_temp_v0*)temp_v0)->field_C = arg1;

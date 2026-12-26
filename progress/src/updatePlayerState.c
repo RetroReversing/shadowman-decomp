@@ -40,9 +40,9 @@ extern f32 levelTarget[];
 extern const EntityType D_212078[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void updatePlayerDamage(void);
-u8 func_8026F8FC(void); u8 func_80272100(s32); void func_8027206C(s32, s32); void func_80272260(Entity *);
+u8 func_8026F8FC(void); u8 func_80272100(s32); void func_8027206C(s32, s32); void playerTurnDelta(Entity *);
 void func_80275B84(s32, f32); void mtxMulPoint(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
-void func_80271F88(s32, s32); void func_80270090(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
+void func_80271F88(s32, s32); void setPlayerState(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 func_8026F480(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
@@ -71,7 +71,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         }
         return;
     }
-    func_80272260(gPlayerActor);
+    playerTurnDelta(gPlayerActor);
     dist = gPlayerActor->dist;
     func_80275B84(17, dist);
     switch (gPlayerActor->state) {
@@ -86,7 +86,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         return;
     case 1:
         func_80271F88(13, 100);
-        func_80270090(18);
+        setPlayerState(18);
         return;
     case 2:
         gPlayerActor->flags &= ~0x8000;
@@ -148,7 +148,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         gPlayerActor->timer -= D_80052777;
         if (gPlayerActor->timer < 0) {
             gPlayerActor->unk92 = 1;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 9:
@@ -157,11 +157,11 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         gPlayerActor->flags48 |= 0x1000;
         if (func_80272100(7) == 1 && gPlayerActor->unk90 == 1) {
             gPlayerActor->timer = 10;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 12:
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 14:
         if (gPlayerActor->anim->id == 18) {

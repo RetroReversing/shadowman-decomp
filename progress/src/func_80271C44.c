@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80270090();
+s32 setPlayerState();
 f32 func_80272214();
 extern void *gPlayerActor;
 
 void func_80271C44(s32 arg0, s32 arg1) {
     if ((M2C_FIELD(gPlayerActor, u8 *, 0x3C) != 2) && (func_80272214() != 0.0f)) {
-        func_80270090(arg1 & 0xFF);
+        setPlayerState(arg1 & 0xFF);
     }
 }

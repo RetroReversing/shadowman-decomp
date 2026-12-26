@@ -15,7 +15,7 @@ extern s32 D_8005EA30[];
 extern void *sweepMesh;
 void func_80225D28(void);
 void func_80226BCC(void);
-void func_80232414(s32, s32);
+void walkRegionTree(s32, s32);
 void func_80237708(void);
 void func_80237750(void);
 void func_80237884(void);
@@ -36,7 +36,7 @@ void func_80232310(void *arg0) {
             func_80225D28();
             D_8005E904 = 0;
             *(Words3 *)D_8005E8F8 = *(Words3 *)D_8005EA30;
-            func_80232414(0, 0xF);
+            walkRegionTree(0, 0xF);
             func_80226BCC();
             func_80237708();
         }

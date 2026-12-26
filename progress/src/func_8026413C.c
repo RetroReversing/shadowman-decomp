@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80233F78(M2C_UNK *);                   /* extern */
+M2C_UNK updateCameraFrame(M2C_UNK *);                   /* extern */
 extern s32 cameraFrame;
 extern M2C_UNK D_80074E68;
 extern s32 cameraMode;
@@ -22,7 +22,7 @@ extern s32 D_800753E4;
 void func_8026413C(s32 arg0) {
     cameraMode = arg0;
     cameraFrame = 0;
-    func_80233F78(&D_80074E68);
+    updateCameraFrame(&D_80074E68);
     D_800753E4 = 7;
     D_800752D0 = 0;
 }

@@ -17,7 +17,7 @@ M2C_UNK setVideoMode(M2C_UNK);                     /* extern */
 extern M2C_UNK D_2020D8;
 extern M2C_UNK D_2020E8;
 extern u32 D_80000318;
-extern M2C_UNK D_800597B0;
+extern M2C_UNK gKeyframeResult;
 extern s32 currentVideoMode;
 
 void func_8022D5A0(void) {
@@ -29,9 +29,9 @@ void func_8022D5A0(void) {
         var_s0 = 0x54600;
     }
     temp_v0 = func_8022D440(var_s0 * 2, 0, &D_2020D8);
-    M2C_FIELD(&D_800597B0, s32 *, 0) = temp_v0;
-    M2C_FIELD(&D_800597B0, s32 *, 4) = func_8022D440(var_s0, temp_v0, &D_2020E8);
+    M2C_FIELD(&gKeyframeResult, s32 *, 0) = temp_v0;
+    M2C_FIELD(&gKeyframeResult, s32 *, 4) = func_8022D440(var_s0, temp_v0, &D_2020E8);
     currentVideoMode = 2;
-    M2C_FIELD(&D_800597B0, s16 *, 8) = -1;
+    M2C_FIELD(&gKeyframeResult, s16 *, 8) = -1;
     setVideoMode(0);
 }

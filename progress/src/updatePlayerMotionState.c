@@ -41,7 +41,7 @@ void func_80274468(void);
 void func_802744E8(void);
 void releaseSoundEntry(s8 *);
 s32 playPositionalSound(s16, s32, s32);
-void func_80270090(u8);
+void setPlayerState(u8);
 
 static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
     f32 x = in[0];
@@ -92,7 +92,7 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
     case 0xE:
         gPlayerActor->unk5A = 1;
         gPlayerActor->unk44 &= ~0x2000;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     }
     counter = &gPlayerMotion->unk68->unk0;

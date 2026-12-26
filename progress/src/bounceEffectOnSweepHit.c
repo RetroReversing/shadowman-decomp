@@ -10,7 +10,7 @@ extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern s32 sweepMesh;
 extern s8 D_8007BD5C;
-extern EffectBank *D_8007BD70;
+extern EffectBank *currentOwnerType;
 extern Vec3f D_8007DB88;
 void playSweepSlotSound(Effect *, s32);
 void computeSweepSurfaceFrame(s32);
@@ -25,11 +25,11 @@ void bounceEffectOnSweepHit(Effect *effect, Hit *hit)
     f32 travelLen, remaining, travelled, bounceFactor;
     f32 reflX, reflY, reflZ, a, b, c;
 
-    if (!(D_8007BD70->types[effect->type].flags & 2)) {
+    if (!(currentOwnerType->types[effect->type].flags & 2)) {
         effect->pos = hit->pos;
         effect->vel = effectSourcePoints;
     }
-    if (D_8007BD70->types[effect->type].flags & 2) {
+    if (currentOwnerType->types[effect->type].flags & 2) {
         to = effect->pos;
         from = to;
         dx = effect->vel.x * D_8007DB88.y;
@@ -44,7 +44,7 @@ void bounceEffectOnSweepHit(Effect *effect, Hit *hit)
         effect->pos.x += dir.x * travelled;
         effect->pos.y += dir.y * travelled;
         effect->pos.z += dir.z * travelled;
-        bounceFactor = D_8007BD70->types[effect->type].bounce;
+        bounceFactor = currentOwnerType->types[effect->type].bounce;
         remaining = travelLen - travelled;
         sweepMesh = hit->mesh;
         computeSweepSurfaceFrame(hit->face);

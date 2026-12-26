@@ -61,13 +61,13 @@ typedef struct {
     s32 m1C;
     s32 pad20;
 } Ent;
-extern u32 D_80036E08;
+extern u32 collisionEntryCount;
 extern S2 *gPlayerActor;
-extern Ent D_8007BBD0[];
+extern Ent collisionEntries[];
 extern void *D_8007BD38;
 extern s32 D_8007BD3C;
 extern Vec3f D_8007BD50;
-extern Ply *D_8007BD6C;
+extern Ply *currentOwner;
 extern f32 effectAmountRate;
 s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
@@ -84,7 +84,7 @@ s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
     s32 index;
     Ent40 *entry;
 
-    shot = D_8007BD6C;
+    shot = currentOwner;
     playerActor = shooter->m6C;
     shotDef = shot->m8;
     if (shot->m30 == 0.0f) {
@@ -131,12 +131,12 @@ s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
         if (segmentHitsSphere(&start, &end, shot->m24, &tmp, hitRadius) != 0) {
             D_8007BD50 = tmp;
             D_8007BD3C = index & 0xFFFF;
-            if (D_80036E08 < 10) {
-                D_8007BBD0[D_80036E08].used = 2;
-                D_8007BBD0[D_80036E08].pos = tmp;
-                D_8007BBD0[D_80036E08].m1C = index & 0xFFFF;
-                D_8007BBD0[D_80036E08].arg = hitKind;
-                D_80036E08 = D_80036E08 + 1;
+            if (collisionEntryCount < 10) {
+                collisionEntries[collisionEntryCount].used = 2;
+                collisionEntries[collisionEntryCount].pos = tmp;
+                collisionEntries[collisionEntryCount].m1C = index & 0xFFFF;
+                collisionEntries[collisionEntryCount].arg = hitKind;
+                collisionEntryCount = collisionEntryCount + 1;
             }
             return;
         }

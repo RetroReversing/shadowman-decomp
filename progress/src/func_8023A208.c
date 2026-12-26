@@ -72,8 +72,8 @@ typedef struct {
 } TextureA208;
 extern TextureA208 *glowTexture;
 
-PackageA208 *func_801043F8(s32, s32, s32);
-void func_80104DE0(s32);
+PackageA208 *allocZeroedBlock(s32, s32, s32);
+void closeFile(s32);
 s32 func_80104EA4(s32);
 void streamRead(void *, s32, s32, s32);
 s32 readStreamU8(s32);
@@ -109,7 +109,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     total = (total + 0xF) & ~0xF;
     size4 = (u16)readStreamS16(handle);
     mask = ~7;
-    pkg = func_801043F8(total + size4, 3, 0);
+    pkg = allocZeroedBlock(total + size4, 3, 0);
     texels = (u8 *)(((u32)pkg + 0x5B) & mask);
     ptr = texels;
     if (size1 != 0) {
@@ -180,5 +180,5 @@ patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
         }
     }
     arg0->result = pkg;
-    func_80104DE0(handle);
+    closeFile(handle);
 }

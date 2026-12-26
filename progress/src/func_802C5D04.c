@@ -25,7 +25,7 @@ extern s32 gInputFlags;
 
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802BAAF8(SwingVec *, SwingVec *, f32);
-void func_802C5290(void);
+void launchLevelTarget(void);
 void func_802C651C(void);
 f32 func_802C880C(void *);
 f32 fabsf(f32);
@@ -136,6 +136,6 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);sw
             levelTarget.angle = func_802C880C(target_4);
         }
         func_802C651C();
-        func_802C5290();
+        launchLevelTarget();
     }
 }

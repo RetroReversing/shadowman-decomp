@@ -1,6 +1,6 @@
 s32 updateObjectMotion(s32);
 s32 func_8024727C(s32, s16);
-s32 func_8026AF1C(volatile short);
+s32 updateSlotEffect(volatile short);
 s32 spawnEffectSetParts(void *);
 s32 func_8026BA68(s16, s32);
 extern f32 D_80045440;
@@ -33,7 +33,7 @@ void func_802473F0(void *arg0)
     if (inline_fn(temp_a0))
     {
       spawnEffectSetParts(arg0);
-      func_8026AF1C(*((s16 *) (((char *) arg0) + 0x14)));
+      updateSlotEffect(*((s16 *) (((char *) arg0) + 0x14)));
       func_8026BA68(*((s16 *) (((char *) arg0) + 0x14)), 0);
       return;
     }

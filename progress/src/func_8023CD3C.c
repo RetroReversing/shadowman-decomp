@@ -1,5 +1,5 @@
 u16 *allocZeroed();
-s32 func_80103B98();
+s32 freeBlock();
 s32 memcpy();
 typedef struct 
 {
@@ -88,9 +88,9 @@ void func_8023CD3C(void *arg0, void *arg1)
       }
       while (var_a1_2 < ((s32) (*((u16 *) (((s8 *) arg1) + 0x36)))));
     }
-    func_80103B98(temp_v0, var_a1_2);
-    func_80103B98(*((u16 **) (((s8 *) arg0) + 0x14)));
-    func_80103B98(*((u16 **) (((s8 *) arg0) + 0x10)));
+    freeBlock(temp_v0, var_a1_2);
+    freeBlock(*((u16 **) (((s8 *) arg0) + 0x14)));
+    freeBlock(*((u16 **) (((s8 *) arg0) + 0x10)));
     new_table = *((u16 **) (((s8 *) arg1) + 0x18));
     *((u16 **) (((s8 *) arg0) + 0x10)) = NULL;
     *((u16 *) (((s8 *) arg0) + 4)) = 0U;

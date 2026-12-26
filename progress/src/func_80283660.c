@@ -26,10 +26,10 @@ extern O_80283660 *D_8007B1A0;
 extern char D_28334C[];
 void func_8027003C(void);
 void func_8027206C(s32, s32);
-u32 func_801043F8(s32, s32, s32);
+u32 allocZeroedBlock(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
 void func_8026F6BC(s32);
-void func_80270090(s32);
+void setPlayerState(s32);
 void vecNormalize();
 void func_8027006C(void);
 
@@ -43,7 +43,7 @@ void func_80283660(s32 arg0) {
     D_8007B008 = 0;
     func_8027206C(0, 0);
     gPlayerActor->unk44 = (gPlayerActor->unk44 | 0x200208A) & ~0x10;
-    r = func_801043F8(0x150, 2, 0);
+    r = allocZeroedBlock(0x150, 2, 0);
     gPlayerActor->unk94 = r;
     gPlayerActor->unk92 = r >> 16;
     D_8007B1A0 = func_8010B5CC(gPlayerActor->unk94, gPlayerActor->unk92);
@@ -51,7 +51,7 @@ void func_80283660(s32 arg0) {
     D_8004EC83 = 0;
     func_8026F6BC(0x2B);
     func_8026F6BC(0x22);
-    func_80270090(2);
+    setPlayerState(2);
     o = D_8007B1A0;
     o->unk0 = 3;
     o->unk28 = -3;

@@ -17,7 +17,7 @@ typedef struct {
 } View_91C;
 extern u16 gfxClipWidth, gfxClipHeight;
 extern View_91C *D_8002D210;
-extern Cfg_91C D_800597B0;
+extern Cfg_91C gKeyframeResult;
 
 void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
 {
@@ -26,13 +26,13 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     s32 q, n, h;
     View_91C *p = D_8002D210;
 
-    x = -(x + D_800597B0.x);
-    z = -(z + D_800597B0.z);
+    x = -(x + gKeyframeResult.x);
+    z = -(z + gKeyframeResult.z);
     d = p->depth;
     oldD = d;
     old[0] = r[0] = p->range0;
-    y = -(y + D_800597B0.y);
-    w = -(w + D_800597B0.w);
+    y = -(y + gKeyframeResult.y);
+    w = -(w + gKeyframeResult.w);
     h = gfxClipWidth;
     n = gfxClipHeight;
     old[1] = r[1] = p->range1;

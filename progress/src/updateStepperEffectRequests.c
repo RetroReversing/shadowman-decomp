@@ -21,7 +21,7 @@ void queueEffectRequest();
 s32 checkStepperEffectClearance();
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 f32 func_802C880C();
-f32 func_802CA6E0();
+f32 probeTargetGround();
 
 /* Per-frame update for the stepper: decays fragment spin toward the sweep result, then queues the stepper's effect requests based on input and flag state. */ void updateStepperEffectRequests(void)
 {
@@ -96,7 +96,7 @@ f32 func_802CA6E0();
         }
     }
     stepperPos = stepperSoundPos;
-    if (func_802CA6E0(stepperPos) == 0.0f) {
+    if (probeTargetGround(stepperPos) == 0.0f) {
         queueEffectRequest(stepperPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
     if (!(gInputFlags & 8)) {

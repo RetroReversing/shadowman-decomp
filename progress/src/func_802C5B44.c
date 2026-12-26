@@ -14,7 +14,7 @@ typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; Obj_5B44 *unk90; } Gl
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
 void func_802C651C(void);
-void func_802C5290(void);
+void launchLevelTarget(void);
 void func_802BAAF8(Vec3_5B44 *, Vec3_5B44 *, f32);
 f32 func_802C880C(Obj_5B44 *);
 extern s32 gInputFlags;
@@ -36,7 +36,7 @@ void func_802C5B44(void) {
     queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);return;}
     {
         func_802C651C();
-        func_802C5290();
+        launchLevelTarget();
         src = &v;
         k = *(f32 *)0x2184C4;
         v.x = 0.0f;

@@ -1,9 +1,9 @@
-s32 func_80109DBC();
+s32 loadEntitySpawnList();
 s32 func_8010E86C();
 s32 func_8021DD0C();
 s32 func_80225CD0();
 s32 func_80232DB0();
-s32 func_80233F78();
+s32 updateCameraFrame();
 s32 func_80239174();
 s32 func_802422FC();
 s32 func_802429C0();
@@ -66,7 +66,7 @@ extern s32 D_80075510;
     func_80232DB0(D_209890[levelIndex].unkC, D_209890[levelIndex].unk14);
     activeTeam = 0;
     func_80262CA0();
-    func_80233F78(D_80074F70);
+    updateCameraFrame(D_80074F70);
     if (D_209890[levelIndex].unk10 == -1) {
         D_800305A0 = 0;
     } else {
@@ -114,7 +114,7 @@ extern s32 D_80075510;
     }
     modelSlotRequest(activeModelBank, D_209890[levelIndex].unk4, 1);
     activeTeam = D_209890[levelIndex].unk4;
-    func_80109DBC();
+    loadEntitySpawnList();
     func_802D1F54();
     func_80225CD0();
     switch (currentLevel) {

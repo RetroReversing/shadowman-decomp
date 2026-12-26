@@ -70,11 +70,11 @@ void func_8023981C(f32 *);
 void setYRotationMatrix(f32);
 void func_80239A94(f32);
 void mtxMulPoint(f32, f32, f32, f32 *, void *);
-void func_80270090(u8);
+void setPlayerState(u8);
 void func_80270E0C(f32);
 f32 func_802712B0(f32, f32);
 f32 func_80272214(f32);
-f32 func_80272260(void);
+f32 playerTurnDelta(void);
 void func_80274468(void);
 void func_802744E8(void);
 void playPositionalSound(s32, void *, s32);
@@ -83,7 +83,7 @@ u8 func_8026F8FC(void);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
 void func_8027A428(void);
-void func_8027A7B0(s32, void *);
+void updatePlayerTimedState(s32, void *);
 void func_8027AAB0(f32, f32, f32, f32);
 void spawnAimSparkBurst(f32, f32, f32);
 extern f32 fabsf(f32);
@@ -179,7 +179,7 @@ void func_80279A60(void) {
             }
         }
         if (gPlayerActor->m94 == 1 || gPlayerActor->m94 == 2) {
-            a = func_80272260() + *(f32 *)0x214420;
+            a = playerTurnDelta() + *(f32 *)0x214420;
             if (a < 0.0f) {
                 a += *(f32 *)0x214424;
             }
@@ -235,11 +235,11 @@ void func_80279A60(void) {
         if (fabsf(dx) + fabsf(dz) + fabsf(dy) < *(f32 *)0x214448 || c->y28 < n->y) {
             playPositionalSound(0x52, &c->x24, 0);
             func_802744E8();
-            func_80270090(1);
+            setPlayerState(1);
         }
         break;
     case 2:
-        func_8027A7B0(0x14, p);
+        updatePlayerTimedState(0x14, p);
         break;
     case 0x14:
         gPlayerActor->mA0 = 6;
@@ -284,12 +284,12 @@ void func_80279A60(void) {
                 gPlayerActor->z78 = gPlayerActor->zB8;
             }
         }
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 0xE:
         p->m5A = 1;
         p->flags &= ~0x2000;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     }
 }

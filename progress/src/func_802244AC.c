@@ -1,6 +1,6 @@
 void drawLayeredObject();
-void func_80224240();
-void func_802245B8();
+void emitObjectDisplayLists();
+void emitLayeredObjectGfx();
 s32 transformModelVerts();
 extern s32 glowTexture;
 extern u8 *stepHeightState;
@@ -25,7 +25,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
 
     if (glowTexture != 0) {
         if (r->m3C & 0x7F) {
-            func_802245B8(arg0, r);
+            emitLayeredObjectGfx(arg0, r);
             return;
         }
         if (*(u16 *)((u8 *)r + 0x3C) & 4) {
@@ -47,6 +47,6 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             arg1 = 1;
             break;
         }
-        func_80224240(arg0, arg1 & 0xFF);
+        emitObjectDisplayLists(arg0, arg1 & 0xFF);
     }
 }

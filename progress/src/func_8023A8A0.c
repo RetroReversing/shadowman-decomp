@@ -45,10 +45,10 @@ typedef struct {
 } Holder;
 
 void *allocZeroed();
-void *func_801043F8();
+void *allocZeroedBlock();
 void func_80104458();
 s32 func_80104C50();
-void func_80104DE0();
+void closeFile();
 s32 func_80104EB0();
 void streamRead();
 void func_80231380();
@@ -151,7 +151,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     if (arg1) {
         mem = allocZeroed(total, 2, 0);
     } else {
-        mem = func_801043F8(total, 2, 0);
+        mem = allocZeroedBlock(total, 2, 0);
     }
     obj = (Obj *)(mem + size0);
     obj->m14 = mem + 0x54;
@@ -205,11 +205,11 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             ptr = allocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
             cnt = readStreamS16(r);
-            obj->parts = func_801043F8(cnt * 12, 2, 0);
+            obj->parts = allocZeroedBlock(cnt * 12, 2, 0);
             obj->parts->count = cnt;
             obj->parts->n1 = readStreamS16(r);
-            obj->parts->p4 = func_801043F8(obj->parts->n1, 2, 0);
-            ptr = func_801043F8((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->p4 = allocZeroedBlock(obj->parts->n1, 2, 0);
+            ptr = allocZeroedBlock((6 * obj->m32) * obj->parts->count, 2, 0);
         }
         streamRead(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
@@ -230,7 +230,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         obj->m52 = readStreamS16(r);
     }
     entityStream = saved;
-    func_80104DE0(r);
+    closeFile(r);
     func_80231380(obj, obj->unkC);
     arg0->obj = obj;
 }

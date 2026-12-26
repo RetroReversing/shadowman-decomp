@@ -63,8 +63,8 @@ void releaseSoundEntry(s8 *);
 u32 randomInt(void);
 s32 func_8026F078(s32);
 s32 func_8026F8FC(void);
-s32 func_8026FDD8(f32, s32);
-void func_80270090(u8);
+s32 playerTryTargetAction(f32, s32);
+void setPlayerState(u8);
 s32 func_80270430(s32);
 void func_802705B8(s32);
 void updatePlayerDamage(void);
@@ -92,7 +92,7 @@ void func_80275B84(s32, f32);
 void func_80277400(s32);
 void func_80277528(s32);
 s32 func_80272100(s32);
-f32 func_80272260(void);
+f32 playerTurnDelta(void);
 
 void func_80288780(void) {
     ActorTuning *tab1;
@@ -122,7 +122,7 @@ void func_80288780(void) {
             remaining = damagedActor->unkA4 - damagedActor->unk1C;
             damagedActor->unkA4 = remaining;
             if ((s16)remaining <= 0) {
-                func_80270090(0x14);
+                setPlayerState(0x14);
             }
         }
         gPlayerActor->unk1C = 0;
@@ -132,7 +132,7 @@ void func_80288780(void) {
     }
 
     speed = gPlayerActor->unk6C;
-    func_80272260();
+    playerTurnDelta();
     func_80275B84(0xF, speed);
 
     state = gPlayerActor->unk3B;
@@ -150,12 +150,12 @@ Lcase0:
     return;
 Lcase1:
     func_80271F88(0x19, 0x4B);
-    func_8026FDD8(D_00212078[gPlayerActor->unk40].unk2C, 0x12);
+    playerTryTargetAction(D_00212078[gPlayerActor->unk40].unk2C, 0x12);
     return;
 Lcase2:
     if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {
         func_80271F88(0x10, 0x4B);
-        func_80270090(4);
+        setPlayerState(4);
     }
     func_80274D6C(0x12, speed);
     goto Ldone;
@@ -170,7 +170,7 @@ Lcase4:
     do { if (ready == 1) {
         updated = func_80270430(4);
         if (updated == ready && (u8)func_80275468(gPlayerActor->unk16) == updated) {
-            func_80270090(0x15);
+            setPlayerState(0x15);
         }
     } else {
         func_80270430(4);
@@ -253,9 +253,9 @@ Lcase11:
 Lcase12:
     if (gPlayerActor->unk3C == 3) {
         func_80274D6C(4, speed);
-        func_80270090(4);
+        setPlayerState(4);
     } else {
-        func_80270090(2);
+        setPlayerState(2);
     }
     goto Ldone;
 Lcase13:

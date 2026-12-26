@@ -44,7 +44,7 @@ s32 applyActorScale(G8028C4B0 *);
 s32 gameFlagIsSet(s32);
 void updatePlayerDamage(void);
 void stepPlayerSequence(void);
-void func_80270090(s32);
+void setPlayerState(s32);
 void func_8028C79C(void);
 void func_80274A90(s32, void *, s32);
 void func_80271F88(s32, s32);
@@ -101,7 +101,7 @@ extern u8 D_8003632C[];
     applyActorScale(gPlayerMotion);
     switch (gPlayerActor->m3B) {
     case 1:
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 2:
         func_8028C79C();
@@ -117,7 +117,7 @@ extern u8 D_8003632C[];
         break;
     case 14:
         gPlayerActor->m44 &= ~0x2000;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     }
     heading = gPlayerActor->m84;

@@ -1,8 +1,8 @@
 void *allocZeroed(s32, s32, s32);
-void *func_801043F8(s32, s32, s32);
-void func_80103B98(void *);
+void *allocZeroedBlock(s32, s32, s32);
+void freeBlock(void *);
 void *func_80104C50(s32, s16);
-void func_80104DE0(void *);
+void closeFile(void *);
 void streamRead(void *, s32, s32, void *);
 u16 readStreamS16(void *);
 s32 readStreamU32(void *);
@@ -47,7 +47,7 @@ typedef struct {
     if (useZeroed) {
         model = allocZeroed(sizeof(Model_8023CA64), 2, 0);
     } else {
-        model = func_801043F8(sizeof(Model_8023CA64), 2, 0);
+        model = allocZeroedBlock(sizeof(Model_8023CA64), 2, 0);
     }
     stream = func_80104C50(owner->unk10, owner->unk14);
     readStreamU32(stream);
@@ -60,7 +60,7 @@ typedef struct {
     if (useZeroed) {
         cursor = allocZeroed(size, 2, 0);
     } else {
-        cursor = func_801043F8(size, 2, 0);
+        cursor = allocZeroedBlock(size, 2, 0);
     }
     model->words = (s32 *)cursor;
     cursor += model->numVerts * sizeof(s32);
@@ -85,7 +85,7 @@ typedef struct {
     for (i = 0; i < D_8002D440; i++) {
         model->tris[i] = rawTris[model->ids[i]];
     }
-    func_80103B98(rawTris);
-    func_80104DE0(stream);
+    freeBlock(rawTris);
+    closeFile(stream);
     owner->model = model;
 }

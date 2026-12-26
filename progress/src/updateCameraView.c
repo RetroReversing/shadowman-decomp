@@ -26,7 +26,7 @@ extern void func_802D2688(void);
 extern void func_802D27D0(void);
 extern void func_802D282C(void);
 extern void func_802D25C0(void);
-extern void func_80233F78(void *);
+extern void updateCameraFrame(void *);
 extern void func_80263CB0(void *);
 extern void getLookAngles(f32 *, f32 *, f32 *);
 extern f64 func_8011BDB0(f64);
@@ -47,7 +47,7 @@ void updateCameraView(void)
         func_802D2688();
         func_802D27D0();
         func_802D282C();
-        func_80233F78(D_8007C140);
+        updateCameraFrame(D_8007C140);
         break;
     case 1:
         func_802D2688();
@@ -60,12 +60,12 @@ void updateCameraView(void)
         camA->v20C.y = -camA->v20C.y;
         func_802D282C();
         camA = (SBF58 *)&camA->v1E8;
-        func_80233F78(camA);
+        updateCameraFrame(camA);
         break;
     case 2:
         fixedView = (SBF58 *)D_800753E8;
         func_80263CB0(fixedView);
-        func_80233F78(fixedView);
+        updateCameraFrame(fixedView);
         break;
     case 3:
         func_802D2688();
@@ -78,7 +78,7 @@ void updateCameraView(void)
         camB->v20C.y = -camB->v20C.y;
         func_802D282C();
         camB = (SBF58 *)&camB->v1E8;
-        func_80233F78(camB);
+        updateCameraFrame(camB);
         break;
     case 4:
         func_802D25C0();
@@ -89,7 +89,7 @@ void updateCameraView(void)
         camC->v200.x = -camC->v200.x;
         camC->v200.y = -camC->v200.y;
         camC->v1E8 = camC->p0;
-        func_80233F78(&camC->v1E8);
+        updateCameraFrame(&camC->v1E8);
         break;
     }
 

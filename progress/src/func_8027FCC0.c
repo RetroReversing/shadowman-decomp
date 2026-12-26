@@ -24,7 +24,7 @@ void func_80273E28(void);
 void updatePlayerMoveSpeed(void);
 s32 func_802745C4(s32, s32, s32, s32);
 s32 randomInt(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 void func_80271F88(s32, s32);
 void func_802776D8(s32);
 s32 func_80277400(u8);
@@ -121,11 +121,11 @@ s32 __repair_result_mode;
             if ((randomInt() & 0x1F) >= 0x10) {
                 gPlayerActor->turn = randomInt() % 12 - 6;
                 gPlayerActor->turnTicks = randomInt() % 20 + 10;
-                func_80270090(0x14);
+                setPlayerState(0x14);
             } else {
                 gPlayerActor->turn = randomInt() % 8 - 4;
                 gPlayerActor->turnTicks = randomInt() % 10 + 10;
-                func_80270090(0x16);
+                setPlayerState(0x16);
             }
         }
         if (randomInt() % 100 < 20) {
@@ -145,7 +145,7 @@ s32 __repair_result_mode;
         break;
     case 3: case 15:
         if (gPlayerActor->cooldown-- <= 0.0f)
-            func_80270090(2);
+            setPlayerState(2);
         func_80270E0C(25.0f);
         M2C_FIELD(gPlayerMotion, f32 *, 0xC) = 0.0f;
         M2C_FIELD(gPlayerMotion, f32 *, 0x10) = 0.0f;
@@ -154,14 +154,14 @@ s32 __repair_result_mode;
     case 24:
         func_80271F88(2, 0);
         if (gPlayerActor->pauseTicks-- <= 0)
-            func_80270090(2);
+            setPlayerState(2);
         break;
     case 21:
         M2C_FIELD(gPlayerMotion, f32 *, 0x1C) += (f32)gPlayerActor->turn;
         if (gPlayerActor->turnTicks-- <= 0) {
             gPlayerActor->pauseTicks = randomInt() % 25 + 25;
             gPlayerActor->movementScale = 0.0f;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 20:
@@ -171,7 +171,7 @@ s32 __repair_result_mode;
         if (actor_5->turnTicks-- <= 0) {
             actor_5->turn = actor_5->turn - actor_5->turn * 2;
             gPlayerActor->turnTicks = randomInt() % 10 + 15;
-            func_80270090(0x15);
+            setPlayerState(0x15);
         }
         break;
     case 23:
@@ -182,13 +182,13 @@ s32 __repair_result_mode;
         if (actor_6->turnTicks-- <= 0) {
             actor_6->turn = actor_6->turn - actor_6->turn * 2;
             gPlayerActor->turnTicks = randomInt() % 10 + 15;
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 22:
         func_80270E0C((f32)gPlayerActor->turn);
         if (gPlayerActor->turnTicks-- <= 0)
-            func_80270090(2);
+            setPlayerState(2);
         break;
     case 25:
         if (gPlayerActor->turn > 0)
@@ -201,7 +201,7 @@ s32 __repair_result_mode;
         actor_7 = gPlayerActor;
         actor_7->turnTicks = mode_1;
         if (--actor_7->turnsLeft <= 0)
-            func_80270090(0x17);
+            setPlayerState(0x17);
         break;
     }
     M2C_FIELD(gPlayerActor->animation, u16 *, 0x1C) |= 0x60;

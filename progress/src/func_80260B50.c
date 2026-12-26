@@ -1,4 +1,4 @@
-s32 *func_801043F8();
+s32 *allocZeroedBlock();
 s32 memsetBytes();
 void *findModelBankObject();
 extern s32 *D_80030C54;
@@ -23,7 +23,7 @@ char *out;
         n = gPointBucketLast + 1;
         {
             s32 zero = 0;
-            base = (char *)func_801043F8(n << 5, 2, zero);
+            base = (char *)allocZeroedBlock(n << 5, 2, zero);
             k = zero;
         }
         D_80030C54 = (s32 *)base;

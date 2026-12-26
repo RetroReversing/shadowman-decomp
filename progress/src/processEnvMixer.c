@@ -31,7 +31,7 @@ extern char D_1021E0[];
 extern char D_1021E4[];
 void func_80116750(char *, char *, s32);
 u32 func_801176C0(void *);
-s16 func_80111CA8(f64, f64, s32, u16 *);
+s16 computeFadeStepGain(f64, f64, s32, u16 *);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define aSetBuffer(pkt, f, i, o, c) { Acmd *_a = (Acmd *)pkt; _a->words.w0 = (_SHIFTL(8, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16)); _a->words.w1 = _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16); }
@@ -57,9 +57,9 @@ s16 func_80111CA8(f64, f64, s32, u16 *);
     if (mixer->first) {
         mixer->first = 0;
         mixer->ltgt = (mixer->volume * panGainTable[mixer->pan]) >> 15;
-        mixer->lratm = func_80111CA8((f64)mixer->cvolL, (f64)mixer->ltgt, mixer->segEnd, &mixer->lratl);
+        mixer->lratm = computeFadeStepGain((f64)mixer->cvolL, (f64)mixer->ltgt, mixer->segEnd, &mixer->lratl);
         mixer->rtgt = (mixer->volume * panGainTable[127 - mixer->pan]) >> 15;
-        mixer->rratm = func_80111CA8((f64)mixer->cvolR, (f64)mixer->rtgt, mixer->segEnd, &mixer->rratl);
+        mixer->rratm = computeFadeStepGain((f64)mixer->cvolR, (f64)mixer->rtgt, mixer->segEnd, &mixer->rratl);
         aSetVolume(cmd++, 6, mixer->cvolL, 0, 0);
         aSetVolume(cmd++, 4, mixer->cvolR, 0, 0);
         aSetVolume(cmd++, 2, mixer->ltgt, mixer->lratm, mixer->lratl);

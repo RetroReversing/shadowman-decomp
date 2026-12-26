@@ -11,8 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80270090(s32);
-f32 func_80272260(void);
+M2C_UNK setPlayerState(s32);
+f32 playerTurnDelta(void);
 s32 func_80273800();
 M2C_UNK func_80273FB8();
 M2C_UNK func_802776D8(s32);
@@ -33,13 +33,13 @@ s32 func_80272354(s32 arg0, f32 arg1) {
             M2C_FIELD(gPlayerActor, f32 *, 0x70) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x24);
             M2C_FIELD(gPlayerActor, f32 *, 0x74) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x28);
             M2C_FIELD(gPlayerActor, f32 *, 0x78) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x2C);
-            temp_fv0 = func_80272260();
+            temp_fv0 = playerTurnDelta();
             if (M2C_FIELD(&D_8007B008, f32 *, 4) < temp_fv0) {
                 if (temp_fv0 < D_8007B010) {
                     if (!(M2C_FIELD(gPlayerActor, s32 *, 0x48) & 0x1000)) {
                         M2C_FIELD(gPlayerActor, s8 *, 0x3C) = 4;
                     }
-                    func_80270090(arg0 & 0xFF);
+                    setPlayerState(arg0 & 0xFF);
                     return 1;
                 }
                 goto block_9;
@@ -52,7 +52,7 @@ block_9:
             func_802776D8(5);
             return 0;
         }
-        temp_fv0_2 = func_80272260();
+        temp_fv0_2 = playerTurnDelta();
         if ((M2C_FIELD(&D_8007B008, f32 *, 4) < temp_fv0_2) && (temp_fv0_2 < D_8007B010)) {
             if (M2C_FIELD(gPlayerActor, f32 *, 0x80) < (arg1 * arg1)) {
                 if (!(func_80273800() & 0xFFFF)) {

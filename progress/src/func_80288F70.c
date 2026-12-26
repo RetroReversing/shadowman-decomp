@@ -48,13 +48,13 @@ void func_80273BCC(void);
 void updatePlayerDamage(void);
 s32 func_8026EE9C(s32);
 s32 func_8026F8FC(void);
-f32 func_80272260(void);
+f32 playerTurnDelta(void);
 void func_80275B84(s32, f32);
 void func_802745C4(s32, s32, s32, s32);
-void func_80270090(u8);
+void setPlayerState(u8);
 s32 func_80271F88(s32, s32);
 s32 func_8027206C(s32, s32);
-s32 func_8026FDD8(f32, s32);
+s32 playerTryTargetAction(f32, s32);
 s32 func_80272354(s32, s32);
 s32 func_802725CC(s32);
 s32 func_80275C34(s32, s32);
@@ -94,7 +94,7 @@ void func_80288F70(void) {
     if (!(u8)func_8026F8FC()) {
         return;
     }
-    func_80272260();
+    playerTurnDelta();
     speed = gPlayerActor->unk6C;
     func_80275B84(0x12, speed);
 
@@ -104,7 +104,7 @@ void func_80288F70(void) {
         return;
     case 1:
         if (gPlayerActor->unk0C) {
-            func_80270090(4);
+            setPlayerState(4);
             break;
         }
         if (gPlayerActor->unk38 == 4) {
@@ -117,11 +117,11 @@ void func_80288F70(void) {
                 func_8027206C(6, 0x4B);
             }
         }
-        if ((u8)func_8026FDD8(D_00212078[gPlayerActor->unk40].unk2C, 0x12) == 1 &&
+        if ((u8)playerTryTargetAction(D_00212078[gPlayerActor->unk40].unk2C, 0x12) == 1 &&
             gPlayerActor->unk38) {
             func_8027206C(0x12, 0x64);
             gPlayerActor->unk3C = 2;
-            func_80270090(0x10);
+            setPlayerState(0x10);
         }
         return;
     case 2: {

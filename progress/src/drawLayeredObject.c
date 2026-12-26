@@ -39,7 +39,7 @@ extern s32 stepHeightState;
     return;
   }
   if (rec->flags.w & 0x7F) {
-    func_802245B8(obj, rec);
+    emitLayeredObjectGfx(obj, rec);
     return;
   }
   if (arg1) {

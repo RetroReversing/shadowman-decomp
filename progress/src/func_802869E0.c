@@ -58,10 +58,10 @@ void func_8010E7D8(Boss *, void *);
 void applyActorScale(Obj *);
 s32 gameFlagIsSet(s32);
 u8 func_8026F8FC(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 void updatePlayerDamage(void);
 void func_80271F88(s32, s32);
-void func_80272260(void);
+void playerTurnDelta(void);
 void func_802737DC(void);
 void func_80274204(s32);
 void func_80274A90(s32, void *, s32);
@@ -137,7 +137,7 @@ void func_802869E0(void)
     if (func_8026F8FC() == 0) {
         return;
     }
-    func_80272260();
+    playerTurnDelta();
     if (gPlayerActor->mode != 1) {
         func_8010C0E8(D_8007B1E0);
         func_8010BF6C(D_8007B1E0);
@@ -146,7 +146,7 @@ void func_802869E0(void)
         snd = func_8010BABC(5);
         if (snd != 0xFFFF) {
             D_8007B1E0->field2C = snd;
-            func_80270090(0x14);
+            setPlayerState(0x14);
         }
         if (D_8007B1E0->field138 != 0 && D_8007B1E0->anim->data != D_80034B38 && D_8007B1E0->anim != (Anim *)D_8007B1E0->anim74) {
             func_8010D1A0(D_8007B1E0);
@@ -202,7 +202,7 @@ void func_802869E0(void)
             gPlayerActor->field5A = 1;
             gPlayerActor->flags &= ~0x2000;
         }
-        func_80270090(0);
+        setPlayerState(0);
         break;
     case 13:
         func_80271F88(6, 0x4B);
@@ -226,7 +226,7 @@ void func_802869E0(void)
         }
         /* fall through */
     default:
-        func_80270090(2);
+        setPlayerState(2);
         break;
     }
     func_8010E7D8(D_8007B1E0, D_80034B4C);

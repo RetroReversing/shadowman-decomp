@@ -13,39 +13,39 @@ typedef struct {
 
 #define LL(p) (*(s64 *)&(p)->unk_00)
 
-void formatIntDigits(S_func_80118D24_arg0 *px, u8 code)
+/* Converts a 64-bit integer to digits in the spec's radix (decimal, octal or hex) into its output buffer, adding sign and zero padding as the format asks. */ void formatIntDigits(S_func_80118D24_arg0 *px, u8 conv)
 {
-    u8 ac[0x18];
-    u8 *digs;
-    u32 base;
+    u8 buf[0x18];
+    u8 *digits;
+    u32 radix;
     s32 i;
     u64 ulval;
 
-    digs = (code == 'X') ? D_80028684 : D_80028670;
-    base = (code == 'o') ? 8 : ((code != 'x' && code != 'X') ? 10 : 16);
+    digits = (conv == 'X') ? D_80028684 : D_80028670;
+    radix = (conv == 'o') ? 8 : ((conv != 'x' && conv != 'X') ? 10 : 16);
     i = 0x18;
     ulval = LL(px);
-    if ((code == 'd' || code == 'i') && LL(px) < 0) {
+    if ((conv == 'd' || conv == 'i') && LL(px) < 0) {
         ulval = -ulval;
     }
     if (ulval != 0 || px->unk_24 != 0) {
-        u8 *p = &ac[--i];
+        u8 *p = &buf[--i];
 
-        *p = digs[ulval % base];
+        *p = digits[ulval % radix];
     }
-    LL(px) = func_8011D5C0(ulval, base);
+    LL(px) = func_8011D5C0(ulval, radix);
     while (0 < LL(px) && 0 < i) {
         LLDiv qr;
-        s64 denom = base;
+        s64 denom = radix;
         s64 num = LL(px);
 
         qr.quot = func_8011CA50(num, denom);
         qr.rem = func_8011D040(num, denom);
         LL(px) = qr.quot;
-        ac[--i] = digs[(u32)qr.rem];
+        buf[--i] = digits[(u32)qr.rem];
     }
     px->unk_14 = 0x18 - i;
-    memcpy(px->unk_08, &ac[i], px->unk_14);
+    memcpy(px->unk_08, &buf[i], px->unk_14);
     if (px->unk_14 < px->unk_24) {
         px->unk_10 = px->unk_24 - px->unk_14;
     }

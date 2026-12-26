@@ -3,7 +3,7 @@ extern void *D_80059890;
 extern void *D_80059894;
 extern u32 D_8005989C;
 extern u32 D_800598A0;
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 void memsetBytes(void *, s32, s32);
 void func_8023067C(void);
 
@@ -19,8 +19,8 @@ void func_802305A0(void) {
     } else {
         D_8005989C = 0x200;
     }
-    D_80059890 = func_801043F8(D_8005989C * 8, 3, 0);
-    buf = func_801043F8(D_8005989C << 8, 3, 0);
+    D_80059890 = allocZeroedBlock(D_8005989C * 8, 3, 0);
+    buf = allocZeroedBlock(D_8005989C << 8, 3, 0);
     i = 0;
     D_80059894 = buf;
     if (D_8005989C != 0) {

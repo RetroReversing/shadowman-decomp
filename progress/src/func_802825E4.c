@@ -16,7 +16,7 @@ s32 randomInt();                                /* extern */
 M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 f32 randomFloatRange(f32);                             /* extern */
 f32 randomFloatUpTo(f32);                             /* extern */
-M2C_UNK func_8029ACC8(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
+M2C_UNK spawnEffectParticle(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
 M2C_UNK playSpiritSound(f32 *, M2C_UNK);              /* extern */
 extern void *gPlayerMotion;
 
@@ -44,6 +44,6 @@ void func_802825E4(void) {
     sp50[0] = randomFloatRange(temp_fs0_2);
     sp50[1] = randomFloatRange(temp_fs0_2);
     sp50[2] = randomFloatRange(temp_fs0_2);
-    func_8029ACC8(0x1A, 0, sp20, sp30, sp40, sp50, *(f32 *)0x214BF4, (f32) ((randomInt() % 450) + 0x352));
+    spawnEffectParticle(0x1A, 0, sp20, sp30, sp40, sp50, *(f32 *)0x214BF4, (f32) ((randomInt() % 450) + 0x352));
     playSpiritSound(sp20, 0x28);
 }

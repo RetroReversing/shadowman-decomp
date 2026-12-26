@@ -1,6 +1,6 @@
-s32 func_801043F8();
+s32 allocZeroedBlock();
 s32 func_80104C50();
-s32 func_80104DE0();
+s32 closeFile();
 s32 readStreamU8();
 s16 readStreamS16();
 f32 readStreamF32();
@@ -35,7 +35,7 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
     if (arg0 != 0 && arg1 != -1) {
         p = func_80104C50(arg0, arg1);
         n = readStreamU8(p) & 0xFF;
-        buf = (Entry8026ED38 *) func_801043F8(n * sizeof(Entry8026ED38), 2, 0);
+        buf = (Entry8026ED38 *) allocZeroedBlock(n * sizeof(Entry8026ED38), 2, 0);
         e = buf;
         while (n--) {
             id = readStreamU8(p) & 0xFF;
@@ -55,7 +55,7 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
             e->unk34 = readStreamS16(p);
             e++;
         }
-        func_80104DE0(p);
+        closeFile(p);
         return buf;
     }
 }

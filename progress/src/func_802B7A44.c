@@ -4,7 +4,7 @@ s32 memsetBytes();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix();
-s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
+s32 spawnEffectParticle(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 spawnParticleAt(s32 *, f32 *, f32, f32);
 s32 playSpiritSound();
 s32 func_802B7394();
@@ -129,7 +129,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
           sp60[0] = randomFloatRange(temp_f22);
           sp60[1] = randomFloatRange(temp_f22);
           sp60[2] = randomFloatRange(temp_f22);
-          func_8029ACC8(0xD, ((s32)randomInt()) % 3, arg2, sp20, sp50, sp60, randomFloatUpTo(*((f32 *) 0x217D30)) + (*((f32 *) 0x217D34)), (f32) ((((s32)randomInt()) % 50) + 0x64));
+          spawnEffectParticle(0xD, ((s32)randomInt()) % 3, arg2, sp20, sp50, sp60, randomFloatUpTo(*((f32 *) 0x217D30)) + (*((f32 *) 0x217D34)), (f32) ((((s32)randomInt()) % 50) + 0x64));
         }
       }
       else
@@ -190,7 +190,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
                 sp60[0] = randomFloatRange(temp_f21);
                 sp60[1] = randomFloatRange(temp_f21);
                 sp60[2] = randomFloatRange(temp_f21);
-                                func_8029ACC8(0xD, ((s32)randomInt()) % 3, sp40, sp20, sp50, sp60, randomFloatUpTo(*((f32 *) 0x217D54)) + (*((f32 *) 0x217D58)), (f32) ((((s32)randomInt()) % 50) + 0x64));
+                                spawnEffectParticle(0xD, ((s32)randomInt()) % 3, sp40, sp20, sp50, sp60, randomFloatUpTo(*((f32 *) 0x217D54)) + (*((f32 *) 0x217D58)), (f32) ((((s32)randomInt()) % 50) + 0x64));
                 var_s2++;
               }
               while (var_s2 < cnt);
@@ -217,7 +217,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
           sp50[1] = (f32) (temp_ret_5 % 360);
           temp_ret_6 = ((s32)randomInt());
           sp50[2] = (f32) (temp_ret_6 % 360);
-          func_8029ACC8(0xF, 0, sp40, sp20, sp50, sp60, temp_f21_2 = *((f32 *) 0x217D80), (f32) ((((s32)randomInt()) % 50) + 0x64));
+          spawnEffectParticle(0xF, 0, sp40, sp20, sp50, sp60, temp_f21_2 = *((f32 *) 0x217D80), (f32) ((((s32)randomInt()) % 50) + 0x64));
           sp20[0] = randomFloatRange(temp_f20_4);
           sp20[1] = randomFloatUpTo(temp_f23) + temp_f22_3;
           sp20[2] = randomFloatRange(temp_f20_4);
@@ -227,7 +227,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
           sp50[1] = (f32) (temp_ret_8 % 360);
           temp_ret_9 = ((s32)randomInt());
           sp50[2] = (f32) (temp_ret_9 % 360);
-          do { func_8029ACC8(0xE, 0, sp40, sp20, sp50, sp60, temp_f21_2, (f32) ((((s32)randomInt()) % 50) + 0x64)); } while (0);
+          do { spawnEffectParticle(0xE, 0, sp40, sp20, sp50, sp60, temp_f21_2, (f32) ((((s32)randomInt()) % 50) + 0x64)); } while (0);
         }
       }
       playSpiritSound((s32 *) ((u8 *) arg2 + 0x24), 0x28);

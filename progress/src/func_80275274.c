@@ -1,5 +1,5 @@
 extern u32 randomInt(void);
-extern void func_80270090(u8);
+extern void setPlayerState(u8);
 extern void playPositionalSound(s32, s32, s32);
 extern void func_80271F88(s32);
 extern u8 func_80272100(u8);
@@ -56,7 +56,7 @@ s32 func_80275274(s32 arg0, s32 arg1, s32 arg2) {
         gPlayerActor->unk44 |= 0x1000;
         roll = (s32) randomInt() % 100;
         if (D_212078[gPlayerActor->unk40].unkF < roll) {
-            func_80270090(arg2);
+            setPlayerState(arg2);
             anim = gPlayerActor->unk10C->unk30[arg0].unk0;
             if (anim != 0) {
                 sound = anim->unk4;

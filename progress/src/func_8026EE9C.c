@@ -1,5 +1,5 @@
-s32 func_80270090(s32);
-f32 func_80272260(void);
+s32 setPlayerState(s32);
+f32 playerTurnDelta(void);
 s32 func_802722BC();
 extern s32 effectMatrices;
 extern void *gPlayerActor;
@@ -40,13 +40,13 @@ s32 func_8026EE9C(s32 arg0)
   {
     return 0;
   }
-  temp_fv0 = func_80272260();
+  temp_fv0 = playerTurnDelta();
   if (((*((f32 *) 0x213EA8)) < temp_fv0) && (temp_fv0 < (*((f32 *) 0x213EAC))))
   {
     func_802722BC();
     p8007AFF8 = gPlayerActor;
     *((s8 *) (((char *) p8007AFF8) + 0x52)) = 0x19;
-    func_80270090(arg0 & 0xFF);
+    setPlayerState(arg0 & 0xFF);
     return 1;
   }
   return 0;

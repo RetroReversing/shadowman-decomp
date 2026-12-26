@@ -11,7 +11,7 @@ void waitPiDmaDone(void);
 void func_8022ECC0(s32, s32);
 void func_8025D6EC(void);
 void func_80268ED8(s32, s32);
-void func_802D1C9C(void);
+void resetLevelRuntime(void);
 void func_802D5DF0(void);
 s32 func_802D688C(void);
 extern CmdEntry D_2188A0[];
@@ -62,11 +62,11 @@ extern u8 D_8007DB7A;
                     pendingLevel.unk90 = 2;
                 }
                 waitPiDmaDone();
-                func_802D1C9C();
+                resetLevelRuntime();
                 D_8002C1BC = 1;
                 D_80052778 = &D_2286E8;
             } else {
-                func_802D1C9C();
+                resetLevelRuntime();
             }
         }
     }
@@ -79,7 +79,7 @@ extern u8 D_8007DB7A;
         func_80268ED8(3, (s32)(D_80045C4C * *(f32 *)0x21D414));
     }
     if (D_8007C440[D_800458F4].unk10 != 0 && D_8007C328 != 0) {
-        func_802D1C9C();
+        resetLevelRuntime();
     }
     cameraState.unk344 += gFragTimeSteps.unk4;
 }

@@ -37,7 +37,7 @@ typedef struct {
 
 s32 playPositionalSound(s16, Vec3 *, s32);
 s32 randomInt(void);
-void func_80270090(u8);
+void setPlayerState(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void updatePlayerDamage(void);
@@ -82,10 +82,10 @@ extern Obj levelTarget;
     case 1:
         if (gPlayerActor->field38 == 1) {
             if (func_80272144(1000.0f, 1) != 0 && func_8029001C() == 0) {
-                func_80270090(0x14);
+                setPlayerState(0x14);
             }
         } else {
-            func_80270090(2);
+            setPlayerState(2);
         }
         break;
     case 0x14:
@@ -105,7 +105,7 @@ extern Obj levelTarget;
         gPlayerActor->fieldAA = 0xFA;
         gPlayerActor->fieldA0 = 0xC8;
         gPlayerActor->fieldD4 = randomInt() & 0xF;
-        func_80270090(2);
+        setPlayerState(2);
         break;
     case 2:
         if (gPlayerActor->fieldAC != 0) {

@@ -75,10 +75,10 @@ void updatePlayerDamage(void);
 void applyActorScale();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
-void func_80270090();
+void setPlayerState();
 s32 findNearestPathNode(void *, f32);
 void func_8010B5DC(void);
-void func_80272260();
+void playerTurnDelta();
 void func_8010C0E8();
 void func_8010BF6C();
 void func_8010B800();
@@ -176,7 +176,7 @@ void func_80278130(void)
             func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
             gPlayerActor->flags &= ~0x10;
             gPlayerActor->flags &= 0xFFFBFFFF;
-            func_80270090(2);
+            setPlayerState(2);
             D_8007B0C0->field28 = findNearestPathNode((u8 *)gPlayerMotion + 0x24, 2000.0f);
         }
         gPlayerActor->flags &= ~0x10;
@@ -188,7 +188,7 @@ void func_80278130(void)
         if ((func_8026F8FC() & 0xFF) == 0) {
             return;
         }
-        func_80272260();
+        playerTurnDelta();
         if (gPlayerActor->mode != 1) {
             func_8010C0E8(D_8007B0C0);
             func_8010BF6C(D_8007B0C0);
@@ -205,7 +205,7 @@ void func_80278130(void)
         if ((temp_v0_2 & 0xFFFF) != 0xFFFF && gPlayerActor->mode != 0x14) {
             D_8007B0C0->field2C = temp_v0_2;
             D_8007B0C0->field140 = 0;
-            func_80270090(0x14);
+            setPlayerState(0x14);
         }
         if (D_8007B0C0->field138 != 0) {
             temp_a1_2 = D_8007B0C0->field104;
@@ -340,17 +340,17 @@ case6_lbl:
                 if (D_8007B0C0->field01 == 0) {
                     func_8010BD70(D_8007B0C0, 8);
                 } else {
-                    func_80270090(2);
+                    setPlayerState(2);
                 }
                 break;
             }
-            func_80270090(2);
+            setPlayerState(2);
             goto dispatch_end;
 default_lbl:
-            func_80270090(2);
+            setPlayerState(2);
             goto dispatch_end;
         } else {
-            func_80270090(2);
+            setPlayerState(2);
         }
 dispatch_end:
         func_8010E7D8(D_8007B0C0, D_8003188C);

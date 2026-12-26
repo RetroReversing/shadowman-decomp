@@ -33,7 +33,7 @@ extern Camera *gPlayerMotion;
 extern f64 fabs(f64);
 f32 func_80236880(Vec *, Vec *);
 f32 func_802368F0(Vec *, Vec *);
-void func_80270090(u8);
+void setPlayerState(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void func_80271F88(s32, s32);
@@ -57,7 +57,7 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
   {
     if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, 100.0f) != -1.0f)
     {
-      func_80270090(3);
+      setPlayerState(3);
       return;
     }
     if ((--ACT->timer) <= 0)
@@ -73,7 +73,7 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
     {
       func_80271F88(4, 0x96);
       CAM->pitch = 0.0f;
-      func_80270090(0x14);
+      setPlayerState(0x14);
       reset:
       func_8027F9B0();
 
@@ -81,7 +81,7 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
   }
   if (ACT->request)
   {
-    func_80270090(3);
+    setPlayerState(3);
   }
   if (ACT->direction == 2) {
     target.x = ACT->target.x;

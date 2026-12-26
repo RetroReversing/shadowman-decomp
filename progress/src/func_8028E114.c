@@ -1,5 +1,5 @@
 s32 randomInt();
-void func_80270090();
+void setPlayerState();
 extern void *gPlayerMotion;
 extern void *gPlayerActor;
 
@@ -28,6 +28,6 @@ void func_8028E114(s32 arg0) {
             }
         }
     } else if (--P->field_A2 == 0) {
-        func_80270090(arg0 & 0xFF);
+        setPlayerState(arg0 & 0xFF);
     }
 }

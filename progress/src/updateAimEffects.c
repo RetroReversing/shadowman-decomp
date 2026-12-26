@@ -41,7 +41,7 @@ void updateLevelTargetSweep(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
 f32 sweepLevelTargetHeight(void *);
-f32 func_802CA1E4(void *);
+f32 probeAimClearance(void *);
 
 /* Checks the stick and lock flags to queue aim-related effects for the player, and fires exit effects while the input is held. */ void updateAimEffects(void)
 {
@@ -59,7 +59,7 @@ f32 func_802CA1E4(void *);
     f32 pitch, blend;
 
     horiz = (s32)sweepLevelTargetHeight(stepperSoundPos);
-    vert = (s32)func_802CA1E4(stepperSoundPos);
+    vert = (s32)probeAimClearance(stepperSoundPos);
     inputFlags = D_8002DBD0;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;

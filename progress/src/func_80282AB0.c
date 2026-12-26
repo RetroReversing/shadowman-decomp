@@ -163,10 +163,10 @@ s32 func_8010B5CC(s32, s32);
 f32 func_80236880(Vec3 *, void *);
 void func_8010D13C(Ent *, void *, void *);
 s16 findNearestPathNode(Vec3 *, f32);
-void func_80270090(s32);
+void setPlayerState(s32);
 void func_80283994(void);
 u8 func_8026F8FC(void);
-void func_80272260(void);
+void playerTurnDelta(void);
 void func_8010C0E8(Ent *);
 void func_8010BF6C(Ent *);
 void func_8010B800(Ent *);
@@ -233,13 +233,13 @@ void func_80282AB0(void) {
         func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
         D_8007B1A0->m28 = findNearestPathNode(&gPlayerMotion->m24, 2000.0f);
         gPlayerActor->m44 &= ~0x40000;
-        func_80270090(2);
+        setPlayerState(2);
         func_80283994();
     }
     if (func_8026F8FC() == 0) {
         return;
     }
-    func_80272260();
+    playerTurnDelta();
     if (gPlayerActor->m3B != 1) {
         func_8010C0E8(D_8007B1A0);
         func_8010BF6C(D_8007B1A0);
@@ -251,15 +251,15 @@ void func_80282AB0(void) {
         if ((u16) s != 0xFFFF && gPlayerActor->m3B != 0x14) {
             D_8007B1A0->m2C = s;
             D_8007B1A0->m13D = 0;
-            func_80270090(0x14);
+            setPlayerState(0x14);
         }
         if ((D_8004EC88.m0 == gPlayerMotion || D_8004EC88.m4 == gPlayerMotion)
             && gPlayerActor->m3B != 0x15 && gPlayerActor->m3B != 0x16) {
             D_8007B1A0->m13E += D_80052776;
             if (D_8007B1A0->m13E >= 0x3D) {
-                func_80270090(0x15);
+                setPlayerState(0x15);
                 if ((randomInt() & 1) && gPlayerActor->m80 > *(f32 *) 0x214C6C) {
-                    func_80270090(0x16);
+                    setPlayerState(0x16);
                 }
                 D_8007B1A0->m13C = 0;
             }
@@ -356,7 +356,7 @@ void func_80282AB0(void) {
         case 1:
             func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
             if (updateWalkerSteering(D_8007B1A0) != 0) {
-                func_80270090(2);
+                setPlayerState(2);
             }
             break;
         }
@@ -367,13 +367,13 @@ void func_80282AB0(void) {
         case 0:
             D_8007B1A0->m28 = -3;
             if ((D_8007B1A0->m2C = func_8010D490(&gPlayerMotion->m24, D_8007B1A0->m44, D_8007B1A0->m48)) == -1) {
-                func_80270090(2);
+                setPlayerState(2);
             }
             D_8007B1A0->m13C++;
             break;
         case 1:
             if (updateWalkerSteering(D_8007B1A0) != 0) {
-                func_80270090(2);
+                setPlayerState(2);
             }
             break;
         }
@@ -393,13 +393,13 @@ void func_80282AB0(void) {
             break;
         case 2:
             if (func_8010D988() != 0) {
-                func_80270090(2);
+                setPlayerState(2);
             }
             break;
         }
         break;
     default:
-        func_80270090(2);
+        setPlayerState(2);
         break;
     }
     func_8010E7D8(D_8007B1A0, &D_800337F4);

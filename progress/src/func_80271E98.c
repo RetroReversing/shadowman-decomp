@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802403F8(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern void *gPlayerMotion;
-extern M2C_UNK D_8007AFC0;
-extern M2C_UNK D_8007AFD0;
+extern M2C_UNK playerAimOrigin;
+extern M2C_UNK playerAimTarget;
 
 void func_80271E98(f32 arg0) {
-    M2C_FIELD(&D_8007AFC0, f32 *, 0) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x24);
-    M2C_FIELD(&D_8007AFC0, f32 *, 4) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x28);
-    M2C_FIELD(&D_8007AFC0, f32 *, 8) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x2C);
-    M2C_FIELD(&D_8007AFD0, f32 *, 0) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x24);
-    M2C_FIELD(&D_8007AFD0, f32 *, 4) = (f32) (M2C_FIELD(gPlayerMotion, f32 *, 0x28) - arg0);
-    M2C_FIELD(&D_8007AFD0, f32 *, 8) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x2C);
-    func_802403F8(&D_8007AFC0, &D_8007AFD0, 0x3F800000, 3);
+    M2C_FIELD(&playerAimOrigin, f32 *, 0) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x24);
+    M2C_FIELD(&playerAimOrigin, f32 *, 4) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x28);
+    M2C_FIELD(&playerAimOrigin, f32 *, 8) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x2C);
+    M2C_FIELD(&playerAimTarget, f32 *, 0) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x24);
+    M2C_FIELD(&playerAimTarget, f32 *, 4) = (f32) (M2C_FIELD(gPlayerMotion, f32 *, 0x28) - arg0);
+    M2C_FIELD(&playerAimTarget, f32 *, 8) = (f32) M2C_FIELD(gPlayerMotion, f32 *, 0x2C);
+    func_802403F8(&playerAimOrigin, &playerAimTarget, 0x3F800000, 3);
 }

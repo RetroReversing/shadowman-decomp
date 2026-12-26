@@ -3,7 +3,7 @@ void playPositionalSound(s32, void *, s32);
 void func_8022B090(void);
 void func_8022B588(void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80247F98(s32);
+void spawnSparkBurst(s32);
 s32 func_80267AF4();
 void func_80268E6C(s32, s32);
 void loadSlotEffectParams(s32, s32);
@@ -16,7 +16,7 @@ extern s32 levelTarget[], stepperSoundPos[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
-extern Shooter *D_8007BD6C;
+extern Shooter *currentOwner;
 
 /* Plays the stepper effect sequence for the given mode, unless effect flag 4 is set or a game flag gates it. */ void playStepperEffect(s32 target, s32 mode, s32 variant)
 {
@@ -56,7 +56,7 @@ extern Shooter *D_8007BD6C;
     case 8:
         func_802A2388(8, target, variant, 0, 0x6E);
         queueEffectRequest(levelTarget, effectState, 0xB0, 0xA, 0x4B, 2);
-        func_80247F98(D_80075510);
+        spawnSparkBurst(D_80075510);
         return;
     case 9:
         playPositionalSound(0xC2, stepperSoundPos, 0);
@@ -69,7 +69,7 @@ extern Shooter *D_8007BD6C;
         queueEffectRequest(stepperSoundPos - 9, effectState, 0xB1, 0xA, 0x4B, 2);
         return;
     case 5:
-        switch (D_8007BD6C->owner->rows[D_8007BD6C->row].kind) {
+        switch (currentOwner->owner->rows[currentOwner->row].kind) {
         case 1:
             func_802A2388(3, target, variant, 1, 0x6E);
             playPositionalSound(0xC1, stepperSoundPos, 0);

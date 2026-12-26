@@ -1,4 +1,4 @@
-s32 func_80103B98(s32);
+s32 freeBlock(s32);
 s32 osRecvMesg(s32 *, s32 *, s32);
 s32 func_80116EB0(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
@@ -14,6 +14,6 @@ void func_801067D4(s32 arg0)
   sp28[2] = (s32) sp10;
   func_80116EB0(&D_8004B44C, sp28, 1);
   osRecvMesg(sp10, &sp38[1], 1);
-  func_80103B98(sp38[1]);
+  freeBlock(sp38[1]);
 }
 

@@ -2,7 +2,7 @@ extern u8 D_212078[];
 extern u8 *gPlayerActor;
 u32 randomInt(void);
 s32 func_8026F078(s32);
-void func_80270090(s32);
+void setPlayerState(s32);
 void func_8027206C(s16, s16);
 inline static int inline_fn(u8 arg0, int arg1)
 {
@@ -55,7 +55,7 @@ void func_802748D4(s32 arg0, short arg1)
     else
     {
       block_7:
-      func_80270090(var);
+      setPlayerState(var);
 
     }
   }

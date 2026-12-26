@@ -5,11 +5,11 @@
 #define ALIGNED(value, align) (((value) + ((align) - 1)) & -((align)))
 extern void func_80104458(void *, s16);
 extern s32 func_80104C50(void *, s16);
-extern s32 func_80104DE0(s32);
+extern s32 closeFile(s32);
 extern s32 func_80104EB0(s32);
 extern void streamRead(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
-extern void *func_801043F8(s32, s32, s32);
+extern void *allocZeroedBlock(s32, s32, s32);
 extern void *allocZeroed(s32, s32, s32);
 extern void *func_802304E0(s32);
 extern void *func_80230AA8(s32, u16);
@@ -117,7 +117,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        buffer = func_801043F8(size, 2, 0);
+        buffer = allocZeroedBlock(size, 2, 0);
         break;
       case 1:
         buffer = allocZeroed(size, 2, 0);
@@ -135,7 +135,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     if (buffer == NULL)
     {
-      func_80104DE0(stream);
+      closeFile(stream);
       return;
     }
     model = buffer;
@@ -196,7 +196,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       S16(model, 0x52) = readStreamS16(stream);
     }
     entityStream = savedStream;
-    func_80104DE0(stream);
+    closeFile(stream);
     func_80231380(model, model + 0xC);
     S16(model, 0x3C) = 11;
   }
@@ -221,7 +221,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        aux = func_801043F8(size, 2, 0);
+        aux = allocZeroedBlock(size, 2, 0);
         break;
       case 1:
         aux = allocZeroed(size, 2, 0);
@@ -239,7 +239,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     if (aux == NULL)
     {
-      func_80104DE0(stream);
+      closeFile(stream);
       return;
     }
     model = aux;
@@ -275,7 +275,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     readStreamU8(stream);
     streamRead(start, (format + n1) + n2u, 1, stream);
     streamRead(PTR(model, 0x4C), (u16) n3, 1, stream);
-    func_80104DE0(stream);
+    closeFile(stream);
   }
   *modelOut = model;
   if (auxId != (-1))
@@ -307,7 +307,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        aux = func_801043F8(skinSize, 2, 0);
+        aux = allocZeroedBlock(skinSize, 2, 0);
         break;
       case 1:
         aux = allocZeroed(skinSize, 2, 0);
@@ -362,7 +362,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];
     }
-    func_80104DE0(stream);
+    closeFile(stream);
     *auxOut = skin;
     memcpy(PTR(model, 0x18), PTR(skin, 0x14), U16(model, 0x32) * 6);
     attributes = func_802304E0(U16(model, 0x32) * 8);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801043F8(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 f32 randomFloatRange(f32);                             /* extern */
 extern void *gSpiritMeshes;
 
@@ -26,7 +26,7 @@ void func_8029D51C(void) {
     void *var_s0;
 
     var_s1 = 0;
-    temp_v0 = func_801043F8(0x3C10, 2, 0);
+    temp_v0 = allocZeroedBlock(0x3C10, 2, 0);
     var_s0 = temp_v0 + 0x2E0;
     temp_fs0f = *(f32 *)0x215CCC;
     temp_fs0 = *(f32 *)0x215CD0;

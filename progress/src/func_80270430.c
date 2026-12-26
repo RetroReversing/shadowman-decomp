@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80270090(s32);            /* extern */
+M2C_UNK setPlayerState(s32);            /* extern */
 M2C_UNK func_80277400(u8);                          /* extern */
 M2C_UNK func_802776D8(u8, void *, s32);             /* extern */
 extern s32 pathNodes;
@@ -56,7 +56,7 @@ s32 func_80270430(s32 arg0) {
         var_a0 = arg0 & 0xFF;
         ((__repair_record_D_8007AFF8*)gPlayerActor)->field_48 = (s32) (((__repair_record_D_8007AFF8*)gPlayerActor)->field_48 & ~0x200);
 block_8:
-        func_80270090(var_a0);
+        setPlayerState(var_a0);
         return 1;
     }
 }

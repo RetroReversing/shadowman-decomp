@@ -29,11 +29,11 @@ typedef struct {
 
 Object *func_8023C3E0(void);
 s32 func_8026E67C(Object *);
-void func_80103B98(Object *);
+void freeBlock(Object *);
 u8 entryHasStatus(s32);
 s32 func_8021DD0C(s32, s32);
 Shape *func_8023A1D0(s32, s32);
-void *func_801043F8(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 void *func_8023B104(Model *);
 void func_80231380(Shape *, SVec *);
 void buildObjectPoseMatrix(Vec *, Matrix *, Vec *);
@@ -101,7 +101,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
             if (slotId == 0) {
                 owner = 0;
                 if (D_8007DB7D != 0) {
-                    func_80103B98(obj);
+                    freeBlock(obj);
                     return NULL;
                 }
                 isLocal = 1;
@@ -136,7 +136,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     obj->m68 = NULL;
     obj->m6C = NULL;
     if (def->m1A != 0) {
-        obj->m6C = func_801043F8(def->m1A, 2, 0);
+        obj->m6C = allocZeroedBlock(def->m1A, 2, 0);
     }
     obj->m30 = 1.0f;
     obj->m71 = D_8005EA0C;
@@ -147,7 +147,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
         obj->m68 = func_8023B104(def->model);
         if (def->model->flags & 4) {
             Extra *extra = def->model->extra;
-            Timer *timer = func_801043F8(0x34, 2, 0);
+            Timer *timer = allocZeroedBlock(0x34, 2, 0);
             obj->m6C = timer;
             timer->m0 = extra->m8;
             timer->m4 = extra->mC;

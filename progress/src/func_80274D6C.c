@@ -8,8 +8,8 @@ extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
 extern Camera *gPlayerMotion;
 extern Vec levelTarget[];
-extern Vec D_8007AFC0;
-extern Vec D_8007AFD0;
+extern Vec playerAimOrigin;
+extern Vec playerAimTarget;
 extern Actor *gPlayerActor;
 extern f32 D_8007B0A4;
 
@@ -30,13 +30,13 @@ s32 func_80274D6C(s32 arg0, f32 arg1) {
             gPlayerActor->unk6C = *(f32 *)0x214230;
             gPlayerActor->unk44 &= ~0x400;
         }
-        D_8007AFD0.x = levelTarget[3].x;
-        D_8007AFD0.y = levelTarget[3].y + *(f32 *)0x214234;
-        D_8007AFD0.z = levelTarget[3].z;
-        D_8007AFC0.x = gPlayerMotion->pos.x;
-        D_8007AFC0.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x214238;
-        D_8007AFC0.z = gPlayerMotion->pos.z;
-        func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x21423C);
+        playerAimTarget.x = levelTarget[3].x;
+        playerAimTarget.y = levelTarget[3].y + *(f32 *)0x214234;
+        playerAimTarget.z = levelTarget[3].z;
+        playerAimOrigin.x = gPlayerMotion->pos.x;
+        playerAimOrigin.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x214238;
+        playerAimOrigin.z = gPlayerMotion->pos.z;
+        func_8026FCC4(playerAimOrigin, playerAimTarget, *(f32 *)0x21423C);
     }
     return 0;
 }

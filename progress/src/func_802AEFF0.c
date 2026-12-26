@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80103B98(s32);                         /* extern */
+M2C_UNK freeBlock(s32);                         /* extern */
 M2C_UNK releaseProjectile(void *);                      /* extern */
 
 void func_802AEFF0(void *arg0) {
@@ -20,7 +20,7 @@ void func_802AEFF0(void *arg0) {
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
     if (temp_a0 != 0) {
-        func_80103B98(temp_a0);
+        freeBlock(temp_a0);
     }
     releaseProjectile(arg0);
 }

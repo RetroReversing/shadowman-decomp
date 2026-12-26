@@ -1,4 +1,4 @@
-void func_80270090(s32);
+void setPlayerState(s32);
 extern char *gPlayerActor;
 
 s32 func_8026FD80(f32 arg0, s32 arg1) {
@@ -11,6 +11,6 @@ s32 func_8026FD80(f32 arg0, s32 arg1) {
             return 0;
         }
     }
-    func_80270090(a0);
+    setPlayerState(a0);
     return 1;
 }
