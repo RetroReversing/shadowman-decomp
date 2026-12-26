@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,27 +17,29 @@ extern s32 D_8002DDA8;
 extern f32 gFragVelocityScale;
 typedef struct { unsigned char pad_0[40]; float field_28; unsigned char pad_2C[64]; void * field_6C; unsigned char pad_70[10]; short field_7A; } __repair_record_temp_s0;
 typedef struct { int field_0; float field_4; float field_8; } __repair_record_temp_s1;
+
+/* Runs the stepper's move state each frame: state 0 sets the travel range, states 1 and 2 move the stepper down or up to its limit and start the matching stepper sound when a trigger fires. */
 void runStepperState(void *arg0) {
- f32 temp_fv0,temp_fv0_2,temp_fv0f,temp_fv0f_2,temp_fv0f_3,temp_fv1;
- s32 temp_v1; void *temp_s0,*temp_s1;
- temp_s0=M2C_FIELD(arg0,void **,8); temp_s1=((__repair_record_temp_s0*)temp_s0)->field_6C; temp_v1=((__repair_record_temp_s1*)temp_s1)->field_0;
- switch((u32)temp_v1) {
+ f32 pos,newPos,minPos,newPos2,pos2,maxPos;
+ s32 state; void *stepper,*stepState;
+ stepper=M2C_FIELD(arg0,void **,8); stepState=((__repair_record_temp_s0*)stepper)->field_6C; state=((__repair_record_temp_s1*)stepState)->field_0;
+ switch((u32)state) {
  case 0: {
-   f32 c = *(f32*)0x203408;
-   s32 *p = &D_8002DDA8;
-   ((__repair_record_temp_s1*)temp_s1)->field_4=(f32)((__repair_record_temp_s0*)temp_s0)->field_28;
-   *p = -1;
-   ((__repair_record_temp_s1*)temp_s1)->field_8=(f32)(((__repair_record_temp_s0*)temp_s0)->field_28+c);
-   ((__repair_record_temp_s1*)temp_s1)->field_0=1;
+   f32 range = *(f32*)0x203408;
+   s32 *handle = &D_8002DDA8;
+   ((__repair_record_temp_s1*)stepState)->field_4=(f32)((__repair_record_temp_s0*)stepper)->field_28;
+   *handle = -1;
+   ((__repair_record_temp_s1*)stepState)->field_8=(f32)(((__repair_record_temp_s0*)stepper)->field_28+range);
+   ((__repair_record_temp_s1*)stepState)->field_0=1;
    return;
  }
- case 1: { s32 var_v0; temp_fv1=((__repair_record_temp_s0*)temp_s0)->field_28;
- if (((__repair_record_temp_s1*)temp_s1)->field_4<temp_fv1) { temp_fv0=temp_fv1-(gFragVelocityScale**(f32*)0x20340C); ((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0; temp_fv0f=((__repair_record_temp_s1*)temp_s1)->field_4; if(temp_fv0<temp_fv0f)((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0f;
- } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,temp_s0+0x24,0);}
- if (((__repair_record_temp_s0*)temp_s0)->field_7A==3){((__repair_record_temp_s0*)temp_s0)->field_7A=0; var_v0=2; if(stepperMode==1){((__repair_record_temp_s1*)temp_s1)->field_0=var_v0;D_8002DDA8=playPositionalSound(0x1BA,temp_s0+0x24,1);}} return; }
- case 2: { s32 var_v0; temp_fv0f_2=((__repair_record_temp_s0*)temp_s0)->field_28;
- if(temp_fv0f_2<((__repair_record_temp_s1*)temp_s1)->field_8){temp_fv0_2=temp_fv0f_2+gFragVelocityScale;((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0_2;temp_fv0f_3=((__repair_record_temp_s1*)temp_s1)->field_8;if(temp_fv0f_3<temp_fv0_2)((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0f_3;
- } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,temp_s0+0x24,0);}
- if (((__repair_record_temp_s0*)temp_s0)->field_7A==3){((__repair_record_temp_s0*)temp_s0)->field_7A=0;if(stepperMode==0){var_v0=1;((__repair_record_temp_s1*)temp_s1)->field_0=var_v0;D_8002DDA8=playPositionalSound(0x1BA,temp_s0+0x24,1);}} break; }
+ case 1: { s32 nextState; pos=((__repair_record_temp_s0*)stepper)->field_28;
+ if (((__repair_record_temp_s1*)stepState)->field_4<pos) { newPos=pos-(gFragVelocityScale**(f32*)0x20340C); ((__repair_record_temp_s0*)stepper)->field_28=newPos; minPos=((__repair_record_temp_s1*)stepState)->field_4; if(newPos<minPos)((__repair_record_temp_s0*)stepper)->field_28=minPos;
+ } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,stepper+0x24,0);}
+ if (((__repair_record_temp_s0*)stepper)->field_7A==3){((__repair_record_temp_s0*)stepper)->field_7A=0; nextState=2; if(stepperMode==1){((__repair_record_temp_s1*)stepState)->field_0=nextState;D_8002DDA8=playPositionalSound(0x1BA,stepper+0x24,1);}} return; }
+ case 2: { s32 nextState; pos2=((__repair_record_temp_s0*)stepper)->field_28;
+ if(pos2<((__repair_record_temp_s1*)stepState)->field_8){newPos2=pos2+gFragVelocityScale;((__repair_record_temp_s0*)stepper)->field_28=newPos2;maxPos=((__repair_record_temp_s1*)stepState)->field_8;if(maxPos<newPos2)((__repair_record_temp_s0*)stepper)->field_28=maxPos;
+ } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,stepper+0x24,0);}
+ if (((__repair_record_temp_s0*)stepper)->field_7A==3){((__repair_record_temp_s0*)stepper)->field_7A=0;if(stepperMode==0){nextState=1;((__repair_record_temp_s1*)stepState)->field_0=nextState;D_8002DDA8=playPositionalSound(0x1BA,stepper+0x24,1);}} break; }
  }
 }

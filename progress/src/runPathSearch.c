@@ -15,7 +15,7 @@ extern s32 D_80036950;
 s32 memsetBytes(s32, s32, s32);
 s32 func_80292884(void);
 s32 func_80292CDC(s32);
-void func_8029215C(s16 a, s16 b)
+void runPathSearch(s16 a, s16 b)
 {
   if ((a < 0) || (((u32) a) >= ((u32) gPathNodeHeader.f8)))
   {

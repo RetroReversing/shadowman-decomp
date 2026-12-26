@@ -77,7 +77,7 @@ void func_80273E28(void);
 s32 func_80274000(f32, f32, s32);
 void func_80274124(f32, s32);
 void func_80274204(s32);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void func_802747B0(void *, s32);
 void func_80274A90(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
@@ -146,7 +146,7 @@ Lcase0:
         releaseSoundEntry(gPlayerActor->unk108);
         gPlayerActor->unk108 = 0;
     }
-    func_802745C4(0x1B, 6, 5, 0x4B);
+    selectPlayerState(0x1B, 6, 5, 0x4B);
     return;
 Lcase1:
     func_80271F88(0x19, 0x4B);

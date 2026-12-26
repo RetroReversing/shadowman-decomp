@@ -29,7 +29,7 @@ s32 testPointInSweepPoly(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere D_80044EB0[];
 extern ColliderSet D_800453D8;
-extern Vec3f D_8005EA30;
+extern Vec3f gSweepOffset;
 extern f32 sweepNormalY;
 extern Candidate sweepContacts[];
 extern s32 sweepContactCount;
@@ -80,9 +80,9 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
                 sweepMesh = sweepContacts[n].model;
-                local.x = pos[i].x - D_8005EA30.x;
-                local.y = pos[i].y - D_8005EA30.y;
-                local.z = pos[i].z - D_8005EA30.z;
+                local.x = pos[i].x - gSweepOffset.x;
+                local.y = pos[i].y - gSweepOffset.y;
+                local.z = pos[i].z - gSweepOffset.z;
             } else {
                 cls = obj->actor->cls;
                 if (cls->touch == NULL && !(obj->flags & 0x800)) {

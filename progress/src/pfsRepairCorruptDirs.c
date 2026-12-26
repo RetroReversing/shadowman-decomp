@@ -19,7 +19,7 @@ s32 pfsRepairCorruptDirs(OSPfs* pfs) {
     ret = func_802DECCC(pfs);
 
     if (ret == PFS_ERR_NEW_PACK) {
-        ret = func_802DE788(pfs);
+        ret = mountPakFs(pfs);
     }
 
     if (ret != 0) {

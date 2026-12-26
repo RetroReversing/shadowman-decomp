@@ -12,7 +12,7 @@ typedef struct { u8 pad_00[0x64]; T_401D0 *unk_64; u8 pad_68[4]; s32 unk_6C; } R
 void func_8024059C(s32, s32, f32, S_401D0 *);
 void func_80240A80(s32);
 void func_802412CC(void);
-void func_80241838(s32, s32, f32, S_401D0 *);
+void initSweepSegment(s32, s32, f32, S_401D0 *);
 void func_80241A24(S_401D0 *);
 extern R_401D0 *activeObject;
 extern s32 activeSkin;
@@ -33,7 +33,7 @@ extern f32 D_8006A6DC;
         return 0.0f;
     }
     if (sweepFilterFlags & 1) {
-        func_80241838(startPos, endPos, maxDist, &sweepState);
+        initSweepSegment(startPos, endPos, maxDist, &sweepState);
         if (sweepState.unk_58 == 0.0f) {
             return 0.0f;
         }

@@ -68,7 +68,7 @@ u8 func_8026F8FC(void);
 void updatePlayerDamage(void);
 void func_80273E28(void);
 void func_8027CBC8(void);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void func_802705B8(s32);
 void func_80277400(s32);
 f64 fabs(f64);
@@ -94,7 +94,7 @@ void func_8027C270(void) {
     updatePlayerDamage();
     switch (gPlayerActor->m3B) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        selectPlayerState(-1, -1, -1, 0);
         return;
     case 1:
         func_8026FD80(gWeaponTable[gPlayerActor->m40].m2C, 2);

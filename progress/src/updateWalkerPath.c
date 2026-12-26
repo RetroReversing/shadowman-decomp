@@ -1,6 +1,6 @@
 s16 findNearestPathNode();
-extern s32 D_800311FC;
-extern s32 D_80031200;
+extern s32 pathGoalNode;
+extern s32 pathPendingGoal;
 extern s32 pathNodes;
 extern s32 gPlayerMotion;
 typedef struct 
@@ -40,10 +40,10 @@ s32 updateWalkerPath(void *arg0, s32 arg1)
       return 1;
     }
     r->m2C = arg1;
-    func_8029224C();
-    func_8029215C(r->m2C, 0x23);
-    D_80031200 = -1;
-    D_800311FC = r->m2C;
+    getPathSearchDepth();
+    runPathSearch(r->m2C, 0x23);
+    pathPendingGoal = -1;
+    pathGoalNode = r->m2C;
     w = r->m2C;
     if (r->m28 == r->m2C)
     {
@@ -53,9 +53,9 @@ s32 updateWalkerPath(void *arg0, s32 arg1)
       r->m38 = *((f32 *) ((((char *) pathNodes) + (r->m2A * 0x34)) + 0xC));
       return 2;
     }
-    t = func_80274C6C(r->m28, w);
+    t = requestPathNextNode(r->m28, w);
     r->m2A = t;
-    if (((u32) t) <= func_8029224C())
+    if (((u32) t) <= getPathSearchDepth())
     {
       r->m30 = *((f32 *) ((((char *) pathNodes) + (t * 0x34)) + 4));
       r->m34 = *((f32 *) ((((char *) pathNodes) + (t * 0x34)) + 8));

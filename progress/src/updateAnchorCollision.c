@@ -97,7 +97,7 @@ extern ViewState levelTarget;
 extern Vec3 D_8007BDA8;
 extern Vec3 effectTargetTravel;
 extern Mesh *sweepMesh;
-extern f32 D_8005EA30[];
+extern f32 gSweepOffset[];
 extern s16 D_80075546;
 extern u32 gInputFlags;
 void vecNormalize(Vec3 *);
@@ -240,7 +240,7 @@ inline static f32 inline_fn(f32 arg0)
       }
       else
       {
-        relative += D_8005EA30[1];
+        relative += gSweepOffset[1];
       }
       if (relative < F32_AT(0x217F74))
       {

@@ -26,7 +26,7 @@ typedef struct {
     s8 unk_73;
 } Obj_8029E4BC;
 
-void *func_8029E4BC(s32 arg0, f32 arg1) {
+void *spawnDebrisCloud(s32 arg0, f32 arg1) {
     Obj_8029E4BC *obj;
     List_8029E4BC *list;
     u32 count;

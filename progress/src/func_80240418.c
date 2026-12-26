@@ -27,7 +27,7 @@ extern s32 sweepFilterFlags;
 void func_8024059C(s32, s32, f32, State418 *);
 void func_80240A80(s32);
 void func_802412CC(void);
-void func_80241838(s32, s32, f32, State418 *);
+void initSweepSegment(s32, s32, f32, State418 *);
 void func_80241A24(State418 *);
 
 s32 func_80240418(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
@@ -48,7 +48,7 @@ s32 func_80240418(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     }
     if (arg3 & 1) {
         sweepFilterFlags = 1;
-        func_80241838(arg0, arg1, arg2, state);
+        initSweepSegment(arg0, arg1, arg2, state);
         if (state->unk58 == 0.0f) {
             return 0;
         }

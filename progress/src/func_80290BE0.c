@@ -75,7 +75,7 @@ void updateAimWeaponState(s32, s32);
 void func_80276050(void);
 void func_802D2180(void *);
 void func_802D2B40(s32);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void func_802916D8(void);
 void func_802917BC(void);
 void selectBestPathNode(void);
@@ -172,7 +172,7 @@ void func_80290BE0(void) {
     updateAimWeaponState(0x30, 0x3D);
     switch (gPlayerActor->f3B) {
     case 0:
-        func_802745C4(10, 10, 10, 0x4B);
+        selectPlayerState(10, 10, 10, 0x4B);
         D_8007AFBC = 1;
         return;
     case 1:

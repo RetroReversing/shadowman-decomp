@@ -87,7 +87,7 @@ void func_8010D1A0();
 void func_8010D6D8();
 void *pickMotionEntry();
 s32 func_8026F8FC();
-void func_802745C4();
+void selectPlayerState();
 void transformPointByMatrix();
 void spawnObjectFromDef();
 s32 func_80272100();
@@ -258,7 +258,7 @@ dispatch:
             void **jtbl = jtbl_214318;
             goto *jtbl[temp_v1];
 case0_lbl:
-            func_802745C4(10, 10, 10, 75);
+            selectPlayerState(10, 10, 10, 75);
             if (gameFlagIsSet(0x82) != 0) {
                 return;
             }

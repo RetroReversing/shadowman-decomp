@@ -35,7 +35,7 @@ extern Actor *gPlayerMotion;
 extern Actor levelTarget;
 extern Node *pathNodes;
 extern s32 *D_8003694C;
-extern s32 D_800311FC;
+extern s32 pathGoalNode;
 extern s32 currentLevel;
 extern KindInfo gWeaponTable[];
 extern WeaponInfo D_209890[];
@@ -47,9 +47,9 @@ extern f32 D_8007B010;
 s32 randomInt(void);
 void func_80273FB8(void);
 void setPlayerState(u8);
-s16 func_80274C6C(s16, s16);
+s16 requestPathNextNode(s16, s16);
 s16 func_80292344(s16);
-s32 func_8029224C(void);
+s32 getPathSearchDepth(void);
 void func_802776D8(s32);
 void func_8026F800(u8);
 void setPlayerAimLine(Vec, Vec, f32);
@@ -60,7 +60,7 @@ s32 func_8026EFD4(void);
 
 static inline void setDest(s16 node) {
     s32 index = node;
-    func_8029224C();
+    getPathSearchDepth();
     gPlayerActor->dest.x = pathNodes[index].pos.x;
     gPlayerActor->dest.y = pathNodes[index].pos.y;
     gPlayerActor->dest.z = pathNodes[index].pos.z;
@@ -94,7 +94,7 @@ void func_802705B8(s32 arg0) {
             gPlayerActor->unk18 = lastNearestNode;
         }
         node = gPlayerActor->node;
-        if (gPlayerActor->unk18 == lastNearestNode && D_800311FC == gPlayerActor->unk18) {
+        if (gPlayerActor->unk18 == lastNearestNode && pathGoalNode == gPlayerActor->unk18) {
             link = D_8003694C[node];
             if (link == -1) {
                 if (gPlayerActor->kind == 0x24 && randomInt() % 100 < 50 && (gPlayerActor->unk48 & 0x1000)) {
@@ -110,7 +110,7 @@ void func_802705B8(s32 arg0) {
                 return;
             }
         }
-        next = func_80274C6C(gPlayerActor->node, gPlayerActor->unk18);
+        next = requestPathNextNode(gPlayerActor->node, gPlayerActor->unk18);
         gPlayerActor->unk1E = node;
         if (next == -1) return;
         if (next == node && gPlayerActor->unkC == 0 && gPlayerActor->unk4F == 0) {

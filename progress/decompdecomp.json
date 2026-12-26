@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798320425.6308851,
- "revision": 51873,
+ "saved_at": 1798320923.564736,
+ "revision": 51883,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -618,7 +618,7 @@
   },
   "31989292:2150179404": {
    "vram": 2150179404,
-   "function": "func_8029224C",
+   "function": "getPathSearchDepth",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -9641,7 +9641,7 @@
   },
   "31659032:2149849144": {
    "vram": 2149849144,
-   "function": "func_80241838",
+   "function": "initSweepSegment",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -15245,10 +15245,10 @@
    "readable": false,
    "build": "src/code_8021D4C0_1E18880/func_80228CA0.c"
   },
-  "func_80228CE0": {
+  "updateTextScroll": {
    "vram": 2149747936,
    "matched_by": "manual-00cefb01a5854afc",
-   "readable": false
+   "readable": true
   },
   "func_80228ED0": {
    "vram": 2149748432,
@@ -16078,8 +16078,7 @@
   "func_80232908": {
    "vram": 2149787912,
    "matched_by": "claude-sonnet-5-5-2",
-   "readable": false,
-   "build": "src/code_8021D4C0_1E224E8/func_80232908.c"
+   "readable": false
   },
   "func_802329F0": {
    "vram": 2149788144,
@@ -17082,7 +17081,7 @@
    "matched_by": "",
    "readable": false
   },
-  "func_80241838": {
+  "initSweepSegment": {
    "vram": 2149849144,
    "matched_by": "manual-b1c3a2fa286b423e",
    "readable": false
@@ -18351,7 +18350,7 @@
   "runStepperState": {
    "vram": 2149925828,
    "matched_by": "opencode-hy4-flash-free-22",
-   "readable": false
+   "readable": true
   },
   "func_802545B4": {
    "vram": 2149926324,
@@ -19022,7 +19021,7 @@
   "updateActiveZoneIds": {
    "vram": 2149977856,
    "matched_by": "opencode-muse-ember-1.1-free-low-1",
-   "readable": false
+   "readable": true
   },
   "func_802610F4": {
    "vram": 2149978356,
@@ -20439,10 +20438,10 @@
    "readable": false,
    "build": "src/code_8026C95C_1E6419C/func_802745BC.c"
   },
-  "func_802745C4": {
+  "selectPlayerState": {
    "vram": 2150057412,
    "matched_by": "manual-a9ef4c79e8a845bf",
-   "readable": false
+   "readable": true
   },
   "func_802747B0": {
    "vram": 2150057904,
@@ -20476,11 +20475,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": false
   },
-  "func_80274C6C": {
+  "requestPathNextNode": {
    "vram": 2150059116,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_8026C95C_1E6484C/func_80274C6C.c"
+   "readable": false
   },
   "func_80274CD0": {
    "vram": 2150059216,
@@ -20530,8 +20528,7 @@
   "func_80275578": {
    "vram": 2150061432,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_8026C95C_1E65158/func_80275578.c"
+   "readable": false
   },
   "func_80275688": {
    "vram": 2150061704,
@@ -20587,7 +20584,7 @@
   "updateAimWeaponState": {
    "vram": 2150063440,
    "matched_by": "manual-90ee6c43bfae4066",
-   "readable": false
+   "readable": true
   },
   "func_80275F40": {
    "vram": 2150063936,
@@ -20932,7 +20929,7 @@
   "respawnPlayerScattered": {
    "vram": 2150103760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8027FCC0": {
    "vram": 2150104256,
@@ -21670,16 +21667,15 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8029215C": {
+  "runPathSearch": {
    "vram": 2150179164,
    "matched_by": "claude-sonnet-5-5-4",
    "readable": false
   },
-  "func_8029224C": {
+  "getPathSearchDepth": {
    "vram": 2150179404,
    "matched_by": "you",
-   "readable": false,
-   "build": "src/code_8026C95C_1E81E2C/func_8029224C.c"
+   "readable": false
   },
   "func_8029225C": {
    "vram": 2150179420,
@@ -22239,7 +22235,7 @@
    "readable": false,
    "build": "src/code_802947B4_1E8DAD4/func_8029E488.c"
   },
-  "func_8029E4BC": {
+  "spawnDebrisCloud": {
    "vram": 2150229180,
    "matched_by": "manual-19136d28587440e0",
    "readable": false
@@ -22352,10 +22348,10 @@
    "matched_by": "permuter",
    "readable": false
   },
-  "func_802A0B68": {
+  "updatePulseEmitter": {
    "vram": 2150239080,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_802A0D54": {
    "vram": 2150239572,
@@ -22409,7 +22405,7 @@
    "readable": false,
    "build": "src/code_802947B4_1E91884/func_802A1CA4.c"
   },
-  "func_802A1DE0": {
+  "drawEffectPart": {
    "vram": 2150243808,
    "matched_by": "",
    "readable": false
@@ -26101,10 +26097,10 @@
    "matched_by": "claude-sonnet-5-5-low-1",
    "readable": false
   },
-  "func_802DE788": {
+  "mountPakFs": {
    "vram": 2150492040,
    "matched_by": "claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "pfsSyncIndexTable": {
    "vram": 2150492532,
@@ -30320,7 +30316,7 @@
    "status": "open"
   },
   {
-   "name": "func_80228CE0",
+   "name": "updateTextScroll",
    "vram": 2149747936,
    "size": 496,
    "status": "open"
@@ -32474,7 +32470,7 @@
    "status": "open"
   },
   {
-   "name": "func_80241838",
+   "name": "initSweepSegment",
    "vram": 2149849144,
    "size": 492,
    "status": "open"
@@ -36333,7 +36329,7 @@
    "status": "open"
   },
   {
-   "name": "func_802745C4",
+   "name": "selectPlayerState",
    "vram": 2150057412,
    "size": 492,
    "status": "open"
@@ -36375,7 +36371,7 @@
    "status": "open"
   },
   {
-   "name": "func_80274C6C",
+   "name": "requestPathNextNode",
    "vram": 2150059116,
    "size": 100,
    "status": "open"
@@ -37802,13 +37798,13 @@
    "status": "open"
   },
   {
-   "name": "func_8029215C",
+   "name": "runPathSearch",
    "vram": 2150179164,
    "size": 240,
    "status": "open"
   },
   {
-   "name": "func_8029224C",
+   "name": "getPathSearchDepth",
    "vram": 2150179404,
    "size": 16,
    "status": "open"
@@ -38462,7 +38458,7 @@
    "status": "open"
   },
   {
-   "name": "func_8029E4BC",
+   "name": "spawnDebrisCloud",
    "vram": 2150229180,
    "size": 492,
    "status": "open"
@@ -38594,7 +38590,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A0B68",
+   "name": "updatePulseEmitter",
    "vram": 2150239080,
    "size": 492,
    "status": "open"
@@ -38660,7 +38656,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A1DE0",
+   "name": "drawEffectPart",
    "vram": 2150243808,
    "size": 492,
    "status": "open"
@@ -42910,7 +42906,7 @@
    "status": "open"
   },
   {
-   "name": "func_802DE788",
+   "name": "mountPakFs",
    "vram": 2150492040,
    "size": 492,
    "status": "open"
@@ -43272,6 +43268,18 @@
    "kind": "data"
   },
   {
+   "name": "pathGoalNode",
+   "address": 2147684860,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "pathPendingGoal",
+   "address": 2147684864,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "playerSequence",
    "address": 2147705456,
    "size": 0,
@@ -43470,6 +43478,12 @@
    "kind": "data"
   },
   {
+   "name": "gTextScroll",
+   "address": 2147849840,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gTextWindow",
    "address": 2147849904,
    "size": 4,
@@ -43563,6 +43577,12 @@
    "name": "stepHeightState",
    "address": 2147871276,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSweepOffset",
+   "address": 2147871280,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -43904,7 +43924,7 @@
   {
    "name": "gPlayerRespawnTimer",
    "address": 2147987728,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -45102,6 +45122,12 @@
    "kind": "func"
   },
   {
+   "name": "updateTextScroll",
+   "address": 2149747936,
+   "size": 496,
+   "kind": "func"
+  },
+  {
    "name": "lookupCodeByName",
    "address": 2149748704,
    "size": 228,
@@ -45699,6 +45725,12 @@
    "name": "sweepStartHitTriangles",
    "address": 2149848764,
    "size": 380,
+   "kind": "func"
+  },
+  {
+   "name": "initSweepSegment",
+   "address": 2149849144,
+   "size": 492,
    "kind": "func"
   },
   {
@@ -46464,6 +46496,18 @@
    "kind": "func"
   },
   {
+   "name": "selectPlayerState",
+   "address": 2150057412,
+   "size": 492,
+   "kind": "func"
+  },
+  {
+   "name": "requestPathNextNode",
+   "address": 2150059116,
+   "size": 100,
+   "kind": "func"
+  },
+  {
    "name": "tryPlayerAimOrFire",
    "address": 2150062004,
    "size": 504,
@@ -46653,6 +46697,18 @@
    "name": "fireMuzzleAtTarget",
    "address": 2150177800,
    "size": 868,
+   "kind": "func"
+  },
+  {
+   "name": "runPathSearch",
+   "address": 2150179164,
+   "size": 240,
+   "kind": "func"
+  },
+  {
+   "name": "getPathSearchDepth",
+   "address": 2150179404,
+   "size": 16,
    "kind": "func"
   },
   {
@@ -46878,6 +46934,12 @@
    "kind": "func"
   },
   {
+   "name": "spawnDebrisCloud",
+   "address": 2150229180,
+   "size": 492,
+   "kind": "func"
+  },
+  {
    "name": "updateGlowEffect",
    "address": 2150229672,
    "size": 960,
@@ -46926,6 +46988,12 @@
    "kind": "func"
   },
   {
+   "name": "updatePulseEmitter",
+   "address": 2150239080,
+   "size": 492,
+   "kind": "func"
+  },
+  {
    "name": "updateSpriteParticle",
    "address": 2150239792,
    "size": 784,
@@ -46947,6 +47015,12 @@
    "name": "updateSparkTrail",
    "address": 2150242272,
    "size": 636,
+   "kind": "func"
+  },
+  {
+   "name": "drawEffectPart",
+   "address": 2150243808,
+   "size": 492,
    "kind": "func"
   },
   {
@@ -47790,6 +47864,12 @@
    "kind": "func"
   },
   {
+   "name": "mountPakFs",
+   "address": 2150492040,
+   "size": 492,
+   "kind": "func"
+  },
+  {
    "name": "pfsSyncIndexTable",
    "address": 2150492532,
    "size": 736,
@@ -47845,7 +47925,7 @@
   },
   {
    "address": 2171000,
-   "type": "Weapon[]",
+   "type": "E212078[]",
    "source": "match"
   },
   {
@@ -48214,6 +48294,11 @@
    "source": "match"
   },
   {
+   "address": 2147849840,
+   "type": "Rec670",
+   "source": "match"
+  },
+  {
    "address": 2147849904,
    "type": "s32",
    "source": "match"
@@ -48275,7 +48360,7 @@
   },
   {
    "address": 2147871216,
-   "type": "s32",
+   "type": "SkinData *",
    "source": "match"
   },
   {
@@ -48290,7 +48375,7 @@
   },
   {
    "address": 2147871276,
-   "type": "O80226BCC *",
+   "type": "f32 *",
    "source": "match"
   },
   {
@@ -48375,7 +48460,7 @@
   },
   {
    "address": 2147919100,
-   "type": "Camera *",
+   "type": "O7FAD0 *",
    "source": "match"
   },
   {
@@ -48451,6 +48536,11 @@
   {
    "address": 2147961913,
    "type": "u8",
+   "source": "match"
+  },
+  {
+   "address": 2147962104,
+   "type": "s32[]",
    "source": "match"
   },
   {
@@ -48531,6 +48621,11 @@
   {
    "address": 2147987636,
    "type": "Dst *",
+   "source": "match"
+  },
+  {
+   "address": 2147987728,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -48655,7 +48750,7 @@
   },
   {
    "address": 2147991384,
-   "type": "State802D5668",
+   "type": "s32",
    "source": "match"
   },
   {

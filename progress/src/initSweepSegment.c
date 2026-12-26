@@ -14,13 +14,13 @@ typedef struct {
     u8 pad8C[0xC];
     s32 count;
 } Sweep;
-extern Vec3f D_8005EA30;
+extern Vec3f gSweepOffset;
 extern s32 sweepStopOnHit;
 
-void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
-    sweep->from.x = from->x - D_8005EA30.x;
-    sweep->from.y = from->y - D_8005EA30.y;
-    sweep->from.z = from->z - D_8005EA30.z;
+void initSweepSegment(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
+    sweep->from.x = from->x - gSweepOffset.x;
+    sweep->from.y = from->y - gSweepOffset.y;
+    sweep->from.z = from->z - gSweepOffset.z;
     sweep->fromMin.x = sweep->from.x - radius;
     sweep->fromMin.y = sweep->from.y - radius;
     sweep->fromMin.z = sweep->from.z - radius;
@@ -28,9 +28,9 @@ void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->fromMax.y = sweep->from.y + radius;
     sweep->fromMax.z = sweep->from.z + radius;
     sweep->radius = radius;
-    sweep->to.x = sweep->end.x = to->x - D_8005EA30.x;
-    sweep->to.y = sweep->end.y = to->y - D_8005EA30.y;
-    sweep->to.z = sweep->end.z = to->z - D_8005EA30.z;
+    sweep->to.x = sweep->end.x = to->x - gSweepOffset.x;
+    sweep->to.y = sweep->end.y = to->y - gSweepOffset.y;
+    sweep->to.z = sweep->end.z = to->z - gSweepOffset.z;
     sweep->toMin.x = sweep->to.x - radius;
     sweep->toMin.y = sweep->to.y - radius;
     sweep->toMin.z = sweep->to.z - radius;

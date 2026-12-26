@@ -29,7 +29,7 @@ s32 modelSlotRequest(s32, s32, s32);
 extern Level *activeSkin;
 extern Shade *D_8005E9F8;
 extern s32 activeModelBank;
-extern Vec D_8005EA30;
+extern Vec gSweepOffset;
 extern Model *sweepMesh;
 extern SavedShade savedShades[];
 extern u32 savedShadeCount;
@@ -57,9 +57,9 @@ void addSpotLightToRooms(Spot *spot)
     axis.x = spot->m[0][2];
     axis.y = spot->m[1][2];
     axis.z = spot->m[2][2];
-    spotPos.x = spot->pos.x - D_8005EA30.x;
-    spotPos.y = spot->pos.y - D_8005EA30.y;
-    spotPos.z = spot->pos.z - D_8005EA30.z;
+    spotPos.x = spot->pos.x - gSweepOffset.x;
+    spotPos.y = spot->pos.y - gSweepOffset.y;
+    spotPos.z = spot->pos.z - gSweepOffset.z;
     roomsLeft = activeSkin->numRooms;
     while (roomsLeft--) {
         Group *group = &sweepMesh->groups[room->group];

@@ -48,7 +48,7 @@ s32 effectSampleTexture(s32, s32);
 extern Entry_802A1DE0 effectPartTexTable[];
 extern Time_802A1DE0 D_8007DB88;
 
-void func_802A1DE0(Obj_802A1DE0 *obj)
+void drawEffectPart(Obj_802A1DE0 *obj)
 {
     Rec_802A1DE0 rec;
     f32 x_1;

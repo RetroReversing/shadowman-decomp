@@ -10,7 +10,7 @@ void func_8023934C();
 void func_80241EF8();
 void emitStepperDisplayList();
 void func_80242E68();
-void func_80228CE0();
+void updateTextScroll();
 void func_8022DEB0();
 void func_8025D540();
 void func_802610F4();
@@ -64,7 +64,7 @@ typedef struct { u32 w0; u32 w1; } Gfx;
     updateAndDrawObjects();
     func_802A6334();
     if (pendingLevel.unk6 != 0) {
-        func_80228CE0();
+        updateTextScroll();
     }
     if (pendingLevel.unk20 == 0) {
         func_8029FC10();

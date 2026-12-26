@@ -173,7 +173,7 @@ void func_8010B800(Ent *);
 s16 func_8010BABC(u16);
 u32 randomInt(void);
 void func_8010D1A0(Ent *);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void func_80271F88(s32, s32);
 u8 func_80272100(s32);
 void func_80229178(s32, char *, s32, s32);
@@ -297,7 +297,7 @@ void func_80282AB0(void) {
     }
     switch (gPlayerActor->m3B) {
     case 0:
-        func_802745C4(6, 6, 6, 0x4B);
+        selectPlayerState(6, 6, 6, 0x4B);
         D_8007B008 = 1;
         return;
     case 14:

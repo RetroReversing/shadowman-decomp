@@ -18,22 +18,22 @@ extern u16 gfxClipHeight;
 extern s8 D_8002C1BC;
 extern Font *D_8002D180[];
 extern s32 *D_80052778;
-extern Rec670 D_80059670;
+extern Rec670 gTextScroll;
 extern f32 gFragVelocityScale;
 extern s32 cameraState;
 
-void func_80228CE0(void)
+/* Scrolls the credits text up one step, draws each visible line, and runs the end-of-text sequence when the text has finished. */ void updateTextScroll(void)
 {
-    u8 buf[0x100];
-    u8 *str;
-    f32 y;
-    s32 font;
+    u8 lineBuf[0x100];
+    u8 *text;
+    f32 lineY;
+    s32 fontIndex;
 
-    str = D_80059670.f4;
-    D_80059670.f8 -= gFragVelocityScale * 0.25f;
-    y = D_80059670.f8 + D_80059670.fC;
-    if (*str == 0) {
-        if (D_80059670.f10 != 0) {
+    text = gTextScroll.f4;
+    gTextScroll.f8 -= gFragVelocityScale * 0.25f;
+    lineY = gTextScroll.f8 + gTextScroll.fC;
+    if (*text == 0) {
+        if (gTextScroll.f10 != 0) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_8022F360();
                 if (cameraState != 0) {
@@ -45,22 +45,22 @@ void func_80228CE0(void)
             }
         } else {
             setEffectMode(0, 0xF0, 0, 0, 0);
-            D_80059670.f10 = 1;
+            gTextScroll.f10 = 1;
         }
     }
     do {
-        if (str[0] == '/' && str[1] == 'f') {
-            font = 3;
-            str += 2;
+        if (text[0] == '/' && text[1] == 'f') {
+            fontIndex = 3;
+            text += 2;
         } else {
-            font = 0;
+            fontIndex = 0;
         }
-        str = func_80228CA0(buf, str);
-        drawCenteredText((s32)D_8002D180[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);
-        y += (f32)(D_8002D180[font]->h & 0x7F);
-        if (y <= 0.0f) {
-            do { D_80059670.f4 = str; } while (0);
-            D_80059670.fC += (f32)(D_8002D180[font]->h & 0x7F);
+        text = func_80228CA0(lineBuf, text);
+        drawCenteredText((s32)D_8002D180[fontIndex], lineBuf, (s16)(s32)lineY, 0xFF, 0xFF, 0xFF, 0xFF);
+        lineY += (f32)(D_8002D180[fontIndex]->h & 0x7F);
+        if (lineY <= 0.0f) {
+            do { gTextScroll.f4 = text; } while (0);
+            gTextScroll.fC += (f32)(D_8002D180[fontIndex]->h & 0x7F);
         }
-    } while (y < (f32)gfxClipHeight);
+    } while (lineY < (f32)gfxClipHeight);
 }

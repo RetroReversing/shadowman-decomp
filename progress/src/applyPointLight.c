@@ -74,7 +74,7 @@ typedef struct
 } LitMap;
 extern LitMap *activeSkin;
 extern LitColor *D_8005E9F8;
-extern Vec3f D_8005EA30;
+extern Vec3f gSweepOffset;
 extern LitWorld *sweepMesh;
 extern LitSave savedShades[];
 extern u32 savedShadeCount;
@@ -118,9 +118,9 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   light->lastPos.y = pos.y;
   pos.z = light->pos.z;
   light->lastPos.z = pos.z;
-  pos.x -= D_8005EA30.x;
-  pos.y -= D_8005EA30.y;
-  pos.z -= D_8005EA30.z;
+  pos.x -= gSweepOffset.x;
+  pos.y -= gSweepOffset.y;
+  pos.z -= gSweepOffset.z;
   group = activeSkin->groups;
   for (i = 0; i < activeSkin->groupCount; i++, group++)
   {

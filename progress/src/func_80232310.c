@@ -11,7 +11,7 @@ extern void *activeObject;
 extern s32 activeSkin;
 extern void *stepHeightState;
 extern s32 D_8005E8F8[];
-extern s32 D_8005EA30[];
+extern s32 gSweepOffset[];
 extern void *sweepMesh;
 void func_80225D28(void);
 void drawStepHeightMesh(void);
@@ -35,7 +35,7 @@ void func_80232310(void *arg0) {
             D_8005E9BC = ((Rec3 *) sweepMesh)->m1C;
             func_80225D28();
             D_8005E904 = 0;
-            *(Words3 *)D_8005E8F8 = *(Words3 *)D_8005EA30;
+            *(Words3 *)D_8005E8F8 = *(Words3 *)gSweepOffset;
             walkRegionTree(0, 0xF);
             drawStepHeightMesh();
             func_80237708();

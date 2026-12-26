@@ -7,7 +7,7 @@ s32 playPositionalSound();
 u32 randomInt(void);
 void func_80270E0C(f32);
 void updatePlayerDamage(void);
-s32 func_802745C4(s32, s32, s32, s32);
+s32 selectPlayerState(s32, s32, s32, s32);
 void func_80284744(void);
 void func_80284A00(void);
 void func_80284B3C(void);
@@ -16,7 +16,7 @@ void func_80284B3C(void);
     updatePlayerDamage();
     switch (gPlayerActor->state) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        selectPlayerState(-1, -1, -1, 0);
         return;
     case 1:
         if (gPlayerActor->a2 > 0) {

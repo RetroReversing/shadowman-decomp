@@ -12,18 +12,18 @@ struct Link33 {
     Object33 *object;
 };
 extern Link33 **activeModelBank;
-extern Position33 D_8005EA30;
+extern Position33 gSweepOffset;
 
 void *findModelBankObject(s32 unused, s32 id)
 {
     Link33 *link = *activeModelBank;
     Object33 *object;
-    Position33 *destination = &D_8005EA30;
+    Position33 *destination = &gSweepOffset;
     if (link->next) {
         do {
             object = link->object;
             if (*object->id == id) {
-                D_8005EA30 = object->position;
+                gSweepOffset = object->position;
                 return object;
             }
             link = link->next;

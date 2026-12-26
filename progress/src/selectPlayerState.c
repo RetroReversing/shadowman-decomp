@@ -7,7 +7,7 @@ void func_802744E8(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
 s32 findSweepTableValue(s32);
-s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Chooses the player's next state from the current mode, clearing the mode-1 flag when needed, and returns the mode it handled or -1. */ s32 selectPlayerState(s32 stateMode0, s32 stateMode1, s32 stateMode2, s32 blendFrames) {
     switch (gPlayerActor->unk56) {
     case 0:
         if (gPlayerActor->unk55 == 1) {
@@ -27,12 +27,12 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 return -1;
             }
         }
-        if (arg0 != -1 && gPlayerActor->unk10C->unk4 != arg0) {
+        if (stateMode0 != -1 && gPlayerActor->unk10C->unk4 != stateMode0) {
             if (gPlayerActor->unk48 & 0x10) {
-                func_8027206C(arg0, arg3);
+                func_8027206C(stateMode0, blendFrames);
                 return -1;
             }
-            func_8027206C(arg0, arg3);
+            func_8027206C(stateMode0, blendFrames);
             return 0;
         }
         if (findSweepTableValue(gPlayerActor->unk40) == 3) {
@@ -41,18 +41,18 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         return 0;
     case 1:
         gPlayerActor->unk44 &= ~0x08000000;
-        if (arg1 != -1 && gPlayerActor->unk10C->unk4 != arg1) {
-            func_8027206C(arg1, arg3);
+        if (stateMode1 != -1 && gPlayerActor->unk10C->unk4 != stateMode1) {
+            func_8027206C(stateMode1, blendFrames);
         } else {
-            func_80274574(arg1);
+            func_80274574(stateMode1);
         }
         return 1;
     case 2:
         gPlayerActor->unk44 &= ~0x08000000;
-        if (arg2 != -1 && gPlayerActor->unk10C->unk4 != arg2) {
-            func_8027206C(arg2, arg3);
+        if (stateMode2 != -1 && gPlayerActor->unk10C->unk4 != stateMode2) {
+            func_8027206C(stateMode2, blendFrames);
         } else {
-            func_80274574(arg2);
+            func_80274574(stateMode2);
         }
         switch (func_802BA118(gPlayerActor->unk40, gPlayerActor->unk56)) {
         case 5:

@@ -77,7 +77,7 @@ void func_80298710(Vec3f *, Vec3f *);
 void spawnEffectParticle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void spawnParticleAt(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
-void func_8029E4BC(Vec3f *, f32);
+void spawnDebrisCloud(Vec3f *, f32);
 void playSpiritSound(Vec3f *, s32);
 void freeEffectNode(RingObj *, s32);
 void func_802BA2B0(s32, s32, s32);
@@ -282,7 +282,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           func_8029DEF4(&ring->pos, 100.0f, arg1->unk3F);
           break;
           case 6:
-          func_8029E4BC(&ring->pos, arg1->unk41);
+          spawnDebrisCloud(&ring->pos, arg1->unk41);
           break;
         }
       }

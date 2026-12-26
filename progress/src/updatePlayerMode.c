@@ -42,7 +42,7 @@ f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void updatePlayerDamage(void);
 u8 func_80272144(f32, u8);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void func_802776D8(u8);
 u8 func_8029001C(void);
 void func_80290098(f32);
@@ -77,7 +77,7 @@ extern Obj levelTarget;
     updatePlayerDamage();
     switch (gPlayerActor->mode) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        selectPlayerState(-1, -1, -1, 0);
         break;
     case 1:
         if (gPlayerActor->field38 == 1) {

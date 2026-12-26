@@ -51024,7 +51024,7 @@
    "unit": "code_8021D4C0_1E18880",
    "mode": "rom"
   },
-  "func_80228CE0": {
+  "updateTextScroll": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -51034,12 +51034,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "0c69554610cd23e2c7f92ae14930151c328872a64682f857dfc1ccca3570cba7",
-   "recorded_at": 1798254347.412551,
-   "attempt_id": 42949697752,
-   "source_sha256": "d3d831bf0db0dbcc926893746deeb3dd8386e8667322dd98f383f53122655c41",
-   "header_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088",
-   "context_version": 172,
+   "symbols_sha256": "4f9961538fe371123f89aacf09793d1424341eb59c7b3bbb22da8e33b835f1fc",
+   "recorded_at": 1798320605.430583,
+   "attempt_id": 42949698446,
+   "source_sha256": "1857c8026b5f8e8abd4f8065892f83bc7d5e004318e3a7dcf1a28f42dac58d01",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -51079,7 +51079,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -51088,37 +51088,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088"
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "89d9838d8e369f00a50f4b6998a41672b48a07223c8145eb8ad2a6e610bbf78d",
    "relocations_sha256": "7a4abd808640114db0e7593b2de0711e12684a4a39aa9ccbc4cae1e3bc4d00c0",
@@ -81956,7 +81928,7 @@
    "unit": "code_8021D4C0_1E3129C",
    "mode": "rom"
   },
-  "func_80241838": {
+  "initSweepSegment": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -103918,12 +103890,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "b66e1be2fe82ec6ee5bc14c8ae4267b1b80393e10f1c3ceff98ed53fe9e4666d",
-   "recorded_at": 1796768701.548852,
-   "attempt_id": 42949693753,
-   "source_sha256": "4ded53304647c159c98370c405341880546dbcdb11da96eecf3f8e09f71b22b8",
-   "header_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9",
-   "context_version": 29,
+   "symbols_sha256": "203496a8cde2c689409435ab12db9d50d6c2392032d3f73eb3e02deef50de8d4",
+   "recorded_at": 1798320443.266451,
+   "attempt_id": 42949698442,
+   "source_sha256": "074e76195f1f0df9c03c48078e6bddbc503fe17f109823520c48b9eff888111f",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -103940,7 +103912,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "registry_sha256": "baea0a8e37932320d02bb7167186a745f239c79156cf7b5be2dd0329efd47a22",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -103963,7 +103935,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -103972,35 +103944,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
-    "context_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9"
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "955b96c384be2deb195f51e13ff5da88e23eab5895264941f60d2589816977e0",
    "relocations_sha256": "b36b4774749e3930c420ecfdccfaa966b870f38be068e595144ad16ca05283f7",
@@ -115459,12 +115405,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "7a128b708f69c63e347f603469c9291b27618a20653335fd54a5a5101857660e",
-   "recorded_at": 1797962415.665609,
-   "attempt_id": 42949696953,
-   "source_sha256": "dc8532daa7c6fa6669bf75403bfe03910c29161af715b8cb4709bcb4f997de93",
-   "header_sha256": "2cb3da9f6ba637687bdfd5723339d152f3d86c90d2431acb33bb74a3fe6abe77",
-   "context_version": 87,
+   "symbols_sha256": "203496a8cde2c689409435ab12db9d50d6c2392032d3f73eb3e02deef50de8d4",
+   "recorded_at": 1798320443.2178402,
+   "attempt_id": 42949698440,
+   "source_sha256": "5652e9f428383b6063f9d637e582764b2bd3c7968e5a547ff7ad8471f049afa5",
+   "header_sha256": "cf94ff9060e2599b5835a058848cab1a58e0cf5d290ff1e621252cc719d0a3a8",
+   "context_version": 758,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -115481,7 +115427,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "baea0a8e37932320d02bb7167186a745f239c79156cf7b5be2dd0329efd47a22",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -115504,7 +115450,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -115513,37 +115459,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "code_80255E40",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "2cb3da9f6ba637687bdfd5723339d152f3d86c90d2431acb33bb74a3fe6abe77"
+    "context_sha256": "cf94ff9060e2599b5835a058848cab1a58e0cf5d290ff1e621252cc719d0a3a8"
    },
    "target_sha256": "a6904e682510bf428717c884b24d071619edf4647843d6801d3fa1a32be4017a",
    "relocations_sha256": "21f34313decddb85aa34e40f721ba8630c0313a7185c410951d7c3e18aa7d127",
@@ -139580,7 +139498,7 @@
    "unit": "code_8026C95C_1E6419C",
    "mode": "rom"
   },
-  "func_802745C4": {
+  "selectPlayerState": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -139590,12 +139508,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "0c69554610cd23e2c7f92ae14930151c328872a64682f857dfc1ccca3570cba7",
-   "recorded_at": 1798255630.726463,
-   "attempt_id": 42949697768,
-   "source_sha256": "f3ac600ecf30951fc61724531e6a6e3b221d4e527e5fded432e1c9c74a86ba07",
-   "header_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088",
-   "context_version": 172,
+   "symbols_sha256": "b16356a7c4999763de1d60bea5a830b187b24b181c707d353ee9d6cc3a216f4a",
+   "recorded_at": 1798320830.8806772,
+   "attempt_id": 42949698448,
+   "source_sha256": "14cec83ac0f1b4b827c5a1fec93d1269c00287ae85de1537f155e72c7bc78f0b",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -139635,7 +139553,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -139644,37 +139562,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088"
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "c067943606852ab0174abaf5ff95cadb56c3869454aeb844c02d10a45ed30679",
    "relocations_sha256": "be2a796ef0c815edb40dc1c0047f810988fac74eeab00df6d7da155b73fcde89",
@@ -140297,7 +140187,7 @@
    "unit": "code_8026C95C_1E64784",
    "mode": "rom"
   },
-  "func_80274C6C": {
+  "requestPathNextNode": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -142201,12 +142091,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "0c69554610cd23e2c7f92ae14930151c328872a64682f857dfc1ccca3570cba7",
-   "recorded_at": 1798255549.5746078,
-   "attempt_id": 42949697756,
-   "source_sha256": "88022f340d7fddb0f16c1a5ee54dafe9934a6c1c4052d10085afb01300359166",
-   "header_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088",
-   "context_version": 172,
+   "symbols_sha256": "203496a8cde2c689409435ab12db9d50d6c2392032d3f73eb3e02deef50de8d4",
+   "recorded_at": 1798320443.292453,
+   "attempt_id": 42949698443,
+   "source_sha256": "2adc1fbba2b87cb5cbe06bf62df0c35c5753e04a1d475807181578ccfb00abe5",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -142246,7 +142136,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -142255,37 +142145,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "bb8914b4f8c379155ec29f09b66242e40987b346eae919c8f1be8f152b267088"
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "055d30baf01161ed950a0f0032182742918d20b94104f5de88668e36c4a1e942",
    "relocations_sha256": "643233a355644cf34c3eddae3a32d6fcbd836dabe1abb67d51819a21a9cb9710",
@@ -147725,12 +147587,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "2625a7966f71e7a0e87dfafb3a19eafaad40f02951599a467217f94e913eb240",
-   "recorded_at": 1797855009.40531,
-   "attempt_id": 42949696787,
-   "source_sha256": "f81299f131bc66ea7e851d999d25f96de0f6fd12a33997382570886bac898d4e",
-   "header_sha256": "5c72f78a49c1f0b6d18ef2a0a582f3463f2d9dd12b5dc5b711857e24fd0585fb",
-   "context_version": 171,
+   "symbols_sha256": "203496a8cde2c689409435ab12db9d50d6c2392032d3f73eb3e02deef50de8d4",
+   "recorded_at": 1798320443.23738,
+   "attempt_id": 42949698441,
+   "source_sha256": "99e3d6e330b42f8c432d8f6fb9783f8b646a4bd7f642401f3efa8203875b3ceb",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -147748,7 +147610,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "65019bccac26f04dc380af189e37cd83caf123cf0b30a16478b910527547094d",
+    "registry_sha256": "baea0a8e37932320d02bb7167186a745f239c79156cf7b5be2dd0329efd47a22",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -147772,7 +147634,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -147781,43 +147643,14 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-cxx/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64",
-     "-mno-check-zero-division"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
-    "context_sha256": "5c72f78a49c1f0b6d18ef2a0a582f3463f2d9dd12b5dc5b711857e24fd0585fb"
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "97213940f414239c7c1d0fae03bdf1f06337757058ccbd16edde63d64fad68e2",
    "relocations_sha256": "f22b6b715825bdeb2d9750a4150cb76015b10761720fc7d888bce1fc340f18d1",
    "vram": 2150103760,
-   "unit": "code_8026C95C_1E6F590",
+   "unit": "local_source_30064772742",
    "mode": "rom"
   },
   "func_8027FCC0": {
@@ -158479,7 +158312,7 @@
    "unit": "code_8026C95C_1E81CD0",
    "mode": "rom"
   },
-  "func_8029215C": {
+  "runPathSearch": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -158579,7 +158412,7 @@
    "unit": "code_8026C95C_1E81D3C",
    "mode": "rom"
   },
-  "func_8029224C": {
+  "getPathSearchDepth": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -168575,7 +168408,7 @@
    "unit": "code_802947B4_1E8DAD4",
    "mode": "rom"
   },
-  "func_8029E4BC": {
+  "spawnDebrisCloud": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -170501,7 +170334,7 @@
    "unit": "code_802947B4_1E90688",
    "mode": "rom"
   },
-  "func_802A0B68": {
+  "updatePulseEmitter": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -170511,12 +170344,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "b66e1be2fe82ec6ee5bc14c8ae4267b1b80393e10f1c3ceff98ed53fe9e4666d",
-   "recorded_at": 1796768957.716833,
-   "attempt_id": 42949694201,
-   "source_sha256": "d7064195aefb5b2131353117e69e16a24a9fa45680b5e50cd542e04896a3d6ec",
-   "header_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9",
-   "context_version": 29,
+   "symbols_sha256": "4f9961538fe371123f89aacf09793d1424341eb59c7b3bbb22da8e33b835f1fc",
+   "recorded_at": 1798320605.0954628,
+   "attempt_id": 42949698445,
+   "source_sha256": "b8ecc0422b145ffde20e74689852f1de05fe1e425b9e2e44f0d064f4cdc34f48",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -170533,7 +170366,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "registry_sha256": "baea0a8e37932320d02bb7167186a745f239c79156cf7b5be2dd0329efd47a22",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -170556,7 +170389,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -170565,35 +170398,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
-    "context_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9"
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "af945756ac9b7c40521e82905f8c0441fe0099f85b84dce8e0f45c40158804e1",
    "relocations_sha256": "ef5eaa4b8c7bbb1d90c3d4fd58d90e06b6c335f9016e329a3db7c6bd5c1c2b75",
@@ -171513,7 +171320,7 @@
    "unit": "local_source_30064773027",
    "mode": "rom"
   },
-  "func_802A1DE0": {
+  "drawEffectPart": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -235541,7 +235348,7 @@
    "unit": "code_802D7DD0",
    "mode": "rom"
   },
-  "func_802DE788": {
+  "mountPakFs": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -235551,12 +235358,12 @@
     "platform": "n64",
     "rom_sha1": "cfb99dd949fdb2b2a0002ef595ab1813fe865b2c"
    },
-   "symbols_sha256": "971b68a4d87d1db82e3e3f319acf8a85f555970ff053e8e63e5e675613745ffa",
-   "recorded_at": 1796769723.2943099,
-   "attempt_id": 42949695108,
-   "source_sha256": "5fc8973cd4eba630170ef63aad2201d5f79a97f4ef4605d8af9e4f8dbcec43c6",
-   "header_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9",
-   "context_version": 29,
+   "symbols_sha256": "4f9961538fe371123f89aacf09793d1424341eb59c7b3bbb22da8e33b835f1fc",
+   "recorded_at": 1798320605.773845,
+   "attempt_id": 42949698447,
+   "source_sha256": "2d22c0e4f89aaf7837acc73cf880b63fe6139f1eed1076224a2e749cf10f705b",
+   "header_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256",
+   "context_version": 710,
    "compiler": {
     "toolchain": "sn-n64-281",
     "flags": [
@@ -235573,7 +235380,7 @@
    },
    "compiler_identity": {
     "toolchain": "sn-n64-281",
-    "registry_sha256": "7ea637845d987eaa6612e8034716688410ad6b28c72555db0e2b267cbd99821b",
+    "registry_sha256": "baea0a8e37932320d02bb7167186a745f239c79156cf7b5be2dd0329efd47a22",
     "install_sha256": "d949422c5b7c39402c79d468bd890710d5bd3eb8ba3929116a8a5543a4a7191f",
     "executables": {
      "cc1n64.exe": "d90df1028c46d826e37146dbcc3e3385f78c59e05a9ddd952daa94c9ad379d9c"
@@ -235596,7 +235403,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -235605,35 +235412,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
-     "sn64",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cc1n64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/cppn64.exe",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-281/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O2",
-     "-mgas",
-     "-meb",
-     "-mcpu=VR4300",
-     "-mhard-float",
-     "-mfp64"
-    ],
-    "language": "c",
     "context_unit": "",
-    "scoring_revision": "83834ea9cd43e4487fbe56d9c36eb5d68e092e4a40f7057d1c8b5fd15d0b8139",
-    "context_sha256": "42031133da4a8f38defec4f115ce1117f2395ee7bfcd7faf3482d1655997e1c9"
+    "scoring_revision": "99da826704ddd628da16ec86662835259d82af0a9156c6db9836d60aa9c1078b",
+    "context_sha256": "41293bd1cae65c40ffc946f520e8afb1d7bc0053a5bf027ec53aefe8a0873256"
    },
    "target_sha256": "8133a357c239641d20e4e1914aed1a2dc22f7e8fc39d47d8dc404a612a440d30",
    "relocations_sha256": "e20c4b7306d3ba395ef339902367cdbfa457c0741df3cdce73483884384dee61",
@@ -241529,7 +241310,7 @@
   "8a1065c4247800315b3f9ed12ee4819762d0595b1b3f41a0441056c41cdf5327": "s32 func_8021FDEC(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);\nvoid func_802255C0(void);\ns32 func_80229F98(void);\nvoid func_8022AD94(s32);\ns32 func_8022DEA0(void);\nvoid func_8022DEB0(void);\nvoid func_8022F084(void);\nvoid func_8022FE7C(s32);\nvoid func_8023040C(s32);\nvoid func_80230DF8(s32);\ntypedef struct { u32 w0; u32 w1; } Gfx2;\nextern s16 D_8002C110;\nextern s16 D_8002C112;\nextern s32 D_8002C11C;\nextern s8 D_8002C1BC;\nextern s32 D_8002D420;\nextern s32 D_8002D424;\nextern s32 D_80052778;\nextern Gfx2 *D_8005387C;\nextern u8 D_80059540[];\nextern s32 D_80059644;\nextern s32 D_80059648;\nextern s32 D_80059668;\nextern u32 D_8007DB68[];\n\nvoid func_80228904(void) {\n    Gfx2 *temp_v0;\n\n    func_80230DF8(0x10);\n    func_8022F084();\n    temp_v0 = D_8005387C++;\n    temp_v0->w0 = 0xD9FFFFFF;\n    temp_v0->w1 = 0x200404;\n    temp_v0 = D_8005387C++;\n    temp_v0->w0 = 0xE200001C;\n    temp_v0->w1 = 0x0F0A4000;\n    func_8021FDEC(0, 0, D_8002C110, D_8002C112, D_8002C11C, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);\n    if (!(func_8022DEA0() & 0xFF)) {\n        if (D_8007DB68[3] & 0x7F00) {\n            D_8002D420 = -1;\n            D_8002D424 = 0;\n            D_8002C1BC = 1;\n            D_80052778 = D_80059668;\n            func_802255C0();\n            func_8022AD94(D_80059648);\n            func_8022FE7C(D_80059644);\n            func_8023040C(1);\n        } else if (func_80229F98() == 0) {\n            D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;\n        }\n    }\n    func_8022DEB0();\n}\n",
   "e39c8f77620ab2f6efa5f0ddbcd9e6b1025402aa4d7af255c65ae23a82c32134": "typedef struct { s32 a, b, c, d, e; } Blk5;\ntypedef struct { s32 pad[3]; s32 w; } DB68;\ntypedef struct { u8 pad0[0xD2]; u16 flags; } Ent8A;\ntypedef struct { s32 pad; Ent8A *ent; } Mid8A;\ntypedef struct { s32 pad; Mid8A *mid; } Root8A;\ns32 func_80104BC0(void *, s32);\nvoid waitPiDmaDone(void);\nvoid flushFrameBufferCache(void);\nvoid initTextWindow(void *);\nRoot8A *loadRelocatedBlob(void *, s32, Blk5 *);\nvoid func_8022B090(void);\nvoid func_8022B588(void *);\nvoid relocateBlob(void *, s32, s32);\nvoid flushCacheEntries(s32);\ns32 allocCacheBlock(s32);\nvoid func_80266BA4(s32, s32, void *);\ns32 gameFlagIsSet(s32);\nextern Blk5 D_201424;\nextern u8 D_109620[];\nextern u8 D_228904[];\nextern u16 gfxClipWidth;\nextern u16 gfxClipHeight;\nextern u16 *frameBuffers[];\nextern u16 *D_8002C11C;\nextern s8 D_8002C1BC;\nextern s32 frameBufferIndex;\nextern s32 gPointListD;\nextern u8 D_8004ADF8[];\nextern u8 D_8004AE08[];\nextern s8 D_8004DF42;\nextern void *D_80052778;\nextern u8 D_80059640;\nextern s32 D_80059644;\nextern Root8A *D_80059648;\nextern void *D_80059668;\nextern u8 D_800755D9;\nextern DB68 D_8007DB68;\nextern u8 gMenuState[];\n\n/* Starts a level load: snapshots the previous frame into the new frame buffer, loads the level blob, and sets the flag-based entity state. */ void beginLevelLoad(void) {\n    Blk5 blobArgs;\n    u16 *dstPixel;\n    u16 *srcPixel;\n    s32 pixelIndex;\n\n    blobArgs = D_201424;\n    flushCacheEntries(0);\n    D_8007DB68.w &= ~0x7F00;\n    func_80266BA4(gPointListD, 0x10, D_109620);\n    waitPiDmaDone();\n    D_8004DF42 = 0;\n    func_8022B588(gMenuState);\n    func_8022B090();\n    dstPixel = D_8002C11C;\n    srcPixel = frameBuffers[(frameBufferIndex + 1) % 2];\n    for (pixelIndex = 0; pixelIndex < gfxClipWidth * gfxClipHeight; pixelIndex++) {\n        *dstPixel++ = *srcPixel++ | 1;\n    }\n    D_8002C1BC = 1;\n    D_80052778 = D_228904;\n    flushFrameBufferCache();\n    D_80059648 = loadRelocatedBlob(D_8004ADF8, 1, &blobArgs);\n    if (D_80059648 == NULL) {\n        D_8002C1BC = 1;\n        D_80052778 = D_80059668;\n    }\n    initTextWindow(D_80059648->mid);\n    D_80059640 = D_800755D9;\n    D_80059644 = allocCacheBlock(func_80104BC0(D_8004AE08, 4));\n    relocateBlob(D_8004AE08, 4, D_80059644);\n    if (gameFlagIsSet(0xA3) != 0) {\n        D_80059648->mid->ent->flags |= 0x80;\n    }\n}\n",
   "f5b20b0f5dca43e143f4e059d55fc1acb06fdaeece20456237057fd3241d0713": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu8 *func_80228CA0(u8 *arg0, u8 *arg1) {\n    u8 temp_v1;\n    u8 *var_a0;\n    u8 *var_v0;\n    u8 var_a2;\n\n    var_a0 = arg0;\n    var_v0 = arg1;\n    do { var_a2 = *var_v0; } while (0);\n    if (var_a2 != 0) {\n        for (;;) {\n            do { temp_v1 = var_a2 & 0xFF; } while (0);\n            var_v0 += 1;\n            if ((temp_v1 != 0xA)) {\n                if ((temp_v1 != 0xD)) {\n                    *var_a0 = var_a2;\n                    do { do { do { var_a2 = *var_v0; } while (0); } while (0); } while (0);\n                    var_a0 += 1;\n                    if (var_a2 != 0) {\n                        continue;\n                    }\n                }\n            }\n            break;\n        }\n    }\n    *var_a0 = 0;\n    return var_v0;\n}\n\n",
-  "d3d831bf0db0dbcc926893746deeb3dd8386e8667322dd98f383f53122655c41": "typedef struct {\n    s32 f0;\n    u8 *f4;\n    f32 f8;\n    f32 fC;\n    u8 f10;\n} Rec670;\ntypedef struct { u8 h; } Font;\n\nvoid func_802214F8(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);\nu8 *func_80228CA0(u8 *arg0, u8 *arg1);\nvoid func_8022DDD0(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4);\ns32 func_8022DEA0(void);\nvoid func_8022F360(void);\nvoid func_8022FE7C(s32);\nextern s32 D_2286E8;\nextern u16 D_8002C112;\nextern s8 D_8002C1BC;\nextern Font *D_8002D180[];\nextern s32 *D_80052778;\nextern Rec670 D_80059670;\nextern f32 D_80074BC0;\nextern s32 D_8007BF58;\n\nvoid func_80228CE0(void)\n{\n    u8 buf[0x100];\n    u8 *str;\n    f32 y;\n    s32 font;\n\n    str = D_80059670.f4;\n    D_80059670.f8 -= D_80074BC0 * 0.25f;\n    y = D_80059670.f8 + D_80059670.fC;\n    if (*str == 0) {\n        if (D_80059670.f10 != 0) {\n            if (!(func_8022DEA0() & 0xFF)) {\n                func_8022F360();\n                if (D_8007BF58 != 0) {\n                    func_8022FE7C(D_8007BF58);\n                    D_8007BF58 = 0;\n                }\n                D_8002C1BC = 1;\n                D_80052778 = &D_2286E8;\n            }\n        } else {\n            func_8022DDD0(0, 0xF0, 0, 0, 0);\n            D_80059670.f10 = 1;\n        }\n    }\n    do {\n        if (str[0] == '/' && str[1] == 'f') {\n            font = 3;\n            str += 2;\n        } else {\n            font = 0;\n        }\n        str = func_80228CA0(buf, str);\n        func_802214F8((s32)D_8002D180[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);\n        y += (f32)(D_8002D180[font]->h & 0x7F);\n        if (y <= 0.0f) {\n            do { D_80059670.f4 = str; } while (0);\n            D_80059670.fC += (f32)(D_8002D180[font]->h & 0x7F);\n        }\n    } while (y < (f32)D_8002C112);\n}\n",
+  "1857c8026b5f8e8abd4f8065892f83bc7d5e004318e3a7dcf1a28f42dac58d01": "typedef struct {\n    s32 f0;\n    u8 *f4;\n    f32 f8;\n    f32 fC;\n    u8 f10;\n} Rec670;\ntypedef struct { u8 h; } Font;\n\nvoid drawCenteredText(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);\nu8 *func_80228CA0(u8 *arg0, u8 *arg1);\nvoid setEffectMode(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4);\ns32 func_8022DEA0(void);\nvoid func_8022F360(void);\nvoid func_8022FE7C(s32);\nextern s32 D_2286E8;\nextern u16 gfxClipHeight;\nextern s8 D_8002C1BC;\nextern Font *D_8002D180[];\nextern s32 *D_80052778;\nextern Rec670 gTextScroll;\nextern f32 gFragVelocityScale;\nextern s32 cameraState;\n\n/* Scrolls the credits text up one step, draws each visible line, and runs the end-of-text sequence when the text has finished. */ void updateTextScroll(void)\n{\n    u8 lineBuf[0x100];\n    u8 *text;\n    f32 lineY;\n    s32 fontIndex;\n\n    text = gTextScroll.f4;\n    gTextScroll.f8 -= gFragVelocityScale * 0.25f;\n    lineY = gTextScroll.f8 + gTextScroll.fC;\n    if (*text == 0) {\n        if (gTextScroll.f10 != 0) {\n            if (!(func_8022DEA0() & 0xFF)) {\n                func_8022F360();\n                if (cameraState != 0) {\n                    func_8022FE7C(cameraState);\n                    cameraState = 0;\n                }\n                D_8002C1BC = 1;\n                D_80052778 = &D_2286E8;\n            }\n        } else {\n            setEffectMode(0, 0xF0, 0, 0, 0);\n            gTextScroll.f10 = 1;\n        }\n    }\n    do {\n        if (text[0] == '/' && text[1] == 'f') {\n            fontIndex = 3;\n            text += 2;\n        } else {\n            fontIndex = 0;\n        }\n        text = func_80228CA0(lineBuf, text);\n        drawCenteredText((s32)D_8002D180[fontIndex], lineBuf, (s16)(s32)lineY, 0xFF, 0xFF, 0xFF, 0xFF);\n        lineY += (f32)(D_8002D180[fontIndex]->h & 0x7F);\n        if (lineY <= 0.0f) {\n            do { gTextScroll.f4 = text; } while (0);\n            gTextScroll.fC += (f32)(D_8002D180[fontIndex]->h & 0x7F);\n        }\n    } while (lineY < (f32)gfxClipHeight);\n}\n",
   "59a28de7014a009f334652ca23cb71064e519f7b4d5b3cf440d2329a31757c8f": "typedef struct {\n    s32 f0;\n    s32 f4;\n    f32 f8;\n    s32 fC;\n    s8 f10;\n} Rec670;\n\nextern s32 D_80059670;\nextern u16 D_8002C112;\nextern s32 D_8002D18C;\nextern s32 D_8004AE18;\nextern s8 D_8007DB7E;\n\ns32 func_80103878(s32, s32, s32);\ns32 func_80104980(s16, s32, s32, s32 *);\ns32 func_80104BC0(s32, s16);\ns32 func_80221E98(s32, u16);\nvoid func_802D5B40(void);\n\nvoid func_80228ED0(s32 arg0, s16 arg1)\n{\n    s32 temp_v0;\n    Rec670 *base;\n    s32 val;\n\n    func_802D5B40();\n    temp_v0 = func_80103878(func_80104BC0(arg0, arg1) + 1, 2, 0);\n    base = (Rec670 *)&D_80059670;\n    base->f4 = temp_v0;\n    func_80104980(arg1, temp_v0, arg0, &D_8004AE18);\n    base->f0 = temp_v0;\n    base->f10 = 0;\n    base->f4 = temp_v0;\n    base->fC = 0;\n    val = D_8002C112;\n    D_8007DB7E = 1;\n    base->f8 = (f32)val;\n    D_8002D18C = func_80221E98(0x35, val);\n}\n",
   "74b1d4a923d98cb23205fb329b7153be97391200b880bc9adf12bcabdf3f41e9": "typedef struct { s16 a; s16 b; } E;\nextern E D_201B98[];\ns16 func_80228FA0(s16 arg0) {\n    u32 i;\n    E *p = D_201B98;\n    for (i = 0; i < 0x76; i++) {\n        if (p[i].a == arg0) return p[i].b;\n    }\n    return -1;\n}",
   "10f9dcfd7b0ea22dc2a4d559a51cf6455b31959fc3c6754df38626f8f22ee310": "struct Entry { s32 key; s16 value; s16 pad; };\nextern s32 func_8026D7D0(void *);\nextern void func_8011BFE0(void);\n\ns16 func_80228FE0(char *name, struct Entry *table)\n{\n    s32 key;\n    u16 i = 0;\n\n    func_8011BFE0();\n    if (name[0] == 'd') {\n        char ch = name[1];\n        if (ch == 'a' && name[2] == 't' && name[3] == ch && name[4] == '\\\\') {\n            name += 5;\n        }\n    }\n    key = func_8026D7D0(name);\n    while (table[i].value != -1) {\n        if (key == table[i].key) {\n            return table[i].value;\n        }\n        i++;\n    }\n    return -1;\n}\n",
@@ -242094,7 +241875,7 @@
   "93fcba5a9e712edd2db1848c54abe74eed07f8719d175a42bf9dc44c12d5e332": "typedef struct { f32 x, y, z; } Vec53F08;\ntypedef struct { u8 p0[0xC]; s16 x, y, z; u16 h; } Info53F08;\ntypedef struct { u8 p0[8]; s32 count; } Anim53F08;\ntypedef struct { s32 frame; u8 p4[8]; s32 mode; Anim53F08 *anim; } Child53F08;\ntypedef struct { s32 state; Vec53F08 pos; Vec53F08 a; Vec53F08 b; s32 down; s32 up; } State53F08;\ntypedef struct { u8 p0[0x24]; Vec53F08 home; u8 p30[4]; u8 unk34[0x24]; Vec53F08 vel; Info53F08 *info; Child53F08 *child; State53F08 *state; u8 p70[0xA]; s16 unk7A; } Obj53F08;\ntypedef struct { u8 p0[8]; Obj53F08 *obj; } Arg53F08;\nvoid pushNearbyObjects(Obj53F08 *, f32);\nvoid mtxMulPoint(f32, f32, f32, Vec53F08 *, void *);\nf32 vecDistance(void *, Vec53F08 *);\nextern char stepperSoundPos[];\n\n/* Runs a piston-style platform: waits for its trigger, lowers while the player stands near, then rises again once the player moves away. */ void updatePistonState(Arg53F08 *arg) {\n    Obj53F08 *obj = arg->obj;\n    State53F08 *piston = obj->state;\n    Child53F08 *childRec;\n\n    if (piston->state >= 4 && piston->state <= 6) {\n        pushNearbyObjects(obj, 40000.0f);\n    }\n    switch ((u32)piston->state) {\n    case 0:\n        mtxMulPoint(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &piston->pos, obj->unk34);\n        piston->pos.x += obj->vel.x;\n        piston->pos.y += obj->vel.y;\n        piston->pos.z += obj->vel.z;\n        piston->a = obj->home;\n        piston->b = obj->home;\n        piston->a.y -= obj->info->h << 1;\n        piston->down = (piston->b.y - piston->a.y) * *(f32 *)0x2033F4;\n        piston->up = (piston->b.y - piston->a.y) * *(f32 *)0x2033F4;\n        piston->state = 1;\n        break;\n    case 1:\n        if (obj->unk7A == 1) {\n            piston->state = 2;\n        }\n        break;\n    case 2:\n        childRec = obj->child;\n        if (childRec != 0) {\n            if (childRec->frame == 0) {\n                childRec->mode = 2;\n            } else if (childRec->frame >= childRec->anim->count - 1) {\n                piston->state = 3;\n            }\n        } else {\n            piston->state = 3;\n        }\n        break;\n    case 3:\n        if (vecDistance(stepperSoundPos, &piston->pos) < *(f32 *)0x2033F8) {\n            piston->state = 4;\n        }\n        break;\n    case 4:\n        obj->home.y -= piston->down * gFragVelocityScale;\n        if (obj->home.y <= piston->a.y) {\n            obj->home.y = piston->a.y;\n            piston->state = 5;\n        }\n        break;\n    case 5:\n        if (vecDistance(stepperSoundPos, &piston->pos) > *(f32 *)0x2033FC) {\n            piston->state = 6;\n        }\n        break;\n    case 6:\n        if (vecDistance(stepperSoundPos, &piston->pos) > *(f32 *)0x203400) {\n            obj->home.y += piston->up * gFragVelocityScale;\n            if (piston->b.y <= obj->home.y) {\n                obj->home.y = piston->b.y;\n                piston->state = 3;\n            }\n        } else {\n            piston->state = 4;\n        }\n        break;\n    }\n}",
   "555b403a55bf80ae94965a479d2f5871b0b130ab83887b77cbd418beb6a04b6c": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80109318(M2C_UNK, void *, M2C_UNK);        /* extern */\nM2C_UNK func_80109A78(s32);                         /* extern */\nextern f32 D_80074BC0;\n\ntypedef struct { int field_0; float field_4; int field_8; int field_C; float field_10; int field_14; int field_18; } __repair_record_temp_s0;\ntypedef struct { s32 w[3]; } __repair_words3;\nvoid func_802541E4(void *arg0) {\n    f32 temp_fv0;\n    f32 temp_fv0_2;\n    f32 temp_fv0f;\n    f32 temp_fv0f_2;\n    f32 temp_fv0f_3;\n    f32 temp_fv0f_4;\n    s16 temp_v1;\n    s32 temp_a0;\n    s32 temp_a0_2;\n    void *temp_s0;\n    void *temp_s1;\n\n    temp_s1 = M2C_FIELD(arg0, void **, 8);\n    temp_v1 = M2C_FIELD(temp_s1, s16 *, 0x7A);\n    temp_s0 = M2C_FIELD(temp_s1, void **, 0x6C);\n    switch (temp_v1) {                              /* irregular */\n    case 0:\n        M2C_FIELD(temp_s0, __repair_words3 *, 0x0) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x24);\n        M2C_FIELD(temp_s0, __repair_words3 *, 0xC) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x24);\n        ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;\n        ((__repair_record_temp_s0*)temp_s0)->field_10 = (f32) (((__repair_record_temp_s0*)temp_s0)->field_10 - *(f32 *)0x203404);\n        M2C_FIELD(temp_s1, s16 *, 0x7A) = 1;\n        return;\n    case 1:\n        temp_fv0f = M2C_FIELD(temp_s1, f32 *, 0x28);\n        if (temp_fv0f < ((__repair_record_temp_s0*)temp_s0)->field_4) {\n            temp_fv0 = temp_fv0f + D_80074BC0;\n            M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0;\n            temp_fv0f_2 = ((__repair_record_temp_s0*)temp_s0)->field_4;\n            if (temp_fv0f_2 < temp_fv0) {\n                M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0f_2;\n                temp_a0 = ((__repair_record_temp_s0*)temp_s0)->field_18;\n                if (temp_a0 != -1) {\n                    func_80109A78(temp_a0);\n                    ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;\n                    return;\n                }\n            } else if (((__repair_record_temp_s0*)temp_s0)->field_18 == -1) {\n                ((__repair_record_temp_s0*)temp_s0)->field_18 = func_80109318(0x1C9, temp_s1 + 0x24, 1);\n                return;\n            }\n        } else {\n            return;\n        }\n        break;\n    case 2:\n        temp_fv0f_3 = M2C_FIELD(temp_s1, f32 *, 0x28);\n        if (((__repair_record_temp_s0*)temp_s0)->field_10 < temp_fv0f_3) {\n            temp_fv0_2 = temp_fv0f_3 - D_80074BC0;\n            M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0_2;\n            temp_fv0f_4 = ((__repair_record_temp_s0*)temp_s0)->field_10;\n            if (temp_fv0_2 < temp_fv0f_4) {\n                M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0f_4;\n                temp_a0_2 = ((__repair_record_temp_s0*)temp_s0)->field_18;\n                if (temp_a0_2 != -1) {\n                    func_80109A78(temp_a0_2);\n                    ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;\n                }\n            } else if (((__repair_record_temp_s0*)temp_s0)->field_18 == -1) {\n                ((__repair_record_temp_s0*)temp_s0)->field_18 = func_80109318(0x1C9, temp_s1 + 0x24, 1);\n            }\n        }\n        M2C_FIELD(temp_s1, s16 *, 0x7A) = 1;\n        break;\n    }\n}\n",
   "d552370bfbcedf6d1bcee594f3a262bfc2a17cfd0702b929a2a7ff1c96493211": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u16 D_80075534;\n\nvoid func_802543A0(void *arg0) {\n    if (D_80075534 & 0x400) {\n        M2C_FIELD(M2C_FIELD(arg0, void **, 8), s16 *, 0x7A) = 2;\n    }\n}\n",
-  "4ded53304647c159c98370c405341880546dbcdb11da96eecf3f8e09f71b22b8": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\ns32 func_80109318(M2C_UNK, void *, s32);\nM2C_UNK func_80109A78(s32);\nextern s32 D_8002D4B4;\nextern s32 D_8002DDA8;\nextern f32 D_80074BC0;\ntypedef struct { unsigned char pad_0[40]; float field_28; unsigned char pad_2C[64]; void * field_6C; unsigned char pad_70[10]; short field_7A; } __repair_record_temp_s0;\ntypedef struct { int field_0; float field_4; float field_8; } __repair_record_temp_s1;\nvoid func_802543C4(void *arg0) {\n f32 temp_fv0,temp_fv0_2,temp_fv0f,temp_fv0f_2,temp_fv0f_3,temp_fv1;\n s32 temp_v1; void *temp_s0,*temp_s1;\n temp_s0=M2C_FIELD(arg0,void **,8); temp_s1=((__repair_record_temp_s0*)temp_s0)->field_6C; temp_v1=((__repair_record_temp_s1*)temp_s1)->field_0;\n switch((u32)temp_v1) {\n case 0: {\n   f32 c = *(f32*)0x203408;\n   s32 *p = &D_8002DDA8;\n   ((__repair_record_temp_s1*)temp_s1)->field_4=(f32)((__repair_record_temp_s0*)temp_s0)->field_28;\n   *p = -1;\n   ((__repair_record_temp_s1*)temp_s1)->field_8=(f32)(((__repair_record_temp_s0*)temp_s0)->field_28+c);\n   ((__repair_record_temp_s1*)temp_s1)->field_0=1;\n   return;\n }\n case 1: { s32 var_v0; temp_fv1=((__repair_record_temp_s0*)temp_s0)->field_28;\n if (((__repair_record_temp_s1*)temp_s1)->field_4<temp_fv1) { temp_fv0=temp_fv1-(D_80074BC0**(f32*)0x20340C); ((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0; temp_fv0f=((__repair_record_temp_s1*)temp_s1)->field_4; if(temp_fv0<temp_fv0f)((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0f;\n } else if(D_8002DDA8!=-1){func_80109A78(D_8002DDA8);D_8002DDA8=-1;func_80109318(0x1BB,temp_s0+0x24,0);}\n if (((__repair_record_temp_s0*)temp_s0)->field_7A==3){((__repair_record_temp_s0*)temp_s0)->field_7A=0; var_v0=2; if(D_8002D4B4==1){((__repair_record_temp_s1*)temp_s1)->field_0=var_v0;D_8002DDA8=func_80109318(0x1BA,temp_s0+0x24,1);}} return; }\n case 2: { s32 var_v0; temp_fv0f_2=((__repair_record_temp_s0*)temp_s0)->field_28;\n if(temp_fv0f_2<((__repair_record_temp_s1*)temp_s1)->field_8){temp_fv0_2=temp_fv0f_2+D_80074BC0;((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0_2;temp_fv0f_3=((__repair_record_temp_s1*)temp_s1)->field_8;if(temp_fv0f_3<temp_fv0_2)((__repair_record_temp_s0*)temp_s0)->field_28=temp_fv0f_3;\n } else if(D_8002DDA8!=-1){func_80109A78(D_8002DDA8);D_8002DDA8=-1;func_80109318(0x1BB,temp_s0+0x24,0);}\n if (((__repair_record_temp_s0*)temp_s0)->field_7A==3){((__repair_record_temp_s0*)temp_s0)->field_7A=0;if(D_8002D4B4==0){var_v0=1;((__repair_record_temp_s1*)temp_s1)->field_0=var_v0;D_8002DDA8=func_80109318(0x1BA,temp_s0+0x24,1);}} break; }\n }\n}\n",
+  "074e76195f1f0df9c03c48078e6bddbc503fe17f109823520c48b9eff888111f": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\ns32 playPositionalSound(M2C_UNK, void *, s32);\nM2C_UNK stopSoundHandle(s32);\nextern s32 stepperMode;\nextern s32 D_8002DDA8;\nextern f32 gFragVelocityScale;\ntypedef struct { unsigned char pad_0[40]; float field_28; unsigned char pad_2C[64]; void * field_6C; unsigned char pad_70[10]; short field_7A; } __repair_record_temp_s0;\ntypedef struct { int field_0; float field_4; float field_8; } __repair_record_temp_s1;\n\n/* Runs the stepper's move state each frame: state 0 sets the travel range, states 1 and 2 move the stepper down or up to its limit and start the matching stepper sound when a trigger fires. */\nvoid runStepperState(void *arg0) {\n f32 pos,newPos,minPos,newPos2,pos2,maxPos;\n s32 state; void *stepper,*stepState;\n stepper=M2C_FIELD(arg0,void **,8); stepState=((__repair_record_temp_s0*)stepper)->field_6C; state=((__repair_record_temp_s1*)stepState)->field_0;\n switch((u32)state) {\n case 0: {\n   f32 range = *(f32*)0x203408;\n   s32 *handle = &D_8002DDA8;\n   ((__repair_record_temp_s1*)stepState)->field_4=(f32)((__repair_record_temp_s0*)stepper)->field_28;\n   *handle = -1;\n   ((__repair_record_temp_s1*)stepState)->field_8=(f32)(((__repair_record_temp_s0*)stepper)->field_28+range);\n   ((__repair_record_temp_s1*)stepState)->field_0=1;\n   return;\n }\n case 1: { s32 nextState; pos=((__repair_record_temp_s0*)stepper)->field_28;\n if (((__repair_record_temp_s1*)stepState)->field_4<pos) { newPos=pos-(gFragVelocityScale**(f32*)0x20340C); ((__repair_record_temp_s0*)stepper)->field_28=newPos; minPos=((__repair_record_temp_s1*)stepState)->field_4; if(newPos<minPos)((__repair_record_temp_s0*)stepper)->field_28=minPos;\n } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,stepper+0x24,0);}\n if (((__repair_record_temp_s0*)stepper)->field_7A==3){((__repair_record_temp_s0*)stepper)->field_7A=0; nextState=2; if(stepperMode==1){((__repair_record_temp_s1*)stepState)->field_0=nextState;D_8002DDA8=playPositionalSound(0x1BA,stepper+0x24,1);}} return; }\n case 2: { s32 nextState; pos2=((__repair_record_temp_s0*)stepper)->field_28;\n if(pos2<((__repair_record_temp_s1*)stepState)->field_8){newPos2=pos2+gFragVelocityScale;((__repair_record_temp_s0*)stepper)->field_28=newPos2;maxPos=((__repair_record_temp_s1*)stepState)->field_8;if(maxPos<newPos2)((__repair_record_temp_s0*)stepper)->field_28=maxPos;\n } else if(D_8002DDA8!=-1){stopSoundHandle(D_8002DDA8);D_8002DDA8=-1;playPositionalSound(0x1BB,stepper+0x24,0);}\n if (((__repair_record_temp_s0*)stepper)->field_7A==3){((__repair_record_temp_s0*)stepper)->field_7A=0;if(stepperMode==0){nextState=1;((__repair_record_temp_s1*)stepState)->field_0=nextState;D_8002DDA8=playPositionalSound(0x1BA,stepper+0x24,1);}} break; }\n }\n}",
   "1e4eeb21c02620e742903c38a92580cbdd77738773f6101c51a8e3f72a4df06e": "s32 func_80109318(s32, void *, s32);\ns32 func_80109A78(s32);\ns32 func_8026E26C(s32);\ns32 func_8026E2F4(s32);\nextern f32 D_80074BC0;\nvoid func_802545B4(void *arg0)\n{\n  f32 temp_fv0;\n  f32 temp_fv0f;\n  f32 temp_fv0f_2;\n  s32 temp_v1;\n  void *temp_s0;\n  void *temp_s1;\n  temp_s0 = *((void **) (((char *) arg0) + 8));\n  temp_s1 = *((void **) (((char *) temp_s0) + 0x6C));\n  temp_v1 = *((s32 *) (((char *) temp_s1) + 0));\n do { switch ((u32) temp_v1) { case 0: *((f32 *) (((char *) temp_s1) + 4)) = (f32) (*((f32 *) (((char *) temp_s0) + 0x28))); *((f32 *) (((char *) temp_s1) + 8)) = (f32) ((*((f32 *) (((char *) temp_s0) + 0x28))) - (*((f32 *) 0x203410))); *((s32 *) (((char *) temp_s1) + 0)) = 1; if (func_8026E2F4(0x9F) != 0) {\n                                                                                                                                                                                                                                                                                                                      s32 var_v0_a1; var_v0_a1 = 3; *((f32 *) (((char *) temp_s0) + 0x28)) = (f32) (*((f32 *) (((char *) temp_s1) + 8))); *((s32 *) (((char *) temp_s1) + 0)) = var_v0_a1;\nblock_13: ; } return; case 1: if ((*((s16 *) (((char *) temp_s0) + 0x7A))) == temp_v1) {\n                                                                                         s32 var_v0_a2; *((s32 *) (((char *) temp_s1) + 0xC)) = func_80109318(-1, temp_s0 + 0x24, 1); func_8026E26C(0x9F); var_v0_a2 = 2; *((s32 *) (((char *) temp_s1) + 0)) = var_v0_a2; goto block_13; } break; case 2: temp_fv0f = *((f32 *) (((char *) temp_s0) + 0x28)); if ((*((f32 *) (((char *) temp_s1) + 8))) < temp_fv0f) { temp_fv0 = temp_fv0f - D_80074BC0; *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0; temp_fv0f_2 = *((f32 *) (((char *) temp_s1) + 8)); if (temp_fv0 < temp_fv0f_2) {\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          s32 var_v0_a3; *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0f_2; func_80109A78(*((s32 *) (((char *) temp_s1) + 0xC))); func_80109318(0x1B4, temp_s0 + 0x24, 0); var_v0_a3 = 3; *((s32 *) (((char *) temp_s1) + 0)) = var_v0_a3; goto block_13; } } break; } } while (0);\n}\n",
   "ef073e804a2f4388dc50a0018e7000acc27bd037b6f6ea8d91209b457d47bef9": "extern f32 func_8023B800();\nextern s32 ***D_80030C5C;\n\ntypedef struct N { struct N *next; s32 pad; struct { u8 p[0x6C]; struct { u8 q[0x48]; u32 flags; } *info; } *obj; } N;\n\ns32 func_802546D0(u8 *arg0, f32 arg1) {\n    N *n = (N *)**(s32 **)((s32)D_80030C5C + (s32)(((s8 *)arg0)[0x71]) * 4);\n    while (n != 0) {\n        if (n->next == 0) return 0;\n        if (n->obj->info->flags & 0x40) {\n            if (func_8023B800((u8 *)n->obj + 0x24, arg0 + 0x24) < arg1) return 1;\n        }\n        n = n->next;\n    }\n    return 0;\n}\n",
   "1d1f7b59bc5269e8fc4046c907262ac867b791218c5b45d0d92fe81aa4014d3d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\nf32 func_8023B800();\ns32 func_802759FC();\nextern s32 D_80030C5C;\n\ns32 func_80254770(void *arg0, f32 arg1) {\n    s32 var_s3;\n    void *temp_s2;\n    void *temp_s0;\n    s32 var_v0;\n    void *var_s1;\n\n    var_s1 = *(s32 *)*(s32 *)(((*(s8 *)((char *)(arg0) + 0x71)) * 4) + D_80030C5C);\n    var_s3 = 0;\n    if (var_s1 != NULL) {\n        temp_s2 = (void *)(arg0); temp_s2 = (void *)((char *)temp_s2 + (s32)(0x24));\nloop_2:\n        var_v0 = var_s3;\n        if ((*(void **)((char *)(var_s1) + 0)) != NULL) {\n            temp_s0 = (*(void **)((char *)(var_s1) + 8));\n            if (((*(s32 *)((char *)((*(void **)((char *)(temp_s0) + 0x6C))) + 0x48)) & 0x40) && (func_8023B800(temp_s0 + 0x24, temp_s2) < arg1)) {\n                func_802759FC(temp_s0, temp_s2, (*(s16 *)((char *)(arg0) + 0x7C)));\n                var_s3 = 1;\n            }\n            var_s1 = (*(void **)((char *)(var_s1) + 0));\n            if (var_s1 == NULL) {\n                goto block_7;\n            }\n            goto loop_2;\n        }\n    } else {\nblock_7:\n        var_v0 = var_s3;\n    }\n    return var_s3;\n}\n",
@@ -242220,7 +242001,7 @@
   "65c83224492e423e78e9e51bbf19adaadfbbe0ab94a92043ad8d68aae1abaa43": "s32 *func_801043F8();\ns32 func_8011BA20();\nvoid *func_80233CD8();\nextern s32 *D_80030C54;\nextern s32 D_8005E9D4;\nextern s32 D_8005EA14;\n\ns32 *func_80260B50(void) {\nchar *out;\n\n    char *base;\n    int __repair_literal;\n    s32 n;\n    s32 j;\n    s32 k;\n    s32 cnt;\n    s32 found;\n    void *rec;\n    void *tbl;\n    s32 off;\n\n    if (D_80030C54 == NULL) {\n        n = D_8005E9D4 + 1;\n        {\n            s32 zero = 0;\n            base = (char *)func_801043F8(n << 5, 2, zero);\n            k = zero;\n        }\n        D_80030C54 = (s32 *)base;\n        if (n > 0) {\n            do {\n                rec = func_80233CD8(D_8005EA14, k);\n                if (rec == NULL) goto next_record;\n                {\n                    tbl = *(void **)((char *)rec + 0x6C);\n                    func_8011BA20(base, -1, 0x20);\n                    if (tbl != NULL) {\n                        cnt = 0;\n                        j = 0;\n__repair_literal = 0;\n\n                        if (*(s16 *)((char *)tbl + 0x22) > __repair_literal) {\n                            off = 0;\n                            out = base;\n                            do {\n                                s16 *e = (s16 *)(off + *(s32 *)((char *)tbl + 0xC));\n                                if (e[0] == 0) {\n                                    s32 f;\n                                    s32 q;\n                                    f = q = 0;\n                                    if (cnt > 0) {\n                                        s32 value = e[1];\n                                        char *p = base;\n                                        do {\n                                            if (*(s32 *)p == value) {\n                                                f = 1;\n                                            }\n                                            q += 1;\n                                            p += 4;\n                                        } while (q < cnt);\n                                    }\n                                    if (f == 0) {\n                                        s16 v = *(s16 *)(off + *(s32 *)((char *)tbl + 0xC) + 2);\n                                        if (v < n) {\n                                            *(s32 *)out = v;\n                                            out += 4;\n                                            cnt += 1;\n                                        }\n                                    }\n                                }\n                                off += 0x1C;\n                                j += 1;\n                            } while (j < *(s16 *)((char *)tbl + 0x22));\n                        }\n                    }\n                }\nnext_record:\n                k += 1;\n                base += 0x20;\n            } while (k < n);\n        }\n    }\n    return D_80030C54;\n}\n\n",
   "705e411d925f8908999d5280bf67f3fc9aad31db8573595728e86fc9de1c38c8": "s16 *func_801043F8(s32, s32, s32);\ns32 func_80104980(s32, void *, s32, s32 *);\ns32 func_80104BC0(s32, s32);\ns32 func_8022FE7C(void *);\ns32 func_8023033C(void);\ns32 func_8023040C(s32);\nvoid *func_802304E0(s32);\ns32 func_80261428(s32, void *);\ns32 func_802615E4(s32, s32, s32);\nvoid func_802D0850(s32 *, s32, s32);\nextern s32 D_20DC40;\nextern s32 D_8004AE18;\ns32 func_80260CA0(s32 arg0, s32 arg1)\n{\n  int count;\n  s32 i;\n  s32 j;\n  u16 *src;\n  s16 *dst;\n  u8 *record;\n  void *base;\n  if (arg1 == (-1)) goto fail;\n  if (arg0 == 0) return 0;\n  func_8023033C();\n  func_8023040C(0);\n  src = func_802304E0(func_80104BC0(arg0, arg1));\n  func_80104980(arg1, src, arg0, &D_8004AE18);\n  base = src;\n  if ((s16)src[0] != 0x4572) goto fail;\n  if ((s16)src[1] != 0x7363) return 0;\n  {\n    s32 magic = ((s16 *)src)[2];\n    src += 3;\n    if (magic == 0x3031) goto valid;\n  }\nfail:\n  return 0;\nvalid:\n  count = (s16)*src++;\n  for (i = 0; i < count; i++)\n  {\n    if ((i & 4) != 0)\n      func_802D0850(&D_20DC40, i, count);\n    record = (u8 *)src - 4;\n    src = (u16 *)((u8 *)src + 0x24);\n    if (*(s16 *)(record + 0x26) != 0)\n    {\n      dst = func_801043F8((*(s16 *)(record + 0x26) + 1) * 2, 2, 0);\n      *(s16 **)record = dst;\n      for (j = 0; j < *(s16 *)(record + 0x26); j++)\n        *dst++ = *src++;\n      *dst = -1;\n      if ((*(u16 *)(record + 0x26) & 1) != 0)\n        src++;\n    }\n    else\n    {\n      *(u16 **)record = 0;\n    }\n    func_80261428(1, record);\n  }\n  func_8022FE7C(base);\n  func_802615E4(arg0, arg1, (u8 *)src - (u8 *)base);\n  func_8023040C(1);\n  return 1;\n}\n\n",
   "5b1db9e97745333df762e29643dfe8a0e54b8f2a047e9f4d917222e23a9bf7f9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n\ns32 func_80260B50();                                /* extern */\ns32 func_802612A8();                            /* extern */\ns32 func_80261408();                                /* extern */\nextern s32 D_8002D490;\nextern s32 D_8002D494;\nextern s32 D_8002D498;\nextern s32 D_8002E0A0;\nextern s32 D_8002E0A4;\nextern s32 D_80030C50;\nextern s32 D_80030C54;\nextern s32 D_80030C58;\nextern s32 D_80030C5C;\n\ns32 func_80260E74(void) {\n    s32 var_v0;\n\n    D_80030C50 = 0;\n    D_80030C54 = 0;\n    D_80030C58 = 0;\n    D_80030C5C = 0;\n    D_8002D490 = 0;\n    D_8002D494 = 0;\n    D_8002D498 = 0;\n    D_8002E0A0 = 0;\n    D_8002E0A4 = 0;\n    var_v0 = 0;\n    func_802612A8();\n    if (func_80260B50() != 0) {\n        var_v0 = func_80261408() != 0;\n    }\n    return var_v0;\n}\n",
-  "dc8532daa7c6fa6669bf75403bfe03910c29161af715b8cb4709bcb4f997de93": "typedef struct { s16 type; s16 id; f32 box[6]; } E80260F00;\ntypedef struct { u8 pad0[0xC]; E80260F00 *entries; u8 pad10[0x12]; s16 count; } H80260F00;\nvoid func_802D0B28(s32, s32, s32);\ns32 func_80231D44(f32, f32, f32, f32 *);\ns32 func_80231C20(f32 *, s32);\nextern H80260F00 *D_8005E9F0;\nextern s32 D_8005EA14;\nextern s32 D_8002D2B4;\nextern f32 *D_8005EA2C;\nextern f32 D_8005EA30[3];\nextern s32 D_80074CF8[];\n\nvoid func_80260F00(void) {\n    s32 n;\n    s32 i = n = 0, j, found;\n    E80260F00 *e;\n    f32 box[6];\n\n    func_802D0B28(D_8005EA14, D_8002D2B4, n);\n    i = n;\n    e = D_8005E9F0->entries;\n    while (i < D_8005E9F0->count) {\n        if (e->type == 5) {\n            if (func_80231D44(D_8005EA2C[0], D_8005EA2C[1], D_8005EA2C[2], e->box) != 0) {\n                found = 0;\n                for (j = 0; j < n; j++) {\n                    if (D_80074CF8[j] == e->id) {\n                        found = 1;\n                    }\n                }\n                if (!found) {\n                    D_80074CF8[n++] = e->id;\n                }\n            } else {\n                box[0] = e->box[0] - D_8005EA30[0];\n                box[1] = e->box[1] - D_8005EA30[0];\n                box[2] = e->box[2] - D_8005EA30[1];\n                box[3] = e->box[3] - D_8005EA30[1];\n                box[4] = e->box[4] - D_8005EA30[2];\n                box[5] = e->box[5] - D_8005EA30[2];\n                if (func_80231C20(box, 0xF) != -1) {\n                    found = 0;\n                    for (j = 0; j < n; j++) {\n                        if (D_80074CF8[j] == e->id) {\n                            found = 1;\n                        }\n                    }\n                    if (!found) {\n                        D_80074CF8[n++] = e->id;\n                    }\n                }\n            }\n        }\n        e++;\n        i++;\n    }\n    D_80074CF8[n] = -1;\n}\n\n",
+  "5652e9f428383b6063f9d637e582764b2bd3c7968e5a547ff7ad8471f049afa5": "typedef struct { s16 type; s16 id; f32 box[6]; } SkinEntry;\ntypedef struct { u8 pad0[0xC]; SkinEntry *entries; u8 pad10[0x12]; s16 count; } SkinData;\nvoid modelSlotRequest(s32, s32, s32);\ns32 pointInZoneBox(f32, f32, f32, f32 *);\ns32 clipBoxToStepPlanes(f32 *, s32);\nextern SkinData *activeSkin;\nextern s32 activeModelBank;\nextern s32 activeTeam;\nextern f32 *stepHeightState;\nextern f32 D_8005EA30[3];\nextern s32 activeZoneIds[];\n\n/* Rebuilds activeZoneIds from the type 5 skin entries that overlap the step: either the step point lies in the entry's box, or the box clips against the step planes. Each id is added once and the list ends with -1. */\nvoid updateActiveZoneIds(void) {\n    s32 index;\n    s32 count;\n    s32 j;\n    s32 isListed;\n    SkinEntry *entry;\n    f32 localBox[6];\n\n    index = count = 0;\n    modelSlotRequest(activeModelBank, activeTeam, count);\n    index = count;\n    entry = activeSkin->entries;\n    while (index < activeSkin->count) {\n        if (entry->type == 5) {\n            if (pointInZoneBox(stepHeightState[0], stepHeightState[1], stepHeightState[2], entry->box) != 0) {\n                isListed = 0;\n                for (j = 0; j < count; j++) {\n                    if (activeZoneIds[j] == entry->id) {\n                        isListed = 1;\n                    }\n                }\n                if (!isListed) {\n                    activeZoneIds[count++] = entry->id;\n                }\n            } else {\n                localBox[0] = entry->box[0] - D_8005EA30[0];\n                localBox[1] = entry->box[1] - D_8005EA30[0];\n                localBox[2] = entry->box[2] - D_8005EA30[1];\n                localBox[3] = entry->box[3] - D_8005EA30[1];\n                localBox[4] = entry->box[4] - D_8005EA30[2];\n                localBox[5] = entry->box[5] - D_8005EA30[2];\n                if (clipBoxToStepPlanes(localBox, 0xF) != -1) {\n                    isListed = 0;\n                    for (j = 0; j < count; j++) {\n                        if (activeZoneIds[j] == entry->id) {\n                            isListed = 1;\n                        }\n                    }\n                    if (!isListed) {\n                        activeZoneIds[count++] = entry->id;\n                    }\n                }\n            }\n        }\n        entry++;\n        index++;\n    }\n    activeZoneIds[count] = -1;\n}",
   "f9bd037ccc35a5c41b93fc92910d037a4838e2b023ee59c77d7ad63641cb2a13": "extern s32 D_8002D490;\nextern s32 D_8002E0A0;\nextern s32 *D_80030C58;\nextern s32 *D_80030C5C;\nextern s32 D_8005EA0C;\nextern s32 D_8005EA14;\nextern s32 D_80074CF8[];\nextern s8 D_800755D9;\nvoid func_8023934C(s32);\nvoid func_80239774(s32);\nvoid func_80260F00(void);\ns32 func_802D0B28(s32, s32, s32);\n\nvoid func_802610F4(s32 arg0) {\n    s32 prev = D_8005EA0C;\n    s32 i;\n\n    if (func_802D0B28(D_8005EA14, arg0, 0) != 0) {\n        func_8023934C(D_80030C58[arg0]);\n        func_8023934C(D_8002E0A0);\n        func_8023934C(D_80030C5C[arg0]);\n        func_8023934C(D_8002D490);\n        func_80260F00();\n        for (i = 0; D_80074CF8[i] != -1; i++) {\n            if (func_802D0B28(D_8005EA14, D_80074CF8[i], 0) != 0) {\n                func_8023934C(D_80030C58[D_80074CF8[i]]);\n                func_8023934C(D_80030C5C[D_80074CF8[i]]);\n            } else {\n                func_80239774(D_80030C58[D_80074CF8[i]]);\n                func_80239774(D_80030C5C[D_80074CF8[i]]);\n            }\n        }\n        if (func_802D0B28(D_8005EA14, prev, 0) == 0) {\n            func_802D0B28(D_8005EA14, D_800755D9, 0);\n        }\n    }\n}\n",
   "85c0076d262035df21ced0ca0cf8a51a628ef7316f9d36919e911a9d248634d6": "unsigned int func_80261298(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + (1); }\n",
   "d49237ce7a6d385aec667faac3a9d1f919f64b2c343ed74ca8f5fbcd9e8a7eb6": "unsigned int func_802612A0(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + (1); }\n",
@@ -242479,7 +242260,7 @@
   "127589b2302a8a9021daccb0abf95717bcfdf0f612d33860c8e8972ce638ea0f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80109DB4(M2C_UNK);                     /* extern */\nM2C_UNK func_802BA2B0(M2C_UNK, void *, s32);        /* extern */\nextern s32 D_8006A4FC;\nextern void *D_8007AFF8;\n\nvoid func_802744E8(void) {\n    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x200)) {\n        if ((M2C_FIELD(D_8007AFF8, s16 *, 0x5A) <= 0) && (M2C_FIELD(D_8007AFF8, s32 *, 0x48) & 2)) {\n            func_80109DB4(3);\n        }\n        if (M2C_FIELD(D_8007AFF8, u8 *, 0x40) != 0x38) {\n            func_802BA2B0(2, D_8007AFF8, D_8006A4FC);\n        }\n        M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x200);\n    }\n}\n",
   "3348e162cee8a1b93ea4ced8883db6f79754d5dc0c669953d842541f649c5a67": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80272100(u8);                              /* extern */\nM2C_UNK func_802744E8();                            /* extern */\nextern void *D_8007AFF8;\n\nvoid func_80274574(s32 arg0) {\n    if ((arg0 == -1) || ((func_80272100(M2C_FIELD(D_8007AFF8, u8 *, 0x3B)) & 0xFF) == 1)) {\n        func_802744E8();\n    }\n}\n",
   "9e31686048121f8047c0207526d9766f6821e3edf305ff2e5f52efc0c7ee4f07": "void func_802745BC(void) {}\n",
-  "f3ac600ecf30951fc61724531e6a6e3b221d4e527e5fded432e1c9c74a86ba07": "typedef struct { u8 pad0[4]; s16 unk4; } Weapon;\ntypedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; s32 unk48; u8 pad4C[9]; s8 unk55; s8 unk56; u8 pad57[0xB5]; Weapon *unk10C; } Actor;\nextern Actor *D_8007AFF8;\ns32 func_8027206C(s32, s32);\nvoid func_80274574(s32);\nvoid func_802744E8(void);\nvoid func_802745BC(void);\ns32 func_802BA118(s32, u32);\ns32 func_802BA1A0(s32);\ns32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    switch (D_8007AFF8->unk56) {\n    case 0:\n        if (D_8007AFF8->unk55 == 1) {\n            switch (D_8007AFF8->unk40) {\n            case 2:\n            case 3:\n            case 4:\n            case 9:\n            case 10:\n            case 13:\n            case 14:\n            case 36:\n            case 39:\n            case 54:\n            case 55:\n                func_802744E8();\n                return -1;\n            }\n        }\n        if (arg0 != -1 && D_8007AFF8->unk10C->unk4 != arg0) {\n            if (D_8007AFF8->unk48 & 0x10) {\n                func_8027206C(arg0, arg3);\n                return -1;\n            }\n            func_8027206C(arg0, arg3);\n            return 0;\n        }\n        if (func_802BA1A0(D_8007AFF8->unk40) == 3) {\n            func_802744E8();\n        }\n        return 0;\n    case 1:\n        D_8007AFF8->unk44 &= ~0x08000000;\n        if (arg1 != -1 && D_8007AFF8->unk10C->unk4 != arg1) {\n            func_8027206C(arg1, arg3);\n        } else {\n            func_80274574(arg1);\n        }\n        return 1;\n    case 2:\n        D_8007AFF8->unk44 &= ~0x08000000;\n        if (arg2 != -1 && D_8007AFF8->unk10C->unk4 != arg2) {\n            func_8027206C(arg2, arg3);\n        } else {\n            func_80274574(arg2);\n        }\n        switch (func_802BA118(D_8007AFF8->unk40, D_8007AFF8->unk56)) {\n        case 5:\n        case 6:\n            func_802745BC();\n            break;\n        }\n        return 2;\n    case -1:\n    default:\n        return -1;\n    }\n}\n",
+  "14cec83ac0f1b4b827c5a1fec93d1269c00287ae85de1537f155e72c7bc78f0b": "typedef struct { u8 pad0[4]; s16 unk4; } Weapon;\ntypedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; s32 unk48; u8 pad4C[9]; s8 unk55; s8 unk56; u8 pad57[0xB5]; Weapon *unk10C; } Actor;\nextern Actor *gPlayerActor;\ns32 func_8027206C(s32, s32);\nvoid func_80274574(s32);\nvoid func_802744E8(void);\nvoid func_802745BC(void);\ns32 func_802BA118(s32, u32);\ns32 findSweepTableValue(s32);\n/* Chooses the player's next state from the current mode, clearing the mode-1 flag when needed, and returns the mode it handled or -1. */ s32 selectPlayerState(s32 stateMode0, s32 stateMode1, s32 stateMode2, s32 blendFrames) {\n    switch (gPlayerActor->unk56) {\n    case 0:\n        if (gPlayerActor->unk55 == 1) {\n            switch (gPlayerActor->unk40) {\n            case 2:\n            case 3:\n            case 4:\n            case 9:\n            case 10:\n            case 13:\n            case 14:\n            case 36:\n            case 39:\n            case 54:\n            case 55:\n                func_802744E8();\n                return -1;\n            }\n        }\n        if (stateMode0 != -1 && gPlayerActor->unk10C->unk4 != stateMode0) {\n            if (gPlayerActor->unk48 & 0x10) {\n                func_8027206C(stateMode0, blendFrames);\n                return -1;\n            }\n            func_8027206C(stateMode0, blendFrames);\n            return 0;\n        }\n        if (findSweepTableValue(gPlayerActor->unk40) == 3) {\n            func_802744E8();\n        }\n        return 0;\n    case 1:\n        gPlayerActor->unk44 &= ~0x08000000;\n        if (stateMode1 != -1 && gPlayerActor->unk10C->unk4 != stateMode1) {\n            func_8027206C(stateMode1, blendFrames);\n        } else {\n            func_80274574(stateMode1);\n        }\n        return 1;\n    case 2:\n        gPlayerActor->unk44 &= ~0x08000000;\n        if (stateMode2 != -1 && gPlayerActor->unk10C->unk4 != stateMode2) {\n            func_8027206C(stateMode2, blendFrames);\n        } else {\n            func_80274574(stateMode2);\n        }\n        switch (func_802BA118(gPlayerActor->unk40, gPlayerActor->unk56)) {\n        case 5:\n        case 6:\n            func_802745BC();\n            break;\n        }\n        return 2;\n    case -1:\n    default:\n        return -1;\n    }\n}\n",
   "d13d02d39fe181d060004d2a0dbfb97c4e1c5ff19ba01bfc98892883da284309": "unsigned int func_80113AD0();\ns32 func_8026F480();\ns32 func_80270090();\ns32 func_8027206C();\ns32 func_802748B4();\nextern char D_212078[];\nextern void *D_8007AFF8;\nvoid func_802747B0(s32 arg0, s32 arg1)\n{\n  void **__base_D_8007AFF8 = &D_8007AFF8;\n  u16 var_v1;\n  void *temp_v0;\n  if ((*((s16 *) (((char *) (*__base_D_8007AFF8)) + 0x20))) != (-1))\n  {\n    func_80270090(2);\n    return;\n  }\n  *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x54)) = 0xA;\n  if (((func_8026F480(2, ((struct { char pad[0x10]; s32 value; char rest[0x58]; } *)D_212078)[(*(u8 *)((char *)*__base_D_8007AFF8 + 0x40))].value) & 0xFF) != 1) && (!((*((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44))) & 0x400)))\n  {\n    var_v1 = 0;\n    if ((u32)(arg1 & 0xFF) >= 2U)\n    {\n      u8 count = arg1 & 0xFF;\n      u32 div = count * 100;\n      var_v1 = ((u32)(u16)((s32) func_80113AD0() % (s32) (div - 1))) / 100U;\n    }\n    temp_v0 = ((var_v1 & 0xFFFF) * 4) + arg0;\n    func_8027206C(*((s16 *) (((char *) temp_v0) + 0)), *((s16 *) (((char *) temp_v0) + 2)));\n    func_80270090(9);\n  }\n}\n\n",
   "1160c93cf1ac2daa98fb662527db2009a0c936da2f2799d82a1a85b0fcee0873": "extern u8 D_212078[];\nextern u8 *D_8007AFF8;\nu32 func_80113AD0(void);\ns32 func_8026F078(s32);\nvoid func_80270090(s32);\nvoid func_8027206C(s16, s16);\ninline static int inline_fn(u8 arg0, int arg1)\n{\n  return (arg0 & arg1) * 100;\n}\n\ninline static u8 *inline_fn2(u8 *arg0, int arg1)\n{\n  return arg0 + arg1;\n}\n\ninline static f32 *inline_fn23(u8 *arg0)\n{\n  return (f32 *) arg0;\n}\n\nvoid func_802748D4(s32 arg0, short arg1)\n{\n  u8 *__base_D_212078;\n  u8 *ent;\n  f32 r;\n  u16 var;\n  if ((func_8026F078(2) & 0xFF) != 1)\n  {\n    __base_D_212078 = D_212078;\n    ent = inline_fn2(__base_D_212078, D_8007AFF8[0x40] * 0x6C);\n    r = *((f32 *) (D_8007AFF8 + 0x80));\n    var = 2;\n    if ((!(r < ((*((f32 *) (ent + 0x14))) * (*((f32 *) (ent + 0x14)))))) && (!(((*((f32 *) (ent + 0x18))) * (*inline_fn23(ent + 0x18))) < r)))\n    {\n      if (!((*((u32 *) (D_8007AFF8 + 0x44))) & 0x400))\n      {\n        u16 var_a1;\n        s32 divisor;\n        void *temp_v0;\n        var_a1 = 0;\n        if (((u8) arg1) >= 2U)\n        {\n          u16 m;\n          divisor = inline_fn(arg1, 0xFF);\n          m = (u16) (((s32) func_80113AD0()) % (divisor - 1));\n          var_a1 = m / 100;\n        }\n        temp_v0 = (void *) (((var_a1 & 0xFFFF) * 4) + arg0);\n        func_8027206C(*((s16 *) ((s8 *) ((void *) (((var_a1 & 0xFFFF) * 4) + arg0)))), *((s16 *) (((s8 *) temp_v0) + 2)));\n        var = 10;\n        goto block_7;\n      }\n    }\n    else\n    {\n      block_7:\n      func_80270090(var);\n\n    }\n  }\n}\n\n\n",
   "c79b5ba4dba4ddb799a50e32ba2915b6f99ae9984b8a598fa91b9fb0b7ccfe22": "void func_80274A3C(void);\n\nvoid func_802749F8(int *arg0) {\n    if (!(arg0[0x12] & 0x100)) {\n        arg0[0x11] |= 0x10000000;\n        arg0[0x11] |= 0x10000;\n    } else {\n        func_80274A3C();\n    }\n}",
@@ -242506,7 +242287,7 @@
   "7eb8dad7cdb767bb48b86bdf2e9ae292c838f6a7b39c0c66eed0ef3c5e0e8ebd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80271F88();\nextern void *D_8007AFF8;\n\nvoid func_80275B40(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {\n    s16 temp_v0;\n\n    temp_v0 = M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s16 *, 4);\n    if ((temp_v0 != arg0) && (temp_v0 != arg1) && (temp_v0 != arg2)) {\n        func_80271F88(arg0, arg3);\n    }\n}\n",
   "5f824773c605ceccda8adbbded6b723597d451b768b424d32caaf07193b68db8": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80109318();\nextern s32 D_8006A4FC;\nextern void *D_8007AFF8;\n\nvoid func_80275B84(s32 arg0, f32 arg1) {\n    s16 temp_a0;\n    s32 temp_v1;\n    void *temp_v0;\n    void *temp_v0_2;\n\n    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x10000000) && (arg1 == 0.0f)) {\n        temp_v1 = M2C_FIELD(D_8007AFF8, s32 *, 0x48);\n        if (!(temp_v1 & 0x400)) {\n            M2C_FIELD(D_8007AFF8, s32 *, 0x48) = (s32) (temp_v1 | 0x400);\n            temp_v0 = *(s32 *)(((arg0 & 0xFFFF) * 0x38) + M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s32 *, 0x30));\n            if (temp_v0 != NULL) {\n                temp_v0_2 = M2C_FIELD(temp_v0, void **, 4);\n                if (temp_v0_2 != NULL) {\n                    temp_a0 = M2C_FIELD(temp_v0_2, s16 *, 2);\n                    if (temp_a0 != -1) {\n                        func_80109318(temp_a0, D_8006A4FC + 0x24, 0);\n                    }\n                }\n            }\n        }\n    }\n}\n",
   "f2bc8d91359e8c70598e203c9545d0fe6949d155a7b5487e624b77296c65ebde": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80271F88(s32);                         /* extern */\nextern void *D_8007AFF8;\n\ns32 func_80275C34(s32 arg0) {\n    void **__base_D_8007AFF8;\n\n    __base_D_8007AFF8 = &D_8007AFF8;\n    if (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) & 0x800) {\n        func_80271F88(arg0 & 0xFFFF);\n        M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x20) = -1;\n        return 1;\n    }\n    return 0;\n}\n",
-  "88022f340d7fddb0f16c1a5ee54dafe9934a6c1c4052d10085afb01300359166": "typedef struct { s16 pad[4]; s16 unk8; u8 padA[0x34 - 0xA]; } E209890;\ntypedef struct { u8 pad[6]; s16 unk6; u8 pad8[0x6C - 8]; } E212078;\ntypedef struct {\n    u8 pad0[0x40];\n    u8 unk40;\n    u8 pad41[7];\n    s32 unk48;\n    u8 pad4C[0xB];\n    s8 unk57;\n    s8 unk58;\n    u8 pad59;\n    s16 unk5A;\n} S75D50;\nextern const E209890 D_209890[];\nextern E212078 D_212078[];\nextern s32 D_80074BB0;\nextern S75D50 *D_8007AFF8;\nextern u8 D_80052777;\nextern void func_8026F6BC(s32);\n\nstatic inline s32 clear75D50(s32 flags) {\n    return flags & ~0x20000;\n}\n\nvoid func_80275D50(u8 arg0, u8 arg1) {\n    if (D_209890[D_80074BB0].unk8 == 1) {\n        if (D_8007AFF8->unk5A < D_212078[D_8007AFF8->unk40].unk6) {\n            D_8007AFF8->unk48 |= 0x28000;\n            func_8026F6BC(arg0);\n        } else {\n            D_8007AFF8->unk48 = clear75D50(D_8007AFF8->unk48 & ~0x8000);\n            func_8026F6BC(arg1);\n        }\n    } else if (D_8007AFF8->unk48 & 0x10000) {\n        D_8007AFF8->unk58 = 7;\n        D_8007AFF8->unk57 = 1;\n    }\n    if (D_8007AFF8->unk57 != 0) {\n        D_8007AFF8->unk57 -= D_80052777;\n        if (D_8007AFF8->unk57 <= 0) {\n            D_8007AFF8->unk58--;\n            if (D_8007AFF8->unk58 == 0) {\n                if (D_8007AFF8->unk48 & 0x8000) {\n                    D_8007AFF8->unk48 |= 0x20000;\n                    func_8026F6BC(arg0);\n                } else {\n                    D_8007AFF8->unk48 &= ~0x20000;\n                    func_8026F6BC(arg1);\n                }\n                {\n                    S75D50 *p = D_8007AFF8;\n                    p->unk58 = 0;\n                    p->unk57 = 0;\n                }\n            } else {\n                D_8007AFF8->unk57 = D_8007AFF8->unk58;\n                if (D_8007AFF8->unk48 & 0x20000) {\n                    D_8007AFF8->unk48 &= ~0x20000;\n                    func_8026F6BC(arg1);\n                } else {\n                    D_8007AFF8->unk48 |= 0x20000;\n                    func_8026F6BC(arg0);\n                }\n            }\n        }\n    }\n}\n",
+  "2adc1fbba2b87cb5cbe06bf62df0c35c5753e04a1d475807181578ccfb00abe5": "typedef struct { s16 pad[4]; s16 unk8; u8 padA[0x34 - 0xA]; } E209890;\ntypedef struct { u8 pad[6]; s16 unk6; u8 pad8[0x6C - 8]; } E212078;\ntypedef struct {\n    u8 pad0[0x40];\n    u8 weaponIndex;\n    u8 pad41[7];\n    s32 stateFlags;\n    u8 pad4C[0xB];\n    s8 pulseTimer;\n    s8 pulseCount;\n    u8 pad59;\n    s16 aimDist;\n} S75D50;\nextern const E209890 D_209890[];\nextern E212078 gWeaponTable[];\nextern s32 currentLevel;\nextern S75D50 *gPlayerActor;\nextern u8 D_80052777;\nextern void loadWeaponSlot(s32);\n\nstatic inline s32 clear75D50(s32 flags) {\n    return flags & ~0x20000;\n}\n\n/* Per-frame aim state: swaps weapon slots when the aim leaves range and runs the pulse timer. */\nvoid updateAimWeaponState(u8 onSlot, u8 offSlot) {\n    if (D_209890[currentLevel].unk8 == 1) {\n        if (gPlayerActor->aimDist < gWeaponTable[gPlayerActor->weaponIndex].unk6) {\n            gPlayerActor->stateFlags |= 0x28000;\n            loadWeaponSlot(onSlot);\n        } else {\n            gPlayerActor->stateFlags = clear75D50(gPlayerActor->stateFlags & ~0x8000);\n            loadWeaponSlot(offSlot);\n        }\n    } else if (gPlayerActor->stateFlags & 0x10000) {\n        gPlayerActor->pulseCount = 7;\n        gPlayerActor->pulseTimer = 1;\n    }\n    if (gPlayerActor->pulseTimer != 0) {\n        gPlayerActor->pulseTimer -= D_80052777;\n        if (gPlayerActor->pulseTimer <= 0) {\n            gPlayerActor->pulseCount--;\n            if (gPlayerActor->pulseCount == 0) {\n                if (gPlayerActor->stateFlags & 0x8000) {\n                    gPlayerActor->stateFlags |= 0x20000;\n                    loadWeaponSlot(onSlot);\n                } else {\n                    gPlayerActor->stateFlags &= ~0x20000;\n                    loadWeaponSlot(offSlot);\n                }\n                {\n                    S75D50 *p = gPlayerActor;\n                    p->pulseCount = 0;\n                    p->pulseTimer = 0;\n                }\n            } else {\n                gPlayerActor->pulseTimer = gPlayerActor->pulseCount;\n                if (gPlayerActor->stateFlags & 0x20000) {\n                    gPlayerActor->stateFlags &= ~0x20000;\n                    loadWeaponSlot(offSlot);\n                } else {\n                    gPlayerActor->stateFlags |= 0x20000;\n                    loadWeaponSlot(onSlot);\n                }\n            }\n        }\n    }\n}\n",
   "96f72c72a311622ae052185b691f07832081743a10e69200244ac34447c7aeb2": "typedef struct Node { struct Node *next; char pad[0x10]; s16 id; s16 pad2; s32 kind; } Node;\nextern Node **D_80030C5C;\nextern s32 D_8005E9D4;\n\nNode *func_80275F40(s16 id) {\n    s32 i;\n    Node *n;\n    for (i = 0; i <= D_8005E9D4; i++) {\n        for (n = D_80030C5C[i]; n != NULL; n = n->next) {\n            if (n->kind == 1 && n->id == id) return n;\n        }\n    }\n    return NULL;\n}",
   "92d7758328f752389619eac0da0127356ff1e3fc02dfb84fc3feaeea981367b2": "extern signed char D_8007AFE1;\nextern signed char D_8007AFE0;\ns32 func_8027363C();\ns32 func_80275F40();\nextern char D_8004EC80[];\nextern s32 D_80074BB0;\nextern s8 D_8007AFA4;\nextern s8 D_8007AFBC;\nextern s8 D_8007AFE2;\nextern s8 D_8007B008;\n\nvoid func_80275FB8(void) {\n    s32 temp_v0;\n    s32 var_a0;\n\n    var_a0 = 6;\n    D_8007B008 = 1;\n    D_8007AFA4 = 1;\n    D_8007AFBC = 1;\n    D_8007AFE2 = 1;\n    D_8007AFE1 = 1;\n    do {\n        var_a0 -= 1;\n        *(var_a0 + D_8004EC80) = 0;\n    } while (var_a0 != 0);\n    D_8007AFE0 = 0;\n    if ((D_80074BB0 == 3) || (D_80074BB0 == 0x13)) {\n        temp_v0 = func_80275F40(0x1F);\n        if (temp_v0 != 0) {\n            func_8027363C(temp_v0, 0x10);\n        }\n    }\n}",
   "7099f183ff227f84852e38f86c406e2bb8cd833f9903cb9fc0ded34955506f20": "typedef struct { f32 x, y, z; } Vec3;\ntypedef struct { u8 pad[0x38]; f32 f38; u8 pad2[0x6C-0x3C]; } Ent;\nextern Ent D_212078[];\nextern u8 *D_8006A4FC;\nextern u8 *D_8007AFF8;\nextern struct { u8 p[0x78]; s32 f78; f32 f7C; f32 f80; f32 f84; u8 p2[4]; u8 *f8C; u8 *f90; } D_8006A510;\ns32 func_802403D4(Vec3 *, Vec3 *, f32);\n\nvoid func_80276050(void) {\n    Vec3 a;\n    Vec3 b;\n    Vec3 *p = (Vec3 *)D_8006A4FC;\n    a = *p;\n    a.y += D_212078[D_8007AFF8[0x40]].f38;\n    b.x = a.x;\n    b.y = *(f32 *)(D_8006A4FC + 0x28) - *(f32 *)0x214290;\n    b.z = a.z;\n    func_802403D4(&a, &b, 5.0f);\n    if (D_8006A510.f78 != 0) {\n        *(s32 *)(D_8007AFF8 + 0xDC) = *(s32 *)(D_8006A510.f8C + 0x1C) + *(u16 *)(D_8006A510.f90 + 8) * 0x10;\n        *(f32 *)(D_8007AFF8 + 0xD8) = D_8006A510.f84;\n        *(s16 *)(D_8007AFF8 + 0xE0) = D_8006A510.f90[2];\n    }\n}",
@@ -242564,7 +242345,7 @@
   "4a8f895928f4672662f911757261b8a8dd0ee8a1ab8eaf0fb8634a3d2eb5d341": "#define CF(addr) (*(f32 *)(addr))\n#define CD(addr) (*(f64 *)(addr))\n#define ACT gPlayerActor\n#define CAM gPlayerMotion\ntypedef struct \n{\n  f32 x;\n  f32 y;\n  f32 z;\n} Vec;\ntypedef struct \n{\n  u8 pad0[0x39];\n  u8 request;\n  u8 pad3A[0x56];\n  u16 phase;\n  u16 direction;\n  u8 pad94[0xC];\n  s16 timer;\n  u8 padA2[0x26];\n  Vec target;\n} Actor;\ntypedef struct \n{\n  u8 pad0[0x18];\n  f32 pitch;\n  f32 yaw;\n  u8 pad20[4];\n  Vec pos;\n} Camera;\nextern Actor *gPlayerActor;\nextern Camera *gPlayerMotion;\nextern f64 fabs(f64);\nf32 func_80236880(Vec *, Vec *);\nf32 func_802368F0(Vec *, Vec *);\nvoid func_80270090(u8);\nf32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);\nvoid func_80270E0C(f32);\nvoid func_80271F88(s32, s32);\ns32 func_80271FAC(s32, s32, s32);\nvoid func_8027F9B0(void);\nstatic inline void turn(s32 side, s8 dir)\n{\n  func_80271FAC(side, -1, 50);\n  ACT->direction = dir;\n}\n/* Steers the camera toward the locked target: turns the player left or right and sets the camera pitch to face it. */\nvoid turnCameraToTarget(s32 left, s32 center, s32 right)\n{\n  f32 yaw;\n  f32 pitch;\n  f32 delta;\n  f32 step;\n  f64 magnitude;\n  Vec target;\n  if (ACT->phase == 1)\n  {\n    if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, 100.0f) != -1.0f)\n    {\n      func_80270090(3);\n      return;\n    }\n    if ((--ACT->timer) <= 0)\n    {\n      ACT->phase = 2;\n      goto reset;\n    }\n  }\n  else\n    if (ACT->phase == 2)\n  {\n    if ((--ACT->timer) <= 0)\n    {\n      func_80271F88(4, 0x96);\n      CAM->pitch = 0.0f;\n      func_80270090(0x14);\n      reset:\n      func_8027F9B0();\n\n    }\n  }\n  if (ACT->request)\n  {\n    func_80270090(3);\n  }\n  if (ACT->direction == 2) {\n    target.x = ACT->target.x;\n    target.y = ACT->target.y;\n    target.z = ACT->target.z;\n    yaw = func_80236880(&CAM->pos, &target);\n    pitch = func_802368F0(&CAM->pos, &target);\n    if (yaw < 0.0f) {\n      yaw += 360.0f;\n    }\n    if (yaw > 360.0f) {\n      yaw -= 360.0f;\n    }\n    delta = CAM->yaw - yaw;\n    CAM->pitch = pitch;\n    magnitude = fabs(delta);\n    if (magnitude > 180.0) {\n      if (360.0 - magnitude > 20.0) {\n        if (delta < 0.0f) {\n          turn(left, 1);\n        } else {\n          turn(right, 3);\n        }\n      }\n    } else if (magnitude > 20.0) {\n      if (delta < 0.0f) {\n        turn(right, 3);\n      } else {\n        turn(left, 1);\n      }\n    }\n  } else if (ACT->direction == 1) {\n    if (ACT->phase == 1) {\n      func_80270E0C(-2.0f);\n    } else {\n      func_80270E0C(-2.5f);\n    }\n    target.x = ACT->target.x;\n    target.y = ACT->target.y;\n    target.z = ACT->target.z;\n    yaw = func_80236880(&CAM->pos, &target);\n    pitch = func_802368F0(&CAM->pos, &target);\n    if (yaw < 0.0f) {\n      yaw += 360.0f;\n    }\n    if (yaw > 360.0f) {\n      yaw -= 360.0f;\n    }\n    delta = CAM->yaw - yaw;\n    CAM->pitch = pitch;\n    magnitude = fabs(delta);\n    if (magnitude > 180.0) {\n      if (360.0 - magnitude < 20.0) {\n        turn(center, 2);\n      } else if (delta >= 0.0f) {\n        turn(right, 3);\n      }\n    } else if (magnitude < 20.0) {\n        turn(center, 2);\n    } else if (delta < 0.0f) {\n        turn(right, 3);\n    }\n  } else if (ACT->direction == 3) {\n    if (ACT->phase == 1) {\n      func_80270E0C(2.0f);\n    } else {\n      func_80270E0C(2.5f);\n    }\n    target.x = ACT->target.x;\n    target.y = ACT->target.y;\n    target.z = ACT->target.z;\n    yaw = func_80236880(&CAM->pos, &target);\n    CAM->pitch = func_802368F0(&CAM->pos, &target);\n    if (yaw < 0.0f) {\n      yaw += 360.0f;\n    }\n    if (yaw > 360.0f) {\n      yaw -= 360.0f;\n    }\n    delta = CAM->yaw - yaw;\n    magnitude = fabs(delta);\n    if (magnitude > 180.0) {\n      if (360.0 - magnitude < 20.0) {\n        turn(center, 2);\n      } else if (delta < 0.0f) {\n        turn(left, 1);\n      }\n    } else if (magnitude < 20.0) {\n        turn(center, 2);\n    } else if (delta >= 0.0f) {\n        turn(left, 1);\n    }\n  }\n}",
   "343d90fddd9fb59bff8ec293eea8c98cce736bcae948558cd3cf83f8855e6938": "s32 func_80113AD0();\nvoid func_8023B714(void *, void *, void *);\nvoid func_8023A0DC(f32, f32, f32, void *, void *);\ntypedef struct { f32 x, y, z; } Vec3;\ntypedef struct { char pad[0x18]; Vec3 rot; Vec3 out; } Cam;\ntypedef struct {\n  char pad0[0x90]; s16 unk90; char pad92[0xC]; s16 unk9E; s16 unkA0; char padA2[0x1A];\n  Vec3 base; Vec3 pos; f32 angle;\n} Obj;\nextern Cam *D_8006A4FC;\nextern Obj *D_8007AFF8;\n\nvoid func_8027F888(void)\n{\n  s32 mtx[12];\n  Vec3 v;\n  Cam *cam;\n  f32 zero;\n  f32 a;\n\n  cam = D_8006A4FC;\n  cam->rot.x = 0.0f;\n  a = D_8007AFF8->angle + *(f32 *)0x214970;\n  zero = cam->rot.x;\n  if (a < zero)\n    a += *(f32 *)0x214974;\n  if (*(f32 *)0x214978 < a)\n    a -= *(f32 *)0x214978;\n  D_8007AFF8->angle = a;\n  cam->rot.y = a;\n  cam->rot.z = zero;\n  func_8023B714(&cam->rot, mtx, &cam->out);\n  func_8023A0DC(zero, zero, (f32)(func_80113AD0() % D_8007AFF8->unk9E), &v, mtx);\n  D_8007AFF8->pos.x = D_8007AFF8->base.x + v.x;\n  D_8007AFF8->pos.y = D_8007AFF8->base.y + v.y;\n  D_8007AFF8->pos.z = D_8007AFF8->base.z + v.z;\n  D_8007AFF8->unk90 = 1;\n  D_8007AFF8->unkA0 = (func_80113AD0() & 0xFF) + 0x7F;\n}\n",
   "b8cbef7a28e7bb8e6fcc431ac9bccb8a3089641e98139b908a2d3c17253c7441": "#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\ns32 func_80113AD0();\nvoid func_8023A0DC(f32, f32, f32, void *, void *);\ns32 func_8023B714(void *, s32 *, void *);\nextern void *D_8006A4FC;\nextern void *D_8007AFF8;\n\nvoid func_8027F9B0(void) {\n    union {\n        unsigned char bytes[64];\n        struct { s32 value; } view_sp18;\n        struct { unsigned char pad[48]; f32 value; } view_sp48;\n        struct { unsigned char pad[52]; f32 value; } view_sp4C;\n        struct { unsigned char pad[56]; f32 value; } view_sp50;\n    } m2c_initial_frame;\n    s32 temp_v0;\n\n    M2C_FIELD(D_8006A4FC, s32 *, 0x18) = 0;\n    temp_v0 = func_80113AD0();\n    M2C_FIELD(D_8006A4FC, s32 *, 0x20) = 0;\n    M2C_FIELD(D_8006A4FC, f32 *, 0x1C) = (f32) (temp_v0 % 360);\n    func_8023B714(D_8006A4FC + 0x18, &m2c_initial_frame.view_sp18.value, D_8006A4FC + 0x24);\n    func_8023A0DC(0, 0, (f32) (func_80113AD0() % (s16) M2C_FIELD(D_8007AFF8, s16 *, 0x9C)), &m2c_initial_frame.view_sp48.value, &m2c_initial_frame.view_sp18.value);\n    M2C_FIELD(D_8007AFF8, f32 *, 0xC8) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB0) + m2c_initial_frame.view_sp48.value);\n    M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB4) + m2c_initial_frame.view_sp4C.value);\n    M2C_FIELD(D_8007AFF8, f32 *, 0xD0) = (f32) (M2C_FIELD(D_8007AFF8, f32 *, 0xB8) + m2c_initial_frame.view_sp50.value);\n    M2C_FIELD(D_8007AFF8, s16 *, 0x90) = 2;\n    M2C_FIELD(D_8007AFF8, u16 *, 0xA0) = 0x4BU;\n    M2C_FIELD(D_8007AFF8, u16 *, 0xA0) = (u16) (M2C_FIELD(D_8007AFF8, u16 *, 0xA0) + (func_80113AD0() & 0xF));\n}\n\n",
-  "f81299f131bc66ea7e851d999d25f96de0f6fd12a33997382570886bac898d4e": "typedef struct { f32 x, y, z; } V7FAD0;\ntypedef struct { u8 pad0[0x18]; V7FAD0 unk18; V7FAD0 unk24; } O7FAD0;\ntypedef struct {\n    u8 pad0[0x44];\n    s32 unk44;\n    s32 unk48;\n    u8 pad4C[0x90 - 0x4C];\n    s16 unk90;\n    u8 pad92[0xA];\n    s16 unk9C;\n    s16 unk9E;\n    u8 padA0[2];\n    s16 unkA2;\n    u8 padA4[0xC];\n    V7FAD0 unkB0;\n    V7FAD0 unkBC;\n    u8 padC8[0x114 - 0xC8];\n    void *unk114;\n} S7FAD0;\nextern u8 D_800321A8[];\nextern O7FAD0 *D_8006A4FC;\nextern S7FAD0 *D_8007AFF8;\nextern s32 D_8007B110;\nextern s32 func_80113AD0(void);\nextern void func_8023A0DC(f32, f32, f32, void *, void *);\nextern void func_8023B714(void *, void *, void *);\nextern void func_8027003C(void);\nextern void func_8027006C(void);\nextern void func_8027206C(s32, s32);\n\nvoid func_8027FAD0(void) {\n    f32 sp18[12];\n    f32 sp48[4];\n\n    D_8007B110 = 0x4B0;\n    func_8027003C();\n    D_8007AFF8->unk114 = D_800321A8;\n    D_8007AFF8->unk44 |= 4;\n    D_8007AFF8->unkB0.x = D_8006A4FC->unk24.x;\n    D_8007AFF8->unkB0.y = D_8006A4FC->unk24.y;\n    D_8007AFF8->unkB0.z = D_8006A4FC->unk24.z;\n    D_8007AFF8->unk9C = 0x12C;\n    D_8007AFF8->unkBC.x = D_8006A4FC->unk24.x;\n    {\n        D_8007AFF8->unkBC.y = D_8006A4FC->unk24.y + *(f32 *)0x21497C;\n    }\n    D_8007AFF8->unkBC.z = D_8006A4FC->unk24.z;\n    D_8007AFF8->unk9E = 0x320;\n    D_8007AFF8->unk48 &= ~0x40;\n    D_8006A4FC->unk18.x = 0.0f;\n    {\n        s32 r = func_80113AD0();\n        D_8006A4FC->unk18.z = 0.0f;\n        D_8006A4FC->unk18.y = r % 360;\n    }\n    func_8023B714(&D_8006A4FC->unk18, sp18, &D_8006A4FC->unk24);\n    func_8023A0DC(0.0f, 0.0f, func_80113AD0() % D_8007AFF8->unk9C, sp48, sp18);\n    D_8007AFF8->unkA2 = (func_80113AD0() & 0x3F) + 0x3F;\n    D_8006A4FC->unk18.y = func_80113AD0() % 360;\n    D_8007AFF8->unk90 = 0;\n    func_8027206C(0, 0);\n    D_8007AFF8->unk44 = (D_8007AFF8->unk44 & ~2) | 0x100000;\n    func_8027006C();\n}\n",
+  "99e3d6e330b42f8c432d8f6fb9783f8b646a4bd7f642401f3efa8203875b3ceb": "typedef struct { f32 x, y, z; } V7FAD0;\ntypedef struct { u8 pad0[0x18]; V7FAD0 unk18; V7FAD0 unk24; } O7FAD0;\ntypedef struct {\n    u8 pad0[0x44];\n    s32 unk44;\n    s32 unk48;\n    u8 pad4C[0x90 - 0x4C];\n    s16 unk90;\n    u8 pad92[0xA];\n    s16 unk9C;\n    s16 unk9E;\n    u8 padA0[2];\n    s16 unkA2;\n    u8 padA4[0xC];\n    V7FAD0 unkB0;\n    V7FAD0 unkBC;\n    u8 padC8[0x114 - 0xC8];\n    void *unk114;\n} S7FAD0;\nextern u8 D_800321A8[];\nextern O7FAD0 *gPlayerMotion;\nextern S7FAD0 *gPlayerActor;\nextern s32 gPlayerRespawnTimer;\nextern s32 randomInt(void);\nextern void mtxMulPoint(f32, f32, f32, void *, void *);\nextern void buildObjectPoseMatrixAlt(void *, void *, void *);\nextern void func_8027003C(void);\nextern void func_8027006C(void);\nextern void func_8027206C(s32, s32);\n\n/* Respawns the player near the motion origin with a random heading, scattered offset and launch speed, then starts the respawn timer. */ void respawnPlayerScattered(void) {\n    f32 poseMatrix[12];\n    f32 scatterPos[4];\n\n    gPlayerRespawnTimer = 0x4B0;\n    func_8027003C();\n    gPlayerActor->unk114 = D_800321A8;\n    gPlayerActor->unk44 |= 4;\n    gPlayerActor->unkB0.x = gPlayerMotion->unk24.x;\n    gPlayerActor->unkB0.y = gPlayerMotion->unk24.y;\n    gPlayerActor->unkB0.z = gPlayerMotion->unk24.z;\n    gPlayerActor->unk9C = 0x12C;\n    gPlayerActor->unkBC.x = gPlayerMotion->unk24.x;\n    {\n        gPlayerActor->unkBC.y = gPlayerMotion->unk24.y + *(f32 *)0x21497C;\n    }\n    gPlayerActor->unkBC.z = gPlayerMotion->unk24.z;\n    gPlayerActor->unk9E = 0x320;\n    gPlayerActor->unk48 &= ~0x40;\n    gPlayerMotion->unk18.x = 0.0f;\n    {\n        s32 yaw = randomInt();\n        gPlayerMotion->unk18.z = 0.0f;\n        gPlayerMotion->unk18.y = yaw % 360;\n    }\n    buildObjectPoseMatrixAlt(&gPlayerMotion->unk18, poseMatrix, &gPlayerMotion->unk24);\n    mtxMulPoint(0.0f, 0.0f, randomInt() % gPlayerActor->unk9C, scatterPos, poseMatrix);\n    gPlayerActor->unkA2 = (randomInt() & 0x3F) + 0x3F;\n    gPlayerMotion->unk18.y = randomInt() % 360;\n    gPlayerActor->unk90 = 0;\n    func_8027206C(0, 0);\n    gPlayerActor->unk44 = (gPlayerActor->unk44 & ~2) | 0x100000;\n    func_8027006C();\n}\n",
   "e01f9bc62e25c7f72016b86bcfc1542084d3cddeb11c3990b022b97df41882b6": "/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid func_8023204C(f32, f32, f32);\nvoid func_80270E5C(void);\nvoid func_80270E0C(f32);\nvoid *func_802737A4(void);\nvoid func_80273E28(void);\nvoid func_80280478(void);\ns32 func_802745C4(s32, s32, s32, s32);\ns32 func_80113AD0(void);\nvoid func_80270090(u8);\nvoid func_80271F88(s32, s32);\nvoid func_802776D8(s32);\ns32 func_80277400(u8);\n\nextern f32 D_8005E9E0[];\nextern void *D_8006A4FC;\n\ntypedef struct {\n    u8 pad00[0x3B];\n    u8 mode;\n    u8 pad3C[0x34];\n    f32 posX, posY, posZ;\n    u8 pad7C[0x20];\n    s16 turn;\n    s16 turnTicks;\n    s16 pauseTicks;\n    u8 padA2[4];\n    s16 idleTicks;\n    s16 turnsLeft;\n    s16 chaseTicks;\n    s16 scanTicks;\n    u8 padAE[6];\n    f32 ceiling;\n    u8 padB8[4];\n    f32 movementScale;\n    f32 cooldown;\n    u8 padC4[0x48];\n    void *animation;\n} UpdateActor;\n\nextern UpdateActor *D_8007AFF8;\nextern void *D_8007B120;\n\nvoid func_8027FCC0(void) {\n    UpdateActor *p8007AFF8;\n    UpdateActor *actor;\n    UpdateActor *actor_1;\n    UpdateActor *actor_2;\n    UpdateActor *actor_3;\n    UpdateActor *actor_4;\n    UpdateActor *actor_5;\n    UpdateActor *actor_6;\n    UpdateActor *actor_7;\n    void *player;\n    void *player_1;\n    void *player_2;\n    void *player_3;\n    s32 mode;\n    s32 mode_1;\ns32 __repair_result_mode;\n\n    func_80270E5C();\n    D_8007B120 = func_802737A4();\n    if (D_8007B120 == NULL && D_8007AFF8->scanTicks-- <= 0) {\n        p8007AFF8 = D_8007AFF8;\n        p8007AFF8->scanTicks = 20;\n        player_1 = D_8006A4FC;\n        func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),\n                      M2C_FIELD(player_1, f32 *, 0x2C));\n        p8007AFF8 = D_8007AFF8;\n        p8007AFF8->ceiling = D_8005E9E0[0] - 75.0f;\n        return;\n    }\n    player = D_8006A4FC;\n    p8007AFF8 = D_8007AFF8;\n    actor = p8007AFF8;\n    if (M2C_FIELD(player, f32 *, 0x28) > actor->ceiling)\n        M2C_FIELD(player, f32 *, 0x28) = actor->ceiling;\n    p8007AFF8 = D_8007AFF8;\n    mode = p8007AFF8->mode;\n    switch (mode) {\n    case 0:\n        func_802745C4(-1, -1, -1, 0);\n        return;\n    case 2:\n        D_8007AFF8->cooldown = (f32)((func_80113AD0() & 3) + 3);\n        if (D_8007B120 == NULL) {\n            func_80271F88(0, 0);\n        } else if (D_8007AFF8->chaseTicks-- <= 0) {\n            D_8007AFF8->chaseTicks = func_80113AD0() % 10 + 10;\n            actor_1 = D_8007AFF8;\n            player_2 = D_8007B120;\n            actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);\n            actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);\n            actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);\n            func_802776D8(5);\n            break;\n        } else {\n            func_80271F88(1, 0);\n        }\n        if (--D_8007AFF8->idleTicks <= 0) {\n            D_8007AFF8->idleTicks = 70;\n            D_8007AFF8->idleTicks += func_80113AD0() & 0x1F;\n            if ((func_80113AD0() & 0x1F) >= 0x10) {\n                D_8007AFF8->turn = func_80113AD0() % 12 - 6;\n                D_8007AFF8->turnTicks = func_80113AD0() % 20 + 10;\n                func_80270090(0x14);\n            } else {\n                D_8007AFF8->turn = func_80113AD0() % 8 - 4;\n                D_8007AFF8->turnTicks = func_80113AD0() % 10 + 10;\n                func_80270090(0x16);\n            }\n        }\n        if (func_80113AD0() % 100 < 20) {\n            D_8007AFF8->movementScale = 0.0f;\n            if (func_80113AD0() % 100 < 16)\n                D_8007AFF8->movementScale = -1.0f;\n            if (func_80113AD0() % 100 < 4)\n                D_8007AFF8->movementScale = 1.0f;\n        }\n        break;\n    case 5:\n        __repair_result_mode = func_80113AD0();\n        actor_2 = D_8007AFF8;\n        actor_2->turn = 0;\n        actor_2->turnsLeft = __repair_result_mode % 25 + 25;\n        func_80277400(25);\n        break;\n    case 3: case 15:\n        if (D_8007AFF8->cooldown-- <= 0.0f)\n            func_80270090(2);\n        func_80270E0C(25.0f);\n        M2C_FIELD(D_8006A4FC, f32 *, 0xC) = 0.0f;\n        M2C_FIELD(D_8006A4FC, f32 *, 0x10) = 0.0f;\n        M2C_FIELD(D_8006A4FC, f32 *, 0x14) = 0.0f;\n        break;\n    case 24:\n        func_80271F88(2, 0);\n        if (D_8007AFF8->pauseTicks-- <= 0)\n            func_80270090(2);\n        break;\n    case 21:\n        M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)D_8007AFF8->turn;\n        if (D_8007AFF8->turnTicks-- <= 0) {\n            D_8007AFF8->pauseTicks = func_80113AD0() % 25 + 25;\n            D_8007AFF8->movementScale = 0.0f;\n            func_80270090(2);\n        }\n        break;\n    case 20:\n        func_80271F88(1, 0);\n        func_80270E0C((f32)D_8007AFF8->turn);\n        actor_5 = D_8007AFF8;\n        if (actor_5->turnTicks-- <= 0) {\n            actor_5->turn = actor_5->turn - actor_5->turn * 2;\n            D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;\n            func_80270090(0x15);\n        }\n        break;\n    case 23:\n        D_8007AFF8->chaseTicks = 0;\n        func_80271F88(1, 0);\n        func_80270E0C((f32)D_8007AFF8->turn);\n        actor_6 = D_8007AFF8;\n        if (actor_6->turnTicks-- <= 0) {\n            actor_6->turn = actor_6->turn - actor_6->turn * 2;\n            D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;\n            func_80270090(2);\n        }\n        break;\n    case 22:\n        func_80270E0C((f32)D_8007AFF8->turn);\n        if (D_8007AFF8->turnTicks-- <= 0)\n            func_80270090(2);\n        break;\n    case 25:\n        if (D_8007AFF8->turn > 0)\n            func_80270E0C(1.0f);\n        else\n            func_80270E0C(-1.0f);\n        func_80271F88(1, 0);\n        D_8007AFF8->turn = func_80113AD0() % 24 - 12;\n        mode_1 = (func_80113AD0() & 0xF) + 15;\n        actor_7 = D_8007AFF8;\n        actor_7->turnTicks = mode_1;\n        if (--actor_7->turnsLeft <= 0)\n            func_80270090(0x17);\n        break;\n    }\n    M2C_FIELD(D_8007AFF8->animation, u16 *, 0x1C) |= 0x60;\n    func_80273E28();\n    func_80280478();\n}\n",
   "efea9dd1441c0210c8b4bdb475305b116c8170bc466d8aa60d4bf9e4dd79d8ee": "typedef struct { u8 pad0[0x3B]; u8 unk3B; u8 pad3C[0x38]; f32 unk74; u8 pad78[0x2A]; s16 timer; u8 padA4[0x18]; f32 speed; } P80;\ntypedef struct { u8 pad0[0x10]; f32 unk10; u8 pad14[0x14]; f32 unk28; } C80;\nextern C80 *gPlayerMotion;\nextern P80 *gPlayerActor;\nextern s32 D_8007B120;\nextern f32 D_8007B124;\ns32 randomInt();\nf32 func_80271E98(f32, u8);\n\n/* Sets the player's move speed each frame: it reads the motion height and, while the flagged state is active, keeps the speed up or down depending on how far the player is from that height; otherwise a timer re-rolls a random speed. */\nvoid updatePlayerMoveSpeed(void) {\n    f32 motionY = gPlayerMotion->unk28;\n\n    D_8007B124 = motionY;\n    if (D_8007B120 != 0 && *(f64 *)0x214A08 < __builtin_fabs(gPlayerActor->unk74 - motionY)) {\n        gPlayerActor->speed = *(f32 *)0x214A10;\n        if (motionY < gPlayerActor->unk74) {\n            gPlayerActor->speed = *(f32 *)0x214A28;\n        }\n    } else if (gPlayerActor->timer-- < 0) {\n        if (D_8007B120 == 0) {\n            f32 base = *(f32 *)0x214A14;\n            f32 lim;\n            f32 v;\n            gPlayerActor->speed = base;\n            if (randomInt() % 100 < 50) {\n                gPlayerActor->speed = *(f32 *)0x214A18;\n            }\n            lim = *(f32 *)0x214A1C;\n            v = func_80271E98(lim, gPlayerActor->unk3B);\n            if (v != base) {\n                gPlayerActor->timer = randomInt() % 25 + 0x37;\n                if (v > 0.0f && v < lim) {\n                    gPlayerActor->speed = *(f32 *)0x214A20;\n                }\n            }\n        } else {\n            s32 r = randomInt();\n            gPlayerActor->speed = *(f32 *)0x214A24;\n            gPlayerActor->timer = r % 30 + 0x32;\n            if (randomInt() % 100 < 60) {\n                gPlayerActor->speed = *(f32 *)0x214A28;\n            }\n        }\n    }\n    gPlayerMotion->unk10 = gPlayerActor->speed;\n}\n",
   "e7b2bd056de236599bd6ff052012da3374360748cd6fef6aae825b4716062b14": "typedef struct { u8 pad00[0x1C]; f32 angle; } Obj0700;\ntypedef struct {\n    u8 pad00[0x38];\n    u8 count;\n    u8 pad39[0xB];\n    s32 flags;\n    s32 flags2;\n    u8 pad4C[0x44];\n    u16 unk90;\n    u8 pad92[0xA];\n    s16 timer;\n    u8 pad9E[0x12];\n    f32 unkB0;\n    u8 padB4[8];\n    f32 unkBC;\n} State0700;\nextern Obj0700 *D_8006A4FC;\nextern State0700 *D_8007AFF8;\nvoid func_8027003C(void);\nvoid func_8027206C(s32, s32);\ns32 func_80113AD0(void);\nvoid func_80270090(s32);\nvoid func_802700F8(f32, f32, f32, s32, s32);\nvoid func_8027006C(void);\n\nvoid func_80280700(void) {\n    State0700 *state;\n    Obj0700 *obj;\n    u32 i;\n\n    func_8027003C();\n    func_8027206C(0, 0);\n    {\n        f32 angle = func_80113AD0() % 360;\n        f32 a = *(f32 *)0x214A2C;\n        f32 b = *(f32 *)0x214A30;\n        D_8006A4FC->angle = angle;\n        D_8007AFF8->unkB0 = a;\n        D_8007AFF8->unkBC = b;\n        D_8007AFF8->timer = 0xC;\n    }\n    D_8007AFF8->unk90 = 0;\n    D_8007AFF8->flags &= ~2;\n    D_8007AFF8->flags2 &= ~0x40;\n    D_8007AFF8->flags |= 0x20004;\n    func_80270090(2);\n    D_8007AFF8->flags &= ~0x08000000;\n    if (D_8007AFF8->count != 0) {\n        state = D_8007AFF8;\n        obj = D_8006A4FC;\n        i = 0;\n        do {\n            func_802700F8(0.0f, 0.0f, 0.0f, 1, 0);\n            i++;\n        } while (D_8007AFF8->count >= i);\n        D_8007AFF8->count = 1;\n        D_8006A4FC = obj;\n        D_8007AFF8 = state;\n    }\n    func_8027006C();\n}\n",
@@ -242810,7 +242591,7 @@
   "8355f3e94df2dc3223f2d867ac3cf39d3bf0609f77a1b67b51a850ddc28f2e69": "typedef struct { s32 w[3]; } Words3;\ntypedef struct {\n    u8 pad0[0xC];\n    f32 field_C;\n    s32 field_10;\n    u8 pad14[4];\n    Words3 field_18;\n    u8 pad24[0x2C];\n    f32 field_50;\n    f32 field_54;\n    u8 pad58[4];\n    f32 field_5C;\n    u8 pad60[0x13];\n    s8 field_73;\n} Record;\n\nf32 func_8022EC3C(f32);\nRecord *func_80296BC0(s32, void *, void *);\nextern char D_80036CE8[];\n\nvoid *func_802A07D0(s32 arg0, Words3 *arg1, f32 arg2, f32 arg3) {\n    Record *p = func_80296BC0(arg0, 0, D_80036CE8);\n    if (p != NULL) {\n        f32 scale, initial, limit, result;\n        p->field_18 = *arg1;\n        p->field_5C = arg2;\n        p->field_50 = *(f32 *)0x215EC0;\n        scale = func_8022EC3C(*(f32 *)0x215EC4);\n        initial = p->field_5C;\n        limit = *(f32 *)0x215EC8;\n        result = (limit - initial) * (scale + limit);\n        p->field_73 = 0;\n        p->field_C = arg3;\n        p->field_10 = 0;\n        p->field_54 = result;\n    }\n    return p;\n}\n",
   "614bbebcafbc09eb1d9b1cae664f5dd6c5faace6ae416fe004f47e2ead5f9bdb": "extern float effectAmountRate;\ns32 playPositionalSound();\ns32 randomInt();\nf32 randomFloatUpTo(f32);\ns32 func_80232BD8(s32, f32, s32);\nf32 func_8023B800();\ns32 spawnSurfaceEffect(f32, void *, s32, s32);\ns32 spawnSparkParticle(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);\nextern char stepperSoundPos[];\nextern char D_8007DB88[];\ninline static float scaleTimeFromOffset(f32 base, f32 offset)\n{\n  return ((*((f32 *) 0x215ED8)) - base) * offset;\n}\n\n/* Runs one stepper effect: a timer counts down, and at zero the state flips. State 0 plays the step sound and arms the next timer; state 1 rolls a random timer, sparks and surface dust while the step cycle runs. The cooldown at +0x10 ticks down every frame. */\nvoid updateStepperEffectState(void *arg0)\n{\n  f32 baseTime;\n  f32 timer;\n  f32 newTime;\n  f32 offset;\n  s8 state;\n  timer = (*((f32 *) (((s8 *) arg0) + 0x54))) - effectAmountRate;\n  *((f32 *) (((s8 *) arg0) + 0x54)) = timer;\n  if (timer <= 0.0f)\n  {\n    *((f32 *) (((s8 *) arg0) + 0x54)) = 0.0f;\n  }\n  state = *((s8 *) (((s8 *) arg0) + 0x73));\n  if (state == 0)\n  {\n    if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ECC)))\n    {\n      playPositionalSound(0x190, arg0, 0);\n      *((s8 *) (((s8 *) arg0) + 0x73)) = 1;\n      *((f32 *) (((s8 *) arg0) + 0x54)) = (f32) (*((f32 *) (((s8 *) arg0) + 0xC)));\n    }\n  }\n  else\n    if (state == 1)\n  {\n    if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ED0)))\n    {\n      baseTime = *((f32 *) 0x215ED4);\n      newTime = randomFloatUpTo(baseTime) + baseTime;\n      offset = *((f32 *) (((s8 *) arg0) + 0x5C));\n      newTime = scaleTimeFromOffset(offset, newTime);\n      *((s8 *) (((s8 *) arg0) + 0x73)) = 0;\n      *((f32 *) (((s8 *) arg0) + 0x54)) = newTime;\n    }\n    else\n    {\n      if ((!(randomInt() & 1)) && (func_80232BD8(arg0, 100.0f, 0) != 0))\n      {\n        spawnSparkParticle(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomInt() % 3), 0xFF, 0xFF, 0xFF, 2);\n      }\n      if (func_8023B800(stepperSoundPos, arg0) < (*((f32 *) 0x215EE0)))\n      {\n        if ((*((f32 *) (((s8 *) arg0) + 0x10))) <= 0.0f)\n        {\n          spawnSurfaceEffect(*((f32 *) 0x215EE4), arg0, 0, -1);\n          *((f32 *) (((s8 *) arg0) + 0x10)) = *((f32 *) 0x215EE8);\n        }\n      }\n    }\n  }\n  if ((*((f32 *) (((s8 *) arg0) + 0x10))) > 0.0f)\n  {\n    *((f32 *) (((s8 *) arg0) + 0x10)) -= effectAmountRate;\n  }\n}\n",
   "a098e75696e32eeec83a994c90179ee0295d23ad0bddb113aa808080a018863c": "void *func_80296BC0();\nextern f32 D_80036AF4;\nextern char D_80036CF0[];\ntypedef struct \n{\n  s32 w[3];\n} __repair_words3;\ntypedef struct \n{\n  unsigned char pad_0[4];\n  float field_4;\n  unsigned char pad_8[4];\n  float field_C;\n  float field_10;\n  int field_14;\n  unsigned char pad_18[56];\n  float field_50;\n  float field_54;\n  unsigned char pad_58[4];\n  float field_5C;\n  unsigned char pad_60[19];\n  signed char field_73;\n} __repair_record_temp_v0;\nvoid func_802A0AA8(s32 arg0, void *arg1)\n{\n  f32 old;\n  f32 temp_fv1;\n  f32 temp_fv1f;\n  void *temp_v0;\n  void *temp_v0_gc;\n  temp_v0 = func_80296BC0(arg0, 0, D_80036CF0);\n  do\n  {\n do { if (temp_v0 != NULL) { temp_v0_gc = temp_v0; temp_v0 = NULL; old = D_80036AF4; temp_fv1 = *((f32 *) 0x215EEC); *((__repair_words3 *) (((char *) temp_v0_gc) + 0x18)) = *((__repair_words3 *) (((s8 *) arg1) + 0x0)); ((__repair_record_temp_v0 *) temp_v0_gc)->field_73 = 0; ((__repair_record_temp_v0 *) temp_v0_gc)->field_14 = 0; temp_fv1f = D_80036AF4 + (*((f32 *) 0x215EF0)); ((__repair_record_temp_v0 *) temp_v0_gc)->field_54 = temp_fv1; ((__repair_record_temp_v0 *) temp_v0_gc)->field_5C = temp_fv1; ((__repair_record_temp_v0 *) temp_v0_gc)->field_10 = temp_fv1; ((__repair_record_temp_v0 *) temp_v0_gc)->field_C = temp_fv1; ((__repair_record_temp_v0 *) temp_v0_gc)->field_50 = (f32) (*((f32 *) 0x215EF4)); ((__repair_record_temp_v0 *) temp_v0_gc)->field_54 -= old; D_80036AF4 = temp_fv1f; if (temp_fv1 < temp_fv1f) { D_80036AF4 = 0.0f; } ((__repair_record_temp_v0 *) temp_v0_gc)->field_4 -= *((f32 *) 0x215EF8); } } while (0);\n  }\n  while (0);\n}\n",
-  "d7064195aefb5b2131353117e69e16a24a9fa45680b5e50cd542e04896a3d6ec": "#define arg0 p\ns32 func_80109318(s32, void *, s32);\ns32 func_80232BD8(void *, s32, s32);\nf32 func_8023B800(void *, s32 *);\ns32 func_80267F78(f32, void *, s32, s32);\ns32 func_802A0D54(void *);\nextern u8 D_8007558C[];\nextern u8 D_8007DB88[];\nstruct Vec3\n{\n  s32 x;\n  f32 y;\n  s32 z;\n};\nvoid func_802A0B68(u8 *p)\n{\n  struct Vec3 v;\n  f32 temp_fv0;\n  f32 temp_fv0f;\n  s32 var_s1;\n  temp_fv0 = (*((f32 *) (p + 0x54))) - (*((f32 *) (D_8007DB88 + 4)));\n  *((f32 *) (p + 0x54)) = temp_fv0;\n  if (temp_fv0 <= 0.0f)\n  {\n    *((f32 *) (p + 0x54)) = 0.0f;\n  }\n  if ((*((s8 *) (p + 0x73))) == 0)\n  {\n    if ((*((f32 *) (p + 0x54))) <= (*((f32 *) 0x215EFC)))\n    {\n      func_80109318(0x18B, arg0, 0);\n      *((s8 *) (p + 0x73)) = 1;\n      *((f32 *) (p + 0x54)) = (f32) (*((f32 *) (p + 0xC)));\n    }\n  }\n  else\n    if ((*((f32 *) (p + 0x54))) <= (*((f32 *) 0x215F00)))\n  {\n    *((s8 *) (p + 0x73)) = 0;\n    *((f32 *) (p + 0x54)) = (f32) (*((f32 *) (p + 0x10)));\n  }\n  else\n  {\n    if (func_80232BD8(arg0, 0x42C80000, 0) != 0)\n    {\n      func_802A0D54(arg0);\n    }\n    if ((*((f32 *) (p + 0x14))) <= 0.0f)\n    {\n      v = *((struct Vec3 *) p);\n      v.y += *((f32 *) 0x215F04);\n      var_s1 = 0;\n      if ((func_8023B800(D_8007558C, (s32 *) (&v)) < (*((f32 *) 0x215F08))) || ((v.y += *((f32 *) 0x215F0C), func_8023B800(D_8007558C, (s32 *) (&v)) < (*((f32 *) 0x215F10)))))\n      {\n        var_s1 = 1;\n      }\n do { if (var_s1 != 0) { func_80267F78(*((f32 *) 0x215F14), arg0, 3, -1); *((f32 *) (p + 0x14)) = *((f32 *) 0x215F18); } } while (0);\n    }\n  }\n  temp_fv0f = *((f32 *) (p + 0x14));\n  if (temp_fv0f > 0.0f)\n  {\n    *((f32 *) (p + 0x14)) = (f32) (temp_fv0f - (*((f32 *) (D_8007DB88 + 4))));\n  }\n}\n",
+  "b8ecc0422b145ffde20e74689852f1de05fe1e425b9e2e44f0d064f4cdc34f48": "s32 playPositionalSound(s32, void *, s32);\ns32 func_80232BD8(void *, s32, s32);\nf32 func_8023B800(void *, s32 *);\ns32 spawnSurfaceEffect(f32, void *, s32, s32);\ns32 func_802A0D54(void *);\nextern u8 stepperSoundPos[];\nextern u8 D_8007DB88[];\nstruct Vec3\n{\n  s32 x;\n  f32 y;\n  s32 z;\n};\n\n/* Pulses a sound on a timer: the emitter is on for its on-time, then off for its off-time. While on and the player is close, it spawns surface effects on a cooldown. */\nvoid updatePulseEmitter(u8 *emitter)\n{\n  struct Vec3 pos;\n  f32 timer;\n  f32 cooldown;\n  s32 nearby;\n  timer = (*((f32 *) (emitter + 0x54))) - (*((f32 *) (D_8007DB88 + 4)));\n  *((f32 *) (emitter + 0x54)) = timer;\n  if (timer <= 0.0f)\n  {\n    *((f32 *) (emitter + 0x54)) = 0.0f;\n  }\n  if ((*((s8 *) (emitter + 0x73))) == 0)\n  {\n    if ((*((f32 *) (emitter + 0x54))) <= (*((f32 *) 0x215EFC)))\n    {\n      playPositionalSound(0x18B, emitter, 0);\n      *((s8 *) (emitter + 0x73)) = 1;\n      *((f32 *) (emitter + 0x54)) = (f32) (*((f32 *) (emitter + 0xC)));\n    }\n  }\n  else\n    if ((*((f32 *) (emitter + 0x54))) <= (*((f32 *) 0x215F00)))\n  {\n    *((s8 *) (emitter + 0x73)) = 0;\n    *((f32 *) (emitter + 0x54)) = (f32) (*((f32 *) (emitter + 0x10)));\n  }\n  else\n  {\n    if (func_80232BD8(emitter, 0x42C80000, 0) != 0)\n    {\n      func_802A0D54(emitter);\n    }\n    if ((*((f32 *) (emitter + 0x14))) <= 0.0f)\n    {\n      pos = *((struct Vec3 *) emitter);\n      pos.y += *((f32 *) 0x215F04);\n      nearby = 0;\n      if ((func_8023B800(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F08))) || ((pos.y += *((f32 *) 0x215F0C), func_8023B800(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F10)))))\n      {\n        nearby = 1;\n      }\n do { if (nearby != 0) { spawnSurfaceEffect(*((f32 *) 0x215F14), emitter, 3, -1); *((f32 *) (emitter + 0x14)) = *((f32 *) 0x215F18); } } while (0);\n    }\n  }\n  cooldown = *((f32 *) (emitter + 0x14));\n  if (cooldown > 0.0f)\n  {\n    *((f32 *) (emitter + 0x14)) = (f32) (cooldown - (*((f32 *) (D_8007DB88 + 4))));\n  }\n}",
   "65489f4b6949a2a3265a3c4f55e8e9ab9e92208ae9f49f2369b9d1a082d3ee17": "s32 func_80113AD0(void);\nf32 func_8022EBE8(f32);\nf32 func_8022EC3C(f32);\ns32 func_80296698(s32);\nvoid *func_80296BC0(s32, void *, void *);\nextern s32 D_80036BAC;\nextern s32 D_80036C98;\n\ntypedef struct {\n    char pad0[0xC];\n    f32 mC;\n    char pad10[0x1C];\n    f32 m2C;\n    char pad30[0x8];\n    f32 m38;\n    char pad3C[0x10];\n    f32 m4C;\n    f32 m50;\n    f32 m54;\n    s32 m58;\n    f32 m5C;\n} Rec;\n\nvoid *func_802A0D54(s32 arg0) {\n    Rec *r;\n    f32 f;\n    f32 g;\n\n    r = func_80296BC0(arg0, &D_80036BAC, &D_80036C98);\n    if (r != NULL) {\n        r->m58 = 0;\n        f = (f32) func_80296698(0x2D);\n        r->m54 = f;\n        r->m50 = f;\n        g = func_8022EC3C(*(f32 *)0x215F1C) + *(f32 *)0x215F20;\n        r->m5C = *(f32 *)0x215F24;\n        r->m4C = g;\n        r->mC = g;\n        r->m2C = (f32) (func_80113AD0() % 360);\n        r->m38 = func_8022EBE8(*(f32 *)0x215F28);\n    }\n    return r;\n}\n",
   "7dd0b7ecf9b131d205f61f8b515e917c2d7c48ce64742d435f65f07531d71a25": "typedef struct { f32 x, y, z; } Vec3f;\ntypedef struct { s16 x, y, z, flag, s, t; u32 color; } Vert;\ntypedef struct { u8 pad0[4]; u8 w; u8 h; u8 pad6[10]; } Frame;\ntypedef struct { u8 pad0[0x14]; f32 step; } Timer;\ntypedef struct {\n    Vec3f pos; f32 mC; f32 m10; f32 m14; Vec3f vel; u8 pad24[8]; f32 angle; u8 pad30[8]; f32 spin; u8 pad3C[0x10];\n    f32 size; f32 maxLife; f32 life; f32 frame; f32 rate; u8 pad60[0x12]; u8 flags;\n} Particle;\nf32 cosRadians(f32);\nf32 sinRadians(f32);\nVert *allocTrailVertices(s32);\nvoid func_8022E6D0(Vert *, s32, s32, Particle *);\nFrame *effectGetHandle(s32);\nextern Frame *glowTexture;\nextern Timer effectClock;\n#define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))\n\n/* Moves and grows one sprite particle, fades its color over its life, and submits a textured quad for it. */ void updateSpriteParticle(Particle *particle) {\n    Vert *verts;\n    s32 frame;\n    f32 x, y;\n    u32 a;\n    u32 color;\n\n    particle->pos.x += particle->vel.x * effectClock.step;\n    particle->pos.y += particle->vel.y * effectClock.step;\n    particle->pos.z += particle->vel.z * effectClock.step;\n    particle->vel.y *= 0.98f;\n    particle->angle += particle->spin;\n    particle->size = particle->frame / particle->maxLife * particle->mC + 6.5f;\n    particle->frame += particle->rate * effectClock.step;\n    if (particle->frame > (s32) (particle->maxLife - 1.0f)) {\n        particle->frame = (s32) (particle->maxLife - 1.0f);\n        particle->life = 0.0f;\n    }\n    glowTexture = effectGetHandle(0x2D);\n    if (glowTexture != NULL) {\n        verts = allocTrailVertices(4);\n        if (verts != NULL) {\n            frame = particle->frame;\n            x = particle->size * (cosRadians(particle->angle * 0.017453294f) * 4.0f);\n            y = particle->size * (sinRadians(particle->angle * 0.017453294f) * 4.0f);\n            verts[0].z = 0;\n            verts[1].z = 0;\n            verts[2].z = 0;\n            verts[3].z = 0;\n            verts[0].x = x;\n            verts[1].y = -x;\n            verts[2].x = -x;\n            verts[3].y = x;\n            verts[0].y = y;\n            verts[1].x = y;\n            verts[2].y = -y;\n            verts[3].x = -y;\n            a = particle->life / particle->maxLife * 255.0f;\n            if (particle->flags & 2) {\n                color = PACK(255, 255, 255, a & 0xFF);\n            } else {\n                a &= 0xFF;\n                color = PACK(a, a, a, a);\n            }\n            verts[0].flag = 0;\n            verts[0].s = glowTexture[frame].w << 6;\n            verts[0].t = 0;\n            verts[0].color = color;\n            verts[1].flag = 0;\n            verts[1].s = glowTexture[frame].w << 6;\n            verts[1].t = glowTexture[frame].h << 6;\n            verts[1].color = color;\n            verts[2].flag = 0;\n            verts[2].s = 0;\n            verts[2].t = glowTexture[frame].h << 6;\n            verts[2].color = color;\n            verts[3].flag = 0;\n            verts[3].t = 0;\n            verts[3].s = 0;\n            verts[3].color = color;\n            func_8022E6D0(verts, frame, (particle->flags & 2) ? 6 : 0x46, particle);\n        }\n    }\n}\n",
   "17cf3493ea3532617266dd2ae3680ac087ae51e9d402c3a6ac27d0e9b4391045": "f32 sqrtf(f32, f32);\nf32 func_8022EC3C(f32);\nvoid *func_80296BC0();\nextern char D_80036CF8[];\nvoid *func_802A1140(s32 arg0, register void *arg1, f32 arg2, f32 arg3, f32 arg4, volatile s32 arg5, volatile f32 arg6, s8 arg7, s8 arg8, u8 arg9, volatile s32 arg10)\n{\n  f32 temp_fs0;\n  f32 temp_fv0f;\n  void *temp_v0;\n  temp_v0 = func_80296BC0(arg0, arg1, D_80036CF8);\n  if (temp_v0 != NULL)\n  {\n    f32 initial;\n    f32 scale;\n    s32 value5;\n    s32 value10;\n    do\n    {\n      *((s8 *) (((char *) temp_v0) + 0x73)) = 0;\n    }\n    while (0);\n    do\n    {\n      *((f32 *) (((char *) temp_v0) + 0x50)) = arg4;\n    }\n    while (0);\n    do\n    {\n      *((f32 *) (((char *) temp_v0) + 0x54)) = arg4;\n    }\n    while (0);\n    {\n      *((f32 *) (((char *) temp_v0) + 0xC)) = arg3;\n    }\n    scale = arg6;\n    initial = *((f32 *) 0x215F48);\n    {\n      *((f32 *) (((char *) temp_v0) + 0x58)) = scale;\n    }\n    value5 = arg5;\n    {\n      *((s8 *) (((char *) temp_v0) + 0x68)) = (s8) arg7;\n    }\n    {\n      *((s8 *) (((char *) temp_v0) + 0x69)) = (s8) arg8;\n    }\n    *((s8 *) (((char *) temp_v0) + 0x6A)) = (s8) arg9;\n    {\n      *((f32 *) (((char *) temp_v0) + 0x5C)) = arg2;\n    }\n    do\n    {\n      *((s32 *) (((char *) temp_v0) + 0x6C)) = value5;\n    }\n    while (0);\n    value10 = arg10;\n    do\n    {\n      *((s32 *) (((char *) temp_v0) + 0x24)) = 0;\n    }\n    while (0);\n    do\n    {\n      *((f32 *) (((char *) temp_v0) + 0x4C)) = initial;\n    }\n    while (0);\n    do\n    {\n      *((s8 *) (((char *) temp_v0) + 0x72)) = (s8) value10;\n    }\n    while (0);\n    temp_fs0 = -((sqrtf(*((f32 *) (((char *) arg1) + 8)), *((f32 *) (((char *) arg1) + 0))) - (*((f32 *) 0x215F4C))) * (*((f32 *) 0x215F50)));\n    temp_fv0f = func_8022EC3C(*((f32 *) 0x215F54)) + (*((f32 *) 0x215F58));\n    if (temp_fs0 > 0.0f)\n    {\n      if (temp_fs0 != (*((f32 *) 0x215F5C)))\n      {\n        do\n        {\n          *((f32 *) (((char *) temp_v0) + 0x30)) = temp_fv0f;\n        }\n        while (0);\n      }\n      else\n      {\n        goto block_7;\n      }\n    }\n    else\n      if (temp_fs0 <= (*((f32 *) 0x215F60)))\n    {\n      block_7:\n      *((f32 *) (((char *) temp_v0) + 0x30)) = (f32) (-temp_fv0f);\n\n    }\n    else\n    {\n      do\n      {\n        *((f32 *) (((char *) temp_v0) + 0x30)) = temp_fv0f;\n      }\n      while (0);\n    }\n  }\n  return temp_v0;\n}\n\n\n\n",
@@ -243521,7 +243302,7 @@
   "d08eeddc266663cf5c92c47eb25ca4080b8c4692ae7154a0a866f9171728aaf4": "typedef struct {\n    u32 game_code;\n    u16 company_code;\n    u16 start_page;\n    u8 status;\n    s8 reserved;\n    u16 data_sum;\n    u8 ext_name[4];\n    u8 game_name[16];\n} PfsDirE1B0;\ntypedef struct {\n    s32 status;\n    s32 queue;\n    s32 channel;\n    u8 pad0C[0x44];\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n} PfsE1B0;\ns32 func_80114D60();\ns32 func_802DECCC();\ns32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)\n{\n    PfsDirE1B0 dir;\n    s32 i;\n    s32 j;\n    s32 ret;\n    s32 err;\n\n    if (func_802DECCC(pfs) == 2) {\n        return 2;\n    }\n    for (j = 0; j < pfs->dir_size; j++) {\n        ret = func_80114D60(pfs->queue, pfs->channel, (u16)(pfs->dir_table + j), (u8 *)&dir);\n        if (ret != 0) {\n            return ret;\n        }\n        if (dir.company_code == company_code && dir.game_code == game_code) {\n            err = 0;\n            if (game_name != 0) {\n                for (i = 0; i < 16; i++) {\n                    if (dir.game_name[i] != game_name[i]) {\n                        err = 1;\n                        break;\n                    }\n                }\n            }\n            if (ext_name != 0 && !err) {\n                for (i = 0; i < 4; i++) {\n                    if (dir.ext_name[i] != ext_name[i]) {\n                        err = 1;\n                        break;\n                    }\n                }\n            }\n            if (!err) {\n                *file_no = j;\n                return ret;\n            }\n        }\n    }\n    *file_no = -1;\n    return 5;\n}\n",
   "08106f570a285756a7cbb62f4051f0ffde20a1ac2ae82a26805f8847df4691f4": "typedef struct { u32 hi, lo; } PakSerialWord;\ntypedef struct {\n    u32 repaired;\n    u32 random;\n    PakSerialWord serialMid;\n    PakSerialWord serialLow;\n    u16 deviceId;\n    u8 banks;\n    u8 version;\n    u16 checksum;\n    u16 invertedChecksum;\n} PakIdBlock;\ntypedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 pad[0x59];\n    u8 activeBank;\n} PakFsState;\n\ns32 contRamRead(void *, s32, u16, u8 *);\ns32 contRamWrite(void *, s32, u16, u8 *, s32);\ns32 pfsSelectBank(PakFsState *);\nu32 osGetCount(void);\n\nstatic inline void sumPakIdBlock(u16 *id, u16 *checksum, u16 *invertedChecksum) {\n    u16 data;\n    u32 j;\n\n    *checksum = *invertedChecksum = 0;\n    for (j = 0; j < 28; j += 2) {\n        data = *(u16 *)((u8 *)id + j);\n        *checksum += data;\n        *invertedChecksum += ~data;\n    }\n}\n\n#define PFS_ERRCK(x) ret = (x); if (ret != 0) return ret\n\n/* Rebuilds a damaged Controller Pak ID block: finds the usable bank count by probing each\n * bank's 32-byte block, copies the serial words from badId, recomputes checksums, and writes\n * the new ID to the four ID copies, then verifies the first copy. Returns 0 or an error code. */\ns32 repairPakIdBlock(PakFsState *pfs, PakIdBlock *badId, PakIdBlock *newId) {\n    s32 ret;\n    u8 temp[32];\n    u8 comp[32];\n    s32 i;\n    s32 bank;\n    u16 index[4];\n\n    if (pfs->activeBank != 0) {\n        pfs->activeBank = 0;\n        PFS_ERRCK(pfsSelectBank(pfs));\n    }\n    newId->repaired = -1;\n    newId->random = osGetCount();\n    {\n        u32 a, b;\n        a = badId->serialMid.hi;\n        b = badId->serialMid.lo;\n        newId->serialMid.hi = a;\n        newId->serialMid.lo = b;\n        a = badId->serialLow.hi;\n        b = badId->serialLow.lo;\n        newId->serialLow.hi = a;\n        newId->serialLow.lo = b;\n    }\n    for (bank = 0; bank < 62; bank++) {\n        pfs->activeBank = bank;\n        PFS_ERRCK(pfsSelectBank(pfs));\n        PFS_ERRCK(contRamRead(pfs->queue, pfs->channel, 0, temp));\n        temp[0] = bank | 0x80;\n        for (i = 1; i < 32; i++) {\n            temp[i] = ~temp[i];\n        }\n        PFS_ERRCK(contRamWrite(pfs->queue, pfs->channel, 0, temp, 0));\n        PFS_ERRCK(contRamRead(pfs->queue, pfs->channel, 0, comp));\n        for (i = 0; i < 32; i++) {\n            if (comp[i] != temp[i]) {\n                break;\n            }\n        }\n        if (i != 32) {\n            break;\n        }\n        if (bank > 0) {\n            pfs->activeBank = 0;\n            PFS_ERRCK(pfsSelectBank(pfs));\n            PFS_ERRCK(contRamRead(pfs->queue, pfs->channel, 0, temp));\n            if (temp[0] != 0x80) {\n                break;\n            }\n        }\n    }\n    pfs->activeBank = 0;\n    PFS_ERRCK(pfsSelectBank(pfs));\n    {\n        u16 f = bank > 0;\n        newId->deviceId = f | (badId->deviceId & 0xFFFE);\n    }\n    newId->banks = bank;\n    newId->version = badId->version;\n    sumPakIdBlock((u16 *)newId, &newId->checksum, &newId->invertedChecksum);\n    index[0] = 1;\n    index[1] = 3;\n    index[2] = 4;\n    index[3] = 6;\n    for (i = 0; i < 4; i++) {\n        PFS_ERRCK(contRamWrite(pfs->queue, pfs->channel, index[i], (u8 *)newId, 1));\n    }\n    PFS_ERRCK(contRamRead(pfs->queue, pfs->channel, 1, temp));\n    for (i = 0; i < 32; i++) {\n        if (temp[i] != ((u8 *)newId)[i]) {\n            return 0xA;\n        }\n    }\n    return 0;\n}\n",
   "521894221a16ea23fe1d0509f812dc4e0a6e51cb951108d677320acbd7e83b98": "s32 func_80114D60(s32, s32, u16, u16 *);\ns32 func_80115120(s32, s32, u16, u16 *, s32);\ns32 func_802DED94(void *);\n\nstatic inline void checksum_802DE618(u16 *data, u16 *sum, u16 *inv) {\n    u32 i;\n    u16 v;\n\n    *inv = 0;\n    *sum = 0;\n    for (i = 0; i < 0x1C; i += 2) {\n        v = *(u16 *)((u8 *)data + i);\n        *sum += v;\n        *inv += ~v;\n    }\n}\n\ns32 func_802DE618(u8 *arg0, u16 *arg1) {\n    u16 ids[4];\n    u16 sum;\n    u16 inv;\n    s32 r;\n    s32 i;\n    s32 j;\n\n    if (arg0[0x65] != 0) {\n        arg0[0x65] = 0;\n        r = func_802DED94(arg0);\n        if (r != 0) {\n            return r;\n        }\n    }\n    ids[0] = 1;\n    ids[1] = 3;\n    ids[2] = 4;\n    ids[3] = 6;\n    for (i = 1; i < 4; i++) {\n        r = func_80114D60(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[i], arg1);\n        if (r != 0) {\n            return r;\n        }\n        checksum_802DE618(arg1, &sum, &inv);\n        if (arg1[14] == sum && arg1[15] == inv) {\n            break;\n        }\n    }\n    if (i == 4) {\n        return 0xA;\n    }\n    for (j = 0; j < 4; j++) {\n        if (j != i) {\n            r = func_80115120(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[j], arg1, 1);\n            if (r != 0) {\n                return r;\n            }\n        }\n    }\n    return 0;\n}\n",
-  "5fc8973cd4eba630170ef63aad2201d5f79a97f4ef4605d8af9e4f8dbcec43c6": "typedef struct {\n    u32 repaired;\n    u32 random;\n    u64 serial_mid;\n    u64 serial_low;\n    u16 deviceid;\n    u8 banks;\n    u8 version;\n    u16 checksum;\n    u16 inverted_checksum;\n} PackId_802DE788;\n\ntypedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} Pfs_802DE788;\n\ns32 func_80114D60(void *, s32, u16, u8 *);\ns32 func_802DE330(Pfs_802DE788 *, PackId_802DE788 *, PackId_802DE788 *);\ns32 func_802DE618(Pfs_802DE788 *, PackId_802DE788 *);\ns32 func_802DED94(Pfs_802DE788 *);\n\nstatic inline void checksum_802DE788(u16 *temp, u16 *csum, u16 *icsum) {\n    u16 data;\n    u32 j;\n\n    *csum = *icsum = 0;\n    for (j = 0; j < 28; j += 2) {\n        data = *(u16 *)((u8 *)temp + j);\n        *csum += data;\n        *icsum += ~data;\n    }\n}\n\ns32 func_802DE788(Pfs_802DE788 *pfs) {\n    u8 temp[32];\n    PackId_802DE788 newid;\n    u16 sum;\n    u16 isum;\n    PackId_802DE788 *id;\n    s32 ret;\n    s32 i;\n\n    if (pfs->activebank != 0) {\n        pfs->activebank = 0;\n        ret = func_802DED94(pfs);\n        if (ret != 0) {\n            return ret;\n        }\n    }\n    ret = func_80114D60(pfs->queue, pfs->channel, 1, temp);\n    if (ret != 0) {\n        return ret;\n    }\n    checksum_802DE788((u16 *)temp, &sum, &isum);\n    id = (PackId_802DE788 *)temp;\n    if (((PackId_802DE788 *)temp)->checksum != sum || ((PackId_802DE788 *)temp)->inverted_checksum != isum) {\n        ret = func_802DE618(pfs, id);\n        if (ret == 10) {\n            ret = func_802DE330(pfs, id, &newid);\n            if (ret != 0) {\n                return ret;\n            }\n            id = &newid;\n        } else if (ret != 0) {\n            return ret;\n        }\n    }\n    if (!(id->deviceid & 1)) {\n        ret = func_802DE330(pfs, id, &newid);\n        if (ret != 0) {\n            return ret;\n        }\n        id = &newid;\n        if (!(newid.deviceid & 1)) {\n            return 11;\n        }\n    }\n    for (i = 0; i < 32; i++) {\n        pfs->id[i] = ((u8 *)id)[i];\n    }\n    pfs->version = id->version;\n    pfs->banks = id->banks;\n    pfs->dir_size = 16;\n    pfs->inode_table = 8;\n    pfs->inode_start_page = pfs->banks * 2 + 3;\n    pfs->minode_table = (pfs->banks + 1) * 8;\n    pfs->dir_table = pfs->minode_table + pfs->banks * 8;\n    ret = func_80114D60(pfs->queue, pfs->channel, 7, pfs->label);\n    if (ret != 0) {\n        return ret;\n    }\n    return 0;\n}\n",
+  "2d22c0e4f89aaf7837acc73cf880b63fe6139f1eed1076224a2e749cf10f705b": "typedef struct {\n    u32 repaired;\n    u32 random;\n    u64 serial_mid;\n    u64 serial_low;\n    u16 deviceid;\n    u8 banks;\n    u8 version;\n    u16 checksum;\n    u16 inverted_checksum;\n} PakIdBlock;\n\ntypedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 id[32];\n    u8 label[32];\n    s32 version;\n    s32 dir_size;\n    s32 inode_table;\n    s32 minode_table;\n    s32 dir_table;\n    s32 inode_start_page;\n    u8 banks;\n    u8 activebank;\n} PakFs;\n\ns32 contRamRead(void *, s32, u16, u8 *);\ns32 repairPakIdBlock(PakFs *, PakIdBlock *, PakIdBlock *);\ns32 func_802DE618(PakFs *, PakIdBlock *);\ns32 pfsSelectBank(PakFs *);\n\nstatic inline void sumPakIdBlock(u16 *temp, u16 *csum, u16 *icsum) {\n    u16 data;\n    u32 j;\n\n    *csum = *icsum = 0;\n    for (j = 0; j < 28; j += 2) {\n        data = *(u16 *)((u8 *)temp + j);\n        *csum += data;\n        *icsum += ~data;\n    }\n}\n\n/* Reads a controller pak's ID block, repairing it if needed, then sets up its filesystem layout. */\ns32 mountPakFs(PakFs *fs) {\n    u8 block[32];\n    PakIdBlock repairedId;\n    u16 sum;\n    u16 isum;\n    PakIdBlock *id;\n    s32 ret;\n    s32 i;\n\n    if (fs->activebank != 0) {\n        fs->activebank = 0;\n        ret = pfsSelectBank(fs);\n        if (ret != 0) {\n            return ret;\n        }\n    }\n    ret = contRamRead(fs->queue, fs->channel, 1, block);\n    if (ret != 0) {\n        return ret;\n    }\n    sumPakIdBlock((u16 *)block, &sum, &isum);\n    id = (PakIdBlock *)block;\n    if (((PakIdBlock *)block)->checksum != sum || ((PakIdBlock *)block)->inverted_checksum != isum) {\n        ret = func_802DE618(fs, id);\n        if (ret == 10) {\n            ret = repairPakIdBlock(fs, id, &repairedId);\n            if (ret != 0) {\n                return ret;\n            }\n            id = &repairedId;\n        } else if (ret != 0) {\n            return ret;\n        }\n    }\n    if (!(id->deviceid & 1)) {\n        ret = repairPakIdBlock(fs, id, &repairedId);\n        if (ret != 0) {\n            return ret;\n        }\n        id = &repairedId;\n        if (!(repairedId.deviceid & 1)) {\n            return 11;\n        }\n    }\n    for (i = 0; i < 32; i++) {\n        fs->id[i] = ((u8 *)id)[i];\n    }\n    fs->version = id->version;\n    fs->banks = id->banks;\n    fs->dir_size = 16;\n    fs->inode_table = 8;\n    fs->inode_start_page = fs->banks * 2 + 3;\n    fs->minode_table = (fs->banks + 1) * 8;\n    fs->dir_table = fs->minode_table + fs->banks * 8;\n    ret = contRamRead(fs->queue, fs->channel, 7, fs->label);\n    if (ret != 0) {\n        return ret;\n    }\n    return 0;\n}\n",
   "15d42132e1b89eeb209b31580f4c9687cdfb3049209bfb3c0e2e2e500c3c5674": "typedef struct {\n    s32 status;\n    void *queue;\n    s32 channel;\n    u8 pad0C[0x4A];\n    u16 indexBlockA;\n    u16 pad58;\n    u16 indexBlockB;\n    u8 pad5C[4];\n    s32 startWord;\n    u8 pad64;\n    u8 activeBank;\n} PakFsState;\n\ns32 pfsSelectBank(PakFsState *);\ns32 contRamRead(s32, s32, s32, u8 *);\ns32 contRamWrite(s32, s32, s32, u8 *, s32);\n\nstatic inline s32 checksum16(u8 *p, s32 n) {\n    s32 i, sum;\n    for (i = sum = 0; i < n; i++) {\n        sum += *p++;\n        sum &= 0xFFFF;\n    }\n    return sum;\n}\n\n/* Reads or writes one 256-byte index table (8 blocks of 32 bytes) in the Controller Pak.\n * mode 1 writes buf to both index copies after recomputing the checksum in buf[1];\n * mode 0 reads the table back, verifies its checksum, and restores from the other copy if it is bad.\n * set picks which of the two index-table sets (offset set * 8) to use. Returns 0 or an error code. */\ns32 pfsSyncIndexTable(PakFsState *pfs, u8 *buf, u8 mode, u8 set) {\n    s32 i;\n    s32 startWord;\n    s32 ret;\n    s32 sum;\n    u8 *p;\n\n    if (pfs->activeBank != 0) {\n        pfs->activeBank = 0;\n        ret = pfsSelectBank(pfs);\n        if (ret != 0) {\n            return ret;\n        }\n    }\n    startWord = 1;\n    if (set == 0) {\n        startWord = pfs->startWord;\n    }\n    if (mode == 1) {\n        buf[1] = checksum16(buf + startWord * 2, (0x80 - startWord) * 2);\n    }\n    p = buf;\n    for (i = 0; i < 8; i++) {\n        p = buf + (i << 5);\n        if (mode == 1) {\n            contRamWrite(pfs->queue, pfs->channel, (pfs->indexBlockA + set * 8 + i) & 0xFFFF, p, 0);\n            ret = contRamWrite(pfs->queue, pfs->channel, (pfs->indexBlockB + set * 8 + i) & 0xFFFF, p, 0);\n        } else {\n            ret = contRamRead(pfs->queue, pfs->channel, (pfs->indexBlockA + set * 8 + i) & 0xFFFF, p);\n        }\n        if (ret != 0) {\n            return ret;\n        }\n    }\n    if (mode != 0) {\n        return 0;\n    }\n    {\n        s32 wordSum = 0;\n        u8 *q = (u8 *)(startWord * 2 + (s32)buf);\n        s32 n = (0x80 - startWord) * 2;\n        s32 j;\n        for (j = wordSum; j < n; j++) {\n            wordSum += *q++;\n            wordSum &= 0xFFFF;\n        }\n        sum = wordSum;\n    }\n    if ((sum & 0xFF) != buf[1]) {\n        for (i = 0; i < 8; i++) {\n            contRamRead(pfs->queue, pfs->channel, (pfs->indexBlockB + set * 8 + i) & 0xFFFF, buf + i * 0x20);\n        }\n        if ((sum & 0xFF) != buf[1]) {\n            return 3;\n        }\n        for (i = 0; i < 8; i++) {\n            contRamWrite(pfs->queue, pfs->channel, (pfs->indexBlockA + set * 8 + i) & 0xFFFF, buf + i * 0x20, 0);\n        }\n        return 0;\n    }\n    for (i = 0; i < 8; i++) {\n        contRamWrite(pfs->queue, pfs->channel, (pfs->indexBlockB + set * 8 + i) & 0xFFFF, buf + i * 0x20, 0);\n    }\n    return 0;\n}\n",
   "5d696cd96b3cd9f266c1efd3e5a7dbc3e8bbf291efb6382185f158c2306ceef7": "u16 func_802DEC54(u8 *p, s32 n) {\n    int sum;\n    s32 i;\n    for (i = sum = 0; i < n; i++) {\n        sum += *p++;\n        sum &= 0xFFFF;\n    }\n    return sum;\n}",
   "ef5fc111389a06509ca4494bee6577909e2f3d776f1dba6e7cad9093bc30bfe4": "s32 func_802DEC84(u16 *arg0, u16 *arg1, u16 *arg2) {\n    u32 i = 0;\n    u16 t;\n    *arg2 = 0;\n    *arg1 = 0;\n    do {\n        t = *(u16 *)((u8 *)arg0 + i);\n        i += 2;\n        *arg1 += t;\n        *arg2 += ~t;\n    } while (i < 0x1C);\n    return 0;\n}",

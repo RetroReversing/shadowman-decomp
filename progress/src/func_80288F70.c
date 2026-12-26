@@ -50,7 +50,7 @@ s32 func_8026EE9C(s32);
 s32 func_8026F8FC(void);
 f32 playerTurnDelta(void);
 void func_80275B84(s32, f32);
-void func_802745C4(s32, s32, s32, s32);
+void selectPlayerState(s32, s32, s32, s32);
 void setPlayerState(u8);
 s32 func_80271F88(s32, s32);
 s32 func_8027206C(s32, s32);
@@ -100,7 +100,7 @@ void func_80288F70(void) {
 
     switch (gPlayerActor->unk3B) {
     case 0:
-        func_802745C4(0x18, 0x1A, 0x19, 0x4B);
+        selectPlayerState(0x18, 0x1A, 0x19, 0x4B);
         return;
     case 1:
         if (gPlayerActor->unk0C) {

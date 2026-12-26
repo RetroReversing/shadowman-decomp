@@ -22,7 +22,7 @@ void func_80270E0C(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
 void updatePlayerMoveSpeed(void);
-s32 func_802745C4(s32, s32, s32, s32);
+s32 selectPlayerState(s32, s32, s32, s32);
 s32 randomInt(void);
 void setPlayerState(u8);
 void func_80271F88(s32, s32);
@@ -97,7 +97,7 @@ s32 __repair_result_mode;
     mode = p8007AFF8->mode;
     switch (mode) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        selectPlayerState(-1, -1, -1, 0);
         return;
     case 2:
         gPlayerActor->cooldown = (f32)((randomInt() & 3) + 3);

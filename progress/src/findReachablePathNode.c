@@ -6,7 +6,7 @@ extern Rec761 *pathNodes;
 extern State761 sweepState;
 s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
 void func_80270238(u32, Item761 *);
-s32 func_8029224C(void);
+s32 getPathSearchDepth(void);
 
 /* Collects path nodes near the position within range, sorts them by distance, and returns the first reachable one, or -1. */
 s32 findReachablePathNode(Vec761 *arg0, f32 arg1) {
@@ -26,7 +26,7 @@ s32 findReachablePathNode(Vec761 *arg0, f32 arg1) {
         p = &candidates[1];
         first = p;
         last = &candidates[75];
-        n = func_8029224C();
+        n = getPathSearchDepth();
         i = n;
         rec = &pathNodes[n - 1];
         if (i != 0) {

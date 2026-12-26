@@ -1799,7 +1799,7 @@
 <g><title>func_80228CA0: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80228CE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTextScroll: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80228ED0: {&#x27;matched&#x27;: 1}</title>
@@ -2813,7 +2813,7 @@
 <g><title>sweepStartHitTriangles: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80241838: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSweepSegment: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80241A24: {&#x27;matched&#x27;: 1}</title>
@@ -4697,7 +4697,7 @@
 <g><title>func_802745BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802745C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>selectPlayerState: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802747B0: {&#x27;matched&#x27;: 1}</title>
@@ -4718,7 +4718,7 @@
 <g><title>func_80274BA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80274C6C: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestPathNextNode: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80274CD0: {&#x27;matched&#x27;: 1}</title>
@@ -5414,10 +5414,10 @@
 <g><title>func_802920F0: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8029215C: {&#x27;matched&#x27;: 1}</title>
+<g><title>runPathSearch: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8029224C: {&#x27;matched&#x27;: 1}</title>
+<g><title>getPathSearchDepth: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8029225C: {&#x27;matched&#x27;: 1}</title>
@@ -5744,7 +5744,7 @@
 <g><title>func_8029E488: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8029E4BC: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDebrisCloud: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateGlowEffect: {&#x27;matched&#x27;: 1}</title>
@@ -5810,7 +5810,7 @@
 <g><title>func_802A0AA8: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802A0B68: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePulseEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802A0D54: {&#x27;matched&#x27;: 1}</title>
@@ -5843,7 +5843,7 @@
 <g><title>func_802A1CA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802A1DE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawEffectPart: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnEffectInstance: {&#x27;matched&#x27;: 1}</title>
@@ -7961,7 +7961,7 @@
 <g><title>func_802DE618: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802DE788: {&#x27;matched&#x27;: 1}</title>
+<g><title>mountPakFs: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pfsSyncIndexTable: {&#x27;matched&#x27;: 1}</title>
