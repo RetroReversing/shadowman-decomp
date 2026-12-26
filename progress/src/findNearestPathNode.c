@@ -6,70 +6,71 @@ s32 func_8029224C();
 extern NearObj *pathNodes;
 extern s32 sweepState[];
 
+/* Finds the path node nearest to pos within radius that a clear sweep can reach; returns its index or -1. */
 s16 findNearestPathNode(f32 *pos, f32 radius)
 {
     NearItem heap[76];
-    f32 vec[3];
-    NearItem *p;
-    NearItem *first;
-    NearItem *end;
-    NearObj *obj;
-    s32 count;
-    s32 i;
-    u16 n;
+    f32 probe[3];
+    NearItem *cursor;
+    NearItem *begin;
+    NearItem *heapEnd;
+    NearObj *node;
+    s32 lastIndex;
+    s32 idx;
+    u16 remaining;
     f32 dx, dy, dz, dist;
 
     if (pathNodes != 0) {
         radius *= radius;
-        p = &heap[1];
-        first = p;
-        end = &heap[75];
-        count = func_8029224C();
-        i = count;
-        obj = &pathNodes[count - 1];
-        if (i != 0) {
-            f32 c1 = 50.0f;
-            f32 c2 = -150.0f;
-            f32 c3 = 150.0f;
+        cursor = &heap[1];
+        begin = cursor;
+        heapEnd = &heap[75];
+        lastIndex = func_8029224C();
+        idx = lastIndex;
+        node = &pathNodes[lastIndex - 1];
+        if (idx != 0) {
+            f32 heightOffset = 50.0f;
+            f32 minDy = -150.0f;
+            f32 maxDy = 150.0f;
             do {
-                i--;
-                dy = pos[1] - (obj->y + c1);
-                if (c2 < dy && dy < c3) {
-                    dx = pos[0] - obj->x;
-                    dz = pos[2] - obj->z;
+                idx--;
+                dy = pos[1] - (node->y + heightOffset);
+                if (minDy < dy && dy < maxDy) {
+                    dx = pos[0] - node->x;
+                    dz = pos[2] - node->z;
                     dist = dx * dx + dy * dy + dz * dz;
                     if (dist < radius) {
-                        if (end < p) {
+                        if (heapEnd < cursor) {
                             goto done;
                         }
-                        p->key = dist;
-                        p->val = i;
-                        p++;
+                        cursor->key = dist;
+                        cursor->val = idx;
+                        cursor++;
                     }
                 }
-                obj--;
-            } while (i != 0);
+                node--;
+            } while (idx != 0);
         }
     done:
-        n = p - first;
-        if (n != 0) {
-            func_8010C7A4(n - 1, heap);
-            p = first;
+        remaining = cursor - begin;
+        if (remaining != 0) {
+            func_8010C7A4(remaining - 1, heap);
+            cursor = begin;
             do {
-                obj = &pathNodes[p->val];
-                vec[0] = obj->x;
-                vec[1] = obj->y + 100.0f;
-                vec[2] = obj->z;
-                func_80240418(pos, vec, 1.0f, 3);
+                node = &pathNodes[cursor->val];
+                probe[0] = node->x;
+                probe[1] = node->y + 100.0f;
+                probe[2] = node->z;
+                func_80240418(pos, probe, 1.0f, 3);
                 if (sweepState[0x1E] == 0) {
-                    if (count < p->val) {
+                    if (lastIndex < cursor->val) {
                         return -1;
                     }
-                    return p->val;
+                    return cursor->val;
                 }
-                n--;
-                p++;
-            } while (n != 0);
+                remaining--;
+                cursor++;
+            } while (remaining != 0);
         }
     }
     return -1;

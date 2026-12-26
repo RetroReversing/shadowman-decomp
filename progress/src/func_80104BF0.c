@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocZeroed(s32, M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_80104980(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
-s32 func_80104BC0();                                /* extern */
+M2C_UNK loadBlobChunk(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
+s32 getBlobEntryWord();                                /* extern */
 extern M2C_UNK D_8004AE18;
 
 s32 func_80104BF0(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
 
-    temp_v0 = allocZeroed(func_80104BC0(), 3, 0);
-    func_80104980(arg1, temp_v0, arg0, &D_8004AE18);
+    temp_v0 = allocZeroed(getBlobEntryWord(), 3, 0);
+    loadBlobChunk(arg1, temp_v0, arg0, &D_8004AE18);
     return temp_v0;
 }

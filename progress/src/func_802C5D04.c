@@ -27,7 +27,7 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802BAAF8(SwingVec *, SwingVec *, f32);
 void launchLevelTarget(void);
 void func_802C651C(void);
-f32 func_802C880C(void *);
+f32 getSweepObjectHeading(void *);
 f32 fabsf(f32);
 
 static inline void swingRotate(SwingVec *out, SwingVec *in, f32 m[3][3]) {
@@ -89,7 +89,7 @@ void func_802C5D04(void) {
             func_802BAAF8(&start, &end, 1.0f);
             target_2 = sweepState.target;
             if (target_2 && sweepState.active && (target_2[1] & 8)) {
-                angle_1 = fabsf(func_802C880C(target_2) - levelTarget.angle);
+                angle_1 = fabsf(getSweepObjectHeading(target_2) - levelTarget.angle);
                 wrap_1 = 360.0f;
                 if (wrap_1 < angle_1) {
                     angle_1 -= wrap_1;
@@ -105,7 +105,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);sw
             func_802BAAF8(&start, &end, 1.0f);
             target_3 = sweepState.target;
             if (target_3 && sweepState.active && (target_3[1] & 8)) {
-                angle_2 = fabsf(func_802C880C(target_3) - levelTarget.angle);
+                angle_2 = fabsf(getSweepObjectHeading(target_3) - levelTarget.angle);
                 wrap_2 = 360.0f;
                 if (wrap_2 < angle_2) {
                     angle_2 -= wrap_2;
@@ -133,7 +133,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);sw
             levelTarget.velocity.z = 0.0f;
             queueEffectRequest(&levelTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
         } else {
-            levelTarget.angle = func_802C880C(target_4);
+            levelTarget.angle = getSweepObjectHeading(target_4);
         }
         func_802C651C();
         launchLevelTarget();

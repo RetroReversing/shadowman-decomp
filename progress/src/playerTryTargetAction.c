@@ -5,8 +5,8 @@ typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern f32 playerTurnDelta(Actor *);
 extern void setPlayerState(s32);
 extern void func_802776D8();
-extern void func_8026FCC4(Vec, Vec, f32);
-extern Weapon D_212078[];
+extern void setPlayerAimLine(Vec, Vec, f32);
+extern Weapon gWeaponTable[];
 extern Camera *gPlayerMotion;
 extern Vec levelTarget[];
 extern Vec playerAimOrigin;
@@ -41,9 +41,9 @@ extern f32 D_8007B0A4;
             playerAimTarget.y = levelTarget[3].y + *(f32 *)0x213F34;
             playerAimTarget.z = levelTarget[3].z;
             playerAimOrigin.x = gPlayerMotion->pos.x;
-            playerAimOrigin.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x213F38;
+            playerAimOrigin.y = gPlayerMotion->pos.y + gWeaponTable[gPlayerActor->unk40].unk30 + *(f32 *)0x213F38;
             playerAimOrigin.z = gPlayerMotion->pos.z;
-            func_8026FCC4(playerAimOrigin, playerAimTarget, *(f32 *)0x213F3C);
+            setPlayerAimLine(playerAimOrigin, playerAimTarget, *(f32 *)0x213F3C);
             if (D_8007B0A4 == 0.0f) {
                 gPlayerActor->unk54 = 1;
             }

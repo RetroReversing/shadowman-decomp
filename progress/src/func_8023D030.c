@@ -80,7 +80,7 @@ void buildRotationMatrix(f32 *, f32 *);
 void func_8023E928(Quat *, f32 *);
 void func_8023EE74(Quat *, f32 *);
 void matrixToQuat(f32 *, Quat *);
-void func_8023F364(Quat *, Quat *, Quat *, f32);
+void slerpQuat(Quat *, Quat *, Quat *, f32);
 void func_8023F678(Quat *, Quat *, f32);
 extern ChannelOrder D_2025F0;
 extern u8 D_8002D444[];
@@ -284,12 +284,12 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             qb.y = rk.to[1] * 0.000244140625f;
             qb.z = rk.to[2] * 0.000244140625f;
             qb.w = rk.to[3] * 0.000244140625f;
-            func_8023F364(&qa, &qb, &quat, f);
+            slerpQuat(&qa, &qb, &quat, f);
             if (ch == 2 && arg3 != NULL && arg3->time > 0) {
                 m = (f32)arg3->time - gFragVelocityScale * (f32)(D_8006A504 + 5);
                 arg3->time = m;
                 if (m > 0) {
-                    func_8023F364(&quat, &arg3->q, &quat, m * 0.0125f);
+                    slerpQuat(&quat, &arg3->q, &quat, m * 0.0125f);
                 } else {
                     arg3->time = 0;
                 }
@@ -464,7 +464,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     if (arg3 != NULL && arg3->weight != 0.0f) {
         matrixToQuat(arg2->m, &qa);
         func_8023E928(&qb, arg3->euler2);
-        func_8023F364(&qa, &qb, &qc, arg3->weight);
+        slerpQuat(&qa, &qb, &qc, arg3->weight);
         func_8023EE74(&qc, arg2->m);
     }
     range = &arg5->ranges[arg0];

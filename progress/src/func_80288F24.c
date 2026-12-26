@@ -16,11 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026F6BC(M2C_UNK);                     /* extern */
+M2C_UNK loadWeaponSlot(M2C_UNK);                     /* extern */
 extern void *gPlayerActor;
 
 void func_80288F24(void) {
     M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0xFFFEFFFF);
-    func_8026F6BC(0x20);
+    loadWeaponSlot(0x20);
     M2C_FIELD(gPlayerActor, s16 *, 0x90) = 0;
 }

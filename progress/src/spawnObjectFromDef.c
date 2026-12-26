@@ -35,7 +35,7 @@ s32 func_8021DD0C(s32, s32);
 Shape *func_8023A1D0(s32, s32);
 void *allocZeroedBlock(s32, s32, s32);
 void *func_8023B104(Model *);
-void func_80231380(Shape *, SVec *);
+void computeModelBounds(Shape *, SVec *);
 void buildObjectPoseMatrix(Vec *, Matrix *, Vec *);
 Task *func_80239398(s32, Object *, s32, void *, s32);
 s32 *func_80261408(void);
@@ -155,7 +155,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
             timer->m8 = extra->m10;
         }
     }
-    func_80231380(obj->shape, &obj->shape->centre);
+    computeModelBounds(obj->shape, &obj->shape->centre);
     obj->m71 = D_8005EA0C;
     buildObjectPoseMatrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);

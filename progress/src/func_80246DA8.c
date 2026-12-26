@@ -54,9 +54,9 @@ extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
 extern Flags6DA8 pendingSpawn;
 extern State6DA8 pendingLevel;
-void func_8023040C(s32);
+void flushCacheEntries(s32);
 void *loadRelocatedBlob(s32, s16, void *);
-void func_80229470(void *);
+void initTextWindow(void *);
 void func_802294D4(void *);
 
 void func_80246DA8(Arg6DA8 *arg0) {
@@ -64,7 +64,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
     Node6DA8 *node;
 
     cfg = D_202C28;
-    func_8023040C(0);
+    flushCacheEntries(0);
     if (arg0->unkE & 2) {
         cfg.unk0 = D_202AA8;
     } else {
@@ -73,7 +73,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
     D_8002C1BC = 1;
     D_80052778 = D_246C08;
     D_80072BB0 = loadRelocatedBlob((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (pendingLevel.unk8E << 1)), &cfg);
-    func_80229470(D_80072BB0->unk8);
+    initTextWindow(D_80072BB0->unk8);
     func_802294D4(gTextWindow);
     if ((u8 *)arg0 == D_8002DBB0) {
         node = D_80072BB0->unk8->unk4;

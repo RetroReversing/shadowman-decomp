@@ -1,12 +1,12 @@
 s16 *allocZeroedBlock(s32, s32, s32);
-s32 func_80104980(s32, void *, s32, s32 *);
-s32 func_80104BC0(s32, s32);
+s32 loadBlobChunk(s32, void *, s32, s32 *);
+s32 getBlobEntryWord(s32, s32);
 s32 func_8022FE7C(void *);
 s32 func_8023033C(void);
-s32 func_8023040C(s32);
-void *func_802304E0(s32);
+s32 flushCacheEntries(s32);
+void *allocCacheBlock(s32);
 s32 func_80261428(s32, void *);
-s32 func_802615E4(s32, s32, s32);
+s32 loadPointStateFile(s32, s32, s32);
 void func_802D0850(s32 *, s32, s32);
 extern s32 D_20DC40;
 extern s32 D_8004AE18;
@@ -22,9 +22,9 @@ s32 func_80260CA0(s32 arg0, s32 arg1)
   if (arg1 == (-1)) goto fail;
   if (arg0 == 0) return 0;
   func_8023033C();
-  func_8023040C(0);
-  src = func_802304E0(func_80104BC0(arg0, arg1));
-  func_80104980(arg1, src, arg0, &D_8004AE18);
+  flushCacheEntries(0);
+  src = allocCacheBlock(getBlobEntryWord(arg0, arg1));
+  loadBlobChunk(arg1, src, arg0, &D_8004AE18);
   base = src;
   if ((s16)src[0] != 0x4572) goto fail;
   if ((s16)src[1] != 0x7363) return 0;
@@ -60,8 +60,8 @@ valid:
     func_80261428(1, record);
   }
   func_8022FE7C(base);
-  func_802615E4(arg0, arg1, (u8 *)src - (u8 *)base);
-  func_8023040C(1);
+  loadPointStateFile(arg0, arg1, (u8 *)src - (u8 *)base);
+  flushCacheEntries(1);
   return 1;
 }
 

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 func_8010B764();
 s32 func_8010B900();
-s32 func_8026F6BC();
+s32 loadWeaponSlot();
 extern char D_209890[];
-extern char D_212078[];
+extern char gWeaponTable[];
 extern char D_800273F8[];
 extern char D_80027400[];
 extern char D_80027408[];
@@ -36,11 +36,11 @@ void func_8010B800(void *arg0) {
     if (!(temp_a2 & 2) && (M2C_FIELD(arg0, u16 *, 0x54) != 0)) {
         char *base = D_209890;
         if (((S_209890 *)(base + currentLevel * 0x34))->val == 1) {
-            __base_D_212078 = D_212078;
+            __base_D_212078 = gWeaponTable;
             temp_v0 = M2C_FIELD(((M2C_FIELD(gPlayerActor, u8 *, 0x40) * 0x6C) + __base_D_212078), u16 *, 6);
             if (M2C_FIELD(gPlayerActor, s16 *, 0x5A) < ((s32) ((s16) temp_v0 + ((u32) (temp_v0 << 0x10) >> 0x1F)) >> 1)) {
                 M2C_FIELD(arg0, u16 *, 0x50) = (u16) (temp_a2 | 2);
-                func_8026F6BC(M2C_FIELD(arg0, u8 *, 0x57));
+                loadWeaponSlot(M2C_FIELD(arg0, u8 *, 0x57));
             }
         }
         temp_v1 = M2C_FIELD(gPlayerActor, s16 *, 0x5A);

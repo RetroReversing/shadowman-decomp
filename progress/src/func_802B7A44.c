@@ -9,7 +9,7 @@ s32 spawnParticleAt(s32 *, f32 *, f32, f32);
 s32 playSpiritSound();
 s32 freeEffectNode();
 s32 func_802BA2B0();
-extern char D_212078[];
+extern char gWeaponTable[];
 extern void *gPlayerActor;
 typedef struct 
 {
@@ -99,7 +99,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
       {
         char *__base_D_212078_a1;
         var_f21 = *((f32 *) 0x217D10);
-        __base_D_212078_a1 = D_212078;
+        __base_D_212078_a1 = gWeaponTable;
         temp_v1 = (*((u16 *) (((char *) ((((Rec_func_802B7A44_arg1 *) arg1)->m40 * 0x6C) + __base_D_212078_a1)) + 0x46))) / 12;
         var_s1 = 0;
         if (temp_v1 < 0xDU)
@@ -134,7 +134,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
       }
       else
       {
-        __base_D_212078 = D_212078;
+        __base_D_212078 = gWeaponTable;
         var_f21 = ((f32) (*((u16 *) (((char *) ((((Rec_func_802B7A44_arg1 *) arg1)->m40 * 0x6C) + __base_D_212078)) + 0x46)))) * (*((f32 *) 0x217D38));
         temp_f0 = *((f32 *) 0x217D3C);
         if (var_f21 < temp_f0)

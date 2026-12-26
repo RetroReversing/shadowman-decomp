@@ -22,7 +22,7 @@ s32 func_802C4308(void);
 void func_802C5290(void);
 void func_802C651C(void);
 void func_802BAAF8(Vec5628 *, Vec5628 *, f32);
-f32 func_802C880C(Target5628 *);
+f32 getSweepObjectHeading(Target5628 *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 static inline void rotateByMatrix(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
@@ -64,7 +64,7 @@ void trySnapAimToTarget(void) {
             return;
         }
         {
-            f32 targetAngle = func_802C880C(sweepState.target);
+            f32 targetAngle = getSweepObjectHeading(sweepState.target);
             f32 angleDiff = fabsf(targetAngle - levelTarget.angle);
 
             if (angleDiff > 360.0f) {

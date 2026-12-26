@@ -20,7 +20,7 @@ extern u8 effectMatrices[];
 void queueEffectRequest();
 s32 checkStepperEffectClearance();
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-f32 func_802C880C();
+f32 getSweepObjectHeading();
 f32 probeTargetGround();
 
 /* Per-frame update for the stepper: decays fragment spin toward the sweep result, then queues the stepper's effect requests based on input and flag state. */ void updateStepperEffectRequests(void)
@@ -81,7 +81,7 @@ f32 probeTargetGround();
             fs1 = *(f32 *)0x218674;
             fs0f = *(f32 *)0x218678;
             do {
-                tmp = func_802C880C(sweepState.unk90);
+                tmp = getSweepObjectHeading(sweepState.unk90);
                 cur = *(f32 *)(temp_s1 + 0x1C);
                 tmp -= cur;
                 if (fs1f < tmp) {

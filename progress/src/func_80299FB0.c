@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 effectGetFrameCount(s32);                             /* extern */
-void *func_80296BC0(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
+void *allocParticle(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 extern M2C_UNK effectSourcePoints;
 extern M2C_UNK D_80036C80;
 
@@ -23,7 +23,7 @@ void *func_80299FB0(s32 arg0, M2C_UNK arg1, void *arg2, f32 arg3) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg1, &effectSourcePoints, &D_80036C80);
+    temp_v0 = allocParticle(arg1, &effectSourcePoints, &D_80036C80);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_6C = arg0;
         temp_fv0 = (f32) effectGetFrameCount(arg0);

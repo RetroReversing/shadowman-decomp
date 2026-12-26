@@ -17,38 +17,39 @@ void drawTextString(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
 f32 func_8022A308(void *, s16);
 void func_8022A358(void *, s16, f32 *, f32 *);
 
-void drawStaticTextLines(void *arg0, TextLine *line, s16 arg2) {
+/* Draws a linked list of text lines for one window, fading their alpha when useFade is set. */
+void drawStaticTextLines(void *window, TextLine *line, s16 useFade) {
     TextColor color;
-    f32 px, py;
+    f32 originX, originY;
     f32 fade;
     f32 limit;
     f32 alpha;
-    s16 x, y;
+    s16 penX, penY;
     u8 *font;
 
     if (line != NULL) {
-        func_8022A358(arg0, arg2, &px, &py);
-        fade = func_8022A308(arg0, arg2);
-        x = line->x;
-        y = line->y;
+        func_8022A358(window, useFade, &originX, &originY);
+        fade = func_8022A308(window, useFade);
+        penX = line->x;
+        penY = line->y;
         limit = *(f32 *)0x201E44;
         do {
             font = D_8002D180[line->font];
             color = line->color;
-            if (arg2 != 0) {
+            if (useFade != 0) {
                 alpha = color.a * fade;
                 color.a = (u32)alpha;
             }
             if (*(s32 *)&line->x != 0) {
-                x = line->x;
-                y = line->y;
+                penX = line->x;
+                penY = line->y;
             }
             if (line->width != 0) {
-                drawWrappedText(font, line->image[pendingLevel.language], x, y, line->unk1C, color, px, py, line->width);
+                drawWrappedText(font, line->image[pendingLevel.language], penX, penY, line->unk1C, color, originX, originY, line->width);
             } else {
-                drawTextString(font, line->image[pendingLevel.language], x, y, line->unk1C, color, px, py);
+                drawTextString(font, line->image[pendingLevel.language], penX, penY, line->unk1C, color, originX, originY);
             }
-            y += *font & 0x7F;
+            penY += *font & 0x7F;
             line = line->next;
         } while (line != NULL);
     }

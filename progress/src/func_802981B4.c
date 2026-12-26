@@ -20,7 +20,7 @@ extern f32 effectParticleIds;
 extern Vec802981B4 effectSourcePoints;
 s32 randomInt(void);
 f32 randomFloatUpTo(f32);
-Obj802981B4 *func_80296BC0(Obj802981B4 *, s32, void *);
+Obj802981B4 *allocParticle(Obj802981B4 *, s32, void *);
 
 void func_802981B4(Obj802981B4 *obj) {
     Obj802981B4 *spawn;
@@ -33,7 +33,7 @@ void func_802981B4(Obj802981B4 *obj) {
     obj->unk_24 += obj->unk_30;
     obj->unk_30 *= *(f32 *)0x215984;
     if (obj->pos.y < effectParticleIds) {
-        spawn = func_80296BC0(obj, 0, D_80036D80);
+        spawn = allocParticle(obj, 0, D_80036D80);
         if (spawn != NULL) {
             spawn->unk_54 = spawn->unk_50 = randomInt() % 40 + 70;
             spawn->unk_0C = randomFloatUpTo(*(f32 *)0x215988) + *(f32 *)0x21598C;

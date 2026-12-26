@@ -10,7 +10,7 @@ s32 func_80108B80(void);
 void waitPiDmaDone(void);
 void func_8022F360(void);
 void func_8022FE7C(s32);
-void func_8023040C(s32);
+void flushCacheEntries(s32);
 void func_80230A3C();
 void requestKindEffect(s32, s32, s32);
 void modelSlotRequest(s32, s8, s32);
@@ -77,7 +77,7 @@ s32 resetLevelRuntime(void) {
         func_8022FE7C(cameraState);
         cameraState = 0;
     }
-    func_8023040C(1);
+    flushCacheEntries(1);
     if (func_80108B80() == 0) {
         func_80107D8C(0x32, D_8007BF56, 1, 0x7F);
     }

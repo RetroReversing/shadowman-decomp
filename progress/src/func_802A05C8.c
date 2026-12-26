@@ -1,7 +1,7 @@
 s32 playPositionalSound(s32, void *, s32);
 f32 randomFloatUpTo(f32);
 s32 func_80232BD8(void *, f32, s32);
-void *func_80296BC0(void *, s32, s32 *);
+void *allocParticle(void *, s32, s32 *);
 extern s32 D_80036D10;
 extern f32 D_8007DB88[];
 typedef struct { char pad[12]; f32 scale; char pad2[0x44]; f32 timer; } TimerActor;
@@ -15,7 +15,7 @@ void func_802A05C8(TimerActor *actor) {
     if (timer <= step) {
         if (func_80232BD8(actor, 100.0f, 0)) {
             playPositionalSound(0x10E, actor, 0);
-            spawn = func_80296BC0(actor, 0, &D_80036D10);
+            spawn = allocParticle(actor, 0, &D_80036D10);
             if (spawn) {
                 f32 random = randomFloatUpTo(*(f32 *)0x215EA4);
                 f32 a = *(f32 *)0x215EA8;

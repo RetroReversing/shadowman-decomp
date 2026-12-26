@@ -20,7 +20,7 @@ typedef struct { u8 pad0[0xC]; Info1EB4 *info; u8 pad10[8]; s32 type; } Entry1EB
 typedef struct { u8 pad0[0xA]; s8 unkA; u8 padB[5]; f32 range; u8 pad14[0x58]; } Weapon1EB4;
 typedef struct { u8 pad0[0x18]; f32 pitch; f32 yaw; u8 pad20[4]; Vec1EB4 pos; } Camera1EB4;
 typedef struct { u8 pad0[0x18]; f32 pitch; } View1EB4;
-extern Weapon1EB4 D_212078[];
+extern Weapon1EB4 gWeaponTable[];
 extern f32 D_80044E9C;
 extern s32 D_8004588C;
 extern View1EB4 *stepHeightState;
@@ -55,7 +55,7 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
         if (!(player->flags & 0x8000000)) {
             return;
         }
-        targetWeight = D_212078[player->weapon].unkA;
+        targetWeight = gWeaponTable[player->weapon].unkA;
         if (targetWeight == 0.0f) {
             targetWeight = 1.0f;
         }
@@ -64,7 +64,7 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
             return;
         }
         angles[1] = player->yaw;
-        if (dist != 0.0f && dist < D_212078[player->weapon].range * D_212078[player->weapon].range) {
+        if (dist != 0.0f && dist < gWeaponTable[player->weapon].range * gWeaponTable[player->weapon].range) {
             player->flags |= 0x800000;
         }
     } else if (entry->type == 2) {

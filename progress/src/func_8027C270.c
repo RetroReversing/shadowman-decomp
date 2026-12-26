@@ -53,7 +53,7 @@ extern Actor *gPlayerActor;
 extern Cam *gPlayerMotion;
 extern f32 D_8005E9E0;
 extern S_D_80075568_Layout levelTarget;
-extern Rec212 D_212078[];
+extern Rec212 gWeaponTable[];
 
 s32 randomInt(void);
 s32 func_8026F760(f32);
@@ -97,7 +97,7 @@ void func_8027C270(void) {
         func_802745C4(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(D_212078[gPlayerActor->m40].m2C, 2);
+        func_8026FD80(gWeaponTable[gPlayerActor->m40].m2C, 2);
         return;
     case 2:
         func_80271F88(0, 0);
@@ -222,7 +222,7 @@ void func_8027C270(void) {
     } else {
         kind = func_80273800();
         if (kind != 0 && fabs(gPlayerMotion->m28 - levelTarget.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(D_212078[gPlayerActor->m40].m10) == 1) {
+            if ((u8)func_8026F760(gWeaponTable[gPlayerActor->m40].m10) == 1) {
                 if (kind == 1) {
                     gPlayerActor->mAA = 60;
                 }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK transformPointByMatrix(M2C_UNK *, s32, void *, void *); /* extern */
-void *func_80296BC0(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+void *allocParticle(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK effectSourcePoints;
 extern M2C_UNK D_80036D60;
 extern M2C_UNK effectMatrices;
@@ -23,7 +23,7 @@ void *func_802A3588(void *arg0, void *arg1, s32 arg2) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(&effectSourcePoints, 0, &D_80036D60);
+    temp_v0 = allocParticle(&effectSourcePoints, 0, &D_80036D60);
     if (temp_v0 != NULL) {
         temp_fv0 = *(f32 *)0x2160CC;
         M2C_FIELD(temp_v0, s32 *, 0x6C) = arg2;

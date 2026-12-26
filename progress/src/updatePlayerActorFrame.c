@@ -50,7 +50,7 @@ void func_80274A90(s32, void *, s32);
 void func_80271F88(s32, s32);
 u8 func_80272100(u8);
 void func_802D2B40(s32);
-extern Rec212078_8028C4B0 D_212078[];
+extern Rec212078_8028C4B0 gWeaponTable[];
 extern s32 D_800458F0;
 extern s32 gFragDecaySteps;
 extern G8028C4B0 *gPlayerMotion;
@@ -91,7 +91,7 @@ extern u8 D_8003632C[];
     if (gPlayerActor->m9E == -1) {
         stepPlayerSequence();
     }
-    if ((s16)D_212078[gPlayerActor->m40].m4 / 2 >= gPlayerActor->m5A) {
+    if ((s16)gWeaponTable[gPlayerActor->m40].m4 / 2 >= gPlayerActor->m5A) {
         gPlayerActor->mC0 = 1.0f;
     }
     updatePlayerDamage();

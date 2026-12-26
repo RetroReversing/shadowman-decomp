@@ -11,11 +11,11 @@ extern void streamRead(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
 extern void *allocZeroedBlock(s32, s32, s32);
 extern void *allocZeroed(s32, s32, s32);
-extern void *func_802304E0(s32);
+extern void *allocCacheBlock(s32);
 extern void *func_80230AA8(s32, u16);
 extern void memsetBytes(void *, s32, s32);
 extern void func_8022FE7C(void *);
-extern void func_80231380(void *, void *);
+extern void computeModelBounds(void *, void *);
 extern void func_80232DD0(void *, u16);
 extern void func_80232E84(void *, u16);
 extern void func_8023301C(void *, u16);
@@ -123,7 +123,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         buffer = allocZeroed(size, 2, 0);
         break;
       case 2:
-        buffer = func_802304E0(size);
+        buffer = allocCacheBlock(size);
         break;
       case 3:
         buffer = func_80230AA8(size, (u16) (((u32) flags) >> 8));
@@ -197,7 +197,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     entityStream = savedStream;
     closeFile(stream);
-    func_80231380(model, model + 0xC);
+    computeModelBounds(model, model + 0xC);
     S16(model, 0x3C) = 11;
   }
   else if (format == 1)
@@ -227,7 +227,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = allocZeroed(size, 2, 0);
         break;
       case 2:
-        aux = func_802304E0(size);
+        aux = allocCacheBlock(size);
         break;
       case 3:
         aux = func_80230AA8(size, (u16) (((u32) flags) >> 8));
@@ -313,7 +313,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = allocZeroed(skinSize, 2, 0);
         break;
       case 2:
-        aux = func_802304E0(skinSize);
+        aux = allocCacheBlock(skinSize);
         break;
       case 3:
         aux = func_80230AA8(skinSize, (u16) (((u32) flags) >> 8));
@@ -338,8 +338,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     aux += U16(skin, 0) * 12;
     S16(skin, 2) = n1;
     PTR(skin, 0xC) = aux;
-    PTR(skin, 0x10) = func_802304E0(U16(skin, 4) * 2);
-    PTR(skin, 0x14) = func_802304E0(cnt * 6);
+    PTR(skin, 0x10) = allocCacheBlock(U16(skin, 4) * 2);
+    PTR(skin, 0x14) = allocCacheBlock(cnt * 6);
     streamRead(PTR(skin, 0x18), 4, U16(skin, 0), stream);
     streamRead(PTR(skin, 8), 12, U16(skin, 0), stream);
     records = PTR(skin, 0xC);
@@ -356,7 +356,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       } while (i < U16(skin, 2));
     }
     streamRead(PTR(skin, 0x10), 2, U16(skin, 4), stream);
-    triples = func_802304E0(cnt * 6);
+    triples = allocCacheBlock(cnt * 6);
     streamRead(triples, 6, cnt, stream);
     for (i = 0; i < ((u32) cnt); i++)
     {
@@ -365,7 +365,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     closeFile(stream);
     *auxOut = skin;
     memcpy(PTR(model, 0x18), PTR(skin, 0x14), U16(model, 0x32) * 6);
-    attributes = func_802304E0(U16(model, 0x32) * 8);
+    attributes = allocCacheBlock(U16(model, 0x32) * 8);
     memcpy(attributes, PTR(model, 0x28), U16(model, 0x32) * 8);
     for (i = 0; i < U16(model, 0x32); i++)
     {

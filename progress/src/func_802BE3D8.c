@@ -35,7 +35,7 @@ M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK updateObjectVelocity(M2C_UNK *);                   /* extern */
-M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
+M2C_UNK updateFragmentVelocity(M2C_UNK *);                   /* extern */
 M2C_UNK updateWaterSurfaceEffects();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 effectGetHandle(M2C_UNK);                         /* extern */
@@ -56,7 +56,7 @@ M2C_UNK func_802BD554();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK func_802BDD60();                   /* extern */
 M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
-M2C_UNK func_802BE0A8(f32, f32, f32);               /* extern */
+M2C_UNK updateLevelTargetZones(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK updateLockOnTargets();                            /* extern */
@@ -435,7 +435,7 @@ block_19:
                 updateObjectVelocity((M2C_UNK *)&levelTarget);
 
             } else {
-                func_802673F0((M2C_UNK *)&levelTarget);
+                updateFragmentVelocity((M2C_UNK *)&levelTarget);
 
             }
             modelSlotRequest(activeModelBank, levelTarget.slot, 0);
@@ -458,7 +458,7 @@ block_19:
             temp_f20 = 0.0f;
             runSweepMove(&D_800453D8, temp_f20);
             func_802BAB68();
-            func_802BE0A8(levelTarget.position.x, levelTarget.position.y, levelTarget.position.z);
+            updateLevelTargetZones(levelTarget.position.x, levelTarget.position.y, levelTarget.position.z);
             if (D_8007DB9B == 0) {
                 updateWaterSurfaceEffects();
                 func_802CC1F0();

@@ -12,7 +12,7 @@ extern s32 D_80075560[];
 extern S80075568 levelTarget;
 extern S80075F20 pendingSpawn;
 void func_8023B8B8(void *, s32, s32, void *, void *, s32);
-s32 func_802304E0(s32);
+s32 allocCacheBlock(s32);
 void func_8022C730(s32, s32, s32);
 u8 *memcpy(u8 *, u8 *, s32);
 void func_802BFBB0(void *, f32);
@@ -50,9 +50,9 @@ void func_8022F17C(u8 arg0)
             }
           }
           func_8023B8B8(&D_8004AE38, n, n2, &levelTarget.obj, D_80075560, 0x8202);
-          levelTarget.buf = func_802304E0(0x4000);
+          levelTarget.buf = allocCacheBlock(0x4000);
           func_8022C730(idx, levelTarget.buf, 1);
-          D_80075560[1] = func_802304E0(levelTarget.obj->count << 3);
+          D_80075560[1] = allocCacheBlock(levelTarget.obj->count << 3);
           memcpy((u8 *)D_80075560[1], levelTarget.obj->rows, levelTarget.obj->count << 3);
           if (pendingSpawn.flags & 4) {
             func_802BFBB0(levelTarget.obj, 0.5f);

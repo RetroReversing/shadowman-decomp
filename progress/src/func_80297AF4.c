@@ -4,7 +4,7 @@ extern int D_80036B24;
 extern char D_80036D80[];
 u32 randomInt(void);
 f32 randomFloatUpTo(f32);
-void *func_80296BC0(s32, int *, char *);
+void *allocParticle(s32, int *, char *);
 
 typedef struct {
     u8 pad_00[0x4C];
@@ -24,7 +24,7 @@ void *func_80297AF4(s32 arg0) {
     f32 offset;
     S_func_80297AF4_result *result;
 
-    result = func_80296BC0(arg0, &effectSourcePoints, D_80036D80);
+    result = allocParticle(arg0, &effectSourcePoints, D_80036D80);
     if (result != NULL) {
         random = randomInt();
         scale = *(f32 *)0x215934;

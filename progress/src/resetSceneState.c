@@ -1,10 +1,10 @@
-s32 func_80104980(s32, s32, s32 *, s32 *);
+s32 loadBlobChunk(s32, s32, s32 *, s32 *);
 s32 releaseSoundEntry(s32);
 s32 waitPiDmaDone();
-s32 func_80225570();
+s32 flushFrameBufferCache();
 s32 func_8022B090();
-s32 func_8022B588(s32 *);
-s32 func_8022EFF4(s32 *, s32, s32);
+s32 requestDmaSync(s32 *);
+s32 relocateBlob(s32 *, s32, s32);
 void setRecordValueById(s32, s32);
 s32 func_8025FDC4();
 s32 entryHasStatus(s32);
@@ -52,7 +52,7 @@ void resetSceneState(void) {
     func_80266BA4(gPointListD, 0x10, &D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
-    func_8022B588(&gMenuState);
+    requestDmaSync(&gMenuState);
     func_8022B090();
     if (D_80075F4C != 0) {
         D_80030630[0x63] |= 8;
@@ -90,9 +90,9 @@ void resetSceneState(void) {
     }
     D_8002C1BC = 1;
     D_80052778 = &D_25DF9C;
-    func_80225570();
-    D_80074C20 = func_8022EFF4(&D_8004AE08, 1, D_8002C11C + 0x12E00);
-    func_80104980(0x4B, D_8002C11C, &D_8004AE08, &D_8004AE18);
+    flushFrameBufferCache();
+    D_80074C20 = relocateBlob(&D_8004AE08, 1, D_8002C11C + 0x12E00);
+    loadBlobChunk(0x4B, D_8002C11C, &D_8004AE08, &D_8004AE18);
     func_8025FDC4();
     {
         LevelEntry *e = (LevelEntry *)D_209890;

@@ -1,4 +1,4 @@
-void func_80235470(s32, s32, void *);
+void gatherSweepContacts(s32, s32, void *);
 extern s32 D_8002D320;
 extern s32 sweepNormalY;
 extern s32 D_8005EA58;
@@ -11,7 +11,7 @@ void func_802363A0(int __reuse_arg0, void *arg1) {
 
     temp_v1 = *(u16 *)((s8 *)arg1 + 0x7E);
     if ((temp_v1 & 1) && (!(temp_v1 & 0x200) || (D_8002D320 == 0))) {
-        func_80235470(D_8005EA58, *(s32 *)((s8 *)&sweepNormalY + 4), arg1);
+        gatherSweepContacts(D_8005EA58, *(s32 *)((s8 *)&sweepNormalY + 4), arg1);
         p = &sweepContacts;
         p[sweepContactCount * 3] = -1;
     }

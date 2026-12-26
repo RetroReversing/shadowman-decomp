@@ -25,7 +25,7 @@ extern void func_80107D8C(s32, s16, s32, s32);
 extern void func_80108AAC(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
-extern void func_8022B588(void *);
+extern void requestDmaSync(void *);
 extern void mtxMulPoint(f32, f32, f32, void *, void *);
 extern f32 func_8023B800(void *, void *);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
@@ -124,7 +124,7 @@ inline static u8 *inline_fn()
   skipSound:
     do
     {
-      func_8022B588(gMenuState);
+      requestDmaSync(gMenuState);
     }
     while (0);
     func_8022B090();

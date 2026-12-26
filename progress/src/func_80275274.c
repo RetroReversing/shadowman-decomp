@@ -42,7 +42,7 @@ typedef struct {
     u8 pad10[0x5C];
 } Weapon80275274;
 
-extern Weapon80275274 D_212078[];
+extern Weapon80275274 gWeaponTable[];
 extern s32 gPlayerMotion;
 extern Actor80275274 *gPlayerActor;
 
@@ -55,7 +55,7 @@ s32 func_80275274(s32 arg0, s32 arg1, s32 arg2) {
     if (!(gPlayerActor->unk44 & 0x1000)) {
         gPlayerActor->unk44 |= 0x1000;
         roll = (s32) randomInt() % 100;
-        if (D_212078[gPlayerActor->unk40].unkF < roll) {
+        if (gWeaponTable[gPlayerActor->unk40].unkF < roll) {
             setPlayerState(arg2);
             anim = gPlayerActor->unk10C->unk30[arg0].unk0;
             if (anim != 0) {

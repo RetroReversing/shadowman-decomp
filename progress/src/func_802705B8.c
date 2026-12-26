@@ -37,7 +37,7 @@ extern Node *pathNodes;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
 extern s32 currentLevel;
-extern KindInfo D_212078[];
+extern KindInfo gWeaponTable[];
 extern WeaponInfo D_209890[];
 extern s16 lastNearestNode;
 extern f32 D_8007B0A4;
@@ -52,7 +52,7 @@ s16 func_80292344(s16);
 s32 func_8029224C(void);
 void func_802776D8(s32);
 void func_8026F800(u8);
-void func_8026FCC4(Vec, Vec, f32);
+void setPlayerAimLine(Vec, Vec, f32);
 u16 func_80276148(void);
 f32 playerTurnDelta(void);
 f32 func_80272214(f32);
@@ -148,14 +148,14 @@ void func_802705B8(s32 arg0) {
     to.y = levelTarget.pos.y + -70.0f;
     to.z = levelTarget.pos.z;
     from.x = gPlayerMotion->pos.x;
-    from.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->kind].height + 60.000004f;
+    from.y = gPlayerMotion->pos.y + gWeaponTable[gPlayerActor->kind].height + 60.000004f;
     if (gPlayerActor->kind == 0x1F) {
         to.y += 100.0f;
     }
     from.z = gPlayerMotion->pos.z;
     D_8007B0A4 = gPlayerActor->unk6C;
     if (D_8007B0A4 == -1.0f) {
-        func_8026FCC4(from, to, 1.0f);
+        setPlayerAimLine(from, to, 1.0f);
         return;
     }
     gPlayerActor->unk6C = -1.0f;

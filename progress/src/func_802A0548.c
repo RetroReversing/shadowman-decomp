@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomInt(void);
-void *func_80296BC0();
+void *allocParticle();
 extern char D_80036CA0[];
 
 typedef struct { unsigned char pad_0[12]; float field_C; unsigned char pad_10[92]; int field_6C; } __repair_record_temp_v0;
@@ -23,7 +23,7 @@ void *func_802A0548(s32 arg0) {
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036CA0);
+    temp_v0 = allocParticle(arg0, 0, D_80036CA0);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_6C = 0;
         ((__repair_record_temp_v0*)temp_v0)->field_C = (f32) *(f32 *)0x215E9C;

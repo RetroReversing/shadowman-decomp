@@ -12,7 +12,7 @@ typedef struct Node_272F38 { struct Node_272F38 *next; s32 unk4; Obj_272F38 *obj
 void getLookAngles(Vec_272F38 *, Vec_272F38 *, f32 *);
 void setYRotationMatrix(f32);
 void mtxMulPoint(f32, f32, f32, f32 *, void *);
-extern Type_272F38 D_212078[];
+extern Type_272F38 gWeaponTable[];
 extern u8 gRotationMatrix[];
 extern Node_272F38 ***gPointGroupTable;
 extern Obj_272F38 *gPlayerMotion;
@@ -40,7 +40,7 @@ f32 __repair_phase_t;
   a = gPlayerMotion->state;
   if (a->mode == 3 || a->mode == 0xF || a->mode == 0) return;
   if (!(a->flags2 & 0x2000)) {
-    if (!(a->flags & 0x80) || (a->flags2 & 0x80) || a->mode == 0x10 || a->mode == 6 || a->mode == 0xE || a->mode == 0xD || a->mode == 9 || D_212078[a->type].radius == 0.0f) return;
+    if (!(a->flags & 0x80) || (a->flags2 & 0x80) || a->mode == 0x10 || a->mode == 6 || a->mode == 0xE || a->mode == 0xD || a->mode == 9 || gWeaponTable[a->type].radius == 0.0f) return;
   }
   for (node = *gPointGroupTable[gPlayerMotion->team]; node != NULL; node = node->next) {
     if (node->next == NULL) break;
@@ -49,7 +49,7 @@ f32 __repair_phase_t;
     if (obj == gPlayerMotion) continue;
     if (other->mode == 0 || other->mode == 3) continue;
     if (!(other->flags & 0x80) || (other->flags2 & 0x80)) continue;
-    r = D_212078[other->type].radius;
+    r = gWeaponTable[other->type].radius;
     if (!(r > 0.0f)) continue;
     r *= 2.0f;
     r2 = r * r;
@@ -68,7 +68,7 @@ f32 __repair_phase_t;
       if (!(b->flags2 & 0x2000) && (b->mode == 9 || b->mode == 6)) return;
       if (a->unk3C == 3 && b->unk3C == 3 && !(a->flags & 0x1000) && !(b->flags & 0x1000)) return;
       if (!(b->flags & 0x1000) && b->unk3C == 3) return;
-      r = D_212078[b->type].radius;
+      r = gWeaponTable[b->type].radius;
       if (d < r * r) {
         b->unk4E++;
         b->flags |= 0x20;
@@ -91,10 +91,10 @@ f32 __repair_phase_t;
           __repair_phase_t = obj->rot.y;
           if (__repair_phase_t - ang[1] + 180.0f > 180.0f) {
             __repair_phase_t += 90.0f;
-            b->unk5C = D_212078[gPlayerActor->type].unkD;
+            b->unk5C = gWeaponTable[gPlayerActor->type].unkD;
           } else {
             __repair_phase_t -= 90.0f;
-            b->unk5C = -D_212078[gPlayerActor->type].unkD;
+            b->unk5C = -gWeaponTable[gPlayerActor->type].unkD;
           }
           if (__repair_phase_t < 0.0f) __repair_phase_t += 360.0f;
           if (__repair_phase_t > 360.0f) __repair_phase_t -= 360.0f;

@@ -73,7 +73,7 @@ s32 func_80268AF8();
 void effectDrawRibbon();
 s32 func_80268E6C();
 s32 queuePointEffect();
-void func_8026B858();
+void emitEntryEffectPair();
 void releaseSoundEntry();
 void func_8026413C();
 void loadSlotEffectParams();
@@ -202,7 +202,7 @@ void func_8026BA68(s32 arg0) {
             if (D_80075500[arg0] == 0) {
                 D_80075500[arg0] = queuePointEffect(stepperSoundPos, 0x7F, D_216C56);
             }
-            func_8026B858(arg0);
+            emitEntryEffectPair(arg0);
             if (pendingLevel.unk48[arg0] == 1) {
                 func_8029FB2C(stepperSoundPos, 2.0f, pendingLevel.e[arg0].f6C * 300.0f, (u32)(pendingLevel.e[arg0].f6C * 250.0f) & 0xFF,
                               (u32)(pendingLevel.e[arg0].f6C * 143.0f) & 0xFF, 0);
@@ -232,7 +232,7 @@ void func_8026BA68(s32 arg0) {
                 D_80075500[arg0] = 0;
             }
             pendingLevel.e[arg0].f6C -= pendingLevel.e[arg0].f6C * 0.25f;
-            func_8026B858(arg0);
+            emitEntryEffectPair(arg0);
         }
         break;
     }

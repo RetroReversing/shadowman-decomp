@@ -6,7 +6,7 @@ s32 func_8022DEA0(void);
 void func_8022DEB0(void);
 void func_8022F084(void);
 void func_8022FE7C(s32);
-void func_8023040C(s32);
+void flushCacheEntries(s32);
 void func_80230DF8(s32);
 typedef struct { u32 w0; u32 w1; } Gfx2;
 extern s16 gfxClipWidth;
@@ -17,7 +17,7 @@ extern s32 gInputFlags;
 extern s32 gInputPressed;
 extern s32 D_80052778;
 extern Gfx2 *D_8005387C;
-extern u8 D_80059540[];
+extern u8 gIntensityTable[];
 extern s32 D_80059644;
 extern s32 D_80059648;
 extern s32 D_80059668;
@@ -34,7 +34,7 @@ void func_80228904(void) {
     temp_v0 = D_8005387C++;
     temp_v0->w0 = 0xE200001C;
     temp_v0->w1 = 0x0F0A4000;
-    queueSpriteRecord(0, 0, gfxClipWidth, gfxClipHeight, D_8002C11C, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);
+    queueSpriteRecord(0, 0, gfxClipWidth, gfxClipHeight, D_8002C11C, 0, 0, 2, gIntensityTable[0x50], gIntensityTable[0x50], gIntensityTable[0x50], 0xFF);
     if (!(func_8022DEA0() & 0xFF)) {
         if (D_8007DB68[3] & 0x7F00) {
             gInputFlags = -1;
@@ -44,7 +44,7 @@ void func_80228904(void) {
             func_802255C0();
             func_8022AD94(D_80059648);
             func_8022FE7C(D_80059644);
-            func_8023040C(1);
+            flushCacheEntries(1);
         } else if (updateTextWindow() == 0) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;
         }

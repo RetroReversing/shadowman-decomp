@@ -25,7 +25,7 @@ typedef struct {
     u8 slotIdx;
 } TexObject;
 
-extern TlbManager D_8004B420;
+extern TlbManager gDmaManager;
 extern u8 D_80080000[];
 s16 allocTlbSlot();
 void listRemove();
@@ -45,48 +45,48 @@ void mapObjectPages(s32 flagsIn, TexObject *obj, s32 unusedArg, u8 *pageIds)
   {
     list = pageIds - 1;
   }
-  if ((list[0] != 0xFF) && (D_8004B420.entry[list[0]].slotIdx != 0xFF))
+  if ((list[0] != 0xFF) && (gDmaManager.entry[list[0]].slotIdx != 0xFF))
   {
-    idx = D_8004B420.entry[list[0]].slotIdx;
-    D_8004B420.slot[idx].phys1 = obj->pageTag;
+    idx = gDmaManager.entry[list[0]].slotIdx;
+    gDmaManager.slot[idx].phys1 = obj->pageTag;
   }
   else
-    if ((list[1] != 0xFF) && (D_8004B420.entry[list[1]].slotIdx != 0xFF))
+    if ((list[1] != 0xFF) && (gDmaManager.entry[list[1]].slotIdx != 0xFF))
   {
-    idx = D_8004B420.entry[list[1]].slotIdx;
-    D_8004B420.slot[idx].phys0 = obj->pageTag;
+    idx = gDmaManager.entry[list[1]].slotIdx;
+    gDmaManager.slot[idx].phys0 = obj->pageTag;
   }
   else
   {
     idx = allocTlbSlot();
     if (flags & 1)
     {
-      D_8004B420.slot[idx].phys1 = obj->pageTag;
+      gDmaManager.slot[idx].phys1 = obj->pageTag;
       if (list[0] != 0xFF)
       {
-        PageEntry *e0 = &D_8004B420.entry[list[0]];
-        D_8004B420.slot[idx].phys0 = e0->pageTag;
+        PageEntry *e0 = &gDmaManager.entry[list[0]];
+        gDmaManager.slot[idx].phys0 = e0->pageTag;
         e0->slotIdx = idx;
-        listRemove(D_8004B420.pageListHead, e0);
-        listAppend(D_8004B420.pageListHead, e0);
+        listRemove(gDmaManager.pageListHead, e0);
+        listAppend(gDmaManager.pageListHead, e0);
       }
     }
     else
     {
-      D_8004B420.slot[idx].phys0 = obj->pageTag;
+      gDmaManager.slot[idx].phys0 = obj->pageTag;
       if (list[1] != 0xFF)
       {
-        e = &D_8004B420.entry[list[1]];
-        D_8004B420.slot[idx].phys1 = e->pageTag;
+        e = &gDmaManager.entry[list[1]];
+        gDmaManager.slot[idx].phys1 = e->pageTag;
         e->slotIdx = idx;
-        listRemove(D_8004B420.pageListHead, e);
-        listAppend(D_8004B420.pageListHead, e);
+        listRemove(gDmaManager.pageListHead, e);
+        listAppend(gDmaManager.pageListHead, e);
       }
     }
-    D_8004B420.slot[idx].vpage = flags & 0xFFFE;
+    gDmaManager.slot[idx].vpage = flags & 0xFFFE;
   }
   obj->flags = flags;
   obj->slotIdx = idx;
   *pageIds = obj->pageTag;
-  tlbSetEntry(idx, 0, D_8004B420.slot[idx].vpage << 12, (D_8004B420.slot[idx].phys0 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (D_8004B420.slot[idx].phys0 << 12)) : (-1), (D_8004B420.slot[idx].phys1 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (D_8004B420.slot[idx].phys1 << 12)) : (-1), 7);
+  tlbSetEntry(idx, 0, gDmaManager.slot[idx].vpage << 12, (gDmaManager.slot[idx].phys0 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys0 << 12)) : (-1), (gDmaManager.slot[idx].phys1 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys1 << 12)) : (-1), 7);
 }

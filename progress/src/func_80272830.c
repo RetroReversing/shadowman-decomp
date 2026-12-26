@@ -105,7 +105,7 @@ void func_80274A3C(Ai2830 *);
 void func_802BA2CC(Ai2830 *, Obj2830 *);
 void func_802D2EA4(void *);
 extern const u8 D_212038[];
-extern const Type2830 D_212078[];
+extern const Type2830 gWeaponTable[];
 extern u8 D_276424[];
 extern s32 D_8002C0F0;
 extern u16 D_80030C52;
@@ -175,8 +175,8 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     obj->unk18.x = rot->x;
     obj->unk18.y = rot->y;
     obj->unk18.z = rot->z;
-    obj->unk64 = func_8023A1D0(D_212078[type].unk4C, D_212078[type].unk50);
-    obj->unk80 = func_8021DD0C(D_212078[type].unk4C, D_212078[type].unk52);
+    obj->unk64 = func_8023A1D0(gWeaponTable[type].unk4C, gWeaponTable[type].unk50);
+    obj->unk80 = func_8021DD0C(gWeaponTable[type].unk4C, gWeaponTable[type].unk52);
     obj->unk68 = NULL;
     obj->unk6C = NULL;
     obj->unkC.x = 0.0f;
@@ -185,8 +185,8 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     obj->unk30 = 1.0f;
     obj->unk0.x = obj->unk0.y = obj->unk0.z = 0.0f;
     obj->unk72 = D_80030C52;
-    if (D_212078[type].unk54 != NULL) {
-        obj->unk68 = func_8023B104(D_212078[type].unk54);
+    if (gWeaponTable[type].unk54 != NULL) {
+        obj->unk68 = func_8023B104(gWeaponTable[type].unk54);
     }
     ai = D_8007AFB0 = allocZeroedBlock(sizeof(Ai2830), 2, 0);
     D_8007AFB0->pos = obj->unk24;
@@ -200,22 +200,22 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     D_8007AFB0->unk22 = -1;
     D_8007AFB0->unk24 = -2;
     D_8007AFB0->unk34 = -1;
-    D_8007AFB0->unk5A = D_212078[type].unk4;
-    D_8007AFB0->unk41 = D_212078[type].unk48;
-    model = D_212078[type].unk58;
+    D_8007AFB0->unk5A = gWeaponTable[type].unk4;
+    D_8007AFB0->unk41 = gWeaponTable[type].unk48;
+    model = gWeaponTable[type].unk58;
     if (model != NULL) {
-        if (D_8007B018[D_212078[type].unk68] == NULL) {
-            D_8007B018[D_212078[type].unk68] = func_8026ED38(D_8004ADF8, D_212078[type].unk68 + 0x36);
-            func_8026E0BC(D_8004ADF8, D_212078[type].unk66, D_8007B018[D_212078[type].unk68], D_212038[type], model);
+        if (D_8007B018[gWeaponTable[type].unk68] == NULL) {
+            D_8007B018[gWeaponTable[type].unk68] = func_8026ED38(D_8004ADF8, gWeaponTable[type].unk68 + 0x36);
+            func_8026E0BC(D_8004ADF8, gWeaponTable[type].unk66, D_8007B018[gWeaponTable[type].unk68], D_212038[type], model);
         }
         func_8023DCBC(model);
         anim = D_8007AFB0->unk10C = allocZeroedBlock(sizeof(Anim2830), 2, 0);
-        anim->unk30 = D_8007B018[D_212078[type].unk68];
+        anim->unk30 = D_8007B018[gWeaponTable[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
         anim->unk1C = anim->unk1A = anim->unk18 = 0;
         anim->unk1E = anim->unk20 = anim->unk22 = -1;
-        anim->unk48 = func_8023CA10(D_212078[type].unk4C, D_212078[type].unk64);
+        anim->unk48 = func_8023CA10(gWeaponTable[type].unk4C, gWeaponTable[type].unk64);
         func_8023CD3C(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
         anim->unk40 = allocZeroedBlock(anim->unk3E * 0x40, 2, 0);
@@ -284,8 +284,8 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     if (slot != -1) {
         D_8004EC90[slot] = node;
     }
-    if (D_212078[type].unk5C != NULL) {
-        D_212078[type].unk5C(obj);
+    if (gWeaponTable[type].unk5C != NULL) {
+        gWeaponTable[type].unk5C(obj);
     }
     if (func_8026E698(pos) == 0x7F) {
         D_8007AFB0 = obj->unk6C;

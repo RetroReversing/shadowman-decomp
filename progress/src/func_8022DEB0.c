@@ -9,15 +9,15 @@ typedef struct {
 extern FadeStateDEB0 D_80059848;
 extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 gFragDecaySteps;
-extern u8 D_80059540[256];
+extern u8 gIntensityTable[256];
 extern u8 D_80036AF8[], gMenuState[];
 extern void *jtbl_202100[];
 void queueTexRect(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
-s32 func_8022B588(s32);
+s32 requestDmaSync(s32);
 void func_8022B090(void);
 void func_8022FE7C(void *);
 #define FADE_U8(value, addr) ({ f32 fadeValue = (value); u32 fadeResult; if (!(*(f32 *)(addr) <= fadeValue)) { fadeResult = (s32)fadeValue; } else { fadeResult = (s32)(fadeValue - *(f32 *)(addr)); fadeResult |= 0x80000000; } (u8)fadeResult; })
-#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; func_8022B588((s32)gMenuState); func_8022B090(); }
+#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; requestDmaSync((s32)gMenuState); func_8022B090(); }
 void func_8022DEB0(void)
 {
     f32 opacity;
@@ -105,7 +105,7 @@ case6: {
             u8 *entryPtr;
             f32 entry;
             u32 converted;
-            entryPtr = &D_80059540[amount];
+            entryPtr = &gIntensityTable[amount];
             entry = *(volatile u8 *)entryPtr;
             if (opacity < entry) {
                 f32 entryValue;

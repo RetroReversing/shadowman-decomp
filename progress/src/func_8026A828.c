@@ -85,7 +85,7 @@ typedef struct {
 extern SpawnGlobals pendingLevel;
 s32 func_8021DD0C(s32, s16);
 void func_80230D88(u16, SpawnModel **);
-void func_80231380(SpawnModel *, void *);
+void computeModelBounds(SpawnModel *, void *);
 SpawnNode *func_80239398(s32 *, SpawnObject *, s32, void *, s32);
 void *func_8023A1D0(s32, s32);
 void applyActorScale(SpawnObject *);
@@ -245,7 +245,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     if (D_203A10[type].effect != 0) {
         obj->effect = func_8023B104(D_203A10[type].effect);
     }
-    func_80231380(obj->model, (u8 *)obj->model + 0xC);
+    computeModelBounds(obj->model, (u8 *)obj->model + 0xC);
     obj->unk71 = D_8005EA0C;
     applyActorScale(obj);
     obj->node = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);

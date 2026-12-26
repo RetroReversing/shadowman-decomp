@@ -13,8 +13,8 @@ extern s32 D_8004AE18;
 extern s8 D_8007DB7E;
 
 s32 allocZeroed(s32, s32, s32);
-s32 func_80104980(s16, s32, s32, s32 *);
-s32 func_80104BC0(s32, s16);
+s32 loadBlobChunk(s16, s32, s32, s32 *);
+s32 getBlobEntryWord(s32, s16);
 s32 func_80221E98(s32, u16);
 void func_802D5B40(void);
 
@@ -25,10 +25,10 @@ void func_80228ED0(s32 arg0, s16 arg1)
     s32 val;
 
     func_802D5B40();
-    temp_v0 = allocZeroed(func_80104BC0(arg0, arg1) + 1, 2, 0);
+    temp_v0 = allocZeroed(getBlobEntryWord(arg0, arg1) + 1, 2, 0);
     base = (Rec670 *)&D_80059670;
     base->f4 = temp_v0;
-    func_80104980(arg1, temp_v0, arg0, &D_8004AE18);
+    loadBlobChunk(arg1, temp_v0, arg0, &D_8004AE18);
     base->f0 = temp_v0;
     base->f10 = 0;
     base->f4 = temp_v0;

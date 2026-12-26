@@ -21,7 +21,7 @@ typedef struct { u8 p0[0xC]; f32 v0, v1, v2; u8 p18[0xC]; Vec3 pos; } Player;
 typedef struct { u8 p0[0x3B]; u8 f3B; u8 p3C[4]; u8 f40; u8 p41[0x3F]; f32 f80; } Glob;
 typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f38; u8 p3C[0x30]; } Tbl;
 
-extern Tbl D_212078[];
+extern Tbl gWeaponTable[];
 extern s32 gFragTimeSteps[];
 extern u16 D_80052776;
 extern Player *gPlayerMotion;
@@ -35,12 +35,12 @@ u8 func_8010BE98(Actor *, s32);
 void turnPlayerMotion(f32);
 f32 func_802403D4(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
-s16 func_8010D28C(Vec3 *, s32, s32);
+s16 findVisiblePathNode(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
 u8 func_8010D1B0(Actor *, f32);
 u8 func_8010D988(Actor *);
 u8 func_8010C5E8(Actor *, Vec3 *, s32);
-void func_8010CED8(Script *, Actor *, s32);
+void updatePlayerSteering(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
 void func_8010D13C(Actor *, u8 *, s32);
 void spawnSurfaceEffect(f32, Vec3 *, s32, s32);
@@ -210,12 +210,12 @@ s32 __repair_phase_t;
                 f32 dz = levelTarget.pos.z - gPlayerMotion->pos.z;
                 dist = __builtin_fabsf(dx * dx + dz * dz);
                 if (dist < n) {
-                    spawnSurfaceEffect((f32)(D_212078[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
+                    spawnSurfaceEffect((f32)(gWeaponTable[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
                     s->flag = 1;
                 }
             }
             g1 = gPlayerMotion->pos;
-            g1.y += D_212078[gPlayerActor->f40].f38;
+            g1.y += gWeaponTable[gPlayerActor->f40].f38;
             g2.x = g1.x + gPlayerMotion->v0 * 10.0f;
             g2.y = g1.y + gPlayerMotion->v1 * 10.0f;
             g2.z = g1.z + gPlayerMotion->v2 * 10.0f;
@@ -262,7 +262,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D28C(&gPlayerMotion->pos, a->f3C, a->f40);
+                a->f2C = findVisiblePathNode(&gPlayerMotion->pos, a->f3C, a->f40);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
@@ -296,7 +296,7 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 23:
-            func_8010CED8(s, a, s->cur->arg);
+            updatePlayerSteering(s, a, s->cur->arg);
             break;
         case 24:
             switch (s->state) {
@@ -313,7 +313,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &levelTarget.pos, D_212078[gPlayerActor->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &levelTarget.pos, gWeaponTable[gPlayerActor->f40].f10)) s->flag = 1;
             break;
         case 26:
             next = s->base + s->cur->arg;

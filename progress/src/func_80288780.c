@@ -61,7 +61,7 @@ extern void *jtbl_2150D0[];
 
 void releaseSoundEntry(s8 *);
 u32 randomInt(void);
-s32 func_8026F078(s32);
+s32 updatePlayerTurn(s32);
 s32 func_8026F8FC(void);
 s32 playerTryTargetAction(f32, s32);
 void setPlayerState(u8);
@@ -211,7 +211,7 @@ Lcase4:
     gPlayerActor->unk9C = (randomInt() & 4) * 10;
     goto Ldone;
 Lcase5:
-    if ((u8)func_8026F078(2) == 1) {
+    if ((u8)updatePlayerTurn(2) == 1) {
         gPlayerActor->unk54 = 0xA;
         gPlayerActor->unk3C = 2;
         goto Ldone;

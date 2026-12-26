@@ -1,7 +1,7 @@
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 mtxFromAngles(f32 *, f32 *);
-void *func_80296BC0(void *, s32, s32 *);
+void *allocParticle(void *, s32, s32 *);
 extern s32 D_80036DA8;
 
 typedef struct { f32 f0; f32 f4; f32 f8; f32 fC; u8 pad_10[0x8]; f32 f18; f32 f1C; f32 f20; u8 pad_24[0x28]; f32 f4C; f32 f50; f32 f54; f32 f58; f32 f5C; u8 pad_60[0xC]; s32 f6C; } Rec;
@@ -15,7 +15,7 @@ void *func_8029B6C4(void *arg0, f32 *arg1) {
     f32 t18;
     f32 x, y, z;
 
-    r = func_80296BC0(arg0, 0, &D_80036DA8);
+    r = allocParticle(arg0, 0, &D_80036DA8);
     if (r != 0) {
         fs = *(f32 *)0x215B8C;
         r->f0 = r->f0 + randomFloatRange(fs);

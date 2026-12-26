@@ -24,7 +24,7 @@ typedef struct {
     s8 f72;
 } Rec;
 
-Rec *func_80296BC0(void *, s32, s32 *);
+Rec *allocParticle(void *, s32, s32 *);
 
 Rec *spawnSparkle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     f32 in[3];
@@ -34,7 +34,7 @@ Rec *spawnSparkle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     f32 x, y, z;
     f32 scale;
 
-    r = func_80296BC0(arg0, 0, &D_80036D98);
+    r = allocParticle(arg0, 0, &D_80036D98);
     if (r != 0) {
         r->f6C = 7; r->f50 = r->f54 = 15.0f; r->f58 = 2.0f; r->fC = r->f4C = 48.0f;
         r->f0 += randomFloatRange(1.2f);

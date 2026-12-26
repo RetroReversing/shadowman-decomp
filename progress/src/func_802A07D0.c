@@ -15,11 +15,11 @@ typedef struct {
 } Record;
 
 f32 randomFloatUpTo(f32);
-Record *func_80296BC0(s32, void *, void *);
+Record *allocParticle(s32, void *, void *);
 extern char D_80036CE8[];
 
 void *func_802A07D0(s32 arg0, Words3 *arg1, f32 arg2, f32 arg3) {
-    Record *p = func_80296BC0(arg0, 0, D_80036CE8);
+    Record *p = allocParticle(arg0, 0, D_80036CE8);
     if (p != NULL) {
         f32 scale, initial, limit, result;
         p->field_18 = *arg1;

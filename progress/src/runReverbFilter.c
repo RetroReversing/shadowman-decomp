@@ -52,7 +52,7 @@ extern char D_00102364[];
 void func_80116750(char *, char *, s32);
 Acmd *saveReverbBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *loadReverbBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *func_80112AB0(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
+Acmd *buildReverbDelayCmds(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
 Acmd *func_80112F9C(void *lp, s32 buff, s32 count, Acmd *p);
 
 /* Builds the RSP command list for one reverb pass: runs the source filter,
@@ -95,7 +95,7 @@ Acmd *runReverbFilter(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, A
         } else {
             cmd = loadReverbBuffer(fx, inPtr, bufA, outCount, cmd);
         }
-        cmd = func_80112AB0(fx, delay, bufB, outCount, cmd);
+        cmd = buildReverbDelayCmds(fx, delay, bufB, outCount, cmd);
 
         if (delay->ffcoef) {
             aMix(cmd++, 0, (u16)delay->ffcoef, bufA, bufB);

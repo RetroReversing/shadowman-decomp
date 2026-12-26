@@ -1,10 +1,10 @@
 typedef struct { s32 w[3]; } Words3;
-void *func_80296BC0(s32, s32, void *);
+void *allocParticle(s32, s32, void *);
 extern char D_80036C60[];
 void *spawnEffectParticle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Words3 *arg4, Words3 *arg5, f32 arg6, f32 arg7)
 {
   Words3 *temp_v0;
-  temp_v0 = func_80296BC0(arg2, arg3, D_80036C60);
+  temp_v0 = allocParticle(arg2, arg3, D_80036C60);
   if (temp_v0 != NULL)
   {
     *(s32 *)((char *) temp_v0 + 0x6C) = arg0;

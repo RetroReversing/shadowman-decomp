@@ -1,13 +1,13 @@
 f32 sqrtf(f32, f32);
 f32 randomFloatUpTo(f32);
-void *func_80296BC0();
+void *allocParticle();
 extern char D_80036CF8[];
 void *spawnSparkParticle(s32 arg0, register void *arg1, f32 arg2, f32 arg3, f32 arg4, volatile s32 arg5, volatile f32 arg6, s8 arg7, s8 arg8, u8 arg9, volatile s32 arg10)
 {
   f32 temp_fs0;
   f32 temp_fv0f;
   void *temp_v0;
-  temp_v0 = func_80296BC0(arg0, arg1, D_80036CF8);
+  temp_v0 = allocParticle(arg0, arg1, D_80036CF8);
   if (temp_v0 != NULL)
   {
     f32 initial;

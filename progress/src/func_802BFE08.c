@@ -88,7 +88,7 @@ u8 entryHasStatus(s32);
 void updateWaterSurfaceEffects(void);
 void setGameFlag(s32);
 void func_802BDFA8(f32, f32, f32);
-void func_802BE0A8(f32, f32, f32);
+void updateLevelTargetZones(f32, f32, f32);
 void func_802BF468(s32);
 void func_802BF8EC(void);
 void func_802BFC3C(void);
@@ -186,7 +186,7 @@ void func_802BFE08(void)
     func_8023CEE0(&levelTarget, &effectMatrices);
     modelSlotRequest(activeModelBank, levelTarget.room, 1);
     func_802BDFA8(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z);
-    func_802BE0A8(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z);
+    updateLevelTargetZones(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z);
     if (pendingLevel.m23 == 0) {
         updateWaterSurfaceEffects();
         func_802CC1F0();

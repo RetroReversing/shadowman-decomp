@@ -3,7 +3,7 @@ extern s16 D_8004EC24;
 extern s8 D_8004EC82;
 extern s8 D_8007AFA4;
 extern void *gPlayerActor;
-s32 func_8026F6BC();
+s32 loadWeaponSlot();
 s32 func_8027003C();
 s32 func_8027006C();
 
@@ -21,7 +21,7 @@ void func_8028C2E4(s32 arg0) {
     temp_copy = *(s32 *)((s8 *)gPlayerActor + 0x44);
     D_8007AFA4 = 0;
     *(s32 *)((s8 *)gPlayerActor + 0x44) = temp_copy | 0x10;
-    func_8026F6BC(0x2F, gPlayerActor);
-    func_8026F6BC(0x1F);
+    loadWeaponSlot(0x2F, gPlayerActor);
+    loadWeaponSlot(0x1F);
     func_8027006C();
 }

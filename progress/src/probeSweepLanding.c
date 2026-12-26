@@ -15,7 +15,7 @@ void startEffectSlot(s32, s32);
 f32 func_802BAAF8(V3_C3E58 *, V3_C3E58 *, f32);
 void func_802C0C1C(s32);
 s32 func_802C3E08(void);
-f32 func_802C880C(void *);
+f32 getSweepObjectHeading(void *);
 extern V3_C3E58 D_218414;
 extern s32 gInputFlags;
 extern s32 D_80030E54;
@@ -69,7 +69,7 @@ static inline void rot_C3E58(V3_C3E58 *out, V3_C3E58 *in, f32 (*m)[3]) {
         f32 hit = func_802BAAF8(&obj->pos, &end, 1.0f);
         if (sweepState.unk_90 != NULL && hit != old &&
             (sweepState.unk_90[1] & 8) && func_802C3E08() != 0) {
-            h = func_802C880C(sweepState.unk_90);
+            h = getSweepObjectHeading(sweepState.unk_90);
             d = __builtin_fabsf(obj->unk_1C - h);
             if (*(f32 *)0x218424 < d) {
                 d = *(f32 *)0x218428 - d;

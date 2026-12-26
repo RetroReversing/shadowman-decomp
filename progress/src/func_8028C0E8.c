@@ -8,7 +8,7 @@ void func_8026F8E8(V3_8028C0E8, V3_8028C0E8, s32, s32, s32);
 extern Obj_8028C0E8 *gPlayerMotion;
 extern State_8028C0E8 sweepState;
 extern Unk_8028C0E8 *gPlayerActor;
-extern Ent_8028C0E8 D_212078[];
+extern Ent_8028C0E8 gWeaponTable[];
 
 void func_8028C0E8(void) {
     V3_8028C0E8 end;
@@ -23,7 +23,7 @@ void func_8028C0E8(void) {
     func_802403F8(&start, &end, 10.0f, 1);
     func_8026F8E8(start, end, 0xFF, 0, 0xFF);
     if (sweepState.unk78 == 1 && sweepState.unk84 > 0.0f) {
-        gPlayerActor->unkB0 = sweepState.unk84 - D_212078[gPlayerActor->unk40].unk30;
+        gPlayerActor->unkB0 = sweepState.unk84 - gWeaponTable[gPlayerActor->unk40].unk30;
     } else {
         gPlayerActor->unkB0 = *(f32 *)0x215340;
     }

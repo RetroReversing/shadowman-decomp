@@ -36,7 +36,7 @@ typedef struct {
 } Object802D0B28;
 
 void func_8022265C(void);
-void func_80231380(Model802D0B28 *, u8 *);
+void computeModelBounds(Model802D0B28 *, u8 *);
 void func_802315A0(Model802D0B28 *, Model802D0B28 *);
 void func_802339EC(void);
 Object802D0B28 *findModelBankObject(s32, s32);
@@ -119,7 +119,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 D_8005E9F8 = sweepMesh->unk28;
                 D_8005E9DC = sweepMesh->unk3A;
                 if (sweepMesh->unk12 == 0) {
-                    func_80231380(sweepMesh, sweepMesh->unkC);
+                    computeModelBounds(sweepMesh, sweepMesh->unkC);
                     func_802315A0(sweepMesh, sweepMesh);
                     func_802339EC();
                 }
@@ -167,7 +167,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
         loadEntityRecord(slot, idx, sweepMesh, activeSkin);
         sweepMesh->unk3E = 2;
         if (sweepMesh->unk12 == 0) {
-            func_80231380(sweepMesh, sweepMesh->unkC);
+            computeModelBounds(sweepMesh, sweepMesh->unkC);
             func_802315A0(sweepMesh, sweepMesh);
             func_802339EC();
         }

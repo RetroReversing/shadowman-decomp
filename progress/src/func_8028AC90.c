@@ -7,7 +7,7 @@ extern s8 D_8004EC80;
 void func_8027003C(void);
 void func_8027006C(void);
 void func_8027206C(s32, s32, s32);
-void func_8026F6BC(s32);
+void loadWeaponSlot(s32);
 
 void func_8028AC90(s32 arg0) {
     u8 *base;
@@ -27,7 +27,7 @@ void func_8028AC90(s32 arg0) {
     *(s32 *)(gPlayerActor + 0x44) &= 0xF7FFFFFF;
     D_8004EC20 = -1;
     D_8004EC80 = 0;
-    func_8026F6BC(0x2D);
-    func_8026F6BC(0x2C);
+    loadWeaponSlot(0x2D);
+    loadWeaponSlot(0x2C);
     func_8027006C();
 }

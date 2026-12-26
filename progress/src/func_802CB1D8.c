@@ -22,7 +22,7 @@ f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 void updateLevelTargetSweep(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
-f32 func_802C880C(void *);
+f32 getSweepObjectHeading(void *);
 s32 checkStepperEffectClearance(void);
 f32 sweepLevelTargetHeight(Vec3 *);
 f32 probeAimClearance(Vec3 *);
@@ -70,7 +70,7 @@ void func_802CB1D8(void) {
         sweepMesh = sweepState.hit;
         object = sweepState.object;
         if (object && hit != zero) {
-            *(f32 *)((u8 *)model + 0x1C) = func_802C880C(object);
+            *(f32 *)((u8 *)model + 0x1C) = getSweepObjectHeading(object);
         }
     }
 

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026F6BC(u8);                          /* extern */
+M2C_UNK loadWeaponSlot(u8);                          /* extern */
 M2C_UNK func_8027003C();                            /* extern */
 M2C_UNK func_8027006C();                            /* extern */
 M2C_UNK func_8027206C(M2C_UNK, M2C_UNK);            /* extern */
@@ -39,7 +39,7 @@ void func_8027DA98(void) {
         M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) | 0x1000);
         M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x02000000);
     }
-    func_8026F6BC(0x27U);
-    func_8026F6BC(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40));
+    loadWeaponSlot(0x27U);
+    loadWeaponSlot(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40));
     func_8027006C();
 }

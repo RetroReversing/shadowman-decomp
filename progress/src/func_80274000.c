@@ -1,5 +1,5 @@
 extern void *gPlayerActor;
-extern char D_212078[];
+extern char gWeaponTable[];
 f32 func_80272214();
 f32 playerTurnDelta();
 s32 func_802776D8();
@@ -18,7 +18,7 @@ s32 func_80274000(f32 arg0, f32 arg1, s32 arg2) {
                 if ((*(f32 *)0x214148 < temp_fv0) && (temp_fv0 < *(f32 *)0x21414C)) {
                     *(s32 *)((char *)gPlayerActor + 0x44) |= 0x40;
                     func_802776D8(arg2 & 0xFF);
-                    temp = (u8 *)D_212078;
+                    temp = (u8 *)gWeaponTable;
                     p = temp + *(u8 *)((char *)gPlayerActor + 0x40) * 0x6C;
                     *(u8 *)((char *)gPlayerActor + 0x54) = p[0x44];
                     return 1;

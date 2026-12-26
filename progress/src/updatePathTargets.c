@@ -9,54 +9,54 @@ extern s16 farPathCol;
 extern u8 currentPathRow;
 extern s16 nearPathCol;
 
-void updatePathTargets(void)
+/* Picks the path row nearest the target's height, then the farthest and nearest column in that row by xz distance. */ void updatePathTargets(void)
 {
   u8 i;
-  u16 *p;
-  s16 n;
-  f32 best;
-  f32 d;
-  f32 tx;
-  f32 tz;
-  CDNode *nodes;
+  u16 *linkPtr;
+  s16 nodeIndex;
+  f32 bestDist;
+  f32 dist;
+  f32 dx;
+  f32 dz;
+  CDNode *nodeTable;
 
-  nodes = pathNodes;
-  p = gPlayerActor->list;
-  p += gPlayerActor->unkA0;
+  nodeTable = pathNodes;
+  linkPtr = gPlayerActor->list;
+  linkPtr += gPlayerActor->unkA0;
   gPlayerActor->unk96 = gPlayerActor->unkA0;
-  best = 500.0f;
+  bestDist = 500.0f;
   for (i = 0; i < 11; i++) {
-    n = *p++;
-    if (n == -1) break;
-    if (levelTarget.pos.y < nodes[n].pos.y + best) {
+    nodeIndex = *linkPtr++;
+    if (nodeIndex == -1) break;
+    if (levelTarget.pos.y < nodeTable[nodeIndex].pos.y + bestDist) {
       currentPathRow = i >> 2;
     }
   }
 
-  best = 1.0f;
-  p = gPlayerActor->list;
-  p += currentPathRow * 4;
+  bestDist = 1.0f;
+  linkPtr = gPlayerActor->list;
+  linkPtr += currentPathRow * 4;
   for (i = 0; i < 4; i++) {
-    n = *p++;
-    tx = __builtin_fabsf(levelTarget.pos.x - pathNodes[n].pos.x);
-    tz = __builtin_fabsf(levelTarget.pos.z - pathNodes[n].pos.z);
-    d = tx + tz;
-    if (best < d) {
-      best = d;
+    nodeIndex = *linkPtr++;
+    dx = __builtin_fabsf(levelTarget.pos.x - pathNodes[nodeIndex].pos.x);
+    dz = __builtin_fabsf(levelTarget.pos.z - pathNodes[nodeIndex].pos.z);
+    dist = dx + dz;
+    if (bestDist < dist) {
+      bestDist = dist;
       farPathCol = i;
     }
   }
 
-  best = 10000.0f;
-  p = gPlayerActor->list;
-  p += currentPathRow * 4;
+  bestDist = 10000.0f;
+  linkPtr = gPlayerActor->list;
+  linkPtr += currentPathRow * 4;
   for (i = 0; i < 4; i++) {
-    n = *p++;
-    tx = __builtin_fabsf(levelTarget.pos.x - pathNodes[n].pos.x);
-    tz = __builtin_fabsf(levelTarget.pos.z - pathNodes[n].pos.z);
-    d = tx + tz;
-    if (d < best) {
-      best = d;
+    nodeIndex = *linkPtr++;
+    dx = __builtin_fabsf(levelTarget.pos.x - pathNodes[nodeIndex].pos.x);
+    dz = __builtin_fabsf(levelTarget.pos.z - pathNodes[nodeIndex].pos.z);
+    dist = dx + dz;
+    if (dist < bestDist) {
+      bestDist = dist;
       nearPathCol = i;
     }
   }

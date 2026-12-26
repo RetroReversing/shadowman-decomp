@@ -9,7 +9,7 @@ void getLookAngles(void *, void *, f32 *);
 void setYRotationMatrix(f32);
 void mtxRotateVec(void *, void *, void *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
-extern KindB D_212078[];
+extern KindB gWeaponTable[];
 extern s32 gRotationMatrix;
 extern s32 gInputFlags;
 extern s16 D_80044EC6;
@@ -35,7 +35,7 @@ extern ActB levelTarget;
   path = actor->path;
   dx = levelTarget.pos.x - gPlayerMotion->pos.x;
   dz = levelTarget.pos.z - gPlayerMotion->pos.z;
-  dy = levelTarget.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
+  dy = levelTarget.pos.y - (gPlayerMotion->pos.y + gWeaponTable[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
     getLookAngles(&levelTarget.pos, (u8 *)actor + 0x24, (f32 *)&rot);
@@ -44,7 +44,7 @@ extern ActB levelTarget;
       path->dist = dist;
       dx = levelTarget.pos.x - gPlayerMotion->pos0.x;
       dz = levelTarget.pos.z - gPlayerMotion->pos0.z;
-      kind = &D_212078[path->kind];
+      kind = &gWeaponTable[path->kind];
       dy = levelTarget.pos.y - (gPlayerMotion->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {

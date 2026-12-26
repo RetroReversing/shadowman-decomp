@@ -4,8 +4,8 @@ typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern void func_802776D8();
 extern void func_802753F0(void);
-extern void func_8026FCC4(Vec, Vec, f32);
-extern Weapon D_212078[];
+extern void setPlayerAimLine(Vec, Vec, f32);
+extern Weapon gWeaponTable[];
 extern Camera *gPlayerMotion;
 extern Vec levelTarget[];
 extern Vec playerAimOrigin;
@@ -34,9 +34,9 @@ s32 func_80274D6C(s32 arg0, f32 arg1) {
         playerAimTarget.y = levelTarget[3].y + *(f32 *)0x214234;
         playerAimTarget.z = levelTarget[3].z;
         playerAimOrigin.x = gPlayerMotion->pos.x;
-        playerAimOrigin.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x214238;
+        playerAimOrigin.y = gPlayerMotion->pos.y + gWeaponTable[gPlayerActor->unk40].unk30 + *(f32 *)0x214238;
         playerAimOrigin.z = gPlayerMotion->pos.z;
-        func_8026FCC4(playerAimOrigin, playerAimTarget, *(f32 *)0x21423C);
+        setPlayerAimLine(playerAimOrigin, playerAimTarget, *(f32 *)0x21423C);
     }
     return 0;
 }

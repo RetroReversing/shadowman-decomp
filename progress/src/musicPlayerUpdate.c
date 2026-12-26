@@ -37,8 +37,8 @@ extern u8 D_8004DAEC[];
 extern s32 D_8004AE90;
 extern f32 D_8004DF10[];
 extern s32 *D_8001E598;
-s32 func_80104A14(s32);
-s32 func_80104BC0(s32 *, s32);
+s32 readWordAt(s32);
+s32 getBlobEntryWord(s32 *, s32);
 s32 func_80106874(s32);
 void func_80106848(s32, s32);
 void func_80118370(s32, s32);
@@ -107,9 +107,9 @@ void musicPlayerUpdate(void)
       gMusicState.fadeTime = -1;
       gMusicState.requestedVolume = requested;
     }
-      length = func_80104BC0(&D_8004AE90, index);
+      length = getBlobEntryWord(&D_8004AE90, index);
       temp = D_8004AE90 + (index * 12);
-      temp = func_80104A14(temp);
+      temp = readWordAt(temp);
       offset = temp;
       offset += D_8004AE90;
       newStream = func_80106874(gMusicState.stream);

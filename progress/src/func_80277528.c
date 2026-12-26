@@ -32,7 +32,7 @@ typedef struct
   u8 pad[0x24];
 } E277528;
 void func_80273FB8(void);
-s16 func_802761B0(s32, f32);
+s16 findReachablePathNode(s32, f32);
 void func_802776D8(s32);
 extern E277528 *pathNodes;
 extern s32 *D_8003694C;
@@ -43,7 +43,7 @@ void func_80277528(s32 arg0)
   s16 idx;
   s32 temp;
   s32 temp2;
-  idx = func_802761B0(gPlayerMotion + 0x24, 2000.0f);
+  idx = findReachablePathNode(gPlayerMotion + 0x24, 2000.0f);
   if (idx >= 0)
   {
     if (gPlayerActor->unk24 < 0)

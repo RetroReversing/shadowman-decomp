@@ -6,7 +6,7 @@ extern Cam *gPlayerMotion;
 extern St *gPlayerActor;
 void applyActorScale(void *);
 void func_80270E0C(f32);
-void func_8026FCC4(V, V, f32);
+void setPlayerAimLine(V, V, f32);
 
 f32 func_8027A6A0(void)
 {
@@ -26,7 +26,7 @@ f32 func_8027A6A0(void)
     a.x = levelTarget[3].x;
     a.y = levelTarget[3].y;
     a.z = levelTarget[3].z;
-    func_8026FCC4(a, b, *(f32 *)0x214480);
+    setPlayerAimLine(a, b, *(f32 *)0x214480);
     gPlayerMotion->f1C = save;
     applyActorScale(gPlayerMotion);
     ret = old;

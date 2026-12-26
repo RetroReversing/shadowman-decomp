@@ -1,4 +1,4 @@
-extern void *func_80296BC0(void *, s32, void *);
+extern void *allocParticle(void *, s32, void *);
 extern s32 transformPointByMatrix(s32, s32, void *, void *);
 extern u8 effectSourcePoints[];
 extern u8 D_80036D68[];
@@ -10,7 +10,7 @@ void *spawnEffectInstance(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
  do { var_v0 = NULL; } while (0);
   if (arg1 != 0)
   {
-    temp_v0 = func_80296BC0(effectSourcePoints, 0, D_80036D68);
+    temp_v0 = allocParticle(effectSourcePoints, 0, D_80036D68);
     if (temp_v0 != NULL)
     {
       d = (f64) arg3;

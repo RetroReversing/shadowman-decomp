@@ -16,7 +16,7 @@ s32 func_802C4308(void);
 void func_802C651C(void);
 void launchLevelTarget(void);
 void func_802BAAF8(Vec3_5B44 *, Vec3_5B44 *, f32);
-f32 func_802C880C(Obj_5B44 *);
+f32 getSweepObjectHeading(Obj_5B44 *);
 extern s32 gInputFlags;
 extern Glob_5B44 sweepState;
 extern char effectMatrices[];
@@ -69,6 +69,6 @@ normal:
     queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
     return;
 angle:
-    rec->unk1C = func_802C880C(obj);
+    rec->unk1C = getSweepObjectHeading(obj);
 }
 

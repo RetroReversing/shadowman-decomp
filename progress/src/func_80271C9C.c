@@ -6,7 +6,7 @@ extern V_71C9C playerAimOrigin;
 extern V_71C9C playerAimTarget;
 extern T_71C9C *gPlayerActor;
 void mtxMulPoint(f32, f32, f32, void *, void *);
-void func_8026FCC4(V_71C9C, V_71C9C, f32);
+void setPlayerAimLine(V_71C9C, V_71C9C, f32);
 void setPlayerState(u8);
 f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
     f32 ret = gPlayerActor->unk6C;
@@ -19,7 +19,7 @@ f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
         playerAimTarget.y = playerAimOrigin.y + playerAimTarget.y;
         playerAimTarget.z = playerAimOrigin.z + playerAimTarget.z;
         ret = gPlayerActor->unk6C;
-        func_8026FCC4(playerAimOrigin, playerAimTarget, *(f32 *)0x213FD0);
+        setPlayerAimLine(playerAimOrigin, playerAimTarget, *(f32 *)0x213FD0);
     } else {
         gPlayerActor->unk6C = *(f32 *)0x213FCC;
         gPlayerActor->flags &= ~0x400;

@@ -1,11 +1,11 @@
 s32 effectGetFrameCount(s32);
-void *func_80296BC0(s32, s32, s32 *);
+void *allocParticle(s32, s32, s32 *);
 extern s32 D_80036C78;
 void *spawnEffect(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5)
 {
   f32 temp_fv0;
   void *temp_v0;
-  temp_v0 = func_80296BC0(arg1, arg2, &D_80036C78);
+  temp_v0 = allocParticle(arg1, arg2, &D_80036C78);
   if (temp_v0 != NULL)
   {
     *((s32 *) (((char *) temp_v0) + 0x6C)) = arg0;

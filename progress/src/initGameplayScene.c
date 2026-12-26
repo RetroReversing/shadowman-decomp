@@ -2,8 +2,8 @@ s32 func_80104BF0(s32 *, s32);
 void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 s32 func_80221E98(s32);
-void func_80225570(void);
-void func_80229470(s32);
+void flushFrameBufferCache(void);
+void initTextWindow(s32);
 typedef struct 
 {
   s32 unk0;
@@ -97,7 +97,7 @@ extern s8 D_8007DB82;
   sp18 = D_2D6D80;
   waitPiDmaDone();
   D_8002D18C = func_80221E98(0x35);
-  func_80225570();
+  flushFrameBufferCache();
   func_802DB660();
   D_8007DB68.ptr = loadRelocatedBlob(&D_8004ADF8, 0, sp18.v);
   D_8007DB68.unkC.h = 0x708;
@@ -199,7 +199,7 @@ extern s8 D_8007DB82;
   {
     setVideoMode(D_80000322);
   }
-  func_80229470(D_8007DB68.ptr->unk4);
+  initTextWindow(D_8007DB68.ptr->unk4);
   func_802DA500();
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;

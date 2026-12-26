@@ -22,7 +22,7 @@ s32 func_802C4308(void);
 void launchLevelTarget(void);
 void func_802C651C(void);
 void func_802BAAF8(Vec587C *, Vec587C *, f32);
-f32 func_802C880C(Target587C *);
+f32 getSweepObjectHeading(Target587C *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
@@ -63,7 +63,7 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
             return;
         }
         {
-            f32 angle = func_802C880C(sweepState.target);
+            f32 angle = getSweepObjectHeading(sweepState.target);
             f32 diff = fabsf(angle - levelTarget.angle);
 
             if (diff > 360.0f) {

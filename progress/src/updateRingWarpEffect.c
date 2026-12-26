@@ -15,7 +15,7 @@ typedef struct {
   u8 pad58[0x1A];
   u8 flags;
 } Particle;
-Particle *func_80296BC0(Vec3 *, s32, s32 *);
+Particle *allocParticle(Vec3 *, s32, s32 *);
 extern s16 gfxClipWidth;
 extern s16 gfxClipHeight;
 extern s32 D_80036AF8;
@@ -45,7 +45,7 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
   for (i = 0; i < 2; i++) {
     pos.x = levelTarget.pos.x + sinRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
     pos.z = levelTarget.pos.z + -cosRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
-    particle = func_80296BC0(&pos, 0, &D_80036D48);
+    particle = allocParticle(&pos, 0, &D_80036D48);
     if (particle != NULL) {
       particle->f54 = particle->f50 = 70.0f;
       particle->rot.x = particle->rot.z = 0.0f;
@@ -58,7 +58,7 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
   origin = &levelTarget;
   pos.x = origin->pos.x + sinRadians((f32) (randomInt() % 360) * 0.017453294f) * 200.0f;
   pos.z = origin->pos.z + -cosRadians((f32) (randomInt() % 360) * 0.017453294f) * 200.0f;
-  particle = func_80296BC0(&pos, 0, &D_80036D50);
+  particle = allocParticle(&pos, 0, &D_80036D50);
   if (particle != NULL) {
     particle->vel.y = 0.0f;
     zeroF = particle->vel.y;

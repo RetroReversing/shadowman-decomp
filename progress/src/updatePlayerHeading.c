@@ -1,6 +1,6 @@
 f32 func_80236880(f32 *, void *);
 f32 func_802712B0(f32, f32);
-extern u8 D_212078[];
+extern u8 gWeaponTable[];
 extern u8 *gPlayerMotion;
 extern u8 *gPlayerActor;
 void updatePlayerHeading(void)
@@ -33,9 +33,9 @@ void updatePlayerHeading(void)
       var_fs1 = *((f32 *) 0x214474);
     }
   }
-  *((u8 *) (gPlayerActor + 0x5C)) = D_212078[((*((u8 *) (gPlayerActor + 0x40))) * 0x6C) + 0xD];
+  *((u8 *) (gPlayerActor + 0x5C)) = gWeaponTable[((*((u8 *) (gPlayerActor + 0x40))) * 0x6C) + 0xD];
   if ((temp_fs0 - ((f32) (temp_fv1 & 0xFFFF))) < var_fs1)
   {
-    *((u8 *) (gPlayerActor + 0x5C)) = -D_212078[((*((u8 *) (gPlayerActor + 0x40))) * 0x6C) + 0xD];
+    *((u8 *) (gPlayerActor + 0x5C)) = -gWeaponTable[((*((u8 *) (gPlayerActor + 0x40))) * 0x6C) + 0xD];
   }
 }

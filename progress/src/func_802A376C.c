@@ -1,5 +1,5 @@
 s32 setEffectMode(s32, s32, s32, s32, s32);
-void *func_80296BC0(s32 *, s32, s32 *);
+void *allocParticle(s32 *, s32, s32 *);
 extern s32 effectSourcePoints;
 extern s32 D_80036C00;
 extern s32 levelTarget;
@@ -12,7 +12,7 @@ void func_802A376C(s8 arg0) {
     u8 *rec;
     f32 f;
 
-    rec = func_80296BC0(&effectSourcePoints, 0, &D_80036C00);
+    rec = allocParticle(&effectSourcePoints, 0, &D_80036C00);
     if (rec != NULL) {
         base = &levelTarget;
         *(Words3 *)rec = *(Words3 *)&base[9];

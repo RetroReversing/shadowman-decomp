@@ -59,7 +59,7 @@ void func_802776D8(s32);
 s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
 void func_8028E3E8(f32, f32, f32, f32);
-void func_8026F6BC(u8);
+void loadWeaponSlot(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
 s32 func_802745C4(s32, s32, s32, s32);
@@ -134,7 +134,7 @@ void func_8028D6A0(void)
         func_8028E114(21);
         break;
     case 21:
-        func_8026F6BC(0x25);
+        loadWeaponSlot(0x25);
         setPlayerState(20);
         break;
     case 20:

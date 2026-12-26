@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+void *allocParticle(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
 extern M2C_UNK effectSourcePoints;
@@ -24,7 +24,7 @@ void *func_802A0170(void) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(&effectSourcePoints, 0, &D_80036BF8);
+    temp_v0 = allocParticle(&effectSourcePoints, 0, &D_80036BF8);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_0 = (f32) ((u16) gfxClipWidth >> 1);
         ((__repair_record_temp_v0*)temp_v0)->field_4 = (f32) ((u16) gfxClipHeight >> 1);

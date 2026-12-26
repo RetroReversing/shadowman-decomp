@@ -5,7 +5,7 @@ extern u32 D_8007BAE0;
 extern char D_80036CE0[];
 typedef struct { s32 w[3]; } Words3;
 void *allocZeroed(s32, s32, s32);
-void *func_80296BC0(void *, s32, char *);
+void *allocParticle(void *, s32, char *);
 
 void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
     char *s0;
@@ -14,7 +14,7 @@ void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
     } else {
         return NULL;
     }
-    s0 = func_80296BC0(arg0, arg1, D_80036CE0);
+    s0 = allocParticle(arg0, arg1, D_80036CE0);
     if (s0 != NULL) {
         u32 count = D_8007BAE0;
         f32 initial = *(f32 *)0x215F88;

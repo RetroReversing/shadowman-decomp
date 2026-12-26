@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x10]; u8 unk10; u8 unk11; u8 pad12[2]; } E14;
 typedef struct { u8 pad0[0x8C]; u8 unk8C; u8 pad8D[3]; s32 unk90; } SDB78;
 typedef struct { s32 unk0; s32 unk4; } S52770;
 void waitPiDmaDone(void);
-void func_8022ECC0(s32, s32);
+void setScissorAndViewport(s32, s32);
 void func_8025D6EC(void);
 void func_80268ED8(s32, s32);
 void resetLevelRuntime(void);
@@ -42,7 +42,7 @@ extern u8 D_8007DB7A;
         cameraState.unk370++;
     }
     if (D_800753E4 == 4 && D_8007DB7A == 0 && D_8007C440[D_800458F4].unk11 != 0) {
-        func_8022ECC0(0x28, 0xF);
+        setScissorAndViewport(0x28, 0xF);
     }
     func_8025D6EC();
     func_802D5DF0();

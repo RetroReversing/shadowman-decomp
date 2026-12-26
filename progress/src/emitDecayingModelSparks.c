@@ -10,8 +10,10 @@ f32 randomFloatUpTo(f32);
 void transformPointByMatrix(void *, s32, void *, void *);
 s32 spawnEffect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void func_802BA2B0(s32, s32, s32);
-void emitDecayingModelSparks(Effect *arg0, Actor *arg1) {
-    if (arg0->unk16 == 1) {
+
+/* Sparks points of the actor's model as the effect's timer runs down: more points spark as it decays. Other effect kinds use the fallback path. */
+void emitDecayingModelSparks(Effect *effect, Actor *actor) {
+    if (effect->unk16 == 1) {
         Vec3 offset;
         Vec3 pos;
         Vec3 dir;
@@ -22,8 +24,8 @@ void emitDecayingModelSparks(Effect *arg0, Actor *arg1) {
 
         memsetBytes(&offset, 0, sizeof(Vec3));
         memsetBytes(&dir, 0, sizeof(Vec3));
-        timer = arg0->timer;
-        model = arg1->model;
+        timer = effect->timer;
+        model = actor->model;
         if (timer->cur > 0.0f) {
             if (model != NULL) {
                 count = model->count - timer->cur * model->count / timer->total;
@@ -38,7 +40,7 @@ void emitDecayingModelSparks(Effect *arg0, Actor *arg1) {
                     dir.y = randomFloatUpTo(2.0f);
                     dir.z = randomFloatRange(2.0f);
                     transformPointByMatrix(model, i, &offset, &pos);
-                    switch (arg0->type) {
+                    switch (effect->type) {
                     case 1:
                         spawnEffect(0x4B, &pos, &dir, randomFloatUpTo(8.0f) + 1.4f, randomFloatUpTo(0.1f) + 0.2f, 1);
                         break;
@@ -52,6 +54,6 @@ void emitDecayingModelSparks(Effect *arg0, Actor *arg1) {
             timer->cur -= D_8007DB88[1];
         }
     } else {
-        func_802BA2B0(4, arg0->unk0, arg0->unk8);
+        func_802BA2B0(4, effect->unk0, effect->unk8);
     }
 }

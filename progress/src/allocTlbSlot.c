@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8004B420[];
+extern u8 gDmaManager[];
 
 typedef struct {
     char pad0[0x1614];
@@ -41,7 +41,7 @@ char *__repair_addr;
     u8 temp_v0_3;
     void *temp_v1_2;
 
-    __base_D_800639B0 = D_8004B420;
+    __base_D_800639B0 = gDmaManager;
     temp_v1 = (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74);
     temp_v0 = temp_v1 + 1;
     (((Rec_func_80117538_D_800639B0 *) __base_D_800639B0)->m1C74) = temp_v0;

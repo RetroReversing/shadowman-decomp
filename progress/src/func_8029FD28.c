@@ -23,7 +23,7 @@ typedef struct {
 } State8029FD28;
 
 void func_80230A3C(u16);
-Obj8029FD28 *func_80296BC0(void *, s32, void *);
+Obj8029FD28 *allocParticle(void *, s32, void *);
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
 extern State8029FD28 D_8002C2A0;
@@ -34,7 +34,7 @@ Obj8029FD28 *func_8029FD28(void)
 {
     Obj8029FD28 *obj;
 
-    obj = func_80296BC0(effectSourcePoints, 0, D_80036D40);
+    obj = allocParticle(effectSourcePoints, 0, D_80036D40);
     func_80230A3C(D_8002C2A0.unk_1A2);
     D_8002C2A0.unk_1A2 = 0x3F;
     if (obj != NULL) {

@@ -11,12 +11,13 @@ void buildObjectPoseMatrixAlt(void *, void *, void *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void func_80272830(void *, void *, s32, s32, s32, s32);
 
+/* Respawns the player at its current position with a random heading and a short random launch offset; if it has debris pending, scatters that many pieces around it. */
 void respawnPlayer(void) {
-    f32 mtx[12];
-    Vec802847D0 v;
-    State802847D0 *state;
-    Actor802847D0 *actor;
-    u32 i;
+    f32 poseMtx[12];
+    Vec802847D0 offset;
+    State802847D0 *savedPlayer;
+    Actor802847D0 *savedMotion;
+    u32 pieceIdx;
 
     func_8027003C();
     gPlayerActor->flags |= 4;
@@ -31,8 +32,8 @@ void respawnPlayer(void) {
     gPlayerMotion->rot.x = 0.0f;
     gPlayerMotion->rot.y = (s32)randomInt() % 360;
     gPlayerMotion->rot.z = 0.0f;
-    buildObjectPoseMatrixAlt(&gPlayerMotion->rot, mtx, &gPlayerMotion->pos);
-    mtxMulPoint(0.0f, 0.0f, (s32)randomInt() % gPlayerActor->unk9C, &v, mtx);
+    buildObjectPoseMatrixAlt(&gPlayerMotion->rot, poseMtx, &gPlayerMotion->pos);
+    mtxMulPoint(0.0f, 0.0f, (s32)randomInt() % gPlayerActor->unk9C, &offset, poseMtx);
     gPlayerActor->unkA2 = 1;
     gPlayerActor->unkA8 = 1;
     gPlayerMotion->rot.y = (s32)randomInt() % 360;
@@ -40,16 +41,16 @@ void respawnPlayer(void) {
     gPlayerActor->unkA2 = (randomInt() & 0x1F) + 0x1F;
     func_80284A00();
     if (gPlayerActor->unk38 != 0) {
-        state = gPlayerActor;
-        do { actor = gPlayerMotion;
-        i = 0;
+        savedPlayer = gPlayerActor;
+        do { savedMotion = gPlayerMotion;
+        pieceIdx = 0;
         do {
             func_80272830(&gPlayerMotion->pos, &gPlayerMotion->rot, 0x1C, 0, 0, 0);
-            i++;
-        } while (gPlayerActor->unk38 >= i); } while (0);
+            pieceIdx++;
+        } while (gPlayerActor->unk38 >= pieceIdx); } while (0);
         gPlayerActor->unk38 = 1;
-        gPlayerMotion = actor;
-        gPlayerActor = state;
+        gPlayerMotion = savedMotion;
+        gPlayerActor = savedPlayer;
     }
     func_8027006C();
 }

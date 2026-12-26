@@ -1,7 +1,7 @@
 f32 func_8011B7E0(f32, f32);
 s32 vec3Normalize();
 s32 func_80296A04();
-void *func_80296BC0();
+void *allocParticle();
 f32 sqrtf(f32);
 extern char D_80036C70[];
 
@@ -13,7 +13,7 @@ void *func_802A1A98(s32 arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, f32 ar
     f32 temp_fa2;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036C70);
+    temp_v0 = allocParticle(arg0, 0, D_80036C70);
     if (temp_v0 != NULL) {
         *(s32 *)((s8 *)temp_v0 + 0x6C) = arg3;
         *(f32 *)((s8 *)temp_v0 + 0x5C) = arg5;

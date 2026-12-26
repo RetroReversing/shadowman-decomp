@@ -1,15 +1,15 @@
 extern char gMenuState[];
-s32 func_8022B588(void *);
+s32 requestDmaSync(void *);
 
 s32 mapSaveStatus(s32 arg0) {
     switch (arg0) {
     case 2:
-        if (func_8022B588(gMenuState) != 0) {
+        if (requestDmaSync(gMenuState) != 0) {
             return 7;
         }
         return 3;
     case 10:
-        if (func_8022B588(gMenuState) != 0) {
+        if (requestDmaSync(gMenuState) != 0) {
             return 7;
         }
         return 5;

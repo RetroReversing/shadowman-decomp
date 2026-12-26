@@ -8,7 +8,7 @@ typedef struct {
 } O_80283660;
 extern G930_80283660 D_80045930;
 typedef struct { u8 pad0[0x68]; s16 unk68; u8 pad6A[2]; } E212078;
-extern const E212078 D_212078[];
+extern const E212078 gWeaponTable[];
 extern const s16 D_2120E0;
 extern char D_80033140[];
 extern char D_80033758[];
@@ -28,7 +28,7 @@ void func_8027003C(void);
 void func_8027206C(s32, s32);
 u32 allocZeroedBlock(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
-void func_8026F6BC(s32);
+void loadWeaponSlot(s32);
 void setPlayerState(s32);
 void vecNormalize();
 void func_8027006C(void);
@@ -49,8 +49,8 @@ void func_80283660(s32 arg0) {
     D_8007B1A0 = func_8010B5CC(gPlayerActor->unk94, gPlayerActor->unk92);
     D_8004EC26 = -1;
     D_8004EC83 = 0;
-    func_8026F6BC(0x2B);
-    func_8026F6BC(0x22);
+    loadWeaponSlot(0x2B);
+    loadWeaponSlot(0x22);
     setPlayerState(2);
     o = D_8007B1A0;
     o->unk0 = 3;
@@ -66,7 +66,7 @@ void func_80283660(s32 arg0) {
     o->unk78 = o->unk7C;
     gPlayerActor->unk9E = gPlayerActor->unk5A;
     o->unk68 = D_80033140;
-    o->unk6C = D_8007B018[D_212078[0].unk68];
+    o->unk6C = D_8007B018[gWeaponTable[0].unk68];
     o->unk70 = D_800337F4;
     o->unk130 = -1;
     o->unk3C = D_8004EC30;

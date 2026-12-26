@@ -1,7 +1,7 @@
-extern u8 D_212078[];
+extern u8 gWeaponTable[];
 extern u8 *gPlayerActor;
 u32 randomInt(void);
-s32 func_8026F078(s32);
+s32 updatePlayerTurn(s32);
 void setPlayerState(s32);
 void func_8027206C(s16, s16);
 inline static int inline_fn(u8 arg0, int arg1)
@@ -25,9 +25,9 @@ void func_802748D4(s32 arg0, short arg1)
   u8 *ent;
   f32 r;
   u16 var;
-  if ((func_8026F078(2) & 0xFF) != 1)
+  if ((updatePlayerTurn(2) & 0xFF) != 1)
   {
-    __base_D_212078 = D_212078;
+    __base_D_212078 = gWeaponTable;
     ent = inline_fn2(__base_D_212078, gPlayerActor[0x40] * 0x6C);
     r = *((f32 *) (gPlayerActor + 0x80));
     var = 2;

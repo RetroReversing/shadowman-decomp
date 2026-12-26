@@ -51,7 +51,7 @@ s32 func_80104C50();
 void closeFile();
 s32 func_80104EB0();
 void streamRead();
-void func_80231380();
+void computeModelBounds();
 void func_80232DD0();
 void func_80232E84();
 void func_8023301C();
@@ -231,7 +231,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     entityStream = saved;
     closeFile(r);
-    func_80231380(obj, obj->unkC);
+    computeModelBounds(obj, obj->unkC);
     arg0->obj = obj;
 }
 

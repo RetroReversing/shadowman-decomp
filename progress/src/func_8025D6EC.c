@@ -7,7 +7,7 @@ extern s32 gUpdateFlags;
 void updateGameFrame(void);
 void func_80262ED8(void);
 void func_8025CE84(void);
-void func_8025D2AC(void);
+void drawGameFrame(void);
 void func_8025D4C4(void);
 void func_8025D7FC(void);
 void func_8022F084(void);
@@ -26,7 +26,7 @@ void func_8025D6EC(void) {
     func_80262ED8();
     func_8025CE84();
     gUpdateFlags = 2;
-    func_8025D2AC();
+    drawGameFrame();
     func_8025D4C4();
     func_8025D7FC();
     func_8022F084();

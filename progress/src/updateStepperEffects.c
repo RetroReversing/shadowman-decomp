@@ -20,7 +20,7 @@ extern u8 effectMatrices[];
 void queueEffectRequest();
 s32 checkStepperEffectClearance();
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-f32 func_802C880C();
+f32 getSweepObjectHeading();
 f32 probeLevelTargetSweep();
 
 /* Updates the stepper's sweep and decay, then queues the footstep and contact effects for this frame. */
@@ -86,7 +86,7 @@ void updateStepperEffects(void)
             decayLower = *(f32 *)0x21865C;
             decayRate = *(f32 *)0x218660;
             do {
-                diff = func_802C880C(sweepState.unk90);
+                diff = getSweepObjectHeading(sweepState.unk90);
                 angle = *(f32 *)(stepper + 0x1C);
                 diff -= angle;
                 if (decayUpper < diff) {

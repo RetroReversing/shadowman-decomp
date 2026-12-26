@@ -38,7 +38,7 @@ typedef struct {
 } EntityType;
 
 extern Entity *gPlayerActor;
-extern const EntityType D_212078[];
+extern const EntityType gWeaponTable[];
 extern u8 D_8007DB80;
 
 void setPlayerState(u8);
@@ -70,7 +70,7 @@ s32 findSweepTableValue(s32);
                 func_80274574(-1);
             }
         } else {
-damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerActor->effect * damagePercent * 0.01f; damage *= 0.8f;
+damagePercent = 100 - gWeaponTable[gPlayerActor->kind].resistance; damage = gPlayerActor->effect * damagePercent * 0.01f; damage *= 0.8f;
             if (gPlayerActor->reaction == 0xE && !(gPlayerActor->flags & 0x2000)) {
                 damage = gPlayerActor->health;
             }
@@ -80,7 +80,7 @@ damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerA
             gPlayerActor->health -= damage;
             gPlayerActor->flags48 |= 0x10000;
             if (gPlayerActor->flags48 & 0x800) {
-                healthUnit = (s16)D_212078[gPlayerActor->kind].health / 100;
+                healthUnit = (s16)gWeaponTable[gPlayerActor->kind].health / 100;
                 if (gPlayerActor->health <= healthUnit * 20) {
                     gPlayerActor->flags48 &= ~0x800;
                 }
@@ -94,7 +94,7 @@ damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerA
                 if (!(gPlayerActor->flags & 0x4000)) {
                     gPlayerActor->flags &= ~1;
                     gPlayerActor->flags &= ~0x80000;
-                    if (D_212078[gPlayerActor->kind].threshold <= damage) {
+                    if (gWeaponTable[gPlayerActor->kind].threshold <= damage) {
                         gPlayerActor->flags |= 0x80000;
                         gPlayerActor->flags48 &= ~0x4000;
                     } else { damage = 0.0f; }

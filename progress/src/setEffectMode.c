@@ -1,7 +1,7 @@
-s32 func_80104980(s32, s32, s32 *, s32 *);
-s32 func_80104BC0(s32 *, s32);
+s32 loadBlobChunk(s32, s32, s32 *, s32 *);
+s32 getBlobEntryWord(s32 *, s32);
 s32 func_8022FE7C(s32);
-s32 func_802304E0(s32);
+s32 allocCacheBlock(s32);
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s32 D_80059848;
@@ -20,9 +20,9 @@ void setEffectMode(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4) {
         (*(s8 *)((s8 *)&D_80059848 + 4)) = arg4;
         if ((u32) (arg0 - 4) < 2U) {
             if ((*(s32 *)((s8 *)&D_80059848 + 0xC)) == 0) {
-                s32 t = func_802304E0(func_80104BC0(&D_8004AE08, 0x3A));
+                s32 t = allocCacheBlock(getBlobEntryWord(&D_8004AE08, 0x3A));
                 (*(s32 *)((s8 *)&D_80059848 + 0xC)) = t;
-                func_80104980(0x3A, t, &D_8004AE08, &D_8004AE18);
+                loadBlobChunk(0x3A, t, &D_8004AE08, &D_8004AE18);
             }
         } else if ((*(s32 *)((s8 *)&D_80059848 + 0xC)) != 0) {
             func_8022FE7C((*(s32 *)((s8 *)&D_80059848 + 0xC)));

@@ -26,7 +26,7 @@ typedef struct
 extern P_810D0 *gPlayerActor;
 extern u16 D_80052776;
 extern O_810D0 *gPlayerMotion;
-extern T_810D0 D_212078[];
+extern T_810D0 gWeaponTable[];
 f32 probePlayerAimRay(f32, f32, f32);
 void setPlayerState(s32);
 void triggerPlayerEvent(s32);
@@ -53,14 +53,14 @@ inline static float inline_fn(float arg0)
     P_810D0 *actor = gPlayerActor;
     probeRange = *((f32 *) 0x214ADC);
     heightOffset = *((f32 *) 0x214AE0);
-    targetHeight = D_212078[actor->type].height + heightOffset;
+    targetHeight = gWeaponTable[actor->type].height + heightOffset;
     actor->timer = 6;
     probeHeightA = probePlayerAimRay(*((f32 *) 0x214AD8), targetHeight, probeRange);
     if (probeHeightA == 0.0f)
     {
       probeHeightA = *((f32 *) 0x214AE4);
     }
-    probeHeight = inline_fn(D_212078[gPlayerActor->type].height + heightOffset);
+    probeHeight = inline_fn(gWeaponTable[gPlayerActor->type].height + heightOffset);
     snapLimit = *((f32 *) 0x214AE8);
     probeHeightB = probePlayerAimRay(snapLimit, probeHeight, probeRange);
     do { if (probeHeightB == 0.0f)

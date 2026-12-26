@@ -1,7 +1,7 @@
 typedef struct { u8 pad[0x1C]; u16 flags; } S75518;
 void playPositionalSound(s32, void *, s32);
 void func_8022B090(void);
-void func_8022B588(void *);
+void requestDmaSync(void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void spawnSparkBurst(s32);
 s32 func_80267AF4();
@@ -22,7 +22,7 @@ extern Shooter *currentOwner;
 {
     S75518 *effectState;
 
-    func_8022B588(gMenuState);
+    requestDmaSync(gMenuState);
     func_8022B090();
     if (D_800752D0) {
         D_800752D0 = 0;

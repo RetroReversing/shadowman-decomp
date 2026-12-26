@@ -26,7 +26,7 @@ extern s32 levelTarget;
 extern s8 D_80075F22;
 extern u8 pendingLevel[];
 typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
-extern Ent D_800309F0[];
+extern Ent levelSelectEntries[];
 /* Moves the level-select cursor on the d-pad (column, row, linear index) and, on a confirm press over an unlocked level, starts that level's load sequence. */ void updateLevelSelectMenu(void)
 {
   if (gInputPressed & 4) {
@@ -45,7 +45,7 @@ extern Ent D_800309F0[];
   }
   if (gInputPressed & 0x700) {
     if (levelSelectIndex < 0x11U) {
-      if (D_800309F0[levelSelectIndex].flag != 0) {
+      if (levelSelectEntries[levelSelectIndex].flag != 0) {
         chosenLevelIndex = levelSelectIndex;
         {
           u8 *p = D_8002DBD0;

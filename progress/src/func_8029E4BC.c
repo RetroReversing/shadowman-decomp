@@ -1,5 +1,5 @@
 f32 randomFloatRange(f32);
-void *func_80296BC0(s32, s32, void *);
+void *allocParticle(s32, s32, void *);
 void *allocZeroed(s32, s32, s32);
 void *func_80299248(f32 *);
 extern s32 D_80036CC0;
@@ -33,7 +33,7 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
     u32 i;
     f32 vec[3];
 
-    obj = func_80296BC0(arg0, 0, &D_80036CC0);
+    obj = allocParticle(arg0, 0, &D_80036CC0);
     if (obj != NULL) {
         obj->unk_73 = 0;
         obj->unk_0C = arg1;

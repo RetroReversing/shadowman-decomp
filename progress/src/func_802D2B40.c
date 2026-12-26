@@ -1,5 +1,5 @@
 s32 func_8022F130();
-s32 func_8023040C();
+s32 flushCacheEntries();
 s32 resolveEntryTable();
 s32 resetLevelEffects();
 s32 func_802D1F64();
@@ -23,7 +23,7 @@ void func_802D2B40(s32 arg0) {
     s32 base;
 
     func_8022F130();
-    func_8023040C(0);
+    flushCacheEntries(0);
     D_8007C33C = 1;
     D_8007C328 = 0;
     if (arg0 >= 0) {

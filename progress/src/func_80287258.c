@@ -11,7 +11,7 @@ typedef struct {
 u32 allocZeroedBlock(s32, s32, s32);
 S287258O *func_8010B5CC(u16, u16);
 void vecNormalize(void *, void *);
-void func_8026F6BC(s32);
+void loadWeaponSlot(s32);
 void func_8027003C();
 void func_8027006C();
 void setPlayerState(s32);
@@ -50,8 +50,8 @@ void func_80287258(s32 arg0)
     D_8004EC85 = 0;
     gPlayerActor->unk3C = 4;
     gPlayerActor->unk96 = 0;
-    func_8026F6BC(0x38);
-    func_8026F6BC(0x1E);
+    loadWeaponSlot(0x38);
+    loadWeaponSlot(0x1E);
     gPlayerActor->unk9E = gPlayerActor->unk5A;
     obj->unk28 = -3;
     obj->unk104 = &obj->unk74;

@@ -1,6 +1,6 @@
 extern s32 pathNodes;
 extern u8 *gPlayerMotion;
-s16 func_8010D28C(void *a, s32 b, s16 c);
+s16 findVisiblePathNode(void *a, s32 b, s16 c);
 
 void func_8010D64C(s32 arg0, s32 arg1, s16 arg2) {
     s16 idx;
@@ -8,7 +8,7 @@ void func_8010D64C(s32 arg0, s32 arg1, s16 arg2) {
     u8 *entry;
     f32 k;
 
-    idx = func_8010D28C(gPlayerMotion + 0x24, arg1, arg2);
+    idx = findVisiblePathNode(gPlayerMotion + 0x24, arg1, arg2);
     if (idx != -1) {
         k = *(f32 *)0x10203C;
         entry = (u8 *)pathNodes + idx * 0x34;

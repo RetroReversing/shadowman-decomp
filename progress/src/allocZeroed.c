@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_80103660();
+s32 heapAlloc();
 s32 memsetBytes();
 
 s32 allocZeroed(s32 arg0, s32 arg1, s32 arg2) {
@@ -19,7 +19,7 @@ s32 allocZeroed(s32 arg0, s32 arg1, s32 arg2) {
     if (arg0 == 0) {
         return 0;
     }
-    r = func_80103660(arg0, arg1, arg2, 0);
+    r = heapAlloc(arg0, arg1, arg2, 0);
     memsetBytes(r, 0, arg0);
     return r;
 }

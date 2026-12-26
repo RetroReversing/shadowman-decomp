@@ -19,44 +19,45 @@ u8 func_80115528(u8 *);
 s32 func_802DCE50(void *, s32);
 void releasePadReadLock(void);
 
-s32 contRamWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
-    s32 ret;
+/* Writes one 32-byte block of Controller Pak RAM at address on a channel, then reads back the status and CRC; retries on a CRC mismatch and returns 0 when the write is skipped, 1 on success, or an error code. */
+s32 contRamWrite(void *msgQueue, s32 channel, u16 address, u8 *buffer, s32 forceWrite) {
+    s32 result;
     s32 i;
-    u8 *ptr;
-    RamFmt115120 fmt;
-    s32 retry = 2;
+    u8 *cmdPtr;
+    RamFmt115120 reply;
+    s32 retries = 2;
 
-    if (force != 1 && address < 7 && address != 0) {
+    if (forceWrite != 1 && address < 7 && address != 0) {
         return 0;
     }
     func_80115764();
     D_8004EE30 = 3;
     func_80115340(channel, address, buffer);
     __osSiRawStartDma(1, D_8007E680);
-    osRecvMesg(mq, NULL, 1);
+    osRecvMesg(msgQueue, NULL, 1);
     do {
         __osSiRawStartDma(0, D_8007E680);
-        osRecvMesg(mq, NULL, 1);
-        ptr = (u8 *)D_8007E680;
+        osRecvMesg(msgQueue, NULL, 1);
+        cmdPtr = (u8 *)D_8007E680;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
-                ptr++;
+                cmdPtr++;
             }
         }
-        fmt = *(RamFmt115120 *)ptr;
-        ret = (fmt.rxsize & 0xC0) >> 4;
-        if (ret == 0) {
-            if (func_80115528(buffer) != fmt.datacrc) {
-                ret = func_802DCE50(mq, channel);
-                if (ret != 0) {
+        reply = *(RamFmt115120 *)cmdPtr;
+        result = (reply.rxsize & 0xC0) >> 4;
+        if (result == 0) {
+            if (func_80115528(buffer) != reply.datacrc) {
+                result = func_802DCE50(msgQueue, channel);
+                if (result != 0) {
                     break;
                 }
-                ret = 4;
+                result = 4;
             }
         } else {
-            ret = 1;
+            result = 1;
         }
-    } while (ret == 4 && retry-- >= 0);
+    } while (result == 4 && retries-- >= 0);
     releasePadReadLock();
-    return ret;
+    return result;
 }

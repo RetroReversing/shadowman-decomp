@@ -21,7 +21,7 @@ typedef struct {
 } InfoBDA0;
 void mtxMulPoint(f32, f32, f32, VecBDA0 *, f32 *);
 s32 func_80240418(VecBDA0 *, VecBDA0 *, f32, s32);
-extern InfoBDA0 D_212078[];
+extern InfoBDA0 gWeaponTable[];
 extern s32 sweepStartOnlyMode;
 extern ObjBDA0 *gPlayerMotion;
 extern s32 sweepHitFlag;
@@ -36,8 +36,8 @@ void func_8028BDA0(void) {
     if (gPlayerActor->unk90 != 0) {
         start.x = gPlayerMotion->pos.x;
         start.z = gPlayerMotion->pos.z;
-        start.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->type].height;
-        radius = D_212078[gPlayerActor->type].radius;
+        start.y = gPlayerMotion->pos.y + gWeaponTable[gPlayerActor->type].height;
+        radius = gWeaponTable[gPlayerActor->type].radius;
         mtxMulPoint(0.0f, 0.0f, radius, &end, gPlayerMotion->mtx);
         end.x += start.x;
         end.y += start.y;

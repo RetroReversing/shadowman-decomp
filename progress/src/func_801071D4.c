@@ -1,5 +1,5 @@
 s32 osRecvMesg(void *, s16 **, s32);
-void func_80106C34(void);
+void handlePageFault(void);
 void func_80106E34(s16 *);
 void func_80106F38(s16 *);
 void func_80107018(s16 *);
@@ -12,7 +12,7 @@ void func_801071D4(void) {
         osRecvMesg(D_8004B44C, &message, 1);
         switch (*message) {
         case 0:
-            func_80106C34();
+            handlePageFault();
             break;
         case 1:
             func_80106E34(message);

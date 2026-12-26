@@ -24,7 +24,7 @@ extern s32 sweepFilterFlags;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
 
-f32 sweepSegmentAgainstMesh(s32 arg0, s32 arg1, f32 arg2) {
+/* Sweeps a segment against the active object's mesh with the enabled filters and returns the hit distance, or 0 when nothing is hit. */ f32 sweepSegmentAgainstMesh(s32 startPos, s32 endPos, f32 maxDist) {
     D_8006A5B8++;
     sweepMesh = activeObject->unk_64;
     activeSkin = activeObject->unk_6C;
@@ -33,7 +33,7 @@ f32 sweepSegmentAgainstMesh(s32 arg0, s32 arg1, f32 arg2) {
         return 0.0f;
     }
     if (sweepFilterFlags & 1) {
-        func_80241838(arg0, arg1, arg2, &sweepState);
+        func_80241838(startPos, endPos, maxDist, &sweepState);
         if (sweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
@@ -42,7 +42,7 @@ f32 sweepSegmentAgainstMesh(s32 arg0, s32 arg1, f32 arg2) {
         D_8006A5C0 = sweepState;
     }
     if (sweepFilterFlags & 2) {
-        func_8024059C(arg0, arg1, arg2, &sweepState);
+        func_8024059C(startPos, endPos, maxDist, &sweepState);
         if (sweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
@@ -54,11 +54,11 @@ f32 sweepSegmentAgainstMesh(s32 arg0, s32 arg1, f32 arg2) {
         }
     }
     {
-        f32 a = sweepState.unk_7C;
-        f32 b = sweepState.unk_64;
-        if (a == b) {
+        f32 hitDist = sweepState.unk_7C;
+        f32 noHitDist = sweepState.unk_64;
+        if (hitDist == noHitDist) {
             return 0.0f;
         }
-        return a;
+        return hitDist;
     }
 }

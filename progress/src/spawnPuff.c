@@ -19,54 +19,55 @@ extern V3_802A3AD0 effectSourcePoints;
 extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
-Rec802A3AD0 *func_80296BC0(s32, s32, void *);
+Rec802A3AD0 *allocParticle(s32, s32, void *);
 void *allocZeroed(s32, s32, s32);
 f32 cosRadians(f32);
 s32 randomInt(void);
 f32 sinRadians(f32);
 
-Rec802A3AD0 *spawnPuff(s32 arg0)
+/* Spawns one smoke puff at origin with a random drift direction and sideways spin. */
+Rec802A3AD0 *spawnPuff(s32 origin)
 {
-    Rec802A3AD0 *r;
-    void *p;
-    f32 k, k2, zero, s, a;
+    Rec802A3AD0 *puff;
+    void *scratch;
+    f32 angleScale, speed, zero, sinAngle, angle;
 
-    r = func_80296BC0(arg0, 0, D_80036C08);
-    if (r != NULL) {
-        r->unk58 = *(f32 *)0x2160F8;
-        r->unk50 = *(f32 *)0x2160FC;
-        r->unk54 = *(f32 *)0x2160FC;
-        r->unk73 = 0;
+    puff = allocParticle(origin, 0, D_80036C08);
+    if (puff != NULL) {
+        puff->unk58 = *(f32 *)0x2160F8;
+        puff->unk50 = *(f32 *)0x2160FC;
+        puff->unk54 = *(f32 *)0x2160FC;
+        puff->unk73 = 0;
         zero = 0.0f;
-        r->unk2C = zero;
-        r->unk24 = zero;
-        r->vel = effectSourcePoints;
-        p = allocZeroed(0x9C, 2, 0);
-        r->unk44 = p;
-        if (p != NULL) {
-            *(s32 *)p = 0;
-            *(s32 *)((u8 *)p + 0x98) = 0;
+        puff->unk2C = zero;
+        puff->unk24 = zero;
+        puff->vel = effectSourcePoints;
+        scratch = allocZeroed(0x9C, 2, 0);
+        puff->unk44 = scratch;
+        if (scratch != NULL) {
+            *(s32 *)scratch = 0;
+            *(s32 *)((u8 *)scratch + 0x98) = 0;
         }
-        r->pos.y -= *(f32 *)0x216100;
-        k = *(f32 *)0x216104;
-        r->prev = r->pos;
-        s = sinRadians(r->unk28 * k);
-        a = r->unk28 * k;
-        k2 = *(f32 *)0x216108;
-        r->vel.x += s * k2;
-        r->vel.y = zero;
-        r->vel.z -= -cosRadians(a) * k2;
-        r->pos.x += r->vel.x;
-        r->pos.y += r->vel.y;
-        r->pos.z += r->vel.z;
-        r->unk4C = k2;
-        r->unk72 = randomInt() % 2;
-        r->unk28 = randomInt() % 360;
-        if (r->unk72 == 1) {
-            r->unk28 -= D_8007DB88[1] * *(f32 *)0x21610C;
+        puff->pos.y -= *(f32 *)0x216100;
+        angleScale = *(f32 *)0x216104;
+        puff->prev = puff->pos;
+        sinAngle = sinRadians(puff->unk28 * angleScale);
+        angle = puff->unk28 * angleScale;
+        speed = *(f32 *)0x216108;
+        puff->vel.x += sinAngle * speed;
+        puff->vel.y = zero;
+        puff->vel.z -= -cosRadians(angle) * speed;
+        puff->pos.x += puff->vel.x;
+        puff->pos.y += puff->vel.y;
+        puff->pos.z += puff->vel.z;
+        puff->unk4C = speed;
+        puff->unk72 = randomInt() % 2;
+        puff->unk28 = randomInt() % 360;
+        if (puff->unk72 == 1) {
+            puff->unk28 -= D_8007DB88[1] * *(f32 *)0x21610C;
         } else {
-            r->unk28 += D_8007DB88[1] * *(f32 *)0x216110;
+            puff->unk28 += D_8007DB88[1] * *(f32 *)0x216110;
         }
     }
-    return r;
+    return puff;
 }

@@ -1,5 +1,5 @@
 f32 randomFloatUpTo ( f32 ) ;
-void * func_80296BC0 ( s32 , s32 , char * ) ;
+void * allocParticle ( s32 , s32 , char * ) ;
 extern char D_80036C90 [ ] ;
 typedef struct {
 unsigned char pad_0 [ 36 ] ;
@@ -24,7 +24,7 @@ f32 y ;
 f32 z ;
 f32 s ;
 f32 a ;
-p = func_80296BC0 ( arg0 , arg1 , D_80036C90 ) ;
+p = allocParticle ( arg0 , arg1 , D_80036C90 ) ;
 if ( p ) {
 do {
 x = * ( ( f32 * ) 0x215C64 ) ;

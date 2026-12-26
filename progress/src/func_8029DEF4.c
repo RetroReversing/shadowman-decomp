@@ -5,7 +5,7 @@ typedef struct {
 } Obj;
 extern Triple effectSourcePoints;
 extern char D_80036C10[];
-Obj *func_80296BC0(s32, s32, char *);
+Obj *allocParticle(s32, s32, char *);
 void func_80296CE0(s32);
 void func_80260850(Obj *, s32);
 void func_8029DA00(Obj *, f32);
@@ -13,10 +13,10 @@ void func_8029DA00(Obj *, f32);
 Obj *func_8029DEF4(s32 arg0, f32 arg1, s32 arg2) {
     Obj *s;
 
-    s = func_80296BC0(arg0, 0, D_80036C10);
+    s = allocParticle(arg0, 0, D_80036C10);
     if (s == NULL) {
         func_80296CE0(1);
-        s = func_80296BC0(arg0, 0, D_80036C10);
+        s = allocParticle(arg0, 0, D_80036C10);
         if (s == NULL) {
             return NULL;
         }

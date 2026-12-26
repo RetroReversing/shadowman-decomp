@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0xB0]; s32 unkB0; u8 padB4[0x12]; s16 unkC6; } A_BAEC;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xC]; s32 unk18; } B_BAEC;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802403D4(Vec3_BAEC *, Vec3_BAEC *, f32);
-f32 func_802C880C(void *);
+f32 getSweepObjectHeading(void *);
 extern A_BAEC D_80044EB0;
 extern B_BAEC D_8002DBD0;
 extern s32 sweepMesh;
@@ -67,7 +67,7 @@ void updateTargetSweepAim(void) {
             func_802403D4(&offset, &aimPoint, stepX);
             sweepMesh = sweepState.unk8C;
             if (sweepState.unk90 != 0 && sweepState.unk78 != 0) {
-                lockDist = func_802C880C(sweepState.unk90);
+                lockDist = getSweepObjectHeading(sweepState.unk90);
                 target->unk1C = lockDist;
                 if (sweepState.unk98 != 0 && sweepState.unk98->unk18 == 2) {
                     target->unk1C = lockDist + sweepState.unk98->unk8->unk1C;

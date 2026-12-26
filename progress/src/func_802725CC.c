@@ -20,7 +20,7 @@ f32 func_802403D4(f32 *, f32 *, f32);           /* extern */
 s32 func_802727A0();
 s32 func_80273800();
 s32 func_802776D8();
-extern char D_212078[];
+extern char gWeaponTable[];
 extern void *gPlayerMotion;
 extern char levelTarget[];
 extern void *gPlayerActor;
@@ -44,7 +44,7 @@ char *__repair_addr;
     if (M2C_FIELD(gPlayerActor, u8 *, 0xE2) != 1) {
         if ((M2C_FIELD(gPlayerActor, s16 *, 0x20) == -1) && (M2C_FIELD(gPlayerActor, s8 *, 0x14) <= 0) && !(M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x01000000)) {
             if (func_80273800(gPlayerActor) & 0xFFFF) {
-                __base_D_212078 = D_212078;
+                __base_D_212078 = gWeaponTable;
                 temp_v0 = (M2C_FIELD(gPlayerActor, u8 *, 0x40) * 0x6C) + __base_D_212078;
                 temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x14);
                 temp_fv0f = M2C_FIELD(gPlayerActor, f32 *, 0x80);

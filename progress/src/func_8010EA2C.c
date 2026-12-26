@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_212078[];
+extern char gWeaponTable[];
 extern void *gPlayerActor;
 
 s32 func_8010EA2C(void) {
@@ -20,7 +20,7 @@ s32 func_8010EA2C(void) {
     f32 temp_fv0;
     s32 var_v0;
 
-    __base_D_212078 = D_212078;
+    __base_D_212078 = gWeaponTable;
     temp_fv0 = M2C_FIELD(((M2C_FIELD(gPlayerActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x14);
     var_v0 = 0;
     if (!(M2C_FIELD(gPlayerActor, f32 *, 0x80) < (temp_fv0 * temp_fv0))) {

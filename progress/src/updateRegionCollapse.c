@@ -29,7 +29,7 @@ typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BEA8;
 extern s32 gMenuState[];
 void func_8022B090(void);
-s32 func_8022B588(s32);
+s32 requestDmaSync(s32);
 void setEffectMode(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
@@ -98,7 +98,7 @@ void updateRegionCollapse(void) {
             }
             D_8005E9CC = table.entries[index].value;
             D_80075F21 = table.entries[index].id;
-            func_8022B588((s32)gMenuState);
+            requestDmaSync((s32)gMenuState);
             func_8022B090();
         }
     }

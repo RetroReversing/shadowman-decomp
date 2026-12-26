@@ -8,7 +8,7 @@ typedef struct { char pad0[0x30]; f32 unk30; char pad34[0x38]; } K738C8;
 typedef struct { char pad0[0x28]; f32 unk28; } Q738C8;
 void vecNormalize(f32 *);
 void func_802403F8(f32 *, f32 *, s32, s32);
-extern K738C8 D_212078[];
+extern K738C8 gWeaponTable[];
 extern Q738C8 *gPlayerMotion;
 extern C738C8 sweepState;
 extern f32 D_8007AFE4;
@@ -41,7 +41,7 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
     c = &sweepState;
     if (c->type == 1 && c->unk98 == 0) {
         gPlayerActor->unk8C = -c->unk8C->unk1C[c->unk90->unk8].b;
-        return c->pos[1] - D_212078[gPlayerActor->unk40].unk30;
+        return c->pos[1] - gWeaponTable[gPlayerActor->unk40].unk30;
     }
     return gPlayerMotion->unk28 - *(f32 *)0x214134;
 }

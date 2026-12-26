@@ -58,7 +58,7 @@ extern u8 effectMatrices[], levelTarget[], stepperSoundPos[];
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
 void func_80231198(void *, f32, Vec48D18 *);
-void func_80231380(void *, void *);
+void computeModelBounds(void *, void *);
 void applyActorScale(Actor48D18 *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
@@ -168,7 +168,7 @@ modeZero:
             actor->height += player->position.y;
             actor->y += player->position.y;
             applyActorScale(actor);
-            func_80231380(actor->matrix, actor->matrix + 0xC);
+            computeModelBounds(actor->matrix, actor->matrix + 0xC);
         }
         D_80073324 = state;
         return;

@@ -1,6 +1,6 @@
 typedef struct { s16 unk0; u8 unk2; u8 flags; u8 pad[0x1C]; } Rec;
 extern Rec D_80030630[];
-extern u8 D_80074C36;
+extern u8 gMenuCursorIndex;
 extern u8 D_80074C32;
 extern u8 D_8002C1BC;
 extern void *D_80074C44;
@@ -17,7 +17,7 @@ void func_8025EEF4(s32);
 void func_8025EF64(s32 arg0)
 {
   Rec *base = D_80030630;
-  Rec *r = &base[D_80074C36];
+  Rec *r = &base[gMenuCursorIndex];
   s32 mode;
   if (r->unk0 != -1)
   {
@@ -39,14 +39,14 @@ void func_8025EF64(s32 arg0)
     }
     mode = 0x20;
     if (!arg0) mode = 0x10;
-    if (D_80030630[D_80074C36].flags & 8)
+    if (D_80030630[gMenuCursorIndex].flags & 8)
     {
       func_8025EEF4(arg0);
-      if (D_80030630[D_80074C36].flags & D_80074C32)
+      if (D_80030630[gMenuCursorIndex].flags & D_80074C32)
       {
-        D_80074C3A[arg0] = D_80074C36;
-        D_80030630[D_80074C36].flags &= 0xF7;
-        D_80030630[D_80074C36].flags |= mode;
+        D_80074C3A[arg0] = gMenuCursorIndex;
+        D_80030630[gMenuCursorIndex].flags &= 0xF7;
+        D_80030630[gMenuCursorIndex].flags |= mode;
       }
       return;
     }

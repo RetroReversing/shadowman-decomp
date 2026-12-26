@@ -17,7 +17,7 @@ extern u8 D_100F80[];
 extern u8 D_20B32C[];
 extern u8 D_20B3BC[];
 extern u8 D_20B3C4[];
-extern MenuEntry D_800309F0[];
+extern MenuEntry levelSelectEntries[];
 extern u8 D_80030610[][2];
 extern u8 D_80030BD0;
 extern u8 *D_80030C34[];
@@ -36,7 +36,7 @@ extern s32 D_80074C28;
 extern s32 D_80074C2C;
 extern f32 D_8002D200;
 extern f32 D_8002D204;
-void func_80104980(s32, s32, s32, s32);
+void loadBlobChunk(s32, s32, s32, s32);
 s32 func_801186D0(u8 *, u8 *, ...);
 void drawTextString(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
@@ -51,11 +51,11 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
   s32 iconIndex;
   queueSprite(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
   if (levelSelectIndex < 17) {
-    if (D_800309F0[levelSelectIndex].enabled) {
-      drawTextString(D_100F80, D_800309F0[levelSelectIndex].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[levelSelectIndex].statsIndex][1]);
+    if (levelSelectEntries[levelSelectIndex].enabled) {
+      drawTextString(D_100F80, levelSelectEntries[levelSelectIndex].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
+      func_801186D0(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][1]);
       drawTextString(D_100F80, text, 207, 188, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[levelSelectIndex].statsIndex][0]);
+      func_801186D0(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][0]);
       drawTextString(D_100F80, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
   } else if (levelSelectIndex == 19) {
@@ -68,7 +68,7 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
   for (row = 0; row < 5; row++) {
     for (col = 0; col < 4; col++, itemIndex++) {
       if ((u32) itemIndex >= 17) goto draw_cursor;
-      if (D_800309F0[itemIndex].enabled) {
+      if (levelSelectEntries[itemIndex].enabled) {
         iconIndex = itemIndex;
         if (itemIndex == 0 && D_80030BD0) iconIndex = 17;
         if (itemIndex == levelSelectIndex) {
@@ -77,7 +77,7 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
             if (D_80074C31) D_80074C28 -= D_80074C2C;
             else D_80074C28 += D_80074C2C;
             D_80074C31 ^= 1;
-            func_80104980(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) D_8004AE18);
+            loadBlobChunk(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) D_8004AE18);
           }
           queueSprite(184.0f, 108.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, 255, 255, 255, 255);
         }

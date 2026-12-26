@@ -37,7 +37,7 @@ void func_8022C02C(u8 *);
 void func_8022BD18(u8 *);
 void func_8022BDE0(u8 *);
 void func_8022FE7C(s32);
-s32 func_802304E0(s32);
+s32 allocCacheBlock(s32);
 
 extern u32 D_8002C1B4;
 extern s32 D_8002D1F0;
@@ -133,7 +133,7 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
     tableBytes = count * sizeof(ImageEntry);
     palette = (u8 *)entries + tableBytes;
     image = palette + paletteCount * 32;
-    base = func_802304E0(0x4E20);
+    base = allocCacheBlock(0x4E20);
     paletteOffsets = (s32 *)(base + 0x4000);
     clearBytes = count * 4;
     D_8005979C = base;

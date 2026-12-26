@@ -28,7 +28,7 @@ typedef struct {
 extern Flags8029A6B8 pendingLevel;
 extern char D_80036D58[];
 extern Src8029A6B8 levelTarget;
-Obj8029A6B8 *func_80296BC0(s32, s32, void *);
+Obj8029A6B8 *allocParticle(s32, s32, void *);
 void func_80296CE0(s32);
 
 Obj8029A6B8 *func_8029A6B8(void) {
@@ -36,10 +36,10 @@ Obj8029A6B8 *func_8029A6B8(void) {
 
     if (!pendingLevel.unk21) {
         pendingLevel.unk21 = 1;
-        obj = func_80296BC0(0, 0, D_80036D58);
+        obj = allocParticle(0, 0, D_80036D58);
         if (obj == NULL) {
             func_80296CE0(1);
-            obj = func_80296BC0(0, 0, D_80036D58);
+            obj = allocParticle(0, 0, D_80036D58);
         }
         if (obj != NULL) {
             obj->unk28 = 0;

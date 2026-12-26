@@ -16,7 +16,7 @@ extern s8 D_8007AFBC;
 extern Obj *gPlayerActor;
 extern u16 D_8007B270[];
 s32 allocZeroedBlock(s32, s32, s32);
-void func_8026F6BC(s32);
+void loadWeaponSlot(s32);
 void func_8027003C(void);
 void func_8027006C(void);
 void func_8027206C(s32, s32);
@@ -33,8 +33,8 @@ void func_80291AD0(s32 arg0) {
     gPlayerActor->f44 |= 0x22088;
     func_8027206C(0x13, 0x4B);
     gPlayerActor->f44 |= 0x10;
-    func_8026F6BC(0x30);
-    func_8026F6BC(0x3D);
+    loadWeaponSlot(0x30);
+    loadWeaponSlot(0x3D);
     p = gPlayerActor->fC;
     D_8007AFBC = 0;
     if (p != 0) {

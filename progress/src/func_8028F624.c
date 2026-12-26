@@ -50,7 +50,7 @@ typedef struct
 } H_73A60;
 extern P_73A60 *gPlayerMotion;
 extern G_73A60 *gPlayerActor;
-extern E_73A60 D_212078[];
+extern E_73A60 gWeaponTable[];
 extern H_73A60 sweepState;
 extern void func_802403D4(V3_73A60 *, V3_73A60 *, f32);
 inline static f32 inline_fn()
@@ -63,7 +63,7 @@ void func_8028F624(V3_73A60 pos)
   V3_73A60 start;
   V3_73A60 end;
   start = gPlayerMotion->pos;
-  start.y += D_212078[gPlayerActor->type].f38;
+  start.y += gWeaponTable[gPlayerActor->type].f38;
   end.x = start.x;
   end.y = pos.y - (*((f32 *) 0x2155F4));
   end.z = start.z;
@@ -78,7 +78,7 @@ void func_8028F624(V3_73A60 pos)
     f32 y = inline_fn();
     state->surf = mesh->base + (index * 16);
     state->floorY = inline_fn();
-    v = D_212078[state->type].f30;
+    v = gWeaponTable[state->type].f30;
     v = y - v;
     state->kind = sweepState.tri->kind;
     gPlayerMotion->pos.y = v;

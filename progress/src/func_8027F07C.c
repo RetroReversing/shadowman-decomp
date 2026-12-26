@@ -6,7 +6,7 @@ extern ObjL *gPlayerMotion;
 extern s32 currentLevel;
 extern ObjL levelTarget;
 extern PlL *gPlayerActor;
-extern s32 D_8007B110;
+extern s32 gPlayerRespawnTimer;
 s32 randomInt(void);
 void func_80271F88(s32, s32);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
@@ -23,7 +23,7 @@ void func_8027F07C(void) {
     } else {
         gPlayerActor->unkA2--;
     }
-    if (currentLevel != 0x17 || --D_8007B110 <= 0) {
+    if (currentLevel != 0x17 || --gPlayerRespawnTimer <= 0) {
         if (func_802701A4(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z,
                           gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {

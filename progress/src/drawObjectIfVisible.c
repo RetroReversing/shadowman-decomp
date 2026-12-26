@@ -52,7 +52,7 @@ void func_802383C0(u8 *);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_802398C8(f32 *, void *, void *);
-s32 func_8023E4F8(u16, void *, u16, s16 *);
+s32 transformRegionVerts(u16, void *, u16, s16 *);
 void func_8023EB4C(void *, void *);
 void func_802BD278(void);
 
@@ -81,12 +81,12 @@ void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
         clipFlag = 0;
         for (partIdx = 0; partIdx < info->count; partIdx++, part++, instMtx += 0x40) {
             do { func_802398C8(stepHeightState->mtx, instMtx, boundsMtx);
-            clipMask &= func_8023E4F8(part->verts, boundsMtx, part->num, &clipFlag);
+            clipMask &= transformRegionVerts(part->verts, boundsMtx, part->num, &clipFlag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
                 for (childIdx = 0; childIdx < part->childCount; childIdx++, child++) {
                     func_802398C8(stepHeightState->mtx, child->mtx, boundsMtx);
-                    clipMask &= func_8023E4F8(child->verts, boundsMtx, child->num, &clipFlag);
+                    clipMask &= transformRegionVerts(child->verts, boundsMtx, child->num, &clipFlag);
                 }
             } } while (0);
         }

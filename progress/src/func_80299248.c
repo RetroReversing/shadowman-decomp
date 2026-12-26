@@ -1,5 +1,5 @@
 f32 randomFloatRange(f32);
-void *func_80296BC0(s32, s32, s32 *);
+void *allocParticle(s32, s32, s32 *);
 extern s32 D_80036BE0;
 typedef struct 
 {
@@ -33,7 +33,7 @@ void *func_80299248(s32 arg0)
   f32 temp_fv0f;
   void *temp_v0;
   f32 temp;
-  temp_v0 = func_80296BC0(arg0, 0, &D_80036BE0);
+  temp_v0 = allocParticle(arg0, 0, &D_80036BE0);
   if (temp_v0 != NULL)
   {
     temp = *((f32 *) 0x215A08);

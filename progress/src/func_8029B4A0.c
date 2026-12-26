@@ -1,5 +1,5 @@
 typedef union { s32 i; f32 f; } __bits_u;
-void *func_80296BC0(s32, s32, void *);
+void *allocParticle(s32, s32, void *);
 f32 randomFloatRange(f32);
 typedef struct { f32 field_0; f32 field_4; f32 field_8; unsigned char pad_C[64]; f32 field_4C; f32 field_50; f32 field_54; f32 field_58; f32 field_5C; unsigned char pad_60[12]; s32 field_6C; unsigned char pad_70[2]; s8 field_72; } __rec_t;
 extern u8 D_80036DA0[];
@@ -11,7 +11,7 @@ void *func_8029B4A0(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     __rec_t *p;
     b.i = arg2;
     fv2 = b.f;
-    p = func_80296BC0(arg0, arg1, D_80036DA0);
+    p = allocParticle(arg0, arg1, D_80036DA0);
     if (p != NULL) {
         fv = *(f32 *)0x215B70;
         p->field_6C = 7;

@@ -70,11 +70,11 @@ void func_802747B0(void *, s32);
 s32 updatePlayerAim(u8, f32);
 s32 func_80272100(s32);
 void func_80275274(s32, s32, s32);
-s32 func_802757B4(s32, f32);
+s32 tryPlayerAimOrFire(s32, f32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
 void func_80274204(s32);
-s32 func_8026F288(s8, f32);
+s32 updatePlayerAiming(s8, f32);
 void func_802754B0(void);
 void func_80273E28(void);
 
@@ -191,7 +191,7 @@ void func_80288F70(void) {
     case 16:
         gPlayerActor->unk54 = 0x1E;
         func_80271F88(9, 0x64);
-        if ((u8)func_802757B4(6, speed) == 1) {
+        if ((u8)tryPlayerAimOrFire(6, speed) == 1) {
             func_8027206C(0x13, 0x7D);
             return;
         }
@@ -231,7 +231,7 @@ void func_80288F70(void) {
         break;
     case 10:
         gPlayerActor->unk54 = 0xA;
-        func_8026F288(2, speed);
+        updatePlayerAiming(2, speed);
         func_80271F88(0xD, 0x64);
         func_80272100(2);
         if (gPlayerActor->unk3B == 2) {
@@ -240,7 +240,7 @@ void func_80288F70(void) {
         return;
     case 19:
         gPlayerActor->unk3C = 4;
-        if ((u8)func_8026F288(2, speed) == 1 ||
+        if ((u8)updatePlayerAiming(2, speed) == 1 ||
             (u8)func_802725CC(6) == 1) {
             break;
         }
@@ -250,7 +250,7 @@ void func_80288F70(void) {
         break;
     case 23:
         gPlayerActor->unk48 |= 0x4000;
-        if ((u8)func_8026F288(2, speed) == 1) {
+        if ((u8)updatePlayerAiming(2, speed) == 1) {
             break;
         }
         func_80271F88(0xA, 0x19);

@@ -8,7 +8,7 @@ typedef struct {
     u8 data[32];
     u8 datacrc;
     u8 end;
-} RamFmt114D60;
+} ControllerRamBlock;
 extern u8 D_8004EE30;
 extern u32 D_8007E680[];
 void func_80115764(void);
@@ -19,47 +19,48 @@ u8 func_80115528(u8 *);
 s32 func_802DCE50(void *, s32);
 void releasePadReadLock(void);
 
-s32 contRamRead(void *mq, s32 channel, u16 address, u8 *buffer) {
-    s32 ret;
+/* Reads 32 bytes of controller pak RAM at address on channel into buffer, retrying bad CRCs up to twice. */
+s32 contRamRead(void *mesgQueue, s32 channel, u16 address, u8 *buffer) {
+    s32 status;
     s32 i;
-    u8 *ptr;
-    RamFmt114D60 fmt;
-    s32 retry;
+    u8 *slot;
+    ControllerRamBlock resp;
+    s32 retriesLeft;
 
-    ptr = (u8 *)D_8007E680;
-    retry = 2;
+    slot = (u8 *)D_8007E680;
+    retriesLeft = 2;
     func_80115764();
     D_8004EE30 = 2;
     func_80114F90(channel, address);
-    __osSiRawStartDma(1, ptr);
-    osRecvMesg(mq, NULL, 1);
+    __osSiRawStartDma(1, slot);
+    osRecvMesg(mesgQueue, NULL, 1);
     do {
         __osSiRawStartDma(0, D_8007E680);
-        osRecvMesg(mq, NULL, 1);
-        ptr = (u8 *)D_8007E680;
+        osRecvMesg(mesgQueue, NULL, 1);
+        slot = (u8 *)D_8007E680;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
-                ptr++;
+                slot++;
             }
         }
-        fmt = *(RamFmt114D60 *)ptr;
-        ret = (fmt.rxsize & 0xC0) >> 4;
-        if (ret == 0) {
-            if (func_80115528(fmt.data) != fmt.datacrc) {
-                ret = func_802DCE50(mq, channel);
-                if (ret != 0) {
+        resp = *(ControllerRamBlock *)slot;
+        status = (resp.rxsize & 0xC0) >> 4;
+        if (status == 0) {
+            if (func_80115528(resp.data) != resp.datacrc) {
+                status = func_802DCE50(mesgQueue, channel);
+                if (status != 0) {
                     break;
                 }
-                ret = 4;
+                status = 4;
             } else {
                 for (i = 0; i < 32; i++) {
-                    *buffer++ = fmt.data[i];
+                    *buffer++ = resp.data[i];
                 }
             }
         } else {
-            ret = 1;
+            status = 1;
         }
-    } while (ret == 4 && retry-- >= 0);
+    } while (status == 4 && retriesLeft-- >= 0);
     releasePadReadLock();
-    return ret;
+    return status;
 }

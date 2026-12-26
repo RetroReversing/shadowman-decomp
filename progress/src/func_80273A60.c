@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x1C]; s32 base; } M_73A60;
 typedef struct { u8 pad0[0x78]; s32 hit; u8 pad7C[8]; f32 y; u8 pad88[4]; M_73A60 *mesh; T_73A60 *tri; } H_73A60;
 extern P_73A60 *gPlayerMotion;
 extern G_73A60 *gPlayerActor;
-extern E_73A60 D_212078[];
+extern E_73A60 gWeaponTable[];
 extern H_73A60 sweepState;
 extern void func_802403D4(V3_73A60 *, V3_73A60 *, f32);
 extern void func_80273868(void);
@@ -16,7 +16,7 @@ f32 func_80273A60(V3_73A60 pos) {
     V3_73A60 end;
     f32 y;
     start = gPlayerMotion->pos;
-    start.y += D_212078[gPlayerActor->type].f38;
+    start.y += gWeaponTable[gPlayerActor->type].f38;
     end.x = start.x;
     end.y = pos.y - *(f32 *)0x214138;
     end.z = start.z;
@@ -26,7 +26,7 @@ f32 func_80273A60(V3_73A60 pos) {
         f32 hy = sweepState.y;
         gPlayerActor->surf = sweepState.mesh->base + sweepState.tri->idx * 16;
         gPlayerActor->floorY = sweepState.y;
-        y = hy - D_212078[t].f30;
+        y = hy - gWeaponTable[t].f30;
         gPlayerActor->kind = sweepState.tri->kind;
         gPlayerMotion->pos.y = y;
         func_80273868();

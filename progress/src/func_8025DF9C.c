@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022F084();                            /* extern */
 M2C_UNK readControllerInput();                            /* extern */
-M2C_UNK func_8025E00C();                            /* extern */
+M2C_UNK updateMenuCursor();                            /* extern */
 M2C_UNK func_8025E214();                            /* extern */
 extern M2C_UNK D_25D6EC;
 extern M2C_UNK D_25E928;
@@ -26,7 +26,7 @@ extern M2C_UNK *D_80074C44;
 void func_8025DF9C(void) {
     readControllerInput();
     func_8022F084();
-    func_8025E00C();
+    updateMenuCursor();
     func_8025E214();
     if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25D6EC;

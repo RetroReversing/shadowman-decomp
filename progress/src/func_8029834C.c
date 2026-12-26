@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 randomInt();
 f32 randomFloatUpTo(f32);
-void *func_80296BC0(s32, s32, char *);
+void *allocParticle(s32, s32, char *);
 extern char D_80036D18[];
 
 typedef struct { unsigned char pad_0[44]; float field_2C; unsigned char pad_30[28]; float field_4C; float field_50; float field_54; int field_58; float field_5C; unsigned char pad_60[12]; int field_6C; unsigned char pad_70[2]; signed char field_72; } __repair_record_temp_v0;
@@ -13,7 +13,7 @@ void *func_8029834C(s32 arg0, s32 arg1) {
     f32 temp_fv0;
     f32 arg1v;
 
-    temp_v0 = func_80296BC0(arg0, arg1, D_80036D18);
+    temp_v0 = allocParticle(arg0, arg1, D_80036D18);
     if (temp_v0 != NULL) {
         temp_v0_2 = randomInt();
         ((__repair_record_temp_v0*)temp_v0)->field_58 = 0;

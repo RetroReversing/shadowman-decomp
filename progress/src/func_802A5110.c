@@ -1,6 +1,6 @@
 f32 randomFloatUpTo(f32);
 s32 effectGetFrameCount(s32);
-void *func_80296BC0(void *, void *, s32);
+void *allocParticle(void *, void *, s32);
 extern s32 D_80036C20;
 typedef struct 
 {
@@ -23,7 +23,7 @@ void *func_802A5110(void *arg0, void *arg1)
   f32 v1;
   f32 v2;
   void *temp_v0;
-  temp_v0 = func_80296BC0(arg0, arg1, (s32)&D_80036C20);
+  temp_v0 = allocParticle(arg0, arg1, (s32)&D_80036C20);
   if (temp_v0 != NULL)
   {
  { ((Rec_func_802A5110_temp_v0 *) temp_v0)->m6C = 0x3A; temp_fv0 = (f32) effectGetFrameCount(0x3A); ((Rec_func_802A5110_temp_v0 *) temp_v0)->m50 = temp_fv0; ((Rec_func_802A5110_temp_v0 *) temp_v0)->m54 = temp_fv0; ((Rec_func_802A5110_temp_v0 *) temp_v0)->m58 = 0; v1 = randomFloatUpTo(*((f32 *) 0x21620C)); v2 = *((f32 *) 0x216210); next_arg = *((f32 *) 0x216214); temp_fv0_2 = v1 + v2; }

@@ -1,7 +1,7 @@
 void transformPointByMatrix(s32, s32, s32 *, s32 *, f32, f32, s32);
 void spawnSurfaceEffect(f32, s32, s32, s32);
 void func_80298994(s32 *, s32 *);
-extern s32 D_212078;
+extern s32 gWeaponTable;
 extern s32 D_80033A00;
 extern s32 D_80033A1C;
 extern s32 gPlayerMotion;
@@ -19,7 +19,7 @@ void func_802841B4(void)
   p = sp20;
   transformPointByMatrix(D_8007AF84, D_80033A00, &D_80033A1C, p, *((f32 *) 0x214D88), *((f32 *) 0x214D8C), 0);
   func_80298994(&stepperSoundPos, p);
-  temp = (u8 *) (&D_212078);
+  temp = (u8 *) (&gWeaponTable);
   temp_v1 = (u8 *) ((gPlayerActor[0x40] * 0x6C) + temp);
   temp_fa0 = (f32) (temp_v1[0x24] * 0x64);
   temp_fv0f = (temp_fa0 * (*((f32 *) (temp_v1 + 0x34)))) * (*((f32 *) 0x214D90));

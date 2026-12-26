@@ -25,7 +25,7 @@ extern f32 sqrtf(f32, f32);
 extern f32 fabsf(f32);
 extern f64 func_8011B670(f64, f64);
 extern void func_8022B090(void);
-extern s32 func_8022B588(void *);
+extern s32 requestDmaSync(void *);
 extern void applyActorScale(void *);
 extern void func_8023CEE0(void *, void *);
 extern void func_80262ED8(void);
@@ -83,7 +83,7 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
     if (angleDiff < D_80044E9C || halfTurn - D_80044E9C < angleDiff) {
         D_80045678 = 1;
         D_8007BE78 = trigger;
-        func_8022B588(gMenuState);
+        requestDmaSync(gMenuState);
         func_8022B090();
         if (D_8004567C == 0x220) {
             target->rotY = actor->rotY - *(f32 *)0x218294;

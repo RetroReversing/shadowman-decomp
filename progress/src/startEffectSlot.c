@@ -1,5 +1,5 @@
 void transformPointByMatrix(void *, s32, void *, void *);
-void *func_80296BC0();
+void *allocParticle();
 extern char effectSourcePoints[];
 extern char D_80036C50[];
 extern char D_80036C48[];
@@ -19,7 +19,7 @@ void *startEffectSlot(u32 arg0, s32 arg1) {
         *temp_v1 = 1;
         switch (arg0) {
             case 2:
-                var_s0 = func_80296BC0(effectSourcePoints, 0, D_80036C58);
+                var_s0 = allocParticle(effectSourcePoints, 0, D_80036C58);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x216228;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -27,7 +27,7 @@ void *startEffectSlot(u32 arg0, s32 arg1) {
                 }
                 break;
             case 1:
-                var_s0 = func_80296BC0(effectSourcePoints, 0, D_80036C50);
+                var_s0 = allocParticle(effectSourcePoints, 0, D_80036C50);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x21622C;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -35,7 +35,7 @@ void *startEffectSlot(u32 arg0, s32 arg1) {
                 }
                 break;
             case 8:
-                var_s0 = func_80296BC0(effectSourcePoints, 0, D_80036C40);
+                var_s0 = allocParticle(effectSourcePoints, 0, D_80036C40);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x21622C;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -43,7 +43,7 @@ void *startEffectSlot(u32 arg0, s32 arg1) {
                 }
                 break;
             case 4:
-                var_s0 = func_80296BC0(effectSourcePoints, 0, D_80036C48);
+                var_s0 = allocParticle(effectSourcePoints, 0, D_80036C48);
                 break;
         }
         if (var_s0 != NULL) {

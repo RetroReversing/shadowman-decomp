@@ -53,7 +53,7 @@ extern s32 gFragTimeSteps[];
 extern s32 D_8002DBD0[];
 extern s32 D_8004EC88[];
 extern s32 gInputFlags;
-extern S108 D_212078[];
+extern S108 gWeaponTable[];
 extern S52 D_209890[];
 extern s32 currentLevel;
 extern f32 D_80075590;
@@ -71,14 +71,14 @@ void playerTurnDelta(void);
 void func_80273BCC(void);
 void func_80273E28(void);
 s32 func_80275C80(s32);
-void func_80275D50(s32, s32);
+void updateAimWeaponState(s32, s32);
 void func_80276050(void);
 void func_802D2180(void *);
 void func_802D2B40(s32);
 void func_802745C4(s32, s32, s32, s32);
 void func_802916D8(void);
 void func_802917BC(void);
-void func_802918A0(void);
+void selectBestPathNode(void);
 void func_80291AC8(s32);
 u8 func_80272354(s32, s32);
 u8 func_802725CC(s32);
@@ -86,7 +86,7 @@ void func_80271F88(s32, s32);
 void func_80270430(s32);
 void func_802776D8(s32);
 void func_802747B0(void *, s32);
-u8 func_8026F078(s32);
+u8 updatePlayerTurn(s32);
 u8 func_80272100(s32);
 void func_802705B8(s32);
 void func_80277528(s32);
@@ -99,7 +99,7 @@ s32 randomInt(void);
 void func_80108AAC(s32, s32, s32);
 void func_80274204(s32);
 void func_8027206C(s32, s32);
-u8 func_802757B4(s32, f32);
+u8 tryPlayerAimOrFire(s32, f32);
 void applyActorScale(void *);
 void updateEntryAim(s32, s32, void *, void *, void *, void *, f32);
 
@@ -169,7 +169,7 @@ void func_80290BE0(void) {
             if (D_8002DBD0[7] != 0) x = 1;
         }
     }
-    func_80275D50(0x30, 0x3D);
+    updateAimWeaponState(0x30, 0x3D);
     switch (gPlayerActor->f3B) {
     case 0:
         func_802745C4(10, 10, 10, 0x4B);
@@ -184,7 +184,7 @@ void func_80290BE0(void) {
         p8007AFF8 = gPlayerActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
-            if (func_80272354(7, D_212078[gPlayerActor->f40].f10) == 1) break;
+            if (func_80272354(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
         }
         if (gPlayerActor->f3C != 2 && !(u8)x && gPlayerActor->f4F == 0) {
             s = (u16)gPlayerActor->f20;
@@ -214,7 +214,7 @@ void func_80290BE0(void) {
         func_802747B0(D_80036650, 4);
         break;
     case 9:
-        if (func_8026F078(4) == 1) {
+        if (updatePlayerTurn(4) == 1) {
             setPlayerState(2);
             return;
         }
@@ -304,8 +304,8 @@ L27C:
             gPlayerActor->fC8 = 0;
         }
         if (gPlayerActor->fC8 < 60.0f) {
-            func_8026F078(0x16);
-            if (func_80272354(7, D_212078[gPlayerActor->f40].f10) == 1) break;
+            updatePlayerTurn(0x16);
+            if (func_80272354(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
         }
         updateEntryAim(7, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
         updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
@@ -315,7 +315,7 @@ L27C:
         return;
     case 22:
         func_802916D8();
-        func_802918A0();
+        selectBestPathNode();
         {
             Obj *p = gPlayerActor;
             u16 a = p->f92;
@@ -334,7 +334,7 @@ L27C:
     case 23:
         func_802917BC();
         gPlayerActor->f94 = 0;
-        if (func_802757B4(6, sv) == 1) func_80291AC8(-1);
+        if (tryPlayerAimOrFire(6, sv) == 1) func_80291AC8(-1);
         {
             Obj *p = gPlayerActor;
             p->fC4 = p->fC4 - (f32)gFragTimeSteps[1];

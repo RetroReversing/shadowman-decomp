@@ -24,7 +24,7 @@ extern char D_8007C140[];
 extern char D_800753E8[];
 extern void func_802D2688(void);
 extern void func_802D27D0(void);
-extern void func_802D282C(void);
+extern void smoothCameraAngles(void);
 extern void func_802D25C0(void);
 extern void updateCameraFrame(void *);
 extern void func_80263CB0(void *);
@@ -46,7 +46,7 @@ void updateCameraView(void)
     case 0:
         func_802D2688();
         func_802D27D0();
-        func_802D282C();
+        smoothCameraAngles();
         updateCameraFrame(D_8007C140);
         break;
     case 1:
@@ -58,7 +58,7 @@ void updateCameraView(void)
         getLookAngles(&a.x, &b.x, &camA->v20C.x);
         camA->v20C.x = -camA->v20C.x;
         camA->v20C.y = -camA->v20C.y;
-        func_802D282C();
+        smoothCameraAngles();
         camA = (SBF58 *)&camA->v1E8;
         updateCameraFrame(camA);
         break;
@@ -76,7 +76,7 @@ void updateCameraView(void)
         getLookAngles(&a.x, &b.x, &camB->v20C.x);
         camB->v20C.x = -camB->v20C.x;
         camB->v20C.y = -camB->v20C.y;
-        func_802D282C();
+        smoothCameraAngles();
         camB = (SBF58 *)&camB->v1E8;
         updateCameraFrame(camB);
         break;

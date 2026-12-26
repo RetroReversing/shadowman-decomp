@@ -1,7 +1,7 @@
 s32 func_80107D8C(s32, s32, s32, s32);
 s32 waitPiDmaDone();
 s32 func_8022B090();
-s32 func_8022B588(s32 *);
+s32 requestDmaSync(s32 *);
 s32 layoutScreenRect(s32 *, f32, f32, f32, f32, f32, f32);
 s32 queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_80246F50();
@@ -120,7 +120,7 @@ extern s32 gMenuState;
     D_80052778 = &D_2D6340;
     D_8007BF40 = 0;
     D_8004AEB4 = 0;
-    func_8022B588(&gMenuState);
+    requestDmaSync(&gMenuState);
     func_8022B090();
     return 1;
 }

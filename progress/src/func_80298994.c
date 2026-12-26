@@ -3,7 +3,7 @@ typedef struct { s32 a, b; } Buf;
 typedef struct { V3 pos; V3 vel; u8 pad18[0x2C]; Buf *unk44; s32 unk48; f32 unk4C; f32 unk50; f32 unk54; } Obj;
 s32 allocZeroed(s32, s32, s32);
 f32 randomFloatRange(f32);
-Obj *func_80296BC0(V3 *, V3 *, s32 *);
+Obj *allocParticle(V3 *, V3 *, s32 *);
 void *func_8029B6C4(void *, f32 *);
 extern s32 D_80036CC8;
 
@@ -17,7 +17,7 @@ void func_80298994(V3 *arg0, V3 *arg1) {
     f32 b;
     f32 c;
 
-    obj = func_80296BC0(arg0, NULL, &D_80036CC8);
+    obj = allocParticle(arg0, NULL, &D_80036CC8);
     if (obj != NULL) {
         obj->unk4C = *(f32 *)0x2159DC;
         buf = (Buf *)allocZeroed(0x84, 2, 0);

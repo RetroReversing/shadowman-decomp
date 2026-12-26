@@ -14,11 +14,11 @@ extern s32 D_8005E8F8[];
 extern s32 D_8005EA30[];
 extern void *sweepMesh;
 void func_80225D28(void);
-void func_80226BCC(void);
+void drawStepHeightMesh(void);
 void walkRegionTree(s32, s32);
 void func_80237708(void);
 void func_80237750(void);
-void func_80237884(void);
+void updateGlowFragments(void);
 
 void func_80232310(void *arg0) {
     void *temp_a0;
@@ -29,7 +29,7 @@ void func_80232310(void *arg0) {
         sweepMesh = temp_a0;
         glowTexture = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {
-            func_80237884();
+            updateGlowFragments();
             func_80237750();
             *(Words3 *)D_8005E9B0 = *(Words3 *)((s8 *)stepHeightState + 0x30);
             D_8005E9BC = ((Rec3 *) sweepMesh)->m1C;
@@ -37,7 +37,7 @@ void func_80232310(void *arg0) {
             D_8005E904 = 0;
             *(Words3 *)D_8005E8F8 = *(Words3 *)D_8005EA30;
             walkRegionTree(0, 0xF);
-            func_80226BCC();
+            drawStepHeightMesh();
             func_80237708();
         }
     }

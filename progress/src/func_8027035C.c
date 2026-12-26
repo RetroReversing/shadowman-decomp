@@ -1,9 +1,9 @@
 extern int stepperSoundPos;
 extern unsigned short D_8007AFFE;
 extern unsigned short lastNearestNode;
-unsigned short func_802761B0(int *, float);
+unsigned short findReachablePathNode(int *, float);
 int func_8027035C(void) {
-    short v = func_802761B0(&stepperSoundPos, 2000.0f);
+    short v = findReachablePathNode(&stepperSoundPos, 2000.0f);
     lastNearestNode = v;
     if (v < 0) {
         lastNearestNode = D_8007AFFE;

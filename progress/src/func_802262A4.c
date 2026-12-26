@@ -22,7 +22,7 @@ extern Tex262 *glowTexture;
 extern u16 D_8002C290;
 extern u16 D_8002C292;
 extern s16 D_80059200[];
-extern u8 D_80059540[];
+extern u8 gIntensityTable[];
 extern u8 D_8006A820[];
 
 #define CMD(pkt, a, b) { Gfx262 *_g = (Gfx262 *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -55,9 +55,9 @@ static inline void addFace(Gfx262 **pgfx, Vtx262 **pvtx, Mesh262 *mesh, Face262 
         v->flag = 0;
         v->tc[0] = uv[ix->uv].s + s;
         v->tc[1] = uv[ix->uv].t + t;
-        v->cn[0] = D_80059540[col[ix->color].r];
-        v->cn[1] = D_80059540[col[ix->color].g];
-        v->cn[2] = D_80059540[col[ix->color].b];
+        v->cn[0] = gIntensityTable[col[ix->color].r];
+        v->cn[1] = gIntensityTable[col[ix->color].g];
+        v->cn[2] = gIntensityTable[col[ix->color].b];
         v->cn[3] = col[ix->color].a;
     }
     for (i = 1; i <= n - 3; i += 2) {
