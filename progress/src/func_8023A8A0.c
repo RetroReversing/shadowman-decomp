@@ -44,13 +44,13 @@ typedef struct {
     s16 m14;
 } Holder;
 
-void *func_80103878();
+void *allocZeroed();
 void *func_801043F8();
 void func_80104458();
 s32 func_80104C50();
 void func_80104DE0();
 s32 func_80104EB0();
-void func_80104EC4();
+void streamRead();
 void func_80231380();
 void func_80232DD0();
 void func_80232E84();
@@ -58,13 +58,13 @@ void func_8023301C();
 void func_80233094();
 void func_802330F0();
 void func_8023317C();
-s8 func_8023646C();
-s16 func_8023648C();
-s32 func_802364D0();
+s8 readStreamU8();
+s16 readStreamS16();
+s32 readStreamU32();
 void func_8023A208();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
-extern s32 D_8005E9FC;
+extern s32 entityStream;
 extern s32 D_800619D0;
 extern u8 D_8007DB7D;
 
@@ -102,7 +102,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     func_80104458(arg0->m10, arg0->m14);
     r = func_80104C50(arg0->m10, arg0->m14);
-    tag = func_802364D0(r);
+    tag = readStreamU32(r);
     if (tag == 0x454D7063) {
         func_8023A208(arg0, r);
         return;
@@ -117,18 +117,18 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     switch (flag) {
     case 0:
-        func_802364D0(r);
+        readStreamU32(r);
         break;
     case 1:
-        func_802364D0(r);
+        readStreamU32(r);
         break;
     }
-    a = func_8023648C(r);
-    b = func_8023648C(r);
-    c = func_8023648C(r);
-    d = func_8023648C(r);
-    e = func_8023648C(r);
-    f = func_8023648C(r);
+    a = readStreamS16(r);
+    b = readStreamS16(r);
+    c = readStreamS16(r);
+    d = readStreamS16(r);
+    e = readStreamS16(r);
+    f = readStreamS16(r);
     if (D_800619D0 < b && D_8007DB7D == 0) {
         D_800619D0 = b;
     }
@@ -149,7 +149,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     size5 = size4 + ((e * 8 + 3) & ~3);
     total = size5 + ((d * 16 + 3) & ~3);
     if (arg1) {
-        mem = func_80103878(total, 2, 0);
+        mem = allocZeroed(total, 2, 0);
     } else {
         mem = func_801043F8(total, 2, 0);
     }
@@ -169,12 +169,12 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     obj->m3C = 15;
     D_8002D400++;
     D_8002D404 += total;
-    obj->m46 = func_8023648C(r);
-    obj->m48 = func_8023648C(r);
-    obj->m4A = func_8023648C(r);
-    obj->m40 = func_8023648C(r);
-    obj->m42 = func_8023648C(r);
-    obj->m44 = func_8023648C(r);
+    obj->m46 = readStreamS16(r);
+    obj->m48 = readStreamS16(r);
+    obj->m4A = readStreamS16(r);
+    obj->m40 = readStreamS16(r);
+    obj->m42 = readStreamS16(r);
+    obj->m44 = readStreamS16(r);
     if (obj->m44 != 0) {
         obj->m44 += 2;
     }
@@ -184,8 +184,8 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     if (obj->m42 != 0) {
         obj->m42 += 2;
     }
-    saved = D_8005E9FC;
-    D_8005E9FC = r;
+    saved = entityStream;
+    entityStream = r;
     func_80232E84(obj->m14, obj->m30);
     func_8023301C(obj->m20, obj->m36);
     func_8023317C(obj->m1C, obj->m34);
@@ -195,25 +195,25 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         obj->parts = NULL;
         func_80232DD0(obj->m18, obj->m32);
     } else {
-        func_802364D0(r);
+        readStreamU32(r);
         if (arg1) {
-            cnt = func_8023648C(r);
-            obj->parts = func_80103878(cnt * 12, 2, 0);
+            cnt = readStreamS16(r);
+            obj->parts = allocZeroed(cnt * 12, 2, 0);
             obj->parts->count = cnt;
-            obj->parts->n1 = func_8023648C(r);
-            obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
-            ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->n1 = readStreamS16(r);
+            obj->parts->p4 = allocZeroed(obj->parts->n1, 2, 0);
+            ptr = allocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
-            cnt = func_8023648C(r);
+            cnt = readStreamS16(r);
             obj->parts = func_801043F8(cnt * 12, 2, 0);
             obj->parts->count = cnt;
-            obj->parts->n1 = func_8023648C(r);
+            obj->parts->n1 = readStreamS16(r);
             obj->parts->p4 = func_801043F8(obj->parts->n1, 2, 0);
             ptr = func_801043F8((6 * obj->m32) * obj->parts->count, 2, 0);
         }
-        func_80104EC4(obj->parts->p4, 1, obj->parts->n1, r);
+        streamRead(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
-            obj->parts[i].flags = func_8023646C(r);
+            obj->parts[i].flags = readStreamU8(r);
         }
         for (i = 0; i < obj->parts->count; i++) {
             obj->parts[i].count = obj->parts->count;
@@ -225,11 +225,11 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         }
         obj->m18 = obj->parts->p8;
     }
-    if (func_80104EB0(r) == 0 && func_802364D0(r) == 0x41544558) {
-        obj->m50 = func_8023648C(r);
-        obj->m52 = func_8023648C(r);
+    if (func_80104EB0(r) == 0 && readStreamU32(r) == 0x41544558) {
+        obj->m50 = readStreamS16(r);
+        obj->m52 = readStreamS16(r);
     }
-    D_8005E9FC = saved;
+    entityStream = saved;
     func_80104DE0(r);
     func_80231380(obj, obj->unkC);
     arg0->obj = obj;

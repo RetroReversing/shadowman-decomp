@@ -20,8 +20,8 @@ typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x80]; } State;
 
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-void *func_8021E37C(s32);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+void *allocTrailVertices(s32);
+s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void *effectGetHandle(s32);
 extern u8 *effectDrawList;
 extern State effectSlots;
@@ -75,7 +75,7 @@ void func_802A3CDC(Obj *arg0)
         if (trail->count >= 2) {
             a = arg0->unk54 / arg0->unk50 * 140.0f;
             if (a != 0) {
-                verts = func_8021E37C((trail->count - 1) * 4);
+                verts = allocTrailVertices((trail->count - 1) * 4);
                 if (verts != NULL) {
                     if (arg0->unk72 == 0) {
                         r = arg0->unk54 / arg0->unk50 * 108.0f;
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    func_80222D10(verts, nv, 4, effectDrawList + 0x30, arg0);
+                    drawTexturedPolyStrip(verts, nv, 4, effectDrawList + 0x30, arg0);
                 }
             }
         }

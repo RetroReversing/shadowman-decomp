@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 func_801043F8();
 extern s32 D_800619D0;
-extern s32 D_800619D4;
+extern s32 screenVerts;
 extern s32 regionClipFlags;
 
 void func_802367B4(void) {
     regionClipFlags = func_801043F8(D_800619D0 * 0x10, 2, 0);
-    D_800619D4 = func_801043F8(D_800619D0 * 6, 2, 0, D_800619D0);
+    screenVerts = func_801043F8(D_800619D0 * 6, 2, 0, D_800619D0);
 }

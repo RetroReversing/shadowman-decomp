@@ -34,7 +34,7 @@ typedef struct
 void func_80273FB8(void);
 s16 func_802761B0(s32, f32);
 void func_802776D8(s32);
-extern E277528 *D_80036944;
+extern E277528 *pathNodes;
 extern s32 *D_8003694C;
 extern s32 gPlayerMotion;
 extern S277528 *gPlayerActor;
@@ -50,9 +50,9 @@ void func_80277528(s32 arg0)
     {
       gPlayerActor->unk24 = idx;
     }
-    gPlayerActor->unk70 = D_80036944[idx].unk4;
-    gPlayerActor->unk74 = D_80036944[idx].unk8;
-    gPlayerActor->unk78 = D_80036944[idx].unkC;
+    gPlayerActor->unk70 = pathNodes[idx].unk4;
+    gPlayerActor->unk74 = pathNodes[idx].unk8;
+    gPlayerActor->unk78 = pathNodes[idx].unkC;
     gPlayerActor->unk16 = idx;
     gPlayerActor->unk1A = idx;
     if ((gPlayerActor->unkC == 0) && (D_8003694C[idx] == (-1)))

@@ -14,7 +14,7 @@ s32 func_8022DEA0(void);
 void func_8022F360(void);
 void func_8022FE7C(s32);
 extern s32 D_2286E8;
-extern u16 D_8002C112;
+extern u16 gfxClipHeight;
 extern s8 D_8002C1BC;
 extern Font *D_8002D180[];
 extern s32 *D_80052778;
@@ -62,5 +62,5 @@ void func_80228CE0(void)
             do { D_80059670.f4 = str; } while (0);
             D_80059670.fC += (f32)(D_8002D180[font]->h & 0x7F);
         }
-    } while (y < (f32)D_8002C112);
+    } while (y < (f32)gfxClipHeight);
 }

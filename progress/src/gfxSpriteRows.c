@@ -1,5 +1,5 @@
 s32 gfxTexRect(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
-extern u16 D_8002C112;
+extern u16 gfxClipHeight;
 extern f32 D_800569E0[];
 typedef struct {
   s16 x; u16 y; s16 m4; s16 m6; s16 w; u16 h;
@@ -38,7 +38,7 @@ s32 gfxSpriteRows(s32 dl, Rec *rec)
   i = count - 1;
   if (i != -1) {
     do {
-      if (y >= D_8002C112) {
+      if (y >= gfxClipHeight) {
         return dl;
       }
       if (y + rowH > 0) {
@@ -49,7 +49,7 @@ s32 gfxSpriteRows(s32 dl, Rec *rec)
     } while (--i != -1);
   }
   rest = rec->h + rec->y - y;
-  if (rest > 0 && y < D_8002C112) {
+  if (rest > 0 && y < gfxClipHeight) {
     dl = gfxTexRect(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, 1.0f, 1.0f);
   }
   return dl;

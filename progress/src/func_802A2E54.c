@@ -15,9 +15,9 @@ typedef struct {
     s32 bone;
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
-void *func_8021E37C(s32);
+void *allocTrailVertices(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void transformPointByMatrix(void *, s32, Vec3f *, Vec3f *);
 s32 effectGetHandle(s32);
 extern Texture *effectDrawList;
@@ -78,7 +78,7 @@ void func_802A2E54(Spark *arg0) {
         if (trail->count >= 2) {
             effectDrawList = (Texture *)effectGetHandle(0x18);
             if (effectDrawList != NULL) {
-                verts = func_8021E37C(trail->count * 4);
+                verts = allocTrailVertices(trail->count * 4);
                 if (verts != NULL) {
                     size = 6.0f;
                     sizeStep = 6.0f / trail->count * 2.0f;
@@ -164,7 +164,7 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         alpha -= alphaStep;
                         alpha1 = alpha;
                     }
-                    func_80222D10(verts, count, 4, effectDrawList, &arg0->pos);
+                    drawTexturedPolyStrip(verts, count, 4, effectDrawList, &arg0->pos);
                 }
             }
         }

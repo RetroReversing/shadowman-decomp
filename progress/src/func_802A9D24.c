@@ -29,13 +29,13 @@ typedef struct {
     s32 displayList;
     u8 pad84[8];
 } Draw;
-void *func_8021E37C(s32);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+void *allocTrailVertices(s32);
+s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-void func_802A5D00(void *, void *);
+void makeDirectionMatrix(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 extern Texture *effectDrawList;
 extern s32 D_8002C7A4;
@@ -62,7 +62,7 @@ void func_802A9D24(Effect *arg0) {
     if (draw.displayList == 0) {
         return;
     }
-    verts = func_8021E37C(0x258);
+    verts = allocTrailVertices(0x258);
     if (verts == NULL) {
         return;
     }
@@ -75,7 +75,7 @@ void func_802A9D24(Effect *arg0) {
     draw.zero68 = 0;
     draw.alpha = 0xFF;
     draw.scale = func_802A65D0(arg0, 1.0f, 0.95f);
-    func_802A5D00(arg0->rotation, draw.transform);
+    makeDirectionMatrix(arg0->rotation, draw.transform);
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
         func_8025DCDC(alpha, alpha, alpha, alpha);
@@ -177,5 +177,5 @@ void func_802A9D24(Effect *arg0) {
         g -= dg;
         b -= db;
     }
-    func_80222D10(verts, count, 4, &effectDrawList->image, &arg0->origin);
+    drawTexturedPolyStrip(verts, count, 4, &effectDrawList->image, &arg0->origin);
 }

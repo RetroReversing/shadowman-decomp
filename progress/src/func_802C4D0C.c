@@ -1,7 +1,7 @@
 extern void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 void updateSurfaceContactState(void);
 void func_802C382C(void);
-void func_802C3934(f32);
+void updateEffectAnchorMotion(f32);
 void func_802C49AC(void);
 void func_802CC190(void);
 extern s32 gInputFlags;
@@ -29,7 +29,7 @@ void func_802C4D0C(void) {
         queueEffectRequest(&effectAnchor, &effectMatrices, 0x94, 0xA, 0x2D, 2);
     }
     func_802C49AC();
-    func_802C3934(*(f32 *)0x218474);
+    updateEffectAnchorMotion(*(f32 *)0x218474);
     if (gInputPressed & 0x40) {
         queueEffectRequest(&effectAnchor, &effectMatrices, 0x99, 0xA, 0x2D, 2);
     }

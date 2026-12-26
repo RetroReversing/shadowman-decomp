@@ -53,7 +53,7 @@ typedef struct
 extern Cam effectAnchor;
 extern s32 effectMatrices;
 extern Game D_80044EB0;
-extern Entry D_8005EA80[];
+extern Entry sweepContacts[];
 extern s32 sweepMesh;
 extern V3 D_8007BE08;
 f32 sqrtf(f32, f32);
@@ -86,8 +86,8 @@ void func_8024D0B0(Obj *arg0)
     dz = a->pos.z - effectAnchor.pos.z;
     if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
-      sweepMesh = D_8005EA80[D_80044EB0.unk178].a;
-      if (D_8005EA80[D_80044EB0.unk178].actor == a)
+      sweepMesh = sweepContacts[D_80044EB0.unk178].a;
+      if (sweepContacts[D_80044EB0.unk178].actor == a)
       {
         delta.x = a->pos.x - effectAnchor.pos.x;
         delta.z = a->pos.z - effectAnchor.pos.z;

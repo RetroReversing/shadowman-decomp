@@ -3,87 +3,84 @@ typedef struct
   u32 w0;
   u32 w1;
 } GfxWords;
-GfxWords *func_8021E3F0(GfxWords *gdl, u8 siz, s32 fmt, void *img, s16 width, s16 height);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
-inline static u32 f2u(f32 f, f32 lim)
+GfxWords *gfxLoadTexTile(GfxWords *dl, u8 size, s32 fmt, void *image, s16 width, s16 height);
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
+inline static u32 floatToFixedU(f32 f, f32 limit)
 {
   u32 r;
-  if (!(lim <= f))
+  if (!(limit <= f))
   {
     r = (s32) f;
   }
   else
   {
-    r = (s32)(f - lim); r = r | 0x80000000;
+    r = (s32)(f - limit); r = r | 0x80000000;
   }
   return r;
 }
 
-GfxWords *gfxTexRect(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16 height, f32 x0, f32 y0, f32 x1, f32 y1, f32 dsdx, f32 dtdy)
+/* Appends a textured rectangle (load tile, then G_TEXRECT with its s/t and dsdx/dtdy words) to the display list, clipped to the screen. */
+GfxWords *gfxTexRect(GfxWords *dl, u8 size, u8 fmt, void *image, s16 width, s16 height, f32 ulx, f32 uly, f32 lrx, f32 lry, f32 dsdx, f32 dtdy)
 {
   f32 s = 0.0f;
   f32 t = 0.0f;
-  GfxWords *g;
-  u32 a_1;
-  u32 a_2;
-  u32 a_3;
+  u32 xhBits;
+  u32 xlBits;
+  u32 sBits;
   
 u32 __repair_phase_b;
-  u32 b2;
+  u32 fixed;
 u32 __repair_phase_b2;
-  gdl = func_8021E3F0(gdl, siz, fmt, img, width, (s16) height);
-  if (x0 < 0.0f)
+  dl = gfxLoadTexTile(dl, size, fmt, image, width, (s16) height);
+  if (ulx < 0.0f)
   {
-    f32 r = (-x0) / (x1 - x0);
-    x0 = 0.0f;
+    f32 r = (-ulx) / (lrx - ulx);
+    ulx = 0.0f;
     s = ((f32) width) * r;
   }
-  if (y0 < 0.0f)
+  if (uly < 0.0f)
   {
-    f32 r = (-y0) / (y1 - y0);
-    y0 = 0.0f;
+    f32 r = (-uly) / (lry - uly);
+    uly = 0.0f;
     t = ((f32) ((s16) height)) * r;
   }
-  if (D_8002C110 < x1)
+  if (gfxClipWidth < lrx)
   {
-    x1 = D_8002C110;
+    lrx = gfxClipWidth;
   }
-  if (D_8002C112 < y1)
+  if (gfxClipHeight < lry)
   {
-    y1 = D_8002C112;
+    lry = gfxClipHeight;
   }
   {
-    GfxWords *_g = gdl++;
-    b2 = (f2u(x1 * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF); a_1 = b2 << 12;
-    __repair_phase_b2 = f2u(y1 * (*((f32 *) 0x2000BC)), *((f32 *) 0x2000C0)) & 0xFFF;
+    GfxWords *cmd = dl++;
+    fixed = (floatToFixedU(lrx * (*((f32 *) 0x2000B4)), *((f32 *) 0x2000B8)) & 0xFFF); xhBits = fixed << 12;
+    __repair_phase_b2 = floatToFixedU(lry * (*((f32 *) 0x2000BC)), *((f32 *) 0x2000C0)) & 0xFFF;
     __repair_phase_b2 |= 0xE4000000;
-    _g->w0 = a_1 | __repair_phase_b2;
-    b2 = (f2u(x0 * (*((f32 *) 0x2000C4)), *((f32 *) 0x2000C8)) & 0xFFF); a_2 = b2 << 12;
-    b2 = f2u(y0 * (*((f32 *) 0x2000CC)), *((f32 *) 0x2000D0));
-    _g->w1 = a_2 | (b2 & 0xFFF);
+    cmd->w0 = xhBits | __repair_phase_b2;
+    fixed = (floatToFixedU(ulx * (*((f32 *) 0x2000C4)), *((f32 *) 0x2000C8)) & 0xFFF); xlBits = fixed << 12;
+    fixed = floatToFixedU(uly * (*((f32 *) 0x2000CC)), *((f32 *) 0x2000D0));
+    cmd->w1 = xlBits | (fixed & 0xFFF);
   }
   {
-    GfxWords *_g = gdl++;
-    _g->w0 = 0xE1000000;
-    a_3 = f2u(s * (*((f32 *) 0x2000D4)), *((f32 *) 0x2000D8)) << 16;
-    b2 = f2u(t * (*((f32 *) 0x2000DC)), *((f32 *) 0x2000E0));
-    _g->w1 = a_3 | (b2 & 0xFFFF);
+    GfxWords *cmd = dl++;
+    cmd->w0 = 0xE1000000;
+    sBits = floatToFixedU(s * (*((f32 *) 0x2000D4)), *((f32 *) 0x2000D8)) << 16;
+    fixed = floatToFixedU(t * (*((f32 *) 0x2000DC)), *((f32 *) 0x2000E0));
+    cmd->w1 = sBits | (fixed & 0xFFFF);
   }
   {
-    GfxWords *_g = gdl++;
-    _g->w0 = 0xF1000000;
-    a_3 = f2u(dsdx * (*((f32 *) 0x2000E4)), *((f32 *) 0x2000E8)) << 16;
-    __repair_phase_b = f2u(dtdy * (*((f32 *) 0x2000EC)), *((f32 *) 0x2000F0)) & 0xFFFF;
-    _g->w1 = a_3 | __repair_phase_b;
+    GfxWords *cmd = dl++;
+    cmd->w0 = 0xF1000000;
+    sBits = floatToFixedU(dsdx * (*((f32 *) 0x2000E4)), *((f32 *) 0x2000E8)) << 16;
+    __repair_phase_b = floatToFixedU(dtdy * (*((f32 *) 0x2000EC)), *((f32 *) 0x2000F0)) & 0xFFFF;
+    cmd->w1 = sBits | __repair_phase_b;
   }
   {
-    GfxWords *_g = gdl++;
-    _g->w0 = 0xE0000000;
-    _g->w1 = 0;
+    GfxWords *cmd = dl++;
+    cmd->w0 = 0xE0000000;
+    cmd->w1 = 0;
   }
-  return gdl;
+  return dl;
 }
-
-
-

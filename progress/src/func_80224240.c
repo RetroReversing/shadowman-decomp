@@ -13,9 +13,9 @@ typedef struct {
 } Rec224;
 typedef struct { u8 pad0[0x64]; Rec224 *rec; } Obj224;
 Gfx224 *allocGfxWords(u16);
-s32 func_8021E37C(s32);
+s32 allocTrailVertices(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
-s32 func_80224CFC(void *, void *, u16, s16, s32);
+s32 markVisibleFaces(void *, void *, u16, s16, s32);
 void func_80225910(s32);
 void func_802259B0(s32);
 void func_80225A50(s32);
@@ -39,11 +39,11 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         return;
     }
     verts = rec->verts;
-    id = func_80224CFC(rec, verts, rec->unk30, rec->flags, arg1);
+    id = markVisibleFaces(rec, verts, rec->unk30, rec->flags, arg1);
     if (id == 0) {
         return;
     }
-    r = func_8021E37C(id);
+    r = allocTrailVertices(id);
     if (r == 0) {
         return;
     }

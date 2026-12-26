@@ -10,7 +10,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[8]; f32 unk28; } A_8E250;
 void func_8027003C(void *);
 void func_8027006C(void);
 void func_802776D8(s32);
-extern R_8E250 *D_80036944;
+extern R_8E250 *pathNodes;
 extern A_8E250 *gPlayerMotion;
 extern S_8E250 *gPlayerActor;
 
@@ -34,9 +34,9 @@ void func_8028E250(void *arg0)
     gPlayerActor->unkC0 = gPlayerMotion->unk1C;
     if (list != NULL) {
         gPlayerActor->node = *list;
-        gPlayerActor->pos[0] = D_80036944[gPlayerActor->node].x;
-        gPlayerActor->pos[1] = D_80036944[gPlayerActor->node].y;
-        gPlayerActor->pos[2] = D_80036944[gPlayerActor->node].z;
+        gPlayerActor->pos[0] = pathNodes[gPlayerActor->node].x;
+        gPlayerActor->pos[1] = pathNodes[gPlayerActor->node].y;
+        gPlayerActor->pos[2] = pathNodes[gPlayerActor->node].z;
         gPlayerActor->flags &= ~0x40;
         func_802776D8(1);
         gPlayerActor->unkC4 = *(f32 *)0x21551C;

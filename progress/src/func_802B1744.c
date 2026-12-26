@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 f32 randomFloatRange(f32);                             /* extern */
 f32 randomFloatUpTo(f32);                             /* extern */
 void *spawnEffect(s32, s32, s32, f32, f32, s32); /* extern */
-M2C_UNK func_802B6E54(void *);                      /* extern */
+M2C_UNK playSweepHitSound(void *);                      /* extern */
 extern M2C_UNK effectSourcePoints;
 extern f32 sweepState[0xA3];
 extern u8 D_8007BD5C;
@@ -33,7 +33,7 @@ void func_802B1744(void *arg0, s32 arg1) {
         temp_fs0_2 = randomFloatUpTo(*(f32 *)0x21696C) + *(f32 *)0x216970;
         spawnEffect(0x34, sp18, &effectSourcePoints, temp_fs0_2, randomFloatUpTo(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
         if (!(M2C_FIELD(arg0, const u8 *, 0x50) & 4)) {
-            func_802B6E54(arg0);
+            playSweepHitSound(arg0);
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, const u8 *, 0x50) | 4);
         }
     }

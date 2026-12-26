@@ -48,14 +48,14 @@ extern RibbonMat D_8002D3C0;
 extern RibbonTexture *effectDrawList;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
-RibbonVertex *func_8021E37C(s32);
-void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
+RibbonVertex *allocTrailVertices(s32);
+void drawTexturedPolyStrip(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
 void func_80239A94(f32);
 void func_8025DD7C(RibbonDraw *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-void func_802A5D00(RibbonVec *, RibbonMat *);
+void makeDirectionMatrix(RibbonVec *, RibbonMat *);
 f32 func_802A65D0(Ribbon *, f32, f32);
 
 static inline void transform_ribbon_vec(RibbonVec *out, RibbonVec *in, RibbonMat *mat)
@@ -88,10 +88,10 @@ void func_802B2A48(Ribbon *ribbon)
         draw.unk68 = 0;
         draw.alpha = (u32)(ribbon->length * 255.0f / ribbon->extent);
         draw.scale = func_802A65D0(ribbon, 0.5f, 0.95f);
-        func_802A5D00(&ribbon->rotation, &draw.matrix);
+        makeDirectionMatrix(&ribbon->rotation, &draw.matrix);
         func_8025DD7C(&draw, 2, 6, -1);
         draw.rotation.z = 0.0f;
-        func_802A5D00(&ribbon->rotation, &draw.matrix);
+        makeDirectionMatrix(&ribbon->rotation, &draw.matrix);
     }
     if (ribbon->length <= 0.0f)
         return;
@@ -118,7 +118,7 @@ void func_802B2A48(Ribbon *ribbon)
         return;
 
     for (pass = 0; pass < passes; pass++) {
-        vertices = func_8021E37C(0x190);
+        vertices = allocTrailVertices(0x190);
         if (vertices == NULL)
             return;
         alpha = draw.alpha;
@@ -133,7 +133,7 @@ void func_802B2A48(Ribbon *ribbon)
             radial.x += radialStep;
             if (row == 0) {
                 transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
-                func_802A5D00(&data->path->angles[0], &draw.matrix);
+                makeDirectionMatrix(&data->path->angles[0], &draw.matrix);
                 transform_ribbon_vec(&seg[0], &transformed, &draw.matrix);
                 seg[0].x += data->path->points[0].x - ribbon->pos.x;
                 seg[0].y += data->path->points[0].y - ribbon->pos.y;
@@ -144,7 +144,7 @@ void func_802B2A48(Ribbon *ribbon)
             angle += 360 / count;
             func_80239A94(angle);
             transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
-            func_802A5D00(&data->path->angles[row + 1], &draw.matrix);
+            makeDirectionMatrix(&data->path->angles[row + 1], &draw.matrix);
             transform_ribbon_vec(&seg[1], &transformed, &draw.matrix);
             seg[1].x += data->path->points[row + 1].x - ribbon->pos.x;
             seg[1].y += data->path->points[row + 1].y - ribbon->pos.y;
@@ -178,7 +178,7 @@ blue -= blueStep;
             func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, effectDrawList + 3);
         }
         if (vertexCount > 0) {
-            func_80222D10(vertices, vertexCount, 4, effectDrawList, &ribbon->pos);
+            drawTexturedPolyStrip(vertices, vertexCount, 4, effectDrawList, &ribbon->pos);
         }
         phase += phaseStep;
     }

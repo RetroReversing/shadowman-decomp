@@ -3,7 +3,7 @@ typedef struct { s32 unk0; f32 x; f32 y; f32 z; u8 pad[0x24]; } NearObj;
 void func_8010C7A4(u32, NearItem *);
 s32 func_80240418(f32 *, f32 *, f32, s32);
 s32 func_8029224C();
-extern NearObj *D_80036944;
+extern NearObj *pathNodes;
 extern s32 sweepState[];
 
 s16 func_8010C8C8(f32 *pos, f32 radius)
@@ -19,14 +19,14 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
     u16 n;
     f32 dx, dy, dz, dist;
 
-    if (D_80036944 != 0) {
+    if (pathNodes != 0) {
         radius *= radius;
         p = &heap[1];
         first = p;
         end = &heap[75];
         count = func_8029224C();
         i = count;
-        obj = &D_80036944[count - 1];
+        obj = &pathNodes[count - 1];
         if (i != 0) {
             f32 c1 = 50.0f;
             f32 c2 = -150.0f;
@@ -56,7 +56,7 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
             func_8010C7A4(n - 1, heap);
             p = first;
             do {
-                obj = &D_80036944[p->val];
+                obj = &pathNodes[p->val];
                 vec[0] = obj->x;
                 vec[1] = obj->y + 100.0f;
                 vec[2] = obj->z;

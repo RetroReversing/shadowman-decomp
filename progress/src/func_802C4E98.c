@@ -6,7 +6,7 @@ typedef struct {
 s32 queueEffectRequest();
 void updateSurfaceContactState();
 void func_802C382C();
-void func_802C3934(f32);
+void updateEffectAnchorMotion(f32);
 void func_802C49AC();
 void func_802CC190();
 extern s32 gInputFlags;
@@ -37,7 +37,7 @@ void func_802C4E98(void) {
     if (gInputPressed & 0x40) {
         queueEffectRequest(effectAnchor, &effectMatrices, 0x9C, 0xA, 0x2D, 2);
     }
-    func_802C3934(*(f32 *)0x21847C);
+    updateEffectAnchorMotion(*(f32 *)0x21847C);
     func_802C49AC();
     updateSurfaceContactState();
     if (effectMatrices.unkA == 0) {

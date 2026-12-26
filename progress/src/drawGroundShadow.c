@@ -81,7 +81,7 @@ extern ProjectResult sweepState;
 extern s8 D_800755D9;
 
 f32 func_8011B7E0(f32, f32);
-ProjectVertex *func_8021E37C(s32);
+ProjectVertex *allocTrailVertices(s32);
 void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
 void func_80239974(f32 *, f32 *, f32 *);
 f32 func_802403D4(ProjectVec *, ProjectVec *, f32);
@@ -149,7 +149,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     if (result->type != 1) return;
     normal = result->collision->normals + result->hit->normal;
     if (!normal) return;
-    vertices = func_8021E37C(4);
+    vertices = allocTrailVertices(4);
     if (!vertices) return;
 
     depth = __builtin_fabs((f64)hit) * *(f64 *)0x215DF0;

@@ -55,7 +55,7 @@ typedef struct
   s16 anim;
 } Animation;
 extern Control D_80044EB0;
-extern Entry D_8005EA80[];
+extern Entry sweepContacts[];
 extern s32 D_80030E54;
 extern s32 sweepMesh;
 extern Animation effectMatrices;
@@ -120,7 +120,7 @@ void func_802C0C1C(s32);
   {
     return;
   }
-  entries = D_8005EA80;
+  entries = sweepContacts;
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;

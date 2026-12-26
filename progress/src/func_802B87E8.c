@@ -66,7 +66,7 @@ extern u8 D_8007DB98;
 
 s32 randomInt(void);
 void memsetBytes(void *, s32, s32);
-s32 func_8021E37C(s32);
+s32 allocTrailVertices(s32);
 void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
 void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
 f32 randomFloatRange(f32);
@@ -302,7 +302,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       {
         do
         {
-          dl = func_8021E37C(5);
+          dl = allocTrailVertices(5);
           if (dl == 0)
           {
             break;

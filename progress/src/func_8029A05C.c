@@ -39,7 +39,7 @@ extern Tex *effectDrawList;
 extern Vec3 *stepHeightState;
 
 Tex *effectGetHandle(s32);
-Vtx *func_8021E37C(s32);
+Vtx *allocTrailVertices(s32);
 void func_8025DAB8(void *, f32 (*)[3]);
 void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
 
@@ -67,7 +67,7 @@ void func_8029A05C(Arg0 *arg0) {
     if (effectDrawList == NULL) {
         return;
     }
-    v = func_8021E37C(4);
+    v = allocTrailVertices(4);
     if (v == NULL) {
         return;
     }

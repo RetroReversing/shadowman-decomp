@@ -1,7 +1,7 @@
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 func_8029BC3C(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
-s32 func_802A5D00(void *, f32 *);
+s32 makeDirectionMatrix(void *, f32 *);
 s32 func_802A6448(void *);
 s32 updateCollisionOwner();
 typedef struct { f32 f0; f32 dt; } Clock;
@@ -36,7 +36,7 @@ void func_802A9170(Obj *arg0)
   if (arg0->f8->recs[arg0->f44].flags & 1) arg0->dir.y -= D_8007DB88.dt * 0.9f;
   arg0->f60 += D_8007DB88.dt * 0.75f;
   if (arg0->f60 > 3.0f) arg0->f60 = 0.0f;
-  func_802A5D00(&arg0->dir, mtx);
+  makeDirectionMatrix(&arg0->dir, mtx);
   vel = arg0->dir;
   vel.x *= 0.1f;
   vel.y *= 0.1f;

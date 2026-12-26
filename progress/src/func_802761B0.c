@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec761;
 typedef struct { s32 unk0; Vec761 pos; u8 pad10[0x24]; } Rec761;
 typedef struct { f32 key; s16 val; } Item761;
 typedef struct { char pad[0x78]; s32 unk78; } State761;
-extern Rec761 *D_80036944;
+extern Rec761 *pathNodes;
 extern State761 sweepState;
 s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
 void func_80270238(u32, Item761 *);
@@ -20,14 +20,14 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
     u16 count;
     f32 dx, dy, dz, dist;
 
-    if (D_80036944 != 0) {
+    if (pathNodes != 0) {
         arg1 *= arg1;
         p = &items[1];
         first = p;
         last = &items[75];
         n = func_8029224C();
         i = n;
-        rec = &D_80036944[n - 1];
+        rec = &pathNodes[n - 1];
         if (i != 0) {
             f32 k1 = 100.0f;
             f32 k2 = -150.0f;
@@ -61,7 +61,7 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
             {
                 p = first;
                 do {
-                    rec = &D_80036944[p->val];
+                    rec = &pathNodes[p->val];
                     target.x = rec->pos.x;
                     target.y = rec->pos.y + 100.0f;
                     target.z = rec->pos.z;

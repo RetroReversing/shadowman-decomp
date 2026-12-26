@@ -4,12 +4,12 @@ s32 func_80104E4C();
 void func_80109870();
 void func_80109918();
 u32 randomInt(void);
-s32 func_8023646C();
-s16 func_8023648C();
-s32 func_802364D0();
+s32 readStreamU8();
+s16 readStreamS16();
+s32 readStreamU32();
 extern u32 D_8005EA0C;
 extern s32 D_8004DF44;
-extern s32 D_8005E9FC;
+extern s32 entityStream;
 
 void func_80109DBC(void) {
     s16 n;
@@ -22,31 +22,31 @@ void func_80109DBC(void) {
     u32 *g;
 
     if (D_8004DF44 != -1) {
-        func_80104E4C(D_8005E9FC, D_8004DF44, 0);
-        n = func_802364D0(D_8005E9FC);
-        func_802364D0(D_8005E9FC);
+        func_80104E4C(entityStream, D_8004DF44, 0);
+        n = readStreamU32(entityStream);
+        readStreamU32(entityStream);
         g = &D_8005EA0C;
         saved = ((u8 *)g)[3];
         p = func_801043F8(n * 12, 2, 0);
         while (--n != -1) {
-            D_8005EA0C = func_8023646C(D_8005E9FC);
-            p->x = func_802364D0(D_8005E9FC);
-            p->y = func_802364D0(D_8005E9FC);
-            p->z = func_802364D0(D_8005E9FC);
-            switch (func_8023646C(D_8005E9FC)) {
+            D_8005EA0C = readStreamU8(entityStream);
+            p->x = readStreamU32(entityStream);
+            p->y = readStreamU32(entityStream);
+            p->z = readStreamU32(entityStream);
+            switch (readStreamU8(entityStream)) {
             case 0:
-                func_80109918(p, 0x7F, func_8023648C(D_8005E9FC));
+                func_80109918(p, 0x7F, readStreamS16(entityStream));
                 break;
             case 1:
-                count = func_8023646C(D_8005E9FC);
-                a = func_8023648C(D_8005E9FC);
-                b = func_8023646C(D_8005E9FC);
+                count = readStreamU8(entityStream);
+                a = readStreamS16(entityStream);
+                b = readStreamU8(entityStream);
                 r = (s32)randomInt() % count;
                 while (--count != 0xFF) {
                     if (count == r) {
-                        func_80109870(p, func_8023648C(D_8005E9FC), a, b);
+                        func_80109870(p, readStreamS16(entityStream), a, b);
                     } else {
-                        func_8023648C(D_8005E9FC);
+                        readStreamS16(entityStream);
                     }
                 }
                 break;

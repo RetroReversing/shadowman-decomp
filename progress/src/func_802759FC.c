@@ -4,7 +4,7 @@ typedef struct { s32 unk0; V_759FC v; u8 p10[0x24]; } E_759FC;
 typedef struct { u8 p0[0x6C]; T_759FC *t; } O_759FC;
 extern O_759FC *gPlayerMotion;
 extern T_759FC *gPlayerActor;
-extern E_759FC *D_80036944;
+extern E_759FC *pathNodes;
 void func_802776D8(s32);
 void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
     u8 pad[0x50];
@@ -24,12 +24,12 @@ void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
                 gPlayerActor->a16 = arg2;
                 gPlayerActor->a1A = arg2;
                 gPlayerActor->a20 = arg2;
-                gPlayerActor->v.x = D_80036944[arg2].v.x;
-                gPlayerActor->v.y = D_80036944[arg2].v.y;
-                gPlayerActor->v.z = D_80036944[arg2].v.z;
-                gPlayerActor->v.x = D_80036944[arg2].v.x;
-                gPlayerActor->v.y = D_80036944[arg2].v.y;
-                gPlayerActor->v.z = D_80036944[arg2].v.z;
+                gPlayerActor->v.x = pathNodes[arg2].v.x;
+                gPlayerActor->v.y = pathNodes[arg2].v.y;
+                gPlayerActor->v.z = pathNodes[arg2].v.z;
+                gPlayerActor->v.x = pathNodes[arg2].v.x;
+                gPlayerActor->v.y = pathNodes[arg2].v.y;
+                gPlayerActor->v.z = pathNodes[arg2].v.z;
                 gPlayerActor->f44 |= 0x40;
                 gPlayerActor->f48 |= 0x200;
                 gPlayerActor->b3C = 3;

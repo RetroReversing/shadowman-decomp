@@ -1,8 +1,8 @@
 extern s8 D_8001FDF2;
 extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern s32 D_8002DC88;
 extern s32 D_80030C50;
 extern s8 D_80031211;
@@ -34,8 +34,8 @@ void func_80292DC0(void);
 
 void func_8025C444(void) {
     D_8007B0F8 = 0;
-    D_8002C0F8 = D_8002C110;
-    D_8002C0FC = D_8002C112;
+    D_8002C0F8 = gfxClipWidth;
+    D_8002C0FC = gfxClipHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
     if (D_80059848.c != 0) {
         func_8022FE7C(D_80059848.c);

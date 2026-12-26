@@ -14,8 +14,8 @@ extern VidRegs D_800278A0[];
 extern s32 D_8002C0F0;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } Vp;
 extern Vp D_8002C100;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern s32 D_8002C114[];
 extern s8 D_8002C1BC;
 extern s32 D_8002C240;
@@ -64,17 +64,17 @@ void func_8022DAF0(s32 mode)
     func_80103170();
     osViBlack(1);
   }
-  D_8002C110 = D_201FD0[mode].w; D_8002C112 = D_201FD0[mode].h; D_8002C1BC = 1;
-  idx = func_8022D634(D_8002C110, D_8002C112); regs = &D_800278A0[D_2020CC[idx]];
+  gfxClipWidth = D_201FD0[mode].w; gfxClipHeight = D_201FD0[mode].h; D_8002C1BC = 1;
+  idx = func_8022D634(gfxClipWidth, gfxClipHeight); regs = &D_800278A0[D_2020CC[idx]];
   D_800597B8 = idx; D_8002D210 = regs; D_800597C8 = *regs;
-  func_8022D6A8(D_8002D214[D_800597B8], D_8002C110, D_8002C112);
+  func_8022D6A8(D_8002D214[D_800597B8], gfxClipWidth, gfxClipHeight);
   func_8022D91C(0, 0, 0, 0);
   func_8022D538();
-  sw = D_8002C110; sh = D_8002C112; D_8002C100.vscale[0] = sw + sw; D_8002C100.vscale[1] = sh + sh; D_8002C100.vtrans[0] = sw + sw; D_8002C100.vtrans[1] = sh + sh;
-  D_8002D200 = D_8002C110 * 0.003125f; D_8002D204 = D_8002C112 * 0.004166667f; D_8002D208 = 1.0f / D_8002D200; D_8002D20C = 1.0f / D_8002D204;
+  sw = gfxClipWidth; sh = gfxClipHeight; D_8002C100.vscale[0] = sw + sw; D_8002C100.vscale[1] = sh + sh; D_8002C100.vtrans[0] = sw + sw; D_8002C100.vtrans[1] = sh + sh;
+  D_8002D200 = gfxClipWidth * 0.003125f; D_8002D204 = gfxClipHeight * 0.004166667f; D_8002D208 = 1.0f / D_8002D200; D_8002D20C = 1.0f / D_8002D204;
   osViSwapBuffer(D_8002C114[D_8002C240]);
   next = D_8002C240 + 1; next -= next / 2 * 2; D_8002C240 = next;
-  memsetBytes(D_8002C114[0], 0, (D_8002C110 * D_8002C112) * 4, D_8002C110);
+  memsetBytes(D_8002C114[0], 0, (gfxClipWidth * gfxClipHeight) * 4, gfxClipWidth);
   if (changed)
   {
     osWritebackDCacheAll();

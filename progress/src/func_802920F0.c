@@ -16,7 +16,7 @@ M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_80036920;
 extern s32 D_80036934;
 extern s32 D_80036940;
-extern s32 D_80036944;
+extern s32 pathNodes;
 extern s32 D_8003694C;
 
 s32 func_802920F0(void) {
@@ -26,7 +26,7 @@ s32 func_802920F0(void) {
     if (D_80036934 != 0) {
         D_80036934 = 0;
     }
-    __base_D_80036944 = &D_80036944;
+    __base_D_80036944 = &pathNodes;
     if ((*__base_D_80036944) != 0) {
         (*__base_D_80036944) = 0;
     }

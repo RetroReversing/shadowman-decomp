@@ -55,15 +55,15 @@ extern s32 D_8002C844;
 extern f32 D_8002D3C0[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
-extern TrailVertex *func_8021E37C(s32);
-extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
+extern TrailVertex *allocTrailVertices(s32);
+extern void drawTexturedPolyStrip(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomFloatRange(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
 extern void func_8025DD7C(TrailRender *, s32, s32, s32);
 extern u8 *effectGetHandle(s32);
 extern s32 func_802968C0(s32, s32);
-extern void func_802A5D00(TrailVec *, TrailMatrix *);
+extern void makeDirectionMatrix(TrailVec *, TrailMatrix *);
 extern f32 func_802A65D0(TrailObject *, f32, f32);
 
 #define SET_POS0(b, a) { (b)->x = (a).x; (b)->y = (a).y; (b)->z = (a).z; }
@@ -120,7 +120,7 @@ void func_802B5D68(TrailObject *obj)
   render.field68 = 0;
   render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
   render.opacity = func_802A65D0(obj, 1.0f, 0.95f);
-  func_802A5D00(&obj->direction, &render.basis);
+  makeDirectionMatrix(&obj->direction, &render.basis);
   render.resource = effectGetHandle(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
   {
@@ -136,7 +136,7 @@ void func_802B5D68(TrailObject *obj)
   {
     return;
   }
-  vertices = func_8021E37C(0x190);
+  vertices = allocTrailVertices(0x190);
   if (vertices == NULL)
   {
     return;
@@ -237,7 +237,7 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  func_80222D10(vertices, count, 4, effectDrawList + 0x30, &obj->start);
+  drawTexturedPolyStrip(vertices, count, 4, effectDrawList + 0x30, &obj->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
@@ -252,7 +252,7 @@ loop1:
   side[1].z -= obj->start.z;
   for (pass = 0; pass < 2; pass++)
   {
-    vertices = func_8021E37C(0x60);
+    vertices = allocTrailVertices(0x60);
     if (vertices == NULL)
     {
       return;
@@ -326,6 +326,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    func_80222D10(vertices, count, 4, effectDrawList + 0x30, &obj->start);
+    drawTexturedPolyStrip(vertices, count, 4, effectDrawList + 0x30, &obj->start);
   }
 }

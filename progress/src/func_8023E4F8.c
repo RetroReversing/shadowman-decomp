@@ -34,7 +34,7 @@ typedef struct
   SVtx *verts;
 } XModel;
 extern XView *stepHeightState;
-extern SVtx *D_800619D4;
+extern SVtx *screenVerts;
 extern XVtx *regionClipFlags;
 extern XModel *sweepMesh;
 extern const f32 D_0020262C;
@@ -51,7 +51,7 @@ s16 func_8023E4F8(s32 arg0, XMtx *m, s32 count, u16 *arg3)
   orF = 0;
   out = &regionClipFlags[arg0];
   v = &sweepMesh->verts[arg0];
-  scr = &D_800619D4[arg0];
+  scr = &screenVerts[arg0];
   i = 0;
   if (i < count)
   {

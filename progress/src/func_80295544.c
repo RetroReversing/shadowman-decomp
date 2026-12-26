@@ -16,7 +16,7 @@ extern Vec3f gSwirlTextureAlt[];
 extern s32 D_80074BB0;
 extern Vec3f effectAnchor[];
 extern Vec3f D_8007B650;
-extern void *func_80103878(s32, s32, s32);
+extern void *allocZeroed(s32, s32, s32);
 extern void memsetBytes(void *, s32, s32);
 extern s32 randomInt(void);
 extern void vecNormalize(void *);
@@ -25,7 +25,7 @@ extern void playPositionalSound(s32, void *, s32);
 void func_80295544(void) {
     s32 i;
     if (gSwirlEffect == NULL) {
-        gSwirlEffect = func_80103878(0x201C, 2, 0);
+        gSwirlEffect = allocZeroed(0x201C, 2, 0);
         memsetBytes(gSwirlEffect, 0, 0x201C);
         gSwirlEffect->f = 0x100;
         for (i = 0; i < 256; i++) {

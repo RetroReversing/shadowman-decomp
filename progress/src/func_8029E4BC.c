@@ -1,6 +1,6 @@
 f32 randomFloatRange(f32);
 void *func_80296BC0(s32, s32, void *);
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 void *func_80299248(f32 *);
 extern s32 D_80036CC0;
 
@@ -46,7 +46,7 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
             count = 20;
             obj->unk_4C = 2.0f;
         }
-        obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
+        obj->unk_44 = allocZeroed(count * 4 + 8, 2, 0);
         if (obj->unk_44 != NULL) {
             i = 0;
             list = obj->unk_44;

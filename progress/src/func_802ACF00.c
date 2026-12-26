@@ -6,8 +6,8 @@ s32 func_80296A04(s32);
 void func_8029B9F8(void *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_8029CCB0(void *, f32 *);
 void playSweepSlotSound(void *, s32);
-void func_802A6588(void *, void *);
-void func_802BA1E4(s32, void *, void *);
+void runSweepHandler(void *, void *);
+void updateSweepHitState(s32, void *, void *);
 typedef struct { f32 x, y, z; } F32x3;
 extern F32x3 effectSourcePoints;
 
@@ -47,13 +47,13 @@ void func_802ACF00(u8 *arg0, s32 arg1, void **arg2) {
     }
     if (arg1 == 1) {
         u8 *t = arg2[2];
-        func_802BA1E4(*(s32 *)(t + 0x6C), t, arg0);
+        updateSweepHitState(*(s32 *)(t + 0x6C), t, arg0);
         arg0[0x51] = 2;
         *(f32 *)(arg0 + 0x30) = 0.0f;
         playSweepSlotSound(arg0, 2);
         return;
     } else if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        runSweepHandler(arg0, arg2);
         arg0[0x51] = arg1;
         *(f32 *)(arg0 + 0x30) = 0.0f;
         playSweepSlotSound(arg0, 2);

@@ -18,8 +18,8 @@ s32 gameFlagIsSet(s32);
 extern Blk5 D_201424;
 extern u8 D_109620[];
 extern u8 D_228904[];
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern u16 *D_8002C114[];
 extern u16 *D_8002C11C;
 extern s8 D_8002C1BC;
@@ -53,7 +53,7 @@ void func_80228A8C(void) {
     func_8022B090();
     dst = D_8002C11C;
     src = D_8002C114[(D_8002C240 + 1) % 2];
-    for (i = 0; i < D_8002C110 * D_8002C112; i++) {
+    for (i = 0; i < gfxClipWidth * gfxClipHeight; i++) {
         *dst++ = *src++ | 1;
     }
     D_8002C1BC = 1;

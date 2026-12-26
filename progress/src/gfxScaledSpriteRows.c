@@ -7,7 +7,7 @@ typedef struct {
     u8 fmt;
 } Sprite;
 s32 gfxTexRect(s32, u8, u8, u8 *, s32, s32, f32, f32, f32, f32, f32, f32);
-extern u16 D_8002C112;
+extern u16 gfxClipHeight;
 extern f32 D_800569E0[];
 
 s32 gfxScaledSpriteRows(s32 gfx, Sprite *s) {
@@ -36,7 +36,7 @@ s32 gfxScaledSpriteRows(s32 gfx, Sprite *s) {
     if (sy < 0.0009765625f) sy = 0.0009765625f;
     left = s->texH;
     for (; n >= 1.0f; n -= 1.0f) {
-        if (y >= D_8002C112) {
+        if (y >= gfxClipHeight) {
             return gfx;
         }
         bottom = y + scrRows;
@@ -47,7 +47,7 @@ s32 gfxScaledSpriteRows(s32 gfx, Sprite *s) {
         data += step;
         y += scrRows;
     }
-    if (left > 0 && y < D_8002C112) {
+    if (left > 0 && y < gfxClipHeight) {
         gfx = gfxTexRect(gfx, s->fmt, s->pal, data, s->texW, left, s->x, y, s->x + s->w, y + (s16)((f32)scrRows / texRows * left), sx, sy);
     }
     return gfx;

@@ -7,8 +7,8 @@ typedef struct {
     u8 m18, m19, m1A, m1B;
 } Rec8021FDEC;
 extern Rec8021FDEC *func_8021F804(void);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern s32 D_800569CC;
 extern f32 D_800569E0[];
 
@@ -20,9 +20,9 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
     s16 n;
 
     if (a11 == 0) return;
-    if (x >= D_8002C110) return;
+    if (x >= gfxClipWidth) return;
     if (x + w < 0) return;
-    if (y >= D_8002C112) return;
+    if (y >= gfxClipHeight) return;
     if (y + h < 0) return;
     r = func_8021F804();
     if (r == NULL) return;

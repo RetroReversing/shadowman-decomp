@@ -37,12 +37,12 @@ extern Vec effectSourcePoints;
 extern Vec *stepHeightState;
 extern Texture *effectDrawList;
 extern Texture *D_8005E90C;
-Vertex *func_8021E37C(s32);
-void func_80222D10(Vertex *, u32, s32, Texture *, s32);
+Vertex *allocTrailVertices(s32);
+void drawTexturedPolyStrip(Vertex *, u32, s32, Texture *, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 Texture *effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-void func_802A5D00(void *, void *);
+void makeDirectionMatrix(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 u8 func_802B6E08(void);
 
@@ -103,7 +103,7 @@ void func_802AB484(Effect *effect) {
                 } else {
                     render.alpha = 254;
                 }
-                func_802A5D00(effect->transform, render.matrix);
+                makeDirectionMatrix(effect->transform, render.matrix);
                 func_8025DD7C(&render, 2, 6, -1);
             }
         }
@@ -122,7 +122,7 @@ void func_802AB484(Effect *effect) {
     }
     for (i = 0; i < 5; i++) {
         if (trails->counts[i] < 2) continue;
-        verts = func_8021E37C((trails->counts[i] - 1) * 4);
+        verts = allocTrailVertices((trails->counts[i] - 1) * 4);
         if (verts == 0) return;
         low = trails->points[i][0];
         high = low;
@@ -193,6 +193,6 @@ void func_802AB484(Effect *effect) {
             intensity -= step;
             alpha1 = (u32)intensity;
         }
-        func_80222D10(verts, n, 4, effectDrawList, 0);
+        drawTexturedPolyStrip(verts, n, 4, effectDrawList, 0);
     }
 }

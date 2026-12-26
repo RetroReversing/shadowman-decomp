@@ -20,7 +20,7 @@ void func_80239480(void *);
 void func_80239A3C(f32);
 void spawnEffectNode(Vec_ADA4C *, Vec_ADA4C *, void *, s32, s32, s32);
 void func_802A6508(Obj_ADA4C *, s32);
-void func_802A6588(Obj_ADA4C *, void *);
+void runSweepHandler(Obj_ADA4C *, void *);
 extern u8 D_217A0C[];
 extern u8 D_2ADCB4[];
 extern f32 D_8002D390[9];
@@ -68,7 +68,7 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
     func_8022B114(1, 40.0f, 5.0f, 10.0f);
     if (type == 2)
     {
-      func_802A6588(obj, msg);
+      runSweepHandler(obj, msg);
     }
   }
 }

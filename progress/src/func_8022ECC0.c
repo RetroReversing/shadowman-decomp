@@ -4,8 +4,8 @@ extern GfxCmd *D_8005387C;
 extern GfxCmd *D_80056998;
 extern GfxCmd *D_800569A4;
 extern f32 D_8002D204;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern s32 D_8002C240;
 extern ViewportData D_8002C100;
 extern ViewportData D_80059820[];
@@ -22,7 +22,7 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
     s32 width, height;
     ViewportData *tab;
 
-    x = arg0 * D_8002D204; y = arg1 * D_8002D204; width = D_8002C110; height = D_8002C112; top = x - y; bottom = height - (x + y);
+    x = arg0 * D_8002D204; y = arg1 * D_8002D204; width = gfxClipWidth; height = gfxClipHeight; top = x - y; bottom = height - (x + y);
     gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
     gDPSetScissor(D_80056998++, 0, 0, top, width, bottom);
     gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);

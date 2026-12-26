@@ -21,7 +21,7 @@ s32 randomInt();
 void func_802A7CD4(Obj2798 *);
 f32 randomFloatRange(f32);
 s32 func_80109918(void *, s32, s16);
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 void func_802A6508(Obj2798 *, s32);
 extern const s16 D_216C1A;
 
@@ -42,7 +42,7 @@ void func_802B2798(Obj2798 *arg0) {
     } else {
         arg0->field_98 += 2.0f;
     }
-    cur = func_80103878(0x330, 2, 0);
+    cur = allocZeroed(0x330, 2, 0);
     if (cur != NULL) {
         g = (Buf2798 *)cur;
         arg0->unkC = g;

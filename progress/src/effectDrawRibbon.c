@@ -7,7 +7,7 @@ extern u8 *effectDrawList;
 extern u32 D_80030F74;
 extern Mark_D250 D_80075B48[2][30];
 extern State_D250 effectSlots;
-u8 *func_8021E37C(s32);
+u8 *allocTrailVertices(s32);
 void func_8021E81C(u8 *, s32, s32, u8, u8, u8 *);
 void func_80222BA8(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
 u8 *effectGetHandle(s32);
@@ -85,7 +85,7 @@ void effectDrawRibbon(void)
         colors[1] = colors[0];
         colors[2] = colors[3];
         c.color = w * 10.2f;
-        vtx = func_8021E37C(4);
+        vtx = allocTrailVertices(4);
         if (vtx == NULL) {
             return;
         }

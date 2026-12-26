@@ -61,10 +61,10 @@ typedef struct
 extern ParticleTexture *effectDrawList;
 extern ParticleTarget effectAnchor;
 extern ParticleClock effectSlots;
-void *func_80103878(s32, s32, s32);
-TrailVertex *func_8021E37C(s32);
+void *allocZeroed(s32, s32, s32);
+TrailVertex *allocTrailVertices(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
-void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
+void drawTexturedPolyStrip(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_80239C38(void *, void *);
@@ -127,7 +127,7 @@ void func_8029931C(Particle *p, Particle *parent)
           p->velocity.x = (p->position.x - parent->position.x) * 1.5f;
           p->velocity.y = (p->position.y - parent->position.y) * 1.5f;
           p->velocity.z = (p->position.z - parent->position.z) * 1.5f;
-          p->trail = trail = func_80103878(sizeof(ParticleTrail), 2, 0);
+          p->trail = trail = allocZeroed(sizeof(ParticleTrail), 2, 0);
           if (trail != NULL)
           {
             trail->index = 0;
@@ -214,7 +214,7 @@ void func_8029931C(Particle *p, Particle *parent)
   }
   if (trail != NULL && trail->count >= 2)
   {
-    vertices = func_8021E37C((trail->count - 1) * 4);
+    vertices = allocTrailVertices((trail->count - 1) * 4);
     if (vertices != NULL)
     {
       spread = 6.0f;
@@ -291,7 +291,7 @@ void func_8029931C(Particle *p, Particle *parent)
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, effectDrawList, p);
+        drawTexturedPolyStrip(vertices, vertexCount, 4, effectDrawList, p);
       }
     }
   }

@@ -28,7 +28,7 @@ typedef struct {
 } Obj982C;
 void func_802A7CD4(Obj982C *);
 s32 randomInt(void);
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 f32 randomFloatUpTo(f32);
 s32 func_80109918(void *, s32, s16);
 extern const s16 D_216C26;
@@ -43,7 +43,7 @@ void func_802A982C(Obj982C *c)
   {
     u8 *cur;
     Node982C *g;
-    cur = func_80103878(0xA8, 2, 0);
+    cur = allocZeroed(0xA8, 2, 0);
     if (cur != NULL) {
       g = (Node982C *)cur;
       c->node = g;

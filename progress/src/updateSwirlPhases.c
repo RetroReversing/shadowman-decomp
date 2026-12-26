@@ -20,7 +20,7 @@ typedef struct
   u8 pad[0x24];
   Vec9617C origin;
 } ParticleOrigin9617C;
-extern ParticleState9617C *D_80036964;
+extern ParticleState9617C *gSwirlEffectAlt;
 extern ParticleOrigin9617C effectAnchor;
 extern u8 gSwirlColor[4];
 extern u8 D_80036A28[];
@@ -49,47 +49,47 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
   Vec9617C point;
   f32 m[12];
   effectDrawList = effectGetHandle(0x17);
-  if (D_80036964 == NULL)
+  if (gSwirlEffectAlt == NULL)
   {
     return;
   }
-  switch (D_80036964->phase)
+  switch (gSwirlEffectAlt->phase)
   {
     case 0:
-      if (D_80036964->sound == NULL)
+      if (gSwirlEffectAlt->sound == NULL)
     {
-      D_80036964->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AE);
+      gSwirlEffectAlt->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AE);
     }
-      effectDrawSwirl(D_80036964, D_80036A28, 0x46, 0x40);
-      if (D_80036964->scale < 0xA0)
+      effectDrawSwirl(gSwirlEffectAlt, D_80036A28, 0x46, 0x40);
+      if (gSwirlEffectAlt->scale < 0xA0)
     {
-      D_80036964->scale += gFragTimeSteps[1];
+      gSwirlEffectAlt->scale += gFragTimeSteps[1];
     }
     else
     {
-      func_80109A1C(D_80036964->sound);
-      D_80036964->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AD);
-      D_80036964->phase++;
+      func_80109A1C(gSwirlEffectAlt->sound);
+      gSwirlEffectAlt->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AD);
+      gSwirlEffectAlt->phase++;
     }
       break;
 
     case 1:
-      effectDrawSwirl(D_80036964, D_80036A28, 0x46, 0x40);
-      i = D_80036964->start;
+      effectDrawSwirl(gSwirlEffectAlt, D_80036A28, 0x46, 0x40);
+      i = gSwirlEffectAlt->start;
       if (i < 0x100)
     {
             do {
-                D_80036964->points[i].x -= D_80036964->points[i].x / (f32)((s32)randomInt() % 32 + 48);
-                D_80036964->points[i].y -= D_80036964->points[i].y / (f32)((s32)randomInt() % 32 + 48);
-                D_80036964->points[i].z -= D_80036964->points[i].z / (f32)((s32)randomInt() % 32 + 48);
-                point = D_80036964->points[i];
-                mtxFromAngles(&D_80036964->angles[i].x, m);
-                D_80036964->angles[i].x += 4.0f;
-                D_80036964->angles[i].y += 16.0f;
-                D_80036964->angles[i].z += 8.0f;
-                point.x *= (f32)D_80036964->scale;
-                point.y *= (f32)D_80036964->scale;
-                point.z *= (f32)D_80036964->scale;
+                gSwirlEffectAlt->points[i].x -= gSwirlEffectAlt->points[i].x / (f32)((s32)randomInt() % 32 + 48);
+                gSwirlEffectAlt->points[i].y -= gSwirlEffectAlt->points[i].y / (f32)((s32)randomInt() % 32 + 48);
+                gSwirlEffectAlt->points[i].z -= gSwirlEffectAlt->points[i].z / (f32)((s32)randomInt() % 32 + 48);
+                point = gSwirlEffectAlt->points[i];
+                mtxFromAngles(&gSwirlEffectAlt->angles[i].x, m);
+                gSwirlEffectAlt->angles[i].x += 4.0f;
+                gSwirlEffectAlt->angles[i].y += 16.0f;
+                gSwirlEffectAlt->angles[i].z += 8.0f;
+                point.x *= (f32)gSwirlEffectAlt->scale;
+                point.y *= (f32)gSwirlEffectAlt->scale;
+                point.z *= (f32)gSwirlEffectAlt->scale;
                 mul(&point, &point, m);
                 point.x += effectAnchor.origin.x;
                 point.y += effectAnchor.origin.y + 48.0f;
@@ -102,9 +102,9 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
                 i++;
             } while (i < 0x100);
         }
-      if (D_80036964->start > 0)
+      if (gSwirlEffectAlt->start > 0)
     {
-      D_80036964->start -= 2;
+      gSwirlEffectAlt->start -= 2;
     }
       break;
 

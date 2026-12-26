@@ -1,4 +1,4 @@
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 s32 func_80109918(void *, s32, s16);
 s32 func_80268AF8(s32);
 s32 playSpiritSound(void *, s32);
@@ -15,7 +15,7 @@ void func_802AAE58(void *arg0) {
     void *temp_v0;
     void *var_v1;
 
-    *(void **)((u8 *)arg0 + 0xC) = func_80103878(0x278, 2, 0);
+    *(void **)((u8 *)arg0 + 0xC) = allocZeroed(0x278, 2, 0);
     temp_v0 = *(void **)((u8 *)arg0 + 0xC);
     if (temp_v0 != NULL) {
         var_a0 = 0;

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x3C]; u8 unk3C[0x24]; V80226BCC vel; } O80226BCC;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0();
 Gfx80226BCC *allocGfxWords(s32);
-s32 func_8021E37C(s16);
+s32 allocTrailVertices(s16);
 s32 func_802228F0(void *, f32 (*)[4]);
 s32 func_802262A4(Gfx80226BCC *, s32, s32, s16);
 void func_80226B74();
@@ -38,7 +38,7 @@ void func_80226BCC(void)
         return;
     }
     func_8011365C(mf, mtx);
-    s = func_8021E37C(drawFaceTotal);
+    s = allocTrailVertices(drawFaceTotal);
     if (s == 0) {
         return;
     }

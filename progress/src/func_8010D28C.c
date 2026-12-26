@@ -13,7 +13,7 @@ typedef struct
   u8 pad[0x24];
 } NearObj;
 f32 func_802403D4(void *, NVec *, f32);
-extern NearObj *D_80036944;
+extern NearObj *pathNodes;
 extern u8 stepperSoundPos[];
 s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
 {
@@ -40,9 +40,9 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
     {
       i--;
       p = (s16 *) ((i * 2) + ((s32) list));
-      cur.x = D_80036944[*p].x;
-      cur.y = D_80036944[*p].y;
-      cur.z = D_80036944[*p].z;
+      cur.x = pathNodes[*p].x;
+      cur.y = pathNodes[*p].y;
+      cur.z = pathNodes[*p].z;
       if (__builtin_fabs(src.y - cur.y) < (300.0))
       {
         dx = src.x - cur.x;

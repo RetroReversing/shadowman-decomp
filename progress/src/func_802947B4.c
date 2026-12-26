@@ -21,7 +21,7 @@ extern u8 effectColor [ ] ;
 extern EffectTexture947 * effectDrawList [ ] ;
 extern EffectVector947 * stepHeightState ;
 s32 randomInt ( void ) ;
-EffectVertex947 * func_8021E37C ( s32 ) ;
+EffectVertex947 * allocTrailVertices ( s32 ) ;
 void func_8021E81C ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
 void spriteAddBillboard ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
 void mtxFromAngles ( f32 * , f32 * ) ;
@@ -74,7 +74,7 @@ while ( -- count > 0 ) ;
 }
 effectDrawList [ 0 ] = effectGetHandle ( 2 ) ;
 if ( effectDrawList [ 0 ] == NULL ) return ;
-vertex = func_8021E37C ( 12 ) ;
+vertex = allocTrailVertices ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
 temp = 0.0f ;

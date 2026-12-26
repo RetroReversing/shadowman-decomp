@@ -10,7 +10,7 @@ typedef struct {
   u16 m40; u16 m42; u16 m44; u16 m46; u16 m48; u16 m4A;
 } LRec;
 typedef struct { char pad0[0x64]; LRec *rec; } LObj;
-s32 func_8021E37C();
+s32 allocTrailVertices();
 s32 func_802250C4();
 s32 func_80224820();
 s32 func_802228F0();
@@ -56,7 +56,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
   if (r == 0) {
     return;
   }
-  data = func_8021E37C(r);
+  data = allocTrailVertices(r);
   if (data == 0) {
     return;
   }

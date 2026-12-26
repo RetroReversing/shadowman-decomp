@@ -24,8 +24,8 @@ typedef struct {
 
 void func_80230A3C(u16);
 Obj8029FD28 *func_80296BC0(void *, s32, void *);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern State8029FD28 D_8002C2A0;
 extern u8 effectSourcePoints[];
 extern u8 D_80036D40[];
@@ -38,8 +38,8 @@ Obj8029FD28 *func_8029FD28(void)
     func_80230A3C(D_8002C2A0.unk_1A2);
     D_8002C2A0.unk_1A2 = 0x3F;
     if (obj != NULL) {
-        obj->pos.x = D_8002C110 >> 1;
-        obj->pos.y = D_8002C112 >> 1;
+        obj->pos.x = gfxClipWidth >> 1;
+        obj->pos.y = gfxClipHeight >> 1;
         obj->pos.z = *(f32 *)0x215E34;
         obj->prev = obj->pos;
         {

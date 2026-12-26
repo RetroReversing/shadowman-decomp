@@ -10,10 +10,10 @@ void spawnEffect(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_802A6508(void *, s32);
-void func_802A6588(void *, void *);
+void runSweepHandler(void *, void *);
 s32 func_802B6E08(void);
 s32 func_802BA118(u8, s32);
-void func_802BA1E4(void *, void *, void *);
+void updateSweepHitState(void *, void *, void *);
 extern s32 effectSourcePoints;
 extern s32 D_800458F0;
 extern s16 D_00216BFE;
@@ -66,7 +66,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         if (!(obj->flags & 4)) {
             s5 = ((void **)arg2)[2];
             s4 = *(void **)((u8 *)s5 + 0x6C);
-            func_802BA1E4(s4, s5, obj);
+            updateSweepHitState(s4, s5, obj);
             if (!(func_802B6E08() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
                     pt.x = D_8007BD50.x + randomFloatRange(30.0f);
@@ -170,7 +170,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
     } else if (!(obj->flags & 4)) {
         if (arg1 == 2) {
             s3 = arg2[2];
-            func_802A6588(obj, arg2);
+            runSweepHandler(obj, arg2);
             if (!(func_802B6E08() & 0xFF)) {
                 vtx = (f32 *)(*(u8 **)((u8 *)sweepState.mesh + 0x1C) + *(u16 *)((u8 *)sweepState.selection + 8) * 0x10);
                 m = (f32 *)((u8 *)s3 + 0x34);

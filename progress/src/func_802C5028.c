@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK func_802C382C();                            /* extern */
-M2C_UNK func_802C3934(f32);                         /* extern */
+M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
 M2C_UNK func_802C49AC();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern s32 gInputFlags;
@@ -38,7 +38,7 @@ void func_802C5028(void) {
         queueEffectRequest(&effectAnchor, &effectMatrices, 0x94, 0xA, 0x2D, 2);
     }
     func_802C49AC();
-    func_802C3934(*(f32 *)0x218480);
+    updateEffectAnchorMotion(*(f32 *)0x218480);
     updateSurfaceContactState();
     if (D_80075522 == 0) {
         func_802CC190();

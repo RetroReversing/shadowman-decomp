@@ -47,7 +47,7 @@ s32 stopSoundHandle();
 s32 randomInt();
 f32 sinRadians(f32);                             /* extern */
 s32 memsetBytes();
-s16 *func_8021E37C();
+s16 *allocTrailVertices();
 s32 func_8021E81C();
 s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
 s32 mtxFromAngles();
@@ -376,7 +376,7 @@ void func_80293208(void *arg0) {
                 var_s4_3 = 0;
                 var_s2 = (Vec93208 *)D_8007B3CC;
                     do {
-                        temp_v0_4 = func_8021E37C(8);
+                        temp_v0_4 = allocTrailVertices(8);
                         if (temp_v0_4 != NULL) {
                             ((Vtx16 *)temp_v0_4)[0].x = (s16) (s32) ((((Vec93208 *)&D_8007B3C0)[var_s4_3].x - temp_fs0_2) - ((Vec93208 *)stepHeightState)->x);
                             ((Vtx16 *)temp_v0_4)[0].y = (s16) (s32) (((Vec93208 *)&D_8007B3C0)[var_s4_3].y - ((Vec93208 *)stepHeightState)->y);
@@ -515,7 +515,7 @@ void func_80293208(void *arg0) {
                 if (effectDrawList == NULL) {
                     return;
                 }
-                temp_v0_4 = func_8021E37C(0xC);
+                temp_v0_4 = allocTrailVertices(0xC);
                 if (temp_v0_4 != NULL) {
                     temp_fs0_4 = 32.0f;
                     transformPointByMatrix(effectMatrices, **(s32 **)((s32 **)D_80036A88 + var_s4_3), effectSourcePoints, &vE8);

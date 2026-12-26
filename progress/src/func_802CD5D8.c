@@ -16,7 +16,7 @@ extern char D_8002DBD0[];
 extern int D_80075580;
 s32 queueEffectRequest();
 s32 func_80265348();
-s32 func_802C3934(f32);
+s32 updateEffectAnchorMotion(f32);
 s32 func_802CC680();
 s32 func_802CD63C();
 s32 queueEffectRequest(void *, char *, s32, s32, s32, s32);
@@ -43,7 +43,7 @@ void func_802CD5D8(void) {
     } else {
         temp_f0 = *(f32 *)0x2187F8;
     }
-    func_802C3934(temp_f0);
+    updateEffectAnchorMotion(temp_f0);
     temp_s0 = effectAnchor;
     M2C_FIELD(temp_s0, s32 *, 0x18) = 0;
     func_80265348();

@@ -6,7 +6,7 @@ extern s32 effectAnchor;
 extern s32 D_80075580;
 extern f32 D_2187C0, D_2187C4, D_2187C8, D_2187CC, D_2187D0, D_2187D4;
 void func_802CC680(void);
-void func_802C3934(f32);
+void updateEffectAnchorMotion(f32);
 void func_80265348(void);
 s32 func_802654E8(void);
 void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
@@ -20,7 +20,7 @@ void func_802CD170(void) {
         if (D_8002DBD0[6] != 0) f = *(f32 *)0x2187C4;
         else f = *(f32 *)0x2187C8;
     }
-    func_802C3934(f);
+    updateEffectAnchorMotion(f);
     D_80075580 = 0;
     if (D_8002DBD0[2] != 0) {
         f32 f_a1;

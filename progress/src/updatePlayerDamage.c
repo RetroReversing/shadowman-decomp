@@ -46,7 +46,7 @@ void func_80274468(void);
 void func_80274574(s32);
 void func_80274A3C(Entity *);
 void func_802753F0(void);
-s32 func_802BA1A0(s32);
+s32 findSweepTableValue(s32);
 
 /* Applies one frame of damage to gPlayerActor: computes damage from effect and resistance, updates health and flags, and runs the hit or death reaction. */ void updatePlayerDamage(void) {
     f32 damage;
@@ -110,10 +110,10 @@ damagePercent = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerA
                     func_80270090(0xC);
                 }
             } else {
-                if (func_802BA1A0(gPlayerActor->kind) == 1 && gPlayerActor->unk56 != 2) {
+                if (findSweepTableValue(gPlayerActor->kind) == 1 && gPlayerActor->unk56 != 2) {
                     gPlayerActor->flags |= 0x2000;
                 }
-                if ((gPlayerActor->flags & 0x2000) && (gPlayerActor->unk56 != 3 || func_802BA1A0(gPlayerActor->kind) == 1)) {
+                if ((gPlayerActor->flags & 0x2000) && (gPlayerActor->unk56 != 3 || findSweepTableValue(gPlayerActor->kind) == 1)) {
                     gPlayerActor->flags48 &= ~0x4000;
                     gPlayerActor->flags &= ~1;
                     func_80270090(0xE);

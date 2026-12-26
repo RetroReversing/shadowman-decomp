@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec_AA41C;
 typedef struct { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x34]; Vec_AA41C pos; u8 pad60[0xC]; u8 unk6C[1]; } Obj_AA41C;
 s32 func_80109918(Vec_AA41C *, s32, s16);
 void func_80239A94(f32);
-void func_802A5D00(void *, f32 *);
+void makeDirectionMatrix(void *, f32 *);
 void spawnEffectNode(Vec_AA41C *, Vec_AA41C *, void *, s32, s32, s32);
 extern const s16 D_216C26;
 extern u8 D_217A8C[];
@@ -26,7 +26,7 @@ void func_802AA41C(Obj_AA41C *obj)
   f32 angle;
   f32 step;
   Vec_AA41C *src;
-  func_802A5D00(obj->unk6C, m);
+  makeDirectionMatrix(obj->unk6C, m);
   step = 120.0f;
   for (i = 0, angle = 0.0f; i < 3; i++)
   {

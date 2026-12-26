@@ -17,7 +17,7 @@ s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
-M2C_UNK func_802C3934(f32);                         /* extern */
+M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
@@ -38,6 +38,6 @@ void func_802C68D0(void) {
     }
     func_802C413C();
     func_802C37BC();
-    func_802C3934(*(f32 *)0x218504);
+    updateEffectAnchorMotion(*(f32 *)0x218504);
     updateSurfaceContactState();
 }

@@ -3,7 +3,7 @@ void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, s32);
-s32 func_802A5D00(void *, f32 (*)[3]);
+s32 makeDirectionMatrix(void *, f32 (*)[3]);
 f32 func_802A65D0(void *, f32, f32);
 extern s32 D_8002C874;
 extern s32 D_8002C884;
@@ -59,7 +59,7 @@ void func_802B471C(void *arg0)
         f.sp80 = 0xFF;
         f.sp90 = effectGetHandle(D_8002C884);
         f.sp40 = func_802A65D0(a, 1.0f, 0.95f);
-        func_802A5D00(&a->v6C, f.sp44);
+        makeDirectionMatrix(&a->v6C, f.sp44);
         if (f.sp90 != 0) {
             func_8025DD7C(f.sp10, 2, 6, -1);
             f.spA0.x = a->v54.x - (2.0f * a->v6C.x);

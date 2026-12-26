@@ -51,13 +51,13 @@ typedef struct
   u8 h;
   u8 w;
 } Tex;
-void *func_8021E37C(s32);
-void func_80222D10(void *, s32, s32, void *, void *);
+void *allocTrailVertices(s32);
+void drawTexturedPolyStrip(void *, s32, s32, void *, void *);
 void func_80239A94(f32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-void func_802A5D00(void *, f32 *);
+void makeDirectionMatrix(void *, f32 *);
 f32 func_802A65D0(void *, f32, f32);
 extern Vec D_2169F0;
 extern Tex *effectDrawList;
@@ -131,14 +131,14 @@ void func_802B3758(Arg *arg0)
   l1.f80 = effectGetHandle(D_8002C844);
   if (arg0->unk51 == 0)
   {
-    func_802A5D00(&arg0->unk6C, l1.m34);
+    makeDirectionMatrix(&arg0->unk6C, l1.m34);
     if (l1.f80 != 0)
     {
       func_8025DD7C(&l1, 2, 6, -1);
     }
   }
   l1.v18.z = 0.0f;
-  func_802A5D00(&arg0->unk6C, l1.m34);
+  makeDirectionMatrix(&arg0->unk6C, l1.m34);
   if (arg0->unk30 <= 0.0f)
   {
     return;
@@ -194,7 +194,7 @@ void func_802B3758(Arg *arg0)
   step = (f32) count;
   for (i = 0; i < n; i++)
   {
-    verts = func_8021E37C((s32) ((d - 1.0f) * 4.0f));
+    verts = allocTrailVertices((s32) ((d - 1.0f) * 4.0f));
     if (verts == 0)
     {
       return;
@@ -277,7 +277,7 @@ void func_802B3758(Arg *arg0)
     }
     if (nverts > 0)
     {
-      func_80222D10(verts, nverts, 4, effectDrawList, &arg0->unk54);
+      drawTexturedPolyStrip(verts, nverts, 4, effectDrawList, &arg0->unk54);
     }
     outer += step;
   }

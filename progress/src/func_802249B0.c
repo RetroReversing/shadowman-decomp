@@ -3,7 +3,7 @@ typedef struct { s16 x, y, z; } SVtx;
 typedef struct { u8 pad0[0x3C]; f32 m[3][3]; f32 t[3]; u8 pad6C[0x60]; f32 sx; u8 padD0[4]; f32 sy; u8 padD8[8]; f32 ox; f32 oy; u8 padE8[0x1C]; f32 aspect; } XView;
 typedef struct { u8 pad0[0x18]; SVtx *verts; } XModel;
 extern XView *stepHeightState;
-extern SVtx *D_800619D4;
+extern SVtx *screenVerts;
 extern XVtx *regionClipFlags;
 
 s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
@@ -22,7 +22,7 @@ s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
 
     if (project) {
         s16 andF = 0xFF;
-        SVtx *scr = D_800619D4;
+        SVtx *scr = screenVerts;
         f32 sx = view->sx;
         f32 sy = view->sy;
         f32 ox = view->ox;

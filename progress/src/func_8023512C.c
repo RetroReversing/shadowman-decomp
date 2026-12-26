@@ -43,8 +43,8 @@ typedef struct {
     CollisionData *coll;
 } Actor;
 
-extern CollEntry D_8005EA80[1000];
-extern s32 D_8006196C;
+extern CollEntry sweepContacts[1000];
+extern s32 sweepContactCount;
 extern void *sweepMesh;
 
 extern float sqrtf(float);
@@ -133,13 +133,13 @@ s16 *__repair_phase_src;
                     dz = tmp * tmp;
                     rb = (f32)rec->radius * (f32)rec->radius;
                     if (dx + dy + dz < rb + scale) {
-                        if (D_8006196C >= 1000) {
+                        if (sweepContactCount >= 1000) {
                             return;
                         }
-                        D_8005EA80[D_8006196C].obj = sweepMesh;
-                        D_8005EA80[D_8006196C].record = rec;
-                        D_8005EA80[D_8006196C].owner = b;
-                        D_8006196C++;
+                        sweepContacts[sweepContactCount].obj = sweepMesh;
+                        sweepContacts[sweepContactCount].record = rec;
+                        sweepContacts[sweepContactCount].owner = b;
+                        sweepContactCount++;
                     }
                 }
             }

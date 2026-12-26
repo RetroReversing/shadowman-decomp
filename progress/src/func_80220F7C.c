@@ -1,7 +1,7 @@
 s32 func_802213DC(s32 *, s32, s16, s16, s32, s32, s32, s32);
 extern s32 D_1007A0;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gfxClipWidth;
+extern u16 gfxClipHeight;
 extern f32 D_80058E20[16];
 extern f32 *stepHeightState;
 extern f32 fabsf(f32);
@@ -58,7 +58,7 @@ void func_80220F7C(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
           {
             f32 ratio = t2 / t1;
             ix = (s32) x; iy = (s32) y;
-            if (((((s16) ix) < D_8002C110) && (((s16) iy) < D_8002C112)) && (!((*((f32 *) 0x200130)) < fabsf(ratio))))
+            if (((((s16) ix) < gfxClipWidth) && (((s16) iy) < gfxClipHeight)) && (!((*((f32 *) 0x200130)) < fabsf(ratio))))
             {
               func_802213DC(&D_1007A0, arg3, (s16) ix, (s16) iy, 255, 255, 255, 255);
             }

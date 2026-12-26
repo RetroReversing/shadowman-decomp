@@ -51,7 +51,7 @@ typedef struct {
 extern s32 D_800753E4;
 extern EventActor effectMatrices, effectAnchor;
 extern EventFlag *D_80075510;
-extern s16 D_8002C110, D_8002C112;
+extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
 extern char D_80036AF8[];
 extern s32 gFragDecaySteps;
@@ -204,7 +204,7 @@ s32 func_8024423C(EventState *event)
             }
         } else {
             if (D_8006A9C4 != 0) {
-                func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
+                func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, NULL,
                               0, 3, D_8006A9C4, D_8006A9C4, D_8006A9C4, D_8006A9C4);
             }
             D_8006A9C4 -= (gFragDecaySteps + 1) * 2;

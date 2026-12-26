@@ -55,7 +55,7 @@ extern VideoConfig D_202520[], D_8006A4D0;
 extern u8 D_80000326;
 extern s32 D_8002C0F0;
 extern s32 D_8002C100, D_8002C120;
-extern u16 D_8002C110, D_8002C112;
+extern u16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002C1B8;
 extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
 extern s32 D_8002C240;
@@ -105,11 +105,11 @@ void func_8021D5A0(void)
         gCmd(D_8005387C++, 0xDE000000, (u32)&D_8002C120);
         gCmd(D_8005387C++, 0xDC080008, (u32)&D_8002C100);
         gCmd(D_8005387C++, 0xED000000,
-             (((s32)(D_8002C110 * (4.0f)) & 0xFFF) << 12) |
-             ((s32)(D_8002C112 * (4.0f)) & 0xFFF));
+             (((s32)(gfxClipWidth * (4.0f)) & 0xFFF) << 12) |
+             ((s32)(gfxClipHeight * (4.0f)) & 0xFFF));
         func_80222A14();
 
-        aspect = (f32)D_8002C110 / D_8002C112;
+        aspect = (f32)gfxClipWidth / gfxClipHeight;
         func_8011393C(D_80053888[D_8002C240].proj,
                       (s16 *)&D_80053888[D_8002C240].persp,
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);

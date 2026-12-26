@@ -8,7 +8,7 @@ typedef struct {
 } Particle;
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-Vert *func_8021E37C(s32);
+Vert *allocTrailVertices(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *effectGetHandle(s32);
 extern Frame *effectDrawList;
@@ -35,7 +35,7 @@ void func_802A0E30(Particle *p) {
     }
     effectDrawList = effectGetHandle(0x2D);
     if (effectDrawList != NULL) {
-        v = func_8021E37C(4);
+        v = allocTrailVertices(4);
         if (v != NULL) {
             frame = p->frame;
             x = p->size * (cosRadians(p->angle * 0.017453294f) * 4.0f);

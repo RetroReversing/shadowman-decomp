@@ -14,8 +14,8 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *spawnEffect(s32, Vec_A95CC *, void *, f32, f32, s32);
 void func_802A6508(Obj_A95CC *, s32);
-void func_802A6588(Obj_A95CC *, Msg_A95CC *);
-void func_802BA1E4(s32, Sub_A95CC *, Obj_A95CC *);
+void runSweepHandler(Obj_A95CC *, Msg_A95CC *);
+void updateSweepHitState(s32, Sub_A95CC *, Obj_A95CC *);
 extern u8 effectSourcePoints[];
 extern u8 D_8007BD5C;
 
@@ -24,13 +24,13 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
     Vec_A95CC v;
 
     if (type == 2) {
-        func_802A6588(obj, msg);
+        runSweepHandler(obj, msg);
         if (D_8007BD5C != 1) {
             obj->unk30 = 0.0f;
         }
     } else {
         if (type == 1) {
-            func_802BA1E4(msg->sub->unk6C, msg->sub, obj);
+            updateSweepHitState(msg->sub->unk6C, msg->sub, obj);
             if (D_8007BD5C != 1) {
                 obj->unk30 = obj->unk2C = 0.0f;
             }

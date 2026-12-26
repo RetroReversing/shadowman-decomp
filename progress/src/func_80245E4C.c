@@ -36,7 +36,7 @@ typedef struct {
 } Arg0;
 
 s32 func_8024659C(s32, s16);
-s16 func_8023648C(s32);
+s16 readStreamS16(s32);
 void func_80246168(Scratch *, s32);
 void memsetBytes(void *, s32, s32);
 s32 findNearbyTargetPoint(Scratch *, Owner **);
@@ -61,7 +61,7 @@ void func_80245E4C(Arg0 *arg0) {
     h = func_8024659C(arg0->f10, arg0->f14);
     if (h != 0) {
         i = D_8002D484;
-        D_8002D484 += func_8023648C(h);
+        D_8002D484 += readStreamS16(h);
         for (; i < D_8002D484; i++) {
             func_80246168(&sp, h);
             memsetBytes(&D_8006A9D8[i], 0, 0x50);

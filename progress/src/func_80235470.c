@@ -5,9 +5,9 @@ typedef struct { u8 pad0; u8 flags; u8 pad2[6]; u16 plane; Sph47 s; } Node47;
 typedef struct { u8 pad0[0xC]; Sph47 s; Node47 *nodes; u8 pad18[4]; Pln47 *planes; u8 pad20[0x10]; u16 count; } Obj47;
 typedef struct { u8 pad0[0x34]; s32 m34; u8 pad38[0x2C]; Obj47 *obj; } Owner47;
 typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;
-void func_8023A048(s32, Vec47 *, void *);
-extern Hit47 D_8005EA80[];
-extern s32 D_8006196C;
+void worldToLocalPoint(s32, Vec47 *, void *);
+extern Hit47 sweepContacts[];
+extern s32 sweepContactCount;
 extern Obj47 *sweepMesh;
 
 void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
@@ -15,7 +15,7 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
     Sph47 *s;
     f32 ext, x, y, z, rr, dx, dy, dz, dist;
 
-    func_8023A048(arg0, &pos, &owner->m34);
+    worldToLocalPoint(arg0, &pos, &owner->m34);
     s = &owner->obj->s;
     ext = radius * radius * *(f32 *)0x2023AC;
     rr = (f32)s->r * (f32)s->r;
@@ -28,8 +28,8 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
     dist = dx * dx + dy * dy + dz * dz;
     if (dist < rr + ext) {
         f32 rad = radius;
-        s32 num = D_8006196C;
-        Hit47 *out = &D_8005EA80[num];
+        s32 num = sweepContactCount;
+        Hit47 *out = &sweepContacts[num];
         Node47 *node;
         Pln47 *planes;
         s32 n;
@@ -61,6 +61,6 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
             }
             node++;
         }
-        D_8006196C = num;
+        sweepContactCount = num;
     }
 }

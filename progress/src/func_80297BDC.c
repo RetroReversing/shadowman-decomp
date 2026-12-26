@@ -30,7 +30,7 @@ typedef struct
   Vec3F v[4];
   s32 n;
 } Quad97BDC;
-VtxS *func_8021E37C(s32);
+VtxS *allocTrailVertices(s32);
 s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
 s32 func_80239A3C(f32);
 u8 *effectGetHandle(s32);
@@ -69,7 +69,7 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     arg0->f54 = 0.0f;
   }
-  vtx = func_8021E37C(4);
+  vtx = allocTrailVertices(4);
   if (vtx == NULL)
   {
     return;

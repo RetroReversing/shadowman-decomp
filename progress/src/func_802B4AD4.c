@@ -18,7 +18,7 @@ typedef struct {
 extern V3_4AD4 effectSourcePoints;
 void playSweepSlotSound(void *, s32);
 void func_802A6508(s32, s32);
-void func_802A6588(s32, void *);
+void runSweepHandler(s32, void *);
 
 void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
     if (arg1 == 3) {
@@ -29,7 +29,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         arg0->unk84 = effectSourcePoints;
         func_802A6508((s32)arg0, 0x2D);
     } else if (arg1 == 2) {
-        func_802A6588((s32)arg0, arg2);
+        runSweepHandler((s32)arg0, arg2);
         {
             f32 value = *(f32 *)0x216A98;
             u8 state = arg0->state;

@@ -4,10 +4,10 @@ f32 randomFloatUpTo(f32);
 void func_8025DAB8(f32 *, f32 (*)[3]);
 s32 spawnEffect(s32, f32 *, s32 *, f32, f32, s32);
 s32 spawnParticleAt(f32 *, s32 *, f32, f32);
-s32 func_802A6588(void *, void *);
-s32 func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-s32 func_802BA1E4(void *, void *, void *);
+s32 runSweepHandler(void *, void *);
+s32 playSweepHitSound(void *);
+s32 findSweepTableValue(u8);
+s32 updateSweepHitState(void *, void *, void *);
 extern s32 effectSourcePoints;
 extern s32 D_8005EA30;
 extern s32 sweepState;
@@ -49,9 +49,9 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   {
     temp_a1 = *((void **) (((char *) arg2) + 8));
     temp_s0 = *((void **) (((char *) temp_a1) + 0x6C));
-    func_802BA1E4(temp_s0, temp_a1, arg0);
+    updateSweepHitState(temp_s0, temp_a1, arg0);
     *(Vec3 *)sp88 = D_8007BD50;
-    if (func_802BA1A0(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
+    if (findSweepTableValue(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
       temp_f20 = *((f32 *) 0x216320);
       sp88[0] += randomFloatRange(temp_f20);
@@ -78,7 +78,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp28[1] = *((f32 *) (inline_fn() + 0x84));
     sp28[2] = *((f32 *) (inline_fn() + 0x88));
     spawnEffect(5, sp28, NULL, 2.0f, *((f32 *) 0x216344), 3);
-    func_802A6588(arg0, arg2);
+    runSweepHandler(arg0, arg2);
     *((s32 *) (((char *) arg0) + 0x30)) = 0;
   }
   else
@@ -121,7 +121,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     spawnEffect(5, sp28, NULL, 2.0f, strength, 3);
     if (!((*((u8 *) (((char *) arg0) + 0x50))) & 4))
     {
-      func_802B6E54(arg0);
+      playSweepHitSound(arg0);
       *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
     }
   }

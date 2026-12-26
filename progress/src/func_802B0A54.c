@@ -32,7 +32,7 @@ extern s32 D_8002C7B4;
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
 f32 func_802A65D0(void *, f32, f32);
-void func_802A5D00(void *, void *);
+void makeDirectionMatrix(void *, void *);
 void func_8025DD7C(void *, s32, s32, s32);
 
 void func_802B0A54(Obj802B0A54 *arg0) {
@@ -49,7 +49,7 @@ void func_802B0A54(Obj802B0A54 *arg0) {
         fx.unk68 = 0;
         fx.unk70 = 0xFF;
         fx.unk30 = func_802A65D0(arg0, 0.45f, 0.85f);
-        func_802A5D00(arg0->unk6C, fx.unk34);
+        makeDirectionMatrix(arg0->unk6C, fx.unk34);
         func_8025DD7C(&fx, 2, 6, -1);
     }
 }

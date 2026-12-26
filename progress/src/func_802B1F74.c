@@ -58,12 +58,12 @@ typedef struct {
     u8 unk6C[4];
 } Obj802B;
 
-void *func_8021E37C(s32);
-s32 func_80222D10(void *, u32, s32, void *, void *);
+void *allocTrailVertices(s32);
+s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-void func_802A5D00(void *, void *);
+void makeDirectionMatrix(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 extern Tex802B *effectDrawList;
 extern s32 D_8002C804;
@@ -103,13 +103,13 @@ void func_802B1F74(Obj802B *arg0)
         fx.unk70 = 0xFF;
         fx.unk1C = *(f32 *)0x2169B0;
         fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
-        func_802A5D00(arg0->unk6C, fx.unk34);
+        makeDirectionMatrix(arg0->unk6C, fx.unk34);
         func_8025DD7C(&fx, 2, 0x46, -1);
     }
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {
         effectDrawList = &D_80036B9C;
-        verts = func_8021E37C((trail->count - 1) * 4);
+        verts = allocTrailVertices((trail->count - 1) * 4);
         if (verts != NULL) {
             idx = trail->start;
             top[0] = bot[0] = trail->pts[idx].x - arg0->pos.f.x;
@@ -257,7 +257,7 @@ void func_802B1F74(Obj802B *arg0)
                 f += step;
             }
             }
-            func_80222D10(verts, nv, 4, effectDrawList, &arg0->pos);
+            drawTexturedPolyStrip(verts, nv, 4, effectDrawList, &arg0->pos);
         }
     }
 }

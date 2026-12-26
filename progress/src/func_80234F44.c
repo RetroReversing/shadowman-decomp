@@ -5,8 +5,8 @@ typedef struct { f32 a, b, c, d; } Plane4F44;
 typedef struct { u8 pad[0x14]; Face4F44 *faces; u8 pad18[4]; Plane4F44 *planes; } Model4F44;
 typedef struct { Model4F44 *model; void *obj; Face4F44 *face; } Hit4F44;
 extern void *D_8005E9EC;
-extern Hit4F44 D_8005EA80[];
-extern s32 D_8006196C;
+extern Hit4F44 sweepContacts[];
+extern s32 sweepContactCount;
 extern Model4F44 *sweepMesh;
 //INL
 void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
@@ -24,8 +24,8 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
   if (dist < rr + k)
   {
     f32 rad = radius;
-    s32 count = D_8006196C;
-    Hit4F44 *hit = &D_8005EA80[count];
+    s32 count = sweepContactCount;
+    Hit4F44 *hit = &sweepContacts[count];
     
     Face4F44 *face = sweepMesh->faces + first;
     Plane4F44 *planes = sweepMesh->planes;
@@ -53,6 +53,6 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
       }
       face++;
     }
-    D_8006196C = count;
+    sweepContactCount = count;
   }
 }

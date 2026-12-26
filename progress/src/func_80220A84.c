@@ -1,9 +1,9 @@
-extern u16 D_8002C110; extern u16 D_8002C112;
+extern u16 gfxClipWidth; extern u16 gfxClipHeight;
 extern s32 gSpriteList,D_800569C4,D_800569C8,D_800569CC,D_800569D0,D_800569E0;
 extern s16 D_800569F0,D_800569F2;
 void func_80220A84(void) {
  D_800569C8=0; D_800569C4=0; gSpriteList=0; D_800569D0=0; D_800569CC=4;
- D_800569F0=D_8002C112*4; D_800569F2=D_8002C110*4;
+ D_800569F0=gfxClipHeight*4; D_800569F2=gfxClipWidth*4;
  *(f32 *)((s8 *)&D_800569E0)=*(f32 *)0x200118;
  *(f32 *)((s8 *)&D_800569E0+4)=*(f32 *)0x200124;
  *(f32 *)((s8 *)&D_800569E0+8)=*(f32 *)0x20011C;

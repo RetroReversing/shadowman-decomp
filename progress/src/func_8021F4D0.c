@@ -17,7 +17,7 @@ typedef struct Node_8021F4D0
 void func_8011365C(s32 *, s32);
 s32 func_8021D4C0(void);
 GfxF1FC *allocGfxWords(s32);
-GfxF1FC *func_8021E3F0(GfxF1FC *, s32, s32, s32, s32, s32);
+GfxF1FC *gfxLoadTexTile(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *func_8021F1FC(GfxF1FC *, Node_8021F4D0 *);
 GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
 extern GfxF1FC *D_80056998;
@@ -60,7 +60,7 @@ void func_8021F4D0(void)
   D_80058E60 = 0;
   for (node = D_80058E04; node != NULL; node = node->next)
   {
-    gdl = func_8021E3F0(gdl, 3, 0, node->unk0C, node->unk04, node->unk05);
+    gdl = gfxLoadTexTile(gdl, 3, 0, node->unk0C, node->unk04, node->unk05);
     if (mode == 2)
     {
       if (node->flags & 2)

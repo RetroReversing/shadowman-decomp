@@ -56,7 +56,7 @@ typedef struct {
 
 extern Obj *gPlayerActor;
 extern Cam *gPlayerMotion;
-extern Node *D_80036944;
+extern Node *pathNodes;
 extern S_D_80075568_Layout effectAnchor;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
@@ -210,9 +210,9 @@ void func_80279A60(void) {
     case 0:
         if (p->m9A == 0) {
             p->m9A = 1;
-            node[0] = D_80036944[p->node].x;
-            node[1] = D_80036944[p->node].y;
-            node[2] = D_80036944[p->node].z;
+            node[0] = pathNodes[p->node].x;
+            node[1] = pathNodes[p->node].y;
+            node[2] = pathNodes[p->node].z;
             p->vC8 = (node[0] - gPlayerMotion->x24) * *(f32 *)0x21443C;
             p->vCC = (node[1] - gPlayerMotion->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gPlayerMotion->z2C) * *(f32 *)0x21443C;
@@ -227,7 +227,7 @@ void func_80279A60(void) {
         c->x24 += gPlayerActor->vC8;
         c->y28 += gPlayerActor->vCC;
         c->z2C += gPlayerActor->vD0;
-        t = D_80036944;
+        t = pathNodes;
         n = (Node *)(gPlayerActor->node * sizeof(Node) + (s32)t);
         dx = n->x - c->x24;
         dy = n->y - c->y28;

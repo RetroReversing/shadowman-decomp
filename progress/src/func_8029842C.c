@@ -1,6 +1,6 @@
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-void *func_8021E37C(s32);
+void *allocTrailVertices(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 effectGetHandle(s32);
@@ -63,7 +63,7 @@ void func_8029842C(void *arg0)
     }
     if (var_s2 != 0)
     {
-      temp_v0_2 = func_8021E37C(4);
+      temp_v0_2 = allocTrailVertices(4);
       if (temp_v0_2 != NULL)
       {
         f32 sine;

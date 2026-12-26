@@ -8,7 +8,7 @@ typedef struct Node {
 } Node;
 extern Node *D_8004AD70;
 extern Node *D_8004AD80;
-s32 func_80103878(s32, s32, s32);
+s32 allocZeroed(s32, s32, s32);
 s8 *memsetBytes(s8 *, s8, s32);
 
 static inline Node *take(Node *n) {
@@ -43,7 +43,7 @@ retry:
     for (n = D_8004AD70; n != NULL; n = n->next) {
         if (n->state == 2) {
             n->state = 0;
-            blk = (Node *)func_80103878(2000, 4, 0);
+            blk = (Node *)allocZeroed(2000, 4, 0);
             memsetBytes((s8 *)blk, 0, 2000);
             for (i = 0; i < 100; i++) {
                 if (i < 99) {

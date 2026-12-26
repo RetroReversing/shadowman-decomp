@@ -20,7 +20,7 @@ extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
 Rec802A3AD0 *func_80296BC0(s32, s32, void *);
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 f32 cosRadians(f32);
 s32 randomInt(void);
 f32 sinRadians(f32);
@@ -41,7 +41,7 @@ Rec802A3AD0 *func_802A3AD0(s32 arg0)
         r->unk2C = zero;
         r->unk24 = zero;
         r->vel = effectSourcePoints;
-        p = func_80103878(0x9C, 2, 0);
+        p = allocZeroed(0x9C, 2, 0);
         r->unk44 = p;
         if (p != NULL) {
             *(s32 *)p = 0;

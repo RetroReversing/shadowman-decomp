@@ -56,7 +56,7 @@ extern s32 D_8004563C;
 extern SceneIndex D_80045640[];
 extern u8 D_8004566C[];
 extern Block45930 D_80045930;
-extern s32 D_8005EA14, D_8006196C;
+extern s32 D_8005EA14, sweepContactCount;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, cameraTargetIndex;
 extern s32 D_80074BB0, D_800752D0;
@@ -215,7 +215,7 @@ void func_802BFE08(void)
     D_8002DBD0.f04 = -1;
     D_8002DBD0.f14 = -1;
     D_80044E80 = 0;
-    D_8006196C = 0;
+    sweepContactCount = 0;
     effectAnchor.model->m12 = 0x82;
     D_8004541C.m0 = 0;
     for (i = 0; i < 15; i++) {

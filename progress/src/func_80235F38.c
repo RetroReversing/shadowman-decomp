@@ -2,7 +2,7 @@ extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
-extern f32 D_8005EA50;
+extern f32 sweepNormalY;
 extern void *sweepMesh;
 
 void func_80235F38(void *arg0) {
@@ -30,5 +30,5 @@ void func_80235F38(void *arg0) {
     D_8005EA40 = y;
     D_8005EA4C = nx;
     D_8005EA44 = nz;
-    D_8005EA50 = y;
+    sweepNormalY = y;
 }

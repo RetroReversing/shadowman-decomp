@@ -4,10 +4,10 @@ f32 randomFloatUpTo(f32);
 void func_8025DAB8(f32 *, f32 (*)[3]);
 s32 spawnEffect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawnParticleAt(f32 *, f32 *, f32, f32);
-s32 func_802A6588(void *, void *);
-s32 func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-s32 func_802BA1E4(void *, void *, void *);
+s32 runSweepHandler(void *, void *);
+s32 playSweepHitSound(void *);
+s32 findSweepTableValue(u8);
+s32 updateSweepHitState(void *, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BD50;
 typedef struct { f32 a, b, c; } Vec3b;
@@ -56,9 +56,9 @@ typedef struct { f32 f[4]; } Vec4;
     f32 lifeA;
     owner = *(void **)((char *)hitInfo + 8);
     ownerTarget = *(void **)((char *)owner + 0x6C);
-    func_802BA1E4(ownerTarget, owner, effect);
+    updateSweepHitState(ownerTarget, owner, effect);
     spreadPos = D_8007BD50;
-    if (func_802BA1A0(*(u8 *)((char *)ownerTarget + 0x40)) != 2)
+    if (findSweepTableValue(*(u8 *)((char *)ownerTarget + 0x40)) != 2)
     {
       spreadA = *(f32 *)0x216354;
       spreadPos.x += randomFloatRange(spreadA);
@@ -81,7 +81,7 @@ typedef struct { f32 f[4]; } Vec4;
   }
   if (eventType == 2)
   {
-    func_802A6588(effect, hitInfo);
+    runSweepHandler(effect, hitInfo);
     *(s32 *)((char *)effect + 0x30) = 0;
   }
   else if (eventType == 0)
@@ -140,7 +140,7 @@ typedef struct { f32 f[4]; } Vec4;
     spawnEffect(5, &effectPos.x, 0, speedA, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)effect + 0x50) & 4))
     {
-      func_802B6E54(effect);
+      playSweepHitSound(effect);
       *(u8 *)((char *)effect + 0x50) = *(u8 *)((char *)effect + 0x50) | 4;
     }
   }

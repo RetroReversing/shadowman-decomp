@@ -14,7 +14,7 @@ extern State_8028C79C *gPlayerActor;
 void applyActorScale(void *);
 s32 func_80271F88(s32, s32);
 s32 func_80272100(s32);
-s32 func_8028D200(f32);
+s32 playerWithinRange(f32);
 void func_8028D100(void);
 void func_8028CF48(void);
 
@@ -55,7 +55,7 @@ void func_8028C79C(void) {
         func_80271F88(5, 100);
         /* fallthrough */
     case 4:
-        if ((u8)func_8028D200(*(f32 *)0x2153B8) == 1) {
+        if ((u8)playerWithinRange(*(f32 *)0x2153B8) == 1) {
             gPlayerActor->unk9E = -1;
         } else {
             func_8028D100();

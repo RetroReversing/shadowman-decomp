@@ -24,8 +24,8 @@ void func_802B7760();
 void func_802D65E8();
 extern Entry D_209890[];
 extern s32 D_8002C0F0;
-extern s16 D_8002C110;
-extern s16 D_8002C112;
+extern s16 gfxClipWidth;
+extern s16 gfxClipHeight;
 extern u8 D_8002C1BD;
 extern s32 D_8002D2B4;
 extern char D_80036AF8[];
@@ -57,7 +57,7 @@ void func_8025D2AC(void) {
     func_80273634();
     func_802B7760();
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
-        func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
+        func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
     func_8023934C(D_80074BF0);
     func_802610F4(D_8002D2B4);

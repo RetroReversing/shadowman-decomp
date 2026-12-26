@@ -15,7 +15,7 @@ typedef struct {
     Range_91C scale1;
     Range_91C range1;
 } View_91C;
-extern u16 D_8002C110, D_8002C112;
+extern u16 gfxClipWidth, gfxClipHeight;
 extern View_91C *D_8002D210;
 extern Cfg_91C D_800597B0;
 
@@ -33,8 +33,8 @@ void func_8022D91C(s32 x, s32 y, s32 z, s32 w)
     old[0] = r[0] = p->range0;
     y = -(y + D_800597B0.y);
     w = -(w + D_800597B0.w);
-    h = D_8002C110;
-    n = D_8002C112;
+    h = gfxClipWidth;
+    n = gfxClipHeight;
     old[1] = r[1] = p->range1;
     s = p->scale0;
     d.h.lo = oldD.h.lo + z / 2 - x;

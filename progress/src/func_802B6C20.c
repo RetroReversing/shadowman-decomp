@@ -12,7 +12,7 @@ extern s16 D_00216C40;
 s32 func_80109918(void *, s32, s16);
 void playSweepSlotSound(void *, s32);
 void func_802A6508(void *, s32);
-void func_802A6588(void *, void *);
+void runSweepHandler(void *, void *);
 
 void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
     if (arg1 == 3) {
@@ -26,7 +26,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
             arg0->unk50 |= 4;
         }
     } else if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        runSweepHandler(arg0, arg2);
         {
             f32 value = *(f32 *)0x216B48;
             u8 state = arg0->unk51;

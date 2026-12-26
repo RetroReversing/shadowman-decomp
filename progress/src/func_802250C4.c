@@ -55,7 +55,7 @@ typedef struct
 } FaceCam;
 extern FaceCam *stepHeightState;
 extern ClipVtx *regionClipFlags;
-void func_8023A048(void *, Vec3f *, void *);
+void worldToLocalPoint(void *, Vec3f *, void *);
 inline static s32 facing(FacePlane *p, Vec3f *v)
 {
   if (((((p->nx * v->x) + (p->ny * v->y)) + (p->nz * v->z)) + p->d) < 0.0f)
@@ -78,7 +78,7 @@ s32 func_802250C4(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u
   {
     if (flags & 2)
     {
-      func_8023A048(stepHeightState, &eye, obj + 0x34);
+      worldToLocalPoint(stepHeightState, &eye, obj + 0x34);
     }
     else
     {

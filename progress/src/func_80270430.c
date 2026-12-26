@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80270090(s32);            /* extern */
 M2C_UNK func_80277400(u8);                          /* extern */
 M2C_UNK func_802776D8(u8, void *, s32);             /* extern */
-extern s32 D_80036944;
+extern s32 pathNodes;
 extern u8 D_80052777;
 extern void *gPlayerMotion;
 extern void *gPlayerActor;
@@ -29,9 +29,9 @@ s32 func_80270430(s32 arg0) {
 
     if (((__repair_record_D_8007AFF8*)gPlayerActor)->field_3C == 3) {
         temp_v1 = ((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A;
-        ((__repair_record_D_8007AFF8*)gPlayerActor)->field_70 = (f32) M2C_FIELD(((temp_v1 * 0x34) + D_80036944), f32 *, 4);
-        ((__repair_record_D_8007AFF8*)gPlayerActor)->field_74 = (f32) M2C_FIELD((((((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A) * 0x34) + D_80036944), f32 *, 8);
-        temp_fv1 = M2C_FIELD((((((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A) * 0x34) + D_80036944), f32 *, 0xC);
+        ((__repair_record_D_8007AFF8*)gPlayerActor)->field_70 = (f32) M2C_FIELD(((temp_v1 * 0x34) + pathNodes), f32 *, 4);
+        ((__repair_record_D_8007AFF8*)gPlayerActor)->field_74 = (f32) M2C_FIELD((((((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A) * 0x34) + pathNodes), f32 *, 8);
+        temp_fv1 = M2C_FIELD((((((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A) * 0x34) + pathNodes), f32 *, 0xC);
         ((__repair_record_D_8007AFF8*)gPlayerActor)->field_78 = temp_fv1;
         if ((fabsf(M2C_FIELD(gPlayerMotion, f32 *, 0x24) - ((__repair_record_D_8007AFF8*)gPlayerActor)->field_70) + fabsf(M2C_FIELD(gPlayerMotion, f32 *, 0x2C) - temp_fv1)) < *(f32 *)0x213F4C) {
             temp_v0 = (u16) ((__repair_record_D_8007AFF8*)gPlayerActor)->field_1A;

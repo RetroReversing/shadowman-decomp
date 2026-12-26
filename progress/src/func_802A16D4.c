@@ -4,7 +4,7 @@ extern s32 D_80036B24;
 extern u32 D_8007BAE0;
 extern char D_80036CE0[];
 typedef struct { s32 w[3]; } Words3;
-void *func_80103878(s32, s32, s32);
+void *allocZeroed(s32, s32, s32);
 void *func_80296BC0(void *, s32, char *);
 
 void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
@@ -32,7 +32,7 @@ void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
         *(Words3 *)(s0 + 0xC) = *(Words3 *)arg0;
         *(f32 *)(s0 + 0x54) = arg2;
         *(f32 *)(s0 + 0x50) = arg2;
-        *(void **)(s0 + 0x44) = func_80103878(0x9C, 2, 0);
+        *(void **)(s0 + 0x44) = allocZeroed(0x9C, 2, 0);
         {
             void *p = *(void **)(s0 + 0x44);
             if (p != NULL) {

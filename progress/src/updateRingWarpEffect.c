@@ -16,8 +16,8 @@ typedef struct {
   u8 flags;
 } Particle;
 Particle *func_80296BC0(Vec3 *, s32, s32 *);
-extern s16 D_8002C110;
-extern s16 D_8002C112;
+extern s16 gfxClipWidth;
+extern s16 gfxClipHeight;
 extern s32 D_80036AF8;
 extern s32 D_80036D48;
 extern s32 D_80036D50;
@@ -86,6 +86,6 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
   }
   alpha = intensity * 25.5f;
   if (((u8 *) &alpha)[3]) {
-    func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
+    func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
   }
 }

@@ -5,9 +5,9 @@ typedef struct { u8 pad0[0x10]; } TexB808;
 typedef struct { u8 pad0[0x3C]; f32 mtx[9]; } CamB808;
 
 f32 sinRadians(f32);
-VtxB808 *func_8021E37C(s32);
+VtxB808 *allocTrailVertices(s32);
 void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
-void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
+void drawTexturedPolyStrip(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_80239864(f32 *, f32 *);
@@ -66,7 +66,7 @@ void func_802DB808(u8 alpha)
         }
         width = span / n * 1.45f;
         v = 0.0f;
-        verts = func_8021E37C(4);
+        verts = allocTrailVertices(4);
         if (verts == NULL) {
             break;
         }
@@ -92,11 +92,11 @@ void func_802DB808(u8 alpha)
         func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, effectDrawList + 4);
         func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, effectDrawList + 4);
         func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222D10(verts, 4, 4, effectDrawList + 4, &origin);
+        drawTexturedPolyStrip(verts, 4, 4, effectDrawList + 4, &origin);
 
         nv = 0;
         last = next.x;
-        verts = func_8021E37C((n - 2) * 4);
+        verts = allocTrailVertices((n - 2) * 4);
         if (verts == NULL) {
             break;
         }
@@ -138,9 +138,9 @@ void func_802DB808(u8 alpha)
             func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, effectDrawList + 3);
             func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, effectDrawList + 3);
         }
-        func_80222D10(verts, nv, 4, effectDrawList + 3, &origin);
+        drawTexturedPolyStrip(verts, nv, 4, effectDrawList + 3, &origin);
 
-        verts = func_8021E37C(4);
+        verts = allocTrailVertices(4);
         if (verts == NULL) {
             break;
         }
@@ -166,7 +166,7 @@ void func_802DB808(u8 alpha)
         func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, effectDrawList + 4);
         func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, effectDrawList + 4);
         func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222D10(verts, 4, 4, effectDrawList + 4, &origin);
+        drawTexturedPolyStrip(verts, 4, 4, effectDrawList + 4, &origin);
     }
     func_8023981C(stepHeightState->mtx);
 }

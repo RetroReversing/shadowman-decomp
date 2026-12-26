@@ -12,7 +12,7 @@ extern s32 D_8002D480;
 extern s32 D_8002D4B8[];
 extern S462Dst D_800707A8[];
 s32 func_80246610(s32, s16);
-s16 func_8023648C(s32);
+s16 readStreamS16(s32);
 void func_80246460(void *, s32);
 s8 *memsetBytes(s8 *, s8, s32);
 s32 func_80104DE0(void *);
@@ -29,7 +29,7 @@ void func_802462B0(void *arg0) {
     handle = func_80246610(*(s32 *)((s8 *)arg0 + 0x10), *(s16 *)((s8 *)arg0 + 0x14));
     if (handle != 0) {
         i = D_8002D480;
-        D_8002D480 += func_8023648C(handle);
+        D_8002D480 += readStreamS16(handle);
         result = D_800707A8;
         for (; i < D_8002D480; i++) {
             func_80246460(&src, handle);

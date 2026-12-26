@@ -27,7 +27,7 @@ typedef struct TextLine {
 extern u8 *D_8002D180[];
 extern u8 effectSlots[];
 extern u8 D_8005E6C0;
-extern u16 D_8002C110;
+extern u16 gfxClipWidth;
 extern char D_201E28[];
 extern char D_201E30[];
 
@@ -128,7 +128,7 @@ void func_8022A358(void *, s16, f32 *, f32 *);
                 if (align & 4) {
                     if (align & 1) {
                         s32 width = getTextWidth(font, (u8 *)line->format[effectSlots[0x8E]]);
-                        drawX = (u32)(D_8002C110 - (s16)width) >> 1;
+                        drawX = (u32)(gfxClipWidth - (s16)width) >> 1;
                     } else if (align & 2) {
                         drawX -= getTextWidth(font, (u8 *)line->format[effectSlots[0x8E]]);
                     }
