@@ -10,7 +10,7 @@ f32 randomFloatUpTo(f32);
 void transformPointByMatrix(void *, s32, void *, void *);
 s32 spawnEffect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void func_802BA2B0(s32, s32, s32);
-void func_802B9940(Effect *arg0, Actor *arg1) {
+void emitDecayingModelSparks(Effect *arg0, Actor *arg1) {
     if (arg0->unk16 == 1) {
         Vec3 offset;
         Vec3 pos;

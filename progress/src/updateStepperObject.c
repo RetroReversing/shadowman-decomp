@@ -10,8 +10,9 @@ s32 playPositionalSound(s16, s32, s32);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 extern u8 stepperSoundPos[];
 
-void updateStepperObject(Arg8024FB70 *arg0) {
-    Obj8024FB70 *obj = arg0->obj;
+/* Runs a stepper object's state machine: waits for game flag 0x9C, then moves it along its path toward the limit while the player is near, playing a sound on each move. */
+void updateStepperObject(Arg8024FB70 *ctx) {
+    Obj8024FB70 *obj = ctx->obj;
     St8024FB70 *st = obj->st;
     Vec8024FB70 v;
     s32 step;

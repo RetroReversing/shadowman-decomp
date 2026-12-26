@@ -11,7 +11,7 @@ void buildObjectPoseMatrixAlt(void *, void *, void *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void func_80272830(void *, void *, s32, s32, s32, s32);
 
-void func_802847D0(void) {
+void respawnPlayer(void) {
     f32 mtx[12];
     Vec802847D0 v;
     State802847D0 *state;

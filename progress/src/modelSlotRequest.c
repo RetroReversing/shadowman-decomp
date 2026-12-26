@@ -40,7 +40,7 @@ void func_80231380(Model802D0B28 *, u8 *);
 void func_802315A0(Model802D0B28 *, Model802D0B28 *);
 void func_802339EC(void);
 Object802D0B28 *findModelBankObject(s32, s32);
-void func_802D0614(s32, s32, Model802D0B28 *, Skin802D0B28 *);
+void loadEntityRecord(s32, s32, Model802D0B28 *, Skin802D0B28 *);
 s32 recycleEffectPointSlot(void);
 void func_802D1834(void);
 extern volatile s32 D_800458D0;
@@ -164,7 +164,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
         D_8005EA08 = sweepMesh->unk38;
         D_8005E9F8 = sweepMesh->unk28;
         D_8005E9DC = sweepMesh->unk3A;
-        func_802D0614(slot, idx, sweepMesh, activeSkin);
+        loadEntityRecord(slot, idx, sweepMesh, activeSkin);
         sweepMesh->unk3E = 2;
         if (sweepMesh->unk12 == 0) {
             func_80231380(sweepMesh, sweepMesh->unkC);

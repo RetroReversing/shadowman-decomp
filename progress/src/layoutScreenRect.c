@@ -19,7 +19,7 @@ typedef struct {
   f32 w;
   f32 h;
 } Rec80233E50;
-void func_80233E50(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
+void layoutScreenRect(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
 {
   f32 sx = (f32) D_8002C0F8 / (f32) gfxClipWidth;
   f32 sy = (f32) D_8002C0FC / (f32) gfxClipHeight;

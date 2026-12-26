@@ -7,14 +7,14 @@ void func_80239F50(void *, void *, void *);
 s32 queuePointEffect(void *, s32, s32);
 void recordFragmentImpact(void *, s32);
 
-void func_80258F60(Arg58F60 *arg0) {
-    Vec58F60 rot;
-    Vec58F60 out;
+/* Per-frame state machine for a hinged fragment: waits for its trigger, swings open and closed on its angle, and keeps its position at the hinge offset. */ void updateHingedFragment(Arg58F60 *hinge) {
+    Vec58F60 hingeRot;
+    Vec58F60 offset;
     Obj58F60 *obj;
     Data58F60 *data;
 
-    memsetBytes(&rot, 0, sizeof(rot));
-    obj = arg0->obj;
+    memsetBytes(&hingeRot, 0, sizeof(hingeRot));
+    obj = hinge->obj;
     data = obj->data;
     switch (data->state) {
     case 0:
@@ -24,11 +24,11 @@ void func_80258F60(Arg58F60 *arg0) {
         data->angle = 0.0f;
         obj->flag = 0;
         data->angle = *(f32 *)0x203878;
-        rot.z = -data->angle;
-        func_80239F50(&rot, &out, obj->unk34);
-        obj->pos.x = data->pos.x + out.x;
-        obj->pos.y = data->pos.y + out.y;
-        obj->pos.z = data->pos.z + out.z;
+        hingeRot.z = -data->angle;
+        func_80239F50(&hingeRot, &offset, obj->unk34);
+        obj->pos.x = data->pos.x + offset.x;
+        obj->pos.y = data->pos.y + offset.y;
+        obj->pos.z = data->pos.z + offset.z;
         if (data->state == 3)
             data->sound = queuePointEffect(&obj->pos, 0x7F, 0xED);
         break;
@@ -45,11 +45,11 @@ void func_80258F60(Arg58F60 *arg0) {
             data->angle = *(f32 *)0x203880;
             data->state = 3;
         }
-        rot.z = -data->angle;
-        func_80239F50(&rot, &out, obj->unk34);
-        obj->pos.x = data->pos.x + out.x;
-        obj->pos.y = data->pos.y + out.y;
-        obj->pos.z = data->pos.z + out.z;
+        hingeRot.z = -data->angle;
+        func_80239F50(&hingeRot, &offset, obj->unk34);
+        obj->pos.x = data->pos.x + offset.x;
+        obj->pos.y = data->pos.y + offset.y;
+        obj->pos.z = data->pos.z + offset.z;
         break;
     case 3:
         data->angle -= gFragVelocityScale * *(f32 *)0x203884;
@@ -57,11 +57,11 @@ void func_80258F60(Arg58F60 *arg0) {
             data->angle = 0.0f;
             data->state = 2;
         }
-        rot.z = -data->angle;
-        func_80239F50(&rot, &out, obj->unk34);
-        obj->pos.x = data->pos.x + out.x;
-        obj->pos.y = data->pos.y + out.y;
-        obj->pos.z = data->pos.z + out.z;
+        hingeRot.z = -data->angle;
+        func_80239F50(&hingeRot, &offset, obj->unk34);
+        obj->pos.x = data->pos.x + offset.x;
+        obj->pos.y = data->pos.y + offset.y;
+        obj->pos.z = data->pos.z + offset.z;
         break;
     }
 }

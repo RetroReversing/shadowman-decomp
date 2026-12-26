@@ -37,7 +37,7 @@ extern s32 D_80030C74;
 extern s32 D_80030C78;
 extern CameraView D_80030CD4;
 extern CameraFov *D_80030D00;
-extern CameraMode D_80030D38[];
+extern CameraMode layerVectors[];
 extern s32 D_80030E34;
 extern s32 D_80030E38;
 extern s32 D_80044FB8;
@@ -142,7 +142,7 @@ void func_802630C8(Camera *arg0) {
         sp20.y = effectMatrices.object->height;
         D_80030D00->unk10 = 24.0f;
     }
-    sp40 = D_80030D38[D_80030E34].offset;
+    sp40 = layerVectors[D_80030E34].offset;
     if (D_8002DC40 != 0) {
         D_8002DC40 = 0;
         sp40.z *= 0.5f;
@@ -167,7 +167,7 @@ void func_802630C8(Camera *arg0) {
     }
     resetSweepContacts();
     D_8002D320 = 1;
-    range = D_80030D38[D_80030E34].range;
+    range = layerVectors[D_80030E34].range;
     sp30[0] = sp20.x + sp10[0] * 0.5f;
     sp30[1] = sp20.y + sp10[1] * 0.5f;
     sp30[2] = sp20.z + sp10[2] * 0.5f;
@@ -196,7 +196,7 @@ void func_802630C8(Camera *arg0) {
     arg0->pos.x += (arg0->target.x - arg0->pos.x) / posRate;
     arg0->pos.y += (arg0->target.y - arg0->pos.y) / posRate;
     arg0->pos.z += (arg0->target.z - arg0->pos.z) / posRate;
-    func_802630C8_xform(&D_80030D38[D_80030E34].focus, sp10);
+    func_802630C8_xform(&layerVectors[D_80030E34].focus, sp10);
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;

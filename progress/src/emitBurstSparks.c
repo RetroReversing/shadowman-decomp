@@ -2,14 +2,14 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *spawnEffect(s32, s32, s32, f32, f32, s32);
 s32 func_8029CBA4();
-s32 func_802B7394();
+s32 freeEffectNode();
 extern char D_217EB8[];
 extern char D_2B9FBC[];
 extern void *gPlayerActor;
 typedef struct { s32 w[3]; } Words3;
 typedef struct { char pad0[0x24]; f32 m24; f32 m28; f32 m2C; } Rec_arg2;
 typedef struct { char pad0[0x44]; s32 m44; } Rec_arg1;
-void func_802B9E10(s32 arg0, void *arg1, void *arg2)
+void emitBurstSparks(s32 arg0, void *arg1, void *arg2)
 {
   f32 sp18[3];
   f32 sp28[3];
@@ -40,5 +40,5 @@ void func_802B9E10(s32 arg0, void *arg1, void *arg2)
   while (i < 6U);
   gPlayerActor = arg1;
   ((Rec_arg1 *) arg1)->m44 |= 0x10;
-  func_802B7394(arg0, 0);
+  freeEffectNode(arg0, 0);
 }

@@ -19,15 +19,15 @@ typedef struct Node802B7270 {
 
 Node802B7270 *allocZeroedBlock(s32, s32, s32);
 void func_802BA2D4(void);
-extern Node802B7270 *D_8007BD80;
+extern Node802B7270 *gEffectPool;
 extern Node802B7270 *D_8007BD84;
-extern s32 D_8007BD88;
+extern s32 gEffectListHead;
 
 void func_802B7270(void) {
     u32 i;
 
-    D_8007BD88 = 0;
-    D_8007BD80 = D_8007BD84 = allocZeroedBlock(0x960, 2, 0);
+    gEffectListHead = 0;
+    gEffectPool = D_8007BD84 = allocZeroedBlock(0x960, 2, 0);
     for (i = 0; i < 0x31; i++) {
         D_8007BD84[i].next = &D_8007BD84[i + 1];
         D_8007BD84[i].unk0 = 0;

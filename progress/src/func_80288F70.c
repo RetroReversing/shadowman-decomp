@@ -67,7 +67,7 @@ void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
 void func_802747B0(void *, s32);
-s32 func_8026F480(u8, f32);
+s32 updatePlayerAim(u8, f32);
 s32 func_80272100(s32);
 void func_80275274(s32, s32, s32);
 s32 func_802757B4(s32, f32);
@@ -180,7 +180,7 @@ void func_80288F70(void) {
         func_802747B0(D_80035408, 4);
         break;
     case 9:
-        if ((u8)func_8026F480(2, D_00212078[gPlayerActor->unk40].unk10) == 1) {
+        if ((u8)updatePlayerAim(2, D_00212078[gPlayerActor->unk40].unk10) == 1) {
             return;
         }
         func_80272100(7);

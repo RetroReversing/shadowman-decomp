@@ -14,21 +14,21 @@ typedef struct Rec {
 extern Rec *D_8007BD88;
 extern void *jtbl_217CB0[];
 extern void *jtbl_217CE0[];
-void func_802B98A8(Rec *, s32, s32);
-void func_802B9940(Rec *, s32, s32);
+void updateEffectAnchors(Rec *, s32, s32);
+void emitDecayingModelSparks(Rec *, s32, s32);
 void func_802B79C0(Rec *);
 void func_802B798C(Rec *);
 void func_802B79FC(Rec *);
 void func_802B87E8(Rec *, s32, s32);
 void emitTrailSparks(Rec *, s32, s32);
 void spawnHitSparkEffects(Rec *, s32, s32);
-void func_802B9794(Rec *, s32, s32);
-void func_802B7394(Rec *, s32);
+void emitModelSparkles(Rec *, s32, s32);
+void freeEffectNode(Rec *, s32);
 void func_802B7A44(Rec *, s32, s32);
-void func_802B9E10(Rec *, s32, s32);
+void emitBurstSparks(Rec *, s32, s32);
 void func_802BA2DC(void);
 
-void func_802B7760(void) {
+void updateEffectList(void) {
     static void *cases[] = {
         &&a_1, &&a_2, &&a_3, &&a_4, &&a_end,
         &&b_1, &&b_2, &&b_3, &&b_def, &&b_4, &&b_end
@@ -49,9 +49,9 @@ void func_802B7760(void) {
             s1 = s0->f28;
             if (*((u8 *)s0 + 0x17) == one) {
                 if (s0->f10 == 0) {
-                    func_802B98A8(s0, s0->f00, s0->f08);
+                    updateEffectAnchors(s0, s0->f00, s0->f08);
                 } else if (s0->f10 < 4) {
-                    func_802B9940(s0, s0->f00, s0->f08);
+                    emitDecayingModelSparks(s0, s0->f00, s0->f08);
                 }
             }
             if ((s0->f14 & 0xFFFF0000) == 0x1000000) {
@@ -84,8 +84,8 @@ void func_802B7760(void) {
                 }
                 goto *t2[idx];
             b_1:
-                func_802B9794(s0, s0->f00, s0->f08);
-                func_802B7394(s0, 0);
+                emitModelSparkles(s0, s0->f00, s0->f08);
+                freeEffectNode(s0, 0);
                 goto b_end;
             b_2:
                 func_802B87E8(s0, s0->f00, s0->f08);
@@ -95,10 +95,10 @@ void func_802B7760(void) {
                 func_802B7A44(s0, s0->f00, s0->f08);
                 goto b_end;
             b_def:
-                func_802B7394(s0, 0);
+                freeEffectNode(s0, 0);
                 goto b_end;
             b_4:
-                func_802B9E10(s0, s0->f00, s0->f08);
+                emitBurstSparks(s0, s0->f00, s0->f08);
             b_end:
                 ;
             }

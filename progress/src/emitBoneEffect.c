@@ -22,36 +22,37 @@ void spawnEffectNode(Vec3 *, Vec3 *, void *, s32, s32, s32);
 extern u8 D_2177EC[][0x20];
 extern Player *gPlayerActor;
 
-void emitBoneEffect(Emitter *e, Vec3 *target) {
+/* Spawns an effect node at an emitter's bone: it aims at the target when the target lies inside the emitter cone, otherwise along the bone direction, then adds the trail effect if one is set. */
+void emitBoneEffect(Emitter *emitter, Vec3 *target) {
     Vec3 pos;
     Vec3 axis;
     Vec3 vel;
-    Vec3 d;
-    Vec3 *in;
-    f32 (*m)[3];
-    f32 x, y, z, a, b, c, p, oy, oz;
+    Vec3 toTarget;
+    Vec3 *dirIn;
+    f32 (*boneMtx)[3];
+    f32 dirX, dirY, dirZ, m00, m01, m02, xTerm, unusedY, unusedZ;
 
-    transformPointByMatrix(gPlayerActor->model, e->bone, &e->pos, &pos);
-    in = &e->dir;
-    m = ((Bone *)(e->bone * sizeof(Bone) + (s32)gPlayerActor->model->bones))->m;
-    x = in->x;
-    y = in->y;
-    z = in->z;
-    a = m[0][0]; b = m[0][1]; c = m[0][2];p = x * a; axis.y = x * m[1][0] + y * m[1][1] + z * m[1][2]; axis.z = x * m[2][0] + y * m[2][1] + z * m[2][2];
-    d.x = target->x - pos.x;
-    d.y = target->y - pos.y;
-    d.z = target->z - pos.z;
-    axis.x = p + y * b + z * c;
-    vecNormalize(&d);
-    if ((f32)func_8011B910(e->angle * 0.017453294f) <= fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
-        spawnEffectNode(&pos, &d, D_2177EC[e->type], 0, 1, gPlayerActor->unk40);
+    transformPointByMatrix(gPlayerActor->model, emitter->bone, &emitter->pos, &pos);
+    dirIn = &emitter->dir;
+    boneMtx = ((Bone *)(emitter->bone * sizeof(Bone) + (s32)gPlayerActor->model->bones))->m;
+    dirX = dirIn->x;
+    dirY = dirIn->y;
+    dirZ = dirIn->z;
+    m00 = boneMtx[0][0]; m01 = boneMtx[0][1]; m02 = boneMtx[0][2]; xTerm = dirX * m00; axis.y = dirX * boneMtx[1][0] + dirY * boneMtx[1][1] + dirZ * boneMtx[1][2]; axis.z = dirX * boneMtx[2][0] + dirY * boneMtx[2][1] + dirZ * boneMtx[2][2];
+    toTarget.x = target->x - pos.x;
+    toTarget.y = target->y - pos.y;
+    toTarget.z = target->z - pos.z;
+    axis.x = xTerm + dirY * m01 + dirZ * m02;
+    vecNormalize(&toTarget);
+    if ((f32)func_8011B910(emitter->angle * 0.017453294f) <= fabs(toTarget.x * axis.x + toTarget.y * axis.y + toTarget.z * axis.z)) {
+        spawnEffectNode(&pos, &toTarget, D_2177EC[emitter->type], 0, 1, gPlayerActor->unk40);
     } else {
-        spawnEffectNode(&pos, &axis, D_2177EC[e->type], 0, 1, gPlayerActor->unk40);
+        spawnEffectNode(&pos, &axis, D_2177EC[emitter->type], 0, 1, gPlayerActor->unk40);
     }
     vel.x = 0.0f;
-    vel.y = e->len;
+    vel.y = emitter->len;
     vel.z = 0.0f;
-    if (e->fx != -1) {
-        func_802A1A98(&pos, &axis, &vel, e->fx, e->a, e->b, (u32)e->life);
+    if (emitter->fx != -1) {
+        func_802A1A98(&pos, &axis, &vel, emitter->fx, emitter->a, emitter->b, (u32)emitter->life);
     }
 }

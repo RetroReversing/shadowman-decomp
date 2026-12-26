@@ -8,7 +8,8 @@ s32 pfsSelectBank(PfsCAF0 *);
 s32 contRamRead(s32, s32, u16, u8 *);
 s32 pfsSyncIndexTable(PfsCAF0 *, InodeCAF0 *, u8, u8);
 
-s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
+/* Reads a memory pak file's directory entry and walks its page chain to fill in the file size, game/company codes and names. Returns 0 on success or an error code. */
+s32 pfsReadFileInfo(PfsCAF0 *pfs, s32 fileNo, StateCAF0 *info)
 {
     s32 ret;
     s32 pages;
@@ -19,7 +20,7 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
     u8 page;
     s32 i;
 
-    if (file_no >= pfs->dir_size || file_no < 0) {
+    if (fileNo >= pfs->dir_size || fileNo < 0) {
         return 5;
     }
     if (!(pfs->status & 1)) {
@@ -34,7 +35,7 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
             return ret;
         }
     }
-    if ((ret = contRamRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
+    if ((ret = contRamRead(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8 *)&dir)) != 0) {
         return ret;
     }
     if (dir.company_code == 0 || dir.game_code == 0) {
@@ -68,14 +69,14 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
     if (next.ipage != 1) {
         return 3;
     }
-    state->file_size = pages << 8;
-    state->company_code = dir.company_code;
-    state->game_code = dir.game_code;
+    info->file_size = pages << 8;
+    info->company_code = dir.company_code;
+    info->game_code = dir.game_code;
     for (i = 0; i < 16; i++) {
-        state->game_name[i] = dir.game_name[i];
+        info->game_name[i] = dir.game_name[i];
     }
     for (i = 0; i < 4; i++) {
-        state->ext_name[i] = dir.ext_name[i];
+        info->ext_name[i] = dir.ext_name[i];
     }
     return 0;
 }

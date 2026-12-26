@@ -20,7 +20,7 @@ void func_80273634();
 void func_80296D8C();
 void func_8029FC10();
 void func_802A6334();
-void func_802B7760();
+void updateEffectList();
 void drawWorldFrame();
 extern Entry D_209890[];
 extern s32 D_8002C0F0;
@@ -55,7 +55,7 @@ void func_8025D2AC(void) {
         }
     }
     func_80273634();
-    func_802B7760();
+    updateEffectList();
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
         queueTexRect(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }

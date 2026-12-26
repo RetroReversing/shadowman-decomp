@@ -54,7 +54,7 @@ s32 setVideoMode(u16);
 void setEffectMode(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
-void func_80262CA0(void);
+void setupScreenLayers(void);
 void func_80268E9C(void);
 void func_80296640(void);
 void func_802DA500(void);
@@ -128,7 +128,7 @@ extern s8 D_8007DB82;
   }
 
   func_80236750();
-  func_80262CA0();
+  setupScreenLayers();
   stepHeightState = D_800752D8;
   *((f32 *) (D_800752D8 + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();

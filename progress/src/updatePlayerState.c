@@ -45,7 +45,7 @@ void func_80275B84(s32, f32); void mtxMulPoint(f32, f32, f32, f32 *, void *); vo
 void func_80271F88(s32, s32); void setPlayerState(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
-u8 func_8026F480(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
+u8 updatePlayerAim(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
 void func_8026F288(s32, f32); u8 func_8028633C(f32);
 
 /* Per-frame player update: runs the state machine for gPlayerActor, handling the transition/cutscene path and the state-specific movement, animation and damage responses. */ void updatePlayerState(void) {
@@ -153,7 +153,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         break;
     case 9:
         gPlayerActor->flags48 &= ~0x1000;
-        gPlayerActor->unk90 = func_8026F480(9, D_212078[gPlayerActor->kind].unk10);
+        gPlayerActor->unk90 = updatePlayerAim(9, D_212078[gPlayerActor->kind].unk10);
         gPlayerActor->flags48 |= 0x1000;
         if (func_80272100(7) == 1 && gPlayerActor->unk90 == 1) {
             gPlayerActor->timer = 10;

@@ -18,7 +18,7 @@ void func_8011365C(s32 *, s32);
 s32 func_8021D4C0(void);
 GfxF1FC *allocGfxWords(s32);
 GfxF1FC *gfxLoadTexTile(GfxF1FC *, s32, s32, s32, s32, s32);
-GfxF1FC *func_8021F1FC(GfxF1FC *, Node_8021F4D0 *);
+GfxF1FC *emitNodeDisplayList(GfxF1FC *, Node_8021F4D0 *);
 GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
 extern GfxF1FC *D_80056998;
 extern Node_8021F4D0 *D_80058E04;
@@ -74,14 +74,14 @@ inline static int inline_fn(int arg0)
         GCMD(dl++, 0xE2001D00, 0);
         GCMD(dl++, 0xFC121824, 0xFF33FFFF);
         renderMode = 1;
-        dl = func_8021F1FC(dl, node);
+        dl = emitNodeDisplayList(dl, node);
       }
     }
     else
     {
       if (node->flags & 1)
       {
-        dl = func_8021F1FC(dl, node);
+        dl = emitNodeDisplayList(dl, node);
       }
       if (node->flags & 2)
       {

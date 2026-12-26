@@ -18,7 +18,7 @@ void sweepSegmentAgainstMesh();
 
 static inline s32 nz73(s32 v) { return v != 0; }
 
-void func_802A73A8(A73 *arg0) {
+/* Sweeps an owner's motion this frame against the level mesh when its item flags ask for it, and records a collision entry when the sweep hits a tagged object. */ void sweepOwnerMotion(A73 *arg0) {
     s32 flags;
     u8 f;
     V73 start;

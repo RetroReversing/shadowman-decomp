@@ -12,7 +12,7 @@ void func_80284744(void);
 void func_80284A00(void);
 void func_80284B3C(void);
 
-void updatePlayerStunState(void) {
+/* Per-frame player stun state: while stunned it shakes the player at a random side, then counts down and, once the timer ends, picks the next player state. */ void updatePlayerStunState(void) {
     updatePlayerDamage();
     switch (gPlayerActor->state) {
     case 0:

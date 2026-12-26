@@ -121,3 +121,18 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
+
+/* Effect list node: singly linked through next, doubly through prev, pooled when freed. */
+typedef struct EffectNode {
+    s32 unk_00;
+    s32 unk_04;
+    s32 unk_08;
+    s32 kind;            /* 1..11, selects the per-kind handler */
+    u32 mode;            /* 0: full update, 1..3: partial update */
+    u32 flags;           /* high half 0x0100: active emitter; bytes 0x15/0x16/0x17 are phase flags */
+    u8 pad_18[8];
+    void *trailBuf;      /* previous frame vertex positions */
+    void *scratchBuf;
+    struct EffectNode *next;
+    struct EffectNode *prev;
+} EffectNode;

@@ -7,7 +7,7 @@ s32 transformPointByMatrix();
 s32 spawnEffectParticle(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 spawnParticleAt(s32 *, f32 *, f32, f32);
 s32 playSpiritSound();
-s32 func_802B7394();
+s32 freeEffectNode();
 s32 func_802BA2B0();
 extern char D_212078[];
 extern void *gPlayerActor;
@@ -241,7 +241,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     }
     if (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 <= 0.0f)
     {
-      func_802B7394(arg0, 0);
+      freeEffectNode(arg0, 0);
     }
     temp_f4 = ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4;
     if (temp_f4 > 0.0f)

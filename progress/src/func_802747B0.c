@@ -1,5 +1,5 @@
 unsigned int randomInt();
-s32 func_8026F480();
+s32 updatePlayerAim();
 s32 setPlayerState();
 s32 func_8027206C();
 s32 func_802748B4();
@@ -16,7 +16,7 @@ void func_802747B0(s32 arg0, s32 arg1)
     return;
   }
   *((s8 *) (((char *) (*__base_D_8007AFF8)) + 0x54)) = 0xA;
-  if (((func_8026F480(2, ((struct { char pad[0x10]; s32 value; char rest[0x58]; } *)D_212078)[(*(u8 *)((char *)*__base_D_8007AFF8 + 0x40))].value) & 0xFF) != 1) && (!((*((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44))) & 0x400)))
+  if (((updatePlayerAim(2, ((struct { char pad[0x10]; s32 value; char rest[0x58]; } *)D_212078)[(*(u8 *)((char *)*__base_D_8007AFF8 + 0x40))].value) & 0xFF) != 1) && (!((*((s32 *) (((char *) (*__base_D_8007AFF8)) + 0x44))) & 0x400)))
   {
     var_v1 = 0;
     if ((u32)(arg1 & 0xFF) >= 2U)

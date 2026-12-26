@@ -31,7 +31,7 @@ extern Gfx7DD0 *D_80056998;
 extern S7DB68 D_8007DB68;
 extern u8 D_8007DC04;
 
-void func_802D7DD0(void)
+/* Draws one frame of the text screen: sets up the display list state, paints the backdrop rect while a page is active, advances the text window, and draws any fade overlay. */ void drawTextScreenFrame(void)
 {
     func_80230DF8(1);
     func_8022F084();

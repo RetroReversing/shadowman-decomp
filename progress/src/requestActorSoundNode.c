@@ -27,12 +27,12 @@ typedef struct SndNode {
 
 void *allocZeroed(s32, s32, s32);
 SndNode *func_802B7354();
-void func_802B7394(SndNode *, s32);
+void freeEffectNode(SndNode *, s32);
 s32 func_802BA118(u8, s32);
 s32 func_802BA180(s8);
 extern s32 D_8007AFAC;
-extern s32 D_8007BD80;
-extern SndNode *D_8007BD88;
+extern s32 gEffectPool;
+extern SndNode *gEffectListHead;
 extern s32 D_8007BD8C;
 
 /* Adds a sound node for an actor, or updates the existing node for it, for a request type; returns 1 when the request was accepted. */ s32 requestActorSoundNode(u32 requestType, Actor *soundActor, s32 requestArg) {
@@ -47,7 +47,7 @@ extern s32 D_8007BD8C;
     f32 radius;
 
     result = hasExisting = 0;
-    cursor = D_8007BD88;
+    cursor = gEffectListHead;
     existing = node = NULL;
     while (cursor != NULL) {
         next = cursor->next;
@@ -65,7 +65,7 @@ extern s32 D_8007BD8C;
     } else {
         switch (requestType) {
         case 1:
-            if (D_8007BD80 == 0) {
+            if (gEffectPool == 0) {
                 return 0;
             }
             node = func_802B7354();
@@ -88,16 +88,16 @@ extern s32 D_8007BD8C;
                     node->unk0C = slotIdx;
                 }
             }
-            node->next = D_8007BD88;
-            if (D_8007BD88 != NULL) {
-                D_8007BD88->prev = node;
+            node->next = gEffectListHead;
+            if (gEffectListHead != NULL) {
+                gEffectListHead->prev = node;
             }
-node->prev = NULL; D_8007BD88 = node; D_8007BD8C++; result = 1;
+node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
             break;
         case 6:
         case 7:
         case 8:
-            if (D_8007BD80 == 0) {
+            if (gEffectPool == 0) {
                 return 0;
             }
             node = func_802B7354();
@@ -127,11 +127,11 @@ node->prev = NULL; D_8007BD88 = node; D_8007BD8C++; result = 1;
                 node->unk16 = 1;
             }
             node->unk04 = D_8007AFAC;
-            node->next = D_8007BD88;
-            if (D_8007BD88 != NULL) {
-                D_8007BD88->prev = node;
+            node->next = gEffectListHead;
+            if (gEffectListHead != NULL) {
+                gEffectListHead->prev = node;
             }
-node->prev = NULL; D_8007BD88 = node; D_8007BD8C++; result = 1;
+node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
             break;
         default:
             result = 0;
@@ -160,7 +160,7 @@ check:
             result = 1;
             break;
         case 4:
-            func_802B7394(node, 1);
+            freeEffectNode(node, 1);
             result = 1;
             break;
         }

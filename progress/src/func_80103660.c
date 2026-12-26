@@ -9,7 +9,7 @@ typedef struct { Blk103660 *head; Blk103660 *used; } List103660;
 extern List103660 D_8004AD78;
 extern Blk103660 *D_8004AD84;
 extern Blk103660 *D_8004AD88;
-void func_80103BD8(void);
+void coalesceFreeBlocks(void);
 Blk103660 *func_80103E10(void);
 void func_80103FA8(Blk103660 *);
 void memBlockAppend(Blk103660 *, Blk103660 *);
@@ -32,7 +32,7 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
                     D_8004AD88 = NULL;
                     D_8004AD84 = NULL;
                     block->size -= need;
-                    func_80103BD8();
+                    coalesceFreeBlocks();
                     return aligned;
                 }
             }
@@ -57,7 +57,7 @@ u32 func_80103660(u32 size, s32 shift, s32 arg2, s32 flags) {
                     D_8004AD84 = block;
                     block->addr += need;
                     block->size -= need;
-                    func_80103BD8();
+                    coalesceFreeBlocks();
                     return node->addr;
                 }
             }

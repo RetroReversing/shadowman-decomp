@@ -15,8 +15,9 @@ extern f32 D_8007B008[];
 extern f32 D_8007B010;
 extern f32 D_8007B0A4;
 
-s32 func_8026F480(u8 arg0, f32 arg1) {
-    f32 d, b;
+/* Updates the player's aim each frame: cancels aiming when the turn delta leaves the allowed range, otherwise aims from the player to the level target. */
+s32 updatePlayerAim(u8 stateArg, f32 aimDist) {
+    f32 turnDelta, aimRangeSq;
     if (gPlayerActor->unk48 & 0x1000) return 0;
     D_8007B0A4 = gPlayerActor->unk6C;
     gPlayerActor->unk44 |= 0x80000000;
@@ -25,11 +26,11 @@ s32 func_8026F480(u8 arg0, f32 arg1) {
         gPlayerActor->unk6C = *(f32 *)0x213EE8;
         return 0;
     }
-    b = gPlayerActor->unk80;
-    d = playerTurnDelta();
-    if (arg1 * arg1 < b) D_8007B0A4 = *(f32 *)0x213EEC;
-    if (D_8007B0A4 > 0.0f || d < D_8007B008[1] || D_8007B010 < d) {
-        { func_802776D8(arg0); }
+    aimRangeSq = gPlayerActor->unk80;
+    turnDelta = playerTurnDelta();
+    if (aimDist * aimDist < aimRangeSq) D_8007B0A4 = *(f32 *)0x213EEC;
+    if (D_8007B0A4 > 0.0f || turnDelta < D_8007B008[1] || D_8007B010 < turnDelta) {
+        { func_802776D8(stateArg); }
         gPlayerActor->unk6C = *(f32 *)0x213EF0;
         gPlayerActor->unk44 &= ~0x400;
         gPlayerActor->unk3C = 2;

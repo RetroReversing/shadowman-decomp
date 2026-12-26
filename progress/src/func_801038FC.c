@@ -1,7 +1,7 @@
 typedef struct Node { struct Node *next; u32 flags; u32 base; u32 flags_size; } Node;
 typedef struct Pool { u32 pad0; Node *head; } Pool;
 s32 func_80103A48(void);
-void func_80103BD8(void);
+void coalesceFreeBlocks(void);
 Node *func_80103E10(void);
 void memBlockAppend(Node *, Node *);
 extern Pool D_8004AD78;
@@ -32,7 +32,7 @@ s32 func_801038FC(u32 arg0, s32 arg1) {
      if (D_8004AD78.head != 0) memBlockAppend(second, *(Node **)&D_8004AD78);
      D_8004AD88 = 0;
      D_8004AD84 = 0;
-     func_80103BD8();
+     coalesceFreeBlocks();
      return first->base;
    }
    cur = cur->next;

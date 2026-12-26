@@ -76,7 +76,7 @@ void spawnSurfaceEffect(f32, void *, s32, s32);
 void *spawnEffectInstance(f32, s32, s32, s32);
 void playSweepSlotSound(void *, s32);
 void sweepShotAgainstTargets(void *);
-void func_802A73A8(void *);
+void sweepOwnerMotion(void *);
 void bounceEffectOnSweepHit(void *, CollisionEntry *);
 void func_802A7A58(void *);
 u8 func_802A7C3C(void *);
@@ -189,7 +189,7 @@ extern CollisionClock pendingLevel;
     {
       func_80239480(&D_2A706C);
     }
-    func_802A73A8(owner);
+    sweepOwnerMotion(owner);
     if (collisionEntryCount != 0)
     {
       for (index = 0; index < collisionEntryCount; index++)

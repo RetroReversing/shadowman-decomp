@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80103AFC();                                /* extern */
-M2C_UNK func_80103BD8();                            /* extern */
+M2C_UNK coalesceFreeBlocks();                            /* extern */
 
 s32 freeBlock(s32 arg0) {
     if (arg0 != 0) {
         if (func_80103AFC() != -1) {
-            func_80103BD8();
+            coalesceFreeBlocks();
             return 0;
         }
         /* Duplicate return node #4. Try simplifying control flow for better match */

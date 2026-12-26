@@ -1,7 +1,7 @@
 extern u8 gControllerState[];
 extern u8 D_80058F4C[];
 extern s32 func_802DD030(void *, void *, u8);
-extern s32 func_802DCAF0(void *, u8, s32);
+extern s32 pfsReadFileInfo(void *, u8, s32);
 extern s32 func_802DCD30(void *, s32);
 extern s32 func_802DE000(void *);
 extern s32 func_802DC650(void *, u16, s32, u8 *, u8 *);
@@ -16,7 +16,7 @@ s32 func_80222088(s32 *arg0) {
         result = func_802DD030(gControllerState, gControllerState + 0x44, ((u8 *)arg0)[4]);
         break;
     case 1:
-        result = func_802DCAF0(D_80058F4C, ((u8 *)arg0)[5], arg0[5]);
+        result = pfsReadFileInfo(D_80058F4C, ((u8 *)arg0)[5], arg0[5]);
         break;
     case 2:
         result = func_802DCD30(D_80058F4C, arg0[4]);

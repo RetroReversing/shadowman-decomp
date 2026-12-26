@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798317249.496363,
- "revision": 51781,
+ "saved_at": 1798317609.017941,
+ "revision": 51793,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -1064,8 +1064,7 @@
     "-mcpu=VR4300",
     "-mhard-float",
     "-mfp64"
-   ],
-   "timeout": 20
+   ]
   },
   "31936836:2150126948": {
    "vram": 2150126948,
@@ -8017,7 +8016,7 @@
   },
   "32142144:2150332256": {
    "vram": 2150332256,
-   "function": "func_802B7760",
+   "function": "updateEffectList",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -8561,7 +8560,7 @@
   },
   "31521228:2149711340": {
    "vram": 2149711340,
-   "function": "func_8021FDEC",
+   "function": "queueSpriteRecord",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -8657,7 +8656,7 @@
   },
   "31933360:2150123472": {
    "vram": 2150123472,
-   "function": "func_802847D0",
+   "function": "respawnPlayer",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -10085,7 +10084,7 @@
   },
   "31795328:2149985440": {
    "vram": 2149985440,
-   "function": "func_80262CA0",
+   "function": "setupScreenLayers",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -11950,8 +11949,7 @@
   "local_source_42949674508": "common_local_source_42949674508.h",
   "local_source_42949674586": "common_local_source_42949674586.h",
   "local_source_42949675337": "common_local_source_42949675337.h",
-  "local_source_42949675758": "common_local_source_42949675758.h",
-  "code_8026C95C_1E70B94": "common_code_8026C95C_1E70B94.h"
+  "local_source_42949675758": "common_local_source_42949675758.h"
  },
  "functions": {
   "func_80103060": {
@@ -12036,11 +12034,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80103BD8": {
+  "coalesceFreeBlocks": {
    "vram": 2148547544,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/code_80103060_0047D8/func_80103BD8.c"
+   "readable": true
   },
   "func_80103E10": {
    "vram": 2148548112,
@@ -13129,7 +13126,7 @@
   "emitBoneEffect": {
    "vram": 2148590992,
    "matched_by": "manual-6591b572f17d4d65",
-   "readable": false
+   "readable": true
   },
   "func_8010E7D8": {
    "vram": 2148591576,
@@ -14712,11 +14709,10 @@
    "readable": false,
    "build": "src/code_8021D4C0_1E0EDC0/func_8021F1E0.c"
   },
-  "func_8021F1FC": {
+  "emitNodeDisplayList": {
    "vram": 2149708284,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false,
-   "build": "src/code_8021D4C0_1E0EDDC/func_8021F1FC.c"
+   "readable": true
   },
   "func_8021F43C": {
    "vram": 2149708860,
@@ -14743,10 +14739,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8021FDEC": {
+  "queueSpriteRecord": {
    "vram": 2149711340,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "gfxTexRect": {
    "vram": 2149711912,
@@ -15887,7 +15883,7 @@
   "defragmentCacheSlots": {
    "vram": 2149777656,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_8023033C": {
    "vram": 2149778236,
@@ -16233,7 +16229,7 @@
    "matched_by": "opencode-hy4-flash-free-12",
    "readable": false
   },
-  "func_80233E50": {
+  "layoutScreenRect": {
    "vram": 2149793360,
    "matched_by": "claude-haiku-low-38",
    "readable": false
@@ -18124,7 +18120,7 @@
   "updateStepperObject": {
    "vram": 2149907312,
    "matched_by": "@opencode-tinsel-alpha-free-1",
-   "readable": false
+   "readable": true
   },
   "func_8024FDB0": {
    "vram": 2149907888,
@@ -18463,20 +18459,20 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": false
   },
-  "func_80257A6C": {
+  "updateGateSlideState": {
    "vram": 2149939820,
    "matched_by": "codex-gpt-6-luna-low-7",
-   "readable": false
+   "readable": true
   },
   "func_80257C9C": {
    "vram": 2149940380,
    "matched_by": "",
    "readable": false
   },
-  "func_80257DCC": {
+  "updateDropSequence": {
    "vram": 2149940684,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_80258000": {
    "vram": 2149941248,
@@ -18513,10 +18509,10 @@
    "matched_by": "claude-sonnet-5-5-low-1",
    "readable": true
   },
-  "func_80258F60": {
+  "updateHingedFragment": {
    "vram": 2149945184,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_80259198": {
    "vram": 2149945752,
@@ -19200,10 +19196,10 @@
    "matched_by": "opencode-hy4-flash-free-17",
    "readable": false
   },
-  "func_80262CA0": {
+  "setupScreenLayers": {
    "vram": 2149985440,
    "matched_by": "you",
-   "readable": false
+   "readable": true
   },
   "func_80262ED8": {
    "vram": 2149986008,
@@ -19232,11 +19228,10 @@
    "matched_by": "claude-sonnet-5-5-1",
    "readable": false
   },
-  "func_80263C5C": {
+  "resolveEntryTable": {
    "vram": 2149989468,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false,
-   "build": "src/code_80255E40/func_80263C5C.c"
+   "readable": false
   },
   "func_80263CB0": {
    "vram": 2149989552,
@@ -19574,10 +19569,10 @@
    "matched_by": "claude-sonnet-5-5-2",
    "readable": false
   },
-  "func_80268C2C": {
+  "decayFragmentTimers": {
    "vram": 2150009900,
    "matched_by": "codex-gpt-6-luna-low-1",
-   "readable": false
+   "readable": true
   },
   "func_80268E6C": {
    "vram": 2150010476,
@@ -19600,8 +19595,7 @@
   "func_80268F50": {
    "vram": 2150010704,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false,
-   "build": "src/code_80255E40_1E58420/func_80268F50.c"
+   "readable": false
   },
   "func_80268FE4": {
    "vram": 2150010852,
@@ -20053,10 +20047,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_8026F480": {
+  "updatePlayerAim": {
    "vram": 2150036608,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_8026F6BC": {
    "vram": 2150037180,
@@ -21173,14 +21167,14 @@
   "updatePlayerStunState": {
    "vram": 2150122752,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_80284744": {
    "vram": 2150123332,
    "matched_by": "claude-haiku-low-4",
    "readable": false
   },
-  "func_802847D0": {
+  "respawnPlayer": {
    "vram": 2150123472,
    "matched_by": "autopilot",
    "readable": false
@@ -22547,7 +22541,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_802A3898": {
+  "emitStepperEffects": {
    "vram": 2150250648,
    "matched_by": "claude-sonnet-5-5-low-1",
    "readable": false
@@ -22750,10 +22744,10 @@
    "matched_by": "opencode-muse-ember-1.1-free-low-1",
    "readable": true
   },
-  "func_802A73A8": {
+  "sweepOwnerMotion": {
    "vram": 2150265768,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "bounceEffectOnSweepHit": {
    "vram": 2150266340,
@@ -23567,7 +23561,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_802B7394": {
+  "freeEffectNode": {
    "vram": 2150331284,
    "matched_by": "codex-gpt-6-luna-low-4",
    "readable": false
@@ -23577,7 +23571,7 @@
    "matched_by": "manual-410c1ec5df2c4ac5",
    "readable": true
   },
-  "func_802B7760": {
+  "updateEffectList": {
    "vram": 2150332256,
    "matched_by": "claude-sonnet-5-5-2",
    "readable": false
@@ -23612,17 +23606,17 @@
    "matched_by": "manual-110134cb491c424f",
    "readable": false
   },
-  "func_802B9794": {
+  "emitModelSparkles": {
    "vram": 2150340500,
    "matched_by": "claude-sonnet-5-5-5",
    "readable": false
   },
-  "func_802B98A8": {
+  "updateEffectAnchors": {
    "vram": 2150340776,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_802B9940": {
+  "emitDecayingModelSparks": {
    "vram": 2150340928,
    "matched_by": "manual-a9ef4c79e8a845bf",
    "readable": false
@@ -23632,7 +23626,7 @@
    "matched_by": "",
    "readable": true
   },
-  "func_802B9E10": {
+  "emitBurstSparks": {
    "vram": 2150342160,
    "matched_by": "@claude-opus-5-5-high-1",
    "readable": false
@@ -23696,8 +23690,7 @@
   "func_802BA2E4": {
    "vram": 2150343396,
    "matched_by": "permuter",
-   "readable": false,
-   "build": "src/code_802B9794/func_802BA2E4.c"
+   "readable": false
   },
   "func_802BA388": {
    "vram": 2150343560,
@@ -25027,10 +25020,10 @@
    "best_score": 70472,
    "best_by": "autopilot"
   },
-  "func_802D0614": {
+  "loadEntityRecord": {
    "vram": 2150434324,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_802D0850": {
    "vram": 2150434896,
@@ -25779,10 +25772,10 @@
    "best_score": 300,
    "best_by": "autopilot"
   },
-  "func_802D7DD0": {
+  "drawTextScreenFrame": {
    "vram": 2150464976,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_802D8010": {
    "vram": 2150465552,
@@ -26060,10 +26053,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": false
   },
-  "func_802DCAF0": {
+  "pfsReadFileInfo": {
    "vram": 2150484720,
    "matched_by": "claude-sonnet-5-5-low-1",
-   "readable": false
+   "readable": true
   },
   "func_802DCD30": {
    "vram": 2150485296,
@@ -26254,7 +26247,7 @@
   "func_802B1D64": "local_source_30064773200",
   "func_802B4194": "local_source_30064773213",
   "func_802B71F0": "local_source_30064773241",
-  "func_802B7760": "local_source_30064773247",
+  "updateEffectList": "local_source_30064773247",
   "updateSweepHitState": "local_source_30064773264",
   "func_802BA7D8": "local_source_30064773291",
   "updateSweepFromTarget": "local_source_30064773298",
@@ -26382,7 +26375,7 @@
    "status": "open"
   },
   {
-   "name": "func_80103BD8",
+   "name": "coalesceFreeBlocks",
    "vram": 2148547544,
    "size": 568,
    "status": "open"
@@ -29686,7 +29679,7 @@
    "status": "open"
   },
   {
-   "name": "func_8021F1FC",
+   "name": "emitNodeDisplayList",
    "vram": 2149708284,
    "size": 576,
    "status": "open"
@@ -29722,7 +29715,7 @@
    "status": "open"
   },
   {
-   "name": "func_8021FDEC",
+   "name": "queueSpriteRecord",
    "vram": 2149711340,
    "size": 572,
    "status": "open"
@@ -31502,7 +31495,7 @@
    "status": "open"
   },
   {
-   "name": "func_80233E50",
+   "name": "layoutScreenRect",
    "vram": 2149793360,
    "size": 296,
    "status": "open"
@@ -34066,7 +34059,7 @@
    "status": "open"
   },
   {
-   "name": "func_80257A6C",
+   "name": "updateGateSlideState",
    "vram": 2149939820,
    "size": 560,
    "status": "open"
@@ -34078,7 +34071,7 @@
    "status": "open"
   },
   {
-   "name": "func_80257DCC",
+   "name": "updateDropSequence",
    "vram": 2149940684,
    "size": 564,
    "status": "open"
@@ -34126,7 +34119,7 @@
    "status": "open"
   },
   {
-   "name": "func_80258F60",
+   "name": "updateHingedFragment",
    "vram": 2149945184,
    "size": 568,
    "status": "open"
@@ -34908,7 +34901,7 @@
    "status": "open"
   },
   {
-   "name": "func_80262CA0",
+   "name": "setupScreenLayers",
    "vram": 2149985440,
    "size": 568,
    "status": "open"
@@ -34944,7 +34937,7 @@
    "status": "open"
   },
   {
-   "name": "func_80263C5C",
+   "name": "resolveEntryTable",
    "vram": 2149989468,
    "size": 84,
    "status": "open"
@@ -35341,7 +35334,7 @@
    "status": "open"
   },
   {
-   "name": "func_80268C2C",
+   "name": "decayFragmentTimers",
    "vram": 2150009900,
    "size": 576,
    "status": "open"
@@ -35876,7 +35869,7 @@
    "status": "open"
   },
   {
-   "name": "func_8026F480",
+   "name": "updatePlayerAim",
    "vram": 2150036608,
    "size": 572,
    "status": "open"
@@ -37218,7 +37211,7 @@
    "status": "open"
   },
   {
-   "name": "func_802847D0",
+   "name": "respawnPlayer",
    "vram": 2150123472,
    "size": 560,
    "status": "open"
@@ -38816,7 +38809,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A3898",
+   "name": "emitStepperEffects",
    "vram": 2150250648,
    "size": 568,
    "status": "open"
@@ -39050,7 +39043,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A73A8",
+   "name": "sweepOwnerMotion",
    "vram": 2150265768,
    "size": 572,
    "status": "open"
@@ -40010,7 +40003,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B7394",
+   "name": "freeEffectNode",
    "vram": 2150331284,
    "size": 220,
    "status": "open"
@@ -40022,7 +40015,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B7760",
+   "name": "updateEffectList",
    "vram": 2150332256,
    "size": 556,
    "status": "open"
@@ -40064,19 +40057,19 @@
    "status": "open"
   },
   {
-   "name": "func_802B9794",
+   "name": "emitModelSparkles",
    "vram": 2150340500,
    "size": 276,
    "status": "open"
   },
   {
-   "name": "func_802B98A8",
+   "name": "updateEffectAnchors",
    "vram": 2150340776,
    "size": 152,
    "status": "open"
   },
   {
-   "name": "func_802B9940",
+   "name": "emitDecayingModelSparks",
    "vram": 2150340928,
    "size": 544,
    "status": "open"
@@ -40088,7 +40081,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B9E10",
+   "name": "emitBurstSparks",
    "vram": 2150342160,
    "size": 428,
    "status": "open"
@@ -41697,7 +41690,7 @@
    "status": "asm"
   },
   {
-   "name": "func_802D0614",
+   "name": "loadEntityRecord",
    "vram": 2150434324,
    "size": 572,
    "status": "open"
@@ -42532,7 +42525,7 @@
    "gone": true
   },
   {
-   "name": "func_802D7DD0",
+   "name": "drawTextScreenFrame",
    "vram": 2150464976,
    "size": 576,
    "status": "open"
@@ -42856,7 +42849,7 @@
    "status": "open"
   },
   {
-   "name": "func_802DCAF0",
+   "name": "pfsReadFileInfo",
    "vram": 2150484720,
    "size": 572,
    "status": "open"
@@ -43260,6 +43253,12 @@
    "kind": "data"
   },
   {
+   "name": "layerVectors",
+   "address": 2147683640,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "spiritEmitterActive",
    "address": 2147684004,
    "size": 0,
@@ -43502,19 +43501,19 @@
   {
    "name": "cacheEntries",
    "address": 2147850352,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "cacheSlots",
    "address": 2147850356,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "cacheSlotCount",
    "address": 2147850368,
-   "size": 0,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -43968,6 +43967,18 @@
    "kind": "data"
   },
   {
+   "name": "gEffectPool",
+   "address": 2147990912,
+   "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gEffectListHead",
+   "address": 2147990920,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "levelTargetDistance",
    "address": 2147990932,
    "size": 4,
@@ -44073,6 +44084,12 @@
    "name": "freeBlock",
    "address": 2148547480,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "coalesceFreeBlocks",
+   "address": 2148547544,
+   "size": 568,
    "kind": "func"
   },
   {
@@ -44790,6 +44807,12 @@
    "kind": "func"
   },
   {
+   "name": "emitNodeDisplayList",
+   "address": 2149708284,
+   "size": 576,
+   "kind": "func"
+  },
+  {
    "name": "drawNodeList",
    "address": 2149709008,
    "size": 820,
@@ -44811,6 +44834,12 @@
    "name": "queueTexRect",
    "address": 2149710732,
    "size": 608,
+   "kind": "func"
+  },
+  {
+   "name": "queueSpriteRecord",
+   "address": 2149711340,
+   "size": 572,
    "kind": "func"
   },
   {
@@ -45099,6 +45128,12 @@
    "name": "readStreamS32",
    "address": 2149793088,
    "size": 132,
+   "kind": "func"
+  },
+  {
+   "name": "layoutScreenRect",
+   "address": 2149793360,
+   "size": 296,
    "kind": "func"
   },
   {
@@ -45648,6 +45683,18 @@
    "kind": "func"
   },
   {
+   "name": "updateGateSlideState",
+   "address": 2149939820,
+   "size": 560,
+   "kind": "func"
+  },
+  {
+   "name": "updateDropSequence",
+   "address": 2149940684,
+   "size": 564,
+   "kind": "func"
+  },
+  {
    "name": "updateLiftState",
    "address": 2149941616,
    "size": 768,
@@ -45663,6 +45710,12 @@
    "name": "updateSpringLatchState",
    "address": 2149944496,
    "size": 688,
+   "kind": "func"
+  },
+  {
+   "name": "updateHingedFragment",
+   "address": 2149945184,
+   "size": 568,
    "kind": "func"
   },
   {
@@ -45816,6 +45869,18 @@
    "kind": "func"
   },
   {
+   "name": "setupScreenLayers",
+   "address": 2149985440,
+   "size": 568,
+   "kind": "func"
+  },
+  {
+   "name": "resolveEntryTable",
+   "address": 2149989468,
+   "size": 84,
+   "kind": "func"
+  },
+  {
    "name": "updateFollowCamera",
    "address": 2149989884,
    "size": 832,
@@ -45906,6 +45971,12 @@
    "kind": "func"
   },
   {
+   "name": "decayFragmentTimers",
+   "address": 2150009900,
+   "size": 576,
+   "kind": "func"
+  },
+  {
    "name": "updateSlotEffect",
    "address": 2150018844,
    "size": 608,
@@ -45975,6 +46046,12 @@
    "name": "setupLevelTarget",
    "address": 2150033984,
    "size": 600,
+   "kind": "func"
+  },
+  {
+   "name": "updatePlayerAim",
+   "address": 2150036608,
+   "size": 572,
    "kind": "func"
   },
   {
@@ -46107,6 +46184,12 @@
    "name": "updatePlayerStunState",
    "address": 2150122752,
    "size": 580,
+   "kind": "func"
+  },
+  {
+   "name": "respawnPlayer",
+   "address": 2150123472,
+   "size": 560,
    "kind": "func"
   },
   {
@@ -46416,6 +46499,12 @@
    "kind": "func"
   },
   {
+   "name": "emitStepperEffects",
+   "address": 2150250648,
+   "size": 568,
+   "kind": "func"
+  },
+  {
    "name": "spawnPuff",
    "address": 2150251216,
    "size": 524,
@@ -46497,6 +46586,12 @@
    "name": "checkPlayerShotHit",
    "address": 2150264940,
    "size": 828,
+   "kind": "func"
+  },
+  {
+   "name": "sweepOwnerMotion",
+   "address": 2150265768,
+   "size": 572,
    "kind": "func"
   },
   {
@@ -46656,9 +46751,21 @@
    "kind": "func"
   },
   {
+   "name": "freeEffectNode",
+   "address": 2150331284,
+   "size": 220,
+   "kind": "func"
+  },
+  {
    "name": "requestActorSoundNode",
    "address": 2150331504,
    "size": 752,
+   "kind": "func"
+  },
+  {
+   "name": "updateEffectList",
+   "address": 2150332256,
+   "size": 556,
    "kind": "func"
   },
   {
@@ -46668,9 +46775,33 @@
    "kind": "func"
   },
   {
+   "name": "emitModelSparkles",
+   "address": 2150340500,
+   "size": 276,
+   "kind": "func"
+  },
+  {
+   "name": "updateEffectAnchors",
+   "address": 2150340776,
+   "size": 152,
+   "kind": "func"
+  },
+  {
+   "name": "emitDecayingModelSparks",
+   "address": 2150340928,
+   "size": 544,
+   "kind": "func"
+  },
+  {
    "name": "spawnHitSparkEffects",
    "address": 2150341472,
    "size": 688,
+   "kind": "func"
+  },
+  {
+   "name": "emitBurstSparks",
+   "address": 2150342160,
+   "size": 428,
    "kind": "func"
   },
   {
@@ -46920,6 +47051,12 @@
    "kind": "func"
   },
   {
+   "name": "loadEntityRecord",
+   "address": 2150434324,
+   "size": 572,
+   "kind": "func"
+  },
+  {
    "name": "recycleEffectPointSlot",
    "address": 2150434920,
    "size": 704,
@@ -47004,6 +47141,12 @@
    "kind": "func"
   },
   {
+   "name": "drawTextScreenFrame",
+   "address": 2150464976,
+   "size": 576,
+   "kind": "func"
+  },
+  {
    "name": "initGameplayScene",
    "address": 2150465804,
    "size": 1016,
@@ -47079,6 +47222,12 @@
    "name": "pfsDeclearPage",
    "address": 2150482932,
    "size": 460,
+   "kind": "func"
+  },
+  {
+   "name": "pfsReadFileInfo",
+   "address": 2150484720,
+   "size": 572,
    "kind": "func"
   },
   {
@@ -47303,6 +47452,11 @@
    "source": "match"
   },
   {
+   "address": 2147683640,
+   "type": "LayerVector[]",
+   "source": "match"
+  },
+  {
    "address": 2147684004,
    "type": "u8[]",
    "source": "match"
@@ -47503,6 +47657,21 @@
    "source": "match"
   },
   {
+   "address": 2147850352,
+   "type": "Tex802300F8 *",
+   "source": "match"
+  },
+  {
+   "address": 2147850356,
+   "type": "Slot802300F8 *",
+   "source": "match"
+  },
+  {
+   "address": 2147850368,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 2147870440,
    "type": "f32",
    "source": "match"
@@ -47529,7 +47698,7 @@
   },
   {
    "address": 2147871228,
-   "type": "s32",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -47624,12 +47793,12 @@
   },
   {
    "address": 2147919100,
-   "type": "O_810D0 *",
+   "type": "Camera *",
    "source": "match"
   },
   {
    "address": 2147919120,
-   "type": "State587C",
+   "type": "H73",
    "source": "match"
   },
   {
@@ -47724,7 +47893,7 @@
   },
   {
    "address": 2147964264,
-   "type": "u8[]",
+   "type": "Vec[]",
    "source": "match"
   },
   {
@@ -47764,7 +47933,7 @@
   },
   {
    "address": 2147987448,
-   "type": "P_810D0 *",
+   "type": "Actor *",
    "source": "match"
   },
   {
@@ -47839,7 +48008,7 @@
   },
   {
    "address": 2147990480,
-   "type": "E6D[]",
+   "type": "E73[]",
    "source": "match"
   },
   {
@@ -47854,7 +48023,7 @@
   },
   {
    "address": 2147990896,
-   "type": "L6D *",
+   "type": "L73 *",
    "source": "match"
   },
   {

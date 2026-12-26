@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memsetBytes(void *, M2C_UNK, M2C_UNK);    /* extern */
-extern void *D_8007BD80;
+extern void *gEffectPool;
 
 s32 func_802B7354(void) {
     void **__base_D_8007BD80;
     void *temp_a0;
     void *temp_s0;
 
-    __base_D_8007BD80 = &D_8007BD80;
+    __base_D_8007BD80 = &gEffectPool;
     temp_s0 = (*__base_D_8007BD80);
     temp_a0 = temp_s0;
     (*__base_D_8007BD80) = M2C_FIELD(temp_s0, void **, 0x28);

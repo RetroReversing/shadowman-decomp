@@ -14,7 +14,7 @@ s32 memsetBytes();
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix();
 s32 spawnEffect(s32, s32 *, s32 *, f32, f32, s32);
-void func_802B9794(s32 arg0, void *arg1)
+void emitModelSparkles(s32 arg0, void *arg1)
 {
   char sp18[0x10];
   char sp28[0x10];

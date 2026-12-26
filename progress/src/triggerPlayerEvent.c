@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802776D8(s32);                         /* extern */
-extern void *D_8007AFF8;
+extern void *gPlayerActor;
 
-void func_80280FB4(s32 arg0) {
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x40);
+void triggerPlayerEvent(s32 arg0) {
+    M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x40);
     func_802776D8(arg0 & 0xFF);
 }

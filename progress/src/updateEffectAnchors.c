@@ -4,7 +4,7 @@ extern void func_802BA2B0(int, int, int);
 extern int D_80072BC8;
 extern int D_80072BCC;
 
-void func_802B98A8(void *arg0, void *arg1) {
+void updateEffectAnchors(void *arg0, void *arg1) {
     int sp10[4];
     int sp20[4];
     int temp_s1;

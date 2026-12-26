@@ -11,7 +11,7 @@ s32 func_80242A20();
 s32 func_80242B40();
 s32 func_80260CA0();
 s32 func_80260E74();
-s32 func_80262CA0();
+s32 setupScreenLayers();
 s32 func_80268840();
 s32 func_80268B14(f32, f32, f32, u8);
 s32 selectLevelAssets();
@@ -65,7 +65,7 @@ extern s32 D_80075510;
     D_8005E90C = func_8021DD0C(D_209890[levelIndex].unkC, D_209890[levelIndex].unk16);
     func_80232DB0(D_209890[levelIndex].unkC, D_209890[levelIndex].unk14);
     activeTeam = 0;
-    func_80262CA0();
+    setupScreenLayers();
     updateCameraFrame(D_80074F70);
     if (D_209890[levelIndex].unk10 == -1) {
         D_800305A0 = 0;
