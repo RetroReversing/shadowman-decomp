@@ -10730,6 +10730,22 @@
    "timeout": 20,
    "function": "func_802D0B28",
    "vram": 2150435624
+  },
+  "37424:2148566576": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "func_80108630",
+   "vram": 2148566576
   }
  },
  "instructions": "Compiler profiles are correct for the remaining bare-sqrt and unguarded-div functions; they use per-function overrides (-ffast-math or -mno-check-zero-division). Do not change or remove a function's compiler profile without an exact match or comparison evidence; \u201cprofile blocker\u201d is no longer a valid reason to stop on these. Boundary or missing jump-table functions: release with boundary/data evidence instead of burning C compiles. Do not propose setting aside a function just because its best score is high.",
@@ -11966,7 +11982,8 @@
   "local_source_42949674586": "common_local_source_42949674586.h",
   "local_source_42949675337": "common_local_source_42949675337.h",
   "local_source_42949675758": "common_local_source_42949675758.h",
-  "code_802D0614_1EC0708": "common_code_802D0614_1EC0708.h"
+  "code_802D0614_1EC0708": "common_code_802D0614_1EC0708.h",
+  "code_80103060_009230": "common_code_80103060_009230.h"
  },
  "functions": {
   "func_80103060": {
@@ -12699,8 +12716,8 @@
   },
   "func_80108630": {
    "vram": 2148566576,
-   "best_score": 750,
-   "best_by": "@claude-sonnet-5-5-low-1"
+   "matched_by": "manual-cfaad9c4b4c94367",
+   "readable": false
   },
   "func_801088D4": {
    "vram": 2148567252,

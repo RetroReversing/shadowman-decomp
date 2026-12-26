@@ -19,7 +19,7 @@ typedef struct {
 
 extern SndState D_8004DAEC;
 extern SndGlob D_8004DA90;
-extern volatile u8 D_8004DAD4;
+extern volatile s8 D_8004DAD4;
 extern f32 D_8004DF10;
 extern u8 D_8004DF20[];
 void func_80107E64(void);
@@ -50,7 +50,7 @@ void func_80108630(void) {
     slot = D_8004DAEC.slots;
     for (i = 0; i < 16; i++, slot++) {
         switch (slot->active) {
-        case 1:
+        case 2:
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 func_8010F0E0(sndp, slot->id);
@@ -58,10 +58,12 @@ void func_80108630(void) {
                 D_8004DAD4++;
             }
             break;
-        case 4:
+        case 6:
             slot->active = 1;
             func_8010FD60(sndp, slot->id);
             alSndpSetVol(sndp, (s16)(slot->unkA * D_8004DF10));
+            /* fallthrough */
+        case 1:
             func_8010FD60(sndp, slot->id);
             if (func_8010F130(sndp) == 0) {
                 if (slot->unk7 != 0) {
@@ -73,10 +75,7 @@ void func_80108630(void) {
                 }
             }
             break;
-        case 2:
-        case 3:
-        case 5:
-        case 6:
+        case 4:
             func_8010FD60(sndp, slot->id);
             state = func_8010F130(sndp);
             if (state == 0) {
@@ -102,22 +101,22 @@ void func_80108630(void) {
         case 0:
             func_801085C4(sndp);
             break;
-        case 1:
+        case 3:
             D_8004DA90.unk8 = msg;
             break;
-        case 2:
+        case 4:
             func_8010830C(msg);
             break;
-        case 3:
+        case 5:
             func_80108568(sndp, msg);
             break;
-        case 4:
+        case 6:
             index = func_801084D0(sndp, msg, index);
             break;
-        case 5:
+        case 2:
             index = func_8010836C(sndp, msg, index, 1);
             break;
-        case 6:
+        case 1:
             index = func_8010836C(sndp, msg, index, 0);
             break;
         }
