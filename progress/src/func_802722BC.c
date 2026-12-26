@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *gPlayerMotion;
-extern f32 D_80075584;
+extern f32 lockOnAimYaw;
 
 f32 func_802722BC(void) {
     f32 temp_fv0;
     f32 var_fv0f;
 
-    var_fv0f = M2C_FIELD(gPlayerMotion, f32 *, 0x1C) - D_80075584;
+    var_fv0f = M2C_FIELD(gPlayerMotion, f32 *, 0x1C) - lockOnAimYaw;
     if (var_fv0f < 0.0f) {
         var_fv0f += *(f32 *)0x213FE0;
     }

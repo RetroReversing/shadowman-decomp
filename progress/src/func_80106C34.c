@@ -18,9 +18,9 @@ extern State6C34 D_8004B420;
 extern u8 D_8004C680[];
 Thread6C34 *func_80116870(void);
 Ent6C34 *func_80106EF0(u32);
-void func_801073A0(void *, void *);
-void func_80107554(s16, void *, u8, u8 *);
-void func_801073F4(void *, void *);
+void listRemove(void *, void *);
+void mapObjectPages(s16, void *, u8, u8 *);
+void listAppend(void *, void *);
 void func_801171A0(void *);
 void osRecvMesg(void *, void *, s32);
 void *func_80107454();
@@ -50,9 +50,9 @@ void func_80106C34(void) {
             if (*p != 0xFF) {
                 slot = &D_8004B420.slots[*p];
                 if (slot->unkB == 0xFF) {
-                    func_801073A0(D_8004B420.list, slot);
-                    func_80107554(page, slot, t->id, p);
-                    func_801073F4(D_8004B420.list, slot);
+                    listRemove(D_8004B420.list, slot);
+                    mapObjectPages(page, slot, t->id, p);
+                    listAppend(D_8004B420.list, slot);
                 }
                 t->flags = 2;
                 func_801171A0(t);

@@ -30,7 +30,7 @@ void drawTrailSegment(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void updateAndDrawActor(void);
-void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnSparkParticle(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /* Draws a beam from the actor upward for mode 1, and for mode 2 also draws a beam plus five sparks around the actor that fly off with random velocity. */ void updateActorBeamEffects(ObjectA550 *obj)
 {
@@ -127,7 +127,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
         velocity.x = randomFloatRange(1.0f);
         velocity.y = randomFloatUpTo(0.2f);
         velocity.z = randomFloatRange(1.0f);
-        func_802A1140(&point, &velocity, 0.96f, randomFloatUpTo(2.0f) + 4.0f, randomFloatUpTo(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomInt()) % 3), 200, 0, 255, 0);
+        spawnSparkParticle(&point, &velocity, 0.96f, randomFloatUpTo(2.0f) + 4.0f, randomFloatUpTo(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomInt()) % 3), 200, 0, 255, 0);
       }
       break;
     }

@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 M2C_UNK func_80240418(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
 extern u8 gFragTimeSteps[];
 extern void *gPlayerMotion;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern struct { u8 pad[0x24]; Vec3I vec; } levelTarget;
 extern void *gPlayerActor;
 void func_8010BF6C(u8 *arg0) {
@@ -14,7 +14,7 @@ void func_8010BF6C(u8 *arg0) {
     b.y += *(f32 *)0x101f6c;
     func_80240418(&a, &b, 0x41200000, 3);
     v = 2;
-    if (D_8006A588 == 1) {
+    if (sweepHitFlag == 1) {
         if (arg0[1] != 0) {
             if ((s32)(arg0[1] - *(s32 *)(gFragTimeSteps + 4)) < 0) arg0[1] = 0;
             else { v = arg0[1] - gFragTimeSteps[7]; arg0[1] = v; }

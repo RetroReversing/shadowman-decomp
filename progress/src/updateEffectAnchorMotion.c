@@ -15,50 +15,51 @@ extern S_D_80075518 effectMatrices;
 extern s32 levelTarget;
 void func_802C392C(void);
 
-void updateEffectAnchorMotion(f32 arg0) {
-    f32 t, k;
-    s32 flags;
-    u8 *g;
+/* Moves the effect anchor with the input: holding the first direction pushes the target and eases the effect toward its set points, the other direction does the same the other way, and with no direction the effect eases back to rest. */
+void updateEffectAnchorMotion(f32 frameTime) {
+    f32 blend, goal;
+    s32 inputFlags;
+    u8 *target;
 
     func_802C392C();
-    flags = gInputFlags;
-    if (flags & 0x20) {
+    inputFlags = gInputFlags;
+    if (inputFlags & 0x20) {
         return;
     }
-    if (flags & 4) {
-        g = (u8 *)&levelTarget;
-        FLD(g, 0x1C) -= ((2.0f * gFragVelocityScale) * arg0) * D_8002D410;
+    if (inputFlags & 4) {
+        target = (u8 *)&levelTarget;
+        FLD(target, 0x1C) -= ((2.0f * gFragVelocityScale) * frameTime) * D_8002D410;
         if (effectMatrices.mode == 4) {
-            t = *(f32 *)0x2183EC;
-            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(effectMatrices.obj, 0x1C)) * t;
-            k = *(f32 *)0x2183F0;
-            FLD(effectMatrices.obj, 0xA8) += (k - FLD(effectMatrices.obj, 0xA8)) * t;
-            FLD(effectMatrices.obj, 0x78) += (k - FLD(effectMatrices.obj, 0x78)) * t;
-            k -= FLD(effectMatrices.obj, 0x48);
-            k *= t;
-            FLD(effectMatrices.obj, 0x48) += k;
-            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(effectMatrices.obj, 0x108)) * t;
+            blend = *(f32 *)0x2183EC;
+            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(effectMatrices.obj, 0x1C)) * blend;
+            goal = *(f32 *)0x2183F0;
+            FLD(effectMatrices.obj, 0xA8) += (goal - FLD(effectMatrices.obj, 0xA8)) * blend;
+            FLD(effectMatrices.obj, 0x78) += (goal - FLD(effectMatrices.obj, 0x78)) * blend;
+            goal -= FLD(effectMatrices.obj, 0x48);
+            goal *= blend;
+            FLD(effectMatrices.obj, 0x48) += goal;
+            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(effectMatrices.obj, 0x108)) * blend;
         }
-    } else if (flags & 8) {
-        g = (u8 *)&levelTarget;
-        FLD(g, 0x1C) += ((2.0f * gFragVelocityScale) * arg0) * D_8002D414;
+    } else if (inputFlags & 8) {
+        target = (u8 *)&levelTarget;
+        FLD(target, 0x1C) += ((2.0f * gFragVelocityScale) * frameTime) * D_8002D414;
         if (effectMatrices.mode == 4) {
-            t = *(f32 *)0x2183FC;
-            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(effectMatrices.obj, 0x1C)) * t;
-            k = *(f32 *)0x218400;
-            FLD(effectMatrices.obj, 0xA8) += (k - FLD(effectMatrices.obj, 0xA8)) * t;
-            FLD(effectMatrices.obj, 0x78) += (k - FLD(effectMatrices.obj, 0x78)) * t;
-            k -= FLD(effectMatrices.obj, 0x48);
-            k *= t;
-            FLD(effectMatrices.obj, 0x48) += k;
-            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x218404 - FLD(effectMatrices.obj, 0x108)) * t;
+            blend = *(f32 *)0x2183FC;
+            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(effectMatrices.obj, 0x1C)) * blend;
+            goal = *(f32 *)0x218400;
+            FLD(effectMatrices.obj, 0xA8) += (goal - FLD(effectMatrices.obj, 0xA8)) * blend;
+            FLD(effectMatrices.obj, 0x78) += (goal - FLD(effectMatrices.obj, 0x78)) * blend;
+            goal -= FLD(effectMatrices.obj, 0x48);
+            goal *= blend;
+            FLD(effectMatrices.obj, 0x48) += goal;
+            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x218404 - FLD(effectMatrices.obj, 0x108)) * blend;
         }
     } else {
-        k = *(f32 *)0x218408;
-        FLD(effectMatrices.obj, 0x1C) += (-FLD(effectMatrices.obj, 0x1C)) * k;
-        FLD(effectMatrices.obj, 0xA8) += (-FLD(effectMatrices.obj, 0xA8)) * k;
-        FLD(effectMatrices.obj, 0x78) += (-FLD(effectMatrices.obj, 0x78)) * k;
-        FLD(effectMatrices.obj, 0x48) += (-FLD(effectMatrices.obj, 0x48)) * k;
-        FLD(effectMatrices.obj, 0x108) += (-FLD(effectMatrices.obj, 0x108)) * k;
+        goal = *(f32 *)0x218408;
+        FLD(effectMatrices.obj, 0x1C) += (-FLD(effectMatrices.obj, 0x1C)) * goal;
+        FLD(effectMatrices.obj, 0xA8) += (-FLD(effectMatrices.obj, 0xA8)) * goal;
+        FLD(effectMatrices.obj, 0x78) += (-FLD(effectMatrices.obj, 0x78)) * goal;
+        FLD(effectMatrices.obj, 0x48) += (-FLD(effectMatrices.obj, 0x48)) * goal;
+        FLD(effectMatrices.obj, 0x108) += (-FLD(effectMatrices.obj, 0x108)) * goal;
     }
 }

@@ -25,13 +25,13 @@ extern Mode_BD98 D_8002DBD0;
 extern Trace_BD98 sweepState;
 extern Anim_BD98 effectMatrices;
 extern Actor_BD98 levelTarget;
-extern f32 D_8007BD94;
+extern f32 levelTargetDistance;
 extern Vec3_BD98 effectTargetTravel;
 extern s32 effectSide;
-extern Actor_BD98 *D_8007BE7C;
+extern Actor_BD98 *followActor;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802403D4(Vec3_BD98 *, Vec3_BD98 *, f32);
-void func_802C8DBC(void);
+void updateLevelTargetFollow(void);
 double sqrt(double);
 #define SQ(x) ((x) * (x))
 
@@ -92,31 +92,31 @@ double sqrt(double);
                 effectSide = 1;
                 player->yaw = actor->yaw;
             }
-            D_8007BD94 = dist;
-            D_8007BE7C = actor;
+            levelTargetDistance = dist;
+            followActor = actor;
             oldPos = player->position;
-            func_802C8DBC();
+            updateLevelTargetFollow();
             effectTargetTravel.x = player->position.x - oldPos.x;
             effectTargetTravel.y = player->position.y - oldPos.y;
             effectTargetTravel.z = player->position.z - oldPos.z;
             movedSq = SQ(effectTargetTravel.x) + SQ(effectTargetTravel.z);
             if (movedSq > 10000.0f) {
-                D_8007BD94 = -dist;
-                D_8007BE7C = actor;
-                func_802C8DBC();
+                levelTargetDistance = -dist;
+                followActor = actor;
+                updateLevelTargetFollow();
                 effectTargetTravel.x = player->position.x - oldPos.x;
                 effectTargetTravel.y = player->position.y - oldPos.y;
                 effectTargetTravel.z = player->position.z - oldPos.z;
                 if (movedSq < SQ(effectTargetTravel.x) + SQ(effectTargetTravel.z)) {
-                    D_8007BD94 = dist;
-                    D_8007BE7C = actor;
-                    func_802C8DBC();
+                    levelTargetDistance = dist;
+                    followActor = actor;
+                    updateLevelTargetFollow();
                     effectTargetTravel.x = player->position.x - oldPos.x;
                     effectTargetTravel.y = player->position.y - oldPos.y;
                     effectTargetTravel.z = player->position.z - oldPos.z;
                 }
                 if (SQ(effectTargetTravel.x) + SQ(effectTargetTravel.z) > 250000.0f) {
-                    D_8007BE7C = NULL;
+                    followActor = NULL;
                     queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);
                     effectMatrices.unk22 = 0x4A;
                     player->position = oldPos;
@@ -126,7 +126,7 @@ double sqrt(double);
             }
             func_802403D4(&oldPos, &levelTarget.position, 1.0f);
             if (sweepState.hit) {
-                D_8007BE7C = NULL;
+                followActor = NULL;
                 queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x19, 2);
                 effectMatrices.unk22 = 0x4A;
                 levelTarget.position = oldPos;
@@ -135,8 +135,8 @@ double sqrt(double);
             testPos = levelTarget.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
             func_802403D4(&levelTarget.position, &testPos, 5.0f);
-            if (!sweepState.hit || sweepState.model != D_8007BE7C->model) {
-                D_8007BE7C = NULL;
+            if (!sweepState.hit || sweepState.model != followActor->model) {
+                followActor = NULL;
                 queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);
                 effectMatrices.unk22 = 0x4A;
                 levelTarget.position = oldPos;

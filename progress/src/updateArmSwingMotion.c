@@ -18,7 +18,7 @@ f64 func_8011B910(f64);
 f64 func_8011BDB0(f64);
 u32 randomInt(void);
 s32 playPositionalSound(s32, Vec178 *, s32);
-void func_802A1140(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnSparkParticle(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern const Vec178 D_2035C8;
 extern f32 gFragVelocityScale;
 
@@ -66,14 +66,14 @@ extern f32 gFragVelocityScale;
             }
             pos.y = 640.0f;
             pos.z = obj->unk14->pos.z + (r & 0x1FF) - 256.0f;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomInt() % 3, 0xFF, 0xFF, 0xFF, 2);
+            spawnSparkParticle(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomInt() % 3, 0xFF, 0xFF, 0xFF, 2);
         } else if (r & 0x400) {
             vel.z = obj->type >= 2 ? 8.0f : -8.0f;
             pos.x = (r & 0x7F) + obj->unk18->pos.x - 64.0f;
             pos.y = 1792.0f;
             r2 = randomInt() & 0x7F;
             pos.z = obj->type >= 2 ? r2 - 0x81A : r2 + 0x4E7;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomInt() % 3, 0xFF, 0xFF, 0xFF, 2);
+            spawnSparkParticle(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomInt() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
         if (obj->phase > 3.1415927f && obj->phase - obj->speed * gFragVelocityScale < 3.1415927f) {
             pos.x = obj->unk14->pos.x;

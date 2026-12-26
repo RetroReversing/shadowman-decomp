@@ -1,5 +1,5 @@
 void func_8010D6D8(void *, s32 *, u16 *);
-s32 *func_8010D6F8(void *, s32 *, u16);
+s32 *pickMotionEntry(void *, s32 *, u16);
 s32 func_8010EA2C();
 s32 randomInt();
 extern s32 D_80033208;
@@ -103,7 +103,7 @@ s32 *chooseWeightedAnimEntry(void *actor) {
             }
         }
     }
-    result = func_8010D6F8(actor, entries, entryCount);
+    result = pickMotionEntry(actor, entries, entryCount);
     if (result == NULL) {
         result = &D_80033738;
     }

@@ -29,7 +29,7 @@ extern Obj93 levelTarget;
 extern s32 stepperSoundPos;
 extern s32 D_8007BD90;
 extern s32 effectSide;
-extern void *D_8007BE7C;
+extern void *followActor;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -46,7 +46,7 @@ void updateTargetMarkerEffects(void)
   Vec3 worldPos;
   f32 radius;
   u8 *state;
-  state = *((u8 **) ((*((u8 **) (((u8 *) D_8007BE7C) + 0x88))) + 0xC));
+  state = *((u8 **) ((*((u8 **) (((u8 *) followActor) + 0x88))) + 0xC));
   localOffset.x = 0.0f;
   localOffset.y = *((f32 *) 0x2185A8);
   localOffset.z = *((f32 *) 0x2185AC);

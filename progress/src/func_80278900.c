@@ -18,7 +18,7 @@ extern char D_80031878[];
 s32 func_8010EA2C(void);
 s32 randomInt(void);
 void func_8010D6D8(void *, char *, u16 *);
-char *func_8010D6F8(void *, void *, u16);
+char *pickMotionEntry(void *, void *, u16);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 
 char *func_80278900(Obj80278900 *obj) {
@@ -70,7 +70,7 @@ char *func_80278900(Obj80278900 *obj) {
     } else if (r < p->w[0] + p->w[1] + p->w[2]) {
         func_8010D6D8(list, D_80031840, &count);
     }
-    result = func_8010D6F8(obj, list, count);
+    result = pickMotionEntry(obj, list, count);
     if (result == NULL) {
         result = D_80031878;
     }

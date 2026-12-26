@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8010B470(f32);                         /* extern */
+M2C_UNK turnPlayerMotion(f32);                         /* extern */
 extern void *gPlayerActor;
 
 void func_8010E7D8(void *arg0, s32 arg1) {
@@ -29,6 +29,6 @@ void func_8010E7D8(void *arg0, s32 arg1) {
         if ((var_fv0 < var_fa0) || (var_fv0 = (f32) -(s32) temp_v0, (var_fa0 < var_fv0))) {
             var_fa0 = var_fv0;
         }
-        func_8010B470(var_fa0);
+        turnPlayerMotion(var_fa0);
     }
 }

@@ -9,7 +9,7 @@ s32 randomInt();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void spawnEffect(s32, f32 *, f32 *, f32, f32, s32);
-void func_802A1140(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnSparkParticle(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /* Spawns a burst of effects around the actor whose position is at +0x24 of arg2: six sparks
  * (effect 0x2D) with a 20% chance each, then eight debris pieces with a 30% chance each. */
@@ -58,7 +58,7 @@ void spawnHitSparkEffects(s32 arg0, unsigned short arg1, void *actor)
       vel.z = randomFloatRange(debrisSpin);
       debrisSpeedBase = randomFloatUpTo(*((f32 *) 0x217EDC)) + (*((f32 *) 0x217EE0));
       debrisSpreadTemp = randomFloatRange(debrisSpreadBase) + (*((f32 *) 0x217EE4));
-      func_802A1140(pos, &vel.x, 0.95f, debrisSpeedBase, debrisSpreadTemp, 0x1C, (f32) (randomInt() % 3), 0, 0, 0, 1);
+      spawnSparkParticle(pos, &vel.x, 0.95f, debrisSpeedBase, debrisSpreadTemp, 0x1C, (f32) (randomInt() % 3), 0, 0, 0, 1);
     }
     debrisIndex += 1;
   }

@@ -76,7 +76,7 @@ void applyActorScale();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
 void func_80270090();
-s32 func_8010C8C8(void *, f32);
+s32 findNearestPathNode(void *, f32);
 void func_8010B5DC(void);
 void func_80272260();
 void func_8010C0E8();
@@ -85,7 +85,7 @@ void func_8010B800();
 s32 func_8010BABC();
 void func_8010D1A0();
 void func_8010D6D8();
-void *func_8010D6F8();
+void *pickMotionEntry();
 s32 func_8026F8FC();
 void func_802745C4();
 void transformPointByMatrix();
@@ -98,7 +98,7 @@ void func_80274204();
 void func_8010D9EC();
 void func_80274A90();
 void func_8010BD70();
-s32 func_8010C35C();
+s32 updateWalkerSteering();
 void func_8010E7D8();
 void func_8010CDA8();
 
@@ -177,7 +177,7 @@ void func_80278130(void)
             gPlayerActor->flags &= ~0x10;
             gPlayerActor->flags &= 0xFFFBFFFF;
             func_80270090(2);
-            D_8007B0C0->field28 = func_8010C8C8((u8 *)gPlayerMotion + 0x24, 2000.0f);
+            D_8007B0C0->field28 = findNearestPathNode((u8 *)gPlayerMotion + 0x24, 2000.0f);
         }
         gPlayerActor->flags &= ~0x10;
         func_8010B5DC();
@@ -239,7 +239,7 @@ void func_80278130(void)
                         var_a1 = D_800315E4;
                         func_8010D6D8(sp38, var_a1, &sp88);
                     }
-                    temp_v0_3 = func_8010D6F8(D_8007B0C0, sp38, sp88);
+                    temp_v0_3 = pickMotionEntry(D_8007B0C0, sp38, sp88);
                     if (temp_v0_3 != 0) {
                         if (*(void **)((u8 *)D_8007B0C0->field104 + 0x0C) != temp_v0_3) {
                             func_8010D1A0(D_8007B0C0);
@@ -332,7 +332,7 @@ case6_lbl:
                 /* fall through */
             case 1:
                 func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
-                if ((func_8010C35C(D_8007B0C0) & 0xFF) != 0) {
+                if ((updateWalkerSteering(D_8007B0C0) & 0xFF) != 0) {
                     D_8007B0C0->field140++;
                 }
                 break;

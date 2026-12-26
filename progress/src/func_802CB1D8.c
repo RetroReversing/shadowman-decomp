@@ -9,7 +9,7 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 gInputFlags, D_800458C8, gFragDecaySteps, sweepMesh, D_8006A588, sweepFilterFlags;
+extern s32 gInputFlags, D_800458C8, gFragDecaySteps, sweepMesh, sweepHitFlag, sweepFilterFlags;
 extern s32 D_8002DBD0[];
 extern Collision sweepState;
 extern Player effectMatrices;
@@ -24,9 +24,9 @@ s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
 f32 func_802C880C(void *);
 s32 checkStepperEffectClearance(void);
-f32 func_802C9F60(Vec3 *);
+f32 sweepLevelTargetHeight(Vec3 *);
 f32 func_802CA1E4(Vec3 *);
-f32 func_802CA45C(Vec3 *);
+f32 probeLevelTargetSweep(Vec3 *);
 f32 func_802CA6E0(Vec3 *);
 f32 func_802CB0EC(void);
 
@@ -40,7 +40,7 @@ void func_802CB1D8(void) {
     s32 flags;
     Player *player;
 
-    left = (s32)func_802C9F60(pos);
+    left = (s32)sweepLevelTargetHeight(pos);
     right = (s32)func_802CA1E4(pos);
     D_800458C8 += gFragDecaySteps;
     if (D_800458C8 >= 0x3D) {
@@ -144,7 +144,7 @@ void func_802CB1D8(void) {
         next.z += model->pos.z;
         sweepFilterFlags = 3;
         sweepSegmentAgainstMesh(start, &next, 1.0f);
-        if (!D_8006A588) {
+        if (!sweepHitFlag) {
             if (func_802C7FF4() && func_802C7A50()) {
                 queueEffectRequest(model, &effectMatrices, 0x21, 0xA, 0x1E, 2);
             }
@@ -158,7 +158,7 @@ void func_802CB1D8(void) {
     flags = gInputFlags;
     if (flags & 4) {
         if (right && left) {
-            if (func_802CA45C(&stepperSoundPos) != 0.0f) {
+            if (probeLevelTargetSweep(&stepperSoundPos) != 0.0f) {
                 queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &effectMatrices, 0x1C, 0xA, 0x28, 2);
             }
         }

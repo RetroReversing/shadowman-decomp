@@ -61,7 +61,7 @@ extern s32 stepHeightState;
     return;
   }
   if (rec->flags.uh & 8) {
-    func_802387D8(obj);
+    lightObjectVertices(obj);
   }
   if (func_802228F0(stepHeightState + 0x3C, viewMatrix) == 0) {
     return;

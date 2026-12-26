@@ -72,7 +72,7 @@ extern Vec D_8007BDA8, effectAnchorPos;
 extern IVec gPendingLockOnTargets, D_8007BE68, D_8007BEB8;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
-extern s32 D_8007BE2C, D_8007BE7C;
+extern s32 D_8007BE2C, followActor;
 extern struct { s32 x, y; } gLockOnTargets;
 extern Save pendingLevel;
 extern u8 D_8007DB79, D_8007DC04, D_8007DC05;
@@ -233,7 +233,7 @@ void func_802BFE08(void)
     D_8007BEB8.x = 0;
     D_8007BEB8.y = 0;
     D_8007BEB8.z = 0;
-    D_8007BE7C = 0;
+    followActor = 0;
     D_8007BDF4 = 0;
     levelTarget.m78 = (levelTarget.m78 & 0xFFF8) | 2;
     D_80075510->m8 = &levelTarget;

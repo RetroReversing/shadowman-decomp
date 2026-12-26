@@ -18,7 +18,7 @@ s32 randomInt(void);
 f32 sinRadians(f32);
 f32 cosRadians(f32);
 s32 gameFlagIsSet(s32);
-void func_802A1140(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnSparkParticle(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802D2240(f32);
 s32 playPositionalSound(s32, Vec3 *, s32);
 
@@ -64,7 +64,7 @@ void updateDropFallState(DropArg *drop) {
                         angle = (randomInt() % 360) * 0.017453294f;
                         spread.x = sinRadians(angle) * 32.0f;
                         spread.z = cosRadians(angle) * 32.0f;
-                        func_802A1140(&obj->pos, &spread, 0.9f, 48.0f, 60.0f, 0x1C, randomInt() % 3, 0xC4, 0x9E, 0x80, 0);
+                        spawnSparkParticle(&obj->pos, &spread, 0.9f, 48.0f, 60.0f, 0x1C, randomInt() % 3, 0xC4, 0x9E, 0x80, 0);
                     }
                     dropState->state = 3;
                     func_802D2240(25.0f);

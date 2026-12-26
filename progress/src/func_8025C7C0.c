@@ -1,7 +1,7 @@
 s32 func_80107D8C(s32, s32, s32, s32);
 s32 func_80109D80(void);
 s32 func_802367B4(void);
-s32 func_80237AA8(void *);
+s32 resetFragmentState(void *);
 s32 func_8023934C(s32);
 s32 func_80262ED8(void);
 s32 func_802D0850(s32 *);
@@ -16,7 +16,7 @@ extern s32 *D_80052778;
 extern void *activeSkin;
 extern s32 activeModelBank;
 extern s32 *stepHeightState;
-extern s32 D_8006973C;
+extern s32 fragPoolCount;
 extern s32 gFragPool;
 extern s32 D_80074BF0;
 extern s32 D_80074F70;
@@ -37,8 +37,8 @@ void func_8025C7C0(void) {
     temp_v1 = *(s32 *)((char *)activeSkin + 0x10);
     if (temp_v1 != 0) {
         gFragPool = temp_v1;
-        D_8006973C = *(s16 *)((char *)activeSkin + 0x1C);
-        func_80237AA8(activeSkin);
+        fragPoolCount = *(s16 *)((char *)activeSkin + 0x1C);
+        resetFragmentState(activeSkin);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {
         D_80030E34 = D_80030E3C;

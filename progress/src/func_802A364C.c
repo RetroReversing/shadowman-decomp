@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 s32 randomInt();
 f32 randomFloatUpTo(f32);
 M2C_UNK transformPointByMatrix(M2C_UNK *, s32, s32, void *);
-M2C_UNK func_802A1140(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+M2C_UNK spawnSparkParticle(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern M2C_UNK effectMatrices;
 extern M2C_UNK D_8007DB88;
 void func_802A364C(void *arg0) {
@@ -24,7 +24,7 @@ void func_802A364C(void *arg0) {
     sp30[1]=randomFloatUpTo(*(f32 *)0x2160D0)+*(f32 *)0x2160D4;
     temp_fs0=randomFloatUpTo(*(f32 *)0x2160D8)+*(f32 *)0x2160DC;
     { f32 __unused = 0.0f; (void)__unused; }
-    { f32 t = (f32)(randomInt()%3); __repair_rows: { func_802A1140(arg0,sp30,0.999f,0.8f,temp_fs0,0x1C,t,0x80,0x80,0x80,3); } }
+    { f32 t = (f32)(randomInt()%3); __repair_rows: { spawnSparkParticle(arg0,sp30,0.999f,0.8f,temp_fs0,0x1C,t,0x80,0x80,0x80,3); } }
     if(0) goto __repair_rows;
     temp_fv0=M2C_FIELD(arg0,f32 *,0x54)-M2C_FIELD(&D_8007DB88,f32 *,4);
     M2C_FIELD(arg0,f32 *,0x54)=temp_fv0;

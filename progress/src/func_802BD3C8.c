@@ -16,14 +16,14 @@ extern Vec3_3C8 D_80045680;
 extern G_3C8 *activeSkin;
 extern s32 D_8005EA0C;
 extern s32 activeModelBank;
-extern s32 D_8006973C;
+extern s32 fragPoolCount;
 extern s32 gFragPool;
 extern s32 D_80074BFC;
 extern H_3C8 *D_80075510;
 extern f32 D_80044E9C;
 extern u8 D_2C1034[];
 void playPositionalSound(s32, void *, s32);
-void func_80237AA8(void *);
+void resetFragmentState(void *);
 void func_80266BA4(void *, s32, void *);
 void modelSlotRequest(s32, s32, s32);
 
@@ -40,8 +40,8 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
     D_80030E34 = D_80030E3C;
     if (activeSkin->unk10 != 0) {
         gFragPool = activeSkin->unk10;
-        D_8006973C = activeSkin->unk1C;
-        func_80237AA8(activeSkin);
+        fragPoolCount = activeSkin->unk1C;
+        resetFragmentState(activeSkin);
     }
     D_80074BFC = 1;
     D_80045678 = 0;

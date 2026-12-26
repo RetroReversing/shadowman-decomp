@@ -3,7 +3,7 @@ typedef struct { s16 type; s16 pad; Box802BE0A8 box; } Rec802BE0A8;
 typedef struct { u8 pad0[0xC]; Rec802BE0A8 *recs; u8 pad10[0x12]; s16 count; } Hdr802BE0A8;
 typedef struct Node802BE0A8 { struct Node802BE0A8 *next; s32 unk4; Box802BE0A8 *box; } Node802BE0A8;
 typedef struct { u8 pad0[0x24]; f32 x, y, z; } Pos802BE0A8;
-s32 func_80231D44(f32, f32, f32, void *);
+s32 pointInZoneBox(f32, f32, f32, void *);
 s32 func_802BDF08(f32, f32, f32, void *, f32);
 extern Node802BE0A8 *D_8002E0A4;
 extern f32 effectParticleIds;
@@ -60,7 +60,7 @@ void func_802BE0A8(void) {
         f32 off2 = *(f32 *)0x218170;
         do {
             Box802BE0A8 *box = node->box;
-            if (box != NULL && func_80231D44(pos->x, pos->y - off2, pos->z, box)) {
+            if (box != NULL && pointInZoneBox(pos->x, pos->y - off2, pos->z, box)) {
                 effectParticleIds = box->maxY;
                 D_8005E9F4 = 1;
                 D_8005E9D8 = 1;

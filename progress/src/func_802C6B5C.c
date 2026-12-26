@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s16 D_8007552E;
-extern f32 D_80075584;
+extern f32 lockOnAimYaw;
 extern f32 effectHeight;
 
 void func_802C6B5C(void) {
-    D_80075584 = effectHeight + (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
+    lockOnAimYaw = effectHeight + (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
 }

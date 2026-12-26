@@ -16,10 +16,10 @@ extern CameraProfile D_212078[];
 extern s32 sweepStartOnlyMode;
 extern void *gPlayerMotion;
 extern M2C_UNK sweepState;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern f32 D_8007AFE4;
 extern void *gPlayerActor;
-extern u16 D_8007B0A2;
+extern u16 lastNearestNode;
 
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; CameraVec pos; } PtrRec_D_8006A4FC;
 /* Applies one movement step to the player: moves its position, snaps it to the floor or probes for a wall hit, and sets the landing or fall flags accordingly. */ void playerApplyMoveStep(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
@@ -78,8 +78,8 @@ typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; Camera
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = 0;
             if ((M2C_FIELD(gPlayerActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gPlayerActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000)) {
                 if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                    M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) D_8007B0A2;
-                    M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                    M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) lastNearestNode;
+                    M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) lastNearestNode;
                     M2C_FIELD(gPlayerActor, s8 *, 0x4F) = 4;
                 }
                 M2C_FIELD(gPlayerActor, s32 *, 0x48) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x48) | 8);
@@ -106,7 +106,7 @@ block_28: {
         sp28[2] += sp18[2];
         func_80240418(sp18, sp28, temp_fs0, 1);
         sweepStartOnlyMode = 0;
-        hit = D_8006A588;
+        hit = sweepHitFlag;
         if ((hit == 1) && (M2C_FIELD(gPlayerActor, u8 *, 0x40) != 0x24)) {
             if (M2C_FIELD(gPlayerActor, u8 *, 0x38) != 0xB) {
                 M2C_FIELD(gPlayerActor, s8 *, 0x39) = (s8) hit;
@@ -116,8 +116,8 @@ block_28: {
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = zero;
                 if ((M2C_FIELD(gPlayerActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gPlayerActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000)) {
                     if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                        M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) D_8007B0A2;
-                        M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                        M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) lastNearestNode;
+                        M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) lastNearestNode;
                         M2C_FIELD(gPlayerActor, s8 *, 0x4F) = 4;
                     }
                     M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x400000);

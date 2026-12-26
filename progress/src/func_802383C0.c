@@ -1,8 +1,8 @@
-void func_80238548(void *);
+void collectFragLightsForObject(void *);
 void buildObjectLights(void);
 void func_80239864(void *, void *);
 void buildRotationMatrix(void *, void *);
-void func_8023A154(f32, f32, f32, void *, void *);
+void transformVecByMatrix(f32, f32, f32, void *, void *);
 extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
 extern f32 D_8002D2D0;
@@ -17,7 +17,7 @@ extern f32 D_8006988C;
 extern f32 D_80069890;
 extern f32 D_80069894;
 extern f32 D_80069898;
-extern s32 D_8006989C;
+extern s32 fragLightCount;
 extern s32 levelTarget;
 
 void func_802383C0(u8 *arg0) {
@@ -30,7 +30,7 @@ void func_802383C0(u8 *arg0) {
     } else {
         func_80239864(&D_8002D330, &D_80069848);
     }
-    func_8023A154(-D_8002D2C8, -D_8002D2CC, -D_8002D2D0, &D_80069880, &D_80069848);
+    transformVecByMatrix(-D_8002D2C8, -D_8002D2CC, -D_8002D2D0, &D_80069880, &D_80069848);
     if (*(u16 *)(arg0 + 0x7E) & 8) {
         u8 *c = &D_8005E9E4;
         D_80069898 = c[0];
@@ -41,7 +41,7 @@ void func_802383C0(u8 *arg0) {
         D_80069894 = 0.0f;
         D_80069890 = 0.0f;
     }
-    D_8006989C = 0;
+    fragLightCount = 0;
     {
         u8 *d = &D_80069730;
         u8 blue;
@@ -52,7 +52,7 @@ void func_802383C0(u8 *arg0) {
         update = *(u16 *)(arg0 + 0x7E) & 4;
         D_80069878 = blue;
         if (update) {
-            func_80238548(arg0);
+            collectFragLightsForObject(arg0);
         }
     }
 }

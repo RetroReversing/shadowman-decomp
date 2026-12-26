@@ -4,7 +4,7 @@ typedef struct { u8 pad0[8]; BodyF158 *body; u8 padC[8]; s16 type; } ObjF158;
 f32 func_802403D4(VecF158 *, VecF158 *, f32);
 void func_80266D74(s32, void *);
 extern f32 gFragVelocityScale;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern u8 D_24F0E4[];
 
 void func_8024F158(ObjF158 *obj) {
@@ -35,14 +35,14 @@ void func_8024F158(ObjF158 *obj) {
         from.y += height;
         hit = func_802403D4(&from, &to, 1.0f);
         if (hit != 0.0f) {
-            if (D_8006A588 != 0) {
+            if (sweepHitFlag != 0) {
                 if (height < hit) {
                     body->pos.y -= hit - height;
                 }
                 body->velY = 0.0f;
             }
         } else {
-            if (D_8006A588 != 0) {
+            if (sweepHitFlag != 0) {
                 body->velY = 0.0f;
             } else {
                 body->pos.y += body->velY;

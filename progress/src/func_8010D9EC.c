@@ -30,9 +30,9 @@ extern Glob *gPlayerActor;
 
 s32 func_8010BCF4(Actor *);
 void func_8010BD70(Actor *, s32);
-u8 func_8010C35C(Actor *);
+u8 updateWalkerSteering(Actor *);
 u8 func_8010BE98(Actor *, s32);
-void func_8010B470(f32);
+void turnPlayerMotion(f32);
 f32 func_802403D4(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
 s16 func_8010D28C(Vec3 *, s32, s32);
@@ -129,7 +129,7 @@ s32 __repair_phase_t;
         case 2:
             func_8010BD70(a, a->f68->b);
             a->f2C = -2;
-            if (func_8010C35C(a)) s->flag = 1;
+            if (updateWalkerSteering(a)) s->flag = 1;
             break;
         case 4:
             switch (s->state) {
@@ -157,7 +157,7 @@ s32 __repair_phase_t;
                 break;
             }
             case 1:
-                func_8010B470(a->f24);
+                turnPlayerMotion(a->f24);
                 break;
             }
             func_8010BD70(a, a->f68->b);
@@ -194,7 +194,7 @@ s32 __repair_phase_t;
                 break;
             case 1:
                 func_8010BD70(a, a->f68->b);
-                if (func_8010C35C(a)) s->flag = 1;
+                if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
             break;
@@ -203,7 +203,7 @@ s32 __repair_phase_t;
             f32 n;
             if (f > 1.3f) f = 1.3f;
             else if (f < -1.3f) f = -1.3f;
-            func_8010B470(f);
+            turnPlayerMotion(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
                 f32 dx = levelTarget.pos.x - gPlayerMotion->pos.x;
@@ -269,7 +269,7 @@ s32 __repair_phase_t;
             case 1:
                 if (a->f2C == -1) s->flag = 1;
                 func_8010BD70(a, a->f68->b);
-                if (func_8010C35C(a)) s->flag = 1;
+                if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
             break;
@@ -307,7 +307,7 @@ s32 __repair_phase_t;
             case 1:
                 func_8010BD70(a, a->f68->b);
                 a->f2C = -2;
-                if (func_8010C35C(a)) s->flag = 1;
+                if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
             break;

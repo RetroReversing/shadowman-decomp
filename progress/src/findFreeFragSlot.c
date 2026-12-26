@@ -1,4 +1,4 @@
-extern u32 D_8006973C;
+extern u32 fragPoolCount;
 extern char *gFragPool;
 
 s32 findFreeFragSlot(void) {
@@ -6,9 +6,9 @@ s32 findFreeFragSlot(void) {
     u32 n;
     char *p;
     s32 neg;
-    if (D_8006973C != 0) {
+    if (fragPoolCount != 0) {
         neg = -1;
-        n = D_8006973C;
+        n = fragPoolCount;
         p = gFragPool;
         do {
             if (*(s16 *)p == neg) {

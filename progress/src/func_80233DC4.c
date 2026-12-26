@@ -1,4 +1,4 @@
-void *func_80233CD8(void *, s32);
+void *findModelBankObject(void *, s32);
 extern void *activeObject;
 extern void *activeModelBank;
 extern s32 sweepMesh;
@@ -14,7 +14,7 @@ void func_80233DC4(void) {
     if (*node != 0) {
         do {
             inner = *(s32 **)(*(s32 *)((s8 *)node + 8) + 0x6C);
-            r = func_80233CD8(activeModelBank, *inner);
+            r = findModelBankObject(activeModelBank, *inner);
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;

@@ -11,44 +11,45 @@ void buildObjectPoseMatrix(void *, void *, void *);
 void buildObjectPoseMatrixAlt(void *, void *, void *);
 void drawGroundShadow(V24A *, f32, f32, f32, s32);
 
+/* Bobs an object's position along a sine wave from its rest point, then draws its ground shadow. */
 void updateBobbingObject(A24A *arg0) {
-    O24A *o = arg0->obj;
-    D24A *d = o->data;
-    V24A v;
+    O24A *obj = arg0->obj;
+    D24A *data = obj->data;
+    V24A shadowPoint;
 
     if (gUpdateFlags & 1) {
-        if (d->state == 0) {
-            d->pos.x = o->v18.x;
-            d->pos.y = o->v18.y;
-            d->pos.z = o->v18.z;
-            d->state = 1;
+        if (data->state == 0) {
+            data->pos.x = obj->v18.x;
+            data->pos.y = obj->v18.y;
+            data->pos.z = obj->v18.z;
+            data->state = 1;
             if (currentLevel != 0xE) {
-                o->flags |= 0x800;
+                obj->flags |= 0x800;
             }
         }
         if (currentLevel != 0xE) {
-            if (o->kind != 0x14) {
-                o->v18.x = d->pos.x + sinRadians((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E00) * D_8002DC50[1];
-                buildObjectPoseMatrix(&o->v18, o->v34, &o->v24);
+            if (obj->kind != 0x14) {
+                obj->v18.x = data->pos.x + sinRadians((f32)((D_80052768 + obj->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E00) * D_8002DC50[1];
+                buildObjectPoseMatrix(&obj->v18, obj->v34, &obj->v24);
             } else {
-                o->v18.z = d->pos.z + sinRadians((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E04) * D_8002DC50[1];
-                buildObjectPoseMatrixAlt(&o->v18, o->v34, &o->v24);
+                obj->v18.z = data->pos.z + sinRadians((f32)((D_80052768 + obj->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E04) * D_8002DC50[1];
+                buildObjectPoseMatrixAlt(&obj->v18, obj->v34, &obj->v24);
             }
         } else {
-            f32 t = (f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E08;
-            f64 base = d->pos.z;
-            o->v18.z = base + func_8011BDB0(t) * D_8002DC50[1];
+            f32 t = (f32)((D_80052768 + obj->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E08;
+            f64 base = data->pos.z;
+            obj->v18.z = base + func_8011BDB0(t) * D_8002DC50[1];
         }
     }
     if (gUpdateFlags & 2) {
-        v = o->p0;
-        v.y -= (f32)o->info->h - *(f32 *)0x202E0C;
-        o->v58.x = 0.0f;
-        o->v58.y = 0.0f;
-        o->v58.z = 0.0f;
-        drawGroundShadow(&v, 400.0f, 300.0f, 500.0f, 1);
-        o->v58.x = o->v24.x;
-        o->v58.y = o->v24.y;
-        o->v58.z = o->v24.z;
+        shadowPoint = obj->p0;
+        shadowPoint.y -= (f32)obj->info->h - *(f32 *)0x202E0C;
+        obj->v58.x = 0.0f;
+        obj->v58.y = 0.0f;
+        obj->v58.z = 0.0f;
+        drawGroundShadow(&shadowPoint, 400.0f, 300.0f, 500.0f, 1);
+        obj->v58.x = obj->v24.x;
+        obj->v58.y = obj->v24.y;
+        obj->v58.z = obj->v24.z;
     }
 }

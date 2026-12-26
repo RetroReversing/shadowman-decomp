@@ -2,7 +2,7 @@ s32 randomInt();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix(s32 *, s32, s32 *, void *);
-s32 func_802A1140(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawnSparkParticle(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 effectSourcePoints;
 extern s32 effectMatrices;
 extern s32 D_8007DB88;
@@ -32,7 +32,7 @@ void func_802A58D0(void *arg0)
   sp30[0] = randomFloatRange(temp_fs0);
   sp30[2] = randomFloatRange(temp_fs0);
   sp30[1] = -(randomFloatUpTo(*((f32 *) 0x216278)) + (*((f32 *) 0x21627C)));
-  func_802A1140(arg0, sp30, 0.95f, 6.0f, *((f32 *) 0x216280), 0x1C, (f32) (randomInt() % 3), 0, 0xFF, 0, 2);
+  spawnSparkParticle(arg0, sp30, 0.95f, 6.0f, *((f32 *) 0x216280), 0x1C, (f32) (randomInt() % 3), 0, 0xFF, 0, 2);
   temp_fv0 = (*((f32 *) (((char *) arg0) + 0x54))) - (*((f32 *) (((char *) (&D_8007DB88)) + 4)));
   *((f32 *) (((char *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)

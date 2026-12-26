@@ -1,4 +1,4 @@
-void func_8010B470(f32);
+void turnPlayerMotion(f32);
 void vecNormalize(f32 *);
 extern void *gPlayerMotion;
 
@@ -21,11 +21,11 @@ s32 func_8010D1B0(u8 *arg0, f32 arg1) {
     dot = *(f32 *)(arg0 + 0x10) * vec[0] + *(f32 *)(arg0 + 0x18) * vec[2];
     v = *(f32 *)0x102000;
     if (*(f32 *)0x101FFC < dot) {
-        func_8010B470(v);
+        turnPlayerMotion(v);
         return 0;
     }
     if (dot < *(f32 *)0x102004) {
-        func_8010B470(-v);
+        turnPlayerMotion(-v);
     }
     return 0;
 }

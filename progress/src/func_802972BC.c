@@ -2,7 +2,7 @@ typedef struct { s32 x, y, z; } Words802972BC;
 typedef struct { f32 x, y, z; } Vec802972BC;
 typedef struct { Vec802972BC pos; u8 padC[0xC]; Vec802972BC vel; u8 pad24[0x24]; void *unk48; } Obj802972BC;
 typedef struct { u8 pad0[0x14]; f32 unk14; } Glob802972BC;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern u8 D_80036C90[];
 extern Glob802972BC pendingLevel;
 void func_802403D4(Vec802972BC *, Vec802972BC *, f32);
@@ -18,7 +18,7 @@ void func_802972BC(Obj802972BC *arg0) {
     end.y += arg0->vel.y * pendingLevel.unk14;
     end.z += arg0->vel.z * pendingLevel.unk14;
     func_802403D4(&start, &end, 1.0f);
-    if (D_8006A588 == 1) {
+    if (sweepHitFlag == 1) {
         if (arg0->unk48 == D_80036C90) {
             initObjectOnSweepSurface(arg0, 0);
         }

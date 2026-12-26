@@ -39,7 +39,7 @@ void func_8022265C(void);
 void func_80231380(Model802D0B28 *, u8 *);
 void func_802315A0(Model802D0B28 *, Model802D0B28 *);
 void func_802339EC(void);
-Object802D0B28 *func_80233CD8(s32, s32);
+Object802D0B28 *findModelBankObject(s32, s32);
 void func_802D0614(s32, s32, Model802D0B28 *, Skin802D0B28 *);
 s32 recycleEffectPointSlot(void);
 void func_802D1834(void);
@@ -76,7 +76,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 }
             }
         }
-        activeObject = func_80233CD8(bank, slot);
+        activeObject = findModelBankObject(bank, slot);
         if (activeObject == NULL) {
             activeObject = old;
             return 0;
@@ -95,7 +95,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 return 0;
             }
             if (D_8007BEF0[slot].a->unk3E != 3) {
-                activeObject = func_80233CD8(bank, slot);
+                activeObject = findModelBankObject(bank, slot);
                 if (activeObject == NULL) {
                     activeObject = old;
                     return 0;
@@ -142,7 +142,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
             return modelSlotRequest(bank, slot, 0);
         }
         func_802D1834();
-        activeObject = func_80233CD8(bank, slot);
+        activeObject = findModelBankObject(bank, slot);
         if (activeObject == NULL) {
             activeObject = old;
             return 0;

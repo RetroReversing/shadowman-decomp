@@ -24,7 +24,7 @@ s32 func_80240418(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 D_212078[];
 extern s32 sweepStartOnlyMode;
 extern ObjBDA0 *gPlayerMotion;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern StateBDA0 *gPlayerActor;
 extern VecBDA0 D_8007B220;
 
@@ -45,7 +45,7 @@ void func_8028BDA0(void) {
         sweepStartOnlyMode = 1;
         func_80240418(&start, &end, radius, 3);
         sweepStartOnlyMode = 0;
-        if (D_8006A588 == 1 || (gPlayerActor->flags & 8)) {
+        if (sweepHitFlag == 1 || (gPlayerActor->flags & 8)) {
             gPlayerMotion->pos = D_8007B220;
         }
     }

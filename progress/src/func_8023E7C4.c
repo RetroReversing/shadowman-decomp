@@ -3,7 +3,7 @@ typedef struct {
     f32 x, y, z;
     u8 pad2[0x10];
 } V;
-void func_8023A154(f32, f32, f32, f32 *, void *);
+void transformVecByMatrix(f32, f32, f32, f32 *, void *);
 
 void func_8023E7C4(u8 *arg0, u8 *arg1) {
     f32 sp18[3];
@@ -34,7 +34,7 @@ if (t < minZ) minZ = t;
 if (maxZ < t) maxZ = t;
 }
         s = 0.5f;
-        func_8023A154((minX + (maxX - minX) * s) - *(f32 *)(arg1 + 0x24),
+        transformVecByMatrix((minX + (maxX - minX) * s) - *(f32 *)(arg1 + 0x24),
                       (minY + (maxY - minY) * s) - *(f32 *)(arg1 + 0x28),
                       (minZ + (maxZ - minZ) * s) - *(f32 *)(arg1 + 0x2C),
                       sp18, arg1 + 0x34);

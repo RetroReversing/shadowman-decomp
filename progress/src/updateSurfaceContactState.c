@@ -53,7 +53,7 @@ extern s32 D_800458B4;
 extern s32 D_800458B8;
 extern s32 gFragTimeSteps[];
 extern Model802C3274 *sweepMesh;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern Anim802C3274 effectMatrices;
 extern State802C3274 *D_80075548;
 extern Actor802C3274 levelTarget;
@@ -97,7 +97,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                 rayEnd = levelTarget.position;
                 rayEnd.y -= 120.00001f;
                 func_802403D4(&rayStart, &rayEnd, 1.0f);
-                if (D_8006A588 == 0) {
+                if (sweepHitFlag == 0) {
                     effectMatrices.state->unk410 = 0;
                     effectMatrices.state->unk40C = 0;
                     queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
@@ -109,7 +109,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                 rayEnd = levelTarget.position;
                 rayEnd.y -= 120.00001f;
                 func_802BAAF8(&rayStart, &rayEnd, 1.0f);
-                if (D_8006A588 == 0) {
+                if (sweepHitFlag == 0) {
                     if (++D_800458B8 > 6) {
                         D_80075548->unk410 = 0;
                     }

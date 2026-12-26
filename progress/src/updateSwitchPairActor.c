@@ -55,7 +55,7 @@ extern f32 gFragVelocityScale;
 extern Light51EAC *func_8029F644(Vec51EAC *, f32, u8, u8, u8, s32);
 extern void func_802D2B40(s32);
 extern s32 randomInt(void);
-extern void func_802A1140(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern void spawnSparkParticle(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /* Runs the two-switch lever actor: finds its switch objects, lights and moves the actor on events, and steps its state machine. */
 void updateSwitchPairActor(Object51EAC *object)
@@ -224,7 +224,7 @@ void updateSwitchPairActor(Object51EAC *object)
     pos.x = actor->pos.x + D_8002DD28[i].x;
     pos.y = actor->pos.y + D_8002DD28[i].y;
     pos.z = actor->pos.z + D_8002DD28[i].z;
-    func_802A1140(&pos, &D_8002DD70[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomInt() % 3), 128, 128, 128, 2);
+    spawnSparkParticle(&pos, &D_8002DD70[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomInt() % 3), 128, 128, 128, 2);
   }
 
   }

@@ -1,4 +1,4 @@
-void func_8010B470(f32);
+void turnPlayerMotion(f32);
 extern void *gPlayerMotion;
 
 s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
@@ -56,10 +56,10 @@ s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
     if (!(*(f32 *)0x101FD0 < temp_f8)) {
         if (temp_f8 < *(f32 *)0x101FD4) {
             var_f12 = -var_f12;
-            func_8010B470(var_f12);
+            turnPlayerMotion(var_f12);
         }
     } else {
-        func_8010B470(var_f12);
+        turnPlayerMotion(var_f12);
     }
     return 0;
 }

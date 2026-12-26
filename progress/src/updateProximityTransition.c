@@ -52,7 +52,7 @@ extern u16 D_8004DF18;
 extern s32 gFragTimeSteps[];
 extern u8 D_25EB34;
 extern u8 *D_80052778;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern s32 D_80073368;
 extern s32 currentLevel;
 extern s32 D_800753E4;
@@ -97,7 +97,7 @@ inline static u8 *inline_fn()
     nearOrigin = data->origin;
     nearOrigin.y += *((f32 *) 0x202EF0);
     func_802BAAF8(&nearOrigin, playerPos, 1.0f);
-    if (D_8006A588 != 0)
+    if (sweepHitFlag != 0)
     {
       return;
     }

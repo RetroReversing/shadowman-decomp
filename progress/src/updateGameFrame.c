@@ -12,10 +12,10 @@ typedef struct
 } S_D_209890;
 void func_8010A05C();
 void func_8010BB8C();
-void func_80231DC8(f32, f32, f32);
+void checkZoneTriggers(f32, f32, f32);
 void func_8023934C();
 void readControllerInput(s32 *);
-void func_80242BDC();
+void updateTriggerZones();
 void func_8025349C();
 void func_802534B0();
 void func_8025C2B0();
@@ -72,7 +72,7 @@ extern u8 D_8007DB7E;
   D_8007B000 = 0;
   D_800305BC = (D_800305BC + 1) % 10;
   D_80074BC8[D_800305BC] = gInputPressed;
- do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(activeModelBank, activeTeam, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { stepCount = gFragDecaySteps; if (stepCount > 0) { stepDelta.x = (levelTarget.pos.x - effectAnchorPos.x) / (f32)stepCount; stepDelta.y = (levelTarget.pos.y - effectAnchorPos.y) / (f32)stepCount; stepDelta.z = (levelTarget.pos.z - effectAnchorPos.z) / (f32)stepCount; interpPos = effectAnchorPos; for (stepIdx = 0; stepIdx < gFragDecaySteps; stepIdx++) { interpPos.x += stepDelta.x; interpPos.y += stepDelta.y; interpPos.z += stepDelta.z; func_80231DC8(interpPos.x, interpPos.y, interpPos.z); } } else { func_80231DC8(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z); } } func_802534B0(); if (D_209890[currentLevel].unk18 != 0) { func_80274CD0(D_209890); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = D_80044EB0; if ((*((s32 *) (flags + 0x108))) != 0) { levelTarget.pos.y += *((f32 *) 0x20A198); } func_802610F4(activeTeam); } while (0);
+ do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(activeModelBank, activeTeam, 0); updateTriggerZones(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { checkZoneTriggers(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { stepCount = gFragDecaySteps; if (stepCount > 0) { stepDelta.x = (levelTarget.pos.x - effectAnchorPos.x) / (f32)stepCount; stepDelta.y = (levelTarget.pos.y - effectAnchorPos.y) / (f32)stepCount; stepDelta.z = (levelTarget.pos.z - effectAnchorPos.z) / (f32)stepCount; interpPos = effectAnchorPos; for (stepIdx = 0; stepIdx < gFragDecaySteps; stepIdx++) { interpPos.x += stepDelta.x; interpPos.y += stepDelta.y; interpPos.z += stepDelta.z; checkZoneTriggers(interpPos.x, interpPos.y, interpPos.z); } } else { checkZoneTriggers(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z); } } func_802534B0(); if (D_209890[currentLevel].unk18 != 0) { func_80274CD0(D_209890); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = D_80044EB0; if ((*((s32 *) (flags + 0x108))) != 0) { levelTarget.pos.y += *((f32 *) 0x20A198); } func_802610F4(activeTeam); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (flags + 0x108))) != 0)
   {

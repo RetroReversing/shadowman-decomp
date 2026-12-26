@@ -21,7 +21,7 @@ void queueEffectRequest();
 s32 checkStepperEffectClearance();
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 f32 func_802C880C();
-f32 func_802CA45C();
+f32 probeLevelTargetSweep();
 
 /* Updates the stepper's sweep and decay, then queues the footstep and contact effects for this frame. */
 void updateStepperEffects(void)
@@ -101,7 +101,7 @@ void updateStepperEffects(void)
         }
     }
     soundPos = stepperSoundPos;
-    if (func_802CA45C(soundPos) == 0.0f) {
+    if (probeLevelTargetSweep(soundPos) == 0.0f) {
         queueEffectRequest(soundPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
     if (!(gInputFlags & 4)) {

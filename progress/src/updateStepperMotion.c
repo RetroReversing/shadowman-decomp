@@ -13,7 +13,7 @@ void func_802534E0(A536 *, B536 *);
 void *func_8023904C(void);
 void *func_80239174(void *, B536 *, s32, s32, s32);
 s32 playPositionalSound(s16 arg0, s32 arg1, s32 arg2);
-s32 func_80231D44(f32, f32, f32, B536 *);
+s32 pointInZoneBox(f32, f32, f32, B536 *);
 
 /* Runs a height stepper: idles at rest, waits for its trigger flag, then moves up or down to its target height and stops. */
 void updateStepperMotion(A536 *stepper) {
@@ -70,7 +70,7 @@ void updateStepperMotion(A536 *stepper) {
             data->state = 1;
             func_802534E0(stepper, &data->box);
         }
-        if (func_80231D44(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
+        if (pointInZoneBox(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
             triggeredStepper = stepper;
         }
         break;
@@ -82,7 +82,7 @@ void updateStepperMotion(A536 *stepper) {
             data->state = 1;
             func_802534E0(stepper, &data->box);
         }
-        if (func_80231D44(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
+        if (pointInZoneBox(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
             triggeredStepper = stepper;
         }
         break;

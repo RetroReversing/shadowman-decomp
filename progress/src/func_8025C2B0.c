@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_80107D8C(s32, s32, s32, s32);
 void waitPiDmaDone(void);
-void func_80237AA8(void *);
+void resetFragmentState(void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void func_80268E6C(s32, s32);
@@ -13,7 +13,7 @@ extern s32 D_8005276C;
 extern void *activeSkin;
 extern u8 D_8005EA0F;
 extern s32 activeModelBank;
-extern s32 D_8006973C;
+extern s32 fragPoolCount;
 extern s32 gFragPool;
 extern s32 currentLevel;
 extern u8 effectMatrices[];
@@ -31,8 +31,8 @@ void func_8025C2B0(void) {
     D_8005276C = 1;
     if (temp_v1 != 0) {
         gFragPool = temp_v1;
-        D_8006973C = M2C_FIELD(activeSkin, s16 *, 0x1C);
-        func_80237AA8(activeSkin);
+        fragPoolCount = M2C_FIELD(activeSkin, s16 *, 0x1C);
+        resetFragmentState(activeSkin);
     }
     {
         s32 a0 = activeModelBank;

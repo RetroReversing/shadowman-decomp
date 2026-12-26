@@ -19,7 +19,7 @@ s32 markVisibleFaces(void *, void *, u16, s16, s32);
 void func_80225910(s32);
 void func_802259B0(s32);
 void func_80225A50(s32);
-void func_802387D8(void *);
+void lightObjectVertices(void *);
 extern s32 D_8002C0F0;
 extern Gfx224 *D_8005387C;
 extern Gfx224 *D_80056998;
@@ -48,7 +48,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         return;
     }
     if (rec->flags & 8) {
-        func_802387D8(arg0);
+        lightObjectVertices(arg0);
     }
     if (rec->lists[0] != 0) {
         Gfx224 *dl;

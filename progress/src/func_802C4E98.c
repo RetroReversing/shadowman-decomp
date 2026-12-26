@@ -7,7 +7,7 @@ s32 queueEffectRequest();
 void updateSurfaceContactState();
 void func_802C382C();
 void updateEffectAnchorMotion(f32);
-void func_802C49AC();
+void updateLockOnAimYaw();
 void func_802CC190();
 extern s32 gInputFlags;
 extern s32 gInputPressed;
@@ -38,7 +38,7 @@ void func_802C4E98(void) {
         queueEffectRequest(levelTarget, &effectMatrices, 0x9C, 0xA, 0x2D, 2);
     }
     updateEffectAnchorMotion(*(f32 *)0x21847C);
-    func_802C49AC();
+    updateLockOnAimYaw();
     updateSurfaceContactState();
     if (effectMatrices.unkA == 0) {
         func_802CC190();

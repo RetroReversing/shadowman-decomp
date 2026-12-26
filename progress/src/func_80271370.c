@@ -26,7 +26,7 @@ typedef struct {
     f32 unk34[3][3];
 } Motion71370;
 extern Motion71370 *gPlayerMotion;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern f32 D_8007AFE4;
 typedef struct {
     u8 pad00[0x14];
@@ -209,7 +209,7 @@ void func_80271370(void) {
     sp28[1] = sp18[1];
     sp28[2] += temp_v0->unk2C;
     func_802403D4(sp18, sp28, (f32) D_212078[gPlayerActor->unk40].unk3C);
-    temp_f21 = (f32) D_8006A588;
+    temp_f21 = (f32) sweepHitFlag;
     sweepStartOnlyMode = 0;
     if (!(gPlayerActor->unk10C->unk1C & 0x20)) {
         temp_f22 = 1.0f;

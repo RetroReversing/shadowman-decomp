@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80240418(void *, void *, f32, M2C_UNK); /* extern */
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern u16 D_8007AFB4;
 extern void *gPlayerActor;
 
@@ -23,7 +23,7 @@ s32 func_8026F8FC(void) {
             D_8007AFB4 -= 1;
             M2C_FIELD(gPlayerActor, f32 *, 0x6C) = 0.0f;
             func_80240418(gPlayerActor + 0xE4, gPlayerActor + 0xF0, (f32) M2C_FIELD(gPlayerActor, u8 *, 0x7C), 3);
-            if (D_8006A588 == 1) {
+            if (sweepHitFlag == 1) {
                 M2C_FIELD(gPlayerActor, f32 *, 0x6C) = *(f32 *)(f32 *)0x213F08;
             }
             /* Duplicate return node #7. Try simplifying control flow for better match */

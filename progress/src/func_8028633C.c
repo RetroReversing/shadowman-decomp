@@ -6,7 +6,7 @@ void func_8026F8E8(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
 void func_80273FB8(void);
 void func_802776D8(s32);
 extern u8 *gPlayerMotion;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern Obj_8028633C levelTarget;
 extern u8 *gPlayerActor;
 
@@ -25,7 +25,7 @@ s32 func_8028633C(f32 arg0) {
     sp38.z += sp28.z;
     func_802403F8(&sp28, &sp38, 10.0f, 7);
     func_8026F8E8(sp28, sp38, 0xFF, 0, 0xFF);
-    mode = D_8006A588;
+    mode = sweepHitFlag;
     if (mode == 1) {
         *(s16 *)(gPlayerActor + 0x94) = mode;
         if (arg0 == 0.0f) {

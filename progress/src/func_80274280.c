@@ -6,7 +6,7 @@ void mtxMulPoint(f32, f32, f32, Vec3 *, f32 *);
 void func_802403D4(Vec3 *, Vec3 *, f32);
 extern TypeInfo D_212078[];
 extern s32 sweepStartOnlyMode;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern Cam *gPlayerMotion;
 extern Obj *gPlayerActor;
 
@@ -36,7 +36,7 @@ void func_80274280(void)
     b.z += a.z;
     func_802403D4(&a, &b, r_2);
     sweepStartOnlyMode = 0;
-    if (D_8006A588 == 1)
+    if (sweepHitFlag == 1)
       gPlayerActor->flags |= 0x04000000;
   }
   if (!(gPlayerActor->flags & 0x04000000))

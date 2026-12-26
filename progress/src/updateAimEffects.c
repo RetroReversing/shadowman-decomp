@@ -22,7 +22,7 @@ extern s32 gInputFlags;
 extern u8 D_8002DBD0[];
 extern u8 D_80030E40[];
 extern u8 D_80044EB0[];
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
 extern C7ABC_State effectMatrices;
 extern u8 levelTarget[];
@@ -40,7 +40,7 @@ void startEffectSlot(s32, s32);
 void updateLevelTargetSweep(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
-f32 func_802C9F60(void *);
+f32 sweepLevelTargetHeight(void *);
 f32 func_802CA1E4(void *);
 
 /* Checks the stick and lock flags to queue aim-related effects for the player, and fires exit effects while the input is held. */ void updateAimEffects(void)
@@ -58,7 +58,7 @@ f32 func_802CA1E4(void *);
     f32 y, z;
     f32 pitch, blend;
 
-    horiz = (s32)func_802C9F60(stepperSoundPos);
+    horiz = (s32)sweepLevelTargetHeight(stepperSoundPos);
     vert = (s32)func_802CA1E4(stepperSoundPos);
     inputFlags = D_8002DBD0;
     if (*(s32 *)(inputFlags + 8) != 0)
@@ -155,7 +155,7 @@ f32 func_802CA1E4(void *);
             output.y += *(f32 *)(actor + 0x28);
             output.z += *(f32 *)(actor + 0x2C);
             sweepSegmentAgainstMesh((u8 *)matrix - 0x10, &output, 1.0f);
-            if (D_8006A588 == 0) {
+            if (sweepHitFlag == 0) {
                 if (func_802C7FF4() && func_802C7A50())
                     queueEffectRequest(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
             } else if (func_802C7FF4() && func_802C7A50()) {

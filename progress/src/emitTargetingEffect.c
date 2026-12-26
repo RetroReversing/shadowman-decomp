@@ -50,7 +50,7 @@ extern void transformPointByMatrix(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void sweepSegmentAgainstMesh(void *, Vec3f *, f32);
 extern void aimSlotAtLockOnTarget(s32, Vec3f *, Vec3f *);
 extern void addSlotMuzzleOffset(Vec3f *, s32);
-extern void *func_802A1140(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern void *spawnSparkParticle(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 spawnEffectNode(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void playSpiritSound(void *, s32);
@@ -188,7 +188,7 @@ void emitTargetingEffect(s32 mode)
       x = inline_fn(*((f32 *) 0x20DE78)) + (*((f32 *) 0x20DE7C));
       y = randomFloatUpTo(*((f32 *) 0x20DE80)) + (*((f32 *) 0x20DE84));
       i++;
-      func_802A1140(&position, &velocity, 0.96f, x, y, 0x1C, (f32) (randomInt() % 3), color, color, color, 0);
+      spawnSparkParticle(&position, &velocity, 0.96f, x, y, 0x1C, (f32) (randomInt() % 3), color, color, color, 0);
     }
     while (i < 4U);
     i = 0;
@@ -212,7 +212,7 @@ void emitTargetingEffect(s32 mode)
       x = inline_fn(*((f32 *) 0x20DE94)) + (*((f32 *) 0x20DE98));
       y = inline_fn(*((f32 *) 0x20DE9C)) + (*((f32 *) 0x20DEA0));
       i++;
-      func_802A1140(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomInt() % 3), color, color, color, 0);
+      spawnSparkParticle(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomInt() % 3), color, color, color, 0);
     }
     while (i < 0x14U);
     func_8022B114(3, bias, bias, 0.0f);

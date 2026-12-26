@@ -3,7 +3,7 @@ extern char gRotationMatrix[];
 extern char D_80031C50[];
 extern int D_80072BFC;
 extern char *cameraTargets;
-extern float D_80075584;
+extern float lockOnAimYaw;
 extern int D_8007B0F8;
 extern char D_8002DC0C[];
 void addSpotLightToRooms();
@@ -30,7 +30,7 @@ body:
         sp10[1] = p[0x28 / 4];
         D_80072BFC = 1;
         sp10[2] = p[0x2C / 4];
-        setYRotationMatrix(D_80075584);
+        setYRotationMatrix(lockOnAimYaw);
         func_802397D0((f32 *)&gRotationMatrix);
         q = (int *)&D_8002DC0C;
         func_8023981C((f32 *)q);

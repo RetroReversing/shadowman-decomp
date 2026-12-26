@@ -10,13 +10,13 @@ extern s32 gInputPressed;
 extern s32 D_8002DBD0;
 extern s32 D_800458AC;
 extern s32 gFragTimeSteps;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
 extern s32 levelTarget;
 extern s32 D_8007BD90;
 extern s32 effectSide;
-extern void *D_8007BE7C;
+extern void *followActor;
 extern f32 gFragVelocityScale;
 typedef struct 
 {
@@ -52,7 +52,7 @@ void updateTargetEffects(void)
   s32 *temp_1;
   s32 *temp_2;
   s8 *temp2;
-  actorState = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) D_8007BE7C) + 0x88)))) + 0xC));
+  actorState = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) followActor) + 0x88)))) + 0xC));
   localOffset.v[0] = 0.0f;
   localOffset.v[1] = *((f32 *) 0x218590);
   localOffset.v[2] = *((f32 *) 0x218594);
@@ -82,7 +82,7 @@ void updateTargetEffects(void)
   localOffset.v[2] += radius;
   localOffset.v[0] += radius;
   sweepSegmentAgainstMesh(targetPos, localOffset.v, 5.0f);
-  if (D_8006A588 == 0)
+  if (sweepHitFlag == 0)
   {
     queueEffectRequest(inline_fn(), &effectMatrices, 0x12, 0xA, 0x28, 2);
   }

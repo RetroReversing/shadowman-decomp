@@ -21,7 +21,7 @@ extern Src418 *activeObject;
 extern s32 activeSkin;
 extern Obj418 *sweepMesh;
 extern State418 sweepState;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern s32 sweepStopOnHit;
 extern s32 sweepFilterFlags;
 void func_8024059C(s32, s32, f32, State418 *);
@@ -70,5 +70,5 @@ fail:
         sweepStopOnHit = 1;
         func_802412CC();
     }
-    return D_8006A588;
+    return sweepHitFlag;
 }

@@ -34,7 +34,7 @@ extern s32 D_800458F0;
 extern Body *gPlayerMotion;
 extern Entity *gPlayerActor;
 extern u8 D_8007DC04;
-extern s16 D_8007B0A2;
+extern s16 lastNearestNode;
 extern u8 D_80052777;
 extern f32 levelTarget[];
 extern const EntityType D_212078[];
@@ -113,7 +113,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         func_80277400(2);
         if (gPlayerActor->state == 2) {
             gPlayerActor->unk94 = 0;
-            if (gPlayerActor->unk16 == D_8007B0A2) {
+            if (gPlayerActor->unk16 == lastNearestNode) {
                 gPlayerActor->unk70 = levelTarget[9];
                 gPlayerActor->unk74 = levelTarget[10];
                 gPlayerActor->unk78 = levelTarget[11];

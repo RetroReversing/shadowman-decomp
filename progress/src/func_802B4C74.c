@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 randomInt();                                /* extern */
 f32 randomFloatRange(f32);                             /* extern */
 f32 randomFloatUpTo(f32);                             /* extern */
-M2C_UNK func_802A1140(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
+M2C_UNK spawnSparkParticle(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_802A7CD4();                            /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
@@ -49,6 +49,6 @@ void func_802B4C74(void *arg0) {
         temp_fs0f = randomFloatUpTo(temp_fs1f) + temp_fs1f;
         var_s0 += 1;
         temp_fs0 = randomFloatRange(temp_fs1) + *(f32 *)0x216AB4;
-        func_802A1140(sp30, sp40, 0.985f, temp_fs0f, temp_fs0, 0x1C, (f32) (randomInt() % 3), 0xFF, 0xFF, 0xFF, 1);
+        spawnSparkParticle(sp30, sp40, 0.985f, temp_fs0f, temp_fs0, 0x1C, (f32) (randomInt() % 3), 0xFF, 0xFF, 0xFF, 1);
     } while (var_s0 < 6U);
 }

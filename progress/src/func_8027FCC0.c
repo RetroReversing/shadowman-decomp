@@ -21,7 +21,7 @@ void updatePlayerDamage(void);
 void func_80270E0C(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
-void func_80280478(void);
+void updatePlayerMoveSpeed(void);
 s32 func_802745C4(s32, s32, s32, s32);
 s32 randomInt(void);
 void func_80270090(u8);
@@ -206,5 +206,5 @@ s32 __repair_result_mode;
     }
     M2C_FIELD(gPlayerActor->animation, u16 *, 0x1C) |= 0x60;
     func_80273E28();
-    func_80280478();
+    updatePlayerMoveSpeed();
 }

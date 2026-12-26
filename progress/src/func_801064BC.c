@@ -29,8 +29,8 @@ typedef struct {
 void func_80106490(void *, s32, s32);
 void func_801062CC(void *, void *, s32);
 void func_80107120(void);
-void func_801073F4(void *, void *);
-void func_801079E0(s32, s32, s32, s32, s32, s32);
+void listAppend(void *, void *);
+void tlbSetEntry(s32, s32, s32, s32, s32, s32);
 void func_80116EB0(void *, void *, s32);
 void func_80118370(u32, u32);
 void func_80118410(u32, u32);
@@ -55,7 +55,7 @@ void func_801064BC(void) {
     D_8004B420.list[1] = 0;
     D_8004B420.list[0] = 0;
     for (i = 0; i < 0x90; i++) {
-        func_801073F4(D_8004B420.list, &D_8004B420.nodes[i]);
+        listAppend(D_8004B420.list, &D_8004B420.nodes[i]);
         D_8004B420.nodes[i].id = i;
     }
     osCreateMesgQueue(D_8004B420.q0, D_8004B420.msgs0, 0x21);
@@ -69,7 +69,7 @@ void func_801064BC(void) {
     D_8004B420.unk15FC = 0;
     if (D_80000318 > 0x5FFFFF) {
         func_801062CC(D_B1DEFBE0, (void *)0x80600000, D_8004B420.unk1602 << 12);
-        func_801079E0(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
+        tlbSetEntry(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
         D_8004B420.unk1614 = 1;
     }
     osWritebackDCacheAll();

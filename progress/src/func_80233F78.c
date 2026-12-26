@@ -15,7 +15,7 @@ typedef struct {
     f32 width, height;
     f32 invAspect;
 } Camera;
-void func_80234780(void);
+void updateStepHeightFootprint(void);
 void mtxFromAngles(f32 *, f32 *);
 void func_80239D9C(f32 *, f32 *);
 extern Camera *stepHeightState;
@@ -69,5 +69,5 @@ void func_80233F78(Camera *cam)
     cam->scaledZ.y = cam->view[7];
     cam->scaledZ.z = cam->view[8];
     cam->scaledPos.z = cam->viewPos.z;
-    func_80234780();
+    updateStepHeightFootprint();
 }

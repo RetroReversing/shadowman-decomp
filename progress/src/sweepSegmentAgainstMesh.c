@@ -19,7 +19,7 @@ extern s32 activeSkin;
 extern T_401D0 *sweepMesh;
 extern S_401D0 sweepState;
 extern S_401D0 D_8006A5C0;
-extern s32 D_8006A588;
+extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
@@ -29,7 +29,7 @@ f32 sweepSegmentAgainstMesh(s32 arg0, s32 arg1, f32 arg2) {
     sweepMesh = activeObject->unk_64;
     activeSkin = activeObject->unk_6C;
     if (sweepMesh == NULL || sweepMesh->unk_3E != 2) {
-        D_8006A588 = 0;
+        sweepHitFlag = 0;
         return 0.0f;
     }
     if (sweepFilterFlags & 1) {

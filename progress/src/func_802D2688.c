@@ -9,7 +9,7 @@ extern f32 D_8007C310;
 extern f32 D_8007C314;
 extern f32 D_8007DB88[];
 
-void func_8023A154(f32, f32, f32, f32 *, void *);
+void transformVecByMatrix(f32, f32, f32, f32 *, void *);
 
 void func_802D2688(s32 arg0, s32 arg1) {
     f32 vec[3];
@@ -17,7 +17,7 @@ void func_802D2688(s32 arg0, s32 arg1) {
     f32 *p;
     f32 temp;
 
-    func_8023A154(D_8007C30C, D_8007C310, D_8007C314, &vec[0], D_8007C1AC);
+    transformVecByMatrix(D_8007C30C, D_8007C310, D_8007C314, &vec[0], D_8007C1AC);
     temp = vec[0];
     scale = effectAmountRate;
     p = (f32 *)(D_8007C1AC - 0x254);

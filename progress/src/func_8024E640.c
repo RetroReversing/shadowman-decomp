@@ -6,7 +6,7 @@ typedef struct {
 s32 randomInt();
 f32 randomFloatUpTo(f32);
 s32 updateAndDrawActor();
-s32 func_802A1140(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawnSparkParticle(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 D_2030A4[];
 extern s32 gUpdateFlags;
 inline static s8 *inline_fn(void *arg0)
@@ -45,6 +45,6 @@ void func_8024E640(void *arg0)
     sp40[3] = sp40[0] * randomFloatUpTo(temp_fs0);
     sp40[4] = sp40[1] * randomFloatUpTo(temp_fs0);
     sp40[5] = sp40[2] * randomFloatUpTo(temp_fs0);
-    func_802A1140(inline_fn(temp_s0) + 0x24, &sp40[3], 0.98f, 16.0f, *((f32 *) 0x2030B4), 0x1C, (f32) (randomInt() % 3), 0xB4, 0xA, 5, 2);
+    spawnSparkParticle(inline_fn(temp_s0) + 0x24, &sp40[3], 0.98f, 16.0f, *((f32 *) 0x2030B4), 0x1C, (f32) (randomInt() % 3), 0xB4, 0xA, 5, 2);
   }
 }

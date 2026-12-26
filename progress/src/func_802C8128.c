@@ -38,11 +38,11 @@ extern u8 stepperSoundPos[];
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
 s32 func_802C7FF4(void);
-f32 func_802C9F60(void *);
+f32 sweepLevelTargetHeight(void *);
 f32 func_802CA1E4(void *);
 
 void func_802C8128(void) {
-    s32 first = (s32)func_802C9F60(stepperSoundPos);
+    s32 first = (s32)sweepLevelTargetHeight(stepperSoundPos);
     s32 second = (s32)func_802CA1E4(stepperSoundPos);
     if (D_8002DBD0.first != 0) {
         first = 0;

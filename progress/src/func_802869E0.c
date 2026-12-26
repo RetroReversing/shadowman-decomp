@@ -47,12 +47,12 @@ u16 func_8010BABC(u16);
 void func_8010BD70(Boss *, s32);
 void func_8010BF6C(Boss *);
 void func_8010C0E8(Boss *);
-u8 func_8010C35C(Boss *);
-s16 func_8010C8C8(Vec3 *, f32);
+u8 updateWalkerSteering(Boss *);
+s16 findNearestPathNode(Vec3 *, f32);
 void func_8010CDA8(Player *, Boss *);
 void func_8010D13C(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
-void *func_8010D6F8(Boss *, void **, s32);
+void *pickMotionEntry(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
 void func_8010E7D8(Boss *, void *);
 void applyActorScale(Obj *);
@@ -128,7 +128,7 @@ void func_802869E0(void)
         D_8004EC85 = 1;
         func_8010D13C(D_8007B1E0, D_8007B1E0->anim74, D_800347C0);
         gPlayerActor->flags &= ~0x40000;
-        D_8007B1E0->field28 = func_8010C8C8(&gPlayerMotion->pos, 2000.0f);
+        D_8007B1E0->field28 = findNearestPathNode(&gPlayerMotion->pos, 2000.0f);
         D_8007B1E0->field170++;
     }
     if ((gPlayerActor->mode != 0xD && gPlayerActor->mode != 0xE) || D_209890[currentLevel].field8 == 1) {
@@ -166,7 +166,7 @@ void func_802869E0(void)
                     func_8010D1A0(D_8007B1E0);
                     anims[0] = D_800349C4;
                     anims[1] = D_80034A14;
-                    next = func_8010D6F8(D_8007B1E0, anims, 2);
+                    next = pickMotionEntry(D_8007B1E0, anims, 2);
                     if (next != NULL) {
                         func_8010D13C(D_8007B1E0, D_8007B1E0->animBC, next);
                     }
@@ -221,7 +221,7 @@ void func_802869E0(void)
         break;
     case 20:
         func_8010BD70(D_8007B1E0, D_8007B1E0->field68[1]);
-        if (func_8010C35C(D_8007B1E0) == 0) {
+        if (updateWalkerSteering(D_8007B1E0) == 0) {
             break;
         }
         /* fall through */

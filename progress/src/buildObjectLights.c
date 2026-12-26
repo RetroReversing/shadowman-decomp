@@ -13,7 +13,7 @@ extern s32 D_80069838;
 extern Color D_80069730, D_8005E9E4;
 extern f32 D_8002D2C8, D_8002D2CC, D_8002D2D0;
 extern PointLight *gFragPool;
-extern u32 D_8006973C;
+extern u32 fragPoolCount;
 void *allocVertexScratch(s32);
 
 /* Allocates the light set for an object: fills in ambient light, adds the directional light when flagged, then adds nearby point lights from the pool, up to six lights. */ void buildObjectLights(Instance *obj)
@@ -52,7 +52,7 @@ pos.y = vx * m->m[1][0] + vy * m->m[1][1] + vz * m->m[1][2] + m->t.y;
 z = vx * m->m[2][0] + vy * m->m[2][1] + vz * m->m[2][2] + m->t.z;
 pos.x = x; pos.z = z;}
         p = gFragPool;
-        for (i = 0; i < D_8006973C; i++, p++) {
+        for (i = 0; i < fragPoolCount; i++, p++) {
             f32 dist, k;
             if (p->id == -1) continue;
             d.x = pos.x - p->pos.x;

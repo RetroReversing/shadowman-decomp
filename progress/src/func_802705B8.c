@@ -39,7 +39,7 @@ extern s32 D_800311FC;
 extern s32 currentLevel;
 extern KindInfo D_212078[];
 extern WeaponInfo D_209890[];
-extern s16 D_8007B0A2;
+extern s16 lastNearestNode;
 extern f32 D_8007B0A4;
 extern f32 D_8007B00C;
 extern f32 D_8007B010;
@@ -91,10 +91,10 @@ void func_802705B8(s32 arg0) {
             return;
         }
         if (gPlayerActor->unk22 == -2) {
-            gPlayerActor->unk18 = D_8007B0A2;
+            gPlayerActor->unk18 = lastNearestNode;
         }
         node = gPlayerActor->node;
-        if (gPlayerActor->unk18 == D_8007B0A2 && D_800311FC == gPlayerActor->unk18) {
+        if (gPlayerActor->unk18 == lastNearestNode && D_800311FC == gPlayerActor->unk18) {
             link = D_8003694C[node];
             if (link == -1) {
                 if (gPlayerActor->kind == 0x24 && randomInt() % 100 < 50 && (gPlayerActor->unk48 & 0x1000)) {
@@ -197,7 +197,7 @@ void func_802705B8(s32 arg0) {
         if (func_80276148() != 9 && func_80276148() >= 7 && !(gPlayerActor->unk48 & 0x800) && gPlayerActor->unk4F == 0 &&
             (randomInt() & 0x7F) > 60) {
             gPlayerActor->unk4F = (randomInt() & 3) + 2;
-            gPlayerActor->unk18 = gPlayerActor->unk22 = D_8007B0A2;
+            gPlayerActor->unk18 = gPlayerActor->unk22 = lastNearestNode;
         }
         if (func_80276148() != 9) {
             if (gPlayerActor->unkC != 0) {
@@ -207,7 +207,7 @@ void func_802705B8(s32 arg0) {
             func_80273FB8();
             return;
         }
-        gPlayerActor->unk18 = gPlayerActor->unk22 = D_8007B0A2;
+        gPlayerActor->unk18 = gPlayerActor->unk22 = lastNearestNode;
         return;
     }
     gPlayerActor->unk44 &= ~0x40;

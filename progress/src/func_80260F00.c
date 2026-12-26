@@ -1,7 +1,7 @@
 typedef struct { s16 type; s16 id; f32 box[6]; } E80260F00;
 typedef struct { u8 pad0[0xC]; E80260F00 *entries; u8 pad10[0x12]; s16 count; } H80260F00;
 void modelSlotRequest(s32, s32, s32);
-s32 func_80231D44(f32, f32, f32, f32 *);
+s32 pointInZoneBox(f32, f32, f32, f32 *);
 s32 func_80231C20(f32 *, s32);
 extern H80260F00 *activeSkin;
 extern s32 activeModelBank;
@@ -21,7 +21,7 @@ void func_80260F00(void) {
     e = activeSkin->entries;
     while (i < activeSkin->count) {
         if (e->type == 5) {
-            if (func_80231D44(stepHeightState[0], stepHeightState[1], stepHeightState[2], e->box) != 0) {
+            if (pointInZoneBox(stepHeightState[0], stepHeightState[1], stepHeightState[2], e->box) != 0) {
                 found = 0;
                 for (j = 0; j < n; j++) {
                     if (D_80074CF8[j] == e->id) {

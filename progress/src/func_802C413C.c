@@ -7,7 +7,7 @@ extern s32 D_800458AC;
 extern Ctl D_80044EB0;
 extern Actor effectMatrices;
 extern Body levelTarget;
-void func_8023A154(f32, f32, f32, void *, void *);
+void transformVecByMatrix(f32, f32, f32, void *, void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 void func_802C413C(void) {
@@ -16,7 +16,7 @@ void func_802C413C(void) {
     if ((gInputFlags & 0x80) && D_800458AC == 0 && D_80044EB0.unk16 != 0 && D_80044EB0.unk0 != 0) {
         effectMatrices.anim->unk410 = 0;
         effectMatrices.anim->unk40C = 0;
-        func_8023A154(levelTarget.x, levelTarget.y, levelTarget.z, out, levelTarget.m);
+        transformVecByMatrix(levelTarget.x, levelTarget.y, levelTarget.z, out, levelTarget.m);
         D_800458AC = 1;
         if (gInputFlags & 1) {
             levelTarget.x = 0;

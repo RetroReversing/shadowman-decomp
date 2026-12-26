@@ -4,7 +4,7 @@ s32 readStreamU32(s32);
 s16 readStreamS16(s32);
 s32 readStreamU8(s32);
 f32 readStreamF32(s32);
-s32 func_80233D40(s32);
+s32 readStreamS32(s32);
 typedef struct 
 {
   f32 f;
@@ -88,7 +88,7 @@ void readEntityTable(E *entries, s32 unusedArg1, s32 dataBase, unsigned long ver
     entries[i].r = readStreamS16(entityStream);
     entries[i].k = readStreamS16(entityStream) * (1.0f / 4096.0f);
     entries[i].l = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    entries[i].g = func_80233D40(entityStream);
+    entries[i].g = readStreamS32(entityStream);
     type = entries[i].type;
     if (type < 6)
     {

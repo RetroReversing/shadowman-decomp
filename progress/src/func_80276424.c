@@ -25,7 +25,7 @@ M2C_UNK renderObject(void *);              /* extern */
 M2C_UNK updateObjectMotion(void *);                      /* extern */
 M2C_UNK applyActorScale(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
-M2C_UNK func_8023DD00(void *, void *);              /* extern */
+M2C_UNK updateActorAnimSlots(void *, void *);              /* extern */
 M2C_UNK func_8023E2AC(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
 M2C_UNK func_80246720(void *, void *);              /* extern */
@@ -249,7 +249,7 @@ void func_80276424(Obj *arg0) {
                 goto part2;
             }
             func_80246720(gPlayerActor->m10C, a);
-            func_8023DD00(a, gPlayerActor->m10C);
+            updateActorAnimSlots(a, gPlayerActor->m10C);
         }
         updateObjectMotion(a);
     }

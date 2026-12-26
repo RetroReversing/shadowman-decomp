@@ -2,7 +2,7 @@ typedef struct { u8 state; u8 flag5pad; s16 id; u8 b4; u8 b5; s16 h6; s16 h8; s1
 typedef struct { char pad[8]; S *p; } Obj;
 typedef struct { f32 x, y, z; } P;
 typedef struct { char pad0[6]; u8 unk6; char pad7[0x85]; u8 unk8C; } G;
-s32 func_80231D44(f32, f32, f32, void *);
+s32 pointInZoneBox(f32, f32, f32, void *);
 s32 func_80108B80(void);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802391FC(void *);
@@ -17,7 +17,7 @@ void func_80109AD4(Obj *a) {
 
     if ((gUpdateFlags & 1) && D_800458F0 == 0 && pendingLevel.unk6 != 1 && pendingLevel.unk8C != 5 &&
         s != 0 && s->state != 2 && s->id != D_8004DF18 &&
-        func_80231D44(stepHeightState->x, stepHeightState->y, stepHeightState->z, s->box)) {
+        pointInZoneBox(stepHeightState->x, stepHeightState->y, stepHeightState->z, s->box)) {
         if (s->state == 1) {
             s->state = 2;
             return;

@@ -5,7 +5,7 @@ typedef struct { u8 p0[8]; s16 unk8; u8 pA[0x2A]; } Row61DB8;
 void *queuePointEffect(s32, s32, s32);
 u32 randomInt(void);
 s8 *memsetBytes(s8 *, s8, s32);
-void *func_80233CD8(s32, s32);
+void *findModelBankObject(s32, s32);
 Obj61DB8 *spawnObjectFromDef(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
 s32 gameFlagIsSet(s32);
@@ -52,7 +52,7 @@ static inline void unused61DB8(void) {
     if (objType == 0x171) {
         if (gameFlagIsSet(0xA0)) return 0;
     }
-    activeObject = func_80233CD8(activeModelBank, record->unk24);
+    activeObject = findModelBankObject(activeModelBank, record->unk24);
     if (activeObject == 0) return 0;
     modelSlotRequest(activeModelBank, record->unk24, 1);
     obj = spawnObjectFromDef(pos, vel, objType, record->unk18, record->unk1C, &D_203A10[objType]);

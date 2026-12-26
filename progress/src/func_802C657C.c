@@ -17,7 +17,7 @@ s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK func_802C413C();                            /* extern */
-M2C_UNK func_802C49AC();                            /* extern */
+M2C_UNK updateLockOnAimYaw();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
 extern M2C_UNK levelTarget;
@@ -34,5 +34,5 @@ void func_802C657C(void) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
     }
     updateSurfaceContactState();
-    func_802C49AC();
+    updateLockOnAimYaw();
 }

@@ -52,7 +52,7 @@ extern CameraSubject effectMatrices;
 extern CameraObject *cameraTargets;
 extern CameraPlayer levelTarget;
 extern f32 D_80075580;
-extern f32 D_80075584;
+extern f32 lockOnAimYaw;
 extern s32 D_800755F8;
 
 static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
@@ -128,9 +128,9 @@ void func_802630C8(Camera *arg0) {
             D_80030E34 = 1;
         }
         if (D_80030E34 < 3) {
-            setYRotationMatrix(D_80075584 + D_80030C78 * 60);
+            setYRotationMatrix(lockOnAimYaw + D_80030C78 * 60);
         } else {
-            setYRotationMatrix(D_80075584);
+            setYRotationMatrix(lockOnAimYaw);
         }
     }
     if ((D_80044FB8 != 0) || (effectMatrices.flags & 0x200) || (effectMatrices.mode == 0x40)) {

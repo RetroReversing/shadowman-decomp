@@ -17,11 +17,11 @@ extern u8 effectMatrices[];
 extern Music *activeSkin;
 extern s32 D_800312C0;
 extern s32 gFragPool;
-extern s32 D_8006973C;
+extern s32 fragPoolCount;
 void func_80109D88(void);
 void modelSlotRequest(s32, s32, s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80237AA8(void);
+void resetFragmentState(void);
 void func_80277800(s32 arg0) {
     func_80109D88();
     D_8005276C = 1;
@@ -44,7 +44,7 @@ void func_80277800(s32 arg0) {
     D_800312C0 = 100;
     if (activeSkin->unk10 != 0) {
         gFragPool = activeSkin->unk10;
-        D_8006973C = activeSkin->unk1C;
-        func_80237AA8();
+        fragPoolCount = activeSkin->unk1C;
+        resetFragmentState();
     }
 }

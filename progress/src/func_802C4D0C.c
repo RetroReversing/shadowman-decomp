@@ -2,7 +2,7 @@ extern void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 void updateSurfaceContactState(void);
 void func_802C382C(void);
 void updateEffectAnchorMotion(f32);
-void func_802C49AC(void);
+void updateLockOnAimYaw(void);
 void func_802CC190(void);
 extern s32 gInputFlags;
 extern s32 gInputPressed;
@@ -28,7 +28,7 @@ void func_802C4D0C(void) {
         D_800458AC = 1;
         queueEffectRequest(&levelTarget, &effectMatrices, 0x94, 0xA, 0x2D, 2);
     }
-    func_802C49AC();
+    updateLockOnAimYaw();
     updateEffectAnchorMotion(*(f32 *)0x218474);
     if (gInputPressed & 0x40) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0x99, 0xA, 0x2D, 2);
