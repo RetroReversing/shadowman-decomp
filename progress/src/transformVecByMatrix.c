@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transformVecByMatrix(f32 arg0, f32 arg1, f32 arg2, void *arg3, void *arg4) {
+void func_8023A154(f32 arg0, f32 arg1, f32 arg2, void *arg3, void *arg4) {
     M2C_FIELD(arg3, f32 *, 0) = (f32) ((arg0 * M2C_FIELD(arg4, f32 *, 0)) + (arg1 * M2C_FIELD(arg4, f32 *, 0xC)) + (arg2 * M2C_FIELD(arg4, f32 *, 0x18)));
     M2C_FIELD(arg3, f32 *, 4) = (f32) ((arg0 * M2C_FIELD(arg4, f32 *, 4)) + (arg1 * M2C_FIELD(arg4, f32 *, 0x10)) + (arg2 * M2C_FIELD(arg4, f32 *, 0x1C)));
     M2C_FIELD(arg3, f32 *, 8) = (f32) ((arg0 * M2C_FIELD(arg4, f32 *, 8)) + (arg1 * M2C_FIELD(arg4, f32 *, 0x14)) + (arg2 * M2C_FIELD(arg4, f32 *, 0x20)));
