@@ -2,7 +2,7 @@ void modelSlotRequest(void *, void *, s32);
 void cameraUpdate(void *);
 void func_802630C8(void *);
 void func_8026304C(void *);
-void func_802D2254(void);
+void updateCameraView(void);
 void func_80263CB0(void *);
 void func_80263DFC(void *);
 void updateCameraOrbit(void *);
@@ -53,7 +53,7 @@ Lcase2:
   func_80233F78(&D_800751C8);
   goto Lskip;
 Lcase3:
-  func_802D2254();
+  updateCameraView();
   goto Lskip;
 Lcase4:
   func_80263CB0(&D_800753E8);

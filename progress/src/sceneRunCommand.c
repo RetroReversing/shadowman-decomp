@@ -31,7 +31,7 @@ extern u8 D_8004ADF8[];
 extern u8 *D_80052778;
 extern void *D_80045930[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
-extern void *D_8007BF58;
+extern void *cameraState;
 extern u8 D_8005E9E4[3], D_80069730[3];
 extern u8 D_8007C2E1, D_8007DB7E, D_8007DC04, D_80045C48, D_80045C50, D_8002C1BC;
 extern f32 D_80045C4C;
@@ -267,9 +267,9 @@ void *sceneRunCommand(Command472C *cmd)
         func_80107D8C(0x28, -1, 1, 0x7f);
         waitPiDmaDone();
         func_8022F360();
-        if (D_8007BF58 != NULL) {
-            func_8022FE7C(D_8007BF58);
-            D_8007BF58 = NULL;
+        if (cameraState != NULL) {
+            func_8022FE7C(cameraState);
+            cameraState = NULL;
         }
         D_8007DC08 = 2;
         D_8002C1BC = 1;

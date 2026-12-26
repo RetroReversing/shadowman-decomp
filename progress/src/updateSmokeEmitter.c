@@ -49,7 +49,7 @@ extern f32 randomFloatRange(f32);
 extern f32 randomFloatUpTo(f32);
 extern void *spawnEffect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
-extern void func_802A6508(SmokeActor *, s32);
+extern void playTableSound(SmokeActor *, s32);
 extern void updateCollisionOwner(SmokeActor *);
 extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
 
@@ -102,7 +102,7 @@ f32 __repair_phase_randomA;
             actor->timer = spread_1;
             spawnEffect(0x2D, &position, &velocity, randomFloatUpTo(early) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &effectSourcePoints, 150.0f, 0x14, 1, 0x13, 0);
-            func_802A6508(actor, 0x41);
+            playTableSound(actor, 0x41);
         }
         i = 0;
         if (actor->emissionTime > 0.0f) {

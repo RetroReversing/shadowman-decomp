@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK releaseProjectile(void *);                      /* extern */
 M2C_UNK updateCollisionOwner();                            /* extern */
 extern M2C_UNK D_8007DB88;
 
@@ -26,6 +26,6 @@ void func_802AE82C(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
     }
     if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
     }
 }

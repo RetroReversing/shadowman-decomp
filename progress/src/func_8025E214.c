@@ -23,7 +23,7 @@ typedef struct {
 
 extern s32 func_801186D0(char *, const char *, ...);
 extern void func_8011BFB0(char *, const char *);
-extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
+extern void queueSprite(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawTextString(const void *, char *, s32, s32, s32, Color, f32, f32);
 extern const char *func_802DB2C4(u16);
@@ -52,7 +52,7 @@ void func_8025E214(void) {
     s32 col;
     s32 i;
 
-    func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
+    queueSprite(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
     if (++D_80074C33 >= 12) {
         D_80074C33 = 0;
     }
@@ -65,7 +65,7 @@ void func_8025E214(void) {
         color.r = 255;
         color.g = color.b = 0;
     }
-    func_8021F8CC(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
+    queueSprite(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
     if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
         textY = 0;
@@ -126,7 +126,7 @@ void func_8025E214(void) {
                         color.a = 128;
                     }
                 }
-                func_8021F8CC(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
+                queueSprite(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
             }
         }
     }

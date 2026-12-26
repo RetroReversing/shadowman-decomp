@@ -37,46 +37,49 @@ inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
-void func_802C93DC(void)
+/* Per-frame update for the target marker's effects: rotates a local offset
+ * into world space to test for a hit, sweeps the sweep filter, drifts the
+ * bob value, and queues effects for input and state flags. */
+void updateTargetMarkerEffects(void)
 {
-  Vec3 v;
-  Vec3 t;
-  f32 r;
-  u8 *s3;
-  s3 = *((u8 **) ((*((u8 **) (((u8 *) D_8007BE7C) + 0x88))) + 0xC));
-  v.x = 0.0f;
-  v.y = *((f32 *) 0x2185A8);
-  v.z = *((f32 *) 0x2185AC);
+  Vec3 localOffset;
+  Vec3 worldPos;
+  f32 radius;
+  u8 *state;
+  state = *((u8 **) ((*((u8 **) (((u8 *) D_8007BE7C) + 0x88))) + 0xC));
+  localOffset.x = 0.0f;
+  localOffset.y = *((f32 *) 0x2185A8);
+  localOffset.z = *((f32 *) 0x2185AC);
   func_80239A3C(effectTarget.rot);
-  mtx_mul(&t, &v, D_8002D390);
-  r = *((f32 *) 0x2185B0);
-  t.x += effectTarget.pos.x;
-  t.y += effectTarget.pos.y;
-  t.z += effectTarget.pos.z;
-  if (func_802BAAF8(&effectTarget.pos, &t, r) != 0.0f)
+  mtx_mul(&worldPos, &localOffset, D_8002D390);
+  radius = *((f32 *) 0x2185B0);
+  worldPos.x += effectTarget.pos.x;
+  worldPos.y += effectTarget.pos.y;
+  worldPos.z += effectTarget.pos.z;
+  if (func_802BAAF8(&effectTarget.pos, &worldPos, radius) != 0.0f)
   {
     queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  v = effectTarget.pos;
+  localOffset = effectTarget.pos;
   sweepFilterFlags = 3;
-  v.y += *((f32 *) 0x2185B4);
-  v.z += r;
-  v.x += r;
-  if (func_802403D4(&effectTarget.pos, &v, 5.0f) == 0.0f)
+  localOffset.y += *((f32 *) 0x2185B4);
+  localOffset.z += radius;
+  localOffset.x += radius;
+  if (func_802403D4(&effectTarget.pos, &localOffset, 5.0f) == 0.0f)
   {
     queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
   {
-    f32 d;
+    f32 bobValue;
     if (D_8007BE30 == -1)
     {
-      d = *(f32 *)((s8 *)&D_8007BD90 + 4) + gFragVelocityScale * *(f32 *)0x2185B8;
-      *(f32 *)((s8 *)&D_8007BD90 + 4) = d;
+      bobValue = *(f32 *)((s8 *)&D_8007BD90 + 4) + gFragVelocityScale * *(f32 *)0x2185B8;
+      *(f32 *)((s8 *)&D_8007BD90 + 4) = bobValue;
     }
     else
     {
-      d = *(f32 *)((s8 *)&D_8007BD90 + 4) - gFragVelocityScale * *(f32 *)0x2185BC;
-      *(f32 *)((s8 *)&D_8007BD90 + 4) = d;
+      bobValue = *(f32 *)((s8 *)&D_8007BD90 + 4) - gFragVelocityScale * *(f32 *)0x2185BC;
+      *(f32 *)((s8 *)&D_8007BD90 + 4) = bobValue;
     }
   }
   if (gInputPressed & 0x80)
@@ -95,10 +98,8 @@ void func_802C93DC(void)
   {
     queueEffectRequest(&effectTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
   }
-  if ((((u32) (s3[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
+  if ((((u32) (state[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
   {
     playPositionalSound(0x130, &stepperSoundPos, 0);
   }
 }
-
-

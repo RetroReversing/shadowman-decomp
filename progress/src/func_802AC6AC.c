@@ -35,8 +35,8 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void spawnEffect(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *spawnSparkle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
-void func_802A6448(O2AC6AC *);
-void func_802A6508(O2AC6AC *, s32);
+void releaseProjectile(O2AC6AC *);
+void playTableSound(O2AC6AC *, s32);
 void updateCollisionOwner(O2AC6AC *);
 extern s32 effectSourcePoints;
 extern T2AC6AC D_8007DB88;
@@ -94,7 +94,7 @@ void func_802AC6AC(O2AC6AC *arg0)
 
       if (!(arg0->flags & 4))
       {
-        func_802A6508(arg0, 0x35);
+        playTableSound(arg0, 0x35);
         arg0->flags |= 4;
       }
       arg0->timer = 0.0f;
@@ -102,7 +102,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   }
   if (arg0->timer <= 0.0f)
   {
-    func_802A6448(arg0);
+    releaseProjectile(arg0);
   }
 }
 

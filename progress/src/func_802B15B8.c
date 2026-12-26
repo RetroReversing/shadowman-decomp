@@ -1,5 +1,5 @@
 void func_8023204C(f32, f32, s32);
-void func_802A6448(void *);
+void releaseProjectile(void *);
 void updateCollisionOwner();
 extern s32 D_8007DB88;
 
@@ -19,6 +19,6 @@ void func_802B15B8(void *arg0) {
         *(f32 *)((s8 *)arg0 + 0x30) = 0.0f;
     }
     if (*(f32 *)((s8 *)arg0 + 0x30) <= 0.0f) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
     }
 }

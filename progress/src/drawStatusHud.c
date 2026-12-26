@@ -16,7 +16,7 @@ typedef struct
   s32 flags;
 } S_D_80030E40;
 void func_801186D0(char *, char *, ...);
-void func_8021F8CC(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void queueSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawTextString(void *, char *, s32, s32, s32, Color, f32, f32);
 void func_80227D60(u8);
 f32 func_8022A308(void *, s16);
@@ -100,7 +100,7 @@ inline static const f32 inline_fn()
     x = 30;
     for (count--; count >= 0; count--)
     {
-      func_8021F8CC(*((const f32 *) 0x2013EC), x, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[icons[count]] + 32, D_80059644[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
+      queueSprite(*((const f32 *) 0x2013EC), x, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[icons[count]] + 32, D_80059644[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
       x += 36;
     }
 
@@ -108,7 +108,7 @@ inline static const f32 inline_fn()
   if (D_80074BB0 != 0x15)
   {
     y = inline_fn();
-    func_8021F8CC(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 34, D_80059644[4] + 32, D_80059644[4], 0, 0, color.r, color.g, color.b, color.a);
+    queueSprite(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 34, D_80059644[4] + 32, D_80059644[4], 0, 0, color.r, color.g, color.b, color.a);
     do { idx = ((s16 *) (&D_80074BB0))[1];
     if (idx > (16 - 1))
     {
@@ -118,12 +118,12 @@ inline static const f32 inline_fn()
     ;
     func_801186D0(buf, D_2013DC, (tab1 + idx)->unk1);
     drawTextString(D_101760, buf, 155, 50, 0, color, sx, sy);
-    func_8021F8CC(*((const f32 *) 0x2013F8), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
+    queueSprite(*((const f32 *) 0x2013F8), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
     func_801186D0(buf, D_2013DC, (tab1 + idx)->unk0);
     drawTextString(D_101760, buf, 155, 70, 0, color, sx, sy);
     func_801186D0(buf, D_2013DC, D_80075F48);
     drawTextString(D_101760, buf, 185, 50, 0, color, sx, sy);
-    func_8021F8CC(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a);
+    queueSprite(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a);
     drawTextString(D_101760, D_2013E0, 185, 70, 0, color, sx, sy);
   }
   drawTextString(D_100F80, func_8025FD6C(D_80074BB0), 160, 20, 1, color, sx, sy);

@@ -79,22 +79,25 @@ extern char D_8004E630[];
 extern char D_8004EAF8[];
 extern char D_8004EB10[];
 extern char D_8004EB28[];
-void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
+
+/* Sets up the audio manager: sizes the output buffer from the frame rate, allocates the DMA buffer pool,
+ * the ACMD and sample buffers, and the three audio task descriptors, then creates the message queues. */
+void audioManagerInit(ALSynConfigT *synth, s32 pri, amConfigT *amConfig)
 {
   s32 i;
   f32 fsize;
   D_8004E120[0] = 0;
-  c->dmaproc = D_10B31C;
+  synth->dmaproc = D_10B31C;
   __repair_rows: {
-    c->outputRate = func_80113D80(amc->outputRate);
+    synth->outputRate = func_80113D80(amConfig->outputRate);
     {
-      s32 fpf = amc->framesPerField;
+      s32 fpf = amConfig->framesPerField;
       f64 d = fpf;
       if (fpf < 0)
       {
         d += *((f64 *) 0x100790);
       }
-      fsize = (((f32) d) * ((f32) c->outputRate)) * (*((f32 *) 0x100798));
+      fsize = (((f32) d) * ((f32) synth->outputRate)) * (*((f32 *) 0x100798));
     }
     D_8004E060 = (s32) fsize;
     if (((f32) D_8004E060) < fsize)
@@ -108,21 +111,19 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
     {
       D_8004E060 = (D_8004E060 & (~0xF)) + 0x10;
     }
-    func_8010EFB0(D_8004E0CC, c);
+    func_8010EFB0(D_8004E0CC, synth);
     D_8004E130[0].node.prev = 0; D_8004E130[0].node.next = 0;
     for (i = 0; i < 0x3B; i++)
     {
       alLink(&D_8004E130[i + 1].node, &D_8004E130[i].node);
-      D_8004E130[i].ptr = poolAlloc(0, 0, c->heap, 1, 0x300);
+      D_8004E130[i].ptr = poolAlloc(0, 0, synth->heap, 1, 0x300);
     }
 
   }
 if (0) goto __repair_rows;
-  D_8004E130[i].ptr = poolAlloc(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = poolAlloc(0, 0, c->heap, 1, amc->maxACMDSize * 8); } D_8004E064 = amc->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = poolAlloc(0, 0, c->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = poolAlloc(0, 0, c->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
+  D_8004E130[i].ptr = poolAlloc(0, 0, synth->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = poolAlloc(0, 0, synth->heap, 1, amConfig->maxACMDSize * 8); } D_8004E064 = amConfig->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = poolAlloc(0, 0, synth->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = poolAlloc(0, 0, synth->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
   osCreateMesgQueue(D_8004EB10, D_8004E608, 0xA);
   osCreateMesgQueue(D_8004E630, D_8004EB28, 0x3C);
   func_801069C0(D_10AF18, 0x200, 0x7A, 0xA);
   func_80116EB0(D_8004EAF8, 4, 1);
 }
-
-

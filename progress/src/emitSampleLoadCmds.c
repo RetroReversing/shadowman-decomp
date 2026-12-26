@@ -1,4 +1,4 @@
-Acmd19 *func_801198C4(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd19 *p)
+Acmd19 *emitSampleLoadCmds(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd19 *p)
 {
     Acmd19 *ptr = p;
     ALLoadFilter19 *f = (ALLoadFilter19 *)filter;

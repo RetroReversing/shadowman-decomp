@@ -22,32 +22,36 @@ void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 
 extern u8 *glowTexture;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *stepHeightState;
-s32 drawTrailSegment(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7) {
-    u8 *vtx;
-    Mtx_8022E848 *m;
+
+/* Draws a glow quad stretched between two points (from, to): both ends are moved
+ * into the view space of stepHeightState, then four vertices are built across the
+ * segment, `halfWidth` either side, and drawn with the glow texture at texIndex. */
+s32 drawTrailSegment(Vec_8022E848 *from, Vec_8022E848 *to, f32 halfWidth, s32 texIndex, u8 alpha, s32 arg5, s32 arg6, u8 *color) {
+    u8 *verts;
+    Mtx_8022E848 *mtx;
     f32 x, y, z;
     f32 x0, y0, z0;
     f32 x1, y1, z1;
     f32 inv;
 
-    vtx = allocTrailVertices(4);
-    if (vtx == NULL) {
+    verts = allocTrailVertices(4);
+    if (verts == NULL) {
         return;
     }
-    m = &stepHeightState->mtx;
-    x = arg0->x;
-    y = arg0->y;
-    z = arg0->z;
-    x0 = x * m->m[0][0] + y * m->m[0][1] + z * m->m[0][2] + m->t[0];
-    y0 = x * m->m[1][0] + y * m->m[1][1] + z * m->m[1][2] + m->t[1];
-    z0 = x * m->m[2][0] + y * m->m[2][1] + z * m->m[2][2] + m->t[2];
+    mtx = &stepHeightState->mtx;
+    x = from->x;
+    y = from->y;
+    z = from->z;
+    x0 = x * mtx->m[0][0] + y * mtx->m[0][1] + z * mtx->m[0][2] + mtx->t[0];
+    y0 = x * mtx->m[1][0] + y * mtx->m[1][1] + z * mtx->m[1][2] + mtx->t[1];
+    z0 = x * mtx->m[2][0] + y * mtx->m[2][1] + z * mtx->m[2][2] + mtx->t[2];
     y0 *= stepHeightState->scaleY;
-    x = arg1->x;
-    y = arg1->y;
-    z = arg1->z;
-    x1 = x * m->m[0][0] + y * m->m[0][1] + z * m->m[0][2] + m->t[0];
-    y1 = x * m->m[1][0] + y * m->m[1][1] + z * m->m[1][2] + m->t[1];
-    z1 = x * m->m[2][0] + y * m->m[2][1] + z * m->m[2][2] + m->t[2];
+    x = to->x;
+    y = to->y;
+    z = to->z;
+    x1 = x * mtx->m[0][0] + y * mtx->m[0][1] + z * mtx->m[0][2] + mtx->t[0];
+    y1 = x * mtx->m[1][0] + y * mtx->m[1][1] + z * mtx->m[1][2] + mtx->t[1];
+    z1 = x * mtx->m[2][0] + y * mtx->m[2][1] + z * mtx->m[2][2] + mtx->t[2];
     y1 *= stepHeightState->scaleY;
     x = x1 - x0;
     y = y1 - y0;
@@ -57,11 +61,11 @@ s32 drawTrailSegment(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3,
     inv = 1.0f / sqrtf(x * x + y * y);
     x *= inv;
     y *= inv;
-    x *= arg2;
-    y *= arg2;
-    func_80222C6C(vtx, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, glowTexture + arg3 * 0x10);
-    func_80222C6C(vtx + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, glowTexture + arg3 * 0x10);
-    func_80222C6C(vtx + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, glowTexture + arg3 * 0x10);
-    func_80222C6C(vtx + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, glowTexture + arg3 * 0x10);
-    func_8021E81C(vtx, 0, D_80058E68, 4, 2, glowTexture + arg3 * 0x10);
+    x *= halfWidth;
+    y *= halfWidth;
+    func_80222C6C(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
+    func_80222C6C(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
+    func_80222C6C(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
+    func_80222C6C(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
+    func_8021E81C(verts, 0, D_80058E68, 4, 2, glowTexture + texIndex * 0x10);
 }

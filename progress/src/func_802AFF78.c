@@ -21,7 +21,7 @@ f32 randomFloatRange(f32);                             /* extern */
 f32 randomFloatUpTo(f32);                        /* extern */
 M2C_UNK spawnEffect(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK spawnSparkle(f32 *, f32 *, f32, f32, s32); /* extern */
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK releaseProjectile(void *);                      /* extern */
 M2C_UNK updateCollisionOwner();                            /* extern */
 extern M2C_UNK D_8007DB88;
 
@@ -80,6 +80,6 @@ void func_802AFF78(void *arg0) {
         goto loop_goto_1;
     }
     if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        do { do { do { func_802A6448(arg0); } while (0); } while (0); } while (0);
+        do { do { do { releaseProjectile(arg0); } while (0); } while (0); } while (0);
     }
 }

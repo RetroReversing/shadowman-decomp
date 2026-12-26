@@ -28,18 +28,18 @@ extern s32 *D_80052778;
 extern s32 D_800590C0;
 extern f32 gFragVelocityScale;
 extern s32 D_800753E4;
-extern SBF58 D_8007BF58;
+extern SBF58 cameraState;
 extern u8 D_8007C328;
 extern E14 *D_8007C440;
 extern SDB78 effectClock;
 extern u8 D_8007DB7A;
 
 void func_802D6340(void) {
-    while (func_802D688C() != 0 && D_8007BF58.unk370 < *D_8007BF58.unk4) {
-        if (D_2188A0[D_8007BF58.unk36C->type].func != NULL) {
-            D_8007BF58.unk36C = D_2188A0[D_8007BF58.unk36C->type].func(D_8007BF58.unk36C);
+    while (func_802D688C() != 0 && cameraState.unk370 < *cameraState.unk4) {
+        if (D_2188A0[cameraState.unk36C->type].func != NULL) {
+            cameraState.unk36C = D_2188A0[cameraState.unk36C->type].func(cameraState.unk36C);
         }
-        D_8007BF58.unk370++;
+        cameraState.unk370++;
     }
     if (D_800753E4 == 4 && D_8007DB7A == 0 && D_8007C440[D_800458F4].unk11 != 0) {
         func_8022ECC0(0x28, 0xF);
@@ -47,15 +47,15 @@ void func_802D6340(void) {
     func_8025D6EC();
     func_802D5DF0();
     if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (gInputFlags & 0x400))) {
-        D_8007BF58.unk350 = 0;
-        D_8007BF58.unk358 = 0;
-        D_8007BF58.unk360 = 0;
-        D_8007BF58.unk364 = 0;
-        D_8007BF58.unk370 = D_80045F88;
+        cameraState.unk350 = 0;
+        cameraState.unk358 = 0;
+        cameraState.unk360 = 0;
+        cameraState.unk364 = 0;
+        cameraState.unk370 = D_80045F88;
         D_80045F88 = -1;
-        D_8007BF58.unk36C = D_80045F84;
+        cameraState.unk36C = D_80045F84;
     }
-    if (D_8007BF58.unk370 >= *D_8007BF58.unk4) {
+    if (cameraState.unk370 >= *cameraState.unk4) {
         if (func_802D688C() != 0) {
             if ((u32)(effectClock.unk8C - 4) < 2U) {
                 if (D_80045F88 == -1) {
@@ -81,5 +81,5 @@ void func_802D6340(void) {
     if (D_8007C440[D_800458F4].unk10 != 0 && D_8007C328 != 0) {
         func_802D1C9C();
     }
-    D_8007BF58.unk344 += gFragTimeSteps.unk4;
+    cameraState.unk344 += gFragTimeSteps.unk4;
 }

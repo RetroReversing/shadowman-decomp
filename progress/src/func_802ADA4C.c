@@ -19,7 +19,7 @@ void func_8022B114(s32, f32, f32, f32);
 void func_80239480(void *);
 void func_80239A3C(f32);
 void spawnEffectNode(Vec_ADA4C *, Vec_ADA4C *, void *, s32, s32, s32);
-void func_802A6508(Obj_ADA4C *, s32);
+void playTableSound(Obj_ADA4C *, s32);
 void runSweepHandler(Obj_ADA4C *, void *);
 extern u8 D_217A0C[];
 extern u8 D_2ADCB4[];
@@ -64,7 +64,7 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
 
     obj->unk2C = (obj->unk30 = 20.0f);
     obj->unk51++;
-    func_802A6508(obj, 5);
+    playTableSound(obj, 5);
     func_8022B114(1, 40.0f, 5.0f, 10.0f);
     if (type == 2)
     {

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 sqrtf(f32, f32);              /* extern */
 M2C_UNK func_8025DAB8(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8029C7DC(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
-M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
+M2C_UNK playTableSound(void *, M2C_UNK);             /* extern */
 M2C_UNK runSweepHandler(void *, void *);              /* extern */
 M2C_UNK updateSweepHitState(s32, void *, void *);         /* extern */
 extern M2C_UNK effectSourcePoints;
@@ -56,10 +56,10 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2) {
     if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
         if (arg1 == 1) {
             var_a1 = 0x36;
-          func_802A6508(arg0, var_a1);
+          playTableSound(arg0, var_a1);
         } else {
             var_a1 = 0x35;
-          func_802A6508(arg0, var_a1);
+          playTableSound(arg0, var_a1);
         }
         M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
     }

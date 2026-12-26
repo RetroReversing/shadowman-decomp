@@ -19,7 +19,7 @@ s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_802A1140(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-void func_802A6448(void *);
+void releaseProjectile(void *);
 void updateCollisionOwner(void *);
 extern u8 effectSourcePoints[];
 extern G34CC effectClock;
@@ -75,6 +75,6 @@ void func_802B34CC(O34CC *arg0) {
     arg0->unk8C += arg0->unk98 * effectClock.unk14;
     arg0->unk68 += 2.0f * effectClock.unk14;
     if (arg0->unk30 <= 0.0f) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
     }
 }

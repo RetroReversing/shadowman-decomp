@@ -3,7 +3,7 @@
 s32 randomInt();                                /* extern */
 f32 randomFloatRange(f32);                             /* extern */
 s32 spawnSparkle(void *, f32 *, f32, f32, s32); /* extern */
-s32 func_802A6448(void *);                      /* extern */
+s32 releaseProjectile(void *);                      /* extern */
 s32 updateCollisionOwner();                            /* extern */
 extern s32 D_8007DB88;
 
@@ -42,6 +42,6 @@ void func_802AD310(void *arg0) {
         }
     }
     if ((*(f32 *)((char *)(arg0) + 0x30)) <= 0.0f) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
     }
 }

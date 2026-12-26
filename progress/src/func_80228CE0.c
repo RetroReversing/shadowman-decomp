@@ -20,7 +20,7 @@ extern Font *D_8002D180[];
 extern s32 *D_80052778;
 extern Rec670 D_80059670;
 extern f32 gFragVelocityScale;
-extern s32 D_8007BF58;
+extern s32 cameraState;
 
 void func_80228CE0(void)
 {
@@ -36,9 +36,9 @@ void func_80228CE0(void)
         if (D_80059670.f10 != 0) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_8022F360();
-                if (D_8007BF58 != 0) {
-                    func_8022FE7C(D_8007BF58);
-                    D_8007BF58 = 0;
+                if (cameraState != 0) {
+                    func_8022FE7C(cameraState);
+                    cameraState = 0;
                 }
                 D_8002C1BC = 1;
                 D_80052778 = &D_2286E8;

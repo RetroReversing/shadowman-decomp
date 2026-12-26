@@ -33,7 +33,7 @@ extern S75F58 D_80075F58;
 extern PairBF48 D_8007BF48;
 extern s32 D_8007BF54;
 extern s16 D_8007BF56;
-extern s32 D_8007BF58;
+extern s32 cameraState;
 extern SC440 *D_8007C440;
 extern u8 D_8007DC04;
 
@@ -48,7 +48,7 @@ s32 func_802D1C9C(void) {
     D_80052778 = D_8007BF48.unk0;
     D_800753E4 = D_8007BF48.unk4;
     modelSlotRequest(D_8005EA14, D_800755C0.unk19, 1);
-    src = (SBF58 *)&D_8007BF58;
+    src = (SBF58 *)&cameraState;
     D_80074F70[0] = src->unk1E8[0];
     D_80074F70[1] = src->unk1E8[1];
     D_80074F70[2] = src->unk1E8[2];
@@ -72,9 +72,9 @@ s32 func_802D1C9C(void) {
     }
     func_8022F360();
     func_802D1F00();
-    if (D_8007BF58 != 0) {
-        func_8022FE7C(D_8007BF58);
-        D_8007BF58 = 0;
+    if (cameraState != 0) {
+        func_8022FE7C(cameraState);
+        cameraState = 0;
     }
     func_8023040C(1);
     if (func_80108B80() == 0) {
@@ -85,9 +85,9 @@ s32 func_802D1C9C(void) {
         cb = D_8007C440[D_800458F4].unk8;
         if (cb != NULL) {
             cb(D_800458F4);
-            if (D_8007BF58 != 0 && (u32)(D_8007DC04 - 4) < 2) {
-                func_8022FE7C(D_8007BF58);
-                D_8007BF58 = 0;
+            if (cameraState != 0 && (u32)(D_8007DC04 - 4) < 2) {
+                func_8022FE7C(cameraState);
+                cameraState = 0;
             }
         }
     }

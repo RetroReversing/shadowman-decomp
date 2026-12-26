@@ -23,7 +23,7 @@ static inline void rotate(f32 *out, f32 *in, f32 *m) {
     out[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_80291C08(Muzzle *muzzle, Vec *target) {
+void fireMuzzleAtTarget(Muzzle *muzzle, Vec *target) {
     Vec pos;
     Vec dir;
     Vec spin;

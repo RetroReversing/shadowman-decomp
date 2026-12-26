@@ -1,7 +1,7 @@
 extern char D_80036664[];
 extern char effectTarget[];
 u32 randomInt(void);
-void func_80291C08(char *, void *);
+void fireMuzzleAtTarget(char *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 
 void func_80291F6C(void) {
@@ -23,6 +23,6 @@ void func_80291F6C(void) {
     z -= center;
     v.y += *(f32 *)0x2157CC;
     v.z += z;
-    func_80291C08(D_80036664, &v);
+    fireMuzzleAtTarget(D_80036664, &v);
 }
 

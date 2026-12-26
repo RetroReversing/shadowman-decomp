@@ -9,7 +9,7 @@ s32 func_80296698(s32);
 void spawnEffect(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
-void func_802A6508(void *, s32);
+void playTableSound(void *, s32);
 void runSweepHandler(void *, void *);
 s32 func_802B6E08(void);
 s32 func_802BA118(u8, s32);
@@ -188,7 +188,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 at[2] = sweepState.position.z;
                 func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
                 if (D_800458F0 == 0) {
-                    func_802A6508(obj, 0x1C);
+                    playTableSound(obj, 0x1C);
                 }
             }
         }
@@ -204,7 +204,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         at[2] = sweepState.position.z;
         func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
         if (D_800458F0 == 0) {
-            func_802A6508(obj, 0x1C);
+            playTableSound(obj, 0x1C);
         }
     }
     obj->flags |= 4;

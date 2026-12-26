@@ -17,7 +17,7 @@ typedef struct {
 } O_4AD4;
 extern V3_4AD4 effectSourcePoints;
 void playSweepSlotSound(void *, s32);
-void func_802A6508(s32, s32);
+void playTableSound(s32, s32);
 void runSweepHandler(s32, void *);
 
 void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
@@ -27,7 +27,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
         arg0->state = state + 1;
         arg0->unk30 = arg0->unk2C = value;
         arg0->unk84 = effectSourcePoints;
-        func_802A6508((s32)arg0, 0x2D);
+        playTableSound((s32)arg0, 0x2D);
     } else if (arg1 == 2) {
         runSweepHandler((s32)arg0, arg2);
         {
@@ -36,7 +36,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
             arg0->state = state + 1;
             arg0->unk30 = arg0->unk2C = value;
         }
-        func_802A6508((s32)arg0, 0x2D);
+        playTableSound((s32)arg0, 0x2D);
         arg0->unk84 = effectSourcePoints;
     } else if (arg1 == 0) {
         E_4AD4 *e = &arg2->table->entries[arg2->info->index];
@@ -52,7 +52,7 @@ void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
             arg0->state = state + 1;
             arg0->unk30 = arg0->unk2C = value;
         }
-        func_802A6508((s32)arg0, 0x2D);
+        playTableSound((s32)arg0, 0x2D);
     }
 }
 

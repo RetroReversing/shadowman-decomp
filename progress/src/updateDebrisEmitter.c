@@ -31,6 +31,8 @@ extern s32 effectSourcePoints;
 extern Vec3A4D64 *effectOrigin;
 extern FrameTime D_8007DB88;
 
+/* Runs one debris emitter for a frame: when its delay expires it throws a burst of puffs and debris
+ * out from effectOrigin, then resets the delay (longer for bigger bursts). Stops itself if there is no origin. */
 void updateDebrisEmitter(Emitter *arg0) {
     Vec3A4D64 vel;
     Vec3A4D64 *origin;

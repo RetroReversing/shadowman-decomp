@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802A6508();
+s32 playTableSound();
 s32 runSweepHandler();
 s32 func_802B5A60();
 extern u8 D_8007BD5C;
@@ -26,7 +26,7 @@ void func_802B3330(void *arg0, s32 arg1, s32 arg2) {
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }
     if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
-        func_802A6508(arg0, 0x2A);
+        playTableSound(arg0, 0x2A);
         M2C_FIELD(arg0, u8 *, 0x50) |= 4;
     }
 }

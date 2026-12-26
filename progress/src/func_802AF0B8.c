@@ -51,9 +51,9 @@ void mtxFromAngles(Vec3 *, f32 *);
 void func_80297254(Part *);
 void spawnEffect(s32, Vec3 *, s32 *, f32, f32, s32);
 void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
-void func_802A6448(Obj *);
+void releaseProjectile(Obj *);
 void playSweepSlotSound(Obj *, s32);
-void func_802A6508(Obj *, s32);
+void playTableSound(Obj *, s32);
 void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
 extern s32 effectSourcePoints;
@@ -75,7 +75,7 @@ void func_802AF0B8(Obj *arg0) {
     list = arg0->list;
     vt = arg0->vt;
     if (list == NULL) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
         return;
     }
     arg0->timer -= effectClock[5];
@@ -120,7 +120,7 @@ void func_802AF0B8(Obj *arg0) {
         if (arg0->handle != 0) {
             releaseSoundEntry(arg0->handle);
             arg0->handle = 0;
-            func_802A6508(arg0, 2);
+            playTableSound(arg0, 2);
         }
         for (i = 0; i < 10; i++) {
             if (list->parts[i] != NULL) {
@@ -137,7 +137,7 @@ void func_802AF0B8(Obj *arg0) {
         if (arg0->timer <= 1.0f) {
             arg0->state++;
             arg0->timer = arg0->m2C = 80.0f;
-            func_802A6508(arg0, 3);
+            playTableSound(arg0, 3);
         }
         break;
     case 2:

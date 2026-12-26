@@ -32,74 +32,77 @@ inline static char *inline_fn2(s32 *arg0)
   return ((char *) arg0) + ((s32) 0x24);
 }
 
+/* Per-frame update for the target marker: sweeps the sweep filter, queues
+ * hit and input effects, drifts the bob value up or down, and queues effects
+ * for the active state flags. */
 void updateTargetEffects(void)
 {
   s32 *__base_D_8002DBD0;
-  Vec3 sp18;
-  Vec3 sp28;
-  f32 temp_fs0;
+  Vec3 localOffset;
+  Vec3 worldPos;
+  f32 radius;
   f32 temp_ft1f;
   f32 temp_ft2;
-  f32 temp_fv0f;
-  f32 temp_fv1;
-  f32 temp_fv1f;
-  f32 var_fv0;
-  void *temp_s2;
-  void *temp_s3;
+  f32 rotatedY;
+  f32 rotatedZ;
+  f32 rotatedX;
+  f32 nextBob;
+  void *targetPos;
+  void *actorState;
   s32 *temp_1;
   s32 *temp_2;
   s8 *temp2;
-  temp_s3 = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) D_8007BE7C) + 0x88)))) + 0xC));
-  sp18.v[0] = 0.0f;
-  sp18.v[1] = *((f32 *) 0x218590);
-  sp18.v[2] = *((f32 *) 0x218594);
+  actorState = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) D_8007BE7C) + 0x88)))) + 0xC));
+  localOffset.v[0] = 0.0f;
+  localOffset.v[1] = *((f32 *) 0x218590);
+  localOffset.v[2] = *((f32 *) 0x218594);
   func_80239A3C(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
-  temp2 = (s8 *) sp18.v;
+  temp2 = (s8 *) localOffset.v;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
   temp_1 = (void *) (&effectTarget); temp_2 = (void *) inline_fn2(temp_1);
-  temp_s2 = temp_2;
-  temp_fv1f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
-  temp_fs0 = *((f32 *) 0x218598);
-  temp_fv0f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
-  temp_fv1 = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));
-  sp28.v[0] = temp_fv1f;
-  sp28.v[1] = temp_fv0f;
-  sp28.v[2] = temp_fv1;
-  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&effectTarget)) + 0x24)));
-  sp28.v[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
-  sp28.v[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
-  if (func_802BAAF8(temp_s2, sp28.v, temp_fs0) != 0.0f)
+  targetPos = temp_2;
+  rotatedX = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
+  radius = *((f32 *) 0x218598);
+  rotatedY = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
+  rotatedZ = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));
+  worldPos.v[0] = rotatedX;
+  worldPos.v[1] = rotatedY;
+  worldPos.v[2] = rotatedZ;
+  worldPos.v[0] = rotatedX + (*((f32 *) (((s8 *) (&effectTarget)) + 0x24)));
+  worldPos.v[1] = rotatedY + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
+  worldPos.v[2] = rotatedZ + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
+  if (func_802BAAF8(targetPos, worldPos.v, radius) != 0.0f)
   {
     queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  sp18 = *((Vec3 *) (((s8 *) (&effectTarget)) + 0x24));
+  localOffset = *((Vec3 *) (((s8 *) (&effectTarget)) + 0x24));
   sweepFilterFlags = 3;
-  sp18.v[1] += *((f32 *) 0x21859C);
-  sp18.v[2] += temp_fs0;
-  sp18.v[0] += temp_fs0;
-  func_802401D0(temp_s2, sp18.v, 5.0f);
+  localOffset.v[1] += *((f32 *) 0x21859C);
+  localOffset.v[2] += radius;
+  localOffset.v[0] += radius;
+  func_802401D0(targetPos, localOffset.v, 5.0f);
   if (D_8006A588 == 0)
   {
     queueEffectRequest(inline_fn(), &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  if ((((u32) ((*((u8 *) (((s8 *) temp_s3) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&gFragTimeSteps)) + 4))) >= (randomInt() & 0x1F)))
+  if ((((u32) ((*((u8 *) (((s8 *) actorState) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&gFragTimeSteps)) + 4))) >= (randomInt() & 0x1F)))
   {
     do
     {
-      playPositionalSound(0x130, temp_s2, 0);
+      playPositionalSound(0x130, targetPos, 0);
     }
     while (0);
   }
   if (D_8007BE30 == (-1))
   {
-    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (gFragVelocityScale * (*((f32 *) 0x2185A0)));
-    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = var_fv0;
+    nextBob = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (gFragVelocityScale * (*((f32 *) 0x2185A0)));
+    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = nextBob;
   }
   else
   {
-    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (gFragVelocityScale * (*((f32 *) 0x2185A4)));
-    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = var_fv0;
+    nextBob = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (gFragVelocityScale * (*((f32 *) 0x2185A4)));
+    *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = nextBob;
   }
   if (gInputPressed & 0x80)
   {
@@ -122,4 +125,3 @@ void updateTargetEffects(void)
     queueEffectRequest(inline_fn(), &effectMatrices, 0x57, 0xA, 0x28, 2);
   }
 }
-

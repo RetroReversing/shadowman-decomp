@@ -32,7 +32,7 @@ extern s32 D_8007C8F0;
 extern s32 D_8007C8F8;
 extern s32 D_8007C8FC;
 extern s32 gFragDecaySteps;
-extern State802D5668 D_8007BF58;
+extern State802D5668 cameraState;
 extern u8 effectClock[];
 extern u8 D_100F80[];
 
@@ -50,7 +50,7 @@ void func_802D5668(void) {
                     CUR.unk8 = CUR.unkC;
                     func_802D5864(CUR.unk4, CUR.unk0 + CUR.unkC);
                 } else {
-                    D_8007BF58.unk384 = -1;
+                    cameraState.unk384 = -1;
                 }
             }
         }

@@ -1,5 +1,5 @@
 extern void func_802A1FCC(f32, s32, s32, s32);
-extern void func_802A6508(void *, s32);
+extern void playTableSound(void *, s32);
 extern void runSweepHandler(void *, void *);
 extern void func_802A8F34(void *);
 extern void updateSweepHitState(s32, void *, void *);
@@ -15,13 +15,13 @@ void func_802A8E64(void *arg0, s32 arg1, void *arg2) {
         updateSweepHitState(*(s32 *)((u8 *)temp_a1 + 0x6C), temp_a1, arg0);
         func_802A1FCC(*(f32 *)0x2163C8, D_8007BD38, D_8007BD3C, 1);
         func_802A8F34(arg0);
-        func_802A6508(arg0, 0xA);
+        playTableSound(arg0, 0xA);
         *(s32 *)((u8 *)arg0 + 0x30) = 0;
         return;
     }
     if (arg1 == 2) {
         runSweepHandler(arg0, arg2);
-        func_802A6508(arg0, 9);
+        playTableSound(arg0, 9);
         *(s32 *)((u8 *)arg0 + 0x30) = 0;
         return;
     }
@@ -29,6 +29,6 @@ void func_802A8E64(void *arg0, s32 arg1, void *arg2) {
         *(u8 *)((u8 *)arg0 + 0x51) = (u8)(*(u8 *)((u8 *)arg0 + 0x51) + 1);
         *(u8 *)((u8 *)arg0 + 0x50) = (u8)(*(u8 *)((u8 *)arg0 + 0x50) | 4);
         func_802A8F34(arg0);
-        func_802A6508(arg0, 9);
+        playTableSound(arg0, 9);
     }
 }

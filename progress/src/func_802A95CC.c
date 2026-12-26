@@ -13,7 +13,7 @@ typedef struct { u8 pad[8]; Sub_A95CC *sub; } Msg_A95CC;
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *spawnEffect(s32, Vec_A95CC *, void *, f32, f32, s32);
-void func_802A6508(Obj_A95CC *, s32);
+void playTableSound(Obj_A95CC *, s32);
 void runSweepHandler(Obj_A95CC *, Msg_A95CC *);
 void updateSweepHitState(s32, Sub_A95CC *, Obj_A95CC *);
 extern u8 effectSourcePoints[];
@@ -64,7 +64,7 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
         }
     }
     if (!(obj->flags & 4)) {
-        func_802A6508(obj, 0x32);
+        playTableSound(obj, 0x32);
         obj->flags |= 4;
     }
 }

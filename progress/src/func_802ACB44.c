@@ -2,7 +2,7 @@ u32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
-void func_802A6448(void *);
+void releaseProjectile(void *);
 void updateCollisionOwner(void *);
 extern f32 effectAmountRate;
 typedef struct { f32 x, y, z; } Vec3_ACB44;
@@ -58,9 +58,9 @@ void func_802ACB44(Obj_ACB44 *arg0)
       return;
     }
     if (arg0->field_30 <= 0.0f) {
-      func_802A6448(arg0);
+      releaseProjectile(arg0);
     }
   } else if (arg0->field_30 <= 0.0f) {
-    func_802A6448(arg0);
+    releaseProjectile(arg0);
   }
 }

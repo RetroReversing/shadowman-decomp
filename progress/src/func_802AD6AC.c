@@ -1,7 +1,7 @@
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *spawnEffect(s32, s32, s32, f32, f32, s32);
-void func_802A6448(void *);
+void releaseProjectile(void *);
 void updateCollisionOwner(void);
 
 typedef struct {
@@ -64,6 +64,6 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
         }
     }
     if (arg0->m30 <= 0.0f) {
-        func_802A6448(arg0);
+        releaseProjectile(arg0);
     }
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 allocZeroed(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 s32 func_80297834(void *);                          /* extern */
-M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
+M2C_UNK playTableSound(void *, M2C_UNK);             /* extern */
 
 void func_802AF02C(void *arg0) {
     f32 temp_fv0;
@@ -36,6 +36,6 @@ void func_802AF02C(void *arg0) {
         } while (var_s0 < 0xAU);
         M2C_FIELD(arg0, s32 *, 0x1C) = 0;
         M2C_FIELD(arg0, s32 *, 0x88) = 0;
-        func_802A6508(arg0, 0);
+        playTableSound(arg0, 0);
     }
 }

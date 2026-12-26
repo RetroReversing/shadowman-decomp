@@ -46,7 +46,11 @@ typedef struct {
     s32 fB0;
     u8 padB4[4];
 } Locals8029AD6C;
-void func_8029AD6C(S8029AD6C *arg0) {
+
+/* Advances one spirit particle: applies its drift and decays its timer, lets
+ * the spirit-type 0x1A rise and sparkle near the effect target, and emits its
+ * sprite for the frame while the timer runs. */
+void updateSpiritParticle(S8029AD6C *spirit) {
     Locals8029AD6C loc;
     f32 temp44;
     f32 c30;
@@ -59,59 +63,59 @@ void func_8029AD6C(S8029AD6C *arg0) {
     f32 t;
     u32 tmp;
     f32 temp;
-    arg0->unk30[0] = arg0->unk30[0] * *(f32 *)0x215B20;
-    arg0->unk30[1] = arg0->unk30[1] * *(f32 *)0x215B20;
-    arg0->unk30[2] = arg0->unk30[2] * *(f32 *)0x215B20;
-    temp = arg0->unk54 - effectClock.unk14;
-    arg0->unk54 = temp;
+    spirit->unk30[0] = spirit->unk30[0] * *(f32 *)0x215B20;
+    spirit->unk30[1] = spirit->unk30[1] * *(f32 *)0x215B20;
+    spirit->unk30[2] = spirit->unk30[2] * *(f32 *)0x215B20;
+    temp = spirit->unk54 - effectClock.unk14;
+    spirit->unk54 = temp;
     if (temp <= 0.0f) {
-        arg0->unk54 = 0.0f;
+        spirit->unk54 = 0.0f;
     }
-    arg0->unk24[0] = arg0->unk24[0] + (arg0->unk30[0] * effectClock.unk14);
-    arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * effectClock.unk14);
-    arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * effectClock.unk14);
-    if (arg0->unk6C == 0x1A) {
-        if (func_802973F4(arg0, 0.57f) & 0xFF) {
-            arg0->unk18[1] = arg0->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B24);
+    spirit->unk24[0] = spirit->unk24[0] + (spirit->unk30[0] * effectClock.unk14);
+    spirit->unk24[1] = spirit->unk24[1] + (spirit->unk30[1] * effectClock.unk14);
+    spirit->unk24[2] = spirit->unk24[2] + (spirit->unk30[2] * effectClock.unk14);
+    if (spirit->unk6C == 0x1A) {
+        if (func_802973F4(spirit, 0.57f) & 0xFF) {
+            spirit->unk18[1] = spirit->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B24);
         }
-        dx = arg0->pos[0] - effectTarget.unk24;
+        dx = spirit->pos[0] - effectTarget.unk24;
         loc.vecA0[0] = dx;
-        dy = (arg0->pos[1] - effectTarget.unk28) - *(f32 *)0x215B28;
+        dy = (spirit->pos[1] - effectTarget.unk28) - *(f32 *)0x215B28;
         loc.vecA0[1] = dy;
-        dz = arg0->pos[2] - effectTarget.unk2C;
+        dz = spirit->pos[2] - effectTarget.unk2C;
         loc.vecA0[2] = dz;
         if (((dx * dx) + (dy * dy) + (dz * dz)) < *(f32 *)0x215B2C) {
             c30 = *(f32 *)0x215B30;
-            arg0->unk18[0] = arg0->unk18[0] + (effectTarget.unk0C * (randomFloatUpTo(c30) + c30));
-            arg0->unk18[1] = arg0->unk18[1] + (randomFloatUpTo(*(f32 *)0x215B34) + *(f32 *)0x215B38);
-            arg0->unk18[2] = arg0->unk18[2] + (effectTarget.unk14 * (randomFloatUpTo(c30) + c30));
-            playSpiritSound(arg0, 0x28);
+            spirit->unk18[0] = spirit->unk18[0] + (effectTarget.unk0C * (randomFloatUpTo(c30) + c30));
+            spirit->unk18[1] = spirit->unk18[1] + (randomFloatUpTo(*(f32 *)0x215B34) + *(f32 *)0x215B38);
+            spirit->unk18[2] = spirit->unk18[2] + (effectTarget.unk14 * (randomFloatUpTo(c30) + c30));
+            playSpiritSound(spirit, 0x28);
         }
-    } else if (func_802973F4(arg0, 0.4f) & 0xFF) {
-        arg0->unk18[1] = arg0->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B3C);
+    } else if (func_802973F4(spirit, 0.4f) & 0xFF) {
+        spirit->unk18[1] = spirit->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B3C);
     }
-    if ((arg0->unk73 == 0) && (arg0->unk54 <= *(f32 *)0x215B40)) {
+    if ((spirit->unk73 == 0) && (spirit->unk54 <= *(f32 *)0x215B40)) {
         temp44 = *(f32 *)0x215B44;
-        arg0->unk73++;
-        arg0->unk50 = temp44;
-        arg0->unk54 = temp44;
+        spirit->unk73++;
+        spirit->unk50 = temp44;
+        spirit->unk54 = temp44;
     }
-    temp_v0 = func_802968C0(arg0->unk6C, arg0->unk58);
+    temp_v0 = func_802968C0(spirit->unk6C, spirit->unk58);
     if (temp_v0 != 0) {
-        temp_v0_2 = effectGetHandle(((S8002C63C *)((u8 *)&effectPartTexTable + (arg0->unk6C * 0x10)))->unk08);
+        temp_v0_2 = effectGetHandle(((S8002C63C *)((u8 *)&effectPartTexTable + (spirit->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
         if (temp_v0_2 != 0) {
-            *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)arg0->pos;
+            *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)spirit->pos;
             loc.f74 = temp_v0;
-            *(Vec3_8029 *)loc.vel = *(Vec3_8029 *)arg0->unk24;
+            *(Vec3_8029 *)loc.vel = *(Vec3_8029 *)spirit->unk24;
             loc.f7C = 0;
             loc.f78 = 0;
-            loc.f40 = arg0->unk4C;
+            loc.f40 = spirit->unk4C;
             loc.f80 = 0xFF;
             func_8025DAB8(&loc.vel, &loc.field44);
             var_a2 = 4;
-            if (arg0->unk73 == 1) {
-                t = (arg0->unk54 / arg0->unk50) * *(f32 *)0x215B48;
+            if (spirit->unk73 == 1) {
+                t = (spirit->unk54 / spirit->unk50) * *(f32 *)0x215B48;
                 if (!(*(f32 *)0x215B4C <= t)) {
                     tmp = (s32)t;
                 } else {
@@ -125,4 +129,3 @@ void func_8029AD6C(S8029AD6C *arg0) {
         }
     }
 }
-

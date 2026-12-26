@@ -2,7 +2,7 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 func_8029BC3C(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
 s32 makeDirectionMatrix(void *, f32 *);
-s32 func_802A6448(void *);
+s32 releaseProjectile(void *);
 s32 updateCollisionOwner();
 typedef struct { f32 f0; f32 dt; } Clock;
 extern Clock D_8007DB88;
@@ -62,5 +62,5 @@ void func_802A9170(Obj *arg0)
   }
   arg0->f30 -= D_8007DB88.dt;
   if (arg0->f30 <= 0.0f) arg0->f30 = 0.0f;
-  if (arg0->f30 <= 0.0f) func_802A6448(arg0);
+  if (arg0->f30 <= 0.0f) releaseProjectile(arg0);
 }

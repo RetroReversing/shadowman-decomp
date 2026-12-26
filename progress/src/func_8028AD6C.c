@@ -3,7 +3,7 @@ extern struct { u8 pad[0x24]; Vec3 v; } effectTarget;
 extern char D_800355D0[];
 extern char D_80035608[];
 s32 randomInt(void);
-void func_80291C08(void *a, void *b);
+void fireMuzzleAtTarget(void *a, void *b);
 
 void func_8028AD6C(void) {
     Vec3 v;
@@ -28,7 +28,7 @@ void func_8028AD6C(void) {
     v.x += a;
     v.y = y + k2;
     v.z += temp;
-    func_80291C08(D_800355D0, &v);
+    fireMuzzleAtTarget(D_800355D0, &v);
 
     v = effectTarget.v;
     a = (f32)((s32)randomInt() % m);
@@ -38,7 +38,7 @@ void func_8028AD6C(void) {
     v.y += k2;
     b -= k1;
     v.z += b;
-    func_80291C08(D_80035608, &v);
+    fireMuzzleAtTarget(D_80035608, &v);
 }
 
 

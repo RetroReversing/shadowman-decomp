@@ -4,8 +4,8 @@ s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 spawnSparkle(s32, s32, f32, f32, s32);
-void func_802A6448(void *);
-s32 func_802A6508(void *, s32);
+void releaseProjectile(void *);
+s32 playTableSound(void *, s32);
 s32 updateCollisionOwner(void);
 typedef struct {
     f32 x;
@@ -79,7 +79,7 @@ void func_802A8A60(void *arg0)
         if (temp_a0 != 0) {
             releaseSoundEntry(temp_a0);
         }
-        func_802A6508(arg0, 0xD);
-        func_802A6448(arg0);
+        playTableSound(arg0, 0xD);
+        releaseProjectile(arg0);
     }
 }

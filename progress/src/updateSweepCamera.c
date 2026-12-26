@@ -60,63 +60,63 @@ f32 sqrtf(f32, f32);
 f32 fabsf(f32);
 void func_802C0C1C(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void updateSweepCamera(Obj *arg0)
+/* Turns the sweep camera toward an actor's heading and advances the camera target along the actor's facing when the actor is the active sweep contact near the effect target. */ void updateSweepCamera(Obj *obj)
 {
   f32 __repair_pin_0 = 0.0f;
-  Actor *a = arg0->actor;
+  Actor *a = obj->actor;
   CamState *s = a->state;
-  V3 rot;
+  V3 heading;
   V3 v;
   V3 out;
-  V3 delta;
-  f32 full;
-  f32 diff;
-  f32 speed;
+  V3 toActor;
+  f32 turnPeriod;
+  f32 angleDiff;
+  f32 stepSpeed;
   s32 dir;
   Entry *e;
-  f32 dx;
-  f32 dy;
-  f32 dz;
+  f32 offX;
+  f32 offY;
+  f32 offZ;
   f32(*m)[3];
   Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
-    dx = a->pos.x - effectTarget.pos.x;
-    dy = a->pos.y - effectTarget.pos.y;
-    dz = a->pos.z - effectTarget.pos.z;
-    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
+    offX = a->pos.x - effectTarget.pos.x;
+    offY = a->pos.y - effectTarget.pos.y;
+    offZ = a->pos.z - effectTarget.pos.z;
+    if ((((((offX * offX) + (offY * offY)) + (offZ * offZ)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
       sweepMesh = sweepContacts[D_80044EB0.unk178].a;
       if (sweepContacts[D_80044EB0.unk178].actor == a)
       {
-        delta.x = a->pos.x - effectTarget.pos.x;
-        delta.z = a->pos.z - effectTarget.pos.z;
-        rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
-        full = RO(0x202FDC);
-        diff = fabsf(effectTarget.rotY - rot.y);
-        if (full < diff)
+        toActor.x = a->pos.x - effectTarget.pos.x;
+        toActor.z = a->pos.z - effectTarget.pos.z;
+        heading.y = sqrtf(toActor.x, toActor.z) * RO(0x202FD8);
+        turnPeriod = RO(0x202FDC);
+        angleDiff = fabsf(effectTarget.rotY - heading.y);
+        if (turnPeriod < angleDiff)
         {
-          diff -= full;
+          angleDiff -= turnPeriod;
         }
-        if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
+        if ((angleDiff < RO(0x202FE0)) || (RO(0x202FE4) < angleDiff))
         {
           func_802C0C1C(1);
-          diff = fabsf(effectTarget.rotY - a->rotY);
-          if (full <= diff)
+          angleDiff = fabsf(effectTarget.rotY - a->rotY);
+          if (turnPeriod <= angleDiff)
           {
-            f32 f = full;
+            f32 f = turnPeriod;
             do
             {
-              diff -= f;
+              angleDiff -= f;
             }
-            while (f <= diff);
+            while (f <= angleDiff);
           }
-          while (diff < (__repair_pin_0 = 0.0f))
+          while (angleDiff < (__repair_pin_0 = 0.0f))
           {
-            diff += RO(0x202FE8);
+            angleDiff += RO(0x202FE8);
           }
 
-          if ((diff < RO(0x202FEC)) && (RO(0x202FF0) < diff))
+          if ((angleDiff < RO(0x202FEC)) && (RO(0x202FF0) < angleDiff))
           {
             s->state = 2;
             s->target = a->unk24;
@@ -124,13 +124,13 @@ void updateSweepCamera(Obj *arg0)
             do
             {
  do { (cam = &effectTarget)->rotY = a->rotY - RO(0x202FF4); } while (0);
-              speed = RO(0x202FF8);
+              stepSpeed = RO(0x202FF8);
             }
             while (0);
             dir = 1;
           }
           else
-            if ((diff < RO(0x202FFC)) || (RO(0x203000) < diff))
+            if ((angleDiff < RO(0x202FFC)) || (RO(0x203000) < angleDiff))
           {
             do
             {
@@ -144,7 +144,7 @@ void updateSweepCamera(Obj *arg0)
               (cam = &effectTarget)->rotY = a->rotY;
             }
             while (0);
-            speed = RO(0x203004);
+            stepSpeed = RO(0x203004);
             dir = -1;
           }
           else
@@ -154,7 +154,7 @@ void updateSweepCamera(Obj *arg0)
           s->dir = dir;
           v.x = 0.0f;
           v.y = 0.0f;
-          v.z = speed;
+          v.z = stepSpeed;
           m = a->mtx;
           out.x = m[0][2] * v.z;
           out.y = m[1][2] * v.z;

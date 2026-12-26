@@ -11,7 +11,7 @@ extern V_802B6C20 effectSourcePoints;
 extern s16 D_00216C40;
 s32 func_80109918(void *, s32, s16);
 void playSweepSlotSound(void *, s32);
-void func_802A6508(void *, s32);
+void playTableSound(void *, s32);
 void runSweepHandler(void *, void *);
 
 void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
@@ -22,7 +22,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
         arg0->unk30 = arg0->unk2C = value;
         arg0->unk84 = effectSourcePoints;
         if (!(arg0->unk50 & 4)) {
-            func_802A6508(arg0, 0x3F);
+            playTableSound(arg0, 0x3F);
             arg0->unk50 |= 4;
         }
     } else if (arg1 == 2) {

@@ -10,7 +10,7 @@ f32 randomFloatUpTo(f32);
 void func_8025DAB8(f32 *, void *);
 void spawnEffect(s32, VAED58 *, void *, f32, f32, s32);
 void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
-void func_802A6508(OAED58 *, s32);
+void playTableSound(OAED58 *, s32);
 void runSweepHandler(OAED58 *, AAED58 *);
 void updateSweepHitState(void *, BAED58 *, OAED58 *);
 extern u8 effectSourcePoints[];
@@ -34,7 +34,7 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         }
     } else if (arg1 == 1) {
         updateSweepHitState(arg2->unk8->unk6C, arg2->unk8, arg0);
-        func_802A6508(arg0, 6);
+        playTableSound(arg0, 6);
         if (D_8007BD5C != 1) {
             arg0->unk30 = arg0->unk2C = 0.0f;
         }

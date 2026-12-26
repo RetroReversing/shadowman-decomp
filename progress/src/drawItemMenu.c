@@ -39,7 +39,7 @@ extern f32 D_8002D204;
 void func_80104980(s32, s32, s32, s32);
 s32 func_801186D0(u8 *, u8 *, ...);
 void drawTextString(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
-void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
+void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
 /* Draws the item menu: frame, selected item's label and stats, the item grid with selection highlight, and the cursor. */ void drawItemMenu(void)
 {
@@ -49,7 +49,7 @@ void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u
   s32 row;
   s32 col;
   s32 iconIndex;
-  func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
+  queueSprite(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
   if (D_80074C39 < 17) {
     if (D_800309F0[D_80074C39].enabled) {
       drawTextString(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
@@ -79,12 +79,12 @@ void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u
             D_80074C31 ^= 1;
             func_80104980(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) D_8004AE18);
           }
-          func_8021F8CC(184.0f, 108.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, 255, 255, 255, 255);
+          queueSprite(184.0f, 108.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, 255, 255, 255, 255);
         }
-        func_8021F8CC(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, D_8002D200, D_8002D204, 24, 18, D_80074C24[iconIndex] + 0x200, D_80074C24[iconIndex], 0, 1, 255, 255, 255, 255);
+        queueSprite(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, D_8002D200, D_8002D204, 24, 18, D_80074C24[iconIndex] + 0x200, D_80074C24[iconIndex], 0, 1, 255, 255, 255, 255);
       }
     }
   }
 draw_cursor:
-  func_8021F8CC(D_80074C37 * 28 + 179, D_80074C38 * 17 + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
+  queueSprite(D_80074C37 * 28 + 179, D_80074C38 * 17 + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
 }

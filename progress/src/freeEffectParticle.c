@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80103B98(s32);                         /* extern */
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK releaseProjectile(void *);                      /* extern */
 
 void freeEffectParticle(void *arg0) {
     s32 temp_a0;
@@ -22,5 +22,5 @@ void freeEffectParticle(void *arg0) {
     if (temp_a0 != 0) {
         func_80103B98(temp_a0);
     }
-    func_802A6448(arg0);
+    releaseProjectile(arg0);
 }
