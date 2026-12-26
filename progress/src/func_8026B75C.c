@@ -1,8 +1,8 @@
-extern char effectSlots[];
+extern char effectClock[];
 extern f32 D_80030F70;
 
 void func_8026B75C(s32 idx, char *p, s32 flag) {
-    char *b0 = effectSlots;
+    char *b0 = effectClock;
     if (*(s32 *)(b0 + idx * 4 + 0x30) != 3) return;
     switch (idx) {
     case 0:
@@ -15,7 +15,7 @@ void func_8026B75C(s32 idx, char *p, s32 flag) {
     if (flag == 0) {
         f32 v;
         f32 g = D_80030F70;
-        char *base = effectSlots;
+        char *base = effectClock;
         f32 *q = (f32 *)(base + idx * 16 + 0x6C);
         D_80030F70 = g + *q;
         *(f32 *)(p + 0x18) = D_80030F70;

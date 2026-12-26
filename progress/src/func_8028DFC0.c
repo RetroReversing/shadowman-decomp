@@ -1,7 +1,7 @@
 typedef struct { char pad[0x24]; f32 x; f32 y; f32 z; } P;
 typedef struct { s32 id; f32 x; f32 y; f32 z; char pad2[0x34 - 0x10]; } V;
 typedef struct { char p0[0xC]; u16 *list; char p1[0x90 - 0x10]; u16 cur; char p2[2]; u16 count; s16 unk96; char p3[0x9E - 0x98]; s16 unk9E; char p4[2]; s16 unkA2; char p5[0xB0 - 0xA4]; f32 bx, by, bz; } S;
-extern P effectAnchor;
+extern P effectTarget;
 extern V *pathNodes;
 extern S *gPlayerActor;
 extern f32 fabsf(f32);
@@ -30,7 +30,7 @@ void func_8028DFC0(void)
     
     for (i = 0; i <= gPlayerActor->count; i++)
     {
-      id = *list++; d = fabsf(effectAnchor.x - pathNodes[(s16) id].x) + fabsf(effectAnchor.z - pathNodes[(s16) id].z);
+      id = *list++; d = fabsf(effectTarget.x - pathNodes[(s16) id].x) + fabsf(effectTarget.z - pathNodes[(s16) id].z);
       if (d < min)
       {
         min = d;

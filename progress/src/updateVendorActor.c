@@ -40,7 +40,7 @@ extern s32 D_80030C74;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern Actor effectMatrices;
-extern Actor effectAnchor;
+extern Actor effectTarget;
 extern s32 D_80075AA4;
 extern u8 D_8007DB9B;
 
@@ -50,7 +50,7 @@ extern u8 D_8007DB9B;
 #define K_202ED0 (*(f32 *)0x202ED0)
 #define K_202ED4 (*(f32 *)0x202ED4)
 
-/* Spawns the actor's object once, then reacts when the player (effectAnchor) is near: on the action button it grants the flag-gated item for 100 of stat 8 or shows a refusal message, and inside the inner radius it counts and shows a one-time message. */ /* Vendor actor: once per instance it spawns its object, and when the player is close and presses the action button it sells a flag-gated item for 100 stat points, otherwise it shows the message for owned or unaffordable items. */ void updateVendorActor(Arg *ctx)
+/* Spawns the actor's object once, then reacts when the player (effectTarget) is near: on the action button it grants the flag-gated item for 100 of stat 8 or shows a refusal message, and inside the inner radius it counts and shows a one-time message. */ /* Vendor actor: once per instance it spawns its object, and when the player is close and presses the action button it sells a flag-gated item for 100 stat points, otherwise it shows the message for owned or unaffordable items. */ void updateVendorActor(Arg *ctx)
 {
     Actor *actor;
     Actor *anchor;
@@ -98,7 +98,7 @@ extern u8 D_8007DB9B;
         }
     }
 
-    anchor = &effectAnchor;
+    anchor = &effectTarget;
     dx = actor->unk24 - anchor->unk24;
     dy = actor->unk28 - anchor->unk28;
     dz = actor->unk2C - anchor->unk2C;
@@ -141,10 +141,10 @@ extern u8 D_8007DB9B;
                 anchor->unk24 = actor->unk24 + worldX;
                 anchor->unk2C = actor->unk2C + localOffset[2];
                 anchor->unk1C = actor->unk1C;
-                applyActorScale(&effectAnchor);
-                func_8023CEE0(&effectAnchor, &effectMatrices);
+                applyActorScale(&effectTarget);
+                func_8023CEE0(&effectTarget, &effectMatrices);
                 func_80262ED8();
-                queueEffectRequest(&effectAnchor, &effectMatrices, 0x7E, 0xA, 0x28, 2);
+                queueEffectRequest(&effectTarget, &effectMatrices, 0x7E, 0xA, 0x28, 2);
                 func_80246F50(5, 0);
             } else {
                 func_80108AAC(0x53, 0x3F, 0x7FFF);

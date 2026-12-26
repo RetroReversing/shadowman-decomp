@@ -19,7 +19,7 @@ extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern Vec3f D_8007DB88;
 extern T_8006A510 sweepState;
-extern T_8007DB78 effectSlots;
+extern T_8007DB78 effectClock;
 
 static inline u8 nonzero(Vec3f *v) {
     u8 r = 1;
@@ -82,7 +82,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
     if (arg0->f54 != 0.0f) {
         arg0->pos.x += arg0->vel.x * D_8007DB88.y;
     }
-    arg0->pos.y += arg0->vel.y * effectSlots.f14;
-    arg0->pos.z += arg0->vel.z * effectSlots.f14;
+    arg0->pos.y += arg0->vel.y * effectClock.f14;
+    arg0->pos.z += arg0->vel.z * effectClock.f14;
     return moving;
 }

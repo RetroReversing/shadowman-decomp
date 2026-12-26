@@ -5,7 +5,7 @@ extern s32 func_802DCAF0(void *, u8, s32);
 extern s32 func_802DCD30(void *, s32);
 extern s32 func_802DE000(void *);
 extern s32 func_802DC650(void *, u16, s32, u8 *, u8 *);
-extern s32 func_802DC050(void *, u16, s32, u8 *, u8 *, s32, s32);
+extern s32 osPfsAllocateFile(void *, u16, s32, u8 *, u8 *, s32, s32);
 extern s32 func_802DDBC0(void *, u8, u8, s32, s32, s32);
 typedef struct { s32 unk0; s32 unk4; u16 unk8; u8 unkA[4]; u8 unkE[1]; } S_cmd;
 s32 func_80222088(s32 *arg0) {
@@ -30,7 +30,7 @@ s32 func_80222088(s32 *arg0) {
         break;
     case 5:
         p = (S_cmd *)arg0[5];
-        result = func_802DC050(D_80058F4C, p->unk8, p->unk4, p->unkE, p->unkA, arg0[2], arg0[4]);
+        result = osPfsAllocateFile(D_80058F4C, p->unk8, p->unk4, p->unkE, p->unkA, arg0[2], arg0[4]);
         break;
     case 6:
         result = func_802DDBC0(D_80058F4C, ((u8 *)arg0)[5], ((u8 *)arg0)[7], arg0[3], arg0[2], arg0[5]);

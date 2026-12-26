@@ -24,7 +24,7 @@ extern Glob_BAEC sweepState;
 extern s32 sweepFilterFlags;
 extern char effectMatrices[];
 extern s16 D_8007553A;
-extern Rec_BAEC effectAnchor;
+extern Rec_BAEC effectTarget;
 
 void func_802BBAEC(void) {
     Vec3_BAEC v;
@@ -38,7 +38,7 @@ void func_802BBAEC(void) {
     f32 f;
 
     if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (D_8002DBD0.unk18 == 0 || D_8002DBD0.unk8 == 0)) {
-        rec = &effectAnchor;
+        rec = &effectTarget;
         v = rec->pos;
         v.y += *(f32 *)0x217FE4;
         v.z += *(f32 *)0x217FE8;
@@ -73,12 +73,12 @@ void func_802BBAEC(void) {
                 }
                 if (D_8002DBD0.unk8 == 0) {
                     if (D_8002DBD0.unk18 == 0) {
-                        queueEffectRequest(&effectAnchor, effectMatrices, 0x17, 0xA, 0x28, 2);
+                        queueEffectRequest(&effectTarget, effectMatrices, 0x17, 0xA, 0x28, 2);
                     } else {
-                        queueEffectRequest(&effectAnchor, effectMatrices, 0x18, 0xA, 0x28, 2);
+                        queueEffectRequest(&effectTarget, effectMatrices, 0x18, 0xA, 0x28, 2);
                     }
                 } else if (D_8002DBD0.unk18 == 0) {
-                    queueEffectRequest(&effectAnchor, effectMatrices, 0x19, 0xA, 0x28, 2);
+                    queueEffectRequest(&effectTarget, effectMatrices, 0x19, 0xA, 0x28, 2);
                 }
                 return;
             }

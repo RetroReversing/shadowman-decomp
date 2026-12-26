@@ -3,7 +3,7 @@ typedef struct { char pad0[0x3E]; u8 m3E; } TA0;
 typedef struct { s32 a; s32 b; s32 c; } Words3;
 typedef struct { char pad0[0x1C]; s32 m1C; } Rec3;
 extern s32 D_8002C0F0;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s16 D_8005E904;
 extern s32 D_8005E9B0[];
 extern s32 D_8005E9BC;
@@ -27,7 +27,7 @@ void func_80232310(void *arg0) {
         temp_a0 = ((Arg0 *) arg0)->m64;
         D_8005E9F0 = ((Arg0 *) arg0)->m6C;
         sweepMesh = temp_a0;
-        effectDrawList = ((Arg0 *) arg0)->m80;
+        glowTexture = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {
             func_80237884();
             func_80237750();

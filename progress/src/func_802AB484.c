@@ -35,7 +35,7 @@ typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 
 extern Vec effectSourcePoints;
 extern Vec *stepHeightState;
-extern Texture *effectDrawList;
+extern Texture *glowTexture;
 extern Texture *D_8005E90C;
 Vertex *allocTrailVertices(s32);
 void drawTexturedPolyStrip(Vertex *, u32, s32, Texture *, s32);
@@ -66,8 +66,8 @@ void func_802AB484(Effect *effect) {
     u32 alpha0, alpha1;
 
     if (!func_802B6E08()) {
-        effectDrawList = D_8005E90C;
-        if (effectDrawList != 0) {
+        glowTexture = D_8005E90C;
+        if (glowTexture != 0) {
             switch ((u32)effect->frame) {
             case 0:
                 render.image = func_802968C0(2, 0.0f);
@@ -109,8 +109,8 @@ void func_802AB484(Effect *effect) {
         }
     }
     if (trails == 0) return;
-    effectDrawList = effectGetHandle(0x18);
-    if (effectDrawList == 0) return;
+    glowTexture = effectGetHandle(0x18);
+    if (glowTexture == 0) return;
     if (func_802B6E08() == 1) {
         red = 0x4A;
         green = 0xF;
@@ -169,22 +169,22 @@ void func_802AB484(Effect *effect) {
             verts[j].b = blue;
             verts[j].a = alpha0;
             verts[j + 1].flag = 0;
-            verts[j + 1].s = effectDrawList->w << 6;
+            verts[j + 1].s = glowTexture->w << 6;
             verts[j + 1].t = 0;
             verts[j + 1].r = red;
             verts[j + 1].g = green;
             verts[j + 1].b = blue;
             verts[j + 1].a = alpha0;
             verts[j + 2].flag = 0;
-            verts[j + 2].s = effectDrawList->w << 6;
-            verts[j + 2].t = effectDrawList->h << 6;
+            verts[j + 2].s = glowTexture->w << 6;
+            verts[j + 2].t = glowTexture->h << 6;
             verts[j + 2].r = red;
             verts[j + 2].g = green;
             verts[j + 2].b = blue;
             verts[j + 2].a = alpha1;
             verts[j + 3].flag = 0;
             verts[j + 3].s = 0;
-            verts[j + 3].t = effectDrawList->h << 6;
+            verts[j + 3].t = glowTexture->h << 6;
             verts[j + 3].r = red;
             verts[j + 3].g = green;
             verts[j + 3].b = blue;
@@ -193,6 +193,6 @@ void func_802AB484(Effect *effect) {
             intensity -= step;
             alpha1 = (u32)intensity;
         }
-        drawTexturedPolyStrip(verts, n, 4, effectDrawList, 0);
+        drawTexturedPolyStrip(verts, n, 4, glowTexture, 0);
     }
 }

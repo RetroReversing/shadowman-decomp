@@ -49,7 +49,7 @@ typedef struct
   u8 pad_00[0x14];
   f32 step;
 } TrailTime;
-extern TrailTime effectSlots;
+extern TrailTime effectClock;
 f32 randomFloatRange(f32);
 f32 vec3Normalize(TrailVec *);
 void quatFromVectors(TrailVec *, TrailVec *, TrailQuat *);
@@ -91,15 +91,15 @@ void updateTrailObject(TrailObject *object)
     updateCollisionOwner(object);
     if (object->definition->entries[object->entry].flags & 1)
     {
-      object->velocity.y -= effectSlots.step * 0.9f;
+      object->velocity.y -= effectClock.step * 0.9f;
     }
   }
   else
     if (object->mode == 0)
   {
-    object->position.x += object->velocity.x * effectSlots.step;
-    object->position.y += object->velocity.y * effectSlots.step;
-    object->position.z += object->velocity.z * effectSlots.step;
+    object->position.x += object->velocity.x * effectClock.step;
+    object->position.y += object->velocity.y * effectClock.step;
+    object->position.z += object->velocity.z * effectClock.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
@@ -130,9 +130,9 @@ void updateTrailObject(TrailObject *object)
     {
       object->target = *history->target;
     }
-    object->position.x += object->velocity.x * effectSlots.step;
-    object->position.y += object->velocity.y * effectSlots.step;
-    object->position.z += object->velocity.z * effectSlots.step;
+    object->position.x += object->velocity.x * effectClock.step;
+    object->position.y += object->velocity.y * effectClock.step;
+    object->position.z += object->velocity.z * effectClock.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
@@ -148,7 +148,7 @@ void updateTrailObject(TrailObject *object)
       object->velocity.z *= 15.0f;
     }
   }
-  object->lifetime = object->lifetime - effectSlots.step;
+  object->lifetime = object->lifetime - effectClock.step;
   if (object->lifetime <= 0.0f)
   {
     object->lifetime = 0.0f;

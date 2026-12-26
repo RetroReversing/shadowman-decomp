@@ -3,10 +3,10 @@ typedef struct { Vec3_D250 p; f32 w; } Mark_D250;
 typedef struct { u8 r, g, b, a; } Color_D250;
 typedef struct { u8 pad0[0xB]; u8 paused; u8 padC[8]; f32 dt; } State_D250;
 
-extern u8 *effectDrawList;
+extern u8 *glowTexture;
 extern u32 D_80030F74;
 extern Mark_D250 D_80075B48[2][30];
-extern State_D250 effectSlots;
+extern State_D250 effectClock;
 u8 *allocTrailVertices(s32);
 void func_8021E81C(u8 *, s32, s32, u8, u8, u8 *);
 void func_80222BA8(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
@@ -40,7 +40,7 @@ void effectDrawRibbon(void)
     if (D_80030F74 == 0) {
         return;
     }
-    effectDrawList = effectGetHandle(12);
+    glowTexture = effectGetHandle(12);
     du = 0.06666667f;
     dr = (end.r - start.r) * 0.033333335f;
     dg = (end.g - start.g) * 0.033333335f;
@@ -90,17 +90,17 @@ void effectDrawRibbon(void)
             return;
         }
         for (j = 0; j < 4; j++) {
-            func_80222BA8(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&c.color)[3], effectDrawList + 0x10);
+            func_80222BA8(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&c.color)[3], glowTexture + 0x10);
         }
-        if (effectDrawList != NULL) {
-            func_8021E81C(vtx, 0, 0, 4, 0, effectDrawList + 0x10);
+        if (glowTexture != NULL) {
+            func_8021E81C(vtx, 0, 0, 4, 0, glowTexture + 0x10);
         }
-        if (effectSlots.paused == 0) {
+        if (effectClock.paused == 0) {
             if (D_80075B48[0][i].w > 0.0f) {
-                D_80075B48[0][i].w -= effectSlots.dt * 0.5f;
+                D_80075B48[0][i].w -= effectClock.dt * 0.5f;
             }
             if (D_80075B48[1][i].w > 0.0f) {
-                D_80075B48[1][i].w -= effectSlots.dt * 0.5f;
+                D_80075B48[1][i].w -= effectClock.dt * 0.5f;
             }
             if (D_80075B48[0][i].w < 0.0f) {
                 D_80075B48[0][i].w = 0.0f;

@@ -35,7 +35,7 @@ extern s32 D_800752D0;
 extern s32 D_8007BDE8[];
 extern EffectEntries effectMatrices;
 extern EffectState sweepState;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 stepperSoundPos[];
 extern u8 D_21780C[];
 extern f32 D_8007559C[3][3];
@@ -130,7 +130,7 @@ void emitTargetingEffect(s32 mode)
     sweepFilterFlags = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(effectAnchor, &position, 1.0f);
+      func_802401D0(effectTarget, &position, 1.0f);
     }
     else
     {

@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x1C]; f32 height; u8 pad20[4]; V823 pos; u8 pad30[4]; 
 typedef struct { u8 pad0[0x24]; V823 pos; } P823;
 extern s32 D_217B6C;
 extern O823 *gPlayerMotion;
-extern P823 effectAnchor;
+extern P823 effectTarget;
 extern u8 *gPlayerActor;
 static inline s32 rnd823(u16 n) { return (s32)randomInt() % n; }
 void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
@@ -30,9 +30,9 @@ void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
         b = rnd823(60);
         half = *(f32 *)0x214BD8;
         a -= half;
-        dir.x = (effectAnchor.pos.x - gPlayerMotion->pos.x) + a;
-        { f32 bf; bf = (f32)(b + 1) - half; dir.y = (effectAnchor.pos.y - gPlayerMotion->pos.y - *(f32 *)0x214BDC) + bf; }
-        dir.z = (effectAnchor.pos.z - gPlayerMotion->pos.z) - a;
+        dir.x = (effectTarget.pos.x - gPlayerMotion->pos.x) + a;
+        { f32 bf; bf = (f32)(b + 1) - half; dir.y = (effectTarget.pos.y - gPlayerMotion->pos.y - *(f32 *)0x214BDC) + bf; }
+        dir.z = (effectTarget.pos.z - gPlayerMotion->pos.z) - a;
     } else {
         func_8023A0DC(arg0, 0.0f, arg2, &dir, gPlayerMotion->mtx);
     }

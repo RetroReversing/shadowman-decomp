@@ -8,7 +8,7 @@ void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void spawnEffectNode(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *gPlayerMotion;
-extern Obj effectAnchor;
+extern Obj effectTarget;
 extern u8 *gPlayerActor;
 
 void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
@@ -37,9 +37,9 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     zv.y = zero;
     zv.z = zero;
     func_802A1A98(&off, &zv, &rot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
-    pos.x = effectAnchor.pos.x;
-    pos.y = effectAnchor.pos.y;
-    pos.z = effectAnchor.pos.z;
+    pos.x = effectTarget.pos.x;
+    pos.y = effectTarget.pos.y;
+    pos.z = effectTarget.pos.z;
     randomInt();
     randomInt();
     ang = gPlayerMotion->f1C - func_80236880(&pos, &gPlayerMotion->pos);
@@ -55,9 +55,9 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
         t = a;
         b = (s32)randomInt() % n + 1;
         t -= *(f32 *)0x2144F4;
-        out.x = effectAnchor.pos.x - gPlayerMotion->pos.x + t;
-        { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (effectAnchor.pos.y - gPlayerMotion->pos.y) + bf; }
-        out.z = effectAnchor.pos.z - gPlayerMotion->pos.z - t;
+        out.x = effectTarget.pos.x - gPlayerMotion->pos.x + t;
+        { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (effectTarget.pos.y - gPlayerMotion->pos.y) + bf; }
+        out.z = effectTarget.pos.z - gPlayerMotion->pos.z - t;
     } else {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, gPlayerMotion->rot);
     } } while (0); } while (0);

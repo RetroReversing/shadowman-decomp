@@ -3,7 +3,7 @@ void func_8023A0DC(f32, f32, f32, V3 *, void *);
 s32 spawnEffectNode();
 extern s32 D_217C2C;
 extern char *gPlayerMotion;
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char *gPlayerActor;
 void func_8028D3D0(void)
 {
@@ -22,7 +22,7 @@ void func_8028D3D0(void)
     out.x += *(f32 *)(gPlayerMotion + 0x24);
     out.y += *(f32 *)(gPlayerMotion + 0x28);
     out.z += *(f32 *)(gPlayerMotion + 0x2C);
-    base = effectAnchor;
+    base = effectTarget;
     delta.x = *(f32 *)(base + 0x24) - *(f32 *)(gPlayerMotion + 0x24);
     delta.y = *(f32 *)(base + 0x28) - (*(f32 *)(gPlayerMotion + 0x28) - k);
     delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(gPlayerMotion + 0x2C);

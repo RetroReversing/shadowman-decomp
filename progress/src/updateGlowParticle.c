@@ -58,9 +58,9 @@ typedef struct
   u8 pad[0x24];
   ParticleVec position;
 } ParticleTarget;
-extern ParticleTexture *effectDrawList;
-extern ParticleTarget effectAnchor;
-extern ParticleClock effectSlots;
+extern ParticleTexture *glowTexture;
+extern ParticleTarget effectTarget;
+extern ParticleClock effectClock;
 void *allocZeroed(s32, s32, s32);
 TrailVertex *allocTrailVertices(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
@@ -71,7 +71,7 @@ void func_80239C38(void *, void *);
 ParticleTexture *effectGetHandle(s32);
 void func_8029B6C4(void *, void *);
 
-void func_8029931C(Particle *p, Particle *parent)
+void updateGlowParticle(Particle *p, Particle *parent)
 {
   ParticleColor colors[4];
   ParticleVec position;
@@ -139,22 +139,22 @@ void func_8029931C(Particle *p, Particle *parent)
         case 1:
           range = 10.0f;
           jitter = randomFloatRange(range);
-                    p->velocity.x += (effectAnchor.position.x + jitter - p->position.x) * (effectSlots.dt * 0.012f);
+                    p->velocity.x += (effectTarget.position.x + jitter - p->position.x) * (effectClock.dt * 0.012f);
           jitter = randomFloatRange(range);
-          p->velocity.y += (effectAnchor.position.y + 50.0f + jitter - p->position.y) * (effectSlots.dt * 0.012f);
+          p->velocity.y += (effectTarget.position.y + 50.0f + jitter - p->position.y) * (effectClock.dt * 0.012f);
           jitter = randomFloatRange(range);
-          p->velocity.z += (effectAnchor.position.z + jitter - p->position.z) * (effectSlots.dt * 0.012f);
-          p->position.x += p->velocity.x * effectSlots.dt;
-          p->position.y += p->velocity.y * effectSlots.dt;
-          p->position.z += p->velocity.z * effectSlots.dt;
-          p->remaining -= effectSlots.dt;
+          p->velocity.z += (effectTarget.position.z + jitter - p->position.z) * (effectClock.dt * 0.012f);
+          p->position.x += p->velocity.x * effectClock.dt;
+          p->position.y += p->velocity.y * effectClock.dt;
+          p->position.z += p->velocity.z * effectClock.dt;
+          p->remaining -= effectClock.dt;
           if (p->remaining <= 0.0f)
           {
             p->remaining = 0.0f;
           }
-          p->velocity.x *= 0.85f / effectSlots.dt;
-          p->velocity.y *= 0.85f / effectSlots.dt;
-          p->velocity.z *= 0.85f / effectSlots.dt;
+          p->velocity.x *= 0.85f / effectClock.dt;
+          p->velocity.y *= 0.85f / effectClock.dt;
+          p->velocity.z *= 0.85f / effectClock.dt;
           if (trail != NULL)
           {
             if (trail->index-- == 0)
@@ -206,7 +206,7 @@ void func_8029931C(Particle *p, Particle *parent)
   }
 
   texture = effectGetHandle(0x17);
-  effectDrawList = texture;
+  glowTexture = texture;
   if (texture != NULL)
   {
     spriteAddBillboard(position.x, position.y, position.z, scale, scale, 1.0f,
@@ -230,8 +230,8 @@ void func_8029931C(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      effectDrawList = effectGetHandle(0x18);
-      if (effectDrawList != NULL)
+      glowTexture = effectGetHandle(0x18);
+      if (glowTexture != NULL)
       {
         vertexCount = 0;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
@@ -276,22 +276,22 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].s = effectDrawList->width << 6;
+          vertices[i + 1].s = glowTexture->width << 6;
           vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
-          vertices[i + 2].s = effectDrawList->width << 6;
-          vertices[i + 2].t = effectDrawList->height << 6;
+          vertices[i + 2].s = glowTexture->width << 6;
+          vertices[i + 2].t = glowTexture->height << 6;
           vertices[i + 2].rgba = rgba;
           vertices[i + 3].flag = 0;
           vertices[i + 3].s = 0;
-          vertices[i + 3].t = effectDrawList->height << 6;
+          vertices[i + 3].t = glowTexture->height << 6;
           vertices[i + 3].rgba = rgba;
           shade = (u32) fade;
           fade -= fadeStep;
         }
 
-        drawTexturedPolyStrip(vertices, vertexCount, 4, effectDrawList, p);
+        drawTexturedPolyStrip(vertices, vertexCount, 4, glowTexture, p);
       }
     }
   }

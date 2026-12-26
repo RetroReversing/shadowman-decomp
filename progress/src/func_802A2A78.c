@@ -23,7 +23,7 @@ s32 effectGetHandle(s32);
 extern u8 D_2A290C[];
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u8 D_80036B18;
 extern u8 D_80036BD0[];
 extern C_2A78 *stepHeightState;
@@ -56,8 +56,8 @@ void func_802A2A78(void)
   D_8007BB10.y = sweepState.unk80.y;
   D_8007BB10.z = sweepState.unk80.z;
   func_80266C04(1, D_2A290C);
-  effectDrawList = effectGetHandle(0x35);
-  if (effectDrawList != 0)
+  glowTexture = effectGetHandle(0x35);
+  if (glowTexture != 0)
   {
     u16 width = gfxClipWidth;
     u16 height = gfxClipHeight;

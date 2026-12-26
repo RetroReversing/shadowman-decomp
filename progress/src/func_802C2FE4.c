@@ -5,7 +5,7 @@ extern s32 D_800458F0;
 extern s32 D_8006A4F8;
 extern s32 D_8006A504;
 extern s16 effectMatrices[];
-extern char effectAnchor[];
+extern char effectTarget[];
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 #define K0 (*(f32 *)0x2183AC)
 #define K1 (*(f32 *)0x2183B0)
@@ -17,9 +17,9 @@ void func_802C2FE4(void) {
     if (!(gInputFlags & 1)) {
         D_8003A5E8 = K0;
         if (effectMatrices[2] == 8) {
-            queueEffectRequest(effectAnchor, effectMatrices, 0, 10, 0x46, 2);
+            queueEffectRequest(effectTarget, effectMatrices, 0, 10, 0x46, 2);
         } else {
-            queueEffectRequest(effectAnchor, effectMatrices, 5, 10, 0, 2);
+            queueEffectRequest(effectTarget, effectMatrices, 5, 10, 0, 2);
         }
     } else {
         f = D_8002D418 + K1;

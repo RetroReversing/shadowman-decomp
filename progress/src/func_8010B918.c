@@ -8,7 +8,7 @@ typedef struct Node { struct Node *next; struct Node *prev; Ent *ent; } Node;
 s32 func_80231D44(f32, f32, f32, void *);
 void func_8027363C(void *, s32);
 extern Node **gPointListA;
-extern G effectAnchor;
+extern G effectTarget;
 extern H *D_8004EC90[];
 extern u8 D_8004EC80[];
 extern u16 D_8004EC20[];
@@ -24,9 +24,9 @@ s32 func_8010B918(void) {
             ent = node->ent;
             if (ent != 0) {
                 obj = ent->obj;
-                if (obj != 0 && obj->id == effectAnchor.unk71) {
+                if (obj != 0 && obj->id == effectTarget.unk71) {
                     if (D_8004EC90[ent->idx] != 0 && D_8004EC80[ent->idx] == 0 &&
-                        func_80231D44(effectAnchor.x, effectAnchor.y + *(f32 *)0x101F60, effectAnchor.z, obj->box)) {
+                        func_80231D44(effectTarget.x, effectTarget.y + *(f32 *)0x101F60, effectTarget.z, obj->box)) {
                         if ((ent->idx == 0 && D_8007AFE2 == 0) || (ent->idx == 2 && D_8007AFA4 == 0)) {
                             T *t = D_8004EC90[ent->idx]->t;
                             t->pos = ent->pos;

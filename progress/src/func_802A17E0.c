@@ -25,25 +25,25 @@ typedef struct
   u8 pad0[0x14];
   f32 dt;
 } G17;
-extern G17 effectSlots;
-extern s32 effectDrawList;
+extern G17 effectClock;
+extern s32 glowTexture;
 extern char D_800619F0[];
 s32 randomInt();
 s32 effectGetHandle();
 void spawnSparkle(O17 *, V17 *, f32, f32, s32);
-void func_8022E848(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
+void drawTrailSegment(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
 void func_802A17E0(O17 *obj)
 {
   T17 *t = obj->trail;
   V17 v;
-  obj->timer -= effectSlots.dt;
+  obj->timer -= effectClock.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
   }
-  obj->pos.x += obj->vel.x * effectSlots.dt;
-  obj->pos.y += obj->vel.y * effectSlots.dt;
-  obj->pos.z += obj->vel.z * effectSlots.dt;
+  obj->pos.x += obj->vel.x * effectClock.dt;
+  obj->pos.y += obj->vel.y * effectClock.dt;
+  obj->pos.z += obj->vel.z * effectClock.dt;
   v.x = -obj->vel.x;
   v.y = -obj->vel.y;
   v.z = -obj->vel.z;
@@ -53,11 +53,11 @@ void func_802A17E0(O17 *obj)
     if ((t->head--) == 0)
     {
       t->head = 11;
- } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((effectDrawList = effectGetHandle(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
+ } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((glowTexture = effectGetHandle(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
 if (i < (t->count - 1)) {
 do { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (randomInt() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
         }
-        func_8022E848(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
+        drawTrailSegment(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
 i++;
 } while (i < (t->count - 1));
 }

@@ -38,7 +38,7 @@ typedef struct {
 
 extern s32 gFragTimeSteps[];
 extern FlareCamera *stepHeightState;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u32 D_8007BB20;
 extern FlareEntry *D_8007BAFC;
 
@@ -113,8 +113,8 @@ void updateLensFlare(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        effectDrawList = effectGetHandle(7);
-        if (effectDrawList != 0) {
+        glowTexture = effectGetHandle(7);
+        if (glowTexture != 0) {
             pos.x -= stepHeightState->pos.x;
             pos.y -= stepHeightState->pos.y;
             pos.z -= stepHeightState->pos.z;
@@ -129,7 +129,7 @@ void updateLensFlare(FlareSource *source) {
                 spriteAddBillboard(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
                               source->size * source->brightness * 0.25f,
                               source->red, source->green, source->blue,
-                              alpha & 0xFF, effectDrawList);
+                              alpha & 0xFF, glowTexture);
             }
         }
     }

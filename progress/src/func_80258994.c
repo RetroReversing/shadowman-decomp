@@ -28,7 +28,7 @@ typedef struct {
 } S80075510;
 
 s32 func_80109918(void *, s32, s32);
-void func_80109A1C(s32);
+void releaseSoundEntry(s32);
 void func_8023B630(void *, void *, void *);
 extern f32 gFragVelocityScale;
 extern S80075510 *D_80075510;
@@ -60,7 +60,7 @@ void func_80258994(Arg80258994 *arg0) {
         if (*(f32 *)0x203834 <= data->offset) {
             data->offset = *(f32 *)0x203834;
             data->state = 0;
-            func_80109A1C(data->sound);
+            releaseSoundEntry(data->sound);
         }
         D_80075510->unk16 = 2;
         obj->unk18 = data->base + data->offset;

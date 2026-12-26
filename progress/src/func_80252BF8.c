@@ -3,7 +3,7 @@ typedef struct { u32 state; V252 pos; f32 t; } D252;
 typedef struct { u8 p0[0x24]; V252 pos; u8 p30[0x3C]; D252 *data; u8 p70[0xA]; s16 type; } O252;
 typedef struct { u8 p0[8]; O252 *obj; } A252;
 typedef struct { s16 a, b, c, d; } S252;
-extern O252 effectAnchor;
+extern O252 effectTarget;
 extern S252 D_8002DD94[];
 extern s32 D_8002D4A8, D_8002D4AC, D_80072C38, D_80074BB0;
 extern f32 gFragVelocityScale;
@@ -45,7 +45,7 @@ void func_80252BF8(A252 *arg0) {
         case 2:
             step = gFragVelocityScale * *(f32 *)0x203338;
             o->pos.y += step;
-            effectAnchor.pos.y += step;
+            effectTarget.pos.y += step;
             if (o->pos.y > d->t) {
                 o->pos.y = d->t;
                 d->state = 1;

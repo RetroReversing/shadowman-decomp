@@ -9,7 +9,7 @@ typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
 extern Group D_80044EB0[2];
 extern Rec30E40 D_80030E40;
 extern char effectMatrices[];
-extern char effectAnchor[];
+extern char effectTarget[];
 extern PtrObj *sweepMesh;
 extern s32 D_800755F8;
 s32 func_80108B30(void);
@@ -94,7 +94,7 @@ s32 func_802C9C58(void)
           func_802A1FCC(30.0f, effectMatrices, 0xD, 0);
           func_802A1FCC(15.0f, effectMatrices, 7, 0);
           func_802A1FCC(15.0f, effectMatrices, 0xB, 0);
-          queueEffectRequest(effectAnchor, effectMatrices, 0x12, 0xA, 0x28, 2);
+          queueEffectRequest(effectTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
           return 1;
         }
       }

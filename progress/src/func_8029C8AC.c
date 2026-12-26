@@ -42,10 +42,10 @@ extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
 extern s32 effectGetHandle(s32);
 extern ModelC8AC *func_802968C0(s32, s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern TexEntC8AC effectPartTexTable[];
 extern u8 *stepHeightState;
-extern f32 effectSlots[];
+extern f32 effectClock[];
 
 void func_8029C8AC(ObjC8AC *arg0) {
     DrawC8AC s;
@@ -54,10 +54,10 @@ void func_8029C8AC(ObjC8AC *arg0) {
     ModelC8AC *model;
     u32 i;
 
-    arg0->pos.x += arg0->vel.x * effectSlots[5];
-    arg0->pos.y += arg0->vel.y * effectSlots[5];
-    arg0->pos.z += arg0->vel.z * effectSlots[5];
-    arg0->time -= effectSlots[5];
+    arg0->pos.x += arg0->vel.x * effectClock[5];
+    arg0->pos.y += arg0->vel.y * effectClock[5];
+    arg0->pos.z += arg0->vel.z * effectClock[5];
+    arg0->time -= effectClock[5];
     part = arg0->part;
     if (arg0->time <= 0.0f) {
         arg0->time = 0.0f;
@@ -67,9 +67,9 @@ void func_8029C8AC(ObjC8AC *arg0) {
         part->vel.y *= *(f32 *)0x215C50;
         part->vel.z *= *(f32 *)0x215C50;
     }
-    part->pos.x += part->vel.x * effectSlots[5];
-    part->pos.y += part->vel.y * effectSlots[5];
-    part->pos.z += part->vel.z * effectSlots[5];
+    part->pos.x += part->vel.x * effectClock[5];
+    part->pos.y += part->vel.y * effectClock[5];
+    part->pos.z += part->vel.z * effectClock[5];
     model = func_802968C0(arg0->index, arg0->unk58);
     if (model != NULL) {
         s.tex = effectGetHandle(effectPartTexTable[arg0->index].tex);
@@ -113,7 +113,7 @@ void func_8029C8AC(ObjC8AC *arg0) {
                 v[4] = v[5] = v[6] = v[7] = s.alpha;
                 v += 8;
             }
-            effectDrawList = s.tex;
+            glowTexture = s.tex;
             func_802244AC(&s, 1);
             func_8023981C(stepHeightState + 0x3C);
         }

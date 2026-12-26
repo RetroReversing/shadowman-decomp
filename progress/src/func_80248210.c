@@ -54,7 +54,7 @@ f32 randomFloatUpTo(f32);
 s32 mtxFromAngles();
 Actor *spawnObjectFromDef();
 s32 func_8025BF10();
-s32 func_8025FEA0();
+s32 entryHasStatus();
 s32 func_80268AF8();
 s32 func_8026E4CC();
 s32 spawnEffect(s32, Vec3f *, Vec3f *, f32, f32, s32);
@@ -219,12 +219,12 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 }
                 break;
             case 33:
-                if (func_8025FEA0(0x1A) & 0xFF) {
+                if (entryHasStatus(0x1A) & 0xFF) {
                     spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
                 }
                 break;
             case 32:
-                if (func_8025FEA0(0x1E) & 0xFF) {
+                if (entryHasStatus(0x1E) & 0xFF) {
                     spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
                 }
                 break;
@@ -232,7 +232,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
                 break;
             case 34:
-                if ((func_8025FEA0(0xC) & 0xFF) || (func_8025FEA0(0xD) & 0xFF)) {
+                if ((entryHasStatus(0xC) & 0xFF) || (entryHasStatus(0xD) & 0xFF)) {
                     spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
                 }
                 break;

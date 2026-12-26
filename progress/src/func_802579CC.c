@@ -1,4 +1,4 @@
-extern f32 effectAnchor[];
+extern f32 effectTarget[];
 extern s32 D_8007BE5C;
 extern void spawnSurfaceEffect(f32, void *, s32, s32);
 
@@ -6,7 +6,7 @@ void func_802579CC(u8 *arg0) {
     u8 *a1 = *(u8 **)(arg0 + 8);
     s32 *a0 = *(s32 **)(a1 + 0x6C);
     if (D_8007BE5C == 0 && a0[0] == 3) {
-        effectAnchor[11] = effectAnchor[11] + ((f32 *)a0)[9];
+        effectTarget[11] = effectTarget[11] + ((f32 *)a0)[9];
         a0[9] = 0;
         goto b3;
     } else if (D_8007BE5C != 0) {

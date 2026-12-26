@@ -13,7 +13,7 @@ extern s32 gInputFlags, D_800458C8, gFragDecaySteps, sweepMesh, D_8006A588, swee
 extern s32 D_8002DBD0[];
 extern Collision sweepState;
 extern Player effectMatrices;
-extern char effectAnchor[], D_80075598[];
+extern char effectTarget[], D_80075598[];
 extern Vec3 stepperSoundPos;
 
 void queueEffectRequest(void *, Player *, s32, s32, s32, s32);
@@ -79,35 +79,35 @@ void func_802CB1D8(void) {
     if (status[6]) right = 0;
     player = &effectMatrices;
     if (player->state == 0x1A) {
-        if (!left) queueEffectRequest(effectAnchor, player, 0x3F, 0xA, 0x46, 2);
-        if (!right) queueEffectRequest(effectAnchor, player, 0x3E, 0xA, 0x46, 2);
+        if (!left) queueEffectRequest(effectTarget, player, 0x3F, 0xA, 0x46, 2);
+        if (!right) queueEffectRequest(effectTarget, player, 0x3E, 0xA, 0x46, 2);
     } else if (player->state == 0x3E) {
-        if (right && left) queueEffectRequest(effectAnchor, player, 0xA4, 0xA, 0x14, 2);
+        if (right && left) queueEffectRequest(effectTarget, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
             if (func_802CB0EC() != 0.0f) {
                 effectMatrices.anim->speed = *(f32 *)0x21868C;
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x40, 0xA, 0x14, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x40, 0xA, 0x14, 2);
             } else {
                 effectMatrices.anim->speed = *(f32 *)0x218694;
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
             }
         }
     } else if (player->state == 0x3F) {
         if (right) {
             if (left) {
                 player->anim->speed = *(f32 *)0x218690;
-                queueEffectRequest(effectAnchor, player, 0xA5, 0xA, 0x14, 2);
+                queueEffectRequest(effectTarget, player, 0xA5, 0xA, 0x14, 2);
             }
         } else {
             effectMatrices.anim->speed = *(f32 *)0x218694;
-            queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
         }
     }
 
     func_802C77B4();
     if ((!left && !right) || !func_802C9C58()) {
         effectMatrices.anim->speed = *(f32 *)0x218698;
-        queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
     }
 
     if (gInputFlags & 2) {
@@ -118,12 +118,12 @@ void func_802CB1D8(void) {
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
         if (func_802CB0EC() != 0.0f) {
-            if (player->state == 0x3E) queueEffectRequest(effectAnchor, player, 0x40, 0xA, 0, 2);
-            else if (player->state == 0x3F) queueEffectRequest(effectAnchor, player, 0x4A, 0xA, 0, 2);
-            else queueEffectRequest(effectAnchor, player, 0x49, 0xA, 0, 2);
+            if (player->state == 0x3E) queueEffectRequest(effectTarget, player, 0x40, 0xA, 0, 2);
+            else if (player->state == 0x3F) queueEffectRequest(effectTarget, player, 0x4A, 0xA, 0, 2);
+            else queueEffectRequest(effectTarget, player, 0x49, 0xA, 0, 2);
         } else {
             player->anim->speed = speed;
-            queueEffectRequest(effectAnchor, player, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(effectTarget, player, 0x12, 0xA, 0x28, 2);
             player->unk22 = 0x40;
         }
     }

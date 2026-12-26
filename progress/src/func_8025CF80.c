@@ -39,7 +39,7 @@ extern s32 D_80074BB0;
 extern s32 D_80074BC8[];
 extern s32 D_80074BF0;
 extern s32 D_800753E4;
-extern S_D_80075568_Layout effectAnchor;
+extern S_D_80075568_Layout effectTarget;
 extern s32 D_8007AF94;
 extern u16 D_8007AFB4;
 extern s32 D_8007B000;
@@ -72,11 +72,11 @@ void func_8025CF80(void)
   D_8007B000 = 0;
   D_800305BC = (D_800305BC + 1) % 10;
   D_80074BC8[D_800305BC] = gInputPressed;
- do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(D_8005EA14, D_8002D2B4, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { count = gFragDecaySteps; if (count > 0) { step.x = (effectAnchor.pos.x - effectAnchorPos.x) / (f32)count; step.y = (effectAnchor.pos.y - effectAnchorPos.y) / (f32)count; step.z = (effectAnchor.pos.z - effectAnchorPos.z) / (f32)count; pos = effectAnchorPos; for (i = 0; i < gFragDecaySteps; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(effectAnchor.pos.x, effectAnchor.pos.y, effectAnchor.pos.z); } } func_802534B0(); if (D_209890[D_80074BB0].unk18 != 0) { func_80274CD0(D_209890); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = D_80044EB0; if ((*((s32 *) (flags + 0x108))) != 0) { effectAnchor.pos.y += *((f32 *) 0x20A198); } func_802610F4(D_8002D2B4); } while (0);
+ do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(D_8005EA14, D_8002D2B4, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { count = gFragDecaySteps; if (count > 0) { step.x = (effectTarget.pos.x - effectAnchorPos.x) / (f32)count; step.y = (effectTarget.pos.y - effectAnchorPos.y) / (f32)count; step.z = (effectTarget.pos.z - effectAnchorPos.z) / (f32)count; pos = effectAnchorPos; for (i = 0; i < gFragDecaySteps; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(effectTarget.pos.x, effectTarget.pos.y, effectTarget.pos.z); } } func_802534B0(); if (D_209890[D_80074BB0].unk18 != 0) { func_80274CD0(D_209890); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = D_80044EB0; if ((*((s32 *) (flags + 0x108))) != 0) { effectTarget.pos.y += *((f32 *) 0x20A198); } func_802610F4(D_8002D2B4); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (flags + 0x108))) != 0)
   {
-    effectAnchor.pos.y -= *((f32 *) 0x20A19C);
+    effectTarget.pos.y -= *((f32 *) 0x20A19C);
   }
 }
 

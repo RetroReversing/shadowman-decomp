@@ -5,7 +5,7 @@ extern void func_802BAAF8(f32 *, f32 *, f32);
 extern s32 D_8002DC4C;
 extern s32 D_8006A588;
 extern u16 D_8003A4F4[];
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 
 void func_8024763C(void *arg0) {
     void *owner = *(void **)((u8 *)arg0 + 8);
@@ -22,7 +22,7 @@ void func_8024763C(void *arg0) {
             if (D_8002DC4C == 0) {
                 D_8002DC4C = 1;
             }
-            obj = (Obj_80075568 *)effectAnchor;
+            obj = (Obj_80075568 *)effectTarget;
             start.x = obj->pos.x;
             start.y = obj->pos.y - *(f32 *)0x202C70;
             start.z = obj->pos.z;

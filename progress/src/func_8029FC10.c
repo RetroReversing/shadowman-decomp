@@ -4,7 +4,7 @@ extern char D_80036BE8[];
 extern s32 D_80074CF8[];
 extern void *D_8007BAF4[];
 extern s32 D_8007BB20;
-extern u8 effectSlots[];
+extern u8 effectClock[];
 static inline s32 isListed(s16 id)
 {
   s32 i;
@@ -34,7 +34,7 @@ void func_8029FC10(void)
     next = *(char **)(obj + 0x3C);
     if (*(void **)(obj + 0x48) != 0 && *(void **)(obj + 0x48) == D_80036BE8)
     {
-      if (isListed(*(s16 *)(obj + 0x70)) == 1 && effectSlots[0x23] == 0 && effectSlots[0xB] == 0)
+      if (isListed(*(s16 *)(obj + 0x70)) == 1 && effectClock[0x23] == 0 && effectClock[0xB] == 0)
       {
         updateLensFlare(obj);
       }

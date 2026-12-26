@@ -3,7 +3,7 @@ f32 func_802401D0(f32 *, f32 *, s32);
 extern s32 D_8002D390;
 extern s32 sweepState;
 extern s32 sweepFilterFlags;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 typedef struct 
 {
   float field_0;
@@ -46,7 +46,7 @@ f32 func_802C9F60(void *arg0_in)
   f32 var_fv0;
   s8 *temp2;
 
-  __base_D_80075568 = &effectAnchor;
+  __base_D_80075568 = &effectTarget;
   arg0 = arg0_in;
   func_80239A3C(*((f32 *) (((s8 *) __base_D_80075568) + 0x1C)));
   temp_fs0f = *((f32 *) 0x2185DC);

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; } Body;
 extern f32 D_8002D410[];
 extern s32 gInputFlags;
 extern Actor effectMatrices;
-extern Body effectAnchor;
+extern Body effectTarget;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802C413C(void);
 void func_802C2CC0(void);
@@ -14,23 +14,23 @@ void func_802CC190(void);
 void func_802C6C1C(void) {
     switch (effectMatrices.state) {
     case 6:
-        effectAnchor.unk1C -= gFragVelocityScale * (D_8002D410[0] * *(const f32 *)0x21850C);
+        effectTarget.unk1C -= gFragVelocityScale * (D_8002D410[0] * *(const f32 *)0x21850C);
         if (!(gInputFlags & 4)) {
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0, 0xA, 0x4B, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x4B, 2);
         }
         break;
     case 7:
-        effectAnchor.unk1C += gFragVelocityScale * (D_8002D410[1] * *(const f32 *)0x218510);
+        effectTarget.unk1C += gFragVelocityScale * (D_8002D410[1] * *(const f32 *)0x218510);
         if (!(gInputFlags & 8)) {
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0, 0xA, 0x4B, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x4B, 2);
         }
         break;
     }
 
     if ((gInputFlags & 0x24) == 0x24 || (gInputFlags & 0x800000)) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0xA6, 0xA, 0x3C, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0xA6, 0xA, 0x3C, 2);
     } else if ((gInputFlags & 0x28) == 0x28) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0xA7, 0xA, 0x3C, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0xA7, 0xA, 0x3C, 2);
     }
 
     if (gInputFlags & 4) {

@@ -9,7 +9,7 @@ extern u8 *gPlayerActor;
 
 typedef struct { f32 x, y, z; } V2866B0;
 typedef struct { u8 pad[0x24]; V2866B0 pos; } G2866B0;
-extern G2866B0 effectAnchor;
+extern G2866B0 effectTarget;
 
 static inline s32 rand2866B0(u16 n) {
     return (s32)randomInt() % n;
@@ -40,10 +40,10 @@ void func_802866B0(f32 x, f32 height) {
     rx = rand2866B0(60) + 1;
     ry = rand2866B0(60);
     rx -= *(f32 *)0x214F7C;
-    dir.x = (effectAnchor.pos.x - *(f32 *)(gPlayerMotion + 0x24)) + rx;
+    dir.x = (effectTarget.pos.x - *(f32 *)(gPlayerMotion + 0x24)) + rx;
     temp = (f32)(ry + 1) - *(f32 *)0x214F7C;
-    dir.y = (effectAnchor.pos.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x214F80) + temp;
-    dir.z = effectAnchor.pos.z - *(f32 *)(gPlayerMotion + 0x2C) - rx;
+    dir.y = (effectTarget.pos.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x214F80) + temp;
+    dir.z = effectTarget.pos.z - *(f32 *)(gPlayerMotion + 0x2C) - rx;
     dir.y = func_802759C4(dir.y);
     spawnEffectNode(&pos.x, &dir.x, D_00217BAC, 0, 1, gPlayerActor[0x40]);
 }

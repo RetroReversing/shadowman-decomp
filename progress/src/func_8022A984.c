@@ -11,7 +11,7 @@ typedef struct TextLine {
 } TextLine;
 typedef struct { u8 pad[0x8E]; u8 language; } TextSettings;
 extern u8 *D_8002D180[];
-extern TextSettings effectSlots;
+extern TextSettings effectClock;
 void func_80221A50(u8 *, s32, s16, s16, u8, TextColor, f32, f32, s16);
 void drawTextString(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
 f32 func_8022A308(void *, s16);
@@ -44,9 +44,9 @@ void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
                 y = line->y;
             }
             if (line->width != 0) {
-                func_80221A50(font, line->image[effectSlots.language], x, y, line->unk1C, color, px, py, line->width);
+                func_80221A50(font, line->image[effectClock.language], x, y, line->unk1C, color, px, py, line->width);
             } else {
-                drawTextString(font, line->image[effectSlots.language], x, y, line->unk1C, color, px, py);
+                drawTextString(font, line->image[effectClock.language], x, y, line->unk1C, color, px, py);
             }
             y += *font & 0x7F;
             line = line->next;

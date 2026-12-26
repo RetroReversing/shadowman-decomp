@@ -17,7 +17,7 @@ s32 func_80268E6C();
 extern u16 gEffectFlags;
 extern char stepperSoundPos[];
 
-void func_80260AF0(s32 arg0, f32 arg1) {
+void playGlowStartSound(s32 arg0, f32 arg1) {
     if (!(gEffectFlags & 4)) {
         playPositionalSound(0xE6, stepperSoundPos, 0);
         func_80268E6C(1, (s32) (arg1 * *(f32 *)0x20B438));

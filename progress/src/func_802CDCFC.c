@@ -5,7 +5,7 @@ extern Ent D_209890[];
 extern s32 gInputFlags;
 extern s32 D_80074BB0;
 extern S518 effectMatrices;
-extern char effectAnchor[];
+extern char effectTarget[];
 #define D_218820 (*(f32 *)0x218820)
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 int func_80268AF8(int);
@@ -18,14 +18,14 @@ void func_802CDCFC(void) {
     if (D_209890[D_80074BB0].v == 0) {
         if ((gInputFlags & 0xA00) == 0x200) {
             effectMatrices.p->f = D_218820;
-            queueEffectRequest(effectAnchor, &effectMatrices, 0xCB, 10, 0, 1);
+            queueEffectRequest(effectTarget, &effectMatrices, 0xCB, 10, 0, 1);
         }
     } else if (gInputFlags & 0x200) {
         if (func_80268AF8(3) != 0) {
-            queueEffectRequest(effectAnchor, &effectMatrices, 0xD1, 10, 0, 1);
+            queueEffectRequest(effectTarget, &effectMatrices, 0xD1, 10, 0, 1);
             return;
         }
         effectMatrices.p->f = D_218820;
-        queueEffectRequest(effectAnchor, &effectMatrices, 0xD2, 10, 0, 1);
+        queueEffectRequest(effectTarget, &effectMatrices, 0xD2, 10, 0, 1);
     }
 }

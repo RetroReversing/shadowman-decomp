@@ -45,7 +45,7 @@ typedef struct {
 
 extern RibbonVec D_2169F0;
 extern RibbonMat D_8002D3C0;
-extern RibbonTexture *effectDrawList;
+extern RibbonTexture *glowTexture;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *allocTrailVertices(s32);
@@ -97,7 +97,7 @@ void func_802B2A48(Ribbon *ribbon)
         return;
     radial = D_2169F0;
     data = ribbon->data;
-    effectDrawList = D_80036B9C;
+    glowTexture = D_80036B9C;
     if (data->count < 3)
         return;
 
@@ -163,8 +163,8 @@ void func_802B2A48(Ribbon *ribbon)
 r1 = red;
 g1 = green;
 b1 = blue;
-            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, effectDrawList + 3);
-            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, effectDrawList + 3);
+            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, glowTexture + 3);
+            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, glowTexture + 3);
 alpha -= alphaStep;
 red -= redStep;
 green -= greenStep;
@@ -174,11 +174,11 @@ blue -= blueStep;
             top2 = bottom2;
             top2.y += 2.0f;
             bottom2.y -= 2.0f;
-            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, effectDrawList + 3);
-            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, effectDrawList + 3);
+            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, glowTexture + 3);
+            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, glowTexture + 3);
         }
         if (vertexCount > 0) {
-            drawTexturedPolyStrip(vertices, vertexCount, 4, effectDrawList, &ribbon->pos);
+            drawTexturedPolyStrip(vertices, vertexCount, 4, glowTexture, &ribbon->pos);
         }
         phase += phaseStep;
     }

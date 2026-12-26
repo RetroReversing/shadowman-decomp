@@ -6,7 +6,7 @@ typedef struct { u8 p[0x24]; V pos; u8 q[0x38]; S *state; D *data; u8 r[0xc]; s1
 typedef struct { u8 p[8]; O *obj; u8 q[0xa]; s16 started; } Arg;
 s32 playPositionalSound(s16, s32, s32);
 u32 randomInt(void);
-f32 func_802369D8(V *, V *);
+f32 vecDistance(V *, V *);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 extern u8 stepperSoundPos[];
 void func_8024BF14(Arg *a) {
@@ -24,7 +24,7 @@ void func_8024BF14(Arg *a) {
             a->started = 1;
             s->frame = (s32)randomInt() % (s32)n->count;
         }
-        if (func_802369D8((V *)stepperSoundPos, (V *)o) < *(f32 *)0x202EBC && (u32)(s->frame - 4) < 8) {
+        if (vecDistance((V *)stepperSoundPos, (V *)o) < *(f32 *)0x202EBC && (u32)(s->frame - 4) < 8) {
             s->frame = 12;
             spawnSurfaceEffect(*(f32 *)0x202EC0, o, 1, 0x16);
         }

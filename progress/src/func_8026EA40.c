@@ -11,7 +11,7 @@ extern s8 D_80075F20[];
 extern s32 D_8005276C;
 extern s32 D_8005EA14;
 extern T8026EA40 D_209890[];
-extern O8026EA40 effectAnchor;
+extern O8026EA40 effectTarget;
 extern U8026EA40 D_8005EA0C;
 extern P8026EA40 *D_8005E9F0;
 extern s32 D_8002D2B4;
@@ -19,7 +19,7 @@ extern u8 effectMatrices[];
 extern s32 D_80030C74;
 s32 func_8026E9E0(void);
 void func_80268E6C(s32, s32);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void setEffectMode(s32, s32, s32, s32, s32);
 void func_80275FB8(void);
 void func_8025C2B0(void);
 void waitPiDmaDone(void);
@@ -40,7 +40,7 @@ void func_8026EA40(void) {
             D_80075F21 = 0x13;
             return;
         }
-        func_8022DDD0(1, 0x1E, 0, 0, 0);
+        setEffectMode(1, 0x1E, 0, 0, 0);
         func_80275FB8();
         if (D_80075F20[1] == -1) {
             func_8025C2B0();
@@ -52,21 +52,21 @@ void func_8026EA40(void) {
         modelSlotRequest(D_8005EA14, D_209890[D_80074BB0].unk4, 1);
         {
             s32 value;
-            effectAnchor.unk71 = D_8005EA0C.b[3];
+            effectTarget.unk71 = D_8005EA0C.b[3];
             value = *(s32 *)(void *)&D_8005EA0C;
-            effectAnchor.x = D_8005E9F0->x;
-            effectAnchor.y = D_8005E9F0->y;
-            effectAnchor.z = D_8005E9F0->z;
-            effectAnchor.unk1C = D_8005E9F0->w;
+            effectTarget.x = D_8005E9F0->x;
+            effectTarget.y = D_8005E9F0->y;
+            effectTarget.z = D_8005E9F0->z;
+            effectTarget.unk1C = D_8005E9F0->w;
             D_8002D2B4 = value;
-            effectAnchor.unk18 = 0;
+            effectTarget.unk18 = 0;
         }
         func_802D2B40(D_80075F20[1]);
-        queueEffectRequest(&effectAnchor, effectMatrices, 0, 0xA, 0, 2);
+        queueEffectRequest(&effectTarget, effectMatrices, 0, 0xA, 0, 2);
         func_802600D8(0);
         func_802600D8(1);
-        queueEffectRequest(&effectAnchor, effectMatrices, -1, 0xA, 0, 0);
-        queueEffectRequest(&effectAnchor, effectMatrices, -1, 0xA, 0, 1);
+        queueEffectRequest(&effectTarget, effectMatrices, -1, 0xA, 0, 0);
+        queueEffectRequest(&effectTarget, effectMatrices, -1, 0xA, 0, 1);
         func_80268E6C(1, 0x1388);
         D_80030C74 = 4;
     }

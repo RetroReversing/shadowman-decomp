@@ -1,6 +1,6 @@
 void *spawnObjectFromDef(f32 *, void *, s32, s32, s32, s32 *);
 extern s32 D_203AEC;
-extern f32 effectAnchor[];
+extern f32 effectTarget[];
 typedef struct { f32 x, y, z; } V3_CEBA4;
 void func_802CEBA4(void *arg0)
 {
@@ -12,9 +12,9 @@ void func_802CEBA4(void *arg0)
     f32 x, y, z;
     if (*(s16 *)((u8 *)arg0 + 0x14) == 0x24) {
         obj = *(u8 **)((u8 *)arg0 + 8);
-        x = *(f32 *)(obj + 0x24) - effectAnchor[9];
-        y = *(f32 *)(obj + 0x28) - effectAnchor[10];
-        z = *(f32 *)(obj + 0x2C) - effectAnchor[11];
+        x = *(f32 *)(obj + 0x24) - effectTarget[9];
+        y = *(f32 *)(obj + 0x28) - effectTarget[10];
+        z = *(f32 *)(obj + 0x2C) - effectTarget[11];
         if (x * x + y * y + z * z < *(f32 *)0x218848) {
             m = (f32 *)(obj + 0x34);
             in.x = 0.0f;

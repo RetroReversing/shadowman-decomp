@@ -8,7 +8,7 @@ extern struct
 {
   char pad[0x14];
   f32 m14;
-} effectSlots;
+} effectClock;
 typedef struct 
 {
   s32 w[3];
@@ -88,7 +88,7 @@ typedef struct
   void *temp_v1_2;
   void *var_a0;
   temp_s1 = ((Rec_func_802ADE84_arg0 *) arg0)->mC;
-  __base_D_8007DB78 = &effectSlots;
+  __base_D_8007DB78 = &effectClock;
   temp_f5 = ((Rec_func_802ADE84_arg0 *) arg0)->m30 - ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14;
   temp_a0 = ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m98;
   ((Rec_func_802ADE84_arg0 *) arg0)->m30 = temp_f5;

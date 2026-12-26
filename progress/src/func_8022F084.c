@@ -6,7 +6,7 @@ extern s32 D_8005276C;
 extern s32 gFragDecaySteps;
 extern s32 D_8005277C;
 extern f32 gFragVelocityScale;
-extern f32 effectSlots;
+extern f32 effectClock;
 
 void func_8022F084(void)
 {
@@ -27,7 +27,7 @@ void func_8022F084(void)
     gFragDecaySteps = a0;
   }
   gFragVelocityScale = (f32)gFragDecaySteps;
-  p = &effectSlots;
+  p = &effectClock;
   p[5] = gFragVelocityScale;
   if (gFragVelocityScale < 0.0f) {
     p[5] = *(f32 *)0x202150;

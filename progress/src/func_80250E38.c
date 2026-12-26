@@ -37,7 +37,7 @@ typedef struct {
 
 extern Table50 D_20321C;
 extern Vec50 D_8002DCC8[];
-extern Entity50 effectAnchor;
+extern Entity50 effectTarget;
 extern Vec50 D_80074F70;
 extern State50 *D_80072D10;
 extern s32 D_80074BB0, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
@@ -51,7 +51,7 @@ extern void func_80250D5C(Entity50 *, State50 *);
 extern void func_802D2B40(s32);
 extern s32 playPositionalSound(s16, Vec50 *, s32);
 extern void *func_80109918(Vec50 *, s32, u16);
-extern void func_80109A1C(void *);
+extern void releaseSoundEntry(void *);
 extern void func_802D1C9C(void);
 
 void func_80250E38(Actor50 *arg0) {
@@ -219,9 +219,9 @@ f32 __repair_phase_min;
             for (i = 7; i >= 0; i--)
                 state->slots[i] = 0;
             state->state = 1;
-            func_80109A1C(D_80072C48);
+            releaseSoundEntry(D_80072C48);
             func_802D1C9C();
-            D_80074F70 = effectAnchor.position;
+            D_80074F70 = effectTarget.position;
             return;
         }
         break;

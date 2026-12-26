@@ -44,7 +44,7 @@ extern s16 D_80044E9A;
 extern s32 D_800458F0;
 extern s32 D_80074BB0;
 extern RequestPair effectMatrices;
-extern u8 effectAnchor;
+extern u8 effectTarget;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
 extern u8 D_8007DB98;
@@ -110,25 +110,25 @@ void updatePendingEffectRequests(void) {
         if (D_8002DBD0.first == 6) {
             requests = &effectMatrices;
             if (requests->request != 0x7F && (gInputPressed & 0x100)) {
-                queueEffectRequest(&effectAnchor, requests, 0x7F, 0xA, 0x28, 2);
-                queueEffectRequest(&effectAnchor, requests, -1, 0xA, 0x28, 0);
+                queueEffectRequest(&effectTarget, requests, 0x7F, 0xA, 0x28, 2);
+                queueEffectRequest(&effectTarget, requests, -1, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 6) {
             requests = &effectMatrices;
             if (requests->request != 0x80 && (gInputPressed & 0x200)) {
-                queueEffectRequest(&effectAnchor, requests, 0x80, 0xA, 0x28, 2);
-                queueEffectRequest(&effectAnchor, requests, -1, 0xA, 0x28, 1);
+                queueEffectRequest(&effectTarget, requests, 0x80, 0xA, 0x28, 2);
+                queueEffectRequest(&effectTarget, requests, -1, 0xA, 0x28, 1);
             }
         }
         if (D_8002DBD0.first == 3 && effectMatrices.first == -1) {
             if (effectMatrices.request != 0x81) {
-                queueEffectRequest(&effectAnchor, &effectMatrices, 0x100, 0xA, 0x28, 0);
+                queueEffectRequest(&effectTarget, &effectMatrices, 0x100, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 3 && effectMatrices.second == -1) {
             if (effectMatrices.request != 0x82) {
-                queueEffectRequest(&effectAnchor, &effectMatrices, 0x101, 0xA, 0x28, 1);
+                queueEffectRequest(&effectTarget, &effectMatrices, 0x101, 0xA, 0x28, 1);
             }
         }
     }

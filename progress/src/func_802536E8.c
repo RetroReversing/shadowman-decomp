@@ -4,7 +4,7 @@ typedef struct { u32 state; V536 pos; f32 t; s32 offset; B536 box; } D536;
 typedef struct { u8 p0[0x24]; V536 pos; u8 p30[0x3C]; D536 *data; u8 p70[0xA]; s16 flag; } O536;
 typedef struct { u8 p0[8]; O536 *obj; } A536;
 typedef struct { u8 p0[0x24]; f32 x; f32 y; f32 z; } G536;
-extern G536 effectAnchor;
+extern G536 effectTarget;
 extern void *D_8002E0A4;
 extern s32 D_80074BB0;
 extern s32 stepperSoundPos;
@@ -69,7 +69,7 @@ void func_802536E8(A536 *arg0) {
             d->state = 1;
             func_802534E0(arg0, &d->box);
         }
-        if (func_80231D44(effectAnchor.x, effectAnchor.y - *(f32 *)0x203394, effectAnchor.z, &d->box)) {
+        if (func_80231D44(effectTarget.x, effectTarget.y - *(f32 *)0x203394, effectTarget.z, &d->box)) {
             D_8007BDD4 = arg0;
         }
         break;
@@ -81,7 +81,7 @@ void func_802536E8(A536 *arg0) {
             d->state = 1;
             func_802534E0(arg0, &d->box);
         }
-        if (func_80231D44(effectAnchor.x, effectAnchor.y - *(f32 *)0x203394, effectAnchor.z, &d->box)) {
+        if (func_80231D44(effectTarget.x, effectTarget.y - *(f32 *)0x203394, effectTarget.z, &d->box)) {
             D_8007BDD4 = arg0;
         }
         break;

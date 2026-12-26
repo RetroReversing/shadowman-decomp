@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 
 void func_802BA388(void) {
     M2C_UNK *__base_D_80075568;
-    __base_D_80075568 = &effectAnchor;
+    __base_D_80075568 = &effectTarget;
     M2C_FIELD(__base_D_80075568, f32 *, 0x18) = (f32) (M2C_FIELD(__base_D_80075568, f32 *, 0x18) + *(f32 *)0x217F30);
 }

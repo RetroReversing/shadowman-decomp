@@ -7,7 +7,7 @@ extern struct { s32 a; f32 b; f32 c; } D_80045680;
 extern s16 D_8007551A;
 extern void *D_80075510;
 extern char effectMatrices[];
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char D_2C1034[];
 extern s32 D_800755F8;
 extern u8 D_8007DB98;
@@ -27,15 +27,15 @@ void func_802CF0B0(void) {
             func_80266BA4(((struct { s32 m; } *)((s32 **)gPointBuckets)[D_8005EA0C])->m, 2, D_2C1034);
         }
         if (D_80045678 != 0) {
-            queueEffectRequest(effectAnchor, p, 0x82, 0xA, 0x28, 2);
+            queueEffectRequest(effectTarget, p, 0x82, 0xA, 0x28, 2);
             *(s16 *)(p + 2) = -1;
             *(s16 *)((u8 *)D_80075510 + 0x16) = 1;
             return;
         }
         if (*(u16 *)(*(u32 *)(p + 0x30) + (*(s16 *)(p + 4) * 0x38) + 4) & 4) {
-            queueEffectRequest(effectAnchor, p, 0xC5, 0xA, 0x14, 1);
+            queueEffectRequest(effectTarget, p, 0xC5, 0xA, 0x14, 1);
         } else {
-            queueEffectRequest(effectAnchor, p, 0x103, 0xA, 0x1E, 1);
+            queueEffectRequest(effectTarget, p, 0x103, 0xA, 0x1E, 1);
         }
     }
 }

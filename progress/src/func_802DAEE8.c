@@ -1,17 +1,17 @@
-extern struct { u8 pad[0x8C]; u8 a; u8 b; s32 c; } effectSlots;
+extern struct { u8 pad[0x8C]; u8 a; u8 b; s32 c; } effectClock;
 extern s32 D_8007E078;
 void func_802295E8(void);
 void func_80229588(void);
 
 void func_802DAEE8(void) {
-    effectSlots.a = 0;
-    effectSlots.b = 1;
+    effectClock.a = 0;
+    effectClock.b = 1;
 }
 
 void func_802DAF20(void) {
-    effectSlots.a = 4;
-    effectSlots.b = 0;
-    effectSlots.c = 2;
+    effectClock.a = 4;
+    effectClock.b = 0;
+    effectClock.c = 2;
 }
 
 u16 func_802DEC54(u8 *p, s32 n) {

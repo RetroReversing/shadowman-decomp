@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022DDD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setEffectMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_80030E34;
 extern s32 D_8005E9CC;
 extern M2C_UNK effectState;
@@ -23,6 +23,6 @@ void func_802A28B8(void) {
     M2C_FIELD(__base_D_8007BAB8, s32 *, 4) = 0;
     D_80030E34 = M2C_FIELD(__base_D_8007BAB8, s32 *, 0x1C);
     if (D_8005E9CC == 1) {
-        func_8022DDD0(1, 0x32, 0, 0, 0);
+        setEffectMode(1, 0x32, 0, 0, 0);
     }
 }

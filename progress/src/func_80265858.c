@@ -19,7 +19,7 @@ extern Cam65858 sweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern Hdr65858 effectMatrices;
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char stepperSoundPos[];
 extern f32 D_8007559C[3][3];
 extern Vec65858 D_8007BB10;
@@ -71,7 +71,7 @@ void func_80265858(s32 arg0) {
     if (!(effectMatrices.table[effectMatrices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
         if (D_800458F0 != 0) {
-            func_802401D0(effectAnchor, &pos, 1.0f);
+            func_802401D0(effectTarget, &pos, 1.0f);
         } else {
             func_802401D0(stepperSoundPos, &pos, 1.0f);
         }

@@ -1,7 +1,7 @@
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Entry;
 typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
 extern u8 D_8007DB98;
-extern State effectSlots;
+extern State effectClock;
 void func_8021FB8C();
 s32 func_80233CD8();
 void func_80232310();
@@ -63,10 +63,10 @@ void func_8025D2AC(void) {
     func_802610F4(D_8002D2B4);
     func_80296D8C();
     func_802A6334();
-    if (effectSlots.unk6 != 0) {
+    if (effectClock.unk6 != 0) {
         func_80228CE0();
     }
-    if (effectSlots.unk20 == 0) {
+    if (effectClock.unk20 == 0) {
         func_8029FC10();
     }
     if (D_800458F0 != 0) {
@@ -74,7 +74,7 @@ void func_8025D2AC(void) {
     }
     func_8022DEB0();
     func_80242E68();
-    if (effectSlots.unk6 == 0 && D_800458F0 == 0) {
+    if (effectClock.unk6 == 0 && D_800458F0 == 0) {
         func_80268F50(D_209890[D_80074BB0].unk8);
     }
     func_8025D540();

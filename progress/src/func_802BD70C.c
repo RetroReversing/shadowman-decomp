@@ -35,7 +35,7 @@ extern Candidate sweepContacts[];
 extern s32 sweepContactCount;
 extern Model *sweepMesh;
 extern World effectMatrices;
-extern Body effectAnchor;
+extern Body effectTarget;
 extern s32 D_8007BE5C;
 extern Plane *D_8007BE60;
 extern Vec3f D_8007BE68;
@@ -60,10 +60,10 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], effectAnchor.rot);
-            pos[i].x += effectAnchor.pos.x;
-            pos[i].y += effectAnchor.pos.y;
-            pos[i].z += effectAnchor.pos.z;
+            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], effectTarget.rot);
+            pos[i].x += effectTarget.pos.x;
+            pos[i].y += effectTarget.pos.y;
+            pos[i].z += effectTarget.pos.z;
             flags[i] = D_800453D8.entries[i].flags;
         } else {
             flags[i] = 0;

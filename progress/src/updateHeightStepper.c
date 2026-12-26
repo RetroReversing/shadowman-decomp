@@ -48,7 +48,7 @@ extern s32 gFragDecaySteps;
 extern HeightState *stepHeightState;
 extern s32 heightSoundHandle;
 extern StepperScene *cameraTargets[];
-extern StepperActor effectAnchor;
+extern StepperActor effectTarget;
 extern Vec3f stepperSoundPos;
 extern Vec3f effectAnchorPos;
 
@@ -144,7 +144,7 @@ void updateHeightStepper(StepperNode *node)
             *delay = ticks - 1;
             break;
         }
-        anchor = &effectAnchor;
+        anchor = &effectTarget;
         oldHeight = actor->pos.y;
         newHeight = heights.height[state->row][state->column];
         actor->pos.y = newHeight;

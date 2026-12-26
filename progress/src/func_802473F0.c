@@ -8,10 +8,10 @@ extern s32 gUpdateFlags;
 extern s32 D_800752D0;
 extern s32 cameraTargets;
 extern s32 D_8007BEA8;
-extern u8 effectSlots[];
+extern u8 effectClock[];
 inline static int inline_fn(s16 arg0)
 {
-  return effectSlots[arg0 + 0x2C] & 1;
+  return effectClock[arg0 + 0x2C] & 1;
 }
 
 void func_802473F0(void *arg0)

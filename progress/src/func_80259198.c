@@ -3,7 +3,7 @@
 s32 func_80239F50(f32 *, f32 *, void *);        /* extern */
 s32 mtxRotateVec(f32 *, f32 *, void *);        /* extern */
 extern f32 gFragVelocityScale;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s32 D_8007BEB8;
 
 void func_80259198(void *arg0) {
@@ -28,7 +28,7 @@ void func_80259198(void *arg0) {
 
     temp_a2 = (*(void **)((char *)(arg0) + 8));
     if (*(*(s32 **)((char *)(temp_a2) + 0x6C)) == 2) {
-        __base_D_80075568 = &effectAnchor;
+        __base_D_80075568 = &effectTarget;
         m2c_initial_frame.view_sp10.value = (*(f32 *)((char *)(__base_D_80075568) + 0x24)) - (*(f32 *)((char *)(temp_a2) + 0x24));
         m2c_initial_frame.view_sp14.value = (*(f32 *)((char *)(__base_D_80075568) + 0x28)) - (*(f32 *)((char *)(temp_a2) + 0x28));
         temp_s0 = temp_a2 + 0x34;

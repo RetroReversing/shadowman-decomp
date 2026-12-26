@@ -45,7 +45,7 @@ extern s32 gFragDecaySteps;
 extern f32 gFragVelocityScale;
 s32 playPositionalSound(s16, void *, s32);
 void *func_80109918(void *, s32, s16);
-void func_80109A1C(void *);
+void releaseSoundEntry(void *);
 void func_8026E4CC(void *, s32);
 
 /* Advances a moving platform's motion script. The phases are: 0 idle setup, 1 waiting
@@ -131,7 +131,7 @@ void motionEventUpdate(MotionEvent *event)
                 func_8026E4CC(actor, 0x7F);
             }
             if (motion->sound != NULL) {
-                func_80109A1C(motion->sound);
+                releaseSoundEntry(motion->sound);
             }
         }
         break;

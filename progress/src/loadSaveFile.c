@@ -1,5 +1,5 @@
 extern u8 D_8000031C[];
-extern u8 effectSlots[];
+extern u8 effectClock[];
 extern u8 D_80030630[];
 extern u8 D_80030610[];
 extern u16 D_202520[][15];
@@ -59,7 +59,7 @@ extern void *memcpy(void *, const void *, unsigned int);
   i = 0;
   flagsRecord = D_80030630;
   hwState = D_8000031C;
-  settings = effectSlots;
+  settings = effectClock;
   memcpyDest = D_8006A4D0;
   *((s16 *) (hwState + 8)) = header[0];
   D_80075B10 = header[1];

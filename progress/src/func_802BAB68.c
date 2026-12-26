@@ -5,7 +5,7 @@ extern void func_802685F4(void);
 extern u8 D_8002D390[];
 extern f32 D_80044E94;
 extern u8 D_800453D8[];
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern s32 D_800755F8;
 
 void func_802BAB68(void) {
@@ -16,7 +16,7 @@ void func_802BAB68(void) {
 
     func_802685F4();
     src = D_800453D8;
-    dst = effectAnchor;
+    dst = effectTarget;
     a = *(f32 *)(src + 0x54);
     b = *(f32 *)(src + 0x58);
     c = *(f32 *)(src + 0x5C);

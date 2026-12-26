@@ -43,7 +43,7 @@ void func_802A1FCC(f32, void *, s32, s32);
 extern s32 D_2158DC[];
 extern void *stepHeightState;
 extern char effectMatrices[];
-extern f32 effectAnchor[];
+extern f32 effectTarget[];
 extern f32 D_8007DB88[];
 void func_8029EBBC(Obj *arg0)
 {
@@ -66,9 +66,9 @@ void func_8029EBBC(Obj *arg0)
     }
     if (arg0->fC <= 0.0f)
     {
-      d.x = arg0->pos.x - effectAnchor[9];
-      d.y = (arg0->pos.y - effectAnchor[10]) + (*((f32 *) 0x215DBC));
-      d.z = arg0->pos.z - effectAnchor[11];
+      d.x = arg0->pos.x - effectTarget[9];
+      d.y = (arg0->pos.y - effectTarget[10]) + (*((f32 *) 0x215DBC));
+      d.z = arg0->pos.z - effectTarget[11];
       dist = ((d.x * d.x) + (d.y * d.y)) + (d.z * d.z);
       if (arg0->f4C == (*((f32 *) 0x215DC0)))
       {

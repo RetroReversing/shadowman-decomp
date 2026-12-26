@@ -5,7 +5,7 @@ extern void func_8023981C(f32 *);
 extern void func_802398C8(f32 *, f32 *, f32 *);
 extern void mtxFromAngles(void *, f32 *);
 extern void func_8023B714(void *, void *, void *);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_8002DBD0[];
 extern s32 stepHeightState;
 extern s32 cameraTargets;
@@ -58,7 +58,7 @@ void func_8024727C(void *arg0, s32 arg1)
   }
   func_802397D0((f32 *) (stepHeightState + 0x3C));
   func_802398C8((f32 *) (stepHeightState + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (stepHeightState + 0x3C));
-  effectDrawList = *((s32 *) (inline_fn(arg0) + 0x80));
+  glowTexture = *((s32 *) (inline_fn(arg0) + 0x80));
   func_802244AC(arg0, 1);
   func_8023981C((f32 *) (stepHeightState + 0x3C));
 }

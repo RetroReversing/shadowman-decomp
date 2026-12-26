@@ -59,7 +59,7 @@ extern u8 D_8007DB80;
 extern u8 D_80035270[], D_80035278[], D_80035280[], D_80035288[];
 extern void *jtbl_2150D0[];
 
-void func_80109A1C(s8 *);
+void releaseSoundEntry(s8 *);
 u32 randomInt(void);
 s32 func_8026F078(s32);
 s32 func_8026F8FC(void);
@@ -143,7 +143,7 @@ void func_80288780(void) {
 
 Lcase0:
     if (gPlayerActor->unk108 != 0) {
-        func_80109A1C(gPlayerActor->unk108);
+        releaseSoundEntry(gPlayerActor->unk108);
         gPlayerActor->unk108 = 0;
     }
     func_802745C4(0x1B, 6, 5, 0x4B);

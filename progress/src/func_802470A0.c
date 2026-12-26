@@ -11,7 +11,7 @@ extern const Info D_00203A10[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
 extern u8 stepperSoundPos[];
-extern S8007DB78 effectSlots;
+extern S8007DB78 effectClock;
 Obj *func_8026A828();
 void func_802393D4(void *arg0, void **arg1);
 void func_8026B618(s32 arg0, s32 arg1);
@@ -49,7 +49,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
         
         
     }
-    if (effectSlots.flags[arg1] & 1) {
+    if (effectClock.flags[arg1] & 1) {
         func_8026B618(arg1, 0);
         func_8026B718(arg1, -1);
     }

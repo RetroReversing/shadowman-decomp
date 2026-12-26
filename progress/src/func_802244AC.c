@@ -2,7 +2,7 @@ void func_80223F4C();
 void func_80224240();
 void func_802245B8();
 s32 func_802249B0();
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u8 *stepHeightState;
 
 typedef struct {
@@ -23,7 +23,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
     s32 res;
     f32 *p;
 
-    if (effectDrawList != 0) {
+    if (glowTexture != 0) {
         if (r->m3C & 0x7F) {
             func_802245B8(arg0, r);
             return;

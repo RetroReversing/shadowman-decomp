@@ -25,7 +25,7 @@ extern s32 gFragTimeSteps[];
 extern s32 sweepFilterFlags;
 extern f32 gFragVelocityScale;
 extern s32 effectMatrices;
-extern Obj93 effectAnchor;
+extern Obj93 effectTarget;
 extern s32 stepperSoundPos;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
@@ -47,24 +47,24 @@ void func_802C93DC(void)
   v.x = 0.0f;
   v.y = *((f32 *) 0x2185A8);
   v.z = *((f32 *) 0x2185AC);
-  func_80239A3C(effectAnchor.rot);
+  func_80239A3C(effectTarget.rot);
   mtx_mul(&t, &v, D_8002D390);
   r = *((f32 *) 0x2185B0);
-  t.x += effectAnchor.pos.x;
-  t.y += effectAnchor.pos.y;
-  t.z += effectAnchor.pos.z;
-  if (func_802BAAF8(&effectAnchor.pos, &t, r) != 0.0f)
+  t.x += effectTarget.pos.x;
+  t.y += effectTarget.pos.y;
+  t.z += effectTarget.pos.z;
+  if (func_802BAAF8(&effectTarget.pos, &t, r) != 0.0f)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  v = effectAnchor.pos;
+  v = effectTarget.pos;
   sweepFilterFlags = 3;
   v.y += *((f32 *) 0x2185B4);
   v.z += r;
   v.x += r;
-  if (func_802403D4(&effectAnchor.pos, &v, 5.0f) == 0.0f)
+  if (func_802403D4(&effectTarget.pos, &v, 5.0f) == 0.0f)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
   {
     f32 d;
@@ -81,19 +81,19 @@ void func_802C93DC(void)
   }
   if (gInputPressed & 0x80)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
   if (!(gInputFlags & 2))
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x37, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x37, 0xA, 0x28, 2);
   }
   if (D_8002DBD0[6] != 0)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x56, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
   }
   if (D_8002DBD0[2] != 0)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x57, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
   }
   if ((((u32) (s3[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
   {

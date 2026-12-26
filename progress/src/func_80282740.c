@@ -31,16 +31,16 @@ extern s32 D_80032700;
 extern s32 D_800458F0;
 extern u16 D_80052776;
 extern Obj_8006A4FC *gPlayerMotion;
-extern S_D_80075568_Position effectAnchor;
+extern S_D_80075568_Position effectTarget;
 extern Ent_8007AFF8 *gPlayerActor;
 
 void func_80282740(void) {
     f32 dx, dy, dz, dist;
     s32 snd;
 
-    dx = effectAnchor.x - gPlayerMotion->x;
-    dy = effectAnchor.y - gPlayerMotion->y;
-    dz = effectAnchor.z - gPlayerMotion->z;
+    dx = effectTarget.x - gPlayerMotion->x;
+    dy = effectTarget.y - gPlayerMotion->y;
+    dz = effectTarget.z - gPlayerMotion->z;
     dist = dx * dx + dy * dy + dz * dz;
 
     if (D_800458F0 == 0) {

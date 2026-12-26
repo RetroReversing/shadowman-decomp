@@ -53,7 +53,7 @@ extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
 extern void *D_8003001C[], *D_80030030[];
 extern s32 D_80072C20;
-extern u8 effectMatrices[], effectAnchor[], stepperSoundPos[];
+extern u8 effectMatrices[], effectTarget[], stepperSoundPos[];
 
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
@@ -256,7 +256,7 @@ modeTwo:
             if ((u32)(other_2->player->mode - 1) < 2U) {
                 other_2->player->mode = 3;
                 playPositionalSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
-                queueEffectRequest(effectAnchor, effectMatrices, 0, 10, 40, 2);
+                queueEffectRequest(effectTarget, effectMatrices, 0, 10, 40, 2);
             }
         }
         if (endTime48D18() <= player->time) {

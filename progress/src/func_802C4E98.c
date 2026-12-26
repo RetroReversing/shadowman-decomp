@@ -14,16 +14,16 @@ extern s32 gInputPressed;
 extern f32 D_8003B030;
 extern s32 D_800458AC;
 extern S80075518 effectMatrices;
-extern char effectAnchor[];
+extern char effectTarget[];
 
 void func_802C4E98(void) {
     s32 flags = gInputFlags;
 
     if ((flags & 0x28) != 0x28 && !(flags & 0x01000000)) {
-        queueEffectRequest(effectAnchor, &effectMatrices, 0, 0xA, 0x2D, 2);
+        queueEffectRequest(effectTarget, &effectMatrices, 0, 0xA, 0x2D, 2);
     }
     if (*(volatile s32 *)&gInputFlags & 1) {
-        queueEffectRequest(effectAnchor, &effectMatrices, 0x63, 0xA, 0x2D, 2);
+        queueEffectRequest(effectTarget, &effectMatrices, 0x63, 0xA, 0x2D, 2);
     }
     if (*(volatile s32 *)&gInputFlags & 2) {
         D_8003B030 = *(f32 *)0x218478;
@@ -31,11 +31,11 @@ void func_802C4E98(void) {
     if (*(volatile s32 *)&gInputFlags & 0x80) {
         if (D_800458AC == 0) {
             D_800458AC = 1;
-            queueEffectRequest(effectAnchor, &effectMatrices, 0x98, 0xA, 0x2D, 2);
+            queueEffectRequest(effectTarget, &effectMatrices, 0x98, 0xA, 0x2D, 2);
         }
     }
     if (gInputPressed & 0x40) {
-        queueEffectRequest(effectAnchor, &effectMatrices, 0x9C, 0xA, 0x2D, 2);
+        queueEffectRequest(effectTarget, &effectMatrices, 0x9C, 0xA, 0x2D, 2);
     }
     updateEffectAnchorMotion(*(f32 *)0x21847C);
     func_802C49AC();

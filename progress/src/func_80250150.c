@@ -10,7 +10,7 @@ extern u8 D_8002D390[];
 extern s32 D_80072C44;
 extern Vec_80250150 D_80073370;
 extern Vec_80250150 D_80073380;
-extern Cam_80250150 effectAnchor;
+extern Cam_80250150 effectTarget;
 s32 func_80109918(u8 *, s32, s32);
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250150 *);
@@ -39,14 +39,14 @@ void func_80250150(Task_80250150 *task) {
         obj->pos.y = D_8002DC8C.pos.y - *(f32 *)0x2031AC + height;
         obj->pos.z = D_8002DC8C.pos.z;
         getLookAngles(&D_8002DC8C, &D_8002DCA4, &obj->rot);
-        effectAnchor.rot.x = obj->rot.x;
-        effectAnchor.rot.y = obj->rot.y;
-        effectAnchor.rot.z = obj->rot.z;
+        effectTarget.rot.x = obj->rot.x;
+        effectTarget.rot.y = obj->rot.y;
+        effectTarget.rot.z = obj->rot.z;
         func_80239A3C(obj->rot.y);
         func_8023A0DC(0.0f, *(f32 *)0x2031B4, 170.0f, &offset, D_8002D390);
-        effectAnchor.pos.x = D_8002DC8C.pos.x + offset.x;
-        effectAnchor.pos.y = D_8002DC8C.pos.y + offset.y + height;
-        effectAnchor.pos.z = D_8002DC8C.pos.z + offset.z;
+        effectTarget.pos.x = D_8002DC8C.pos.x + offset.x;
+        effectTarget.pos.y = D_8002DC8C.pos.y + offset.y + height;
+        effectTarget.pos.z = D_8002DC8C.pos.z + offset.z;
         k = *(f32 *)0x2031B8;
         func_8023A0DC(0.0f, k, k, &offset, D_8002D390);
         D_80073370.x = D_8002DC8C.pos.x + offset.x;
@@ -56,8 +56,8 @@ void func_80250150(Task_80250150 *task) {
         D_80073380.x = obj->rot.x;
         D_80073380.y = obj->rot.y;
         D_80073380.z = obj->rot.z;
-        effectAnchor.unkC.x = 0.0f;
-        effectAnchor.unkC.y = 0.0f;
-        effectAnchor.unkC.z = 0.0f;
+        effectTarget.unkC.x = 0.0f;
+        effectTarget.unkC.y = 0.0f;
+        effectTarget.unkC.z = 0.0f;
     }
 }

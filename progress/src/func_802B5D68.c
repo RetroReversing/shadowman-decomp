@@ -50,7 +50,7 @@ typedef struct
   s16 t;
   u32 color;
 } TrailVertex;
-extern u8 *effectDrawList;
+extern u8 *glowTexture;
 extern s32 D_8002C844;
 extern f32 D_8002D3C0[3][4];
 extern TrailVec D_80036E0C;
@@ -131,8 +131,8 @@ void func_802B5D68(TrailObject *obj)
   {
     render.offset.x = render.offset.y = render.offset.z = 0.0f;
   }
-  effectDrawList = effectGetHandle(12);
-  if (effectDrawList == NULL)
+  glowTexture = effectGetHandle(12);
+  if (glowTexture == NULL)
   {
     return;
   }
@@ -220,7 +220,7 @@ loop1:
   do
   {
     color = (alpha & 0xFF) + 0xB40AFF00;
-    texture = effectDrawList;
+    texture = glowTexture;
     SET_ATTR0(0, texture[0x35]);
     SET_ATTR(&v[1], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[4], 0, texture[0x35]);
@@ -229,7 +229,7 @@ loop1:
     fraction += slope;
     next = (u32)accumulator;
     alpha = next;
-    texture = effectDrawList;
+    texture = glowTexture;
     SET_ATTR(&v[2], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[3], 0, texture[0x35]);
     SET_ATTR(&v[6], texture[0x34] << 6, texture[0x35]);
@@ -237,7 +237,7 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  drawTexturedPolyStrip(vertices, count, 4, effectDrawList + 0x30, &obj->start);
+  drawTexturedPolyStrip(vertices, count, 4, glowTexture + 0x30, &obj->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
@@ -314,7 +314,7 @@ loop3:
     do
     {
       color4 = (alpha & 0xFF) + 0xB40AFF00;
-      texture4 = effectDrawList;
+      texture4 = glowTexture;
       SET_ATTR0Q(0, texture4[0x45]);
       SET_ATTR(&v[1], texture4[0x44] << 6, texture4[0x45]);
       accumulator += increment;
@@ -326,6 +326,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    drawTexturedPolyStrip(vertices, count, 4, effectDrawList + 0x30, &obj->start);
+    drawTexturedPolyStrip(vertices, count, 4, glowTexture + 0x30, &obj->start);
   }
 }

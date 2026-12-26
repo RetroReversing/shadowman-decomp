@@ -91,7 +91,7 @@ extern S_802BB408_44EB0 D_80044EB0;
 extern s32 D_80044F60;
 extern S_802BB408_453D8 D_800453D8;
 extern s32 D_80072C18;
-extern S_802BB408_75568 effectAnchor;
+extern S_802BB408_75568 effectTarget;
 extern s32 D_800755F8;
 extern f32 D_8007BDDC;
 extern Vec3_802BB408 D_8007BE20;
@@ -149,10 +149,10 @@ void func_802BB408(void)
     if (!((D_800755F8 == 0) && !(p->unk1C & 4))) {
         q->unk3C8 = 1;
         temp_v0_2 = (void *)((D_80072C18 << 6) + p->unk40);
-        sp10[0] = ((f32 *)temp_v0_2)[9] - effectAnchor.unk24;
-        sp10[1] = ((f32 *)temp_v0_2)[10] - effectAnchor.unk28;
-        sp10[2] = ((f32 *)temp_v0_2)[11] - effectAnchor.unk2C;
-        mtxRotateVec(sp10, sp20, &effectAnchor.unk34);
+        sp10[0] = ((f32 *)temp_v0_2)[9] - effectTarget.unk24;
+        sp10[1] = ((f32 *)temp_v0_2)[10] - effectTarget.unk28;
+        sp10[2] = ((f32 *)temp_v0_2)[11] - effectTarget.unk2C;
+        mtxRotateVec(sp10, sp20, &effectTarget.unk34);
         q->unk3CC = sp20[0];
         q->unk3D0 = sp20[1];
         q->unk3D4 = sp20[2];
@@ -165,7 +165,7 @@ void func_802BB408(void)
     }
     func_80234CDC();
     s = &D_800453D8;
-    r = &effectAnchor;
+    r = &effectTarget;
     b = &D_8007BE20;
     temp_fv0f = s->unk1C * *(f32 *)0x217FA0;
     d.x = temp_fv0f;

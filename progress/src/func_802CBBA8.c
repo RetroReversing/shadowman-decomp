@@ -7,7 +7,7 @@ extern char D_209890[];
 extern s32 gInputFlags;
 extern s32 D_80074BB0;
 extern char effectMatrices[];
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char stepperSoundPos[];
 extern char D_8007BDA8[];
 
@@ -42,9 +42,9 @@ void func_802CBBA8(void) {
         playPositionalSound(var_a0, stepperSoundPos, 0);
     }
     if (gInputFlags & 1) {
-        queueEffectRequest(effectAnchor, effectMatrices, 0x1E, 0xA, 0, 2);
+        queueEffectRequest(effectTarget, effectMatrices, 0x1E, 0xA, 0, 2);
     } else {
-        queueEffectRequest(effectAnchor, effectMatrices, 0x13, 0xA, 0, 2);
+        queueEffectRequest(effectTarget, effectMatrices, 0x13, 0xA, 0, 2);
     }
     if (V < *(f32 *)0x2186E0) {
         playPositionalSound(0x112, stepperSoundPos, 0);

@@ -1,5 +1,5 @@
 extern u8 *gPlayerMotion;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 *gPlayerActor;
 extern s32 D_217A6C;
 s32 randomInt(void);
@@ -29,7 +29,7 @@ void func_8028F8E0(void) {
     temp_v1 = randomInt() % sixty;
     temp_fv1 = *(f32 *)0x215608;
     temp_fs0_2 = temp_fs0 - temp_fv1;
-    base = effectAnchor;
+    base = effectTarget;
     sp28[0] = (*(f32 *)(base + 0x24) - *(f32 *)(gPlayerMotion + 0x24)) + temp_fs0_2;
     temp = (f32)(temp_v1 + 1);
     temp -= temp_fv1;

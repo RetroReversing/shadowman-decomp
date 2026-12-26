@@ -74,7 +74,7 @@ typedef struct {
     ProjectVec tail;
 } ProjectScratch;
 
-extern ProjectTexture *effectDrawList;
+extern ProjectTexture *glowTexture;
 extern s32 D_8005EA14, sweepFilterFlags;
 extern ProjectCamera *stepHeightState;
 extern ProjectResult sweepState;
@@ -142,8 +142,8 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
 
     sweepFilterFlags = arg4;
     hit = func_802403D4(&work.start, &work.end, 1.0f);
-    effectDrawList = effectGetHandle(0x1A);
-    if (!effectDrawList) return;
+    glowTexture = effectGetHandle(0x1A);
+    if (!glowTexture) return;
 
     result = &sweepState;
     if (result->type != 1) return;
@@ -193,7 +193,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
 
     {
         s32 texCoord;
-        shadowTex = effectDrawList;
+        shadowTex = glowTexture;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;

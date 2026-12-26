@@ -12,10 +12,10 @@ void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_80239864(f32 *, f32 *);
 TexB808 *effectGetHandle(s32);
-extern TexB808 *effectDrawList;
+extern TexB808 *glowTexture;
 extern f32 D_8002D330[];
 extern CamB808 *stepHeightState;
-extern State effectSlots;
+extern State effectClock;
 extern f32 D_8007E080[4][32];
 extern f32 D_8007E280[4][32];
 extern f32 D_8007E480[4][32];
@@ -44,7 +44,7 @@ void func_802DB808(u8 alpha)
     f32 span = 255.0f;
     f32 h = 24.0f;
 
-    effectDrawList = effectGetHandle(0x4A);
+    glowTexture = effectGetHandle(0x4A);
     func_802397D0(stepHeightState->mtx);
     func_80239864(D_8002D330, stepHeightState->mtx);
     shade = shadeStep = alpha >> 2;
@@ -62,7 +62,7 @@ void func_802DB808(u8 alpha)
             if (i < 31) {
                 D_8007E080[row][i] += D_8007E080[row][i + 1] * 0.45f;
             }
-            D_8007E280[row][i] += D_8007E480[row][i] * effectSlots.unk14;
+            D_8007E280[row][i] += D_8007E480[row][i] * effectClock.unk14;
         }
         width = span / n * 1.45f;
         v = 0.0f;
@@ -88,11 +88,11 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = next.y - h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, effectDrawList + 4);
-        drawTexturedPolyStrip(verts, 4, 4, effectDrawList + 4, &origin);
+        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, glowTexture + 4);
+        drawTexturedPolyStrip(verts, 4, 4, glowTexture + 4, &origin);
 
         nv = 0;
         last = next.x;
@@ -132,13 +132,13 @@ void func_802DB808(u8 alpha)
                 cur.x = next.x;
             }
             v1 = v + step;
-            func_80222C6C(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, effectDrawList + 3);
-            func_80222C6C(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, effectDrawList + 3);
+            func_80222C6C(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, glowTexture + 3);
+            func_80222C6C(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, glowTexture + 3);
             v = v1;
-            func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, effectDrawList + 3);
-            func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, effectDrawList + 3);
+            func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, glowTexture + 3);
+            func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, glowTexture + 3);
         }
-        drawTexturedPolyStrip(verts, nv, 4, effectDrawList + 3, &origin);
+        drawTexturedPolyStrip(verts, nv, 4, glowTexture + 3, &origin);
 
         verts = allocTrailVertices(4);
         if (verts == NULL) {
@@ -162,11 +162,11 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = -h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, effectDrawList + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, effectDrawList + 4);
-        drawTexturedPolyStrip(verts, 4, 4, effectDrawList + 4, &origin);
+        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, glowTexture + 4);
+        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, glowTexture + 4);
+        drawTexturedPolyStrip(verts, 4, 4, glowTexture + 4, &origin);
     }
     func_8023981C(stepHeightState->mtx);
 }

@@ -10,7 +10,7 @@ Rec8021F8CC *func_8021F804(void);
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
 extern s32 D_800569CC;
-extern f32 D_800569E0[];
+extern f32 gTexBytesPerPixel[];
 
 void func_8021F8CC(f32 x, f32 y, f32 cx, f32 cy, f32 sx, f32 sy, s16 w, s16 h, s32 tex, s32 pal, u16 a, u16 fmt, u8 r, u8 g, u8 b, u8 alpha)
 {
@@ -46,8 +46,8 @@ void func_8021F8CC(f32 x, f32 y, f32 cx, f32 cy, f32 sx, f32 sy, s16 w, s16 h, s
                 } else {
                     size = 0x1000;
                 }
-                if (size < w * h * D_800569E0[fmt]) {
-                    s16 rows = size / (w * D_800569E0[fmt]);
+                if (size < w * h * gTexBytesPerPixel[fmt]) {
+                    s16 rows = size / (w * gTexBytesPerPixel[fmt]);
                     s16 count = (h + rows - 1) / rows;
                     rec->type = 3;
                     D_800569CC += count * 11 + 1;

@@ -14,7 +14,7 @@ extern s8 D_80074C31;
 extern s8 D_80074C37;
 extern s8 D_80074C38;
 extern u8 D_80074C39;
-extern s32 effectSlots;
+extern s32 effectClock;
 extern s32 gMenuState;
 void func_8022B090(void);
 void func_8022B588(s32 *);
@@ -49,7 +49,7 @@ void func_8025FB78(void)
   D_80074C28 = D_80074C24 + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
   func_80104980((var_s4 = 0, 0x4D), D_80074C28, &D_8004AE08, &D_8004AE18);
   func_80104980(0x4C, D_8002C11C, &D_8004AE08, &D_8004AE18);
-  var_s1 = (s8 *) (&effectSlots);
+  var_s1 = (s8 *) (&effectClock);
   var_s0 = (s8 *) (&D_800309F0);
   init_entry:
   if (gameFlagIsSet(*((s16 *) var_s0)) != 0)

@@ -17,7 +17,7 @@ extern s32 D_8005E9D8, D_8005E9F4, D_80072BD0, D_80072C18;
 extern f32 D_800754F0, D_80075590;
 extern u8 effectMatrices[];
 extern u16 gEffectFlags;
-extern WaterObject effectAnchor;
+extern WaterObject effectTarget;
 extern Vec3f stepperSoundPos;
 extern s32 D_800755F8;
 
@@ -44,17 +44,17 @@ void updateWaterSurfaceEffects(void) {
         if (D_80044FB8 == 0) {
             D_800754F0 = (effectParticleIds - D_80075590) + (*(const f32 *)0x20DF30);
         } else {
-            D_800754F0 = (effectParticleIds - effectAnchor.unk04) + (*(const f32 *)0x20DF34);
+            D_800754F0 = (effectParticleIds - effectTarget.unk04) + (*(const f32 *)0x20DF34);
         }
         origin.x = origin.y = origin.z = 0.0f;
         transformPointByMatrix(effectMatrices, D_80072BD0, &origin, &hit);
         if (hit.y < effectParticleIds) {
             if (D_80030ED8 == 0) {
-                if (effectAnchor.unk10 < (*(const f32 *)0x20DF38)) {
-                    pos = effectAnchor.pos;
+                if (effectTarget.unk10 < (*(const f32 *)0x20DF38)) {
+                    pos = effectTarget.pos;
                     pos.y = effectParticleIds;
                     func_80297EB4((s32)&pos);
-                    playPositionalSound(0x10F, (s32)&effectAnchor.pos, 0);
+                    playPositionalSound(0x10F, (s32)&effectTarget.pos, 0);
                 }
                 D_80030ED8 = 1;
             }
@@ -65,8 +65,8 @@ void updateWaterSurfaceEffects(void) {
         if (hit.y == 0.0f && hit.x == 0.0f && hit.z == 0.0f) {
             D_800755F8 = 0;
         } else if (hit.y < effectParticleIds - (*(const f32 *)0x20DF3C)) {
-            if (D_800755F8 == 0 && effectAnchor.unk10 < (*(const f32 *)0x20DF40)) {
-                playPositionalSound(0x142, (s32)&effectAnchor.pos, 0);
+            if (D_800755F8 == 0 && effectTarget.unk10 < (*(const f32 *)0x20DF40)) {
+                playPositionalSound(0x142, (s32)&effectTarget.pos, 0);
             }
             D_800755F8 = 1;
         } else {
@@ -76,9 +76,9 @@ void updateWaterSurfaceEffects(void) {
             D_800755F8 = 0;
         }
         if (func_802654E8() == 1 && (s32)randomInt() % 20 >= 19 && D_800755F8 == 0) {
-            pos.x = effectAnchor.pos.x + (f32)((s32)randomInt() % 50 - 25);
+            pos.x = effectTarget.pos.x + (f32)((s32)randomInt() % 50 - 25);
             pos.y = effectParticleIds;
-            pos.z = effectAnchor.pos.z + (f32)((s32)randomInt() % 50 - 25);
+            pos.z = effectTarget.pos.z + (f32)((s32)randomInt() % 50 - 25);
             func_80297AF4((s32)&pos);
         }
     } else {

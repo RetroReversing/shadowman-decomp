@@ -38,7 +38,7 @@ typedef struct {
 } Model;
 
 extern S2DBD0 D_8002DBD0[];
-extern S7DB78 effectSlots;
+extern S7DB78 effectClock;
 extern u8 D_80030EA4[];
 extern s32 D_80075500[];
 extern u8 stepperSoundPos[];
@@ -53,13 +53,13 @@ extern Mark D_80075B48[2][30];
 extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
 extern u8 *stepHeightState;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_80075580;
 extern s32 D_800755F8;
 extern u8 D_80031211;
 extern s32 D_8005E9CC;
 extern s32 D_80030C74;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern s16 D_216C56;
 
 void *func_8029BF00();
@@ -74,7 +74,7 @@ void effectDrawRibbon();
 s32 func_80268E6C();
 s32 func_80109918();
 void func_8026B858();
-void func_80109A1C();
+void releaseSoundEntry();
 void func_8026413C();
 void func_8026B618();
 void playSpiritSound();
@@ -88,7 +88,7 @@ void func_802244AC();
 void func_8023981C();
 s32 effectGetHandle();
 void *func_802968C0();
-void func_8022DDD0();
+void setEffectMode();
 void func_8029FD28();
 s32 func_8022DEA0();
 void func_802601CC();
@@ -112,10 +112,10 @@ void func_8026BA68(s32 arg0) {
 
     switch (D_8002DBD0[arg0].unk4) {
     case 11:
-        if (effectSlots.unk48[arg0] == 0 && effectSlots.unk38[arg0] == NULL) {
-            effectSlots.unk38[arg0] = func_8029BF00(arg0);
-        } else if (effectSlots.unk48[arg0] == 1 && effectSlots.unk40[arg0] == 0.0f) {
-            Obj38 *p = effectSlots.unk38[arg0];
+        if (effectClock.unk48[arg0] == 0 && effectClock.unk38[arg0] == NULL) {
+            effectClock.unk38[arg0] = func_8029BF00(arg0);
+        } else if (effectClock.unk48[arg0] == 1 && effectClock.unk40[arg0] == 0.0f) {
+            Obj38 *p = effectClock.unk38[arg0];
             if (p != NULL && p->unk73 == 0) {
                 if (D_80030EA4[arg0] == 0) {
                     p->unk54 = 1.0f;
@@ -128,7 +128,7 @@ void func_8026BA68(s32 arg0) {
         }
         break;
     case 30:
-        if (effectSlots.unk48[arg0] != 1) {
+        if (effectClock.unk48[arg0] != 1) {
             break;
         }
         if (randomInt() % 10 >= 8) {
@@ -165,7 +165,7 @@ void func_8026BA68(s32 arg0) {
         if (func_80268AF8(5) == 0) {
             break;
         }
-        if (effectSlots.unk48[arg0] == 1) {
+        if (effectClock.unk48[arg0] == 1) {
             memsetBytes(&v68, 0, 0xC);
             if (D_80030F74 < 29) {
                 switch (arg0) {
@@ -195,49 +195,49 @@ void func_8026BA68(s32 arg0) {
         break;
     case 10: {
         s32 r = 0;
-        if (effectSlots.unk48[arg0] == 1) {
+        if (effectClock.unk48[arg0] == 1) {
             r = func_80268E6C(5, -6);
         }
-        if (r == -6 || effectSlots.unk9 == 1) {
+        if (r == -6 || effectClock.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
                 D_80075500[arg0] = func_80109918(stepperSoundPos, 0x7F, D_216C56);
             }
             func_8026B858(arg0);
-            if (effectSlots.unk48[arg0] == 1) {
-                func_8029FB2C(stepperSoundPos, 2.0f, effectSlots.e[arg0].f6C * 300.0f, (u32)(effectSlots.e[arg0].f6C * 250.0f) & 0xFF,
-                              (u32)(effectSlots.e[arg0].f6C * 143.0f) & 0xFF, 0);
+            if (effectClock.unk48[arg0] == 1) {
+                func_8029FB2C(stepperSoundPos, 2.0f, effectClock.e[arg0].f6C * 300.0f, (u32)(effectClock.e[arg0].f6C * 250.0f) & 0xFF,
+                              (u32)(effectClock.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;
-                if (effectSlots.e[arg0].f6C < 1.0f) {
-                    effectSlots.e[arg0].f6C += effectSlots.unk14 * 0.0065f;
-                    if (1.0f < effectSlots.e[arg0].f6C) {
-                        effectSlots.e[arg0].f6C = 1.0f;
+                if (effectClock.e[arg0].f6C < 1.0f) {
+                    effectClock.e[arg0].f6C += effectClock.unk14 * 0.0065f;
+                    if (1.0f < effectClock.e[arg0].f6C) {
+                        effectClock.e[arg0].f6C = 1.0f;
                     }
                 } else {
-                    effectSlots.e[arg0].f6C = 1.0f;
+                    effectClock.e[arg0].f6C = 1.0f;
                 }
                 }
             } else {
-                effectSlots.e[arg0].f6C -= effectSlots.e[arg0].f6C * 0.15f;
+                effectClock.e[arg0].f6C -= effectClock.e[arg0].f6C * 0.15f;
             }
-            if (0.0f < effectSlots.e[arg0].f78) {
-                effectSlots.e[arg0].f78 -= effectSlots.e[arg0].f78 * 0.05f;
+            if (0.0f < effectClock.e[arg0].f78) {
+                effectClock.e[arg0].f78 -= effectClock.e[arg0].f78 * 0.05f;
             } else {
-                effectSlots.e[arg0].f78 = 0.0f;
+                effectClock.e[arg0].f78 = 0.0f;
             }
-            effectSlots.e[arg0].f70 += effectSlots.e[arg0].f6C * (effectSlots.unk14 * 0.5f);
+            effectClock.e[arg0].f70 += effectClock.e[arg0].f6C * (effectClock.unk14 * 0.5f);
         } else {
             if (D_80075500[arg0] != 0) {
-                func_80109A1C(D_80075500[arg0]);
+                releaseSoundEntry(D_80075500[arg0]);
                 D_80075500[arg0] = 0;
             }
-            effectSlots.e[arg0].f6C -= effectSlots.e[arg0].f6C * 0.25f;
+            effectClock.e[arg0].f6C -= effectClock.e[arg0].f6C * 0.25f;
             func_8026B858(arg0);
         }
         break;
     }
     case 2:
-        if (effectSlots.unk48[arg0] == 1) {
+        if (effectClock.unk48[arg0] == 1) {
             u32 i;
             switch (arg0) {
             case 0:
@@ -247,32 +247,32 @@ void func_8026BA68(s32 arg0) {
                 transformPointByMatrix(effectMatrices, D_80072BCC, D_80030F9C, &v28);
                 break;
             }
-            for (i = 0; (f32)i < effectSlots.e[arg0].f6C * 0.125f; i++) {
+            for (i = 0; (f32)i < effectClock.e[arg0].f6C * 0.125f; i++) {
                 f32 a;
                 v18.x = v18.z = 0.0f;
                 v18.y = randomFloatUpTo(0.5f) + 0.05f;
-                a = effectSlots.e[arg0].f6C * 0.041666668f + randomFloatUpTo(0.2f);
+                a = effectClock.e[arg0].f6C * 0.041666668f + randomFloatUpTo(0.2f);
                 spawnEffect(0x2C, &v28, &v18, a, randomFloatUpTo(0.5f) + 0.08f, 1);
             }
-            if (effectSlots.e[arg0].f6C < 48.0f) {
-                effectSlots.e[arg0].f6C += effectSlots.unk14 * 0.15f;
+            if (effectClock.e[arg0].f6C < 48.0f) {
+                effectClock.e[arg0].f6C += effectClock.unk14 * 0.15f;
             } else {
-                effectSlots.e[arg0].f6C = 48.0f;
+                effectClock.e[arg0].f6C = 48.0f;
             }
         } else {
-            effectSlots.e[arg0].f6C -= effectSlots.unk14 * 0.5f;
-            if (effectSlots.e[arg0].f6C < 0.0f) {
-                effectSlots.e[arg0].f6C = 0.0f;
+            effectClock.e[arg0].f6C -= effectClock.unk14 * 0.5f;
+            if (effectClock.e[arg0].f6C < 0.0f) {
+                effectClock.e[arg0].f6C = 0.0f;
             }
         }
         break;
     case 29:
-        if (effectSlots.unk48[arg0] == 1) {
-            effectSlots.unk20 = 1;
-            effectSlots.unk23 = 1;
+        if (effectClock.unk48[arg0] == 1) {
+            effectClock.unk20 = 1;
+            effectClock.unk23 = 1;
             func_8026413C(2);
-            effectSlots.e[arg0].f74 = 0.0f;
-            effectSlots.e[arg0].f78 = 0.0f;
+            effectClock.e[arg0].f74 = 0.0f;
+            effectClock.e[arg0].f78 = 0.0f;
             func_8026B618(arg0, 2);
             D_80075580 = 0;
             D_800755F8 = 0;
@@ -280,15 +280,15 @@ void func_8026BA68(s32 arg0) {
             D_80031211 = 1;
             break;
         }
-        if (effectSlots.unk48[arg0] != 2) {
+        if (effectClock.unk48[arg0] != 2) {
             break;
         }
         memsetBytes(mtx, 0, 0x30);
         {
-            u32 c = effectSlots.e[arg0].f6C;
+            u32 c = effectClock.e[arg0].f6C;
             color = c;
         }
-        if (effectSlots.e[arg0].f78 < 2.0f) {
+        if (effectClock.e[arg0].f78 < 2.0f) {
             model.pos = *(Vec3 *)stepHeightState;
             model.rx = 90.0f - ((Cam *)stepHeightState)->r[0];
             model.ry = -((Cam *)stepHeightState)->r[1];
@@ -309,7 +309,7 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(stepHeightState + 0x3C, model.mtx, stepHeightState + 0x3C);
             func_802383C0(&model);
-            effectDrawList = model.unk80;
+            glowTexture = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(stepHeightState + 0x3C);
             mtx[0] = 1.4f;
@@ -322,7 +322,7 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(stepHeightState + 0x3C, model.mtx, stepHeightState + 0x3C);
             func_802383C0(&model);
-            effectDrawList = model.unk80;
+            glowTexture = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(stepHeightState + 0x3C);
             mtx[0] = 1.2f;
@@ -336,48 +336,48 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(stepHeightState + 0x3C, model.mtx, stepHeightState + 0x3C);
             func_802383C0(&model);
-            effectDrawList = model.unk80;
+            glowTexture = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(stepHeightState + 0x3C);
-            if (effectSlots.e[arg0].f6C < 255.0f) {
-                effectSlots.e[arg0].f6C += 0.8f;
+            if (effectClock.e[arg0].f6C < 255.0f) {
+                effectClock.e[arg0].f6C += 0.8f;
             } else {
-                effectSlots.e[arg0].f6C = 255.0f;
+                effectClock.e[arg0].f6C = 255.0f;
             }
-            if (effectSlots.e[arg0].f70 < 255.0f) {
-                effectSlots.e[arg0].f70 += 0.15f;
+            if (effectClock.e[arg0].f70 < 255.0f) {
+                effectClock.e[arg0].f70 += 0.15f;
             } else {
-                effectSlots.e[arg0].f70 = 255.0f;
+                effectClock.e[arg0].f70 = 255.0f;
             }
         }
-        effectSlots.e[arg0].f74 += effectSlots.unk14 * 0.5f;
-        if (200.0f < effectSlots.e[arg0].f74 && effectSlots.e[arg0].f78 == 0.0f) {
-            func_8022DDD0(4, 0x32, 0, 0, 0);
-            effectSlots.e[arg0].f78 = 1.0f;
+        effectClock.e[arg0].f74 += effectClock.unk14 * 0.5f;
+        if (200.0f < effectClock.e[arg0].f74 && effectClock.e[arg0].f78 == 0.0f) {
+            setEffectMode(4, 0x32, 0, 0, 0);
+            effectClock.e[arg0].f78 = 1.0f;
             func_8029FD28();
         }
-        if (effectSlots.e[arg0].f78 == 1.0f) {
+        if (effectClock.e[arg0].f78 == 1.0f) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_802601CC();
                 if (D_8005E9CC == -1) {
-                    func_8022DDD0(5, 0x32, 0, 0, 0);
-                    effectSlots.unk23 = 0;
-                    effectSlots.unk20 = 0;
-                    queueEffectRequest(effectAnchor, effectMatrices, 1, 0xA, 0, 2);
+                    setEffectMode(5, 0x32, 0, 0, 0);
+                    effectClock.unk23 = 0;
+                    effectClock.unk20 = 0;
+                    queueEffectRequest(effectTarget, effectMatrices, 1, 0xA, 0, 2);
                     func_80246F50(-1, 1);
                     requestKindEffect(-1, 1, 0);
                     D_80031211 = 0;
                     D_80030C74 = 5;
                 } else {
                     D_80031211 = 1;
-                    effectSlots.unk23 = 1;
+                    effectClock.unk23 = 1;
                 }
             }
         }
         func_8026B618(arg0, 2);
         break;
     }
-    if (!(effectSlots.unk2C[arg0] & 1)) {
-        effectSlots.unk40[arg0] += effectSlots.unk14;
+    if (!(effectClock.unk2C[arg0] & 1)) {
+        effectClock.unk40[arg0] += effectClock.unk14;
     }
 }

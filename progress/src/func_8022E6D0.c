@@ -21,7 +21,7 @@ typedef struct {
     u8 pad6[10];
 } Vtx_8022E6D0;
 
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u8 D_80058E68[];
 extern Cam_8022E6D0 *stepHeightState;
 
@@ -52,7 +52,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
     s16 off[3];
     s32 i;
 
-    if (effectDrawList != 0) {
+    if (glowTexture != 0) {
         transform_8022E6D0(&stepHeightState->mtx, pos, &out);
         out.y *= stepHeightState->scaleY;
         off[0] = out.x;
@@ -63,7 +63,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
             vtx[i].ob[1] += off[1];
             vtx[i].ob[2] += off[2];
         }
-        func_8021E81C(vtx, 0, D_80058E68, 4, 2, effectDrawList + arg1 * 16);
+        func_8021E81C(vtx, 0, D_80058E68, 4, 2, glowTexture + arg1 * 16);
     }
 }
 

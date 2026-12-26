@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80109A1C(s32);                         /* extern */
+M2C_UNK releaseSoundEntry(s32);                         /* extern */
 M2C_UNK queueEffectRequest(s32, void *, s32, M2C_UNK, s32, s32); /* extern */
 extern s32 gPlayerMotion;
 extern void *gPlayerActor;
@@ -35,7 +35,7 @@ s32 func_8027206C(s32 arg0, s32 arg1) {
     }
     temp_a0 = M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108);
     if (temp_a0 != 0) {
-        func_80109A1C(temp_a0);
+        releaseSoundEntry(temp_a0);
         M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108) = 0;
     }
     return 1;

@@ -21,7 +21,7 @@ extern TransitionCamera *stepHeightState;
 extern TransitionPoint *regionClipFlags;
 extern s32 D_80074BB0;
 extern s16 effectMatrices[];
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern TransitionMesh *D_800755CC;
 extern u8 D_80075F21;
 extern s32 D_8007BE00;
@@ -30,7 +30,7 @@ extern Vec3 D_8007BEA8;
 extern s32 gMenuState[];
 void func_8022B090(void);
 s32 func_8022B588(s32);
-void func_8022DDD0(s32, s16, s8, s8, s8);
+void setEffectMode(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
@@ -82,9 +82,9 @@ void updateRegionCollapse(void) {
         D_8004543C == 1.0f) {
         s16 *state = effectMatrices;
         if (state[2] == 0x3A) {
-            func_8022DDD0(4, 0x32, 0, 0, 0);
+            setEffectMode(4, 0x32, 0, 0, 0);
         }
-        queueEffectRequest(&effectAnchor, state, 0, 0xA, 0, 2);
+        queueEffectRequest(&effectTarget, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
             if (D_80074BB0 == 2 || D_80074BB0 == 0x12) {
@@ -106,7 +106,7 @@ void updateRegionCollapse(void) {
         if (D_8004543C == -1.0f) {
             D_8004543C = 1.0f;
             D_80045440 = -1.0f;
-            queueEffectRequest(&effectAnchor, effectMatrices, 0, 0xA, 0, 2);
+            queueEffectRequest(&effectTarget, effectMatrices, 0, 0xA, 0, 2);
         }
     }
 }

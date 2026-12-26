@@ -6,7 +6,7 @@ extern s32 D_8002DBD0;
 extern s32 D_8006A588;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s32 D_8007BE30;
 extern f32 D_8007BED0;
 typedef struct { f32 x, y, z; } Vec3_9830;
@@ -16,7 +16,7 @@ void func_802C9830(void)
   s32 *__base_D_80075568;
   Vec3_9830 sp18;
   f32 temp_fv1f;
-  __base_D_80075568 = &effectAnchor;
+  __base_D_80075568 = &effectTarget;
   sp18 = *(Vec3_9830 *)((char *)__base_D_80075568 + 0x24);
   sweepFilterFlags = 3;
   sp18.y = sp18.y + *((f32 *) 0x2185C0);

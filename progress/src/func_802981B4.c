@@ -14,7 +14,7 @@ typedef struct {
     f32 unk_54;
 } Obj802981B4;
 typedef struct { u8 pad_00[0x14]; f32 unk_14; } Globals802981B4;
-extern Globals802981B4 effectSlots;
+extern Globals802981B4 effectClock;
 extern u8 D_80036D80[];
 extern f32 effectParticleIds;
 extern Vec802981B4 effectSourcePoints;
@@ -26,10 +26,10 @@ void func_802981B4(Obj802981B4 *obj) {
     Obj802981B4 *spawn;
     f32 range;
 
-    obj->pos.x += obj->vel.x * effectSlots.unk_14;
-    obj->pos.y += obj->vel.y * effectSlots.unk_14;
-    obj->pos.z += obj->vel.z * effectSlots.unk_14;
-    obj->vel.y -= effectSlots.unk_14 * *(f32 *)0x215980;
+    obj->pos.x += obj->vel.x * effectClock.unk_14;
+    obj->pos.y += obj->vel.y * effectClock.unk_14;
+    obj->pos.z += obj->vel.z * effectClock.unk_14;
+    obj->vel.y -= effectClock.unk_14 * *(f32 *)0x215980;
     obj->unk_24 += obj->unk_30;
     obj->unk_30 *= *(f32 *)0x215984;
     if (obj->pos.y < effectParticleIds) {

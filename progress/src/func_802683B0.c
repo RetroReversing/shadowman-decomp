@@ -16,7 +16,7 @@ M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /*
 s32 func_80269DB8();                                /* extern */
 extern s32 D_800458F0;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 extern s32 D_800755F8;
 
 void func_802683B0(void) {
@@ -25,22 +25,22 @@ char *__repair_addr;
     M2C_UNK var_a2;
 
     if (((func_80269DB8() & 0xFF) == 1) && (D_800458F0 == 0)) {
-__repair_addr = (char *)(((M2C_UNK *) ((u8 *) &effectAnchor - 0x50)));
+__repair_addr = (char *)(((M2C_UNK *) ((u8 *) &effectTarget - 0x50)));
 
         if (!(M2C_FIELD(__repair_addr, u16 *, 0x1C) & 4)) {
             if (D_800755F8 != 0) {
                 var_a2 = 0x67;
-                queueEffectRequest(((M2C_UNK *) ((u8 *) &effectMatrices + 0x50)), ((M2C_UNK *) ((u8 *) &effectAnchor - 0x50)), var_a2, 0xA, 0x78, 2);
+                queueEffectRequest(((M2C_UNK *) ((u8 *) &effectMatrices + 0x50)), ((M2C_UNK *) ((u8 *) &effectTarget - 0x50)), var_a2, 0xA, 0x78, 2);
             } else {
                 var_a2 = 0x4F;
-                queueEffectRequest(((M2C_UNK *) ((u8 *) &effectMatrices + 0x50)), ((M2C_UNK *) ((u8 *) &effectAnchor - 0x50)), var_a2, 0xA, 0x4B, 2);
+                queueEffectRequest(((M2C_UNK *) ((u8 *) &effectMatrices + 0x50)), ((M2C_UNK *) ((u8 *) &effectTarget - 0x50)), var_a2, 0xA, 0x4B, 2);
             }
         }
         if (M2C_FIELD(&effectMatrices, s16 *, 0) != -1) {
-            queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0x4B, 0);
+            queueEffectRequest(&effectTarget, &effectMatrices, -1, 0xA, 0x4B, 0);
         }
         if (M2C_FIELD(&effectMatrices, s16 *, 2) != -1) {
-            queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0x4B, 1);
+            queueEffectRequest(&effectTarget, &effectMatrices, -1, 0xA, 0x4B, 1);
         }
     }
 }

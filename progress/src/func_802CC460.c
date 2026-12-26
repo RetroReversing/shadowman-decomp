@@ -11,7 +11,7 @@ extern s32 D_80072BD8;
 extern s32 D_80072C18;
 extern f32 D_800754F0;
 extern s32 effectMatrices;
-extern Player effectAnchor;
+extern Player effectTarget;
 
 void func_802CC460(u32 count) {
     Vec3f pos;
@@ -26,14 +26,14 @@ void func_802CC460(u32 count) {
     for (i = 0; i < n; i++) {
         offset.x = offset.y = offset.z = 0.0f;
         transformPointByMatrix(&effectMatrices, bones[i], &offset, &joint);
-        if (D_800754F0 + (effectAnchor.pos.y - joint.y) - 93.0f > 0.0f) {
+        if (D_800754F0 + (effectTarget.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
                 pos.x = joint.x + randomFloatRange(0.64f);
                 pos.y = joint.y + randomFloatRange(0.64f);
                 pos.z = joint.z + randomFloatRange(0.64f);
-                vel.x = effectAnchor.vel.x * randomFloatUpTo(1.0f);
-                vel.y = effectAnchor.vel.y * randomFloatUpTo(1.0f);
-                vel.z = effectAnchor.vel.z * randomFloatUpTo(1.0f);
+                vel.x = effectTarget.vel.x * randomFloatUpTo(1.0f);
+                vel.y = effectTarget.vel.y * randomFloatUpTo(1.0f);
+                vel.z = effectTarget.vel.z * randomFloatUpTo(1.0f);
                 spawnParticle(&pos, &vel, effectParticleIds);
             }
         }

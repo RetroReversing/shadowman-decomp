@@ -6,15 +6,15 @@ typedef struct { u8 pad0[7]; u8 id; u8 pad8[0x2C]; } T_5CAA4;
 void func_802D0850(void *);
 s32 gameFlagIsSet(s32);
 void func_8026E26C(s32);
-u8 func_8025FEA0(s32);
+u8 entryHasStatus(s32);
 void func_8025BF90(s32);
 void func_8025C8FC(void);
 void modelSlotRequest(s32, s8, s32);
 extern u8 D_20A0B0[];
-extern s8 effectSlots;
+extern s8 effectClock;
 extern s32 D_80074BB0;
 extern S_5CAA4 D_80075F20;
-extern O_5CAA4 effectAnchor;
+extern O_5CAA4 effectTarget;
 extern T_5CAA4 D_209890[];
 extern s32 D_8005EA14;
 extern P_5CAA4 *D_8005E9F0;
@@ -23,7 +23,7 @@ extern V_5CAA4 D_80074F70;
 
 void func_8025CAA4(void) {
     func_802D0850(D_20A0B0);
-    D_80074BB0 = effectSlots;
+    D_80074BB0 = effectClock;
     if (gameFlagIsSet(0x20) != 0) {
         switch (D_80074BB0) {
         case 1:
@@ -64,7 +64,7 @@ void func_8025CAA4(void) {
         func_8026E26C(0x12);
         break;
     case 0:
-        if (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3) {
+        if (entryHasStatus(0x10) + entryHasStatus(0x11) + entryHasStatus(0x1C) == 3) {
             D_80074BB0 = 0x10;
         }
         break;
@@ -75,25 +75,25 @@ void func_8025CAA4(void) {
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
         u8 id = D_209890[D_80074BB0].id;
-        effectAnchor.unk71 = id;
+        effectTarget.unk71 = id;
         modelSlotRequest(D_8005EA14, id, 1);
         p = D_8005E9F0;
-        effectAnchor.pos.x = p->pos.x;
-        effectAnchor.pos.y = p->pos.y;
-        effectAnchor.pos.z = p->pos.z;
-        effectAnchor.vy = p->unk30;
-        effectAnchor.vx = effectAnchor.vz = 0.0f;
+        effectTarget.pos.x = p->pos.x;
+        effectTarget.pos.y = p->pos.y;
+        effectTarget.pos.z = p->pos.z;
+        effectTarget.vy = p->unk30;
+        effectTarget.vx = effectTarget.vz = 0.0f;
     } else {
-        effectAnchor.unk71 = D_80075F20.id;
+        effectTarget.unk71 = D_80075F20.id;
         modelSlotRequest(D_8005EA14, D_80075F20.id, 1);
-        effectAnchor.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
-        effectAnchor.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
-        effectAnchor.pos.z = D_80075F20.z + D_8005E9EC->pos.z;
-        effectAnchor.vy = D_80075F20.vy;
-        effectAnchor.vx = effectAnchor.vz = 0.0f;
+        effectTarget.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
+        effectTarget.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
+        effectTarget.pos.z = D_80075F20.z + D_8005E9EC->pos.z;
+        effectTarget.vy = D_80075F20.vy;
+        effectTarget.vx = effectTarget.vz = 0.0f;
     }
     func_8025C8FC();
-    D_80074F70.x = effectAnchor.pos.x;
-    D_80074F70.y = effectAnchor.pos.y;
-    D_80074F70.z = effectAnchor.pos.z;
+    D_80074F70.x = effectTarget.pos.x;
+    D_80074F70.y = effectTarget.pos.y;
+    D_80074F70.z = effectTarget.pos.z;
 }

@@ -20,18 +20,18 @@ M2C_UNK func_802C413C();                            /* extern */
 M2C_UNK func_802C49AC();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 
 void func_802C657C(void) {
     if (func_80265464() == 0) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0x32, 0xA, 0x2D, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0x32, 0xA, 0x2D, 2);
     }
     if (func_802654BC() != 0) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0x23, 0xA, 0x2D, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0x23, 0xA, 0x2D, 2);
     }
     func_802C413C();
     if (((gInputFlags & 0x24) != 0x24) && !(gInputFlags & 0x800000)) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0, 0xA, 0x28, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x28, 2);
     }
     updateSurfaceContactState();
     func_802C49AC();

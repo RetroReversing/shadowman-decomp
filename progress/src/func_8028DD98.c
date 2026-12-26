@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
 extern Camera *gPlayerMotion;
-extern Vec effectAnchor[];
+extern Vec effectTarget[];
 extern Actor *gPlayerActor;
 
 s32 func_8028DD98(s32 arg0, f32 arg1) {
@@ -19,9 +19,9 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
         gPlayerActor->unk6C = *(f32 *)0x2154E4;
         gPlayerActor->unk44 &= ~0x400;
     }
-    a.x = effectAnchor[3].x;
-    a.y = effectAnchor[3].y + *(f32 *)0x2154E8;
-    a.z = effectAnchor[3].z;
+    a.x = effectTarget[3].x;
+    a.y = effectTarget[3].y + *(f32 *)0x2154E8;
+    a.z = effectTarget[3].z;
     b.x = gPlayerMotion->pos.x;
     b.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x2154EC;
     b.z = gPlayerMotion->pos.z;

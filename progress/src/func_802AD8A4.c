@@ -31,7 +31,7 @@ void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 
@@ -43,7 +43,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
     switch (arg0->state) {
         case 0:
             ent = effectGetHandle(0x26);
-            effectDrawList = ent;
+            glowTexture = ent;
             if (ent != 0) {
                 spriteAddBillboard(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
             }

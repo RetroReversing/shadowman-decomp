@@ -17,7 +17,7 @@ void func_8022F084(void);
 u8 func_8022DEA0(void);
 void func_8022DEB0(void);
 s32 func_80229F98(void);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void setEffectMode(s32, s32, s32, s32, s32);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802DA9F0(u8);
 extern u8 D_2D8010[];
@@ -51,7 +51,7 @@ void func_802D7DD0(void)
             D_8002C1BC = 1;
             D_80052778 = D_2D8010;
         } else if (func_80229F98() == 0) {
-            func_8022DDD0(4, 0x3C, 0, 0, 0);
+            setEffectMode(4, 0x3C, 0, 0, 0);
             if (D_8007DC04 != 5) {
                 func_80107D8C(0x3C, -1, 0, 0);
             }

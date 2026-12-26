@@ -1,7 +1,7 @@
 f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);
 void *func_80109918(void *, s32, s16);
-void func_80109A1C(void *);
+void releaseSoundEntry(void *);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
@@ -103,7 +103,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                         obj->count++;
                         obj->f30 = obj->f2C = 200.0f;
                         if (obj->sound != NULL) {
-                            func_80109A1C(obj->sound);
+                            releaseSoundEntry(obj->sound);
                         }
                         if (D_800458F0 == 0) {
                             obj->sound = func_80109918(obj->f54, 0x7F, D_00216BFE);

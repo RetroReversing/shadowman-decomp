@@ -1,5 +1,5 @@
 extern f32 effectAmountRate;
-s32 func_80109A1C(s32);
+s32 releaseSoundEntry(s32);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
@@ -77,7 +77,7 @@ void func_802A8A60(void *arg0)
         }
         temp_a0 = *((s32 *) (((char *) arg0) + 0x1C));
         if (temp_a0 != 0) {
-            func_80109A1C(temp_a0);
+            releaseSoundEntry(temp_a0);
         }
         func_802A6508(arg0, 0xD);
         func_802A6448(arg0);

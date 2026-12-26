@@ -1,5 +1,5 @@
 typedef struct { f32 x; f32 y; f32 z; } Vec3;
-extern struct { u8 pad[0x24]; Vec3 v; } effectAnchor;
+extern struct { u8 pad[0x24]; Vec3 v; } effectTarget;
 extern char D_800355D0[];
 extern char D_80035608[];
 s32 randomInt(void);
@@ -17,7 +17,7 @@ void func_8028AD6C(void) {
 
     m = 61;
 
-    v = effectAnchor.v;
+    v = effectTarget.v;
     a = (f32)((s32)randomInt() % m);
     b = (f32)((s32)randomInt() % m);
     k1 = *(f32 *)0x21527C;
@@ -30,7 +30,7 @@ void func_8028AD6C(void) {
     v.z += temp;
     func_80291C08(D_800355D0, &v);
 
-    v = effectAnchor.v;
+    v = effectTarget.v;
     a = (f32)((s32)randomInt() % m);
     b = (f32)((s32)randomInt() % m);
     a -= k1;

@@ -6,24 +6,28 @@ s32 func_802DECCC(OSPfs *);
 s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_802DCD30(OSPfs *, s32 *);
 s32 func_802DE974(OSPfs *, __OSInode *, u8, u8);
-s32 func_802DC3F4(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
+s32 pfsDeclearPage(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
 s32 func_80115120(void *, s32, u16, u8 *, s32);
-s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
-    __OSInode inode;
-    __OSInode backup_inode;
-    __OSDir dir;
-    s32 bytes;
+
+/* Allocates a save file of file_size_in_bytes on the controller pak: finds a free
+ * directory slot, then chains free pages across banks into an inode list, and
+ * writes the directory entry. Returns 0 on success or an OS_PFS error code. */
+s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
+    __OSInode bankInode;
+    __OSInode chainInode;
+    __OSDir dirEntry;
+    s32 freeBytes;
     s32 start_page;
-    s32 decleared;
+    s32 declaredPages;
     s32 last_page;
-    s32 old_last_page = 0;
-    s32 firsttime = 0;
-    u8 old_bank = 0;
+    s32 prevLastPage = 0;
+    s32 bankCount = 0;
+    u8 prevBank = 0;
     s32 ret;
     s32 file_size_in_pages;
     s32 i;
     u8 bank;
-    __OSInodeUnit fpage;
+    __OSInodeUnit firstPage;
 
     if (company_code == 0 || game_code == 0) {
         goto invalid;
@@ -42,8 +46,8 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     if (*file_no != -1) {
         return 9;
     }
-    func_802DCD30(pfs, &bytes);
-    if (file_size_in_bytes > bytes) {
+    func_802DCD30(pfs, &freeBytes);
+    if (file_size_in_bytes > freeBytes) {
         return 7;
     }
     if (file_size_in_pages == 0) {
@@ -57,31 +61,31 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
         return 8;
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        if ((ret = func_802DE974(pfs, &inode, 0, bank)) != 0) {
+        if ((ret = func_802DE974(pfs, &bankInode, 0, bank)) != 0) {
             return ret;
         }
-        if ((ret = func_802DC3F4(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page)) != 0) {
+        if ((ret = pfsDeclearPage(pfs, &bankInode, file_size_in_pages, &start_page, bank, &declaredPages, &last_page)) != 0) {
             return ret;
         }
         if (start_page != -1) {
-            if (firsttime == 0) {
-                fpage.inode_t.page = start_page;
-                fpage.inode_t.bank = bank;
+            if (bankCount == 0) {
+                firstPage.inode_t.page = start_page;
+                firstPage.inode_t.bank = bank;
             } else {
-                backup_inode.inode_page[old_last_page].inode_t.bank = bank;
-                backup_inode.inode_page[old_last_page].inode_t.page = start_page;
-                if ((ret = func_802DE974(pfs, &backup_inode, 1, old_bank)) != 0) {
+                chainInode.inode_page[prevLastPage].inode_t.bank = bank;
+                chainInode.inode_page[prevLastPage].inode_t.page = start_page;
+                if ((ret = func_802DE974(pfs, &chainInode, 1, prevBank)) != 0) {
                     return ret;
                 }
             }
             for (i = 0; i < 128; i++) {
-                backup_inode.inode_page[i].ipage = inode.inode_page[i].ipage;
+                chainInode.inode_page[i].ipage = bankInode.inode_page[i].ipage;
             }
-            old_last_page = last_page;
-            old_bank = bank;
-            firsttime++;
-            if (file_size_in_pages > decleared) {
-                file_size_in_pages -= decleared;
+            prevLastPage = last_page;
+            prevBank = bank;
+            bankCount++;
+            if (file_size_in_pages > declaredPages) {
+                file_size_in_pages -= declaredPages;
             } else {
                 file_size_in_pages = 0;
                 break;
@@ -91,22 +95,22 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     if (file_size_in_pages > 0 || start_page == -1) {
         return 3;
     }
-    backup_inode.inode_page[old_last_page].inode_t.bank = bank;
-    backup_inode.inode_page[old_last_page].inode_t.page = start_page;
-    if ((ret = func_802DE974(pfs, &backup_inode, 1, old_bank)) != 0) {
+    chainInode.inode_page[prevLastPage].inode_t.bank = bank;
+    chainInode.inode_page[prevLastPage].inode_t.page = start_page;
+    if ((ret = func_802DE974(pfs, &chainInode, 1, prevBank)) != 0) {
         return ret;
     }
-    dir.start_page = fpage;
-    dir.company_code = company_code;
-    dir.game_code = game_code;
-    dir.data_sum = 0;
+    dirEntry.start_page = firstPage;
+    dirEntry.company_code = company_code;
+    dirEntry.game_code = game_code;
+    dirEntry.data_sum = 0;
     for (i = 0; i < 16; i++) {
-        dir.game_name[i] = *game_name++;
+        dirEntry.game_name[i] = *game_name++;
     }
     for (i = 0; i < 4; i++) {
-        dir.ext_name[i] = *ext_name++;
+        dirEntry.ext_name[i] = *ext_name++;
     }
-    if ((ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dir, 0)) != 0) {
+    if ((ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dirEntry, 0)) != 0) {
         return ret;
     }
     return 0;

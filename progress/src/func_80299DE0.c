@@ -1,6 +1,6 @@
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
-extern Time99DE0 effectSlots;
-extern u8 *effectDrawList;
+extern Time99DE0 effectClock;
+extern u8 *glowTexture;
 extern u8 D_80036B28[];
 u8 *effectGetHandle(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
@@ -26,20 +26,20 @@ void func_80299DE0(P99DE0 *p) {
     s32 size;
     f32 max;
 
-    p->x += p->vx * effectSlots.dt;
-    p->y += p->vy * effectSlots.dt;
-    p->z += p->vz * effectSlots.dt;
+    p->x += p->vx * effectClock.dt;
+    p->y += p->vy * effectClock.dt;
+    p->z += p->vz * effectClock.dt;
     if (!(p->unk_72 & 1)) {
-        p->vy -= effectSlots.dt * *(f32 *)0x215A7C;
+        p->vy -= effectClock.dt * *(f32 *)0x215A7C;
     }
-    p->unk_58 += p->unk_5C * effectSlots.dt;
+    p->unk_58 += p->unk_5C * effectClock.dt;
     max = (s32)p->unk_50 - 1;
     if (max < p->unk_58) {
         p->unk_58 = max;
         p->unk_54 = 0.0f;
     }
-    effectDrawList = effectGetHandle(p->unk_6C);
-    if (effectDrawList != 0) {
+    glowTexture = effectGetHandle(p->unk_6C);
+    if (glowTexture != 0) {
         if (p->unk_72 & 2) {
             *(s32 *)&alpha.w = (p->unk_54 / p->unk_50) * *(f32 *)0x215A80;
         } else {
@@ -51,10 +51,10 @@ void func_80299DE0(P99DE0 *p) {
         } else {
             size = 16;
         }
-        if (effectDrawList != 0) {
+        if (glowTexture != 0) {
             spriteAddBillboard(p->x, p->y, p->z, size, *(f32 *)0x215A84, p->unk_4C,
                           D_80036B28[0], D_80036B28[1], D_80036B28[2], alpha.b[3],
-                          effectDrawList + (idx << 4));
+                          glowTexture + (idx << 4));
         }
     }
 }

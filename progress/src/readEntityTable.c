@@ -39,94 +39,95 @@ typedef struct E
   s16 s;
   s16 pad56[3];
 } E;
-void readEntityTable(E *arg0, s32 arg1, s32 arg2, unsigned long arg3)
+
+/* Reads the entity table from the entity stream into entries: a header count, then per-entry fields, optional vertex lists and name strings packed after the data base offsets. Unused slots are marked type -1. */
+void readEntityTable(E *entries, s32 unusedArg1, s32 dataBase, unsigned long vertexBase)
 {
   u16 __repair_c_u16;
   u32 i;
   u32 k;
-  u16 off;
-  s32 n;
-  s32 cnt;
-  s32 cnt_b1;
-  u8 c;
+  u16 dataOffset;
+  s32 entryCount;
+  s32 type;
+  s32 vertexCount;
+  u8 nameLen;
   f32 half;
-  n = readStreamS16(entityStream);
+  entryCount = readStreamS16(entityStream);
   readStreamS16(entityStream);
-  off = 0;
+  dataOffset = 0;
   readStreamU32(entityStream);
   i = 0;
   if (entityCapacity != 0)
   {
     do
     {
-      arg0[i].type = -1;
+      entries[i].type = -1;
     } while (++i < entityCapacity);
   }
 
   i = 0;
-  if (n != 0)
+  if (entryCount != 0)
   {
 
     do
     {
-    arg0[i].type = readStreamU8(entityStream) & 0xFF;
-    arg0[i].s = readStreamU8(entityStream) & 0xFF;
-    arg0[i].m = readStreamS16(entityStream);
-    arg0[i].n = readStreamS16(entityStream);
-    arg0[i].a = readStreamF32(entityStream);
-    arg0[i].b = readStreamF32(entityStream);
-    arg0[i].c = readStreamF32(entityStream);
-    arg0[i].h = arg0[i].a; arg0[i].i = arg0[i].b; arg0[i].j = arg0[i].c;
-    arg0[i].d = readStreamS16(entityStream);
-    arg0[i].e = readStreamF32(entityStream);
-    arg0[i].f = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    arg0[i].o = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    arg0[i].p = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    arg0[i].q = readStreamS16(entityStream);
-    arg0[i].r = readStreamS16(entityStream);
-    arg0[i].k = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    arg0[i].l = readStreamS16(entityStream) * (1.0f / 4096.0f);
-    arg0[i].g = func_80233D40(entityStream);
-    cnt = arg0[i].type;
-    if (cnt < 6)
+    entries[i].type = readStreamU8(entityStream) & 0xFF;
+    entries[i].s = readStreamU8(entityStream) & 0xFF;
+    entries[i].m = readStreamS16(entityStream);
+    entries[i].n = readStreamS16(entityStream);
+    entries[i].a = readStreamF32(entityStream);
+    entries[i].b = readStreamF32(entityStream);
+    entries[i].c = readStreamF32(entityStream);
+    entries[i].h = entries[i].a; entries[i].i = entries[i].b; entries[i].j = entries[i].c;
+    entries[i].d = readStreamS16(entityStream);
+    entries[i].e = readStreamF32(entityStream);
+    entries[i].f = readStreamS16(entityStream) * (1.0f / 4096.0f);
+    entries[i].o = readStreamS16(entityStream) * (1.0f / 4096.0f);
+    entries[i].p = readStreamS16(entityStream) * (1.0f / 4096.0f);
+    entries[i].q = readStreamS16(entityStream);
+    entries[i].r = readStreamS16(entityStream);
+    entries[i].k = readStreamS16(entityStream) * (1.0f / 4096.0f);
+    entries[i].l = readStreamS16(entityStream) * (1.0f / 4096.0f);
+    entries[i].g = func_80233D40(entityStream);
+    type = entries[i].type;
+    if (type < 6)
     {
-      if (cnt >= 2)
+      if (type >= 2)
       {
-        cnt_b1 = readStreamS16(entityStream);
-        arg0[i].cnt = cnt_b1;
-        arg0[i].vp = (VE *) ((*(&arg2)) + off);
-        off += cnt_b1 * 8;
-        while (off & 3)
+        vertexCount = readStreamS16(entityStream);
+        entries[i].cnt = vertexCount;
+        entries[i].vp = (VE *) ((*(&dataBase)) + dataOffset);
+        dataOffset += vertexCount * 8;
+        while (dataOffset & 3)
         {
-          off++;
+          dataOffset++;
         }
 
-        for (k = 0; k < ((u32) cnt_b1); k++)
+        for (k = 0; k < ((u32) vertexCount); k++)
         {
-          arg0[i].vp[k].p = (*(&arg3)) + (readStreamS16(entityStream) << 3);
-          arg0[i].vp[k].f = readStreamS16(entityStream) * (1.0f / 4096.0f);
+          entries[i].vp[k].p = (*(&vertexBase)) + (readStreamS16(entityStream) << 3);
+          entries[i].vp[k].f = readStreamS16(entityStream) * (1.0f / 4096.0f);
         }
 
       }
     }
-    if (arg0[i].type == 5)
+    if (entries[i].type == 5)
     {
-      c = readStreamU8(entityStream); __repair_c_u16 = c;
-      arg0[i].str = (u8 *) ((*(&arg2)) + off);
-      off += (__repair_c_u16) + 1;
-      while (off & 3)
+      nameLen = readStreamU8(entityStream); __repair_c_u16 = nameLen;
+      entries[i].str = (u8 *) ((*(&dataBase)) + dataOffset);
+      dataOffset += (__repair_c_u16) + 1;
+      while (dataOffset & 3)
       {
-        off++;
+        dataOffset++;
       }
 
       for (k = 0; k < ((u32) (__repair_c_u16)); k++)
       {
-        arg0[i].str[k] = readStreamU8(entityStream);
+        entries[i].str[k] = readStreamU8(entityStream);
       }
 
-      arg0[i].str[__repair_c_u16] = 0;
+      entries[i].str[__repair_c_u16] = 0;
     }
-    } while (++i < (u32)n);
+    } while (++i < (u32)entryCount);
   }
 }
-

@@ -5,7 +5,7 @@ s32 queueEffectRequest();
 extern Ent0 D_80075500;
 extern s32 gInputFlags;
 extern char stepperSoundPos[];
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char effectMatrices[];
 extern s16 D_00216C56;
 
@@ -15,7 +15,7 @@ void func_802CF2FC(void) {
     }
     func_8026B618(1, 1);
     if (!(gInputFlags & 0x200)) {
-        queueEffectRequest(effectAnchor, effectMatrices, 0x107, 0xA, 0x78, 1);
+        queueEffectRequest(effectTarget, effectMatrices, 0x107, 0xA, 0x78, 1);
         func_8026B618(1, 0);
     }
 }

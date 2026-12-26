@@ -22,7 +22,7 @@ s32 func_80273800();
 s32 func_802776D8();
 extern char D_212078[];
 extern void *gPlayerMotion;
-extern char effectAnchor[];
+extern char effectTarget[];
 extern void *gPlayerActor;
 extern f32 D_8007B0A4;
 
@@ -52,7 +52,7 @@ char *__repair_addr;
                     temp_fv0_2 = M2C_FIELD(temp_v0, f32 *, 0x18);
                     if (temp_fv0f < (temp_fv0_2 * temp_fv0_2)) {
                         func_802727A0(gPlayerActor);
-                        hoist_D_80075568 = effectAnchor;
+                        hoist_D_80075568 = effectTarget;
                         sp10[0] = M2C_FIELD(hoist_D_80075568, f32 *, 0x24);
                         sp10[1] = M2C_FIELD(hoist_D_80075568, f32 *, 0x28) + *(f32 *)0x213FE8;
                         sp10[2] = M2C_FIELD(hoist_D_80075568, f32 *, 0x2C);

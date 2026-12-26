@@ -35,7 +35,7 @@ extern s32 gFragDecaySteps;
 extern void func_80239A3C(f32);
 extern f32 func_802403D4(Vec594A4 *, Vec594A4 *, f32);
 extern void func_8026E4CC(Actor594A4 *, s32);
-extern void func_80109A1C(s8 *);
+extern void releaseSoundEntry(s8 *);
 extern s8 *func_80109918(Vec594A4 *, s32, u16);
 extern s32 playPositionalSound(s16, Vec594A4 *, s32);
 inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
@@ -135,7 +135,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
       motion->pos = actor->pos;
       offset = motion->pos;
       offset.y -= *((f32 *) 0x2038D4);
-      func_80109A1C(motion->effect);
+      releaseSoundEntry(motion->effect);
       motion->effect = NULL;
       height = func_802403D4(&motion->pos, &offset, 1.0f);
       motion->height = height;

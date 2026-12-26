@@ -13,7 +13,7 @@ void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void spawnEffectNode(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
 extern Camera *gPlayerMotion;
-extern Player effectAnchor;
+extern Player effectTarget;
 extern Actor *gPlayerActor;
 
 static inline void rotate(f32 *out, f32 *in, f32 *m) {
@@ -44,20 +44,20 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         func_802A1A98(&pos, &dir, &spin, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
     }
     if (fabs(delta.x * dir.x + delta.y * dir.y + delta.z * dir.z) >= limit) {
-        delta.x = effectAnchor.pos.x - gPlayerMotion->pos.x;
-        delta.y = effectAnchor.pos.y - (gPlayerMotion->pos.y + 100.0f);
-        delta.z = effectAnchor.pos.z - gPlayerMotion->pos.z;
-        delta.x += effectAnchor.dir.x * 20.0f;
-        delta.y += effectAnchor.dir.y * 20.0f;
-        delta.z += effectAnchor.dir.z * 20.0f;
+        delta.x = effectTarget.pos.x - gPlayerMotion->pos.x;
+        delta.y = effectTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
+        delta.z = effectTarget.pos.z - gPlayerMotion->pos.z;
+        delta.x += effectTarget.dir.x * 20.0f;
+        delta.y += effectTarget.dir.y * 20.0f;
+        delta.z += effectTarget.dir.z * 20.0f;
         spawnEffectNode(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     } else {
-        dir.x = effectAnchor.pos.x - gPlayerMotion->pos.x;
-        dir.y = effectAnchor.pos.y - (gPlayerMotion->pos.y + 100.0f);
-        dir.z = effectAnchor.pos.z - gPlayerMotion->pos.z;
-        dir.x += effectAnchor.dir.x * 20.0f;
-        dir.y += effectAnchor.dir.y * 20.0f;
-        dir.z += effectAnchor.dir.z * 20.0f;
+        dir.x = effectTarget.pos.x - gPlayerMotion->pos.x;
+        dir.y = effectTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
+        dir.z = effectTarget.pos.z - gPlayerMotion->pos.z;
+        dir.x += effectTarget.dir.x * 20.0f;
+        dir.y += effectTarget.dir.y * 20.0f;
+        dir.z += effectTarget.dir.z * 20.0f;
         spawnEffectNode(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     }
 }

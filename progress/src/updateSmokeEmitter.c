@@ -42,7 +42,7 @@ typedef struct {
     f32 delta;
 } SmokeClock;
 
-extern SmokeClock effectSlots;
+extern SmokeClock effectClock;
 extern s32 effectSourcePoints;
 extern s32 randomInt(void);
 extern f32 randomFloatRange(f32);
@@ -60,7 +60,7 @@ extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
     SmokeVec velocity;
     SmokeVec *origin;
     SmokeVec *point;
-    SmokeClock *clock = &effectSlots;
+    SmokeClock *clock = &effectClock;
     SmokeInfo *info = actor->info;
     f32 scale;
     f32 spread_1;
@@ -120,7 +120,7 @@ f32 __repair_phase_randomA;
                 ++i;
                 func_8029BC3C(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(randomInt() % 3), F(0x2164B4), 3);
             } while (i < 3);
-            actor->emissionTime -= effectSlots.delta;
+            actor->emissionTime -= effectClock.delta;
         }
     } else {
         random = randomInt();

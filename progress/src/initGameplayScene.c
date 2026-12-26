@@ -51,7 +51,7 @@ typedef struct
 Obj *func_8022ADB0(s32 *, s32, s32 *);
 s32 func_8022D430();
 s32 func_8022DAF0(u16);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void setEffectMode(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
 void func_80262CA0(void);
@@ -88,7 +88,7 @@ extern u8 D_800752D8[];
 extern s32 D_80075F50;
 extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
-extern State effectSlots;
+extern State effectClock;
 extern s8 D_8007DB82;
 /* Sets up the gameplay scene: waits for the pending DMA, initialises the scene subsystems, then runs the setup for the current scene phase. */ void initGameplayScene(void)
 {
@@ -106,13 +106,13 @@ extern s8 D_8007DB82;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
   func_8022E66C();
-  if (effectSlots.f90 != 3)
+  if (effectClock.f90 != 3)
   {
     func_80268E9C();
   }
-  effectSlots.f4 = 1;
-  effectSlots.f8C = 3;
-  effectSlots.f8D = 0;
+  effectClock.f4 = 1;
+  effectClock.f8C = 3;
+  effectClock.f8D = 0;
   D_800305B8 = 0;
   if (D_80000318 > 0x400000U)
   {
@@ -133,16 +133,16 @@ extern s8 D_8007DB82;
   *((f32 *) (D_800752D8 + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();
   D_8007DB68.unk8 = func_80104BF0(&D_8004AE08, 0x36);
-  switch ((u32) effectSlots.f90)
+  switch ((u32) effectClock.f90)
   {
     case 0:
       func_80107D8C(0, 0x4B, 0, 0x7F);
-      func_8022DDD0(1, 0x1E, 0, 0, 0);
+      setEffectMode(1, 0x1E, 0, 0, 0);
       D_80000322 = 0;
-      effectSlots.f90 = 1;
-      effectSlots.f2 = 1;
-      effectSlots.fA = 1;
-      effectSlots.f8C = 5;
+      effectClock.f90 = 1;
+      effectClock.f2 = 1;
+      effectClock.fA = 1;
+      effectClock.f8C = 5;
       if (func_8022D430() == 0)
     {
       D_8001E400 = 0;
@@ -164,11 +164,11 @@ extern s8 D_8007DB82;
       break;
 
     case 1:
-      (&effectSlots)->f8C = 5;
-      effectSlots.f2 = 1;
-      effectSlots.fA = 1;
+      (&effectClock)->f8C = 5;
+      effectClock.f2 = 1;
+      effectClock.fA = 1;
       D_8007DB68.unkC.b8 = 2;
-      func_8022DDD0(4, 0x3C, 0, 0, 0);
+      setEffectMode(4, 0x3C, 0, 0, 0);
       D_8002C1BC = 1;
       D_80052778 = &D_2D7DD0;
       break;
@@ -178,15 +178,15 @@ extern s8 D_8007DB82;
     {
       func_80107D8C(0, 0x4B, 0, 0x7F);
     }
-      func_8022DDD0(1, 0x1E, 0, 0, 0);
+      setEffectMode(1, 0x1E, 0, 0, 0);
       D_8002C1BC = 1;
       D_80052778 = &D_2D7DD0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x28;
       break;
 
     case 3:
-      effectSlots.f8C = 1;
-      effectSlots.f8D = 1;
+      effectClock.f8C = 1;
+      effectClock.f8D = 1;
       D_80075F50 = 0;
       D_8002C1BC = 1;
       D_80052778 = &D_2D8010;

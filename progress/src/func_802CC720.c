@@ -29,43 +29,43 @@ extern s32 D_80072BD0;
 extern f32 gFragVelocityScale;
 extern f32 D_800754F0;
 extern u8 effectMatrices[];
-extern S75568 effectAnchor;
+extern S75568 effectTarget;
 void func_802CC720(f32 arg0)
 {
   s32 i;
     f32 len;
   if (gInputFlags & 4)
   {
-    len = sqrtf(((effectAnchor.unkC * effectAnchor.unkC) + (effectAnchor.unk10 * effectAnchor.unk10)) + (effectAnchor.unk14 * effectAnchor.unk14));
-    effectAnchor.unk1C -= (gFragVelocityScale * (arg0 * (*((f32 *) 0x218718)))) * D_8002D410;
+    len = sqrtf(((effectTarget.unkC * effectTarget.unkC) + (effectTarget.unk10 * effectTarget.unk10)) + (effectTarget.unk14 * effectTarget.unk14));
+    effectTarget.unk1C -= (gFragVelocityScale * (arg0 * (*((f32 *) 0x218718)))) * D_8002D410;
     D_80044E94 += ((len * gFragVelocityScale) * arg0) * D_8002D414;
   }
   if (gInputFlags & 8)
   {
-    len = sqrtf(((effectAnchor.unkC * effectAnchor.unkC) + (effectAnchor.unk10 * effectAnchor.unk10)) + (effectAnchor.unk14 * effectAnchor.unk14));
-    effectAnchor.unk1C += (gFragVelocityScale * (arg0 * (*((f32 *) 0x21871C)))) * D_8002D414;
+    len = sqrtf(((effectTarget.unkC * effectTarget.unkC) + (effectTarget.unk10 * effectTarget.unk10)) + (effectTarget.unk14 * effectTarget.unk14));
+    effectTarget.unk1C += (gFragVelocityScale * (arg0 * (*((f32 *) 0x21871C)))) * D_8002D414;
     D_80044E94 -= ((len * gFragVelocityScale) * arg0) * D_8002D414;
   }
   if (gInputFlags & 1)
   {
     V3 in;
     V3 out;
-    D_800754F0 = (effectParticleIds - effectAnchor.unk28) + (*((f32 *) 0x218720));
+    D_800754F0 = (effectParticleIds - effectTarget.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
     transformPointByMatrix(effectMatrices, D_80072BD0, &in, &out);
     if (out.y < (effectParticleIds - (*((f32 *) 0x218724))))
     {
-      if (effectAnchor.unk18 < (*((f32 *) 0x218728)))
+      if (effectTarget.unk18 < (*((f32 *) 0x218728)))
       {
-        effectAnchor.unk18 += (gFragVelocityScale * (arg0 * (*((f32 *) 0x21872C)))) * D_8002D418;
+        effectTarget.unk18 += (gFragVelocityScale * (arg0 * (*((f32 *) 0x21872C)))) * D_8002D418;
       }
     }
   }
   if (gInputFlags & 2)
   {
-    if (effectAnchor.unk18 > (*((f32 *) 0x218730)))
+    if (effectTarget.unk18 > (*((f32 *) 0x218730)))
     {
-      effectAnchor.unk18 -= (gFragVelocityScale * (arg0 * (*((f32 *) 0x218734)))) * D_8002D41C;
+      effectTarget.unk18 -= (gFragVelocityScale * (arg0 * (*((f32 *) 0x218734)))) * D_8002D41C;
     }
   }
   for (i = 0; i < gFragDecaySteps; i++)

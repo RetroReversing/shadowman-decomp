@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern s32 gInputPressed;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 
 void func_802CE43C(void) {
     M2C_UNK *__base_D_80075518;
     if (gInputPressed & 0x100) {
         __base_D_80075518 = &effectMatrices;
         M2C_FIELD(M2C_FIELD(__base_D_80075518, void **, 0x44), f32 *, 0x14C) = (f32) *(f32 *)0x218830;
-        queueEffectRequest(&effectAnchor, __base_D_80075518, 0xEC, 0xA, 0x32, 0);
+        queueEffectRequest(&effectTarget, __base_D_80075518, 0xEC, 0xA, 0x32, 0);
     }
 }

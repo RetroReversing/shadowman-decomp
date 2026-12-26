@@ -2,7 +2,7 @@ typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; int field_
 extern void *D_8007B0B8;
 extern s32 stepHeightState;
 extern s32 gPlayerMotion;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern void *D_80045A40;
 s32 func_802244AC(void *, s32);
 s32 func_802383C0(void *);
@@ -42,7 +42,7 @@ void func_80277F10(void) {
         func_802397D0(stepHeightState + 0x3C);
         a0 = (f32 *)(stepHeightState + 0x3C);
         func_802398C8(a0, s2, a0);
-        effectDrawList = s1->field_80;
+        glowTexture = s1->field_80;
         func_802244AC(s1, 1);
         func_8023981C(stepHeightState + 0x3C);
     }

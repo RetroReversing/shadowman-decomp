@@ -15,7 +15,7 @@ extern s32 gInputFlags;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
 extern CamB *gPlayerMotion;
-extern ActB effectAnchor;
+extern ActB effectTarget;
 
 /* Steers an actor that chases the player: updates its yaw toward the player, measures distance, and when close and in chase mode turns and moves the anchor and actor away from the player. */ void updateChaseMotion(ObjB *arg0)
 {
@@ -33,19 +33,19 @@ extern ActB effectAnchor;
 
   actor = arg0->actor;
   path = actor->path;
-  dx = effectAnchor.pos.x - gPlayerMotion->pos.x;
-  dz = effectAnchor.pos.z - gPlayerMotion->pos.z;
-  dy = effectAnchor.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
+  dx = effectTarget.pos.x - gPlayerMotion->pos.x;
+  dz = effectTarget.pos.z - gPlayerMotion->pos.z;
+  dy = effectTarget.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
-    getLookAngles(&effectAnchor.pos, (u8 *)actor + 0x24, (f32 *)&rot);
+    getLookAngles(&effectTarget.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
-      dx = effectAnchor.pos.x - gPlayerMotion->pos0.x;
-      dz = effectAnchor.pos.z - gPlayerMotion->pos0.z;
+      dx = effectTarget.pos.x - gPlayerMotion->pos0.x;
+      dz = effectTarget.pos.z - gPlayerMotion->pos0.z;
       kind = &D_212078[path->kind];
-      dy = effectAnchor.pos.y - (gPlayerMotion->pos.y + kind->height);
+      dy = effectTarget.pos.y - (gPlayerMotion->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {
         if (dist < kind->near10 * kind->near10) {
@@ -53,14 +53,14 @@ extern ActB effectAnchor;
         }
         if (path->f44 & 0x80) {
           if (gInputFlags & 2) {
-            a = effectAnchor.yaw + 180.0f - rot.y;
+            a = effectTarget.yaw + 180.0f - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
             if (a > 190.0f) rot.y -= 60.0f;
             else rot.y += 60.0f;
           } else {
-            a = effectAnchor.yaw - rot.y;
+            a = effectTarget.yaw - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
@@ -69,14 +69,14 @@ extern ActB effectAnchor;
           }
           func_80239A3C(rot.y);
           if (D_800458F0 == 0) {
-            mtxRotateVec(&effectAnchor.pos0C, &m28, &D_8002D390);
+            mtxRotateVec(&effectTarget.pos0C, &m28, &D_8002D390);
             func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
-            effectAnchor.pos0C.x += move.x;
-            effectAnchor.pos0C.z += move.z;
-            if (effectAnchor.pos0C.y > 0.0f) effectAnchor.pos0C.y = 0.0f;
+            effectTarget.pos0C.x += move.x;
+            effectTarget.pos0C.z += move.z;
+            if (effectTarget.pos0C.y > 0.0f) effectTarget.pos0C.y = 0.0f;
             if (D_80044EC6 == 0) {
-              effectAnchor.pos0C.z = 0.0f;
-              effectAnchor.pos0C.x = 0.0f;
+              effectTarget.pos0C.z = 0.0f;
+              effectTarget.pos0C.x = 0.0f;
             }
             if (path->b3C != 3) {
               func_80239A3C(rot.y + 180.0f);

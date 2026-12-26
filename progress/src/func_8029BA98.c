@@ -16,9 +16,9 @@ typedef struct {
 } P_BA98;
 typedef struct { u8 pad0[0x14]; f32 dt; } T_BA98;
 typedef struct { u8 b[0x10]; } E_BA98;
-extern T_BA98 effectSlots;
+extern T_BA98 effectClock;
 extern u8 D_800619F0[];
-extern E_BA98 *effectDrawList;
+extern E_BA98 *glowTexture;
 s32 func_80296698(s32);
 E_BA98 *effectGetHandle(s32);
 void func_80297174(void *, s32);
@@ -27,30 +27,30 @@ void spriteAddBillboard(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 void func_8029BA98(P_BA98 *p) {
     s32 frame;
 
-    p->x += p->vx * effectSlots.dt;
-    p->y += p->vy * effectSlots.dt;
-    p->z += p->vz * effectSlots.dt;
+    p->x += p->vx * effectClock.dt;
+    p->y += p->vy * effectClock.dt;
+    p->z += p->vz * effectClock.dt;
     func_80297174(p, p->unk5C);
     if (!(p->flags & 1)) {
-        p->vy -= effectSlots.dt * *(f32 *)0x215BB8;
+        p->vy -= effectClock.dt * *(f32 *)0x215BB8;
     }
     p->size = p->life / p->maxLife * p->unk0C;
-    p->life -= effectSlots.dt;
+    p->life -= effectClock.dt;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    effectDrawList = effectGetHandle(p->type);
-    if (effectDrawList != NULL) {
+    glowTexture = effectGetHandle(p->type);
+    if (glowTexture != NULL) {
         (void)&frame;
         frame = p->frame;
         if (frame >= func_80296698(p->type)) {
             p->life = 0.0f;
             return;
         }
-        if (effectDrawList != NULL) {
+        if (glowTexture != NULL) {
             spriteAddBillboard(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BBC,
                           D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3],
-                          &effectDrawList[frame]);
+                          &glowTexture[frame]);
         }
     }
 }

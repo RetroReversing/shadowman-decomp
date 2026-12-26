@@ -50,7 +50,7 @@ typedef struct
   s16 unk176;
   s16 unk178;
 } Game;
-extern Cam effectAnchor;
+extern Cam effectTarget;
 extern s32 effectMatrices;
 extern Game D_80044EB0;
 extern Entry sweepContacts[];
@@ -60,7 +60,7 @@ f32 sqrtf(f32, f32);
 f32 fabsf(f32);
 void func_802C0C1C(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_8024D0B0(Obj *arg0)
+void updateSweepCamera(Obj *arg0)
 {
   f32 __repair_pin_0 = 0.0f;
   Actor *a = arg0->actor;
@@ -81,19 +81,19 @@ void func_8024D0B0(Obj *arg0)
   Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
-    dx = a->pos.x - effectAnchor.pos.x;
-    dy = a->pos.y - effectAnchor.pos.y;
-    dz = a->pos.z - effectAnchor.pos.z;
+    dx = a->pos.x - effectTarget.pos.x;
+    dy = a->pos.y - effectTarget.pos.y;
+    dz = a->pos.z - effectTarget.pos.z;
     if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
       sweepMesh = sweepContacts[D_80044EB0.unk178].a;
       if (sweepContacts[D_80044EB0.unk178].actor == a)
       {
-        delta.x = a->pos.x - effectAnchor.pos.x;
-        delta.z = a->pos.z - effectAnchor.pos.z;
+        delta.x = a->pos.x - effectTarget.pos.x;
+        delta.z = a->pos.z - effectTarget.pos.z;
         rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
         full = RO(0x202FDC);
-        diff = fabsf(effectAnchor.rotY - rot.y);
+        diff = fabsf(effectTarget.rotY - rot.y);
         if (full < diff)
         {
           diff -= full;
@@ -101,7 +101,7 @@ void func_8024D0B0(Obj *arg0)
         if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
         {
           func_802C0C1C(1);
-          diff = fabsf(effectAnchor.rotY - a->rotY);
+          diff = fabsf(effectTarget.rotY - a->rotY);
           if (full <= diff)
           {
             f32 f = full;
@@ -120,10 +120,10 @@ void func_8024D0B0(Obj *arg0)
           {
             s->state = 2;
             s->target = a->unk24;
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 10, 0, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 10, 0, 2);
             do
             {
- do { (cam = &effectAnchor)->rotY = a->rotY - RO(0x202FF4); } while (0);
+ do { (cam = &effectTarget)->rotY = a->rotY - RO(0x202FF4); } while (0);
               speed = RO(0x202FF8);
             }
             while (0);
@@ -136,12 +136,12 @@ void func_8024D0B0(Obj *arg0)
             {
               s->state = 2;
               s->target = a->unk24;
-              queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 10, 0, 2);
+              queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 10, 0, 2);
             }
             while (0);
             do
             {
-              (cam = &effectAnchor)->rotY = a->rotY;
+              (cam = &effectTarget)->rotY = a->rotY;
             }
             while (0);
             speed = RO(0x203004);

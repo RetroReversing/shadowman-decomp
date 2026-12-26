@@ -16,7 +16,7 @@ f32 func_80272260(void);
 s32 func_80273800();
 M2C_UNK func_80273FB8();
 M2C_UNK func_802776D8(s32);
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 extern void *gPlayerActor;
 extern M2C_UNK D_8007B008;
 extern f32 D_8007B010;
@@ -29,7 +29,7 @@ s32 func_80272354(s32 arg0, f32 arg1) {
     if (M2C_FIELD(gPlayerActor, s16 *, 0x20) == -1) {
         if ((M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x800000) && (M2C_FIELD(gPlayerActor, s8 *, 0x4C) == 0)) {
             M2C_UNK *__base_D_80075568_a1;
-            __base_D_80075568_a1 = &effectAnchor;
+            __base_D_80075568_a1 = &effectTarget;
             M2C_FIELD(gPlayerActor, f32 *, 0x70) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x24);
             M2C_FIELD(gPlayerActor, f32 *, 0x74) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x28);
             M2C_FIELD(gPlayerActor, f32 *, 0x78) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x2C);
@@ -61,7 +61,7 @@ block_9:
                 }
                 M2C_FIELD(gPlayerActor, s32 *, 0x10) = 0;
                 {
-                    M2C_UNK *base2 = &effectAnchor;
+                    M2C_UNK *base2 = &effectTarget;
                     M2C_FIELD(gPlayerActor, f32 *, 0x70) = (f32) M2C_FIELD(base2, f32 *, 0x24);
                     M2C_FIELD(gPlayerActor, f32 *, 0x74) = (f32) M2C_FIELD(base2, f32 *, 0x28);
                     M2C_FIELD(gPlayerActor, f32 *, 0x78) = (f32) M2C_FIELD(base2, f32 *, 0x2C);

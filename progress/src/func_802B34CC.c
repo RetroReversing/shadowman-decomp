@@ -22,7 +22,7 @@ void func_802A1140(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32)
 void func_802A6448(void *);
 void updateCollisionOwner(void *);
 extern u8 effectSourcePoints[];
-extern G34CC effectSlots;
+extern G34CC effectClock;
 extern G34CC D_8007DB88;
 
 void func_802B34CC(O34CC *arg0) {
@@ -72,8 +72,8 @@ void func_802B34CC(O34CC *arg0) {
             pos.z += step.z;
         }
     }
-    arg0->unk8C += arg0->unk98 * effectSlots.unk14;
-    arg0->unk68 += 2.0f * effectSlots.unk14;
+    arg0->unk8C += arg0->unk98 * effectClock.unk14;
+    arg0->unk68 += 2.0f * effectClock.unk14;
     if (arg0->unk30 <= 0.0f) {
         func_802A6448(arg0);
     }

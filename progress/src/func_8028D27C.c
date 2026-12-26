@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; V8028D pos; u8 pad30[4];
 typedef struct { u8 pad0[0xC]; V8028D vel; u8 pad18[0xC]; V8028D pos; } G8028D;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0x57]; u16 unk98; } P8028D;
 extern O8028D *gPlayerMotion;
-extern G8028D effectAnchor;
+extern G8028D effectTarget;
 extern P8028D *gPlayerActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
@@ -27,12 +27,12 @@ void func_8028D27C(void) {
     p.y += gPlayerMotion->pos.y;
     p.z += gPlayerMotion->pos.z;
     scale = *(f32 *)0x21541C;
-    d.x = effectAnchor.pos.x - gPlayerMotion->pos.x;
-    d.y = effectAnchor.pos.y - (gPlayerMotion->pos.y + shift);
-    d.z = effectAnchor.pos.z - gPlayerMotion->pos.z;
-    d.x += effectAnchor.vel.x * scale;
-    d.y += effectAnchor.vel.y * scale;
-    d.z += effectAnchor.vel.z * scale;
+    d.x = effectTarget.pos.x - gPlayerMotion->pos.x;
+    d.y = effectTarget.pos.y - (gPlayerMotion->pos.y + shift);
+    d.z = effectTarget.pos.z - gPlayerMotion->pos.z;
+    d.x += effectTarget.vel.x * scale;
+    d.y += effectTarget.vel.y * scale;
+    d.z += effectTarget.vel.z * scale;
     if (gPlayerActor->unk98 == 0) {
         spawnEffectNode(&p, &d, D_217BEC, 0, 1, gPlayerActor->unk40);
     } else {

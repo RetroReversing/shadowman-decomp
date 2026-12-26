@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80103B98(void *);                      /* extern */
-M2C_UNK func_80109A1C(s32);                         /* extern */
+M2C_UNK releaseSoundEntry(s32);                         /* extern */
 extern void *gSwirlEffect;
 
 void func_80295D78(void) {
     if (gSwirlEffect != NULL) {
-        func_80109A1C(M2C_FIELD(gSwirlEffect, s32 *, 0x200C));
+        releaseSoundEntry(M2C_FIELD(gSwirlEffect, s32 *, 0x200C));
         func_80103B98(gSwirlEffect);
         gSwirlEffect = NULL;
     }

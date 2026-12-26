@@ -1,6 +1,6 @@
 typedef struct { char pad[0x2A]; s16 x; } T;
 extern T effectMatrices;
-extern char effectAnchor[];
+extern char effectTarget[];
 extern s32 gInputPressed;
 s32 queueEffectRequest();
 s32 func_8026B618();
@@ -9,10 +9,10 @@ void func_802CDAD0(void) {
     func_8026B618(0, 0);
     if (effectMatrices.x >= 0x1C) {
         if (gInputPressed & 0x100) {
-            queueEffectRequest(effectAnchor, &effectMatrices, 0xDB, 0xA, 0x14, 0);
+            queueEffectRequest(effectTarget, &effectMatrices, 0xDB, 0xA, 0x14, 0);
         }
     }
     if (effectMatrices.x >= 0x65) {
-        queueEffectRequest(effectAnchor, &effectMatrices, 0xD4, 0xA, 0x78, 0);
+        queueEffectRequest(effectTarget, &effectMatrices, 0xD4, 0xA, 0x78, 0);
     }
 }

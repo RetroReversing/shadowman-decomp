@@ -92,7 +92,7 @@ extern CollisionVec D_8007BD50;
 extern u8 D_8007BD5C;
 extern CollisionOwner *D_8007BD6C;
 extern CollisionClass *D_8007BD70;
-extern CollisionClock effectSlots;
+extern CollisionClock effectClock;
 /* Per-frame collision update for one owner: dispatches contact callbacks for the nearest collision entry, then applies the owner's velocity to its position. */ void updateCollisionOwner(CollisionOwner *owner)
 {
   CollisionClass *type;
@@ -283,8 +283,8 @@ extern CollisionClock effectSlots;
   }
   if ((owner->speed != 0.0f) && ((!(D_8007BD70->states[owner->state].moveFlags & 2)) || (D_8007BD5C == 0)))
   {
-    owner->pos.x += owner->velocity.x * effectSlots.step;
-    owner->pos.y += owner->velocity.y * effectSlots.step;
-    owner->pos.z += owner->velocity.z * effectSlots.step;
+    owner->pos.x += owner->velocity.x * effectClock.step;
+    owner->pos.y += owner->velocity.y * effectClock.step;
+    owner->pos.z += owner->velocity.z * effectClock.step;
   }
 }

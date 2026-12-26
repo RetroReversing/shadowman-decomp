@@ -1,12 +1,12 @@
 s32 randomInt();
-s32 func_8022DDD0(s32, s32, s32, s32, s32);
+s32 setEffectMode(s32, s32, s32, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void *func_802A3AD0(s32 *, s32);
+void *spawnPuff(s32 *, s32);
 void *spawnEffectNode(s32 *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 effectSourcePoints;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s32 D_8007DB88;
 typedef struct 
 {
@@ -78,14 +78,14 @@ void func_802A4940(void *arg0)
       
 for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_fs0f = 3.25f; temp_fs2 = 60.0f; temp_fs0 = 1.25f;
 
-        temp_v0 = func_802A3AD0(&effectAnchor, randomInt() % 2);
+        temp_v0 = spawnPuff(&effectTarget, randomInt() % 2);
         if (temp_v0 != 0)
         {
           ((T0 *) temp_v0)->m18 = randomFloatRange(temp_fs1);
           ((T0 *) temp_v0)->m1C = randomFloatUpTo(20.0f);
           ((T0 *) temp_v0)->m20 = randomFloatRange(temp_fs1);
         }
-        temp_v0_2 = spawnEffectNode(&effectAnchor, &effectSourcePoints, &D_21782C, 0, 1, 0);
+        temp_v0_2 = spawnEffectNode(&effectTarget, &effectSourcePoints, &D_21782C, 0, 1, 0);
         if (temp_v0_2 != 0)
         {
           if (((u32) var_s1) >= 5U)
@@ -161,7 +161,7 @@ for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_
   ((Arg0 *) arg0)->m54 = ((Arg0 *) arg0)->m54 + (*((f32 *) (((s8 *) (&D_8007DB88)) + 4)));
   if (((Arg0 *) arg0)->m73 == 2)
   {
-    func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
+    setEffectMode(1, 5, 0xFF, 0xFF, 0xFF);
     var_fz = 0.0f;
     ((Arg0 *) arg0)->m54 = var_fz;
     ((Arg0 *) arg0)->m50 = var_fz;

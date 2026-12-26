@@ -70,7 +70,7 @@ typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr;
 extern s32 D_800591E0;
 extern Vec3f *stepHeightState;
 extern s32 D_800753E4;
-extern DebugPlayer effectAnchor;
+extern DebugPlayer effectTarget;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
 
@@ -149,8 +149,8 @@ void func_8021D5A0(void)
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)effectAnchor.pos.x, (s32)effectAnchor.pos.y, (s32)effectAnchor.pos.z,
-                             time, rate, effectAnchor.mode, gFragDecaySteps);
+                             (s32)effectTarget.pos.x, (s32)effectTarget.pos.y, (s32)effectTarget.pos.z,
+                             time, rate, effectTarget.mode, gFragDecaySteps);
             }
             if (D_8002C270 != 0) {
                 func_801186D0(debug.position, D_20002C, debug.position);

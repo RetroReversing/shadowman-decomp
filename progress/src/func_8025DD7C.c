@@ -8,7 +8,7 @@ s32 mtxFromAngles(void *, void *);
 s32 func_80239C38(void *, s32 *);
 void func_8025DD0C(s32, u8);
 void func_8025DD44(s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 stepHeightState;
 void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -57,11 +57,11 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       temp_v0 = (*((s32 *) (((char *) arg0) + 0x80))) + (arg3 * 0x10);
       *((s32 *) (((char *) arg0) + 0x80)) = temp_v0;
-      effectDrawList = temp_v0;
+      glowTexture = temp_v0;
     }
     else
     {
-      effectDrawList = *((s32 *) (((char *) arg0) + 0x80));
+      glowTexture = *((s32 *) (((char *) arg0) + 0x80));
     }
     func_802397D0((f32 *) (stepHeightState + 0x3C));
     temp_a0_2 = (void *) (stepHeightState + 0x3C);

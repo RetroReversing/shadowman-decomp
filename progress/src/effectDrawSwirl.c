@@ -12,9 +12,9 @@ typedef struct {
     s32 count;
 } EffectState;
 typedef struct { u8 pad00[0x24]; Vec pos; } Instance;
-extern void *effectDrawList;
+extern void *glowTexture;
 extern Color effectColor;
-extern Instance effectAnchor;
+extern Instance effectTarget;
 void *effectGetHandle(s32);
 void vecNormalize(Vec *);
 void mtxFromAngles(Vec *, Mtx43 *);
@@ -32,8 +32,8 @@ void effectDrawSwirl(EffectState *effect, Vec *trailPoints, s32 ageLimit, s32 sa
     Mtx43 rot;
     s32 sampleIdx, trailIdx;
 
-    effectDrawList = effectGetHandle(0x17);
-    if (effectDrawList == 0) return;
+    glowTexture = effectGetHandle(0x17);
+    if (glowTexture == 0) return;
     if (effect->age < ageLimit) {
         for (trailIdx = 0; trailIdx < 4; trailIdx++) {
             trailStep.x = (effect->origin.x - trailPoints[trailIdx].x) * 0.001953125f;
@@ -50,8 +50,8 @@ void effectDrawSwirl(EffectState *effect, Vec *trailPoints, s32 ageLimit, s32 sa
                 drawPos.y += trailStep.y * effect->phase[sampleIdx] - trailOffset.y;
                 drawPos.z += trailStep.z * effect->phase[sampleIdx] - trailOffset.z;
                 effect->phase[sampleIdx] = (effect->phase[sampleIdx] + effect->speed[sampleIdx]) & 0x1FF;
-                if (effectDrawList != 0)
-                    spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, effectDrawList);
+                if (glowTexture != 0)
+                    spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, glowTexture);
             }
         }
     } else if (effect->count > 192) {
@@ -70,8 +70,8 @@ void effectDrawSwirl(EffectState *effect, Vec *trailPoints, s32 ageLimit, s32 sa
                 drawPos.y = trailPoints[trailIdx].y + trailStep.y * effect->phase[sampleIdx] - trailOffset.y;
                 drawPos.z = trailPoints[trailIdx].z + trailStep.z * effect->phase[sampleIdx] - trailOffset.z;
                 effect->phase[sampleIdx] = (effect->phase[sampleIdx] + effect->speed[sampleIdx]) & 0x1FF;
-                if (effectDrawList != 0)
-                    spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, trailSize, trailSize, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, effectDrawList);
+                if (glowTexture != 0)
+                    spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, trailSize, trailSize, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, glowTexture);
             }
         }
     }
@@ -87,10 +87,10 @@ void effectDrawSwirl(EffectState *effect, Vec *trailPoints, s32 ageLimit, s32 sa
         drawPos.x = scaledVel.x * rot.m[0][0] + scaledVel.y * rot.m[0][1] + scaledVel.z * rot.m[0][2];
         drawPos.y = scaledVel.x * rot.m[1][0] + scaledVel.y * rot.m[1][1] + scaledVel.z * rot.m[1][2];
         drawPos.z = scaledVel.x * rot.m[2][0] + scaledVel.y * rot.m[2][1] + scaledVel.z * rot.m[2][2];
-        drawPos.x += effectAnchor.pos.x;
-        drawPos.y += effectAnchor.pos.y + 48.0f;
-        drawPos.z += effectAnchor.pos.z;
-        if (effectDrawList != 0)
-            spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, effectDrawList);
+        drawPos.x += effectTarget.pos.x;
+        drawPos.y += effectTarget.pos.y + 48.0f;
+        drawPos.z += effectTarget.pos.z;
+        if (glowTexture != 0)
+            spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, glowTexture);
     }
 }

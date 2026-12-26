@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_80108D10();                            /* extern */
-M2C_UNK func_8022DDD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setEffectMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8022FE7C(s32);                         /* extern */
 M2C_UNK func_8025C5AC();                            /* extern */
 M2C_UNK func_8025C5DC();                            /* extern */
@@ -94,5 +94,5 @@ void func_8025C440(void) {
         D_8004DF48 = 0;
     }
     D_8004AEB4 = 0;
-    func_8022DDD0(5, 0x19, 0, 0, 0);
+    setEffectMode(5, 0x19, 0, 0, 0);
 }

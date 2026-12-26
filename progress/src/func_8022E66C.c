@@ -1,8 +1,8 @@
-extern s32 effectSlots;
+extern s32 effectClock;
 void func_802920F0(void);
 
 void func_8022E66C(void) {
-    s8 *p = (s8 *)&effectSlots;
+    s8 *p = (s8 *)&effectClock;
     f32 f = *(f32 *)0x202138;
     p[2] = 0;
     p[3] = 0;

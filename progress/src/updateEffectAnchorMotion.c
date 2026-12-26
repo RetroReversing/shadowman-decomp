@@ -12,7 +12,7 @@ extern f32 D_8002D410;
 extern f32 D_8002D414;
 extern f32 gFragVelocityScale;
 extern S_D_80075518 effectMatrices;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 void func_802C392C(void);
 
 void updateEffectAnchorMotion(f32 arg0) {
@@ -26,7 +26,7 @@ void updateEffectAnchorMotion(f32 arg0) {
         return;
     }
     if (flags & 4) {
-        g = (u8 *)&effectAnchor;
+        g = (u8 *)&effectTarget;
         FLD(g, 0x1C) -= ((2.0f * gFragVelocityScale) * arg0) * D_8002D410;
         if (effectMatrices.mode == 4) {
             t = *(f32 *)0x2183EC;
@@ -40,7 +40,7 @@ void updateEffectAnchorMotion(f32 arg0) {
             FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(effectMatrices.obj, 0x108)) * t;
         }
     } else if (flags & 8) {
-        g = (u8 *)&effectAnchor;
+        g = (u8 *)&effectTarget;
         FLD(g, 0x1C) += ((2.0f * gFragVelocityScale) * arg0) * D_8002D414;
         if (effectMatrices.mode == 4) {
             t = *(f32 *)0x2183FC;

@@ -18,7 +18,7 @@ extern u8 effectMatrices [ ] ;
 extern s32 * D_80036AA8 [ ] ;
 extern EffectVector947 effectSourcePoints ;
 extern u8 effectColor [ ] ;
-extern EffectTexture947 * effectDrawList [ ] ;
+extern EffectTexture947 * glowTexture [ ] ;
 extern EffectVector947 * stepHeightState ;
 s32 randomInt ( void ) ;
 EffectVertex947 * allocTrailVertices ( s32 ) ;
@@ -56,8 +56,8 @@ volatile f32 framePad ;
 s32 count ;
 float temp ;
 do {
-effectDrawList [ 0 ] = effectGetHandle ( 0x1C ) ;
-if ( effectDrawList [ 0 ] != NULL ) {
+glowTexture [ 0 ] = effectGetHandle ( 0x1C ) ;
+if ( glowTexture [ 0 ] != NULL ) {
 transformPointByMatrix ( effectMatrices , * D_80036AA8 [ part ] , & effectSourcePoints , & origin ) ;
 count = 2 ;
 do {
@@ -65,15 +65,15 @@ point = origin ;
 point . x += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
 point . y += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
 point . z += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
-texture_1 = effectDrawList [ 0 ] ;
+texture_1 = glowTexture [ 0 ] ;
 if ( texture_1 != NULL ) {
 spriteAddBillboard ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , texture_1 ) ;
 }
 }
 while ( -- count > 0 ) ;
 }
-effectDrawList [ 0 ] = effectGetHandle ( 2 ) ;
-if ( effectDrawList [ 0 ] == NULL ) return ;
+glowTexture [ 0 ] = effectGetHandle ( 2 ) ;
+if ( glowTexture [ 0 ] == NULL ) return ;
 vertex = allocTrailVertices ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
@@ -115,7 +115,7 @@ end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
 end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
 z = rotated . z ;
 camera_z = camera -> z ;
-texture_2 = effectDrawList [ 0 ] ;
+texture_2 = glowTexture [ 0 ] ;
 z -= camera_z ;
 end -> z = ( s32 ) z ;
 }

@@ -4,7 +4,7 @@ s32 func_8026B618(s32, s32);
 extern s32 gInputFlags;
 extern s32 D_80075500;
 extern s32 effectMatrices;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s32 stepperSoundPos;
 extern s16 D_216C56;
 
@@ -16,7 +16,7 @@ void func_802CF268(void) {
     }
     func_8026B618(0, 1);
     if (!(gInputFlags & 0x100)) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0x106, 0xA, 0x78, 0);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0x106, 0xA, 0x78, 0);
         func_8026B618(0, 0);
     }
 }

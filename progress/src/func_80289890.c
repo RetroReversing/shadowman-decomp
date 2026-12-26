@@ -6,7 +6,7 @@ void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
 void spawnEffectNode(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
 extern u8 *gPlayerMotion;
-extern Cam_80289890 effectAnchor;
+extern Cam_80289890 effectTarget;
 extern u8 *gPlayerActor;
 
 static inline s32 rnd_80289890(u16 n) {
@@ -41,8 +41,8 @@ void func_80289890(void) {
     b = rnd_80289890(60);
     a -= *(f32 *)0x2151AC;
     b -= *(f32 *)0x2151AC;
-    dir.x = (effectAnchor.x - *(f32 *)(gPlayerMotion + 0x24)) + (a);
-    dir.y = (effectAnchor.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x2151B0) + (b);
-    dir.z = (effectAnchor.z - *(f32 *)(gPlayerMotion + 0x2C)) - (a);
+    dir.x = (effectTarget.x - *(f32 *)(gPlayerMotion + 0x24)) + (a);
+    dir.y = (effectTarget.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x2151B0) + (b);
+    dir.z = (effectTarget.z - *(f32 *)(gPlayerMotion + 0x2C)) - (a);
     spawnEffectNode(&pos, &dir, &D_217AEC, 0, 1, gPlayerActor[0x40]);
 }

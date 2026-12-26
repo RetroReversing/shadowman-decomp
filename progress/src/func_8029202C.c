@@ -1,5 +1,5 @@
 extern char D_8003669C[];
-extern char effectAnchor[];
+extern char effectTarget[];
 u32 randomInt(void);
 void func_80291C08(char *, void *);
 typedef struct { f32 x, y, z; } Vec3;
@@ -10,7 +10,7 @@ void func_8029202C(void) {
     f32 x;
     f32 z;
     f32 center;
-    char *base = effectAnchor;
+    char *base = effectTarget;
     s32 zRemainder;
 
     v = *(Vec3 *)(base + 0x24);

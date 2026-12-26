@@ -15,7 +15,7 @@ extern struct { s32 pad[3]; s32 c; } D_80059848;
 extern s32 D_80072BFC;
 extern s32 D_8007B0F8;
 extern f32 D_8007DB90;
-void func_8022DDD0(s32, s16, s8, s8, s8);
+void setEffectMode(s32, s16, s8, s8, s8);
 void func_8022FE7C(s32);
 void func_80108D10(void);
 void func_8025C5AC(void);
@@ -71,5 +71,5 @@ void func_8025C444(void) {
         D_8004DF48 = 0;
     }
     D_8004AEB4 = 0;
-    func_8022DDD0(5, 0x19, 0, 0, 0);
+    setEffectMode(5, 0x19, 0, 0, 0);
 }

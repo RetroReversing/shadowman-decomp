@@ -60,7 +60,7 @@ extern f32 D_80075590;
 extern s32 stepperSoundPos;
 extern char D_80036650[];
 extern char D_80036640[];
-extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } effectAnchor;
+extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } effectTarget;
 
 s32 func_80268AF8(s32);
 s32 gameFlagIsSet(s32);
@@ -202,9 +202,9 @@ void func_80290BE0(void) {
             Obj *p = gPlayerActor;
             if (p->f94 == 0) break;
             if (p->f20 != -1) break;
-            p->f70 = effectAnchor.f24;
-            p->f74 = effectAnchor.f28;
-            p->f78 = effectAnchor.f2C;
+            p->f70 = effectTarget.f24;
+            p->f74 = effectTarget.f28;
+            p->f78 = effectTarget.f2C;
             p->f44 |= 0x40;
             func_802776D8(0x18);
         }

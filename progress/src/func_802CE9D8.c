@@ -24,7 +24,7 @@ extern M2C_UNK D_80030EC0;
 extern s32 D_800752D0;
 extern M2C_UNK effectMatrices;
 extern s16 D_8007552A;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 extern u8 D_8007DB81;
 
 void func_802CE9D8(void) {
@@ -36,7 +36,7 @@ void func_802CE9D8(void) {
             D_80030E59 = 0;
             func_802A3588(sp18, &D_80030EC0, 9);
         }
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0xF6, 0xA, 0x46, 0);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0xF6, 0xA, 0x46, 0);
         if ((func_80268AF8(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }

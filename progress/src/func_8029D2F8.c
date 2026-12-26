@@ -27,9 +27,9 @@ typedef struct {
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029D2F8;
 typedef struct { s32 pad; f32 step; } Step_8029D2F8;
 typedef struct { u8 pad[0x24]; Vec3_8029D2F8 pos; } Cam_8029D2F8;
-extern Time_8029D2F8 effectSlots;
+extern Time_8029D2F8 effectClock;
 extern Step_8029D2F8 D_8007DB88;
-extern Cam_8029D2F8 effectAnchor;
+extern Cam_8029D2F8 effectTarget;
 extern s32 D_8002C6C4;
 void func_80260AAC();
 s32 effectGetHandle(s32);
@@ -44,17 +44,17 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
 
     if (obj->state == 0) {
         obj->vel.y += D_8007DB88.step * *(f32 *)0x215CB4;
-        d.x = obj->pos.x - effectAnchor.pos.x;
-        d.y = obj->pos.y - effectAnchor.pos.y;
-        d.z = obj->pos.z - effectAnchor.pos.z;
+        d.x = obj->pos.x - effectTarget.pos.x;
+        d.y = obj->pos.y - effectTarget.pos.y;
+        d.z = obj->pos.z - effectTarget.pos.z;
         if (d.x * d.x + d.y * d.y + d.z * d.z < *(f32 *)0x215CB8) {
             func_80260AAC();
             obj->state++;
         }
     } else {
-        obj->vel.y += effectSlots.unk14 * *(f32 *)0x215CBC;
-        obj->unk4C += effectSlots.unk14 * *(f32 *)0x215CC0;
-        obj->unk54 -= effectSlots.unk14;
+        obj->vel.y += effectClock.unk14 * *(f32 *)0x215CBC;
+        obj->unk4C += effectClock.unk14 * *(f32 *)0x215CC0;
+        obj->unk54 -= effectClock.unk14;
         if (obj->unk54 <= 0.0f) {
             obj->unk54 = 0.0f;
         }

@@ -26,7 +26,7 @@ extern s32 D_800458F0;
 extern s32 gFragTimeSteps[];
 extern E2BCB58 *D_8007555C;
 extern W2BCB58 effectMatrices;
-extern P2BCB58 effectAnchor;
+extern P2BCB58 effectTarget;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
 inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
@@ -80,9 +80,9 @@ void func_802BCB58(void)
   }
   else
   {
-    d.x = D_8007BDF0->x - effectAnchor.pos.x;
-    d.y = D_8007BDF0->y - effectAnchor.pos.y;
-    d.z = D_8007BDF0->z - effectAnchor.pos.z;
+    d.x = D_8007BDF0->x - effectTarget.pos.x;
+    d.y = D_8007BDF0->y - effectTarget.pos.y;
+    d.z = D_8007BDF0->z - effectTarget.pos.z;
     t = __builtin_sqrtf((d.x * d.x) + (d.z * d.z));
     if (t != 0.0f)
     {

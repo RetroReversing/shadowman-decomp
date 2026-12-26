@@ -24,7 +24,7 @@ extern s32 D_80044E90;
 extern Mode_BD98 D_8002DBD0;
 extern Trace_BD98 sweepState;
 extern Anim_BD98 effectMatrices;
-extern Actor_BD98 effectAnchor;
+extern Actor_BD98 effectTarget;
 extern f32 D_8007BD94;
 extern Vec3_BD98 D_8007BE08;
 extern s32 D_8007BE30;
@@ -52,7 +52,7 @@ double sqrt(double);
     if (!D_80044EB0.list.enabled || !D_80044EB0.list.count || D_80044E90) {
         return;
     }
-    player = &effectAnchor;
+    player = &effectTarget;
     list = &D_80044EB0.list;
     for (i = 0; i < 5; i++) {
         if (!list->slots[i].active) {
@@ -124,22 +124,22 @@ double sqrt(double);
                     return;
                 }
             }
-            func_802403D4(&oldPos, &effectAnchor.position, 1.0f);
+            func_802403D4(&oldPos, &effectTarget.position, 1.0f);
             if (sweepState.hit) {
                 D_8007BE7C = NULL;
-                queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x19, 2);
+                queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x19, 2);
                 effectMatrices.unk22 = 0x4A;
-                effectAnchor.position = oldPos;
+                effectTarget.position = oldPos;
                 return;
             }
-            testPos = effectAnchor.position;
+            testPos = effectTarget.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
-            func_802403D4(&effectAnchor.position, &testPos, 5.0f);
+            func_802403D4(&effectTarget.position, &testPos, 5.0f);
             if (!sweepState.hit || sweepState.model != D_8007BE7C->model) {
                 D_8007BE7C = NULL;
                 queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);
                 effectMatrices.unk22 = 0x4A;
-                effectAnchor.position = oldPos;
+                effectTarget.position = oldPos;
             }
             return;
         }

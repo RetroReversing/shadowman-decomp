@@ -27,7 +27,7 @@ extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern void *D_80075510;
 extern s32 effectMatrices;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s8 D_800755D9;
 extern s32 D_8007BE08;
 extern s32 D_8007BE68;
@@ -90,8 +90,8 @@ s32 func_802D1990(void) {
     }
     func_80246F50(-1, 0);
     func_80246F50(-1, 1);
-    queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0, 0);
-    queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0, 1);
+    queueEffectRequest(&effectTarget, &effectMatrices, -1, 0xA, 0, 0);
+    queueEffectRequest(&effectTarget, &effectMatrices, -1, 0xA, 0, 1);
     func_80233E50(&D_8007C140, 0.0f, 0.0f, (f32) gfxClipWidth, (f32) gfxClipHeight, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
     temp_s0 = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;

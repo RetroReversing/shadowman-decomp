@@ -5,7 +5,7 @@ extern s32 D_8004563C;
 extern E45640 D_80045640[];
 extern u8 D_8004566C[];
 extern s16 D_80044EA0[];
-extern S75568 effectAnchor;
+extern S75568 effectTarget;
 s32 func_8022C730(s16, s32, s32);
 s32 gameFlagIsSet(s32);
 void func_802965A0(void);
@@ -31,7 +31,7 @@ void func_802BF468(u8 arg0) {
                 break;
             }
         }
-        effectAnchor.unk80 = func_8022C730(D_80044EA0[(s16)i], effectAnchor.unk80, 0);
+        effectTarget.unk80 = func_8022C730(D_80044EA0[(s16)i], effectTarget.unk80, 0);
     }
     D_80030E54 = flags;
     func_802965A0();

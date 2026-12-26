@@ -30,7 +30,7 @@ typedef struct {
 Object *func_8023C3E0(void);
 s32 func_8026E67C(Object *);
 void func_80103B98(Object *);
-u8 func_8025FEA0(s32);
+u8 entryHasStatus(s32);
 s32 func_8021DD0C(s32, s32);
 Shape *func_8023A1D0(s32, s32);
 void *func_801043F8(s32, s32, s32);
@@ -43,7 +43,7 @@ void func_80109918(Vec *, s32, s32);
 void func_8026199C(Object *);
 extern u16 D_80030C52;
 extern u8 D_8007DB7D;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 gPointListD;
 extern s32 D_8005EA0C;
 extern char D_25B6C0[];
@@ -114,7 +114,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     obj->rot.y = rot->y;
     obj->rot.z = rot->z;
     if (type == 0x15) {
-        if (func_8025FEA0(0x15)) {
+        if (entryHasStatus(0x15)) {
             owner = slotId;
             isLocal = 1;
         }
@@ -128,7 +128,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     obj->mC = 0;
     obj->m10 = 0;
     obj->m14 = 0;
-    effectDrawList = obj->m80 = func_8021DD0C(def->m0, def->m6);
+    glowTexture = obj->m80 = func_8021DD0C(def->m0, def->m6);
     obj->shape = func_8023A1D0(def->m0, def->m4);
     if (!(def->flags & 0xC)) {
         obj->shape->flags &= 0xFFF7;

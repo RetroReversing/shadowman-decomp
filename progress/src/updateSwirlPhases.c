@@ -21,13 +21,13 @@ typedef struct
   Vec9617C origin;
 } ParticleOrigin9617C;
 extern ParticleState9617C *gSwirlEffectAlt;
-extern ParticleOrigin9617C effectAnchor;
+extern ParticleOrigin9617C effectTarget;
 extern u8 gSwirlColor[4];
 extern u8 D_80036A28[];
 extern s32 gFragTimeSteps[];
-extern s32 effectDrawList;
+extern s32 glowTexture;
 void *func_80109918(s32, s32, u16);
-void func_80109A1C(void *);
+void releaseSoundEntry(void *);
 u32 randomInt(void);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void mtxFromAngles(f32 *, f32 *);
@@ -48,7 +48,7 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
   s32 i;
   Vec9617C point;
   f32 m[12];
-  effectDrawList = effectGetHandle(0x17);
+  glowTexture = effectGetHandle(0x17);
   if (gSwirlEffectAlt == NULL)
   {
     return;
@@ -58,7 +58,7 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
     case 0:
       if (gSwirlEffectAlt->sound == NULL)
     {
-      gSwirlEffectAlt->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AE);
+      gSwirlEffectAlt->sound = func_80109918((s32) (&effectTarget.origin), 0x7F, 0x1AE);
     }
       effectDrawSwirl(gSwirlEffectAlt, D_80036A28, 0x46, 0x40);
       if (gSwirlEffectAlt->scale < 0xA0)
@@ -67,8 +67,8 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
     }
     else
     {
-      func_80109A1C(gSwirlEffectAlt->sound);
-      gSwirlEffectAlt->sound = func_80109918((s32) (&effectAnchor.origin), 0x7F, 0x1AD);
+      releaseSoundEntry(gSwirlEffectAlt->sound);
+      gSwirlEffectAlt->sound = func_80109918((s32) (&effectTarget.origin), 0x7F, 0x1AD);
       gSwirlEffectAlt->phase++;
     }
       break;
@@ -91,13 +91,13 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
                 point.y *= (f32)gSwirlEffectAlt->scale;
                 point.z *= (f32)gSwirlEffectAlt->scale;
                 mul(&point, &point, m);
-                point.x += effectAnchor.origin.x;
-                point.y += effectAnchor.origin.y + 48.0f;
-                point.z += effectAnchor.origin.z;
-                if (effectDrawList != 0) {
+                point.x += effectTarget.origin.x;
+                point.y += effectTarget.origin.y + 48.0f;
+                point.z += effectTarget.origin.z;
+                if (glowTexture != 0) {
                     spriteAddBillboard(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
                                   gSwirlColor[0], gSwirlColor[1], gSwirlColor[2], gSwirlColor[3],
-                                  effectDrawList);
+                                  glowTexture);
                 }
                 i++;
             } while (i < 0x100);

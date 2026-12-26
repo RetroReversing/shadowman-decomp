@@ -59,7 +59,7 @@ extern Entry sweepContacts[];
 extern s32 D_80030E54;
 extern s32 sweepMesh;
 extern Animation effectMatrices;
-extern Camera effectAnchor;
+extern Camera effectTarget;
 extern u8 stepperSoundPos[];
 extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
@@ -131,7 +131,7 @@ void func_802C0C1C(s32);
   }
   if (D_80030E54 & 1)
   {
-    cam = &effectAnchor;
+    cam = &effectTarget;
     x = actor->pos.x - cam->pos.x;
     y = actor->pos.y - cam->pos.y;
     z = actor->pos.z - cam->pos.z;
@@ -196,9 +196,9 @@ void func_802C0C1C(s32);
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 0xA, 0, 2);
+queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 0xA, 0, 2);
 do {
-cam = &effectAnchor;
+cam = &effectTarget;
 cam->yaw = actor->yaw - 180.0f;
 } while (0);
 state->direction = 1;
@@ -217,8 +217,8 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 0xA, 0, 2);
-cam = &effectAnchor;
+queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 0xA, 0, 2);
+cam = &effectTarget;
 do {
 cam->yaw = actor->yaw;
 state->direction = -1;

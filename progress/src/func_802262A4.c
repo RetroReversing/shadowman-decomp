@@ -18,7 +18,7 @@ typedef struct {
 
 void releaseVertexScratch(s32);
 void func_802421A4(u8, Tex262 *);
-extern Tex262 *effectDrawList;
+extern Tex262 *glowTexture;
 extern u16 D_8002C290;
 extern u16 D_8002C292;
 extern s16 D_80059200[];
@@ -83,7 +83,7 @@ Vtx262 *func_802262A4(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
     D_8002C290 = 0;
     while (idx != -1) {
         u8 ti = D_8006A820[idx];
-        Tex262 *tex = &effectDrawList[ti];
+        Tex262 *tex = &glowTexture[ti];
         Gfx262 *g = gfx;
         Gfx262 *p = g;
         s16 fi;
@@ -137,7 +137,7 @@ Vtx262 *func_802262A4(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
         t = D_8002C292;
         fi = D_80059200[idx];
         D_80059200[idx] = -1;
-        idx = effectDrawList[idx].h.b.next;
+        idx = glowTexture[idx].h.b.next;
         do {
             Face262 *face = &mesh->faces[fi];
             if (vcount + face->count > 32) {

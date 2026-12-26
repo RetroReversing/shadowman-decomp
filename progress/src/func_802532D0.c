@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 playPositionalSound(M2C_UNK, void *, M2C_UNK);
 M2C_UNK stopSoundHandle(s32);
 void func_8023A0DC(f32, f32, f32, void *, void *);
-M2C_UNK func_80254840(void *, f32);
+M2C_UNK pushNearbyObjects(void *, f32);
 extern s32 D_8002DDA4;
 extern void *stepHeightState;
 extern f32 gFragVelocityScale;
@@ -35,7 +35,7 @@ void func_802532D0(void *arg0) {
     temp_s1 = M2C_FIELD(arg0, void **, 8);
     temp_s0 = M2C_FIELD(temp_s1, void **, 0x6C);
     if (((__repair_field_0 *)temp_s0)->value != 3) {
-        func_80254840(temp_s1, 40000.0f);
+        pushNearbyObjects(temp_s1, 40000.0f);
     }
     temp_v1 = ((__repair_field_0 *)temp_s0)->value;
     switch (temp_v1) {

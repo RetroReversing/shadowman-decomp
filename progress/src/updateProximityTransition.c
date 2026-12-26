@@ -59,7 +59,7 @@ extern s32 D_800753E4;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
 extern u8 effectMatrices[];
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 D_80075598[];
 extern u8 gMenuState[];
 extern TransitionVector stepperSoundPos;
@@ -194,7 +194,7 @@ inline static u8 *inline_fn()
 
     }
 
-    queueEffectRequest(effectAnchor, effectMatrices, 0, 0xA, 0, 2);
+    queueEffectRequest(effectTarget, effectMatrices, 0, 0xA, 0, 2);
     D_80045C40 = 0;
     D_80075510->state = 1;
     gInputPressed.value = 0;

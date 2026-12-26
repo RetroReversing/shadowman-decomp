@@ -13,7 +13,7 @@ extern s32 gFragTimeSteps;
 extern s32 D_8006A588;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
-extern s32 effectAnchor;
+extern s32 effectTarget;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
 extern void *D_8007BE7C;
@@ -24,7 +24,7 @@ typedef struct
 } Vec3;
 inline static s32 *inline_fn()
 {
-  return &effectAnchor;
+  return &effectTarget;
 }
 
 inline static char *inline_fn2(s32 *arg0)
@@ -32,7 +32,7 @@ inline static char *inline_fn2(s32 *arg0)
   return ((char *) arg0) + ((s32) 0x24);
 }
 
-void func_802C903C(void)
+void updateTargetEffects(void)
 {
   s32 *__base_D_8002DBD0;
   Vec3 sp18;
@@ -57,7 +57,7 @@ void func_802C903C(void)
   temp2 = (s8 *) sp18.v;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
-  temp_1 = (void *) (&effectAnchor); temp_2 = (void *) inline_fn2(temp_1);
+  temp_1 = (void *) (&effectTarget); temp_2 = (void *) inline_fn2(temp_1);
   temp_s2 = temp_2;
   temp_fv1f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
   temp_fs0 = *((f32 *) 0x218598);
@@ -66,14 +66,14 @@ void func_802C903C(void)
   sp28.v[0] = temp_fv1f;
   sp28.v[1] = temp_fv0f;
   sp28.v[2] = temp_fv1;
-  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&effectAnchor)) + 0x24)));
+  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&effectTarget)) + 0x24)));
   sp28.v[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
   sp28.v[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
   if (func_802BAAF8(temp_s2, sp28.v, temp_fs0) != 0.0f)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  sp18 = *((Vec3 *) (((s8 *) (&effectAnchor)) + 0x24));
+  sp18 = *((Vec3 *) (((s8 *) (&effectTarget)) + 0x24));
   sweepFilterFlags = 3;
   sp18.v[1] += *((f32 *) 0x21859C);
   sp18.v[2] += temp_fs0;
@@ -115,7 +115,7 @@ void func_802C903C(void)
   __base_D_8002DBD0 = &D_8002DBD0;
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 0x18))) != 0)
   {
-    queueEffectRequest(&effectAnchor, &effectMatrices, 0x56, 0xA, 0x28, 2);
+    queueEffectRequest(&effectTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
   }
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 8))) != 0)
   {

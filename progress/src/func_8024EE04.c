@@ -1,6 +1,6 @@
 s32 playPositionalSound(s32, void *, s32);
-f32 func_802369D8(void *, void *);
-void func_80254840(void *, f32);
+f32 vecDistance(void *, void *);
+void pushNearbyObjects(void *, f32);
 extern s32 gFragTimeSteps[];
 extern s32 D_80074BB0;
 extern s32 stepperSoundPos;
@@ -17,7 +17,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
   Obj8024EE04 *obj = arg0->obj;
   u8 *pos = obj->pos;
   Rec8024EE04 *rec = obj->rec;
-  f32 dist = func_802369D8(&stepperSoundPos, pos);
+  f32 dist = vecDistance(&stepperSoundPos, pos);
   Info8024EE04 *info = arg0->info;
 
   switch (rec->state) {
@@ -93,6 +93,6 @@ void func_8024EE04(Arg8024EE04 *arg0)
     break;
   }
   if (rec->state != 0) {
-    func_80254840(obj, 40000.0f);
+    pushNearbyObjects(obj, 40000.0f);
   }
 }

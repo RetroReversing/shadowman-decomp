@@ -4,7 +4,7 @@ typedef struct { u8 pad[2]; u8 b2; u8 pad2[7]; u8 bA; u8 pad3[0x81]; u8 b8C; u8 
 extern s32 D_800590B0;
 extern u16 D_8007DB74;
 extern T D_8007DB68;
-extern U effectSlots;
+extern U effectClock;
 extern void func_8022953C(void);
 extern f32 func_8022A308(S *, s32);
 void func_802DAA8C(S *a) {
@@ -12,10 +12,10 @@ void func_802DAA8C(S *a) {
     if (!(a->flags & 0x100) && D_800590B0 == 0) {
         if ((s16)--D_8007DB68.timer <= 0) {
             func_8022953C();
-            effectSlots.w90 = 1;
-            effectSlots.b8C = 5;
-            effectSlots.b2 = 1;
-            effectSlots.bA = 1;
+            effectClock.w90 = 1;
+            effectClock.b8C = 5;
+            effectClock.b2 = 1;
+            effectClock.bA = 1;
         }
     } else {
         D_8007DB74 = 0x708;

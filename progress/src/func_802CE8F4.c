@@ -10,7 +10,7 @@ extern char D_80030EB4[];
 extern s32 D_800752D0;
 extern char effectMatrices[];
 extern s16 D_8007552C;
-extern char effectAnchor[];
+extern char effectTarget[];
 extern u8 D_8007DB81;
 
 void func_802CE8F4(void) {
@@ -25,6 +25,6 @@ void func_802CE8F4(void) {
         if ((func_80268AF8(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }
-        queueEffectRequest(effectAnchor, effectMatrices, 0xF3, 0xA, 0x46, 1);
+        queueEffectRequest(effectTarget, effectMatrices, 0xF3, 0xA, 0x46, 1);
     }
 }

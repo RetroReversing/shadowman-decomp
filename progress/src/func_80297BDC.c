@@ -34,7 +34,7 @@ VtxS *allocTrailVertices(s32);
 s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
 s32 func_80239A3C(f32);
 u8 *effectGetHandle(s32);
-extern u8 *effectDrawList;
+extern u8 *glowTexture;
 extern f32 D_8002D390[3][3];
 extern Vec3F *stepHeightState;
 extern f32 D_8007DB88[];
@@ -74,8 +74,8 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     return;
   }
-  effectDrawList = effectGetHandle(0x15);
-  if (effectDrawList == NULL)
+  glowTexture = effectGetHandle(0x15);
+  if (glowTexture == NULL)
   {
     return;
   }
@@ -107,7 +107,7 @@ void func_80297BDC(Obj97BDC *arg0)
     vtx[i].z = (tmp.z + arg0->pos.z) - stepHeightState->z;
   }
 
-  p = effectDrawList;
+  p = glowTexture;
   vtx[0].f6 = 0;
   vtx[0].t = 0;
   vtx[0].s = 0;

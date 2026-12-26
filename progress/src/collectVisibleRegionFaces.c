@@ -39,7 +39,7 @@ typedef struct {
     f32 x, y, z;
 } View80225;
 
-extern Material80225 *effectDrawList;
+extern Material80225 *glowTexture;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
 extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404;
@@ -54,17 +54,17 @@ static inline void updateFace80225(Face80225 *face, s32 index)
 {
     face->previous = D_80059200[face->material];
     if ((s16)face->previous == -1) {
-        switch (effectDrawList[face->material].type) {
+        switch (glowTexture[face->material].type) {
         case 0:
-            effectDrawList[face->material].previous = D_80059400;
+            glowTexture[face->material].previous = D_80059400;
             D_80059400 = face->material; D_800591F0 += 13;
             break;
         case 1:
-            effectDrawList[face->material].previous = D_80059402;
+            glowTexture[face->material].previous = D_80059402;
             D_80059402 = face->material; D_800591F2 += 7;
             break;
         case 2:
-            effectDrawList[face->material].previous = D_80059404;
+            glowTexture[face->material].previous = D_80059404;
             D_80059404 = face->material; D_800591F4 += 13;
             break;
         }

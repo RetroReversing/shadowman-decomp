@@ -42,10 +42,10 @@ typedef struct {
     f32 mtx[12];
 } View8023E2AC;
 
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern View8023E2AC *stepHeightState;
 extern Model8023E2AC *sweepMesh;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 
 void func_80224240(void *, s32);
 void func_802383C0(u8 *);
@@ -69,7 +69,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
 
     sweepMesh = arg0->model;
     info = arg1->info;
-    if ((effectDrawList = arg0->visible) != 0) {
+    if ((glowTexture = arg0->visible) != 0) {
         func_802397D0(stepHeightState->mtx);
         for (i = 0; i < 12; i++) {
             stepHeightState->mtx[i] *= *(f32 *) 0x202628;
@@ -89,7 +89,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
                 }
             } } while (0);
         }
-        if (arg0 == (Obj8023E2AC *) effectAnchor) {
+        if (arg0 == (Obj8023E2AC *) effectTarget) {
             func_802BD278();
         }
         func_8023981C(stepHeightState->mtx);

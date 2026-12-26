@@ -16,7 +16,7 @@ typedef struct {
 extern s32 gFragDecaySteps;
 extern s32 gPlayerMotion;
 extern s32 D_8006A504;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 void func_8022F9D8(Seq *);
 void mtxFromAngles(f32 *, f32 *);
 void applyActorScale(void *);
@@ -28,7 +28,7 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
 
     gPlayerMotion = (s32)arg0;
     mtxFromAngles((f32 *)(arg0 + 0x18), (f32 *)(arg0 + 0x34));
-    if (arg0 == effectAnchor) {
+    if (arg0 == effectTarget) {
         applyActorScale(arg0);
     }
     for (i = 0; i < 3; i++) {

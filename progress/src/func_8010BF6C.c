@@ -4,11 +4,11 @@ M2C_UNK func_80240418(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
 extern u8 gFragTimeSteps[];
 extern void *gPlayerMotion;
 extern s32 D_8006A588;
-extern struct { u8 pad[0x24]; Vec3I vec; } effectAnchor;
+extern struct { u8 pad[0x24]; Vec3I vec; } effectTarget;
 extern void *gPlayerActor;
 void func_8010BF6C(u8 *arg0) {
     Vec3I a; Vec3I b; f32 t; f32 f; f32 lower; f32 cur; u8 v;
-    a = effectAnchor.vec;
+    a = effectTarget.vec;
     a.y += *(f32 *)0x101f68;
     *(Vec3I *)&b = *(Vec3I *)((u8 *)gPlayerMotion + 0x24);
     b.y += *(f32 *)0x101f6c;

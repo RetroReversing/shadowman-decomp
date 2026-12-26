@@ -1,7 +1,7 @@
 extern f64 func_8011BDB0(f64);
 extern f32 randomFloatUpTo(f32);
 extern s32 D_8005276C;
-extern f32 effectSlots[];
+extern f32 effectClock[];
 
 void func_80297748(f32 *arg0, f32 arg1)
 {
@@ -20,13 +20,13 @@ void func_80297748(f32 *arg0, f32 arg1)
     phase = arg1;
     z = func_8011BDB0(phase);
     z *= scale;
-    z *= effectSlots[5];
+    z *= effectClock[5];
     arg0[0] = x + z;
     {
         f64 y = arg0[2];
         f64 w = func_8011BDB0(phase);
         w *= scale;
-        w *= effectSlots[5];
+        w *= effectClock[5];
         arg0[2] = y + w;
     }
 }

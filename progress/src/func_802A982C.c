@@ -32,7 +32,7 @@ void *allocZeroed(s32, s32, s32);
 f32 randomFloatUpTo(f32);
 s32 func_80109918(void *, s32, s16);
 extern const s16 D_216C26;
-extern Data982C effectAnchor;
+extern Data982C effectTarget;
 
 void func_802A982C(Obj982C *c)
 {
@@ -61,7 +61,7 @@ void func_802A982C(Obj982C *c)
   }
   if (c->flags & 2)
   {
-    c->vel = effectAnchor.vel;
+    c->vel = effectTarget.vel;
   }
   c->sound = func_80109918(c->pos, 0x7F, D_216C26);
 }

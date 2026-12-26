@@ -33,9 +33,9 @@ void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8
 s32 func_80296698(s32);
 Frame8029B570 *effectGetHandle(s32);
 void func_802973F4(void *, f32);
-extern Frame8029B570 *effectDrawList;
+extern Frame8029B570 *glowTexture;
 extern Col8029B570 D_800619F0;
-extern Time8029B570 effectSlots;
+extern Time8029B570 effectClock;
 inline static s32 isBefore(s32 frame, s32 count)
 {
   return frame < count;
@@ -46,16 +46,16 @@ void func_8029B570(Obj8029B570 *arg0)
   f32 step;
   s32 frame;
   func_802973F4(arg0, 0.4f);
-  step = effectSlots.unk14 * (*((f32 *) 0x215B80));
+  step = effectClock.unk14 * (*((f32 *) 0x215B80));
   arg0->unk4C = (arg0->unk54 / arg0->unk50) * (*((f32 *) 0x215B84));
   arg0->unk1C -= step;
-  arg0->unk54 -= effectSlots.unk14;
+  arg0->unk54 -= effectClock.unk14;
   if (arg0->unk54 <= 0.0f)
   {
     arg0->unk54 = 0.0f;
   }
-  effectDrawList = effectGetHandle(arg0->unk6C);
-  if (effectDrawList != 0)
+  glowTexture = effectGetHandle(arg0->unk6C);
+  if (glowTexture != 0)
   {
     (void)&frame;
     frame = arg0->unk58;
@@ -64,9 +64,9 @@ void func_8029B570(Obj8029B570 *arg0)
       arg0->unk54 = 0.0f;
       return;
     }
-    if (effectDrawList != 0)
+    if (glowTexture != 0)
     {
-      spriteAddBillboard(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, &effectDrawList[frame]);
+      spriteAddBillboard(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, &glowTexture[frame]);
     }
   }
 }

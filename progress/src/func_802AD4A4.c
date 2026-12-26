@@ -1,13 +1,13 @@
 extern void spriteAddBillboard(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 extern s32 effectGetHandle(s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_800619F0;
 
 void func_802AD4A4(void *arg0)
 {
     s8 *obj = arg0;
     s32 result = effectGetHandle(*(s32 *)(obj + 0x40));
-    s32 *p = &effectDrawList;
+    s32 *p = &glowTexture;
     *p = result;
     if (result != 0) {
         u8 *b = (u8 *)&D_800619F0;

@@ -16,7 +16,7 @@ extern V3_477A0 D_80073318;
 extern V3_477A0 D_80073350;
 extern s32 D_80073364;
 extern f32 gFragVelocityScale;
-extern S_75568 effectAnchor;
+extern S_75568 effectTarget;
 extern V3_477A0 D_8007BEB8;
 
 void func_802477A0(void)
@@ -32,7 +32,7 @@ void func_802477A0(void)
     a.y = D_80073350.y * (*((f32 *) 0x202C74));
     a.z = D_80073350.z * (*((f32 *) 0x202C74));
     b3318 = &D_80073318;
-    b75568 = &effectAnchor;
+    b75568 = &effectTarget;
     b75568->unk18.x += D_80073350.x * gFragVelocityScale;
     b75568->unk18.y += D_80073350.y * gFragVelocityScale;
     b75568->unk18.z += D_80073350.z * gFragVelocityScale;

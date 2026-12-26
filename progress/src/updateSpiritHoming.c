@@ -59,15 +59,15 @@ typedef struct {
     SpiritMesh copy;
 } SpiritMeshes;
 
-extern SpiritPlayer effectAnchor;
-extern SpiritTime effectSlots;
+extern SpiritPlayer effectTarget;
+extern SpiritTime effectClock;
 extern SpiritColor gSpiritColor[4];
 extern SpiritMeshes *gSpiritMeshes;
 extern u16 gEffectFlags[];
-extern u8 *effectDrawList;
+extern u8 *glowTexture;
 extern s32 gSpiritDisplayId;
 
-void func_80109A1C(s8 *);
+void releaseSoundEntry(s8 *);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void func_8025DCDC(u8, u8, u8, u8);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -85,15 +85,15 @@ void playSpiritSound(void *, s32);
     s32 mode;
     u8 alpha;
 
-    delta.x = obj->pos.x - effectAnchor.pos.x;
-    delta.y = obj->pos.y - effectAnchor.pos.y;
-    delta.z = obj->pos.z - effectAnchor.pos.z;
+    delta.x = obj->pos.x - effectTarget.pos.x;
+    delta.y = obj->pos.y - effectTarget.pos.y;
+    delta.z = obj->pos.z - effectTarget.pos.z;
     if (obj->active == 0) {
-        obj->angles.y += effectSlots.dt * 2.5f;
+        obj->angles.y += effectClock.dt * 2.5f;
         if (!(gEffectFlags[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             if (attachment != NULL && attachment->effect != NULL) {
-                func_80109A1C(attachment->effect);
+                releaseSoundEntry(attachment->effect);
             }
             if (collectSpirit(obj) == 1) {
                 playSpiritSound(obj, 0x30);
@@ -108,17 +108,17 @@ void playSpiritSound(void *, s32);
         obj->pos.x -= delta.x * 0.25f;
         obj->pos.y -= delta.y * 0.25f;
         obj->pos.z -= delta.z * 0.25f;
-        obj->angles.y += effectSlots.dt * 8.5f;
-        obj->remaining -= effectSlots.dt;
+        obj->angles.y += effectClock.dt * 8.5f;
+        obj->remaining -= effectClock.dt;
         if (obj->remaining <= 0.0f) {
             obj->remaining = 0.0f;
         }
     }
-    obj->frame += effectSlots.dt;
+    obj->frame += effectClock.dt;
     if (func_80296A04(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
-    if (effectSlots.disabled != 0 && obj->active == 0) {
+    if (effectClock.disabled != 0 && obj->active == 0) {
         return;
     }
     drawSpiritTrail(obj);
@@ -129,12 +129,12 @@ void playSpiritSound(void *, s32);
         mode = 4;
         alpha = 255;
     }
-    effectDrawList = effectGetHandle(0x16);
-    if (effectDrawList != NULL) {
+    glowTexture = effectGetHandle(0x16);
+    if (glowTexture != NULL) {
         gSpiritColor[0].a = gSpiritColor[1].a = gSpiritColor[2].a = gSpiritColor[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
-        if (effectDrawList != NULL) {
+        if (glowTexture != NULL) {
             spriteAddBillboard(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
-                          gSpiritColor[0].r, gSpiritColor[0].g, gSpiritColor[0].b, gSpiritColor[0].a, effectDrawList);
+                          gSpiritColor[0].r, gSpiritColor[0].g, gSpiritColor[0].b, gSpiritColor[0].a, glowTexture);
         }
     }
     draw.display = effectGetHandle(gSpiritDisplayId);

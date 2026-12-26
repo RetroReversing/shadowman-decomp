@@ -1,6 +1,6 @@
 s32 func_80109918(void *, s32, s32);
 s32 playPositionalSound(s32, s32 *, s32, void *);
-s32 func_80109A1C(void);
+s32 releaseSoundEntry(void);
 extern s32 stepperSoundPos;
 
 typedef struct { s32 w0, w1, w2; } Words3;
@@ -51,7 +51,7 @@ void func_8025260C(void *arg0) {
             *(s32 *)temp_s0 = 1;
             temp_a0 = *(s32 *)(temp_s0 + 0x24);
             if (temp_a0 != 0) {
-                func_80109A1C();
+                releaseSoundEntry();
                 *(s32 *)(temp_s0 + 0x24) = 0;
             }
         } else {
@@ -62,7 +62,7 @@ void func_8025260C(void *arg0) {
                 *(s32 *)temp_s0 = 1;
                 temp_a0 = *(s32 *)(temp_s0 + 0x24);
                 if (temp_a0 != 0) {
-                    func_80109A1C();
+                    releaseSoundEntry();
                     *(s32 *)(temp_s0 + 0x24) = 0;
                 }
             }

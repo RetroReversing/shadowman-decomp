@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022DDD0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK setEffectMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_8025DAB8(M2C_UNK *, M2C_UNK *);        /* extern */
 void *func_80296BC0(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8029C7DC(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32); /* extern */
@@ -20,7 +20,7 @@ extern M2C_UNK effectSourcePoints;
 extern M2C_UNK D_80036BB8;
 extern M2C_UNK D_80036BC4;
 extern M2C_UNK D_80036D00;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 
 void func_802A44F4(void) {
     char sp20[0x30];
@@ -28,10 +28,10 @@ void func_802A44F4(void) {
     void *temp_v0;
 
     func_8025DAB8(&effectSourcePoints, sp20);
-    func_8029C7DC(&effectAnchor, &effectSourcePoints, &effectSourcePoints, &D_80036BB8, &effectSourcePoints, &D_80036BC4, *(f32 *)0x216150);
-    temp_v0 = func_80296BC0(&effectAnchor, 0, &D_80036D00);
+    func_8029C7DC(&effectTarget, &effectSourcePoints, &effectSourcePoints, &D_80036BB8, &effectSourcePoints, &D_80036BC4, *(f32 *)0x216150);
+    temp_v0 = func_80296BC0(&effectTarget, 0, &D_80036D00);
     if (temp_v0 != NULL) {
-        func_8022DDD0(1, 0x46, 0xFF, 0xFF, 0xFF);
+        setEffectMode(1, 0x46, 0xFF, 0xFF, 0xFF);
         temp_fv0 = *(f32 *)0x216154;
         M2C_FIELD(temp_v0, s8 *, 0x73) = 0;
         M2C_FIELD(temp_v0, f32 *, 0x54) = temp_fv0;

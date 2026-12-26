@@ -21,17 +21,17 @@ typedef struct {
 } Emitter;
 typedef struct { s32 field_0; f32 dt; } FrameTime;
 s32 randomInt(void);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void setEffectMode(s32, s32, s32, s32, s32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-Puff *func_802A3AD0(void *, s32);
+Puff *spawnPuff(void *, s32);
 Debris *spawnEffectNode(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 effectSourcePoints;
-extern Vec3A4D64 *D_80045AA0;
+extern Vec3A4D64 *effectOrigin;
 extern FrameTime D_8007DB88;
 
-void func_802A4D64(Emitter *arg0) {
+void updateDebrisEmitter(Emitter *arg0) {
     Vec3A4D64 vel;
     Vec3A4D64 *origin;
     Puff *puff;
@@ -41,7 +41,7 @@ void func_802A4D64(Emitter *arg0) {
 
     count = arg0->time * 0.005f + 1.0f;
     if (arg0->delay <= 0.0f) {
-        origin = D_80045AA0;
+        origin = effectOrigin;
         if (origin == NULL) {
             arg0->state = 2;
             arg0->field_50 = 0.0f;
@@ -51,7 +51,7 @@ void func_802A4D64(Emitter *arg0) {
                 vel.x = randomFloatRange(30.0f);
                 vel.y = randomFloatUpTo(20.0f);
                 vel.z = randomFloatRange(30.0f);
-                puff = func_802A3AD0(arg0, randomInt() % 2);
+                puff = spawnPuff(arg0, randomInt() % 2);
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
@@ -106,7 +106,7 @@ void func_802A4D64(Emitter *arg0) {
     }
     arg0->time += D_8007DB88.dt;
     if (arg0->state == 2) {
-        func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
+        setEffectMode(1, 5, 0xFF, 0xFF, 0xFF);
         arg0->field_50 = arg0->time = 0.0f;
     }
 }

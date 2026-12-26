@@ -16,7 +16,7 @@ typedef struct {
 } CameraTarget64180;
 
 typedef struct { u8 pad00[0x24]; Vec64180 target; f32 unk30; f32 matrix[3][3]; } Player64180;
-extern Player64180 effectAnchor;
+extern Player64180 effectTarget;
 extern CameraTarget64180 *cameraTargets;
 extern struct {
     f32 unused;
@@ -35,7 +35,7 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
     out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
 }
 
-static inline Player64180 *player64180(void) { return &effectAnchor; }
+static inline Player64180 *player64180(void) { return &effectTarget; }
 /* Per-frame camera update: picks the desired eye position and look target for cameraMode, eases the camera toward it, and writes look angles to camera->output. */ void updateCameraOrbit(Camera64180 *camera) {
     Vec64180 desired;
     Vec64180 target;
@@ -83,13 +83,13 @@ CameraTarget64180 *t = cameraTargets;
         amplitude = (f32)cameraFrame * 0.4f;
         weights.x = weights.z = amplitude + 80.0f;
         weights.y = 20.0f - amplitude;
-        transform64180(&desired, &weights, effectAnchor.matrix);
-        desired.x += effectAnchor.target.x;
-        desired.y += effectAnchor.target.y;
-        desired.z += effectAnchor.target.z;
-        target.x = effectAnchor.target.x;
-        target.y = effectAnchor.target.y + 40.0f;
-        target.z = effectAnchor.target.z;
+        transform64180(&desired, &weights, effectTarget.matrix);
+        desired.x += effectTarget.target.x;
+        desired.y += effectTarget.target.y;
+        desired.z += effectTarget.target.z;
+        target.x = effectTarget.target.x;
+        target.y = effectTarget.target.y + 40.0f;
+        target.z = effectTarget.target.z;
         break;
     }
     camera->desired = desired;

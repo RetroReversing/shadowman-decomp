@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3_6B858;
 typedef struct { f32 unk0; f32 unk4; s32 unk8; f32 unkC; } Ent_6B858;
 typedef struct { u8 pad0[0x6C]; Ent_6B858 e[1]; } S7DB78_6B858;
-extern S7DB78_6B858 effectSlots;
+extern S7DB78_6B858 effectClock;
 extern s32 D_8005276C;
 extern u8 D_80030FA8[];
 extern u8 D_80030FB4[];
@@ -17,7 +17,7 @@ void func_8026B858(s32 arg0) {
 
     func_802428D8();
     v.x = 0.0f;
-    v.y = effectSlots.e[arg0].unk4;
+    v.y = effectClock.e[arg0].unk4;
     if (arg0 == 0) {
         v.z = *(f32 *)0x20E344;
     } else {
@@ -27,10 +27,10 @@ void func_8026B858(s32 arg0) {
     if (arg0 == 0) {
         kind = 9;
     }
-    func_8026C95C(9, 0, 0x13, 0, kind, &v, D_80030FA8, TOU32_6B858(effectSlots.e[arg0].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
-                  D_8005276C * 2.0f, effectSlots.e[arg0].unkC);
+    func_8026C95C(9, 0, 0x13, 0, kind, &v, D_80030FA8, TOU32_6B858(effectClock.e[arg0].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
+                  D_8005276C * 2.0f, effectClock.e[arg0].unkC);
     v.y = -v.y;
-    func_8026C95C(9, 0, 0x13, 0, kind, &v, D_80030FB4, TOU32_6B858(effectSlots.e[arg0].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
-                  D_8005276C * 2.0f, effectSlots.e[arg0].unkC);
+    func_8026C95C(9, 0, 0x13, 0, kind, &v, D_80030FB4, TOU32_6B858(effectClock.e[arg0].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
+                  D_8005276C * 2.0f, effectClock.e[arg0].unkC);
     func_802427E8();
 }

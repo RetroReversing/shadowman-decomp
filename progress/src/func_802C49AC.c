@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x24]; V3_C49AC cam; f32 pad30[0]; } S75568_C49AC;
 extern s32 gInputFlags;
 extern Obj_C49AC *D_8004EC88[2];
 extern Obj_C49AC *D_8007BDE8[2];
-extern S75568_C49AC effectAnchor;
+extern S75568_C49AC effectTarget;
 extern f32 D_80075584;
 
 static inline f32 distSq_C49AC(V3_C49AC *a, V3_C49AC *b) {
@@ -45,7 +45,7 @@ void func_802C49AC(void) {
     }
     if (found[0] != NULL && found[1] != NULL) {
         Obj_C49AC **list = D_8007BDE8;
-        S75568_C49AC *s = &effectAnchor;
+        S75568_C49AC *s = &effectTarget;
         V3_C49AC *a = &list[0]->pos;
         f32 x0 = a->x - s->cam.x;
         f32 y0 = a->y - s->cam.y;
@@ -64,9 +64,9 @@ void func_802C49AC(void) {
     } else if (found[1] != NULL) {
         pos = D_8007BDE8[1]->pos;
     }
-    d.x = pos.x - effectAnchor.cam.x;
-    d.y = pos.y - effectAnchor.cam.y;
-    d.z = pos.z - effectAnchor.cam.z;
+    d.x = pos.x - effectTarget.cam.x;
+    d.y = pos.y - effectTarget.cam.y;
+    d.z = pos.z - effectTarget.cam.z;
     if (d.z != 0.0f) {
         angle = ((f32 (*)(f32, f32))sqrtf)(d.x, d.z) * *(f32 *)0x218458;
     } else {

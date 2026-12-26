@@ -17,7 +17,7 @@ f32 func_802759C4(f32);
 M2C_UNK spawnEffectNode(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
 extern M2C_UNK D_2178AC;
 extern void *gPlayerMotion;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 extern s32 D_8007AF84;
 extern void *gPlayerActor;
 void func_802798C0(s32 arg0) {
@@ -40,7 +40,7 @@ void func_802798C0(s32 arg0) {
     arg0 = (s32)(randomInt() % divisor);
     temp_fv1 = *(f32 *)0x2143E4;
     temp_fs0_2 = temp_fs0 - temp_fv1;
-    hero = (f32 *)&effectAnchor;
+    hero = (f32 *)&effectTarget;
     sp38[0] = (hero[9] - M2C_FIELD(gPlayerMotion, f32 *, 0x24)) + temp_fs0_2;
     temp = (f32)(arg0 + 1) - temp_fv1;
     temp_fa0_2 = ((hero[10] - M2C_FIELD(gPlayerMotion, f32 *, 0x28)) - *(f32 *)0x2143E8) + temp;

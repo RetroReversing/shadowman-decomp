@@ -7,7 +7,7 @@ extern void func_802776D8(s32);
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
 extern Camera *gPlayerMotion;
-extern Vec effectAnchor[];
+extern Vec effectTarget[];
 extern Vec D_8007AFC0;
 extern Vec D_8007AFD0;
 extern Actor *gPlayerActor;
@@ -37,9 +37,9 @@ s32 func_8026F480(u8 arg0, f32 arg1) {
         gPlayerActor->unk54 = 0xA;
         return 1;
     }
-    D_8007AFD0.x = effectAnchor[3].x;
-    D_8007AFD0.y = effectAnchor[3].y + *(f32 *)0x213EF4;
-    D_8007AFD0.z = effectAnchor[3].z;
+    D_8007AFD0.x = effectTarget[3].x;
+    D_8007AFD0.y = effectTarget[3].y + *(f32 *)0x213EF4;
+    D_8007AFD0.z = effectTarget[3].z;
     D_8007AFC0.x = gPlayerMotion->pos.x;
     D_8007AFC0.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x213EF8;
     D_8007AFC0.z = gPlayerMotion->pos.z;

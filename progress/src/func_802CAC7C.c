@@ -14,7 +14,7 @@ extern s32 sweepMesh;
 extern s32 gInputFlags;
 extern u8 D_80075598[];
 extern u8 stepperSoundPos[];
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 effectMatrices[];
 
 void queueEffectRequest();
@@ -107,9 +107,9 @@ void func_802CAC7C(void)
         queueEffectRequest(s1 - 0x24, effectMatrices, 0x12, 0xA, 0x28, 2);
     }
     if (db[2] != 0 || D_8002DBE8 != 0) {
-        queueEffectRequest(effectAnchor, effectMatrices, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(effectTarget, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
     if (func_802C9C58() == 0) {
-        queueEffectRequest(effectAnchor, effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(effectTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
     }
 }

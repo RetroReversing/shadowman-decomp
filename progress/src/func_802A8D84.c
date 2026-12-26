@@ -1,6 +1,6 @@
 s32 spriteAddBillboard(f32,f32,s32,s32);
 s32 effectGetHandle(s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_800619F0;
 void func_802A8D84(void *arg0) {
  f32 temp_fv0,temp_fv0f;
@@ -10,7 +10,7 @@ void func_802A8D84(void *arg0) {
  struct { f32 f0,f1; s32 b0,b1,b2,b3,entry; } local;
  temp=(s32 *)((s8 *)arg0+0x40);
  temp_v0=effectGetHandle(*temp);
- p=&effectDrawList; *p=temp_v0;
+ p=&glowTexture; *p=temp_v0;
  if(temp_v0!=0) {
   local.f0=*(f32 *)((s8 *)arg0+0x20);
   local.f1=*(f32 *)0x2163C0;

@@ -6,7 +6,7 @@ extern s32 gInputFlags;
 extern s32 D_800458AC;
 extern Ctl D_80044EB0;
 extern Actor effectMatrices;
-extern Body effectAnchor;
+extern Body effectTarget;
 void func_8023A154(f32, f32, f32, void *, void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
@@ -16,28 +16,28 @@ void func_802C413C(void) {
     if ((gInputFlags & 0x80) && D_800458AC == 0 && D_80044EB0.unk16 != 0 && D_80044EB0.unk0 != 0) {
         effectMatrices.anim->unk410 = 0;
         effectMatrices.anim->unk40C = 0;
-        func_8023A154(effectAnchor.x, effectAnchor.y, effectAnchor.z, out, effectAnchor.m);
+        func_8023A154(effectTarget.x, effectTarget.y, effectTarget.z, out, effectTarget.m);
         D_800458AC = 1;
         if (gInputFlags & 1) {
-            effectAnchor.x = 0;
-            effectAnchor.y = 0;
-            effectAnchor.z = 0;
+            effectTarget.x = 0;
+            effectTarget.y = 0;
+            effectTarget.z = 0;
             if (out[2] > *(f32 *)0x218430) {
                 out[2] = *(f32 *)0x218430;
             }
             effectMatrices.anim->unk3A0 = out[2];
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0x22, 0xA, 0xA, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0x22, 0xA, 0xA, 2);
             D_80044EB0.unk380 = *(f32 *)0x218434;
         } else if (gInputFlags & 2) {
             if (out[2] < *(f32 *)0x218438) {
                 out[2] = *(f32 *)0x218438;
             }
             effectMatrices.anim->unk1600 = *(f32 *)0x21843C;
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0x65, 0xA, 0xA, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0x65, 0xA, 0xA, 2);
             D_80044EB0.unk380 = *(f32 *)0x218440;
         } else {
             effectMatrices.anim->unk3A0 = 0.0f;
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0xF, 0xA, 0x14, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0xF, 0xA, 0x14, 2);
             D_80044EB0.unk380 = *(f32 *)0x218444;
         }
     }

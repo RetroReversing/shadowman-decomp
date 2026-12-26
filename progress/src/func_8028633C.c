@@ -7,7 +7,7 @@ void func_80273FB8(void);
 void func_802776D8(s32);
 extern u8 *gPlayerMotion;
 extern s32 D_8006A588;
-extern Obj_8028633C effectAnchor;
+extern Obj_8028633C effectTarget;
 extern u8 *gPlayerActor;
 
 s32 func_8028633C(f32 arg0) {
@@ -30,9 +30,9 @@ s32 func_8028633C(f32 arg0) {
         *(s16 *)(gPlayerActor + 0x94) = mode;
         if (arg0 == 0.0f) {
             *(s32 *)(gPlayerActor + 0x44) |= 0x40;
-            *(f32 *)(gPlayerActor + 0x70) = effectAnchor.x;
-            *(f32 *)(gPlayerActor + 0x74) = effectAnchor.y;
-            *(f32 *)(gPlayerActor + 0x78) = effectAnchor.z;
+            *(f32 *)(gPlayerActor + 0x70) = effectTarget.x;
+            *(f32 *)(gPlayerActor + 0x74) = effectTarget.y;
+            *(f32 *)(gPlayerActor + 0x78) = effectTarget.z;
             func_802776D8(6);
             return 1;
         }

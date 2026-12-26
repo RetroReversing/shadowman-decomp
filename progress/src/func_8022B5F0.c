@@ -10,7 +10,7 @@ void func_80116D80(void *, M8022B5F0 **, s32);
 void func_80116EB0(void *, void *, s32);
 void func_8022B090(void);
 extern S8022B5F0 D_80059738;
-extern A8022B5F0 effectSlots;
+extern A8022B5F0 effectClock;
 extern B8022B5F0 effectMatrices;
 extern s32 D_800458F0;
 extern u8 D_8005901C[];
@@ -31,7 +31,7 @@ void func_8022B5F0(void)
     for (;;) {
         func_80116D80(&D_80059738, &msg, 1);
         if (msg == (M8022B5F0 *)2) {
-            if (effectSlots.unk5 == 0 || D_800458F0 != 0 || (effectMatrices.unk1C & 4)) {
+            if (effectClock.unk5 == 0 || D_800458F0 != 0 || (effectMatrices.unk1C & 4)) {
                 func_8022B090();
             }
             if (D_8002D1E0[D_80059738.unk34]()) {

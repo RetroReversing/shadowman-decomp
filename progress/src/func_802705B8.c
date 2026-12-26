@@ -32,7 +32,7 @@ typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 
 extern Brain *gPlayerActor;
 extern Actor *gPlayerMotion;
-extern Actor effectAnchor;
+extern Actor effectTarget;
 extern Node *pathNodes;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
@@ -141,12 +141,12 @@ void func_802705B8(s32 arg0) {
         func_8026F800(gPlayerActor->unk3B);
         return;
     }
-    gPlayerActor->dest.x = effectAnchor.pos.x;
-    gPlayerActor->dest.y = effectAnchor.pos.y;
-    gPlayerActor->dest.z = effectAnchor.pos.z;
-    to.x = effectAnchor.pos.x;
-    to.y = effectAnchor.pos.y + -70.0f;
-    to.z = effectAnchor.pos.z;
+    gPlayerActor->dest.x = effectTarget.pos.x;
+    gPlayerActor->dest.y = effectTarget.pos.y;
+    gPlayerActor->dest.z = effectTarget.pos.z;
+    to.x = effectTarget.pos.x;
+    to.y = effectTarget.pos.y + -70.0f;
+    to.z = effectTarget.pos.z;
     from.x = gPlayerMotion->pos.x;
     from.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->kind].height + 60.000004f;
     if (gPlayerActor->kind == 0x1F) {

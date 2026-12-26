@@ -9,7 +9,7 @@ extern s32 D_8005EA14;
 extern s32 D_8006973C;
 extern s32 gFragPool;
 extern s32 D_800753E4;
-extern s8 effectAnchor[];
+extern s8 effectTarget[];
 extern char D_2022CC[];
 void func_801186D0(char *, char *, s32);
 void func_80220F7C(f32, f32, f32, char *);
@@ -51,7 +51,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 if (D_800753E4 == 0) {
                     func_802D10F0(z->id);
                 }
-                if (effectAnchor[0x71] == -1 && D_800753E4 == 4) {
+                if (effectTarget[0x71] == -1 && D_800753E4 == 4) {
                     func_802D10F0(z->id);
                 }
                 break;

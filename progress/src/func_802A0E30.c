@@ -11,8 +11,8 @@ f32 sinRadians(f32);
 Vert *allocTrailVertices(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *effectGetHandle(s32);
-extern Frame *effectDrawList;
-extern Timer effectSlots;
+extern Frame *glowTexture;
+extern Timer effectClock;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
 void func_802A0E30(Particle *p) {
@@ -22,19 +22,19 @@ void func_802A0E30(Particle *p) {
     u32 a;
     u32 color;
 
-    p->pos.x += p->vel.x * effectSlots.step;
-    p->pos.y += p->vel.y * effectSlots.step;
-    p->pos.z += p->vel.z * effectSlots.step;
+    p->pos.x += p->vel.x * effectClock.step;
+    p->pos.y += p->vel.y * effectClock.step;
+    p->pos.z += p->vel.z * effectClock.step;
     p->vel.y *= 0.98f;
     p->angle += p->spin;
     p->size = p->frame / p->maxLife * p->mC + 6.5f;
-    p->frame += p->rate * effectSlots.step;
+    p->frame += p->rate * effectClock.step;
     if (p->frame > (s32) (p->maxLife - 1.0f)) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
     }
-    effectDrawList = effectGetHandle(0x2D);
-    if (effectDrawList != NULL) {
+    glowTexture = effectGetHandle(0x2D);
+    if (glowTexture != NULL) {
         v = allocTrailVertices(4);
         if (v != NULL) {
             frame = p->frame;
@@ -60,16 +60,16 @@ void func_802A0E30(Particle *p) {
                 color = PACK(a, a, a, a);
             }
             v[0].flag = 0;
-            v[0].s = effectDrawList[frame].w << 6;
+            v[0].s = glowTexture[frame].w << 6;
             v[0].t = 0;
             v[0].color = color;
             v[1].flag = 0;
-            v[1].s = effectDrawList[frame].w << 6;
-            v[1].t = effectDrawList[frame].h << 6;
+            v[1].s = glowTexture[frame].w << 6;
+            v[1].t = glowTexture[frame].h << 6;
             v[1].color = color;
             v[2].flag = 0;
             v[2].s = 0;
-            v[2].t = effectDrawList[frame].h << 6;
+            v[2].t = glowTexture[frame].h << 6;
             v[2].color = color;
             v[3].flag = 0;
             v[3].t = 0;

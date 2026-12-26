@@ -1,4 +1,4 @@
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u8 D_800619F0[];
 extern s32 effectGetHandle(s32);
 extern void spriteAddBillboard(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
@@ -9,7 +9,7 @@ void func_802AFE30(void *arg0, void *arg1) {
     s32 idx;
 
     temp = effectGetHandle(*(s32 *)((u8 *)arg0 + 0x6C));
-    effectDrawList = temp;
+    glowTexture = temp;
     if (temp != 0) {
         sp30[0] = *(f32 *)((u8 *)arg0 + 0x0) + *(f32 *)((u8 *)arg1 + 0x54);
         sp30[1] = *(f32 *)((u8 *)arg0 + 0x4) + *(f32 *)((u8 *)arg1 + 0x58);

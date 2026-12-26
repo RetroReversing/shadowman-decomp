@@ -46,7 +46,7 @@ typedef struct {
 
 extern RibbonVec D_2169F0;
 extern RibbonMat D_8002D3C0;
-extern RibbonTexture *effectDrawList;
+extern RibbonTexture *glowTexture;
 extern RibbonTexture D_80036B9C;
 extern s32 D_8002C844;
 RibbonVertex *allocTrailVertices(s32);
@@ -114,7 +114,7 @@ void func_802B50D0(Ribbon *ribbon)
     greenStep = 0;
     blueStep = 0;
     phaseStep = 360 / passes;
-    effectDrawList = &D_80036B9C;
+    glowTexture = &D_80036B9C;
     phase = ribbon->angle + ribbon->angle;
     tStep = texHeight / count;
     alphaStep = draw.alpha / count;
@@ -180,22 +180,22 @@ t += tStep;
         if (vertexCount != 0) {
             vertices[0].flag = 0;
             vertices[0].s = 0;
-            vertices[0].t = (s32)(t * effectDrawList->height) << 6;
+            vertices[0].t = (s32)(t * glowTexture->height) << 6;
             vertices[0].color = alpha;
             vertices[1].flag = 0;
-            vertices[1].s = effectDrawList->width << 6;
-            vertices[1].t = (s32)(t * effectDrawList->height) << 6;
+            vertices[1].s = glowTexture->width << 6;
+            vertices[1].t = (s32)(t * glowTexture->height) << 6;
             vertices[1].color = alpha;
             alpha -= alphaStep;
             t += tStep;
 { u32 c2 = (red << 24) + (green << 16) + (blue << 8) + alpha;
             vertices[2].flag = 0;
-            vertices[2].s = effectDrawList->width << 6;
-            vertices[2].t = (s32)(t * effectDrawList->height) << 6;
+            vertices[2].s = glowTexture->width << 6;
+            vertices[2].t = (s32)(t * glowTexture->height) << 6;
             vertices[2].color = c2;
             vertices[3].flag = 0;
             vertices[3].s = 0;
-            vertices[3].t = (s32)(t * effectDrawList->height) << 6;
+            vertices[3].t = (s32)(t * glowTexture->height) << 6;
             vertices[3].color = c2;}
         }
         for (row = 4; row < vertexCount; row += 4) {
@@ -208,32 +208,32 @@ color = (red << 24) + (green << 16) + (blue << 8);
             RibbonVertex *q0 = &vertices[row];
             q0->flag = 0;
             q0->s = 0;
-            q0->t = (s32)(t * effectDrawList->height) << 6;
+            q0->t = (s32)(t * glowTexture->height) << 6;
             q0->color = color;
             {
             RibbonVertex *q1 = q0 + 1;
             q1->flag = 0;
-            q1->s = effectDrawList->width << 6;
-            q1->t = (s32)(t * effectDrawList->height) << 6;
+            q1->s = glowTexture->width << 6;
+            q1->t = (s32)(t * glowTexture->height) << 6;
             q1->color = color;
             t += tStep;
             {
             RibbonVertex *q2 = q0 + 2;
             q2->flag = 0;
-            q2->s = effectDrawList->width << 6;
-            q2->t = (s32)(t * effectDrawList->height) << 6;
+            q2->s = glowTexture->width << 6;
+            q2->t = (s32)(t * glowTexture->height) << 6;
             q2->color = color;
             {
             RibbonVertex *q3 = q0 + 3;
             q3->flag = 0;
             q3->s = 0;
-            q3->t = (s32)(t * effectDrawList->height) << 6;
+            q3->t = (s32)(t * glowTexture->height) << 6;
             q3->color = color;
             }}}}
             alpha -= alphaStep;
         }
         pass++;
-        drawTexturedPolyStrip(vertices, vertexCount, 4, effectDrawList, &ribbon->pos);
+        drawTexturedPolyStrip(vertices, vertexCount, 4, glowTexture, &ribbon->pos);
         phase += phaseStep;
     }
 }

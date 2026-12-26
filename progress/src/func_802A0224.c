@@ -15,7 +15,7 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
 s32 effectGetHandle(s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern f32 D_8002D200;
 extern f32 D_8002D204;
 extern s32 D_8005276C;
@@ -32,8 +32,8 @@ void func_802A0224(Overlay *o) {
     if (o->time <= 0.0f) {
         o->time = 0.0f;
     }
-    effectDrawList = effectGetHandle(o->texture);
-    if (effectDrawList) {
+    glowTexture = effectGetHandle(o->texture);
+    if (glowTexture) {
         w = D_8002D200 * 160.0f;
         h = D_8002D204 * 160.0f;
         if (o->time < 100.0f) {

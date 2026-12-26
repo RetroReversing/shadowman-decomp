@@ -25,7 +25,7 @@ typedef struct TextLine {
 } TextLine;
 
 extern u8 *D_8002D180[];
-extern u8 effectSlots[];
+extern u8 effectClock[];
 extern u8 D_8005E6C0;
 extern u16 gfxClipWidth;
 extern char D_201E28[];
@@ -106,31 +106,31 @@ void func_8022A358(void *, s16, f32 *, f32 *);
                 if (value->choices != NULL) {
                     if (value->flags & 0x20) {
                         const char *format = D_201E28;
-                        u8 lang = effectSlots[0x8E];
+                        u8 lang = effectClock[0x8E];
                         func_801186D0(buffer, format, line->format[lang],
                                       value->choices[(s32)number * 6 + lang]);
                     } else {
                         char *choice = value->choices[(s32)number];
-                        func_801186D0(buffer, D_201E28, line->format[effectSlots[0x8E]], choice);
+                        func_801186D0(buffer, D_201E28, line->format[effectClock[0x8E]], choice);
                     }
                 } else if (value->digits != 0) {
                     char *formatted = func_801032F0(number, value->digits);
-                    func_801186D0(buffer, D_201E28, line->format[effectSlots[0x8E]], formatted);
+                    func_801186D0(buffer, D_201E28, line->format[effectClock[0x8E]], formatted);
                 } else {
-                    func_801186D0(buffer, D_201E30, line->format[effectSlots[0x8E]], (s32)number);
+                    func_801186D0(buffer, D_201E30, line->format[effectClock[0x8E]], (s32)number);
                 }
                 text = (u8 *)buffer;
             } else {
-                text = (u8 *)line->format[effectSlots[0x8E]];
+                text = (u8 *)line->format[effectClock[0x8E]];
             }
             if (!(line->flags & 0x100) || D_8005E6C0 != 0) {
                 u16 align = line->align;
                 if (align & 4) {
                     if (align & 1) {
-                        s32 width = getTextWidth(font, (u8 *)line->format[effectSlots[0x8E]]);
+                        s32 width = getTextWidth(font, (u8 *)line->format[effectClock[0x8E]]);
                         drawX = (u32)(gfxClipWidth - (s16)width) >> 1;
                     } else if (align & 2) {
-                        drawX -= getTextWidth(font, (u8 *)line->format[effectSlots[0x8E]]);
+                        drawX -= getTextWidth(font, (u8 *)line->format[effectClock[0x8E]]);
                     }
                     drawTextString(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
                                   color, scaleX, scaleY);

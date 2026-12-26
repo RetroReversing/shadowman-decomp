@@ -11,7 +11,7 @@ s32 updateCollisionOwner();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
-extern D75568_t effectAnchor;
+extern D75568_t effectTarget;
 extern Vec3 effectSourcePoints;
 extern f32 effectAmountRate;
 typedef struct {
@@ -44,9 +44,9 @@ void func_802B43A0(Rec *r) {
         r->v84.y += r->v90.y;
         r->v84.z += r->v90.z;
         if (r->m50 & 2) {
-            sp38.x = effectAnchor.v24.x - r->v54.x;
-            sp38.y = effectAnchor.v24.y - r->v54.y;
-            sp38.z = effectAnchor.v24.z - r->v54.z;
+            sp38.x = effectTarget.v24.x - r->v54.x;
+            sp38.y = effectTarget.v24.y - r->v54.y;
+            sp38.z = effectTarget.v24.z - r->v54.z;
             sp48 = r->v6C;
             vec3Normalize(&sp48);
             quatFromVectors(&sp48, &sp38, &sp58);

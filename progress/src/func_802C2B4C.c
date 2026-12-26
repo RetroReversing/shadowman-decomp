@@ -4,7 +4,7 @@ s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(f32 *, f32 *, f32 *);
 s32 mtxFromAngles(void *, f32 *);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 stepHeightState;
 extern s32 gUpdateFlags;
 extern s32 D_800752D0;
@@ -60,7 +60,7 @@ void func_802C2B4C(void *arg0)
     func_802398C8((f32 *) (stepHeightState + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (stepHeightState + 0x3C));
     {
       s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
-      effectDrawList = v80;
+      glowTexture = v80;
       func_802244AC(temp_s1, 1);
     }
     func_8023981C(stepHeightState + 0x3C);

@@ -1,4 +1,4 @@
-extern void func_80109A1C(s32);
+extern void releaseSoundEntry(s32);
 extern void func_80246F50(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s32);
@@ -15,12 +15,12 @@ extern char stepperSoundPos;
 
 void func_802C0F54(s16 arg0) {
     if (D_80075508.b != 0) {
-        func_80109A1C(D_80075508.b);
+        releaseSoundEntry(D_80075508.b);
         D_80075508.b = 0;
         playSpiritSound(&stepperSoundPos, 0x23);
     }
     if (D_80036B10.b != 0) {
-        func_80109A1C(D_80036B10.b);
+        releaseSoundEntry(D_80036B10.b);
         D_80036B10.b = 0;
     }
     func_8026B618(1, 0);

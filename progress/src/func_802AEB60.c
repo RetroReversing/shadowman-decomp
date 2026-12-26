@@ -19,9 +19,9 @@ typedef struct
   f32 unk30;
   f32 unk34;
 } Rec_func_802AEB60;
-void func_8022E848(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
+void drawTrailSegment(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
 s32 effectGetHandle(s32);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 void func_802AEB60(Rec_func_802AEB60 *arg0)
 {
     u8 dead_count_0 = 0;
@@ -37,8 +37,8 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
     if (list == NULL) {
         return;
     }
-    effectDrawList = effectGetHandle(0x26);
-    if (effectDrawList == 0 || list->count == 0) {
+    glowTexture = effectGetHandle(0x26);
+    if (glowTexture == 0 || list->count == 0) {
         return;
     }
     temp = arg0->unk2C;
@@ -90,7 +90,7 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
                 } else {
                     dead_count_0++;
                 }
-                func_8022E848(p0, p1,
+                drawTrailSegment(p0, p1,
                               (f32)weightDouble, mode, 0xFF, 0x46, 0, color);
             }
             i++;

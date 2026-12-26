@@ -20,7 +20,7 @@ extern Ovr_6554C sweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern Obj_6554C effectMatrices;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 stepperSoundPos[];
 extern Mtx_6554C D_80075598;
 extern Vec3_6554C D_8007BB10;
@@ -79,7 +79,7 @@ void func_8026554C(s32 arg0) {
     if (!(effectMatrices.ents[effectMatrices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
         if (D_800458F0 != 0) {
-            func_802401D0(effectAnchor, &pos, 1.0f);
+            func_802401D0(effectTarget, &pos, 1.0f);
         } else {
             func_802401D0(stepperSoundPos, &pos, 1.0f);
         }

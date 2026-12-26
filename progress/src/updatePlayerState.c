@@ -36,7 +36,7 @@ extern Entity *gPlayerActor;
 extern u8 D_8007DC04;
 extern s16 D_8007B0A2;
 extern u8 D_80052777;
-extern f32 effectAnchor[];
+extern f32 effectTarget[];
 extern const EntityType D_212078[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void updatePlayerDamage(void);
@@ -114,9 +114,9 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         if (gPlayerActor->state == 2) {
             gPlayerActor->unk94 = 0;
             if (gPlayerActor->unk16 == D_8007B0A2) {
-                gPlayerActor->unk70 = effectAnchor[9];
-                gPlayerActor->unk74 = effectAnchor[10];
-                gPlayerActor->unk78 = effectAnchor[11];
+                gPlayerActor->unk70 = effectTarget[9];
+                gPlayerActor->unk74 = effectTarget[10];
+                gPlayerActor->unk78 = effectTarget[11];
                 gPlayerActor->flags |= 0x40;
                 func_802776D8(22);
                 return;

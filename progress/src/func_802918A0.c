@@ -26,7 +26,7 @@ typedef struct
 } Col918;
 extern Ent918 *pathNodes;
 extern Obj918 *gPlayerMotion;
-extern Obj918 effectAnchor;
+extern Obj918 effectTarget;
 extern Col918 sweepState;
 extern State918 *gPlayerActor;
 extern s16 D_8007B270[];
@@ -66,9 +66,9 @@ void func_802918A0(void)
           func_80240418(player, target, radius, 3);
           if (sweepState.hit == 1)
           {
-            player[0] = effectAnchor.x;
-            player[1] = effectAnchor.y;
-            player[2] = effectAnchor.z;
+            player[0] = effectTarget.x;
+            player[1] = effectTarget.y;
+            player[2] = effectTarget.z;
             if (1)
             {
             }

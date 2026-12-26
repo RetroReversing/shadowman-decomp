@@ -6,7 +6,7 @@ extern u32 D_80030BCC;
 extern char D_80045440[];
 extern s32 D_800458F0;
 extern s32 D_80074BB0[3];
-extern char effectAnchor[];
+extern char effectTarget[];
 extern char D_80075F20[];
 void func_802BDD60(void)
 {
@@ -48,7 +48,7 @@ void func_802BDD60(void)
   }
 
   var_s2 = 0;
-  var_s3 = effectAnchor;
+  var_s3 = effectTarget;
   var_v0 = var_s3;
   var_s4 = D_80075F20;
   var_s0 = ((u8 *) D_80045440) + 4;

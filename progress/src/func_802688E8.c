@@ -29,7 +29,7 @@ typedef struct
   u8 pad0[0x18];
   u8 *bits;
 } LvlL;
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 D_8002D2B4;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
@@ -75,7 +75,7 @@ void func_802688E8(void)
           applyActorScale(&D_80075610);
           func_802397D0(stepHeightState + 0x3C);
           func_802398C8(stepHeightState + 0x3C, D_80075610.unk34, stepHeightState + 0x3C);
-          effectDrawList = D_80075610.unk80;
+          glowTexture = D_80075610.unk80;
           func_80223F4C(&D_80075610, 1);
           func_8023981C(stepHeightState + 0x3C);
           GCMD(0xE7000000, 0);

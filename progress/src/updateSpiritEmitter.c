@@ -59,13 +59,13 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern s32 D_80075508[];
 extern Model662B4 effectMatrices;
-extern Object662B4 effectAnchor;
+extern Object662B4 effectTarget;
 extern char stepperSoundPos[];
 extern Matrix662B4 D_80075598;
 extern s32 D_800755F8;
 extern Vec662B4 D_8007BB10;
 extern s32 D_8007BDE8[];
-extern u8 effectSlots[];
+extern u8 effectClock[];
 /* Per-frame spirit emitter for effect slot arg0: aims a velocity from the effect frame or the stepper/camera target, spawns the spirit particle, and starts or stops its looping sound. */ void updateSpiritEmitter(s32 arg0)
 {
   Vec662B4 dir;
@@ -142,10 +142,10 @@ extern u8 effectSlots[];
   else
   {
     Vec662B4 *in = &dir;
-    origin = effectAnchor.position;
+    origin = effectTarget.position;
     origin.x -= *((f32 *) 0x20DEE8);
     m = matrix;
-    func_8023B714(op, m, effectAnchor.rotation);
+    func_8023B714(op, m, effectTarget.rotation);
     vel.x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
     vel.y = ((in->x * m[1][0]) + (in->y * m[1][1])) + (in->z * m[1][2]);
     vel.z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
@@ -156,7 +156,7 @@ extern u8 effectSlots[];
     sweepFilterFlags = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(&effectAnchor, &pos, 1.0f);
+      func_802401D0(&effectTarget, &pos, 1.0f);
     }
     else
     {
@@ -170,7 +170,7 @@ extern u8 effectSlots[];
     }
   }
   result = spawnEffectNode(&pos, &vel, D_21798C, 0, 0, 0);
-  if (effectSlots[arg0 + 0x48] == 0)
+  if (effectClock[arg0 + 0x48] == 0)
   {
     playSpiritSound(stepperSoundPos, 0x21);
   }

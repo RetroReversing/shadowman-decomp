@@ -24,14 +24,14 @@ typedef union {
 } SavedStateBF94;
 
 extern SavedStateBF94 D_8005EA0C;
-extern EmitterStateBF94 effectSlots;
+extern EmitterStateBF94 effectClock;
 extern u8 D_80036AF0;
 extern void *D_80036B10[];
 extern s32 D_800752D0;
 extern s16 D_216BDC[];
 
 void *func_80109918(EmitterBF94 *, s32, s16);
-void func_80109A1C(void *);
+void releaseSoundEntry(void *);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
@@ -65,7 +65,7 @@ void updateSparkEmitter(EmitterBF94 *emitter) {
     goto restore;
 
 modeZero:
-    state = &effectSlots;
+    state = &effectClock;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
@@ -84,7 +84,7 @@ modeZero:
             sounds = D_80036B10;
             sound = sounds[emitter->index];
             if (sound != NULL) {
-                func_80109A1C(sound);
+                releaseSoundEntry(sound);
                 sounds[emitter->index] = NULL;
             }
             state->activeByIndex[emitter->index] = 0;
@@ -128,14 +128,14 @@ modeZero:
 modeOne:
     if (emitter->strength > 0.0f)
         emitter->strength -= *(f32 *)0x215C10;
-    state = &effectSlots;
+    state = &effectClock;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
     sounds = D_80036B10;
     sound = sounds[emitter->index];
     if (sound != NULL) {
-        func_80109A1C(sound);
+        releaseSoundEntry(sound);
         sounds[emitter->index] = NULL;
     }
     timer = emitter->timer;

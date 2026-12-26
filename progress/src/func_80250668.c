@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playPositionalSound(M2C_UNK, void *, M2C_UNK);    /* extern */
-M2C_UNK func_80254840(void *, f32);             /* extern */
+M2C_UNK pushNearbyObjects(void *, f32);             /* extern */
 M2C_UNK func_8026E4CC(void *, M2C_UNK);             /* extern */
 extern f32 gFragVelocityScale;
 
@@ -36,7 +36,7 @@ f32 __repair_temp_fv1_1;
     temp_s0 = M2C_FIELD(arg0, void **, 8);
     temp_s1 = M2C_FIELD(temp_s0, void **, 0x6C);
     if (((PtrRec_temp_s1 *) temp_s1)->f0 != 1) {
-        func_80254840(temp_s0, 40000.0f);
+        pushNearbyObjects(temp_s0, 40000.0f);
     }
     temp_v1 = ((PtrRec_temp_s1 *) temp_s1)->f0;
     if (temp_v1 == 1) goto state1;

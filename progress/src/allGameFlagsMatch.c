@@ -1,5 +1,5 @@
 int gameFlagIsSet(int);
-int func_802D2E34(int *arg0) {
+int allGameFlagsMatch(int *arg0) {
     int *p;
     if (*arg0 == 0) goto decomp_shared_return;
     p = arg0;

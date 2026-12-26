@@ -25,7 +25,7 @@ extern u8 D_80044EB0[];
 extern s32 D_8006A588;
 extern s32 sweepFilterFlags;
 extern C7ABC_State effectMatrices;
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern u8 stepperSoundPos[];
 extern f32 D_8007559C[][3];
 extern s32 D_800755F8;
@@ -71,24 +71,24 @@ f32 func_802CA1E4(void *);
 
     if (effectMatrices.duration >= 0x10) {
         if (horiz == 0 && vert == 0) {
-            queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
             return;
         }
         state = effectMatrices.state;
         if (state == 0x17) {
             if (horiz == 0) {
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x19, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x19, effectMatrices.frame, 0x28, 2);
             } else if (vert == 0) {
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x18, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x18, effectMatrices.frame, 0x28, 2);
             }
         } else if (state == 0x18) {
             if (horiz == 0) {
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         } else if (state == 0x19) {
             if (vert == 0) {
-                queueEffectRequest(effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         }
@@ -121,7 +121,7 @@ f32 func_802CA1E4(void *);
                         func_802A1FCC(pitch, loopAnim, 0xD, 0);
                         func_802A1FCC(blend, loopAnim, 7, 0);
                         func_802A1FCC(blend, loopAnim, 0xB, 0);
-                        queueEffectRequest(effectAnchor, loopAnim, 0x12, 0xA, 0x28, 2);
+                        queueEffectRequest(effectTarget, loopAnim, 0x12, 0xA, 0x28, 2);
                         return;
                     }
                 }

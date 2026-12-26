@@ -16,7 +16,7 @@ typedef struct
   u8 pad00[8];
   ActorA550 *actor;
 } ObjectA550;
-extern void *effectDrawList;
+extern void *glowTexture;
 extern u8 D_80036B9C[];
 extern VecA550 gSparkOffsets[];
 extern void *gSparkEffects[];
@@ -26,7 +26,7 @@ extern s32 gUpdateFlags;
 extern u8 D_8007DB98;
 void *func_80109918(s32, s32, u16);
 u32 randomInt(void);
-void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
+void drawTrailSegment(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void func_8025B6C0(void);
@@ -54,7 +54,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
       u8 colors[8];
       upper = actor->pos;
       upper.y += 400.0f;
-      effectDrawList = D_80036B9C;
+      glowTexture = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -65,7 +65,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
       colors[6] = 255;
       colors[7] = 0;
       lower.y -= 200.0f;
-      func_8022E848(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
+      drawTrailSegment(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
       break;
     }
 
@@ -85,7 +85,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
       }
       upper = actor->pos;
       upper.y += 400.0f;
-      effectDrawList = D_80036B9C;
+      glowTexture = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -96,7 +96,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
       colors[6] = 255;
       colors[7] = 0;
       lower.y -= 200.0f;
-      func_8022E848(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
+      drawTrailSegment(&lower, &upper, 8.0f, 0, 60, 2, 0, colors);
       colors[0] = 200;
       colors[1] = 0;
       colors[2] = 255;
@@ -122,8 +122,8 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
           gSparkPositions[i] = point;
           gSparkEffects[i] = func_80109918((s32) &gSparkPositions[i], 0x7F, 0xE8);
         }
-        effectDrawList = D_80036B9C;
-        func_8022E848(&actor->pos, &point, randomFloatRange(1.5f) + 6.0f, 0, 60, 2, 0, colors);
+        glowTexture = D_80036B9C;
+        drawTrailSegment(&actor->pos, &point, randomFloatRange(1.5f) + 6.0f, 0, 60, 2, 0, colors);
         velocity.x = randomFloatRange(1.0f);
         velocity.y = randomFloatUpTo(0.2f);
         velocity.z = randomFloatRange(1.0f);

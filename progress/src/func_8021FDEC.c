@@ -10,7 +10,7 @@ extern Rec8021FDEC *func_8021F804(void);
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
 extern s32 D_800569CC;
-extern f32 D_800569E0[];
+extern f32 gTexBytesPerPixel[];
 
 void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8, u8 a9, u8 a10, u8 a11)
 {
@@ -46,7 +46,7 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
     } else {
         lim = 0x1000;
     }
-    if (lim < w * h * (scale = D_800569E0[a7])) {
+    if (lim < w * h * (scale = gTexBytesPerPixel[a7])) {
         n = lim / (w * scale);
         r->m16 = 1;
         D_800569CC += 1 + (s16)((h + n - 1) / n) * 11;

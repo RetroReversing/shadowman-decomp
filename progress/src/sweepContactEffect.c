@@ -18,7 +18,10 @@ inline static char *inline_fn()
   return (char *) (&sweepState);
 }
 
-void func_802A811C(void *arg0, s32 arg1, void *arg2)
+/* Plays the effect for one sweep event: 1 = dust/spark burst at the sweep point,
+ * 2 = a hit burst at the sweep state, 0 = a contact spark on the surface plus its sound
+ * (played once per effect, flagged in effect+0x50). Clears effect+0x30 when done. */
+void sweepContactEffect(void *effect, s32 eventKind, void *contact)
 {
   f32 sp18[3];
   f32 sp28[3];
@@ -45,11 +48,11 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   void *temp_a1;
   void *temp_s0;
   void *temp_s0_2;
-  if (arg1 == 1)
+  if (eventKind == 1)
   {
-    temp_a1 = *((void **) (((char *) arg2) + 8));
+    temp_a1 = *((void **) (((char *) contact) + 8));
     temp_s0 = *((void **) (((char *) temp_a1) + 0x6C));
-    updateSweepHitState(temp_s0, temp_a1, arg0);
+    updateSweepHitState(temp_s0, temp_a1, effect);
     *(Vec3 *)sp88 = D_8007BD50;
     if (findSweepTableValue(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
@@ -60,7 +63,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
       temp_f21 = randomFloatUpTo(*((f32 *) 0x216324)) + (*((f32 *) 0x216328));
       temp_f20_2 = *((f32 *) 0x21632C);
       spawnParticleAt(sp88, &effectSourcePoints, temp_f21, randomFloatUpTo(temp_f20_2) + temp_f20_2);
-      *((s32 *) (((char *) arg0) + 0x30)) = 0;
+      *((s32 *) (((char *) effect) + 0x30)) = 0;
       return;
     }
     temp_f20_3 = *((f32 *) 0x216330);
@@ -68,23 +71,23 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp88[1] += randomFloatRange(temp_f20_3);
     sp88[2] += randomFloatRange(temp_f20_3);
     temp_f20_4 = randomFloatUpTo(*((f32 *) 0x216334)) + (*((f32 *) 0x216338));
-    spawnEffect(0x2D, sp88, &effectSourcePoints, temp_f20_4, randomFloatUpTo(*((f32 *) 0x21633C)) + (*((f32 *) 0x216340)), arg1);
-    *((s32 *) (((char *) arg0) + 0x30)) = 0;
+    spawnEffect(0x2D, sp88, &effectSourcePoints, temp_f20_4, randomFloatUpTo(*((f32 *) 0x21633C)) + (*((f32 *) 0x216340)), eventKind);
+    *((s32 *) (((char *) effect) + 0x30)) = 0;
     return;
   }
-  if (arg1 == 2)
+  if (eventKind == 2)
   {
     sp28[0] = *((f32 *) (inline_fn() + 0x80));
     sp28[1] = *((f32 *) (inline_fn() + 0x84));
     sp28[2] = *((f32 *) (inline_fn() + 0x88));
     spawnEffect(5, sp28, NULL, 2.0f, *((f32 *) 0x216344), 3);
-    runSweepHandler(arg0, arg2);
-    *((s32 *) (((char *) arg0) + 0x30)) = 0;
+    runSweepHandler(effect, contact);
+    *((s32 *) (((char *) effect) + 0x30)) = 0;
   }
   else
-    if (arg1 == 0)
+    if (eventKind == 0)
   {
-    temp_s0_2 = (*((s32 *) (((char *) (*((s32 **) (((char *) arg2) + 0)))) + 0x1C))) + ((*((u16 *) (((char *) (*((s32 **) (((char *) arg2) + 4)))) + 8))) * 0x10);
+    temp_s0_2 = (*((s32 *) (((char *) (*((s32 **) (((char *) contact) + 0)))) + 0x1C))) + ((*((u16 *) (((char *) (*((s32 **) (((char *) contact) + 4)))) + 8))) * 0x10);
     temp_f12 = *((f32 *) (((char *) temp_s0_2) + 0));
     temp_f0 = *((f32 *) (((char *) temp_s0_2) + 8));
     temp_f12 = __builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0));
@@ -119,11 +122,11 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     strength = *(f32 *)0x21634C;
     sp98 = temp_f9_2;
     spawnEffect(5, sp28, NULL, 2.0f, strength, 3);
-    if (!((*((u8 *) (((char *) arg0) + 0x50))) & 4))
+    if (!((*((u8 *) (((char *) effect) + 0x50))) & 4))
     {
-      playSweepHitSound(arg0);
-      *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
+      playSweepHitSound(effect);
+      *((u8 *) (((char *) effect) + 0x50)) = (u8) ((*((u8 *) (((char *) effect) + 0x50))) | 4);
     }
   }
-  *((s32 *) (((char *) arg0) + 0x30)) = 0;
+  *((s32 *) (((char *) effect) + 0x30)) = 0;
 }

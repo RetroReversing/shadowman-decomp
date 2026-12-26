@@ -16,7 +16,7 @@ extern s32 D_8002D4A4;
 extern f32 gFragVelocityScale;
 void playPositionalSound(s32, void *, s32);
 s32 func_80109918(void *, s32, s32);
-void func_80109A1C(s32);
+void releaseSoundEntry(s32);
 void func_80107D8C(s32, s32, s32, s32);
 void func_80251514(void *arg0)
 {
@@ -54,7 +54,7 @@ void func_80251514(void *arg0)
     {
       *((Words3 *) (d + 0x24)) = *((Words3 *) (&r->f4));
       r->f0 = 3;
-      func_80109A1C(r->f10);
+      releaseSoundEntry(r->f10);
       r->f10 = 0;
       playPositionalSound(0x1B4, d + 0x24, 0);
       return;

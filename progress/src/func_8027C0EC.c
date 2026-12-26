@@ -8,7 +8,7 @@ f32 func_802759C4(f32);
 void spawnEffectNode(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_2178AC[];
 extern Obj8027C0EC *gPlayerMotion;
-extern Obj8027C0EC effectAnchor;
+extern Obj8027C0EC effectTarget;
 extern u8 *gPlayerActor;
 
 static inline s32 rand8027C0EC(u16 min, s32 max) {
@@ -30,9 +30,9 @@ void func_8027C0EC(void) {
     b = rand8027C0EC(1, 30);
     a -= *(f32 *)0x214624;
     b -= *(f32 *)0x214624;
-    dir[0] = effectAnchor.x - gPlayerMotion->x + a;
-    dir[1] = effectAnchor.y - gPlayerMotion->y - height + b;
-    dir[2] = effectAnchor.z - gPlayerMotion->z - a;
+    dir[0] = effectTarget.x - gPlayerMotion->x + a;
+    dir[1] = effectTarget.y - gPlayerMotion->y - height + b;
+    dir[2] = effectTarget.z - gPlayerMotion->z - a;
     dir[1] = func_802759C4(dir[1]);
     spawnEffectNode(pos, dir, D_2178AC, 0, 1, gPlayerActor[0x40]);
 }

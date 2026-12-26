@@ -4,9 +4,9 @@ void *allocTrailVertices(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 effectGetHandle(s32);
-extern u8 *effectDrawList;
+extern u8 *glowTexture;
 typedef struct { u8 pad00[0x14]; f32 unk14; } S_D_8007DB78;
-extern S_D_8007DB78 effectSlots;
+extern S_D_8007DB78 effectClock;
 void func_8029842C(void *arg0)
 {
   f32 temp_fs0;
@@ -26,25 +26,25 @@ void func_8029842C(void *arg0)
   u8 var_s2;
   void *temp_a2;
   void *temp_v0_2;
-  *((f32 *) (((s8 *) arg0) + 0x2C)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x2C))) + ((effectSlots.unk14) * (*((f32 *) 0x2159A8))));
-  *((f32 *) (((s8 *) arg0) + 0)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0))) + ((*((f32 *) (((s8 *) arg0) + 0x18))) * (effectSlots.unk14)));
-  *((f32 *) (((s8 *) arg0) + 4)) = (f32) ((*((f32 *) (((s8 *) arg0) + 4))) + ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (effectSlots.unk14)));
-  *((f32 *) (((s8 *) arg0) + 8)) = (f32) ((*((f32 *) (((s8 *) arg0) + 8))) + ((*((f32 *) (((s8 *) arg0) + 0x20))) * (effectSlots.unk14)));
-  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - (effectSlots.unk14);
+  *((f32 *) (((s8 *) arg0) + 0x2C)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x2C))) + ((effectClock.unk14) * (*((f32 *) 0x2159A8))));
+  *((f32 *) (((s8 *) arg0) + 0)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0))) + ((*((f32 *) (((s8 *) arg0) + 0x18))) * (effectClock.unk14)));
+  *((f32 *) (((s8 *) arg0) + 4)) = (f32) ((*((f32 *) (((s8 *) arg0) + 4))) + ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (effectClock.unk14)));
+  *((f32 *) (((s8 *) arg0) + 8)) = (f32) ((*((f32 *) (((s8 *) arg0) + 8))) + ((*((f32 *) (((s8 *) arg0) + 0x20))) * (effectClock.unk14)));
+  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - (effectClock.unk14);
   *((f32 *) (((s8 *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)
   {
     *((f32 *) (((s8 *) arg0) + 0x54)) = 0.0f;
   }
   temp_v1 = func_80296698(*((s32 *) (((s8 *) arg0) + 0x6C))) - 1;
-  temp_fv0f = (*((f32 *) (((s8 *) arg0) + 0x58))) + ((*((f32 *) (((s8 *) arg0) + 0x5C))) * (effectSlots.unk14));
+  temp_fv0f = (*((f32 *) (((s8 *) arg0) + 0x58))) + ((*((f32 *) (((s8 *) arg0) + 0x5C))) * (effectClock.unk14));
   *((f32 *) (((s8 *) arg0) + 0x58)) = temp_fv0f;
   if ((temp_v1 != 0) && (((f32) temp_v1) < temp_fv0f))
   {
     *((f32 *) (((s8 *) arg0) + 0x58)) = (f32) (((s32) temp_fv0f) % temp_v1);
   }
   temp_v0 = effectGetHandle(*((s32 *) (((s8 *) arg0) + 0x6C)));
-  effectDrawList = (u8 *)temp_v0;
+  glowTexture = (u8 *)temp_v0;
   if (temp_v0 != 0)
   {
     temp_fv0_2 = (((*((f32 *) (((s8 *) arg0) + 0x54))) / (*((f32 *) (((s8 *) arg0) + 0x50))))) * (*((f32 *) 0x2159AC));
@@ -93,7 +93,7 @@ void func_8029842C(void *arg0)
         *((s16 *) (((s8 *) temp_v0_2) + 0x22)) = (s16) temp_fv1f_4;
         *((s16 *) (((s8 *) temp_v0_2) + 0x30)) = (s16) temp_fv1f_4;
         temp_fv1f_5 = (s32) (*((f32 *) (((s8 *) arg0) + 0x58)));
-        temp_a2 = (void *)((temp_fv1f_5 * 0x10)); temp_a2 = (void *)((char *)temp_a2 + (s32)(effectDrawList));
+        temp_a2 = (void *)((temp_fv1f_5 * 0x10)); temp_a2 = (void *)((char *)temp_a2 + (s32)(glowTexture));
         *((s16 *) (((s8 *) temp_v0_2) + 6)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 8)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 4))) << 6);
         *((s16 *) (((s8 *) temp_v0_2) + 0xA)) = 0;

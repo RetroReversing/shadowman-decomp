@@ -38,7 +38,7 @@ void func_802398C8(void *, void *, void *);
 void func_802383C0(Handle *);
 void func_802244AC(Handle *, s32);
 void func_8023981C(void *);
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern u8 *stepHeightState;
 extern u8 *cameraTargets;
 void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, volatile s32 arg9, volatile s32 arg10, volatile f32 arg11)
@@ -88,7 +88,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   p = stepHeightState + 0x3C;
   func_802398C8(p, &tmp, p);
   func_802383C0(&handle);
-  effectDrawList = work.prev;
+  glowTexture = work.prev;
   func_802244AC(&handle, 1);
   func_8023981C(stepHeightState + 0x3C);
 }

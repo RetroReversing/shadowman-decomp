@@ -40,7 +40,7 @@ struct Obj {
 };
 
 s32 func_80109918(Vec3 *, s32, s32);
-void func_80109A1C(s32);
+void releaseSoundEntry(s32);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 f32 func_8011BA50(f32, f32);
@@ -58,7 +58,7 @@ void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
 extern s32 effectSourcePoints;
 extern s16 D_00216BC6;
-extern f32 effectSlots[];
+extern f32 effectClock[];
 
 void func_802AF0B8(Obj *arg0) {
     f32 sp20[3];
@@ -78,7 +78,7 @@ void func_802AF0B8(Obj *arg0) {
         func_802A6448(arg0);
         return;
     }
-    arg0->timer -= effectSlots[5];
+    arg0->timer -= effectClock[5];
     if (arg0->timer <= 0.0f) {
         arg0->timer = 0.0f;
     }
@@ -92,11 +92,11 @@ void func_802AF0B8(Obj *arg0) {
                 p = list->parts[i];
                 p->prev = p->pos;
                 sp50 = p->pos;
-                p->rot.x += effectSlots[5] * 0.008f;
-                p->rot.y += effectSlots[5] * 0.008f;
-                p->rot.z += effectSlots[5] * 0.008f;
+                p->rot.x += effectClock[5] * 0.008f;
+                p->rot.y += effectClock[5] * 0.008f;
+                p->rot.z += effectClock[5] * 0.008f;
                 if (arg0->timer >= 260.0f) {
-                    f32 f = func_8011BA50(1.1f, effectSlots[5]);
+                    f32 f = func_8011BA50(1.1f, effectClock[5]);
                     sp50.x *= f;
                     sp50.y *= f;
                     sp50.z *= f;
@@ -118,7 +118,7 @@ void func_802AF0B8(Obj *arg0) {
         break;
     case 1:
         if (arg0->handle != 0) {
-            func_80109A1C(arg0->handle);
+            releaseSoundEntry(arg0->handle);
             arg0->handle = 0;
             func_802A6508(arg0, 2);
         }
@@ -127,7 +127,7 @@ void func_802AF0B8(Obj *arg0) {
                 f32 f;
                 p = list->parts[i];
                 p->prev = p->pos;
-                f = func_8011BA50(0.925f, effectSlots[5]);
+                f = func_8011BA50(0.925f, effectClock[5]);
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;
@@ -187,8 +187,8 @@ void func_802AF0B8(Obj *arg0) {
                 }
             }
         }
-        arg0->m20 += effectSlots[5] * 0.15f;
-        arg0->m88 += effectSlots[5] * 20.0f;
+        arg0->m20 += effectClock[5] * 0.15f;
+        arg0->m88 += effectClock[5] * 20.0f;
         break;
     }
     if (arg0->timer <= 0.0f) {

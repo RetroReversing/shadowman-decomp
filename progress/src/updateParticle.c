@@ -39,8 +39,8 @@ Vtx802A12A8 *allocTrailVertices(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *effectGetHandle(s32);
 void func_80297174(Particle802A12A8 *, f32);
-extern Tex802A12A8 *effectDrawList;
-extern Clock802A12A8 effectSlots;
+extern Tex802A12A8 *glowTexture;
+extern Clock802A12A8 effectClock;
 
 /* Advances one particle (fade in, move, spin, drag) and writes its textured quad for drawing. */
 void updateParticle(Particle802A12A8 *p)
@@ -60,24 +60,24 @@ void updateParticle(Particle802A12A8 *p)
             p->state++;
         }
     }
-    p->life -= effectSlots.delta;
+    p->life -= effectClock.delta;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    p->x += p->velX * effectSlots.delta;
-    p->y += p->velY * effectSlots.delta;
-    p->z += p->velZ * effectSlots.delta;
+    p->x += p->velX * effectClock.delta;
+    p->y += p->velY * effectClock.delta;
+    p->z += p->velZ * effectClock.delta;
     if (!(p->flags & 1)) {
-        p->velY -= effectSlots.delta * -0.16f;
+        p->velY -= effectClock.delta * -0.16f;
     }
-    p->rotX += p->spinX * effectSlots.delta;
-    p->rotY += p->spinY * effectSlots.delta;
-    p->rotZ += p->spinZ * effectSlots.delta;
+    p->rotX += p->spinX * effectClock.delta;
+    p->rotY += p->spinY * effectClock.delta;
+    p->rotZ += p->spinZ * effectClock.delta;
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
-    effectDrawList = effectGetHandle(p->texture);
-    if (effectDrawList != NULL) {
+    glowTexture = effectGetHandle(p->texture);
+    if (glowTexture != NULL) {
         u32 fadeAlpha = p->life / p->duration * 130.0f;
 
         alpha = fadeAlpha;
@@ -111,16 +111,16 @@ void updateParticle(Particle802A12A8 *p)
                 frame = p->frame;
                 color = (r << 24) + (g << 16) + (b << 8) + (u8)*&alpha;
                 v[0].flag = 0;
-                v[0].s = effectDrawList[frame].width << 6;
+                v[0].s = glowTexture[frame].width << 6;
                 v[0].t = 0;
                 v[0].color = color;
                 v[1].flag = 0;
-                v[1].s = effectDrawList[frame].width << 6;
-                v[1].t = effectDrawList[frame].height << 6;
+                v[1].s = glowTexture[frame].width << 6;
+                v[1].t = glowTexture[frame].height << 6;
                 v[1].color = color;
                 v[2].flag = 0;
                 v[2].s = 0;
-                v[2].t = effectDrawList[frame].height << 6;
+                v[2].t = glowTexture[frame].height << 6;
                 v[2].color = color;
                 v[3].flag = 0;
                 v[3].t = 0;

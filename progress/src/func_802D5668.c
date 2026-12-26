@@ -33,7 +33,7 @@ extern s32 D_8007C8F8;
 extern s32 D_8007C8FC;
 extern s32 gFragDecaySteps;
 extern State802D5668 D_8007BF58;
-extern u8 effectSlots[];
+extern u8 effectClock[];
 extern u8 D_100F80[];
 
 void func_802D5668(void) {
@@ -60,7 +60,7 @@ void func_802D5668(void) {
         if (e->unk0 != 0) {
             info = e->unk4->unkC;
             D_8007C8FC = info->unk8;
-            if (effectSlots[2] == 0) {
+            if (effectClock[2] == 0) {
                 func_8022117C(D_100F80, e->unk8, e->unk0,
                               (s16)((((D_100F80[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
                               info->unk11, info->unk12, info->unk13, 0xFF);

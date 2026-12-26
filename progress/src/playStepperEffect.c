@@ -12,7 +12,7 @@ void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
 extern s32 D_80030C74, D_80074BB0, D_800752D0, D_800753E4, D_80075510, D_800755F8;
 extern S75518 effectMatrices;
-extern s32 effectAnchor[], stepperSoundPos[], gMenuState[];
+extern s32 effectTarget[], stepperSoundPos[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -55,7 +55,7 @@ extern Shooter *D_8007BD6C;
     switch (mode) {
     case 8:
         func_802A2388(8, target, variant, 0, 0x6E);
-        queueEffectRequest(effectAnchor, effectState, 0xB0, 0xA, 0x4B, 2);
+        queueEffectRequest(effectTarget, effectState, 0xB0, 0xA, 0x4B, 2);
         func_80247F98(D_80075510);
         return;
     case 9:
@@ -76,11 +76,11 @@ extern Shooter *D_8007BD6C;
             queueEffectRequest(stepperSoundPos - 9, effectState, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
-            queueEffectRequest(effectAnchor, effectState, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(effectTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, target, variant, 0, 0x6E);
             return;
         default:
-            queueEffectRequest(effectAnchor, effectState, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(effectTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, target, variant, 0, 0x6E);
             return;
         }

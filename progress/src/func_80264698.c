@@ -23,7 +23,7 @@ extern s32 D_80072BCC;
 extern s32 D_8007BDE8[];
 extern EffectEntries effectMatrices;
 extern EffectState sweepState;
-extern CameraInfo effectAnchor;
+extern CameraInfo effectTarget;
 extern u8 stepperSoundPos[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
@@ -104,9 +104,9 @@ void func_80264698(s32 mode)
         rot = D_8007559C;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {
-        point = effectAnchor.angle;
+        point = effectTarget.angle;
         point.x -= 90.0f;
-        func_8023B714(&point, &matrix, &effectAnchor.eye);
+        func_8023B714(&point, &matrix, &effectTarget.eye);
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }
@@ -117,7 +117,7 @@ void func_80264698(s32 mode)
         if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
             sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&effectAnchor, &position, 1.0f);
+                func_802401D0(&effectTarget, &position, 1.0f);
             } else {
                 func_802401D0(stepperSoundPos, &position, 1.0f);
             }
@@ -140,7 +140,7 @@ void func_80264698(s32 mode)
         if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
             sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&effectAnchor, &position, 1.0f);
+                func_802401D0(&effectTarget, &position, 1.0f);
             } else {
                 func_802401D0(stepperSoundPos, &position, 1.0f);
             }

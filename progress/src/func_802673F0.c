@@ -44,7 +44,7 @@ typedef struct
 } S74BB0_673F0;
 extern f32 gFragVelocityScale;
 extern S75518_673F0 effectMatrices;
-extern S75568_673F0 effectAnchor;
+extern S75568_673F0 effectTarget;
 extern S453D8_673F0 D_800453D8;
 extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
@@ -94,8 +94,8 @@ void func_802673F0(Obj_673F0 *obj)
   row = (Row_673F0 *)(effectMatrices.unk4 * sizeof(Row_673F0) + (s32)effectMatrices.unk30);
 
   decay = func_8011BA50(row->unk24, gFragVelocityScale);
-  func_802399E4(effectAnchor.unk18);
-  func_80239A3C(effectAnchor.unk1C);
+  func_802399E4(effectTarget.unk18);
+  func_80239A3C(effectTarget.unk1C);
   func_802398C8(D_8002D390, D_8002D360, mtx);
   func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
   s = weight673F0(row->unk24, decay);

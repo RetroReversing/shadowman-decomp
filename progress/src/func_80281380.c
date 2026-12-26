@@ -39,7 +39,7 @@ void applyActorScale(void *);
 void updatePlayerDamage(void *);
 void func_80274468(void);
 void func_802744E8(void);
-void func_80109A1C(s8 *);
+void releaseSoundEntry(s8 *);
 s32 playPositionalSound(s16, s32, s32);
 void func_80270090(u8);
 
@@ -74,7 +74,7 @@ void func_80281380(void) {
             gPlayerActor->unk9C = 1;
             gPlayerActor->unk44 |= 0x10000;
             func_80274468();
-            func_80109A1C(gPlayerActor->unk108);
+            releaseSoundEntry(gPlayerActor->unk108);
             gPlayerActor->unk108 = 0;
             playPositionalSound(0xEE, (s32)&gPlayerMotion->unk24, 0);
         }

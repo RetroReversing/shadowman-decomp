@@ -2,7 +2,7 @@ f32 func_8023B800();
 s32 func_802759FC();
 extern s32 gPointGroupTable;
 
-s32 func_80254840(void *arg0, f32 arg1) {
+s32 pushNearbyObjects(void *arg0, f32 arg1) {
     void *temp_s2;
     s32 var_s3;
     void *var_s0;

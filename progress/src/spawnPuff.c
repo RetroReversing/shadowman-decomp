@@ -25,7 +25,7 @@ f32 cosRadians(f32);
 s32 randomInt(void);
 f32 sinRadians(f32);
 
-Rec802A3AD0 *func_802A3AD0(s32 arg0)
+Rec802A3AD0 *spawnPuff(s32 arg0)
 {
     Rec802A3AD0 *r;
     void *p;

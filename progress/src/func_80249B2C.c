@@ -23,10 +23,10 @@ typedef struct {
 extern f32 gFragVelocityScale;
 extern s32 stepperSoundPos;
 
-f32 func_802369D8(V3 *, V3 *);
+f32 vecDistance(V3 *, V3 *);
 f32 func_80236880(void *, void *);
 s32 playPositionalSound(s16, s32, s32);
-s32 func_80254840(void *, f32);
+s32 pushNearbyObjects(void *, f32);
 f32 fabsf(f32);
 
 #define K_202DB4 (*(f32 *)0x202DB4)
@@ -65,7 +65,7 @@ s32 func_80249B2C(Arg *arg0)
 
     s1 = arg0->unk8;
     s0 = s1->unk6C;
-    dist = func_802369D8((V3 *)&stepperSoundPos, &s1->unk24);
+    dist = vecDistance((V3 *)&stepperSoundPos, &s1->unk24);
     s3 = (S3 *)arg0->unkC;
     state = s0->state;
     if (state >= 5U) {
@@ -164,7 +164,7 @@ case4:
 
 sw_end:
     if (s0->state != 0) {
-        return func_80254840(s1, 40000.0f);
+        return pushNearbyObjects(s1, 40000.0f);
     }
 done:
     ;

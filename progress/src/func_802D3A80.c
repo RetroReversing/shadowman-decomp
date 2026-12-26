@@ -15,14 +15,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8025FEA0();
+s32 entryHasStatus();
 void func_8026E26C(s32);
 s32 gameFlagIsSet(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
 extern s32 D_80045BBC;
 extern s32 D_80074BB0;
-extern s32 effectAnchor[];
+extern s32 effectTarget[];
 extern s8 D_80075F21;
 extern M2C_UNK D_8007C330;
 extern s32 D_8007C33C;
@@ -43,11 +43,11 @@ void func_802D3A80(void) {
 
     if ((u32) (D_8007DC04 - 4) >= 2U) {
         dst = (Words3 *)&D_8007C330;
-        src = (Words3 *)&effectAnchor[0];
+        src = (Words3 *)&effectTarget[0];
         *dst = *(Words3 *)((s32 *)src + 9);
-        temp_s1 = func_8025FEA0(0x10);
-        temp_s0 = func_8025FEA0(0x11);
-        temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (func_8025FEA0(0x1C) & 0xFF);
+        temp_s1 = entryHasStatus(0x10);
+        temp_s0 = entryHasStatus(0x11);
+        temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (entryHasStatus(0x1C) & 0xFF);
         if ((D_80074BB0 == 0x10) && (temp_s1_2 == 3) && (gameFlagIsSet(0x20) == 0)) {
             if (gameFlagIsSet(0xE) != 0) {
                 func_802D2B40(6);

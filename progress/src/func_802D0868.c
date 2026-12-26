@@ -34,7 +34,7 @@ extern s32 D_8002D2B4;
 extern s32 gPointBucketLast;
 extern volatile s32 D_800458D0;
 extern volatile s32 D_800458D4;
-extern G effectAnchor;
+extern G effectTarget;
 extern E *D_8007BEF0;
 s32 func_802D0868(void)
 {
@@ -61,7 +61,7 @@ s32 func_802D0868(void)
     }
   }
 
-  if (effectAnchor.unk71 != (-1))
+  if (effectTarget.unk71 != (-1))
   {
     s32 i_arm;
     {
@@ -70,7 +70,7 @@ s32 func_802D0868(void)
           {
             for (i_arm = 0; i_arm <= gPointBucketLast; i_arm++)
             {
-              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (effectAnchor.unk71 != i_arm))
+              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (effectTarget.unk71 != i_arm))
               {
                 s32 v = D_8007BEF0[i_arm].unk1C;
                 (*(A *volatile *)&D_8007BEF0[i_arm].a)->unk18 = 0;

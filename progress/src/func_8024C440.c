@@ -1,5 +1,5 @@
 s32 func_80109918(void *, s32, s32);
-s32 func_80109A1C(s32);
+s32 releaseSoundEntry(s32);
 s32 func_80239A3C(f32);
 s32 func_8026E4E8(void *, s32);
 extern s32 D_8002D390;
@@ -95,7 +95,7 @@ void func_8024C440(void *arg0)
       *((f32 *) (inline_fn(temp_s0) + 4)) = temp_fv0f_3;
       if (temp_fs0 < temp_fv0f_3)
       {
-        func_80109A1C(*((s32 *) (inline_fn(temp_s0) + 0x20)));
+        releaseSoundEntry(*((s32 *) (inline_fn(temp_s0) + 0x20)));
         *((s32 *) (inline_fn(temp_s0) + 0)) = 1;
         *((s32 *) (inline_fn(temp_s0) + 0x20)) = 0;
         *((f32 *) (inline_fn(temp_s0) + 4)) = temp_fs0;

@@ -7,7 +7,7 @@ Vtx29EEBC *allocTrailVertices(s32);
 void func_8021E81C(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
 void func_8025DAB8(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *effectGetHandle(s32);
-extern Tex29EEBC *effectDrawList;
+extern Tex29EEBC *glowTexture;
 extern V29EEBC *stepHeightState;
 extern V29EEBC *gPlayerMotion;
 
@@ -30,8 +30,8 @@ void func_8029EEBC(Obj29EEBC *arg0) {
             v = allocTrailVertices(4);
             if (v != NULL) {
                 pos.y = arg0->y;
-                effectDrawList = effectGetHandle(0x1A);
-                if (effectDrawList != NULL) {
+                glowTexture = effectGetHandle(0x1A);
+                if (glowTexture != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);
                     ang.z = 0.0f;
@@ -61,19 +61,19 @@ void func_8029EEBC(Obj29EEBC *arg0) {
                     v[0].s = 0;
                     v[0].color = -0x80;
                     v[1].flag = 0;
-                    v[1].s = effectDrawList->w << 6;
+                    v[1].s = glowTexture->w << 6;
                     v[1].t = 0;
                     v[1].color = -0x80;
                     v[2].flag = 0;
-                    v[2].s = effectDrawList->w << 6;
-                    v[2].t = effectDrawList->h << 6;
+                    v[2].s = glowTexture->w << 6;
+                    v[2].t = glowTexture->h << 6;
                     v[2].color = -0x80;
                     v[3].flag = 0;
                     v[3].s = 0;
-                    v[3].t = effectDrawList->h << 6;
+                    v[3].t = glowTexture->h << 6;
                     v[3].color = -0x80;
-                    if (effectDrawList != NULL) {
-                        func_8021E81C(v, 0, 0, 4, 0, effectDrawList);
+                    if (glowTexture != NULL) {
+                        func_8021E81C(v, 0, 0, 4, 0, glowTexture);
                     }
                 }
             }

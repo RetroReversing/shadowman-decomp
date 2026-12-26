@@ -66,7 +66,7 @@ extern A6D *D_8007BD6C;
 extern f32 D_8007DB88[];
 extern s32 D_800458F0;
 extern G6D effectMatrices;
-extern C6D effectAnchor;
+extern C6D effectTarget;
 extern u32 D_80036E08;
 extern E6D D_8007BBD0[];
 s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
@@ -80,7 +80,7 @@ void func_802A6DF4(A6D *arg0)
   V6D end;
   V6D p;
   A6D *a = D_8007BD6C;
-  C6D *c = &effectAnchor;
+  C6D *c = &effectTarget;
   u32 i;
   if ((D_8007BD70->items[arg0->id].flags & 2) && ((D_8007BD70->unk0 != 0x1E) || (D_800458F0 == 0)))
   {

@@ -18,7 +18,7 @@ M2C_UNK func_802397D0(s32);                         /* extern */
 M2C_UNK func_8023981C(s32);                         /* extern */
 M2C_UNK func_802398C8(f32 *, f32 *, f32 *);         /* extern */
 M2C_UNK func_8023B714(s32, f32 *, s32);             /* extern */
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern void *D_80045978;
 extern s32 stepHeightState;
 extern s32 gPlayerMotion;
@@ -65,7 +65,7 @@ void func_80285B4C(void) {
         func_802397D0((*__base_D_8005EA2C) + 0x3C);
         temp_a0 = (*__base_D_8005EA2C) + 0x3C;
         func_802398C8(temp_a0, temp_s2, temp_a0);
-        effectDrawList = ((__repair_record_temp_s1*)temp_s1)->field_80;
+        glowTexture = ((__repair_record_temp_s1*)temp_s1)->field_80;
         func_802244AC(temp_s1, 1);
         func_8023981C((*__base_D_8005EA2C) + 0x3C);
     }

@@ -50,7 +50,7 @@ extern s32 D_800753E4;
 extern CameraState *D_80075510;
 extern CameraSubject effectMatrices;
 extern CameraObject *cameraTargets;
-extern CameraPlayer effectAnchor;
+extern CameraPlayer effectTarget;
 extern f32 D_80075580;
 extern f32 D_80075584;
 extern s32 D_800755F8;
@@ -87,17 +87,17 @@ void func_802630C8(Camera *arg0) {
 
         D_800753E4 = 6;
         D_800752D0 = 1;
-        D_800751A4 = effectAnchor.angle;
+        D_800751A4 = effectTarget.angle;
         func_80239A3C(D_800751A4);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
-        D_80075078.pos.y = effectAnchor.pos.y + 50.0f;
-        D_80075078.pos.x = effectAnchor.pos.x + sp50.out.x * 30.0f;
-        D_80075078.pos.z = effectAnchor.pos.z + sp50.out.z * 30.0f;
+        D_80075078.pos.y = effectTarget.pos.y + 50.0f;
+        D_80075078.pos.x = effectTarget.pos.x + sp50.out.x * 30.0f;
+        D_80075078.pos.z = effectTarget.pos.z + sp50.out.z * 30.0f;
         D_80075078.rot.x = D_80075078.rot.z = 0.0f;
-        D_80075078.rot.y = -effectAnchor.angle;
+        D_80075078.rot.y = -effectTarget.angle;
         D_80075078.target.z = D_80075078.target.y = D_80075078.target.x = 0.0f;
         D_80075078.rot2.x = 0.0f;
-        D_80075078.rot2.y = -effectAnchor.angle;
+        D_80075078.rot2.y = -effectTarget.angle;
         D_80075078.rot2.z = 0.0f;
     }
     if (D_800752D0 == 0) {
@@ -134,11 +134,11 @@ void func_802630C8(Camera *arg0) {
         }
     }
     if ((D_80044FB8 != 0) || (effectMatrices.flags & 0x200) || (effectMatrices.mode == 0x40)) {
-        sp20 = effectAnchor.pos;
+        sp20 = effectTarget.pos;
         sp20.y = cameraTargets->height;
         D_80030D00->unk10 = 10.0f;
     } else {
-        sp20 = effectAnchor.pos;
+        sp20 = effectTarget.pos;
         sp20.y = effectMatrices.object->height;
         D_80030D00->unk10 = 24.0f;
     }

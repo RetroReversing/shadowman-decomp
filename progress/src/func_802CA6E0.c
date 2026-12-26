@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V3_CA6E0;
 typedef struct { u8 pad[0x1C]; f32 unk1C; } S_80075568_CA6E0;
 typedef struct { u8 pad[0x78]; s32 unk78; } S_8006A510_CA6E0;
-extern S_80075568_CA6E0 effectAnchor;
+extern S_80075568_CA6E0 effectTarget;
 extern S_8006A510_CA6E0 sweepState;
 extern f32 D_8002D390[3][3];
 extern s32 sweepFilterFlags;
@@ -22,7 +22,7 @@ f32 func_802CA6E0(V3_CA6E0 *arg0) {
     f32 h;
     f32 result;
 
-    func_80239A3C(effectAnchor.unk1C);
+    func_80239A3C(effectTarget.unk1C);
     y = *(f32 *)0x218634;
     off.y = y;
     off.x = *(f32 *)0x218630;
@@ -38,7 +38,7 @@ f32 func_802CA6E0(V3_CA6E0 *arg0) {
     sweepFilterFlags = 3;
     func_802401D0(&pos, &low, 5.0f);
     if (sweepState.unk78 == 0) {
-        func_80239A3C(effectAnchor.unk1C);
+        func_80239A3C(effectTarget.unk1C);
         off.x = *(f32 *)0x218640;
         off.y = y;
         off.z = *(f32 *)0x218644;

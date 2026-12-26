@@ -52,7 +52,7 @@ typedef struct {
 extern Actor *gPlayerActor;
 extern Cam *gPlayerMotion;
 extern f32 D_8005E9E0;
-extern S_D_80075568_Layout effectAnchor;
+extern S_D_80075568_Layout effectTarget;
 extern Rec212 D_212078[];
 
 s32 randomInt(void);
@@ -103,7 +103,7 @@ void func_8027C270(void) {
         func_80271F88(0, 0);
         if (gPlayerActor->m3C == 4) {
             c = gPlayerMotion;
-            b = &effectAnchor;
+            b = &effectTarget;
             if (*(f32 *)0x2146A0 < __builtin_fabsf(c->m28 - b->pos.y)) {
                 gPlayerActor->mBC = *(f32 *)0x2146A4;
                 if (c->m28 > b->pos.y) {
@@ -221,7 +221,7 @@ void func_8027C270(void) {
         gPlayerActor->mAA--;
     } else {
         kind = func_80273800();
-        if (kind != 0 && fabs(gPlayerMotion->m28 - effectAnchor.pos.y) < *(f64 *)0x2146B8) {
+        if (kind != 0 && fabs(gPlayerMotion->m28 - effectTarget.pos.y) < *(f64 *)0x2146B8) {
             if ((u8)func_8026F760(D_212078[gPlayerActor->m40].m10) == 1) {
                 if (kind == 1) {
                     gPlayerActor->mAA = 60;

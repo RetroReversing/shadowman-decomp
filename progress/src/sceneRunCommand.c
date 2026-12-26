@@ -41,7 +41,7 @@ extern s32 D_8007DC08;
 void func_802BFA9C(void);
 Actor472C *func_8029DEF4(void *, f32, s32);
 void func_80260474(void);
-s32 func_8025FEA0(s32);
+s32 entryHasStatus(s32);
 void func_802601F4(s32);
 void func_802604A0(void);
 void func_8029E488(Actor472C *);
@@ -94,7 +94,7 @@ void *sceneRunCommand(Command472C *cmd)
         func_80260474();
         return cmd->next;
     case 40:
-        if ((u8)func_8025FEA0(0x1d)) {
+        if ((u8)entryHasStatus(0x1d)) {
             func_802601F4(0x1d);
         }
         return cmd->next;
@@ -233,13 +233,13 @@ void *sceneRunCommand(Command472C *cmd)
         D_8007DB7E = 1;
         break;
     case 32:
-        if ((u8)func_8025FEA0(0x10)) {
+        if ((u8)entryHasStatus(0x10)) {
             func_802601F4(0x10);
         }
-        if ((u8)func_8025FEA0(0x11)) {
+        if ((u8)entryHasStatus(0x11)) {
             func_802601F4(0x11);
         }
-        if ((u8)func_8025FEA0(0x1c)) {
+        if ((u8)entryHasStatus(0x1c)) {
             func_802601F4(0x1c);
         }
         return cmd->next;

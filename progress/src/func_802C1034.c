@@ -38,7 +38,7 @@ extern s32 D_8004567C;
 extern V3 D_80045680;
 extern s8 D_80072D0C;
 extern u8 effectMatrices[];
-extern Obj802C1034 effectAnchor;
+extern Obj802C1034 effectTarget;
 extern f32 D_8007BDA0;
 extern void *D_8007BE78;
 extern u8 gMenuState[];
@@ -68,7 +68,7 @@ void func_802C1034(Arg802C1034 *arg0) {
     if (id == 0x27 && (o->flags & 0x1000)) return;
     __base_D_80045680 = &D_80045680;
     mtxmul(&off, o->mtx, __base_D_80045680);
-    cam = &effectAnchor;
+    cam = &effectTarget;
     d.x = o->pos.x + off.x - cam->pos.x;
     d.y = o->pos.y + off.y - cam->pos.y;
     d.z = o->pos.z + off.z - cam->pos.z;

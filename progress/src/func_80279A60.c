@@ -57,7 +57,7 @@ typedef struct {
 extern Obj *gPlayerActor;
 extern Cam *gPlayerMotion;
 extern Node *pathNodes;
-extern S_D_80075568_Layout effectAnchor;
+extern S_D_80075568_Layout effectTarget;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
 extern f32 D_8007B0F4;
@@ -78,7 +78,7 @@ f32 func_80272260(void);
 void func_80274468(void);
 void func_802744E8(void);
 void playPositionalSound(s32, void *, s32);
-void func_80109A1C(s32, void *);
+void releaseSoundEntry(s32, void *);
 u8 func_8026F8FC(void);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
@@ -216,7 +216,7 @@ void func_80279A60(void) {
             p->vC8 = (node[0] - gPlayerMotion->x24) * *(f32 *)0x21443C;
             p->vCC = (node[1] - gPlayerMotion->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gPlayerMotion->z2C) * *(f32 *)0x21443C;
-            func_80109A1C(p->m108, p);
+            releaseSoundEntry(p->m108, p);
             func_80274468();
         }
         func_80270E0C((randomInt() & 0xF) + 0xF);
@@ -260,9 +260,9 @@ void func_80279A60(void) {
         if (r != k) {
                 gPlayerActor->vD0 = 0.0f;
             gPlayerActor->vC8 = 0.0f;
-            gPlayerActor->x70 = effectAnchor.pos.x;
-            gPlayerActor->y74 = effectAnchor.pos.y;
-            gPlayerActor->z78 = effectAnchor.pos.z;
+            gPlayerActor->x70 = effectTarget.pos.x;
+            gPlayerActor->y74 = effectTarget.pos.y;
+            gPlayerActor->z78 = effectTarget.pos.z;
             gPlayerActor->m94 = 2;
             gPlayerActor->mA0 = 6;
         }
@@ -270,9 +270,9 @@ void func_80279A60(void) {
             if (gPlayerActor->mA6 != 0 || D_8007B0F0 != k) {
                 gPlayerActor->m94 = 1;
                 gPlayerActor->vD0 = 0.0f;
-                gPlayerActor->x70 = effectAnchor.pos.x;
-                gPlayerActor->y74 = effectAnchor.pos.y;
-                gPlayerActor->z78 = effectAnchor.pos.z;
+                gPlayerActor->x70 = effectTarget.pos.x;
+                gPlayerActor->y74 = effectTarget.pos.y;
+                gPlayerActor->z78 = effectTarget.pos.z;
                 gPlayerActor->mA0 = 2;
             }
                 if (gPlayerActor->mA6 == 0 && (D_8007B0F4 == *(f32 *)0x21445C || D_8007B0F0 == *(f32 *)0x21445C)) {

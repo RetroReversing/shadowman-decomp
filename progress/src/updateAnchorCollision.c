@@ -93,7 +93,7 @@ extern GroupState *D_80045404;
 extern S_D_80044EB0 D_80044EB0;
 extern S_D_80044EB0 D_80045068;
 extern SceneState effectMatrices;
-extern ViewState effectAnchor;
+extern ViewState effectTarget;
 extern Vec3 D_8007BDA8;
 extern Vec3 D_8007BE08;
 extern Mesh *sweepMesh;
@@ -115,7 +115,7 @@ inline static f32 inline_fn(f32 arg0)
   return arg0;
 }
 
-/* Keeps effectAnchor clear of the ground and walls: checks the terrain height below it in both mesh groups, then probes forward along its motion and applies the correction when it would hit something. */ void updateAnchorCollision(void)
+/* Keeps effectTarget clear of the ground and walls: checks the terrain height below it in both mesh groups, then probes forward along its motion and applies the correction when it would hit something. */ void updateAnchorCollision(void)
 {
   Vec3 pos;
   Vec3 end;
@@ -232,7 +232,7 @@ inline static f32 inline_fn(f32 arg0)
         }
         while (0);
       }
-      relative = top - (inline_fn(effectAnchor.pos.y) - F32_AT(0x217F70));
+      relative = top - (inline_fn(effectTarget.pos.y) - F32_AT(0x217F70));
       object = owner->entries[i].object;
       if (object->type != NULL)
       {
@@ -261,7 +261,7 @@ inline static f32 inline_fn(f32 arg0)
     return;
   }
   movement = (D_8007BDA8.x * D_8007BDA8.x) + (D_8007BDA8.z * D_8007BDA8.z);
-  direction = (effectAnchor.direction.x * effectAnchor.direction.x) + (effectAnchor.direction.z * effectAnchor.direction.z);
+  direction = (effectTarget.direction.x * effectTarget.direction.x) + (effectTarget.direction.z * effectTarget.direction.z);
   if (!(((direction * F32_AT(0x217F80)) < movement) || (movement < F32_AT(0x217F84))))
   {
     return;
@@ -271,10 +271,10 @@ inline static f32 inline_fn(f32 arg0)
   {
     return;
   }
-  pos.x = effectAnchor.pos.x;
-  pos.z = effectAnchor.pos.z;
-  pos.y = effectAnchor.pos.y - F32_AT(0x217F90);
-  end = effectAnchor.direction;
+  pos.x = effectTarget.pos.x;
+  pos.z = effectTarget.pos.z;
+  pos.y = effectTarget.pos.y - F32_AT(0x217F90);
+  end = effectTarget.direction;
   vecNormalize(&end);
   {
     f32 x = *(volatile f32 *)&end.x;

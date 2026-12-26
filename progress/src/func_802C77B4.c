@@ -17,7 +17,7 @@ extern St_77B4 sweepState;
 extern u8 *D_8006A5A0;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
-extern Obj_77B4 effectAnchor;
+extern Obj_77B4 effectTarget;
 
 void func_802C77B4(void)
 {
@@ -28,12 +28,12 @@ void func_802C77B4(void)
     f32 r;
     Cfg_77B4 *cfg = &D_80044EB0;
     St_77B4 *st;
-    f32 (*mat)[3] = effectAnchor.m;
+    f32 (*mat)[3] = effectTarget.m;
 
     func_8023A0DC(cfg->a, cfg->b, cfg->c, &a, mat);
-    a.x += effectAnchor.pos.x;
-    a.y += effectAnchor.pos.y;
-    a.z += effectAnchor.pos.z;
+    a.x += effectTarget.pos.x;
+    a.y += effectTarget.pos.y;
+    a.z += effectTarget.pos.z;
     b = a;
     b.y -= cfg->e + *(f32 *)0x218554;
     r = *(f32 *)0x218558;
@@ -55,11 +55,11 @@ void func_802C77B4(void)
         func_802401D0(&a, &b, r);
     }
     if (st->flag == 0) {
-        queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
     }
     if (st->flag != 0) {
         if (!(D_8006A5A0[1] & 0x22)) {
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
         }
     }
 }

@@ -1,4 +1,4 @@
-s32 func_80254840(void *, f32);
+s32 pushNearbyObjects(void *, f32);
 extern s32 D_8002DC88;
 void func_8024FFAC(void *arg0)
 {
@@ -9,7 +9,7 @@ void func_8024FFAC(void *arg0)
   temp_s1 = *((void **) (((char *) temp_s0) + 0x6C));
   if (D_8002DC88 != 0)
   {
-    func_80254840(temp_s0, 90000.0f);
+    pushNearbyObjects(temp_s0, 90000.0f);
     temp_fv1 = *((f32 *) (((char *) temp_s0) + 0x1C));
     if (temp_fv1 < ((*((f32 *) (((char *) temp_s1) + 4))) + (*((f32 *) 0x203198))))
     {

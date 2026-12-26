@@ -47,7 +47,7 @@ typedef struct
   s32 tex;
   s32 d;
 } Info_9CD30;
-extern Timer_9CD30 effectSlots;
+extern Timer_9CD30 effectClock;
 extern Info_9CD30 effectPartTexTable[];
 void func_802972BC(Obj_9CD30 *);
 s32 effectGetHandle(s32);
@@ -61,7 +61,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   Draw_9CD30 d;
   f32 m[4][3];
   u32 i; 
-  obj->timer -= effectSlots.dt;
+  obj->timer -= effectClock.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
@@ -69,7 +69,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   if (obj->state == 0)
   {
     func_802972BC(obj);
-    obj->vy -= effectSlots.dt * (*((f32 *) 0x215C70));
+    obj->vy -= effectClock.dt * (*((f32 *) 0x215C70));
   }
   else
     if (obj->state == 1)

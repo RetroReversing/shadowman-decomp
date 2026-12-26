@@ -24,7 +24,7 @@ extern f32 D_800751A4;
 extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern AnimObj effectMatrices;
-extern PlayerObj effectAnchor;
+extern PlayerObj effectTarget;
 extern u8 D_8007DB85[];
 #define D_20DDCC (*(f32 *)0x20DDCC)
 #define D_20DDD0 (*(f32 *)0x20DDD0)
@@ -69,7 +69,7 @@ void func_80263DFC(CamState *cam) {
     }
     transformPointByMatrix(&effectMatrices, 5, &dir, &out);
     out.y -= D_20DDD4;
-    func_80239A3C(effectAnchor.unk1C);
+    func_80239A3C(effectTarget.unk1C);
     dir.y = 0.0f;
     dir.z = D_20DDD8;
     dir.x = 0.0f;
@@ -77,8 +77,8 @@ void func_80263DFC(CamState *cam) {
     r.x = d->y * D_8002D390[0][1] + d->z * D_8002D390[0][2];
     r.y = d->y * D_8002D390[1][1] + d->z * D_8002D390[1][2];
     r.z = d->y * D_8002D390[2][1] + d->z * D_8002D390[2][2];
-    cam->at = effectAnchor.pos;
-    cam->at.y += out.y - effectAnchor.unk04;
+    cam->at = effectTarget.pos;
+    cam->at.y += out.y - effectTarget.unk04;
     cam->at.x += r.x;
     cam->at.y += r.y;
     cam->at.z += r.z;
@@ -108,9 +108,9 @@ void func_80263DFC(CamState *cam) {
     }
     if (gInputPressed & 0x8000) {
         if (!(effectMatrices.entries[effectMatrices.cur].flags & 4)) {
-            effectAnchor.unk1C = D_800751A4;
+            effectTarget.unk1C = D_800751A4;
         } else {
-            effectAnchor.unk1C = -cam->unk1C;
+            effectTarget.unk1C = -cam->unk1C;
         }
         D_80030C74 = 3;
         D_800752D0 = 0;

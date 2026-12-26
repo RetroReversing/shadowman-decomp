@@ -54,13 +54,13 @@ extern u32 stepperMode;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **gPointBuckets;
 extern Node5724C *D_80075510;
-extern Instance5724C effectAnchor;
+extern Instance5724C effectTarget;
 extern Positions5724C D_80074F70;
 extern Vec5724C D_800751C8, stepperSoundPos;
 
 s32 playPositionalSound(s16, s32, s32);
 s32 func_80109918(Vec5724C *, s32, s32);
-void func_80109A1C(s32);
+void releaseSoundEntry(s32);
 void func_80257138(Node5724C *, s32);
 void func_802571C0(Node5724C *);
 void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
@@ -275,7 +275,7 @@ set_destination:
                     other->active = 0;
                     if (state->changeRoom == 1) {
                         D_800753E4 = 0;
-                        D_80074F70.current = effectAnchor.pos;
+                        D_80074F70.current = effectTarget.pos;
                         D_80074F70.previous = D_80074F70.current;
                         D_80075510->status = 2;
                         obj->command = 0;
@@ -285,7 +285,7 @@ set_destination:
                         state->phase = 2;
                         D_80075510->status = 2;
                     }
-                    func_80109A1C(state->sound);
+                    releaseSoundEntry(state->sound);
                     playPositionalSound(0x1BB, (s32)&obj->pos, 0);
                 }
                 state->partnerInstance->pos.z = obj->pos.z + state->partnerOffset;
@@ -300,8 +300,8 @@ set_destination:
     case 4:
         other = state->partnerInstance->state;
         D_80075510->status = 2;
-        if (__builtin_fabsf(effectAnchor.pos.x - obj->pos.x) > 200.0f ||
-            __builtin_fabsf(effectAnchor.pos.z - obj->pos.z) > 200.0f) {
+        if (__builtin_fabsf(effectTarget.pos.x - obj->pos.x) > 200.0f ||
+            __builtin_fabsf(effectTarget.pos.z - obj->pos.z) > 200.0f) {
             if (other->phase == 1) {
                 f32 origin, offset;
                 other->active = 1;

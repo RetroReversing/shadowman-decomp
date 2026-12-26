@@ -2,7 +2,7 @@ extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
 extern f32 D_8002D2D0;
 extern u8 D_8005E9E4[];
-extern u8 effectAnchor[];
+extern u8 effectTarget[];
 extern f32 D_8007BDE0;
 extern u8 D_8007BE64[];
 extern u8 D_8007BE80[];
@@ -25,7 +25,7 @@ void func_802BD554(void) {
     f32 var_fv0f;
     u8 *base;
 
-    base = effectAnchor;
+    base = effectTarget;
     temp_fv1f = 2000.0f;
     D_8007BE64[0] = D_8005E9E4[0];
     D_8007BE64[1] = D_8005E9E4[1];

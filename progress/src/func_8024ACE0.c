@@ -36,8 +36,8 @@ typedef struct
 } Arg;
 s32 playPositionalSound(s32, Vec *, s32);
 s32 func_80109918(Vec *, s32, s32);
-s32 func_80109A1C(s32);
-f32 func_802369D8(void *, Vec *);
+s32 releaseSoundEntry(s32);
+f32 vecDistance(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 D_80074BB0;
@@ -65,7 +65,7 @@ void func_8024ACE0(Arg *a0)
     case 3:
         pos = &obj->pos;
         {
-      f32 d = func_802369D8(stepperSoundPos, pos);
+      f32 d = vecDistance(stepperSoundPos, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < d)
       {
@@ -101,7 +101,7 @@ void func_8024ACE0(Arg *a0)
       obj->pos = s->pos;
       if (a0->id == 0x164)
       {
-        func_80109A1C(s->snd);
+        releaseSoundEntry(s->snd);
         s->snd = 0;
       }
       break;
@@ -132,7 +132,7 @@ void func_8024ACE0(Arg *a0)
       }
       if (a0->id == 0x164)
       {
-        func_80109A1C(s->snd);
+        releaseSoundEntry(s->snd);
         s->snd = 0;
       }
     }

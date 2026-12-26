@@ -30,7 +30,7 @@ extern Gfx *D_80056998;
 extern s32 D_800753E4;
 extern s32 D_8007C440;
 extern S68 D_8007DB68;
-extern S78 effectSlots;
+extern S78 effectClock;
 extern u8 D_8007DB7A;
 int abs(int);
 void func_802D65E8(void)
@@ -43,11 +43,11 @@ void func_802D65E8(void)
   gDPSetCombine(D_80056998++,0x119623,0xFF2FFFFF);
   if (D_800753E4==4 && D_8007DB7A==0 && *(u8 *)((char *)(D_800458F4*0x14+D_8007C440)+0x11)) func_8021F16C(0xF);
   func_8021F4D0(); drawSpriteList(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
-  if (effectSlots.unk2) {
+  if (effectClock.unk2) {
     D_8007DB68.unkC -= D_80052776*2;
     if ((s16)D_8007DB68.unkC < 0) D_8007DB68.unkC += 0xFE;
     v = abs((s16)D_8007DB68.unkC - 0x7F)*2;
-    func_802214F8(D_101760, D_80045F90[effectSlots.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
+    func_802214F8(D_101760, D_80045F90[effectClock.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
     if (D_8007DB68.unk4 == 0) D_8007DB68.unk4 = func_80104BF0(D_8004AE08, 0x3B);
     func_8021FB8C((s16)(D_8002D200 * *(f32 *)0x21D4A4), (s16)(D_8002D204 * *(f32 *)0x21D4A8), (s16)(D_8002D200 * *(f32 *)0x21D4AC), (s16)(D_8002D204 * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     func_802DA9F0(0);

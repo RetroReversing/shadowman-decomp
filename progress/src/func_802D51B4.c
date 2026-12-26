@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 sqrtf(f32, f32);                        /* extern */
 extern s32 D_80045C40;
-extern M2C_UNK effectAnchor;
+extern M2C_UNK effectTarget;
 
 void *func_802D51B4(void *arg0) {
     M2C_UNK *__base_D_80075568;
@@ -22,7 +22,7 @@ void *func_802D51B4(void *arg0) {
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    __base_D_80075568 = &effectAnchor;
+    __base_D_80075568 = &effectTarget;
     temp_fv0 = sqrtf(M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(__base_D_80075568, f32 *, 0x24), M2C_FIELD(arg0, f32 *, 0xC) - M2C_FIELD(__base_D_80075568, f32 *, 0x2C)) * *(f32 *)0x21ACAC;
     D_80045C40 = 1;
     M2C_FIELD(__base_D_80075568, f32 *, 0x1C) = temp_fv0;

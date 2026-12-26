@@ -1,9 +1,9 @@
 typedef struct { u8 b[0x2F]; } Str47;
 typedef struct { u8 pad[0x10]; s32 m10; } Row20;
 typedef struct { s32 f0; s32 f4; u8 b8; u8 b9; u8 pad[2]; } Ent12;
-s16 func_80228FE0(u8 *, s8 *);
+s16 lookupCodeByName(u8 *, s8 *);
 void func_8026E26C(s32);
-s32 func_802D2E34(s32);
+s32 allGameFlagsMatch(s32);
 extern Ent12 D_218D74[];
 extern s8 D_219FE0[];
 extern Str47 D_21A060;
@@ -14,7 +14,7 @@ extern s32 D_80045C34;
 extern s32 D_80045C38;
 extern s16 D_8007C32A;
 extern u8 D_8007C340[];
-extern u8 effectSlots[];
+extern u8 effectClock[];
 
 s32 func_802D33E4(void)
 {
@@ -26,25 +26,25 @@ s32 func_802D33E4(void)
     while (*s != '0') {
         s++;
     }
-    if ((u32)(effectSlots[0x8C] - 4) < 2U) {
+    if ((u32)(effectClock[0x8C] - 4) < 2U) {
         idx = D_21A15C[D_800305B8].m10;
         s[0] = D_80045C0C[idx][0];
         s[1] = D_80045C0C[idx][1];
-        D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
+        D_8007C32A = lookupCodeByName(D_8007C340, D_219FE0);
         return 1;
     }
-    if (effectSlots[0x8D] == 0) {
+    if (effectClock[0x8D] == 0) {
         s[0] = D_80045C0C[D_80045C34][0];
         s[1] = D_80045C0C[D_80045C34][1];
         D_80045C34++;
         if (D_80045C0C[D_80045C34] == 0) {
             D_80045C34 = 0;
         }
-        D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
+        D_8007C32A = lookupCodeByName(D_8007C340, D_219FE0);
         return 1;
     }
     while (D_218D74[idx].f0 != 0) {
-        if (func_802D2E34(D_218D74[idx].f0) != 0) {
+        if (allGameFlagsMatch(D_218D74[idx].f0) != 0) {
             if (idx == D_80045C38) {
                 return 0;
             }
@@ -58,11 +58,11 @@ s32 func_802D33E4(void)
                 s[0] = c0;
                 s[1] = c1;
             }
-            D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
+            D_8007C32A = lookupCodeByName(D_8007C340, D_219FE0);
             return 1;
         }
         idx++;
     }
-    D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
+    D_8007C32A = lookupCodeByName(D_8007C340, D_219FE0);
     return 0;
 }

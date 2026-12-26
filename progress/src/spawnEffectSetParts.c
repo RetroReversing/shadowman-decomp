@@ -35,7 +35,7 @@ typedef struct {
 typedef struct { s32 pad[2]; s32 tex; s32 padC; } EffectTexRec;
 extern EffectSet *effectSetTable[];
 extern EffectTexRec effectPartTexTable[];
-extern EffectSlots effectSlots;
+extern EffectSlots effectClock;
 Model *func_802968C0(s32, f32);
 
 /* Creates the display objects for every part of the effect set playing in the slot
@@ -50,14 +50,14 @@ void spawnEffectSetParts(EffectSpawn *effect) {
     s32 j;
     u8 *color;
 
-    if (effectSlots.set[slot] == -1) {
+    if (effectClock.set[slot] == -1) {
         return;
     }
-    set = &effectSetTable[effectSlots.set[slot]][func_8026B72C(slot)];
+    set = &effectSetTable[effectClock.set[slot]][func_8026B72C(slot)];
     if (set == NULL) {
         return;
     }
-    entry = &set->entries[(u32) effectSlots.entry[slot]];
+    entry = &set->entries[(u32) effectClock.entry[slot]];
     if (entry == NULL) {
         return;
     }
@@ -69,17 +69,17 @@ void spawnEffectSetParts(EffectSpawn *effect) {
         if (obj->tex == 0 || obj->model == NULL) {
             return;
         }
-        if (effectSlots.scalePart[slot] == -1) {
-            obj->scale = effectSlots.scale[slot];
-        } else if (effectSlots.scalePart[slot] >= 0 && i == effectSlots.scalePart[slot]) {
-            obj->scale = effectSlots.scale[slot];
+        if (effectClock.scalePart[slot] == -1) {
+            obj->scale = effectClock.scale[slot];
+        } else if (effectClock.scalePart[slot] >= 0 && i == effectClock.scalePart[slot]) {
+            obj->scale = effectClock.scale[slot];
         } else {
             obj->scale = 1.0f;
         }
-        if (effectSlots.alphaPart[slot] == -1) {
-            obj->alpha = (u32) effectSlots.alpha[slot];
-        } else if (effectSlots.alphaPart[slot] >= 0 && i == effectSlots.alphaPart[slot]) {
-            obj->alpha = (u32) effectSlots.alpha[slot];
+        if (effectClock.alphaPart[slot] == -1) {
+            obj->alpha = (u32) effectClock.alpha[slot];
+        } else if (effectClock.alphaPart[slot] >= 0 && i == effectClock.alphaPart[slot]) {
+            obj->alpha = (u32) effectClock.alpha[slot];
         } else {
             obj->alpha = 0xFF;
         }

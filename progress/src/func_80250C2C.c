@@ -27,7 +27,7 @@ typedef struct {
 Node80250C2C *func_80239730(s32, s32, s32);
 extern s32 *gPointBuckets;
 extern Actor80250C2C *D_80072CAC;
-extern Actor80250C2C effectAnchor;
+extern Actor80250C2C effectTarget;
 
 void func_80250C2C(Actor80250C2C *self, Out80250C2C *out) {
     Actor80250C2C *found;
@@ -35,12 +35,12 @@ void func_80250C2C(Actor80250C2C *self, Out80250C2C *out) {
     Data80250C2C *data;
     s32 i;
 
-    out->actors[0] = &effectAnchor;
-    out->deltas[0].x = effectAnchor.pos.x - self->pos.x;
-    out->deltas[0].y = effectAnchor.pos.y - self->pos.y;
+    out->actors[0] = &effectTarget;
+    out->deltas[0].x = effectTarget.pos.x - self->pos.x;
+    out->deltas[0].y = effectTarget.pos.y - self->pos.y;
     {
         s32 *table = gPointBuckets;
-        out->deltas[0].z = effectAnchor.pos.z - self->pos.z;
+        out->deltas[0].z = effectTarget.pos.z - self->pos.z;
         found = 0;
         i = 1;
         node = func_80239730(table[self->unk71], 2, 0x21F);

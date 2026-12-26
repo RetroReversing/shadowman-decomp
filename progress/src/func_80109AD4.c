@@ -7,7 +7,7 @@ s32 func_80108B80(void);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802391FC(void *);
 extern s32 gUpdateFlags, D_800458F0, D_80074BB0;
-extern G effectSlots;
+extern G effectClock;
 extern volatile s16 D_8004DF18;
 extern s16 D_8004DF40;
 extern P *stepHeightState;
@@ -15,7 +15,7 @@ extern P *stepHeightState;
 void func_80109AD4(Obj *a) {
     S *s = a->p;
 
-    if ((gUpdateFlags & 1) && D_800458F0 == 0 && effectSlots.unk6 != 1 && effectSlots.unk8C != 5 &&
+    if ((gUpdateFlags & 1) && D_800458F0 == 0 && effectClock.unk6 != 1 && effectClock.unk8C != 5 &&
         s != 0 && s->state != 2 && s->id != D_8004DF18 &&
         func_80231D44(stepHeightState->x, stepHeightState->y, stepHeightState->z, s->box)) {
         if (s->state == 1) {

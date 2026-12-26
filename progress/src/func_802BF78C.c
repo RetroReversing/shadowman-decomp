@@ -18,7 +18,7 @@ s32 func_8023981C(s32);                         /* extern */
 s32 func_802398C8(s32 *, s32 *, s32 *); /* extern */
 s32 func_8023AFD0(void *);                      /* extern */
 s32 applyActorScale(void *);                      /* extern */
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern f32 D_80045440;
 extern s32 stepHeightState;
 extern s32 D_80072BE4;
@@ -49,7 +49,7 @@ void func_802BF78C(void *arg0) {
         func_802398C8((*(s32 *)((s8 *)__base_D_80075518 + 0x40)) + (D_80072BE4 << 6), temp_s1 + 0x34, sp10);
         temp_a0 = (*__base_D_8005EA2C) + 0x3C;
         func_802398C8(temp_a0, sp10, temp_a0);
-        effectDrawList = (*(s32 *)((s8 *)temp_s1 + 0x80));
+        glowTexture = (*(s32 *)((s8 *)temp_s1 + 0x80));
         func_802244AC(temp_s1, 1);
         do { func_8023981C((*__base_D_8005EA2C) + 0x3C); } while (0);
     }

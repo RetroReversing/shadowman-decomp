@@ -24,8 +24,8 @@ typedef struct {
 typedef struct { u8 pad00[0x14]; f32 unk14; } S8007DB78;
 typedef struct { u8 pad00[0x0C]; f32 unk0C; f32 unk10; f32 unk14; u8 pad18[0x0C]; f32 unk24; f32 unk28; f32 unk2C; } S80075568;
 typedef struct { u8 pad00[8]; s32 unk08; u8 pad0C[4]; } S8002C63C;
-extern S8007DB78 effectSlots;
-extern S80075568 effectAnchor;
+extern S8007DB78 effectClock;
+extern S80075568 effectTarget;
 extern S8002C63C effectPartTexTable;
 typedef struct { f32 x; f32 y; f32 z; } Vec3_8029;
 typedef struct {
@@ -62,33 +62,33 @@ void func_8029AD6C(S8029AD6C *arg0) {
     arg0->unk30[0] = arg0->unk30[0] * *(f32 *)0x215B20;
     arg0->unk30[1] = arg0->unk30[1] * *(f32 *)0x215B20;
     arg0->unk30[2] = arg0->unk30[2] * *(f32 *)0x215B20;
-    temp = arg0->unk54 - effectSlots.unk14;
+    temp = arg0->unk54 - effectClock.unk14;
     arg0->unk54 = temp;
     if (temp <= 0.0f) {
         arg0->unk54 = 0.0f;
     }
-    arg0->unk24[0] = arg0->unk24[0] + (arg0->unk30[0] * effectSlots.unk14);
-    arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * effectSlots.unk14);
-    arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * effectSlots.unk14);
+    arg0->unk24[0] = arg0->unk24[0] + (arg0->unk30[0] * effectClock.unk14);
+    arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * effectClock.unk14);
+    arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * effectClock.unk14);
     if (arg0->unk6C == 0x1A) {
         if (func_802973F4(arg0, 0.57f) & 0xFF) {
-            arg0->unk18[1] = arg0->unk18[1] - (effectSlots.unk14 * *(f32 *)0x215B24);
+            arg0->unk18[1] = arg0->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B24);
         }
-        dx = arg0->pos[0] - effectAnchor.unk24;
+        dx = arg0->pos[0] - effectTarget.unk24;
         loc.vecA0[0] = dx;
-        dy = (arg0->pos[1] - effectAnchor.unk28) - *(f32 *)0x215B28;
+        dy = (arg0->pos[1] - effectTarget.unk28) - *(f32 *)0x215B28;
         loc.vecA0[1] = dy;
-        dz = arg0->pos[2] - effectAnchor.unk2C;
+        dz = arg0->pos[2] - effectTarget.unk2C;
         loc.vecA0[2] = dz;
         if (((dx * dx) + (dy * dy) + (dz * dz)) < *(f32 *)0x215B2C) {
             c30 = *(f32 *)0x215B30;
-            arg0->unk18[0] = arg0->unk18[0] + (effectAnchor.unk0C * (randomFloatUpTo(c30) + c30));
+            arg0->unk18[0] = arg0->unk18[0] + (effectTarget.unk0C * (randomFloatUpTo(c30) + c30));
             arg0->unk18[1] = arg0->unk18[1] + (randomFloatUpTo(*(f32 *)0x215B34) + *(f32 *)0x215B38);
-            arg0->unk18[2] = arg0->unk18[2] + (effectAnchor.unk14 * (randomFloatUpTo(c30) + c30));
+            arg0->unk18[2] = arg0->unk18[2] + (effectTarget.unk14 * (randomFloatUpTo(c30) + c30));
             playSpiritSound(arg0, 0x28);
         }
     } else if (func_802973F4(arg0, 0.4f) & 0xFF) {
-        arg0->unk18[1] = arg0->unk18[1] - (effectSlots.unk14 * *(f32 *)0x215B3C);
+        arg0->unk18[1] = arg0->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B3C);
     }
     if ((arg0->unk73 == 0) && (arg0->unk54 <= *(f32 *)0x215B40)) {
         temp44 = *(f32 *)0x215B44;

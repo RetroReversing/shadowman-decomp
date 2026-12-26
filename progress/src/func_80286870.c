@@ -28,7 +28,7 @@ void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
 unsigned int spawnEffectNode(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *gPlayerMotion;
-extern G_6870 effectAnchor;
+extern G_6870 effectTarget;
 extern I_6870 *gPlayerActor;
 extern u8 D_00217C0C[];
 inline static s32 Rand_6870(s32 n)
@@ -59,10 +59,10 @@ void func_80286870(void)
   a = Rand_6870(60) + 1;
   b = Rand_6870(60) + 1;
   a -= *((f32 *) 0x214F8C);
-  vel.x = (effectAnchor.pos.x - gPlayerMotion->pos.x) + a;
+  vel.x = (effectTarget.pos.x - gPlayerMotion->pos.x) + a;
   temp = b - (*((f32 *) 0x214F8C));
-  vel.y = (effectAnchor.pos.y - gPlayerMotion->pos.y) + temp;
-  vel.z = (effectAnchor.pos.z - gPlayerMotion->pos.z) - a;
+  vel.y = (effectTarget.pos.y - gPlayerMotion->pos.y) + temp;
+  vel.z = (effectTarget.pos.z - gPlayerMotion->pos.z) - a;
   vel.y = inline_fn(vel.y);
   spawnEffectNode(&pos, &vel, D_00217C0C, 0, 1, gPlayerActor->unk40);
 }

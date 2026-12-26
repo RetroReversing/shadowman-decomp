@@ -8,7 +8,7 @@ extern u8 D_24E640[];
 extern s32 gInputPressed;
 extern f32 D_80045440;
 extern s32 D_800752D0;
-extern Cam_4E effectAnchor;
+extern Cam_4E effectTarget;
 extern s32 D_8007BE00;
 extern u8 D_8007DB9B;
 
@@ -29,9 +29,9 @@ void func_8024E434(A_4E *arg0) {
 
             if (D_80045440 == *(f32 *)0x203098) {
                 P_4E *p = arg0->p;
-                f32 dx = p->world.x - effectAnchor.pos.x;
-                f32 dy = p->world.y - effectAnchor.pos.y;
-                f32 dz = p->world.z - effectAnchor.pos.z;
+                f32 dx = p->world.x - effectTarget.pos.x;
+                f32 dy = p->world.y - effectTarget.pos.y;
+                f32 dz = p->world.z - effectTarget.pos.z;
                 f32 d = dx * dx + dy * dy + dz * dz;
 
                 if (d < *(f32 *)0x20309C) {
@@ -39,9 +39,9 @@ void func_8024E434(A_4E *arg0) {
                     v.x = p->pos.x + r.x;
                     v.y = p->pos.y + r.y;
                     v.z = p->pos.z + r.z;
-                    v.x = p->pos.x + r.x - effectAnchor.pos.x;
-                    v.y = p->pos.y + r.y - effectAnchor.pos.y;
-                    v.z = p->pos.z + r.z - effectAnchor.pos.z;
+                    v.x = p->pos.x + r.x - effectTarget.pos.x;
+                    v.y = p->pos.y + r.y - effectTarget.pos.y;
+                    v.z = p->pos.z + r.z - effectTarget.pos.z;
                     if (v.x * v.x + v.y * v.y + v.z * v.z <= *(f32 *)0x2030A0) {
                         func_8024E364(arg0, d);
                     }

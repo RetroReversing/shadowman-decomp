@@ -16,7 +16,7 @@ M2C_UNK func_802244AC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802397D0(s32);                         /* extern */
 M2C_UNK func_8023981C(s32);                         /* extern */
 M2C_UNK func_802398C8(s32, s32, s32);               /* extern */
-extern s32 effectDrawList;
+extern s32 glowTexture;
 extern s32 stepHeightState;
 extern s32 gUpdateFlags;
 
@@ -29,7 +29,7 @@ void func_802D46A8(void *arg0) {
         func_802397D0(stepHeightState + 0x3C);
         temp_a0 = stepHeightState + 0x3C;
         func_802398C8(temp_a0, temp_s1 + 0x34, temp_a0);
-        effectDrawList = M2C_FIELD(temp_s1, s32 *, 0x80);
+        glowTexture = M2C_FIELD(temp_s1, s32 *, 0x80);
         func_802244AC(temp_s1, 1);
         func_8023981C(stepHeightState + 0x3C);
     }

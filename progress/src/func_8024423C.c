@@ -49,7 +49,7 @@ typedef struct {
 } EventFlag;
 
 extern s32 D_800753E4;
-extern EventActor effectMatrices, effectAnchor;
+extern EventActor effectMatrices, effectTarget;
 extern EventFlag *D_80075510;
 extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
@@ -109,7 +109,7 @@ s32 func_8024423C(EventState *event)
             D_8002D488 = 1;
             func_80268E6C(4, -10100);
             func_802C0C1C(1);
-            queueEffectRequest(&effectAnchor, &effectMatrices, 0x76, 10, 70, 2);
+            queueEffectRequest(&effectTarget, &effectMatrices, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
@@ -117,7 +117,7 @@ s32 func_8024423C(EventState *event)
             event->state = 2;
             event->limit = event->scale * 100;
             D_8002D48C = event->limit;
-            D_8006A9CC = playPositionalSound(0xD5, &effectAnchor.origin, 1);
+            D_8006A9CC = playPositionalSound(0xD5, &effectTarget.origin, 1);
             D_8006A9C4 = 255;
             D_80075510->state = 1;
         }
@@ -157,7 +157,7 @@ s32 func_8024423C(EventState *event)
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
                     func_80108AAC(0x70, 0x3F, 0x7FFF);
-                    queueEffectRequest(&effectAnchor, &effectMatrices, 0x78, 10, 30, 2);
+                    queueEffectRequest(&effectTarget, &effectMatrices, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
@@ -169,9 +169,9 @@ s32 func_8024423C(EventState *event)
                     position.x += actor->translation.x;
                     position.y += actor->translation.y;
                     position.z += actor->translation.z;
-                    direction.x = effectAnchor.origin.x - position.x;
-                    direction.y = (effectAnchor.origin.y + 500.0f) - position.y;
-                    direction.z = effectAnchor.origin.z - position.z;
+                    direction.x = effectTarget.origin.x - position.x;
+                    direction.y = (effectTarget.origin.y + 500.0f) - position.y;
+                    direction.z = effectTarget.origin.z - position.z;
                     spread = 20.0f;
                     vec3Normalize(&direction);
                     for (i = 25; i >= 0; i--) {
@@ -188,8 +188,8 @@ s32 func_8024423C(EventState *event)
                         func_8029ACC8(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                 } else {
-                    queueEffectRequest(&effectAnchor, &effectMatrices, 0x77, 10, 30, 2);
-                    playPositionalSound(0xCE, &effectAnchor.origin, 0);
+                    queueEffectRequest(&effectTarget, &effectMatrices, 0x77, 10, 30, 2);
+                    playPositionalSound(0xCE, &effectTarget.origin, 0);
                     control->mode = 0;
                     event->state = 0;
                     D_8002D488 = 0;

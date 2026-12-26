@@ -24,7 +24,7 @@ void updateEffectAnchorMotion(f32);
 void func_802BAAF8(V3 *, V3 *, f32);
 f32 fabsf(f32);
 extern s16 D_80044EC6;
-extern Obj effectAnchor;
+extern Obj effectTarget;
 extern Cam effectMatrices;
 extern s32 gInputFlags;
 extern s32 gInputPressed;
@@ -53,10 +53,10 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     f32 val;
     s32 inputFlags;
 
-    effectAnchor.x18 = 0;
+    effectTarget.x18 = 0;
     if (D_80044EC6 == 0) func_80265348();
     func_802CC680();
-    if (!(gInputFlags & 1)) queueEffectRequest(&effectAnchor, &effectMatrices, 0x23, 0xA, 0x8C, 2);
+    if (!(gInputFlags & 1)) queueEffectRequest(&effectTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
     if (D_8002DBD0.x8 != 0) {
         if (D_8002DBD0.x18 != 0) {
             updateEffectAnchorMotion(K(0x218774));
@@ -93,11 +93,11 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     aimLocal.x = 0.0f;
     aimLocal.y = 0.0f;
     aimLocal.z = K(0x2187A4);
-    rotYZ(&aimWorld, &aimLocal, effectAnchor.m);
+    rotYZ(&aimWorld, &aimLocal, effectTarget.m);
     aimRadius = K(0x2187A8);
     zero = aimLocal.x;
-    aimLocal.z = effectAnchor.x2C;
-    aimLocal.x = effectAnchor.x24;
+    aimLocal.z = effectTarget.x2C;
+    aimLocal.x = effectTarget.x24;
     aimLocal.y = aimWorld.y = effectParticleIds + K(0x2187AC);
     aimWorld.x += aimLocal.x;
     aimWorld.z += aimLocal.z;
@@ -113,18 +113,18 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
                 u8 *camera = effectMatrices.x30;
                 f32 distance = K(0x2187B8);
                 D_80030E40 = 0;
-                effectAnchor.xC = zero;
-                effectAnchor.x10 = zero;
-                effectAnchor.x14 = zero;
+                effectTarget.xC = zero;
+                effectTarget.x10 = zero;
+                effectTarget.x14 = zero;
                 *(f32 *)(camera + 0x410) = zero;
                 *(f32 *)(effectMatrices.x30 + 0x3D8) = distance;
-                queueEffectRequest(&effectAnchor, &effectMatrices, 0x11, 0xA, 0, 2);
+                queueEffectRequest(&effectTarget, &effectMatrices, 0x11, 0xA, 0, 2);
                 D_800458B0 = 0;
                 D_80044E90 = 0;
-                effectAnchor.x10 *= K(0x2187BC);
+                effectTarget.x10 *= K(0x2187BC);
             }
         }
     }
-    if (gInputPressed & 0x80) queueEffectRequest(&effectAnchor, &effectMatrices, 0x28, 0xA, 0, 2);
+    if (gInputPressed & 0x80) queueEffectRequest(&effectTarget, &effectMatrices, 0x28, 0xA, 0, 2);
 }
 
