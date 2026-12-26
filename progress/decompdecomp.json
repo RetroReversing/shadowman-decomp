@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798310675.476023,
- "revision": 51573,
+ "saved_at": 1798310703.289459,
+ "revision": 51575,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -10714,6 +10714,22 @@
     "-mno-split-addresses",
     "-fforce-addr"
    ]
+  },
+  "31514460:2149704572": {
+   "toolchain": "sn-n64-281",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mcpu=VR4300",
+    "-mhard-float",
+    "-mfp64"
+   ],
+   "timeout": 20,
+   "function": "allocTrailVertices",
+   "vram": 2149704572
   }
  },
  "instructions": "Compiler profiles are correct for the remaining bare-sqrt and unguarded-div functions; they use per-function overrides (-ffast-math or -mno-check-zero-division). Do not change or remove a function's compiler profile without an exact match or comparison evidence; \u201cprofile blocker\u201d is no longer a valid reason to stop on these. Boundary or missing jump-table functions: release with boundary/data evidence instead of burning C compiles. Do not propose setting aside a function just because its best score is high.",
@@ -11949,7 +11965,8 @@
   "local_source_42949674508": "common_local_source_42949674508.h",
   "local_source_42949674586": "common_local_source_42949674586.h",
   "local_source_42949675337": "common_local_source_42949675337.h",
-  "local_source_42949675758": "common_local_source_42949675758.h"
+  "local_source_42949675758": "common_local_source_42949675758.h",
+  "code_8021D4C0_1E0DF5C": "common_code_8021D4C0_1E0DF5C.h"
  },
  "functions": {
   "func_80103060": {

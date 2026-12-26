@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK allocGfxWords(s32);                         /* extern */
+M2C_UNK func_8021E344(s32);                         /* extern */
 extern s32 D_800569B8;
 
-void allocTrailVertices(s32 arg0) {
+void func_8021E37C(s32 arg0) {
     if (D_800569B8 & 0xF) {
-        allocGfxWords(1);
+        func_8021E344(1);
     }
-    allocGfxWords(arg0 * 2);
+    func_8021E344(arg0 * 2);
 }
