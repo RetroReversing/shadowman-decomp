@@ -7,7 +7,7 @@ extern u8 D_80030FA8[];
 extern u8 D_80030FB4[];
 void func_802428D8(void);
 void func_802427E8(void);
-void func_8026C95C(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f32, f32);
+void emitRippleEffect(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f32, f32);
 
 #define TOU32_6B858(expr, addr) ({ f32 t_ = (expr); u32 w_; if (!(*(f32 *)(addr) <= t_)) { w_ = (s32)t_; } else { w_ = (s32)(t_ - *(f32 *)(addr)); w_ |= 0x80000000; } w_; })
 
@@ -27,10 +27,10 @@ void func_8026C95C(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f3
     if (entryIndex == 0) {
         effectKind = 9;
     }
-    func_8026C95C(9, 0, 0x13, 0, effectKind, &offset, D_80030FA8, TOU32_6B858(pendingLevel.e[entryIndex].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
+    emitRippleEffect(9, 0, 0x13, 0, effectKind, &offset, D_80030FA8, TOU32_6B858(pendingLevel.e[entryIndex].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
                   D_8005276C * 2.0f, pendingLevel.e[entryIndex].unkC);
     offset.y = -offset.y;
-    func_8026C95C(9, 0, 0x13, 0, effectKind, &offset, D_80030FB4, TOU32_6B858(pendingLevel.e[entryIndex].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
+    emitRippleEffect(9, 0, 0x13, 0, effectKind, &offset, D_80030FB4, TOU32_6B858(pendingLevel.e[entryIndex].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
                   D_8005276C * 2.0f, pendingLevel.e[entryIndex].unkC);
     func_802427E8();
 }

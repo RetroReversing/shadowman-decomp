@@ -23,7 +23,7 @@ extern u16 D_8002C290;
 extern u16 D_8002C292;
 extern s16 D_80059200[];
 extern u8 gIntensityTable[];
-extern u8 D_8006A820[];
+extern u8 paletteIndexMap[];
 
 #define CMD(pkt, a, b) { Gfx262 *_g = (Gfx262 *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -82,7 +82,7 @@ Vtx262 *func_802262A4(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
     D_8002C292 = 0;
     D_8002C290 = 0;
     while (idx != -1) {
-        u8 ti = D_8006A820[idx];
+        u8 ti = paletteIndexMap[idx];
         Tex262 *tex = &glowTexture[ti];
         Gfx262 *g = gfx;
         Gfx262 *p = g;

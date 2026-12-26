@@ -31,7 +31,7 @@ typedef struct {
 
 extern AnimRow8128 D_209890[];
 extern s32 gInputFlags, gInputPressed, D_800458AC, currentLevel;
-extern AnimInput8128 D_8002DBD0;
+extern AnimInput8128 gSlotObjects;
 extern AnimState8128 effectMatrices, levelTarget;
 extern u8 stepperSoundPos[];
 
@@ -44,10 +44,10 @@ f32 probeAimClearance(void *);
 void func_802C8128(void) {
     s32 first = (s32)sweepLevelTargetHeight(stepperSoundPos);
     s32 second = (s32)probeAimClearance(stepperSoundPos);
-    if (D_8002DBD0.first != 0) {
+    if (gSlotObjects.first != 0) {
         first = 0;
     }
-    if (D_8002DBD0.second != 0) {
+    if (gSlotObjects.second != 0) {
         second = 0;
     }
 

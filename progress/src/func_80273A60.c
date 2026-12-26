@@ -9,7 +9,7 @@ extern P_73A60 *gPlayerMotion;
 extern G_73A60 *gPlayerActor;
 extern E_73A60 gWeaponTable[];
 extern H_73A60 sweepState;
-extern void func_802403D4(V3_73A60 *, V3_73A60 *, f32);
+extern void sweepSegmentFiltered(V3_73A60 *, V3_73A60 *, f32);
 extern void func_80273868(void);
 f32 func_80273A60(V3_73A60 pos) {
     V3_73A60 start;
@@ -20,7 +20,7 @@ f32 func_80273A60(V3_73A60 pos) {
     end.x = start.x;
     end.y = pos.y - *(f32 *)0x214138;
     end.z = start.z;
-    func_802403D4(&start, &end, 1.0f);
+    sweepSegmentFiltered(&start, &end, 1.0f);
     if (sweepState.hit != 0) {
         s32 t = gPlayerActor->type;
         f32 hy = sweepState.y;

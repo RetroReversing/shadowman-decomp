@@ -7,10 +7,10 @@ typedef struct {
 } S_D_8006A510;
 
 extern S_D_8006A510 sweepState;
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s32 D_8002DBE8;
 extern s32 gFragDecaySteps;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 extern s32 gInputFlags;
 extern u8 D_80075598[];
 extern u8 stepperSoundPos[];
@@ -72,7 +72,7 @@ f32 probeTargetGround();
     ((f32 *)sp18)[1] += temp_ft1f;
     temp_ft0 = func_802BAAF8((Vec3 *)p, (Vec3 *)sp28, 1.0f);
     sweep = &sweepState;
-    sweepMesh = sweep->unk8C;
+    gSweepMesh = sweep->unk8C;
     if ((sweep->unk90 != 0) && (temp_ft0 != temp_fs0)) {
         i = 0;
         if (gFragDecaySteps > 0) {
@@ -102,7 +102,7 @@ f32 probeTargetGround();
     if (!(gInputFlags & 8)) {
         queueEffectRequest(stepperPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
-    flagBank = D_8002DBD0;
+    flagBank = gSlotObjects;
     if (flagBank[2] != 0 && flagBank[6] != 0) {
         queueEffectRequest(stepperPos - 0x24, effectMatrices, 0x12, 0xA, 0x28, 2);
     }

@@ -4,7 +4,7 @@ extern s32 allocCacheBlock(s32);
 extern void loadBlobChunk(s16,s32,s32,s32);
 extern void func_802D5B40(void);
 extern void func_802D62B0(void*);
-extern void func_8022F17C(u8);
+extern void startLevelStreamLoad(u8);
 typedef struct { s32 size; s32 pad; } Sz802D1F64;
 typedef struct { s32 *head; s32 *count; } Hd802D1F64;
 extern Sz802D1F64 D_002188A0[];
@@ -36,7 +36,7 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
         case 44:
         case 45:
         case 50:
-            func_8022F17C(q[7]);
+            startLevelStreamLoad(q[7]);
             break;
         }
         n++;

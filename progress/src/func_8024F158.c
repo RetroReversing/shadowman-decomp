@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } VecF158;
 typedef struct { u8 pad0[0x10]; f32 velY; u8 pad14[0x10]; VecF158 pos; u8 pad30[0x4E]; s16 flags; } BodyF158;
 typedef struct { u8 pad0[8]; BodyF158 *body; u8 padC[8]; s16 type; } ObjF158;
-f32 func_802403D4(VecF158 *, VecF158 *, f32);
+f32 sweepSegmentFiltered(VecF158 *, VecF158 *, f32);
 void func_80266D74(s32, void *);
 extern f32 gFragVelocityScale;
 extern s32 sweepHitFlag;
@@ -33,7 +33,7 @@ void func_8024F158(ObjF158 *obj) {
         height = *(f32 *)0x2030EC;
         from = body->pos;
         from.y += height;
-        hit = func_802403D4(&from, &to, 1.0f);
+        hit = sweepSegmentFiltered(&from, &to, 1.0f);
         if (hit != 0.0f) {
             if (sweepHitFlag != 0) {
                 if (height < hit) {

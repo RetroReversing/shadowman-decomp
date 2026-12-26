@@ -57,13 +57,13 @@ typedef struct {
 } AnimEntity;
 
 extern s32 gFragDecaySteps;
-void func_80231198(AnimTrack *, f32, AnimVec *);
+void sampleKeyTrack(AnimTrack *, f32, AnimVec *);
 void func_8023B83C(u8 *);
 void func_80246834(void *, void *);
 
 #define SAMPLE_MOTION(m) \
     (m)->previous = (m)->position; \
-    func_80231198((m)->track, (m)->time, &(m)->position); \
+    sampleKeyTrack((m)->track, (m)->time, &(m)->position); \
     (m)->delta.x = (m)->position.x - (m)->previous.x; \
     (m)->delta.y = (m)->position.y - (m)->previous.y; \
     (m)->delta.z = (m)->position.z - (m)->previous.z

@@ -55,8 +55,8 @@ void setPlayerState(u8);
 s32 func_80271F88(s32, s32);
 s32 func_8027206C(s32, s32);
 s32 playerTryTargetAction(f32, s32);
-s32 func_80272354(s32, s32);
-s32 func_802725CC(s32);
+s32 tryPlayerTargetState(s32, s32);
+s32 tryMoveToLevelTarget(s32);
 s32 func_80275C34(s32, s32);
 void func_80270430(s32);
 void func_80274F0C(s32, f32);
@@ -136,8 +136,8 @@ void func_80288F70(void) {
         flags = actor->unk44;
         arg2 = *(s32 *)&first->unk10;
         actor->unk44 = flags & ~0x8000;
-        if ((u8)func_80272354(arg1, arg2) == 1 ||
-            (u8)func_802725CC(6) == 1) {
+        if ((u8)tryPlayerTargetState(arg1, arg2) == 1 ||
+            (u8)tryMoveToLevelTarget(6) == 1) {
             break;
         }
         if ((u8)func_80275C34(9, 0x4B) == 1) {
@@ -241,10 +241,10 @@ void func_80288F70(void) {
     case 19:
         gPlayerActor->unk3C = 4;
         if ((u8)updatePlayerAiming(2, speed) == 1 ||
-            (u8)func_802725CC(6) == 1) {
+            (u8)tryMoveToLevelTarget(6) == 1) {
             break;
         }
-        ((s32 (*)(s32, f32))func_80272354)(7, D_00212078[gPlayerActor->unk40].unk10);
+        ((s32 (*)(s32, f32))tryPlayerTargetState)(7, D_00212078[gPlayerActor->unk40].unk10);
         func_80271F88(0x13, 0x7D);
         func_802754B0();
         break;

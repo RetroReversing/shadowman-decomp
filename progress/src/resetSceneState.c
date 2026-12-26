@@ -18,7 +18,7 @@ extern u8 D_209890[];
 extern s32 D_25DF9C;
 extern s32 D_8002C11C;
 extern s8 D_8002C1BC;
-extern s32 D_8002DBD0;
+extern s32 gSlotObjects;
 extern s32 gPointListD;
 extern u8 D_80030630[];
 extern s8 D_80030BD0;
@@ -120,7 +120,7 @@ void resetSceneState(void) {
     setRecordValueById(1, D_80074C48[2]);
     i = 0;
     rec = (SceneRecord *)D_80030630;
-    targets = &D_8002DBD0;
+    targets = &gSlotObjects;
     D_80074C3A[1] = -1;
     D_80074C3A[0] = -1;
     D_80074C33 = 0;

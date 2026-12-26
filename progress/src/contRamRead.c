@@ -16,7 +16,7 @@ void func_80114F90(s32, u16);
 s32 __osSiRawStartDma(s32, void *);
 s32 osRecvMesg(void *, void *, s32);
 u8 func_80115528(u8 *);
-s32 func_802DCE50(void *, s32);
+s32 pfsCheckChannelStatus(void *, s32);
 void releasePadReadLock(void);
 
 /* Reads 32 bytes of controller pak RAM at address on channel into buffer, retrying bad CRCs up to twice. */
@@ -47,7 +47,7 @@ s32 contRamRead(void *mesgQueue, s32 channel, u16 address, u8 *buffer) {
         status = (resp.rxsize & 0xC0) >> 4;
         if (status == 0) {
             if (func_80115528(resp.data) != resp.datacrc) {
-                status = func_802DCE50(mesgQueue, channel);
+                status = pfsCheckChannelStatus(mesgQueue, channel);
                 if (status != 0) {
                     break;
                 }

@@ -13,7 +13,7 @@ extern s32 activeTeam;
 extern Vec3f effectSourcePoints;
 extern s32 D_80036C90;
 extern s32 activeModelBank;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 extern s32 sweepFilterFlags;
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
@@ -57,7 +57,7 @@ s32 updateSweptObject(Obj *obj, f32 bounce)
                 obj->vel = effectSourcePoints;
                 return 0;
             }
-            sweepMesh = sweepState.f8C;
+            gSweepMesh = sweepState.f8C;
             computeSweepSurfaceFrame(sweepState.f90);
             frameCos = D_8005EA44;
             vel = obj->vel;

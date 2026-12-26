@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadWeaponSlot(u8);                          /* extern */
-extern void *D_8007B1A0;
+extern void *gPlayerWeaponState;
 
 void func_802839D4(void) {
-    M2C_FIELD(D_8007B1A0, u8 *, 0x56) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x58);
-    M2C_FIELD(D_8007B1A0, u8 *, 0x57) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x5A);
-    loadWeaponSlot(M2C_FIELD(D_8007B1A0, u8 *, 0x56));
+    M2C_FIELD(gPlayerWeaponState, u8 *, 0x56) = (u8) M2C_FIELD(gPlayerWeaponState, u8 *, 0x58);
+    M2C_FIELD(gPlayerWeaponState, u8 *, 0x57) = (u8) M2C_FIELD(gPlayerWeaponState, u8 *, 0x5A);
+    loadWeaponSlot(M2C_FIELD(gPlayerWeaponState, u8 *, 0x56));
 }

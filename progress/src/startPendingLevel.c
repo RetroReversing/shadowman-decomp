@@ -18,7 +18,7 @@ extern O_5CAA4 levelTarget;
 extern T_5CAA4 D_209890[];
 extern s32 activeModelBank;
 extern P_5CAA4 *activeSkin;
-extern P_5CAA4 *activeObject;
+extern P_5CAA4 *gActiveObject;
 extern V_5CAA4 D_80074F70;
 
 /* Loads the pending level, sets its game-flag group, and places levelTarget at its spawn point. */ void startPendingLevel(void) {
@@ -86,9 +86,9 @@ extern V_5CAA4 D_80074F70;
     } else {
         levelTarget.unk71 = pendingSpawn.id;
         modelSlotRequest(activeModelBank, pendingSpawn.id, 1);
-        levelTarget.pos.x = pendingSpawn.x + activeObject->pos.x;
-        levelTarget.pos.y = pendingSpawn.y + activeObject->pos.y;
-        levelTarget.pos.z = pendingSpawn.z + activeObject->pos.z;
+        levelTarget.pos.x = pendingSpawn.x + gActiveObject->pos.x;
+        levelTarget.pos.y = pendingSpawn.y + gActiveObject->pos.y;
+        levelTarget.pos.z = pendingSpawn.z + gActiveObject->pos.z;
         levelTarget.vy = pendingSpawn.vy;
         levelTarget.vx = levelTarget.vz = 0.0f;
     }

@@ -1,4 +1,4 @@
-extern int D_8002DBD0[];
+extern int gSlotObjects[];
 extern char gRotationMatrix[];
 extern char D_80031C50[];
 extern int D_80072BFC;
@@ -18,11 +18,11 @@ void func_80247518(void) {
     int i;
     if (D_8007B0F8 != 0) addSpotLightToRooms(D_80031C50);
     D_80072BFC = 0;
-    if (D_8002DBD0[1] == 0xE) {
+    if (gSlotObjects[1] == 0xE) {
         i = 0xD;
         goto body;
     }
-    if (D_8002DBD0[5] == 0xE) {
+    if (gSlotObjects[5] == 0xE) {
         i = 9;
 body:
         p = (float *)((i << 6) + (int)cameraTargets);

@@ -4,7 +4,7 @@ extern FrameLists D_80053910[];
 extern s32 frameBufferIndex;
 extern u32 frameBuffers[];
 extern u32 D_8002C11C;
-extern s32 D_800591E0;
+extern s32 gPendingGeometryFlags;
 extern GfxCmd *D_80053878;
 extern GfxCmd *D_8005387C;
 extern GfxCmd *D_80053880;
@@ -16,7 +16,7 @@ extern GfxCmd *D_800569A4;
 extern GfxCmd *D_800569A8;
 
 #define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-#define RMODE(pkt, a, b) { if (D_800591E0 & 0x40) { GCMD(pkt, 0xE200001C, a); } else { GCMD(pkt, 0xE200001C, b); } }
+#define RMODE(pkt, a, b) { if (gPendingGeometryFlags & 0x40) { GCMD(pkt, 0xE200001C, a); } else { GCMD(pkt, 0xE200001C, b); } }
 
 /* Starts the display lists for the current frame buffer: the main list gets the framebuffer setup, the overlay list gets render-mode setup, and the fill list gets its fill-mode commands. */ void initFrameDisplayLists(void)
 {

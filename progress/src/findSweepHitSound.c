@@ -42,7 +42,7 @@ extern f32 sqrtf(f32, f32);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 extern SweepTable D_80044EB0;
 extern s32 D_800458B0;
-extern void *sweepMesh;
+extern void *gSweepMesh;
 extern u8 effectMatrices[];
 extern SweepCamera levelTarget;
 
@@ -89,7 +89,7 @@ s32 findSweepHitSound(void)
     if (D_80044EB0.e[i].obj->m88 == 0)
     {
       pt = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      sweepMesh = D_80044EB0.e[i].mdl;
+      gSweepMesh = D_80044EB0.e[i].mdl;
       if (pt->y < bandLow)
       {
         return 0;
@@ -128,7 +128,7 @@ s32 findSweepHitSound(void)
     else
     {
       pt = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      sweepMesh = D_80044EB0.e[i].mdl;
+      gSweepMesh = D_80044EB0.e[i].mdl;
       if (pt == NULL)
       {
         continue;

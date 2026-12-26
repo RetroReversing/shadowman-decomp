@@ -33,7 +33,7 @@ void func_8010BD70(Actor *, s32);
 u8 updateWalkerSteering(Actor *);
 u8 func_8010BE98(Actor *, s32);
 void turnPlayerMotion(f32);
-f32 func_802403D4(Vec3 *, Vec3 *, f32);
+f32 sweepSegmentFiltered(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
 s16 findVisiblePathNode(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
@@ -144,8 +144,8 @@ s32 __repair_phase_t;
                 b2.x += a->vx * 2000.0f;
                 b2.y += a->vy * 2000.0f + 40.0f;
                 b2.z += a->vz * 2000.0f;
-                r1 = func_802403D4(&levelTarget.pos, &b1, 10.0f);
-                r2 = func_802403D4(&levelTarget.pos, &b2, 10.0f);
+                r1 = sweepSegmentFiltered(&levelTarget.pos, &b1, 10.0f);
+                r2 = sweepSegmentFiltered(&levelTarget.pos, &b2, 10.0f);
                 if (r2 == 0.0f) r2 = 3.4028235e38f;
                 if (r1 == 0.0f) r1 = 3.4028235e38f;
                 if (r2 < r1) {
@@ -219,7 +219,7 @@ s32 __repair_phase_t;
             g2.x = g1.x + gPlayerMotion->v0 * 10.0f;
             g2.y = g1.y + gPlayerMotion->v1 * 10.0f;
             g2.z = g1.z + gPlayerMotion->v2 * 10.0f;
-            if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
+            if (sweepSegmentFiltered(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
             break;
         }
         case 10:

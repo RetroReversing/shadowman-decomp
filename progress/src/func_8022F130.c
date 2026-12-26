@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002D250;
+extern s32 levelStreamStarted;
 extern s32 D_80059840;
 extern s32 D_80059858;
 extern s32 D_8005985C;
@@ -23,7 +23,7 @@ extern M2C_UNK levelTarget;
 void func_8022F130(void) {
     M2C_UNK *__base_D_80075568;
     M2C_UNK *__base_D_80075518;
-    D_8002D250 = 0;
+    levelStreamStarted = 0;
     __base_D_80075568 = &levelTarget;
     D_80059858 = M2C_FIELD(__base_D_80075568, s32 *, 0x64);
     D_80059840 = M2C_FIELD(__base_D_80075568, s32 *, 0x80);

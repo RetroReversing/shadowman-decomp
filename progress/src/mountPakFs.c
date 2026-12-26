@@ -28,7 +28,7 @@ typedef struct {
 
 s32 contRamRead(void *, s32, u16, u8 *);
 s32 repairPakIdBlock(PakFs *, PakIdBlock *, PakIdBlock *);
-s32 func_802DE618(PakFs *, PakIdBlock *);
+s32 pfsRestoreIdBlock(PakFs *, PakIdBlock *);
 s32 pfsSelectBank(PakFs *);
 
 static inline void sumPakIdBlock(u16 *temp, u16 *csum, u16 *icsum) {
@@ -67,7 +67,7 @@ s32 mountPakFs(PakFs *fs) {
     sumPakIdBlock((u16 *)block, &sum, &isum);
     id = (PakIdBlock *)block;
     if (((PakIdBlock *)block)->checksum != sum || ((PakIdBlock *)block)->inverted_checksum != isum) {
-        ret = func_802DE618(fs, id);
+        ret = pfsRestoreIdBlock(fs, id);
         if (ret == 10) {
             ret = repairPakIdBlock(fs, id, &repairedId);
             if (ret != 0) {

@@ -42,7 +42,7 @@ extern void drawCenteredText(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
 extern void func_802226C4(s32);
 extern void func_80222A14(void);
-extern void func_80225AF0(s32);
+extern void emitPendingGeometryClears(s32);
 extern void func_8022D5A0(void);
 extern void func_8022FAE8(void);
 extern void func_80230AA0(void);
@@ -67,7 +67,7 @@ extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
 extern Gfx *D_8005387C, *D_80056998;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
-extern s32 D_800591E0;
+extern s32 gPendingGeometryFlags;
 extern Vec3f *stepHeightState;
 extern s32 D_800753E4;
 extern DebugPlayer levelTarget;
@@ -100,7 +100,7 @@ void func_8021D5A0(void)
         func_8021F1E0();
         func_80221EF0();
         D_80052760 = 0;
-        D_800591E0 &= ~0x3F;
+        gPendingGeometryFlags &= ~0x3F;
 
         gCmd(D_8005387C++, 0xDE000000, (u32)&D_8002C120);
         gCmd(D_8005387C++, 0xDC080008, (u32)&D_8002C100);
@@ -132,7 +132,7 @@ void func_8021D5A0(void)
         if (D_80052778 != NULL) {
             D_80052778();
         }
-        func_80225AF0(0x3F);
+        emitPendingGeometryClears(0x3F);
         func_8022FAE8();
         func_80230AA0();
 

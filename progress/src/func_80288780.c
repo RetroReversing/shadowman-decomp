@@ -71,7 +71,7 @@ void updatePlayerDamage(void);
 void func_80271370(void);
 u8 func_80271F04(s32, s32, s32);
 s32 func_80271F88(s32, s32);
-s32 func_80272354(s32, f32);
+s32 tryPlayerTargetState(s32, f32);
 void func_80273BCC(void);
 void func_80273E28(void);
 s32 func_80274000(f32, f32, s32);
@@ -204,7 +204,7 @@ Lcase4:
             goto Ldone;
         }
     }
-    if ((u8)func_80272354(7, D_00212078[gPlayerActor->unk40].unk10) == 1) {
+    if ((u8)tryPlayerTargetState(7, D_00212078[gPlayerActor->unk40].unk10) == 1) {
         goto Ldone;
     }
     func_80274124(D_00212078[gPlayerActor->unk40].unk40, 0x7F);
@@ -216,7 +216,7 @@ Lcase5:
         gPlayerActor->unk3C = 2;
         goto Ldone;
     }
-    func_80272354(7, D_00212078[gPlayerActor->unk40].unk10);
+    tryPlayerTargetState(7, D_00212078[gPlayerActor->unk40].unk10);
     func_80271F88(gPlayerActor->unk90 == 1 ? 4 : 0x16, 0x4B);
     func_802754B0();
     goto Ldone;

@@ -111,7 +111,7 @@ extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
 extern s32 activeModelBank;
-extern Cam *sweepMesh;
+extern Cam *gSweepMesh;
 extern Actor *gPlayerMotion;
 extern s32 gUpdateFlags;
 extern s8 D_800755D9;
@@ -180,10 +180,10 @@ void func_80276424(Obj *arg0) {
         if (modelSlotRequest(activeModelBank, a->m71, 2) == 0) {
             goto end;
         }
-        if (sweepMesh == NULL) {
+        if (gSweepMesh == NULL) {
             gPlayerActor->mE2 = 1;
         } else {
-            gPlayerActor->mE2 = sweepMesh->m3E != 2;
+            gPlayerActor->mE2 = gSweepMesh->m3E != 2;
         }
         func_8027368C(arg0);
         D_8007AFAC = arg0;

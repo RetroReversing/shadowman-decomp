@@ -75,7 +75,7 @@ typedef struct
 extern LitMap *activeSkin;
 extern LitColor *D_8005E9F8;
 extern Vec3f gSweepOffset;
-extern LitWorld *sweepMesh;
+extern LitWorld *gSweepMesh;
 extern LitSave savedShades[];
 extern u32 savedShadeCount;
 inline static float inline_fn(f32 arg0, f32 arg1)
@@ -139,14 +139,14 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
         LitWorld *world;
         u16 areaIndex;
         LitArea *areaPtr;
-        world = sweepMesh;
+        world = gSweepMesh;
         areaIndex = group->area;
         areaPtr = &world->areas[areaIndex];
         poly = &world->polys[areaPtr->firstPoly];
     }
     for (j = 0; j < group->polyCount; j++, poly++)
     {
-      v = &sweepMesh->verts[poly->vtx * 3];
+      v = &gSweepMesh->verts[poly->vtx * 3];
       d.x = v[0] - pos.x;
       d.y = v[1] - pos.y;
       d.z = v[2] - pos.z;

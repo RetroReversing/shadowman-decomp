@@ -37,7 +37,7 @@ typedef struct {
     u8 pad84[0xC];
 } Model;
 
-extern S2DBD0 D_8002DBD0[];
+extern S2DBD0 gSlotObjects[];
 extern S7DB78 pendingLevel;
 extern u8 spiritEmitterActive[];
 extern s32 D_80075500[];
@@ -110,7 +110,7 @@ void func_8026BA68(s32 arg0) {
     f32 mtx[12];
     u32 color;
 
-    switch (D_8002DBD0[arg0].unk4) {
+    switch (gSlotObjects[arg0].unk4) {
     case 11:
         if (pendingLevel.unk48[arg0] == 0 && pendingLevel.unk38[arg0] == NULL) {
             pendingLevel.unk38[arg0] = func_8029BF00(arg0);

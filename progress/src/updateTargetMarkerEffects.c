@@ -15,12 +15,12 @@ s32 playPositionalSound(s32, void *, s32);
 s32 randomInt();
 s32 setYRotationMatrix(f32);
 s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
-f32 func_802403D4(Vec3 *, Vec3 *, f32);
+f32 sweepSegmentFiltered(Vec3 *, Vec3 *, f32);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 extern f32 gRotationMatrix[3][3];
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s32 gFragTimeSteps[];
 extern s32 sweepFilterFlags;
 extern f32 gFragVelocityScale;
@@ -65,7 +65,7 @@ void updateTargetMarkerEffects(void)
   localOffset.y += *((f32 *) 0x2185B4);
   localOffset.z += radius;
   localOffset.x += radius;
-  if (func_802403D4(&levelTarget.pos, &localOffset, 5.0f) == 0.0f)
+  if (sweepSegmentFiltered(&levelTarget.pos, &localOffset, 5.0f) == 0.0f)
   {
     queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
@@ -90,11 +90,11 @@ void updateTargetMarkerEffects(void)
   {
     queueEffectRequest(&levelTarget, &effectMatrices, 0x37, 0xA, 0x28, 2);
   }
-  if (D_8002DBD0[6] != 0)
+  if (gSlotObjects[6] != 0)
   {
     queueEffectRequest(&levelTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
   }
-  if (D_8002DBD0[2] != 0)
+  if (gSlotObjects[2] != 0)
   {
     queueEffectRequest(&levelTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
   }

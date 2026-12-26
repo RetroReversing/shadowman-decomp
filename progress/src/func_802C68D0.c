@@ -18,7 +18,7 @@ s32 func_802654BC();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
 M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
-M2C_UNK func_802C413C();                            /* extern */
+M2C_UNK queueLevelTargetEffect();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
 extern M2C_UNK levelTarget;
@@ -36,7 +36,7 @@ void func_802C68D0(void) {
     if (func_802654BC() != 0) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0x25, 0xA, 0x2D, 2);
     }
-    func_802C413C();
+    queueLevelTargetEffect();
     func_802C37BC();
     updateEffectAnchorMotion(*(f32 *)0x218504);
     updateSurfaceContactState();

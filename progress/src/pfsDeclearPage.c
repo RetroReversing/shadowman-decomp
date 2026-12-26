@@ -1,36 +1,29 @@
-/* adapted from similar verified C in __osPfsDeclearPage in FIFA 99 (matched), with its names changed by decompdecomp */
-/* identical to pfsDeclearPage in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsDeclearPage in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A3760 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsDeclearPage in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsDeclearPage in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
+/* Claims free pages in the controller pak file table for one file, links them into a chain and returns the first page. */
 s32 func_802DC5C0(u8 *, s32, s32, u8);
 
-s32 pfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
+s32 pfsDeclearPage(u8 *pfs, u16 *fat, s32 pagesNeeded, s32 *firstPageOut, u8 bank, s32 *pagesUsedOut, s32 *lastPageOut) {
     u8 buf[0x20];
-    s32 ret;
-    s32 start;
+    s32 result;
+    s32 firstSearchPage;
     s32 i;
-    s32 prev;
-    s32 first;
+    s32 prevPage;
+    s32 firstFound;
     s32 k;
 
-    ret = 0;
-    start = 1;
-    if (arg4 == 0) {
-        start = *(s32 *)(arg0 + 0x60);
+    result = 0;
+    firstSearchPage = 1;
+    if (bank == 0) {
+        firstSearchPage = *(s32 *)(pfs + 0x60);
     }
-    i = start;
+    i = firstSearchPage;
     for (; i < 0x80; i++) {
-        if (arg1[i] == 3) {
+        if (fat[i] == 3) {
             break;
         }
     }
     if (i == 0x80) {
-        *arg3 = -1;
-        return ret;
+        *firstPageOut = -1;
+        return result;
     }
     {
         s32 n = 0x1F;
@@ -41,34 +34,34 @@ s32 pfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5,
             p--;
         } while (n >= 0);
     }
-    *arg5 = 1;
-    prev = i;
-    k = prev;
-    i = prev + 1;
-    for (; *arg5 < arg2 && i < 0x80; i++) {
+    *pagesUsedOut = 1;
+    prevPage = i;
+    k = prevPage;
+    i = prevPage + 1;
+    for (; *pagesUsedOut < pagesNeeded && i < 0x80; i++) {
 
-            if (arg1[i] == 3) {
-                u8 *p = (u8 *)(arg1 + prev);
-                p[0] = arg4;
+            if (fat[i] == 3) {
+                u8 *p = (u8 *)(fat + prevPage);
+                p[0] = bank;
                 p[1] = i;
-                ret = func_802DC5C0(arg0, prev, (s32)buf, arg4 & 0xFF);
-                if (ret != 0) {
-                    return ret;
+                result = func_802DC5C0(pfs, prevPage, (s32)buf, bank & 0xFF);
+                if (result != 0) {
+                    return result;
                 }
-                (*arg5)++;
-                prev = i;
+                (*pagesUsedOut)++;
+                prevPage = i;
             }
 }
-    *arg3 = k;
-    if (i == 0x80 && *arg5 < arg2) {
-        *arg6 = prev;
-        return ret;
+    *firstPageOut = k;
+    if (i == 0x80 && *pagesUsedOut < pagesNeeded) {
+        *lastPageOut = prevPage;
+        return result;
     }
     {
-        u16 *q = arg1 + prev;
+        u16 *q = fat + prevPage;
         *q = 1;
     }
-    ret = func_802DC5C0(arg0, prev, (s32)buf, arg4);
-    *arg6 = 0;
-    return ret;
+    result = func_802DC5C0(pfs, prevPage, (s32)buf, bank);
+    *lastPageOut = 0;
+    return result;
 }

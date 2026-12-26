@@ -7,10 +7,10 @@ typedef struct {
 } S_D_8006A510;
 
 extern S_D_8006A510 sweepState;
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s32 D_8002DBE8;
 extern s32 gFragDecaySteps;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 extern s32 gInputFlags;
 extern u8 D_80075598[];
 extern u8 stepperSoundPos[];
@@ -77,7 +77,7 @@ void updateStepperEffects(void)
     ((f32 *)velocity)[1] += velYInit;
     sweepFraction = func_802BAAF8((Vec3 *)velocityPtr, (Vec3 *)targetPos, 1.0f);
     sweep = &sweepState;
-    sweepMesh = sweep->unk8C;
+    gSweepMesh = sweep->unk8C;
     if ((sweep->unk90 != 0) && (sweepFraction != startX)) {
         decayIter = 0;
         if (gFragDecaySteps > 0) {
@@ -107,7 +107,7 @@ void updateStepperEffects(void)
     if (!(gInputFlags & 4)) {
         queueEffectRequest(soundPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
-    flagsTable = D_8002DBD0;
+    flagsTable = gSlotObjects;
     if (flagsTable[2] != 0 && flagsTable[6] != 0) {
         queueEffectRequest(soundPos - 0x24, effectMatrices, 0x12, 0xA, 0x28, 2);
     }

@@ -38,7 +38,7 @@ typedef struct {
 s32 playPositionalSound(s16, Vec3 *, s32);
 s32 randomInt(void);
 void setPlayerState(u8);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void updatePlayerDamage(void);
 u8 func_80272144(f32, u8);
@@ -142,7 +142,7 @@ extern Obj levelTarget;
                 }
             }
         }
-        if (func_802701A4(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 200.0f) != -1.0f || gPlayerActor->fieldA0 <= 0) {
+        if (sqDistanceWithin(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 200.0f) != -1.0f || gPlayerActor->fieldA0 <= 0) {
             gPlayerActor->field38 = 0;
             if (gPlayerActor->field90 == 0) {
                 func_80290320();

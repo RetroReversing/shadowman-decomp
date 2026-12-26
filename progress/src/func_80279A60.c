@@ -80,7 +80,7 @@ void func_802744E8(void);
 void playPositionalSound(s32, void *, s32);
 void releaseSoundEntry(s32, void *);
 u8 func_8026F8FC(void);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
 void func_8027A428(void);
 void updatePlayerTimedState(s32, void *);
@@ -254,7 +254,7 @@ void func_80279A60(void) {
         gPlayerActor->x70 = gPlayerActor->xB0;
         gPlayerActor->y74 = gPlayerActor->yB4;
         gPlayerActor->z78 = gPlayerActor->zB8;
-        r = func_802701A4(gPlayerActor->xB0, gPlayerActor->yB4, gPlayerActor->zB8, gPlayerMotion->x24, gPlayerMotion->y28, gPlayerMotion->z2C, *(f32 *)0x214454);
+        r = sqDistanceWithin(gPlayerActor->xB0, gPlayerActor->yB4, gPlayerActor->zB8, gPlayerMotion->x24, gPlayerMotion->y28, gPlayerMotion->z2C, *(f32 *)0x214454);
         k = *(f32 *)0x214458;
         D_8007B0F4 = r;
         if (r != k) {

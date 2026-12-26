@@ -9,7 +9,7 @@ s32 func_802422FC();
 s32 func_802429C0();
 s32 func_80242A20();
 s32 func_80242B40();
-s32 func_80260CA0();
+s32 loadLevelRecordBlob();
 s32 func_80260E74();
 s32 setupScreenLayers();
 s32 func_80268840();
@@ -85,7 +85,7 @@ extern s32 D_80075510;
     func_802429C0();
     selectLevelAssets();
     if (D_209890[levelIndex].unk1A != -1 && (D_8002C0F0 & 0x20)) {
-        func_80260CA0(D_209890[levelIndex].unkC, D_209890[levelIndex].unk1A);
+        loadLevelRecordBlob(D_209890[levelIndex].unkC, D_209890[levelIndex].unk1A);
     }
     func_802D0850(D_209F38);
     if (D_209890[levelIndex].unk1C != -1) {

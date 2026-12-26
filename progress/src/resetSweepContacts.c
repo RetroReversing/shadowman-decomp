@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 sweepContactCount;
+extern s32 gSweepContactCount;
 
 void resetSweepContacts(void) {
-    sweepContactCount = 0;
+    gSweepContactCount = 0;
 }

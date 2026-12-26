@@ -96,7 +96,7 @@ extern s32 D_800755F8;
 extern f32 D_8007BDDC;
 extern Vec3_802BB408 D_8007BE20;
 extern s32 D_8007BED4;
-extern S_802BB408_2DBD0 D_8002DBD0;
+extern S_802BB408_2DBD0 gSlotObjects;
 
 /* Per frame, copies the owner's behaviour flags into the sweep state, points the sweep's probe from the target's position, and runs the sweep against the level. */ void updateSweepFromTarget(void)
 {
@@ -159,7 +159,7 @@ extern S_802BB408_2DBD0 D_8002DBD0;
     } else {
         q->unk3C8 = 0;
     }
-    if ((D_8002DBD0.unk08 != 0) && (D_8002DBD0.unk18 != 0)) {
+    if ((gSlotObjects.unk08 != 0) && (gSlotObjects.unk18 != 0)) {
         D_80044EB0.unkB0 = 0;
         D_80044EB0.unk370 = 0;
     }

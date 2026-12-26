@@ -9,8 +9,8 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 gInputFlags, D_800458C8, gFragDecaySteps, sweepMesh, sweepHitFlag, sweepFilterFlags;
-extern s32 D_8002DBD0[];
+extern s32 gInputFlags, D_800458C8, gFragDecaySteps, gSweepMesh, sweepHitFlag, sweepFilterFlags;
+extern s32 gSlotObjects[];
 extern Collision sweepState;
 extern Player effectMatrices;
 extern char levelTarget[], D_80075598[];
@@ -67,14 +67,14 @@ void func_802CB1D8(void) {
         from.y += dy;
         D_800458C8 = 0;
         hit = func_802BAAF8(&from, &to, 1.0f);
-        sweepMesh = sweepState.hit;
+        gSweepMesh = sweepState.hit;
         object = sweepState.object;
         if (object && hit != zero) {
             *(f32 *)((u8 *)model + 0x1C) = getSweepObjectHeading(object);
         }
     }
 
-    status = D_8002DBD0;
+    status = gSlotObjects;
     if (status[2]) left = 0;
     if (status[6]) right = 0;
     player = &effectMatrices;

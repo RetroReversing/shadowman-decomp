@@ -11,7 +11,7 @@ extern Vec levelTarget[];
 extern Vec playerAimOrigin;
 extern Vec playerAimTarget;
 extern Actor *gPlayerActor;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 
 /* Aims the player at the target while the turn and range checks pass; otherwise switches to newState and returns 1. */ s32 updatePlayerAiming(s8 newState, f32 verticalSpeed) {
     f32 turnDelta;
@@ -25,7 +25,7 @@ extern f32 D_8007B0A4;
         do { setPlayerState(newState & 0xFF); } while (0);
         return 1;
     }
-    D_8007B0A4 = gPlayerActor->unk6C;
+    gPlayerSweepFraction = gPlayerActor->unk6C;
     if (gPlayerActor->unk6C != *(f32 *)0x213ED8) {
         gPlayerActor->unk6C = *(f32 *)0x213ED8;
         gPlayerActor->unk44 &= ~0x400;

@@ -42,7 +42,7 @@ extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void updatePlayerDamage(void);
 u8 func_8026F8FC(void); u8 func_80272100(s32); void func_8027206C(s32, s32); void playerTurnDelta(Entity *);
 void func_80275B84(s32, f32); void mtxMulPoint(f32, f32, f32, f32 *, void *); void selectPlayerState(s32, s32, s32, s32);
-void func_80271F88(s32, s32); void setPlayerState(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
+void func_80271F88(s32, s32); void setPlayerState(s32); u8 tryMoveToLevelTarget(s32); u8 tryPlayerTargetState(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 updatePlayerAim(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
@@ -91,7 +91,7 @@ void updatePlayerAiming(s32, f32); u8 func_8028633C(f32);
     case 2:
         gPlayerActor->flags &= ~0x8000;
         func_80271F88(9, 75);
-        if (func_802725CC(6) != 1 && func_80272354(7, gWeaponTable[gPlayerActor->kind].unk10) != 1) {
+        if (tryMoveToLevelTarget(6) != 1 && tryPlayerTargetState(7, gWeaponTable[gPlayerActor->kind].unk10) != 1) {
             func_80270430(4);
         }
         break;

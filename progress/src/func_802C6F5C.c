@@ -1,6 +1,6 @@
 extern f32 D_8002D410[];
 extern s32 gInputFlags;
-extern char D_8002DBD0[];
+extern char gSlotObjects[];
 extern f32 gFragVelocityScale;
 extern char effectMatrices[];
 extern char levelTarget[];
@@ -27,7 +27,7 @@ void func_802C6F5C(void) {
         s = levelTarget;
         *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) + gFragVelocityScale * D_8002D410[1];
     }
-    q = D_8002DBD0;
+    q = gSlotObjects;
     if (*(s32 *)(q + 0xC) != 0 || *(s32 *)(q + 0x1C) != 0) {
         queueEffectRequest(levelTarget, effectMatrices, 0x61, 0xA, 0x28, 2);
     }

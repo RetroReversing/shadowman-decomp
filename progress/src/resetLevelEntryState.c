@@ -35,7 +35,7 @@ extern Level D_209890[];
 extern s32 currentLevel;
 extern s16 D_80044E9A;
 extern s32 gInputPressed;
-extern Unk2DBD0 D_8002DBD0[];
+extern Unk2DBD0 gSlotObjects[];
 void func_802255C0(void);
 void func_80268E6C(s32, s32);
 void func_80246F50(s32, s32);
@@ -107,8 +107,8 @@ void requestKindEffect(s32, s32, s32);
   } } while (0);
   (*(u16 *)&D_80044E9A) = 0;
   gInputPressed = 0;
-  D_8002DBD0[0].unkC = 0;
-  D_8002DBD0[1].unkC = 0;
+  gSlotObjects[0].unkC = 0;
+  gSlotObjects[1].unkC = 0;
 }
 
 

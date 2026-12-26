@@ -50,7 +50,7 @@ extern s32 D_800458F0;
 extern s8 D_8007AFBC;
 extern f32 D_8007B264, D_8007B268, D_8007B26C;
 extern s32 gFragTimeSteps[];
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s32 D_8004EC88[];
 extern s32 gInputFlags;
 extern S108 gWeaponTable[];
@@ -80,8 +80,8 @@ void func_802916D8(void);
 void func_802917BC(void);
 void selectBestPathNode(void);
 void func_80291AC8(s32);
-u8 func_80272354(s32, s32);
-u8 func_802725CC(s32);
+u8 tryPlayerTargetState(s32, s32);
+u8 tryMoveToLevelTarget(s32);
 void func_80271F88(s32, s32);
 void func_80270430(s32);
 void func_802776D8(s32);
@@ -164,9 +164,9 @@ void func_80290BE0(void) {
     }
     x = 0;
     if (func_80268AF8(5)) {
-        if (D_8002DBD0[1] == 10) x = D_8002DBD0[3] != 0;
-        if (D_8002DBD0[5] == 10) {
-            if (D_8002DBD0[7] != 0) x = 1;
+        if (gSlotObjects[1] == 10) x = gSlotObjects[3] != 0;
+        if (gSlotObjects[5] == 10) {
+            if (gSlotObjects[7] != 0) x = 1;
         }
     }
     updateAimWeaponState(0x30, 0x3D);
@@ -184,12 +184,12 @@ void func_80290BE0(void) {
         p8007AFF8 = gPlayerActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
-            if (func_80272354(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
+            if (tryPlayerTargetState(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
         }
         if (gPlayerActor->f3C != 2 && !(u8)x && gPlayerActor->f4F == 0) {
             s = (u16)gPlayerActor->f20;
             gPlayerActor->f20 = -1;
-            if (func_802725CC(6) == 1) {
+            if (tryMoveToLevelTarget(6) == 1) {
                 if (gPlayerActor->f3C != 3) break;
                 func_80291AC8(-1);
                 break;
@@ -305,7 +305,7 @@ L27C:
         }
         if (gPlayerActor->fC8 < 60.0f) {
             updatePlayerTurn(0x16);
-            if (func_80272354(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
+            if (tryPlayerTargetState(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
         }
         updateEntryAim(7, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
         updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);

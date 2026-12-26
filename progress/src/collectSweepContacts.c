@@ -43,16 +43,16 @@ typedef struct {
     CollisionData *coll;
 } Actor;
 
-extern CollEntry sweepContacts[1000];
-extern s32 sweepContactCount;
-extern void *sweepMesh;
+extern CollEntry gSweepContacts[1000];
+extern s32 gSweepContactCount;
+extern void *gSweepMesh;
 
 extern float sqrtf(float);
 
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void mtxRotateVec(void *, void *, void *);
 
-/* Collects collision records of `target` that lie within the swept sphere of `mover`, appending them to sweepContacts (capped at 1000 entries). */ void collectSweepContacts(Actor *mover, Actor *target, s32 firstRecord, s32 recordCount)
+/* Collects collision records of `target` that lie within the swept sphere of `mover`, appending them to gSweepContacts (capped at 1000 entries). */ void collectSweepContacts(Actor *mover, Actor *target, s32 firstRecord, s32 recordCount)
 {
     f32 sa[4];
     f32 sb[4];
@@ -117,7 +117,7 @@ s16 *__repair_phase_src;
         lz = localPos[2];
         sweepRadius = sa[3];
         col = target->coll;
-        sweepMesh = col;
+        gSweepMesh = col;
         rec = (CollRecord *)col->records + firstRecord;
         planes = col->planes;
         for (; recordCount != -1; recordCount--) {
@@ -133,13 +133,13 @@ s16 *__repair_phase_src;
                     dz = tmp * tmp;
                     rb = (f32)rec->radius * (f32)rec->radius;
                     if (dx + dy + dz < rb + scale) {
-                        if (sweepContactCount >= 1000) {
+                        if (gSweepContactCount >= 1000) {
                             return;
                         }
-                        sweepContacts[sweepContactCount].obj = sweepMesh;
-                        sweepContacts[sweepContactCount].record = rec;
-                        sweepContacts[sweepContactCount].owner = target;
-                        sweepContactCount++;
+                        gSweepContacts[gSweepContactCount].obj = gSweepMesh;
+                        gSweepContacts[gSweepContactCount].record = rec;
+                        gSweepContacts[gSweepContactCount].owner = target;
+                        gSweepContactCount++;
                     }
                 }
             }

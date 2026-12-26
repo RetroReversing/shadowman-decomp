@@ -33,7 +33,7 @@ typedef struct
 extern f32 gRotationMatrix[3][3];
 extern s32 gFragDecaySteps;
 extern void setYRotationMatrix(f32);
-extern f32 func_802403D4(Vec594A4 *, Vec594A4 *, f32);
+extern f32 sweepSegmentFiltered(Vec594A4 *, Vec594A4 *, f32);
 extern void func_8026E4CC(Actor594A4 *, s32);
 extern void releaseSoundEntry(s8 *);
 extern s8 *queuePointEffect(Vec594A4 *, s32, u16);
@@ -80,7 +80,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
     motion->pos = actor->pos;
     offset = motion->pos;
     offset.y -= *((f32 *) 0x2038AC);
-    height = func_802403D4(&motion->pos, &offset, 1.0f);
+    height = sweepSegmentFiltered(&motion->pos, &offset, 1.0f);
     motion->height = height;
     motion->travel = (f32) ((s32) height);
     actor->pos.y -= motion->height;
@@ -137,7 +137,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
       offset.y -= *((f32 *) 0x2038D4);
       releaseSoundEntry(motion->effect);
       motion->effect = NULL;
-      height = func_802403D4(&motion->pos, &offset, 1.0f);
+      height = sweepSegmentFiltered(&motion->pos, &offset, 1.0f);
       motion->height = height;
       motion->travel = (f32) ((s32) height);
       if (motion->travel != 0.0f)

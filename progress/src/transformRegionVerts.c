@@ -36,7 +36,7 @@ typedef struct
 extern XView *stepHeightState;
 extern SVtx *screenVerts;
 extern XVtx *regionClipFlags;
-extern XModel *sweepMesh;
+extern XModel *gSweepMesh;
 extern const f32 D_0020262C;
 /* Transforms a run of model vertices by a matrix into clip-space records with flags, projects them to screen, and returns the AND of their flags. */
 s16 transformRegionVerts(s32 firstVert, XMtx *mtx, s32 count, u16 *orFlagsOut)
@@ -51,7 +51,7 @@ s16 transformRegionVerts(s32 firstVert, XMtx *mtx, s32 count, u16 *orFlagsOut)
   andFlags = 0xFF;
   orFlags = 0;
   clipOut = &regionClipFlags[firstVert];
-  srcVert = &sweepMesh->verts[firstVert];
+  srcVert = &gSweepMesh->verts[firstVert];
   screenOut = &screenVerts[firstVert];
   i = 0;
   if (i < count)

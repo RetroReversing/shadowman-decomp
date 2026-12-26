@@ -6,7 +6,7 @@ extern s32 gInputFlags;
 extern EffectActor effectMatrices;
 extern EffectTarget levelTarget;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_802C413C(void);
+void queueLevelTargetEffect(void);
 void func_802C2CC0(void);
 void updateSurfaceContactState(void);
 void func_802CC190(void);
@@ -50,7 +50,7 @@ void updateEffectFromInput(void) {
         effectMatrices.parts->unk108 += (*(const f32 *)0x218530 - effectMatrices.parts->unk108) * *(const f32 *)0x218528;
     }
 
-    func_802C413C();
+    queueLevelTargetEffect();
     func_802C2CC0();
     updateSurfaceContactState();
     func_802CC190();

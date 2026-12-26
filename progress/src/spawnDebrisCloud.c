@@ -1,8 +1,8 @@
 f32 randomFloatRange(f32);
 void *allocParticle(s32, s32, void *);
 void *allocZeroed(s32, s32, s32);
-void *func_80299248(f32 *);
-extern s32 D_80036CC0;
+void *spawnDebrisPiece(f32 *);
+extern s32 gDebrisParticleType;
 
 typedef struct {
     u32 count;
@@ -26,60 +26,60 @@ typedef struct {
     s8 unk_73;
 } Obj_8029E4BC;
 
-void *spawnDebrisCloud(s32 arg0, f32 arg1) {
-    Obj_8029E4BC *obj;
-    List_8029E4BC *list;
+/* Spawns a debris cloud particle at origin and fills it with up to 20 spawned debris pieces with random velocities. */ /* Spawns a debris cloud particle at origin and fills it with up to 20 spawned debris pieces with random velocities. */ void *spawnDebrisCloud(s32 origin, f32 amount) {
+    Obj_8029E4BC *particle;
+    List_8029E4BC *pieces;
     u32 count;
     u32 i;
-    f32 vec[3];
+    f32 velocity[3];
 
-    obj = allocParticle(arg0, 0, &D_80036CC0);
-    if (obj != NULL) {
-        obj->unk_73 = 0;
-        obj->unk_0C = arg1;
-        obj->unk_50 = 600.0f;
-        obj->unk_54 = 600.0f;
-        obj->unk_4C = 1.0f;
-        obj->unk_24 = obj->unk_28 = obj->unk_2C = 0.0f;
-        count = arg1;
+    particle = allocParticle(origin, 0, &gDebrisParticleType);
+    if (particle != NULL) {
+        particle->unk_73 = 0;
+        particle->unk_0C = amount;
+        particle->unk_50 = 600.0f;
+        particle->unk_54 = 600.0f;
+        particle->unk_4C = 1.0f;
+        particle->unk_24 = particle->unk_28 = particle->unk_2C = 0.0f;
+        count = amount;
         if (count > 20) {
             count = 20;
-            obj->unk_4C = 2.0f;
+            particle->unk_4C = 2.0f;
         }
-        obj->unk_44 = allocZeroed(count * 4 + 8, 2, 0);
-        if (obj->unk_44 != NULL) {
+        particle->unk_44 = allocZeroed(count * 4 + 8, 2, 0);
+        if (particle->unk_44 != NULL) {
             i = 0;
-            list = obj->unk_44;
-            list->items = (void **)(list + 1);
-            list->count = count;
+            pieces = particle->unk_44;
+            pieces->items = (void **)(pieces + 1);
+            pieces->count = count;
             if (count != 0) {
                 do {
-                    vec[0] = randomFloatRange(30.0f);
-                    vec[1] = randomFloatRange(30.0f);
-                    vec[2] = randomFloatRange(30.0f);
-                    if (vec[0] < 0.0f) {
-                        vec[0] -= 15.0f;
+                    velocity[0] = randomFloatRange(30.0f);
+                    velocity[1] = randomFloatRange(30.0f);
+                    velocity[2] = randomFloatRange(30.0f);
+                    if (velocity[0] < 0.0f) {
+                        velocity[0] -= 15.0f;
                     } else {
-                        vec[0] += 15.0f;
+                        velocity[0] += 15.0f;
                     }
-                    if (vec[1] < 0.0f) {
-                        vec[1] -= 15.0f;
+                    if (velocity[1] < 0.0f) {
+                        velocity[1] -= 15.0f;
                     } else {
-                        vec[1] += 15.0f;
+                        velocity[1] += 15.0f;
                     }
-                    if (vec[2] < 0.0f) {
-                        vec[2] -= 15.0f;
+                    if (velocity[2] < 0.0f) {
+                        velocity[2] -= 15.0f;
                     } else {
-                        vec[2] += 15.0f;
+                        velocity[2] += 15.0f;
                     }
-                    list->items[i] = func_80299248(vec);
+                    pieces->items[i] = spawnDebrisPiece(velocity);
                     i++;
                 } while (i < count);
             }
         } else {
-            obj->unk_44 = NULL;
+            particle->unk_44 = NULL;
         }
     }
-    return obj;
+    return particle;
 }
 

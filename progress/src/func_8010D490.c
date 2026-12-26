@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V;
 typedef struct { s32 unk0; V pos; char pad[0x24]; } E;
 extern E *pathNodes;
-f32 func_802403D4(V *, V *, f32);
+f32 sweepSegmentFiltered(V *, V *, f32);
 
 s16 func_8010D490(V *arg0, s16 *list, s16 count_in) {
   s16 count;
@@ -30,7 +30,7 @@ s16 func_8010D490(V *arg0, s16 *list, s16 count_in) {
                 target.x = cur.x;
                 target.y = cur.y + *(f32 *)0x102038;
                 target.z = cur.z;
-                if (func_802403D4(&pos, &target, 10.0f) == 0.0f) {
+                if (sweepSegmentFiltered(&pos, &target, 10.0f) == 0.0f) {
                     best = dist;
                     result = list[count];
                 }

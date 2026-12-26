@@ -41,7 +41,7 @@ typedef struct {
 } SweepState;
 
 extern s32 sweepStartOnlyMode;
-extern SweepMesh *sweepMesh;
+extern SweepMesh *gSweepMesh;
 extern SweepState sweepState;
 extern s32 sweepFilterFlags;
 extern s32 sweepStopOnHit;
@@ -66,7 +66,7 @@ static inline void vecMA(f32 *out, f32 *a, f32 *b, f32 t) {
 }
 
 /* Sweeps the moving sphere in sweepState against triangles first..first+count-1 of
- * sweepMesh. Records the nearest hit, or only sets the hit flag when sweepStopOnHit is set. */
+ * gSweepMesh. Records the nearest hit, or only sets the hit flag when sweepStopOnHit is set. */
 void sweepMeshTriangles(s32 firstTri, s32 triCount) {
     f32 pos[3];
     Vec3 d;
@@ -89,7 +89,7 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
     if (sweepFilterFlags & 0x10) {
         want = 0x22;
     }
-    tri = &sweepMesh->tris[firstTri];
+    tri = &gSweepMesh->tris[firstTri];
     radius = sweepState.radius;
     for (triCount--; triCount != -1; triCount--) {
         if (want != 0 && !((tri->flags & 0x7F) & want)) {
@@ -100,7 +100,7 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
             tri++;
             continue;
         }
-        plane = &sweepMesh->planes[tri->plane];
+        plane = &gSweepMesh->planes[tri->plane];
         planeDist[0] = PLANE_DIST(plane, sweepState.start);
         if (planeDist[0] > 0.0f) {
             tri++;
@@ -141,7 +141,7 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
                         sweepState.pos[0] = pos[0];
                         sweepState.pos[1] = pos[1];
                         sweepState.pos[2] = pos[2];
-                        sweepState.mesh = sweepMesh;
+                        sweepState.mesh = gSweepMesh;
                         sweepState.t = planeDist[2];
                     }
                 }
@@ -159,7 +159,7 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
                         sweepState.pos[0] = sweepState.start[0];
                         sweepState.pos[1] = sweepState.start[1];
                         sweepState.pos[2] = sweepState.start[2];
-                        sweepState.mesh = sweepMesh;
+                        sweepState.mesh = gSweepMesh;
                     }
                     return;
                 }

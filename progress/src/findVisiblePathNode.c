@@ -12,7 +12,7 @@ typedef struct
   f32 z;
   u8 pad[0x24];
 } PathNode;
-f32 func_802403D4(void *, Vec3 *, f32);
+f32 sweepSegmentFiltered(void *, Vec3 *, f32);
 extern PathNode *pathNodes;
 extern u8 stepperSoundPos[];
 
@@ -57,9 +57,9 @@ s16 findVisiblePathNode(Vec3 *pos, s16 *list, s16 count)
           dst.x = cur.x;
           dst.z = cur.z;
           dst.y = cur.y + (50.0f);
-          if (func_802403D4(stepperSoundPos, &dst, radius) != 0.0f)
+          if (sweepSegmentFiltered(stepperSoundPos, &dst, radius) != 0.0f)
           {
-            if (func_802403D4(&src, &dst, radius) != 0.0f)
+            if (sweepSegmentFiltered(&src, &dst, radius) != 0.0f)
             {
  do { best = dist; } while (0);
               result = *p;

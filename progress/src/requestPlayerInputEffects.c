@@ -2,7 +2,7 @@ s32 queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 s32 sweepSegmentAgainstMesh(void *, f32 *, f32);
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern s32 D_8002DBD0;
+extern s32 gSlotObjects;
 extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
@@ -51,7 +51,7 @@ typedef struct { f32 x, y, z; } Vec3_9830;
     effectHeight = (*((f32 *) (((char *) target) + 0x1C))) + (*((f32 *) 0x2185CC));
     queueEffectRequest(target, &effectMatrices, 0x52, 0xA, 0x28, 2);
   }
-  statusBlock = &D_8002DBD0;
+  statusBlock = &gSlotObjects;
   if ((*((s32 *) (((char *) statusBlock) + 0x18))) != 0)
   {
     queueEffectRequest(target, &effectMatrices, 0x56, 0xA, 0x28, 2);

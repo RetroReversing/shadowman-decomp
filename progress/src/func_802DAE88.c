@@ -1,7 +1,7 @@
 extern s32 requestDmaSync(void *);
 extern s32 func_80116EB0(void *, void *, s32);
 extern s32 osRecvMesg(void *, void *, s32);
-extern char D_80059738[];
+extern char pulseState[];
 extern char gMenuState[];
 
 typedef struct {
@@ -20,6 +20,6 @@ void func_802DAE88(void) {
     } else {
         msg.sp10 = 1;
     }
-    func_80116EB0(D_80059738, &msg, 1);
+    func_80116EB0(pulseState, &msg, 1);
     osRecvMesg(gMenuState, sp28, 1);
 }

@@ -1,4 +1,4 @@
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s16 D_80075F58[];
 s32 func_80246F50();
 s32 func_8025FE34();
@@ -9,7 +9,7 @@ void func_802C0D88(s32 arg0, s32 arg1) {
     s16 *b;
     s32 t2, t3;
     if (arg1 != 1 || D_80075F58[0] != 0) {
-        a = D_8002DBD0;
+        a = gSlotObjects;
         t2 = a[1];
         if (t2 == -1) {
             b = D_80075F58;

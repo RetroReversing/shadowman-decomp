@@ -16,7 +16,7 @@ extern Info61DB8 D_203A3C[];
 extern Row61DB8 D_209890[];
 extern char D_20DC7C[];
 extern char D_20DC88[];
-extern void *activeObject;
+extern void *gActiveObject;
 extern s32 activeModelBank;
 extern Obj61DB8 *D_80072CB0;
 extern s8 D_80073330[];
@@ -52,8 +52,8 @@ static inline void unused61DB8(void) {
     if (objType == 0x171) {
         if (gameFlagIsSet(0xA0)) return 0;
     }
-    activeObject = findModelBankObject(activeModelBank, record->unk24);
-    if (activeObject == 0) return 0;
+    gActiveObject = findModelBankObject(activeModelBank, record->unk24);
+    if (gActiveObject == 0) return 0;
     modelSlotRequest(activeModelBank, record->unk24, 1);
     obj = spawnObjectFromDef(pos, vel, objType, record->unk18, record->unk1C, &D_203A10[objType]);
     if (obj != 0) {

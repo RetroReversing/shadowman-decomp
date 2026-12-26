@@ -30,7 +30,7 @@ extern Level *activeSkin;
 extern Shade *D_8005E9F8;
 extern s32 activeModelBank;
 extern Vec gSweepOffset;
-extern Model *sweepMesh;
+extern Model *gSweepMesh;
 extern SavedShade savedShades[];
 extern u32 savedShadeCount;
 extern s8 D_800755D9;
@@ -46,7 +46,7 @@ void addSpotLightToRooms(Spot *spot)
     s32 roomsLeft;
 
     if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
-    vertLight = allocVertexScratch(sweepMesh->numVerts);
+    vertLight = allocVertexScratch(gSweepMesh->numVerts);
     if (vertLight == NULL) return;
     room = activeSkin->rooms;
     falloffSlope = (spot->outer - spot->inner) / spot->range;
@@ -62,9 +62,9 @@ void addSpotLightToRooms(Spot *spot)
     spotPos.z = spot->pos.z - gSweepOffset.z;
     roomsLeft = activeSkin->numRooms;
     while (roomsLeft--) {
-        Group *group = &sweepMesh->groups[room->group];
-        Corner *corner = &sweepMesh->corners[group->firstCorner];
-        SVec *vert = &sweepMesh->verts[room->firstVert];
+        Group *group = &gSweepMesh->groups[room->group];
+        Corner *corner = &gSweepMesh->corners[group->firstCorner];
+        SVec *vert = &gSweepMesh->verts[room->firstVert];
         f32 radius, limitSq;
         delta.x = room->center.x - spotPos.x;
         delta.y = room->center.y - spotPos.y;

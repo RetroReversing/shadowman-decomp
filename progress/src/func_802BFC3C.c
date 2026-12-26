@@ -4,7 +4,7 @@ extern s32 D_8004563C;
 extern s16 D_80045640[][3];
 extern u8 D_8004AE48[];
 extern s32 currentLevel;
-extern u8 D_80075560[];
+extern u8 streamBuffers[];
 extern s32 D_800755CC[];
 extern u8 D_209890[];
 s32 func_8022C730();
@@ -34,7 +34,7 @@ void func_802BFC3C(void) {
         D_8004563C = 0;
     }
     s1 = D_800755CC;
-    func_8023B8B8(D_8004AE48, D_80045640[D_8004563C][0], D_80045640[D_8004563C][1], s1, D_80075560, 4);
+    func_8023B8B8(D_8004AE48, D_80045640[D_8004563C][0], D_80045640[D_8004563C][1], s1, streamBuffers, 4);
     if (D_8004563C != 0) {
         s0 = s1 - 0x19;
         s0[0x20] = func_8022C730(D_80045640[D_8004563C][2], s0[0x20], 0);

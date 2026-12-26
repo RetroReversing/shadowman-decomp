@@ -46,7 +46,7 @@ extern u16 D_80059400, D_80059402, D_80059404;
 extern u16 drawFaceTotal;
 extern View80225 *stepHeightState;
 extern Clip80225 *regionClipFlags;
-extern Model80225 *sweepMesh;
+extern Model80225 *gSweepMesh;
 s32 func_80224820(Model80225 *, u16, u16);
 
 /* Adds a face to the draw list for its material, the first time that material is seen. */
@@ -72,7 +72,7 @@ static inline void updateFace80225(Face80225 *face, s32 index)
     D_80059200[face->material] = index;
 }
 
-/* Walks the faces of one region of sweepMesh and adds the ones facing the view point to
+/* Walks the faces of one region of gSweepMesh and adds the ones facing the view point to
  * the draw lists. With checkClip set, faces are also tested against the clip flags. */
 void collectVisibleRegionFaces(Region80225 *region, u8 checkClip)
 {
@@ -94,7 +94,7 @@ void collectVisibleRegionFaces(Region80225 *region, u8 checkClip)
     D_800591F2 += region->countB;
     D_800591F4 += region->countC;
 
-    model = sweepMesh;
+    model = gSweepMesh;
     viewPos = stepHeightState;
     x = viewPos->x;
     y = viewPos->y;

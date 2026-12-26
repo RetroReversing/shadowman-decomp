@@ -1,5 +1,5 @@
 extern s32 gInputFlags;
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern f32 D_8003AD20;
 extern s32 effectMatrices;
 extern s32 levelTarget;
@@ -13,23 +13,23 @@ void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 void func_802CD170(void) {
     f32 f;
     func_802CC680();
-    if (D_8002DBD0[2] != 0) {
-        if (D_8002DBD0[6] != 0) f = *(f32 *)0x2187C0;
+    if (gSlotObjects[2] != 0) {
+        if (gSlotObjects[6] != 0) f = *(f32 *)0x2187C0;
         else f = *(f32 *)0x2187C4;
     } else {
-        if (D_8002DBD0[6] != 0) f = *(f32 *)0x2187C4;
+        if (gSlotObjects[6] != 0) f = *(f32 *)0x2187C4;
         else f = *(f32 *)0x2187C8;
     }
     updateEffectAnchorMotion(f);
     D_80075580 = 0;
-    if (D_8002DBD0[2] != 0) {
+    if (gSlotObjects[2] != 0) {
         f32 f_a1;
-        if (D_8002DBD0[6] != 0) f_a1 = *(f32 *)0x2187CC;
+        if (gSlotObjects[6] != 0) f_a1 = *(f32 *)0x2187CC;
         else f_a1 = *(f32 *)0x2187D0;
         D_8003AD20 = f_a1;
     } else {
         f32 f_a2;
-        if (D_8002DBD0[6] != 0) f_a2 = *(f32 *)0x2187D0;
+        if (gSlotObjects[6] != 0) f_a2 = *(f32 *)0x2187D0;
         else f_a2 = *(f32 *)0x2187D4;
         D_8003AD20 = f_a2;
     }

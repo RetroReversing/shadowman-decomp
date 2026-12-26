@@ -15,11 +15,11 @@ typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x10]; s32 unk8C; void *unk9
 typedef struct { u8 pad0[0xB0]; s32 unkB0; u8 padB4[0x12]; s16 unkC6; } A_BAEC;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xC]; s32 unk18; } B_BAEC;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_802403D4(Vec3_BAEC *, Vec3_BAEC *, f32);
+void sweepSegmentFiltered(Vec3_BAEC *, Vec3_BAEC *, f32);
 f32 getSweepObjectHeading(void *);
 extern A_BAEC D_80044EB0;
-extern B_BAEC D_8002DBD0;
-extern s32 sweepMesh;
+extern B_BAEC gSlotObjects;
+extern s32 gSweepMesh;
 extern Glob_BAEC sweepState;
 extern s32 sweepFilterFlags;
 extern char effectMatrices[];
@@ -38,14 +38,14 @@ void updateTargetSweepAim(void) {
     f32 prevX;
     f32 lockDist;
 
-    if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (D_8002DBD0.unk18 == 0 || D_8002DBD0.unk8 == 0)) {
+    if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (gSlotObjects.unk18 == 0 || gSlotObjects.unk8 == 0)) {
         target = &levelTarget;
         offset = target->pos;
         offset.y += *(f32 *)0x217FE4;
         offset.z += *(f32 *)0x217FE8;
         stepX = *(f32 *)0x217FE8;
         offset.x += stepX;
-        func_802403D4(&target->pos, &offset, stepX);
+        sweepSegmentFiltered(&target->pos, &offset, stepX);
         if (sweepState.unk78 == 0) {
             offsetSrc = &offset;
             stepY = *(f32 *)0x217FEC;
@@ -64,21 +64,21 @@ void updateTargetSweepAim(void) {
             offset.y += stepY;
             target->unk10 = prevX;
             sweepFilterFlags = 3;
-            func_802403D4(&offset, &aimPoint, stepX);
-            sweepMesh = sweepState.unk8C;
+            sweepSegmentFiltered(&offset, &aimPoint, stepX);
+            gSweepMesh = sweepState.unk8C;
             if (sweepState.unk90 != 0 && sweepState.unk78 != 0) {
                 lockDist = getSweepObjectHeading(sweepState.unk90);
                 target->unk1C = lockDist;
                 if (sweepState.unk98 != 0 && sweepState.unk98->unk18 == 2) {
                     target->unk1C = lockDist + sweepState.unk98->unk8->unk1C;
                 }
-                if (D_8002DBD0.unk8 == 0) {
-                    if (D_8002DBD0.unk18 == 0) {
+                if (gSlotObjects.unk8 == 0) {
+                    if (gSlotObjects.unk18 == 0) {
                         queueEffectRequest(&levelTarget, effectMatrices, 0x17, 0xA, 0x28, 2);
                     } else {
                         queueEffectRequest(&levelTarget, effectMatrices, 0x18, 0xA, 0x28, 2);
                     }
-                } else if (D_8002DBD0.unk18 == 0) {
+                } else if (gSlotObjects.unk18 == 0) {
                     queueEffectRequest(&levelTarget, effectMatrices, 0x19, 0xA, 0x28, 2);
                 }
                 return;

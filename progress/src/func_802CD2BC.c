@@ -1,4 +1,4 @@
-extern s32 gInputFlags, gInputPressed, D_8002DBD0[];
+extern s32 gInputFlags, gInputPressed, gSlotObjects[];
 extern f32 D_8003AD50;
 extern s32 effectMatrices;
 typedef struct { s32 pad[6]; s32 value; } Obj;
@@ -24,13 +24,13 @@ void func_802CD2BC(void) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
     if ((gInputFlags & 0x24) != 0x24 && !(gInputFlags & 0x800000))
         queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
-    if (D_8002DBD0[2]) {
-        if (D_8002DBD0[6]) {
+    if (gSlotObjects[2]) {
+        if (gSlotObjects[6]) {
             D_8003AD50 = *(f32 *)0x2187D8;
             return;
         }
         var_fv0 = *(f32 *)0x2187DC;
-    } else if (D_8002DBD0[6]) {
+    } else if (gSlotObjects[6]) {
         var_fv0 = *(f32 *)0x2187DC;
     } else {
         var_fv0 = *(f32 *)0x2187E0;

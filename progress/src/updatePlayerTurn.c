@@ -26,7 +26,7 @@ extern Vec playerAimTarget;
 extern Actor *gPlayerActor;
 extern f32 D_8007B008[];
 extern f32 D_8007B010;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 
 /* Turns the player toward its aim target. The turn ends when the timer runs out or
    the heading leaves the allowed range; otherwise the aim points are refreshed.
@@ -36,14 +36,14 @@ s32 updatePlayerTurn(s8 arg0) {
 
     if (!(gPlayerActor->statusFlags & 0x1000)) {
         gPlayerActor->flags |= 0x80000000;
-        D_8007B0A4 = gPlayerActor->turnTimer;
+        gPlayerSweepFraction = gPlayerActor->turnTimer;
         if (gPlayerActor->turnTimer == 0.0f) {
             gPlayerActor->flags &= ~0x400;
             gPlayerActor->turnTimer = -1.0f;
             return 0;
         }
         d = playerTurnDelta();
-        if (D_8007B0A4 > 0.0f || d < D_8007B008[1] || D_8007B010 < d) {
+        if (gPlayerSweepFraction > 0.0f || d < D_8007B008[1] || D_8007B010 < d) {
             Actor *a;
             Actor *a_b1;
             gPlayerActor->flags &= 0x7FFFFFFF;

@@ -60,7 +60,7 @@ s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
 void func_8028E3E8(f32, f32, f32, f32);
 void loadWeaponSlot(u8);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
 s32 selectPlayerState(s32, s32, s32, s32);
 void func_8028DEC0(void);
@@ -145,7 +145,7 @@ void func_8028D6A0(void)
         gPlayerActor->target.x = gPlayerActor->home.x;
         gPlayerActor->target.y = gPlayerActor->home.y;
         gPlayerActor->target.z = gPlayerActor->home.z;
-        D_8007B254 = func_802701A4(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 300.0f);
+        D_8007B254 = sqDistanceWithin(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 300.0f);
         if (D_8007B254 != -1.0f) {
             gPlayerActor->unkD0 = 0.0f;
             gPlayerActor->target.x = levelTarget.pos.x;

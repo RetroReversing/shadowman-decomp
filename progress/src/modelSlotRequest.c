@@ -47,12 +47,12 @@ extern volatile s32 D_800458D0;
 extern u16 D_800458E2;
 extern s32 D_8005E9C8;
 extern s32 D_8005E9DC;
-extern Object802D0B28 *activeObject;
+extern Object802D0B28 *gActiveObject;
 extern Skin802D0B28 *activeSkin;
 extern s32 D_8005E9F8;
 extern s32 D_8005EA08;
 extern s32 D_8005EA0C;
-extern Model802D0B28 *sweepMesh;
+extern Model802D0B28 *gSweepMesh;
 extern Entry802D0B28 *D_8007BEF0;
 extern s32 D_8007BEF8[], D_8007BF00[], D_8007BF08[], D_8007BF10[], D_8007BF18[], D_8007BF28[], D_8007BF30[];
 
@@ -62,7 +62,7 @@ extern s32 D_8007BEF8[], D_8007BF00[], D_8007BF08[], D_8007BF10[], D_8007BF18[],
    Returns 1 on success, 0 when nothing could be changed. */
 s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
 {
-    Object802D0B28 *old = activeObject;
+    Object802D0B28 *old = gActiveObject;
     s32 idx;
     s32 state;
 
@@ -76,18 +76,18 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 }
             }
         }
-        activeObject = findModelBankObject(bank, slot);
-        if (activeObject == NULL) {
-            activeObject = old;
+        gActiveObject = findModelBankObject(bank, slot);
+        if (gActiveObject == NULL) {
+            gActiveObject = old;
             return 0;
         }
-        sweepMesh = NULL;
+        gSweepMesh = NULL;
         D_8005EA0C = slot;
         D_8005E9C8 = 0;
         D_8005EA08 = 0;
         D_8005E9F8 = 0;
         D_8005E9DC = 0;
-        activeSkin = activeObject->unk6C;
+        activeSkin = gActiveObject->unk6C;
         return 1;
     case 0:
         if (D_8007BEF0[slot].a != NULL) {
@@ -95,32 +95,32 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 return 0;
             }
             if (D_8007BEF0[slot].a->unk3E != 3) {
-                activeObject = findModelBankObject(bank, slot);
-                if (activeObject == NULL) {
-                    activeObject = old;
+                gActiveObject = findModelBankObject(bank, slot);
+                if (gActiveObject == NULL) {
+                    gActiveObject = old;
                     return 0;
                 }
                 D_8005EA0C = slot;
-                activeSkin = activeObject->unk6C;
-                sweepMesh = activeObject->unk64;
-                activeSkin->unk14 = sweepMesh;
+                activeSkin = gActiveObject->unk6C;
+                gSweepMesh = gActiveObject->unk64;
+                activeSkin->unk14 = gSweepMesh;
                 D_800458D0 = D_8007BEF0[slot].unk1C;
-                sweepMesh->unk18 = D_8007BEF8[D_800458D0];
-                sweepMesh->unk14 = D_8007BF00[D_800458D0];
-                sweepMesh->unk1C = D_8007BF08[D_800458D0];
-                sweepMesh->unk20 = D_8007BF10[D_800458D0];
-                sweepMesh->unk24 = D_8007BF28[D_800458D0];
-                sweepMesh->unk28 = D_8007BF30[D_800458D0];
+                gSweepMesh->unk18 = D_8007BEF8[D_800458D0];
+                gSweepMesh->unk14 = D_8007BF00[D_800458D0];
+                gSweepMesh->unk1C = D_8007BF08[D_800458D0];
+                gSweepMesh->unk20 = D_8007BF10[D_800458D0];
+                gSweepMesh->unk24 = D_8007BF28[D_800458D0];
+                gSweepMesh->unk28 = D_8007BF30[D_800458D0];
                 activeSkin->unk10 = D_8007BF18[D_800458D0];
                 activeSkin->unk1C = D_800458E2;
-                sweepMesh->unk3E = 2;
-                D_8005E9C8 = sweepMesh->unk24;
-                D_8005EA08 = sweepMesh->unk38;
-                D_8005E9F8 = sweepMesh->unk28;
-                D_8005E9DC = sweepMesh->unk3A;
-                if (sweepMesh->unk12 == 0) {
-                    computeModelBounds(sweepMesh, sweepMesh->unkC);
-                    func_802315A0(sweepMesh, sweepMesh);
+                gSweepMesh->unk3E = 2;
+                D_8005E9C8 = gSweepMesh->unk24;
+                D_8005EA08 = gSweepMesh->unk38;
+                D_8005E9F8 = gSweepMesh->unk28;
+                D_8005E9DC = gSweepMesh->unk3A;
+                if (gSweepMesh->unk12 == 0) {
+                    computeModelBounds(gSweepMesh, gSweepMesh->unkC);
+                    func_802315A0(gSweepMesh, gSweepMesh);
                     func_802339EC();
                 }
                 return 1;
@@ -142,33 +142,33 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
             return modelSlotRequest(bank, slot, 0);
         }
         func_802D1834();
-        activeObject = findModelBankObject(bank, slot);
-        if (activeObject == NULL) {
-            activeObject = old;
+        gActiveObject = findModelBankObject(bank, slot);
+        if (gActiveObject == NULL) {
+            gActiveObject = old;
             return 0;
         }
         D_8005EA0C = slot;
-        activeSkin = activeObject->unk6C;
-        sweepMesh = activeObject->unk64;
-        activeSkin->unk14 = sweepMesh;
+        activeSkin = gActiveObject->unk6C;
+        gSweepMesh = gActiveObject->unk64;
+        activeSkin->unk14 = gSweepMesh;
         idx = recycleEffectPointSlot();
-        sweepMesh->unk18 = D_8007BEF8[idx];
-        sweepMesh->unk14 = D_8007BF00[idx];
-        sweepMesh->unk1C = D_8007BF08[idx];
-        sweepMesh->unk20 = D_8007BF10[idx];
-        sweepMesh->unk24 = D_8007BF28[idx];
-        sweepMesh->unk28 = D_8007BF30[idx];
+        gSweepMesh->unk18 = D_8007BEF8[idx];
+        gSweepMesh->unk14 = D_8007BF00[idx];
+        gSweepMesh->unk1C = D_8007BF08[idx];
+        gSweepMesh->unk20 = D_8007BF10[idx];
+        gSweepMesh->unk24 = D_8007BF28[idx];
+        gSweepMesh->unk28 = D_8007BF30[idx];
         activeSkin->unk10 = D_8007BF18[idx];
         activeSkin->unk1C = D_800458E2;
-        D_8005E9C8 = sweepMesh->unk24;
-        D_8005EA08 = sweepMesh->unk38;
-        D_8005E9F8 = sweepMesh->unk28;
-        D_8005E9DC = sweepMesh->unk3A;
-        loadEntityRecord(slot, idx, sweepMesh, activeSkin);
-        sweepMesh->unk3E = 2;
-        if (sweepMesh->unk12 == 0) {
-            computeModelBounds(sweepMesh, sweepMesh->unkC);
-            func_802315A0(sweepMesh, sweepMesh);
+        D_8005E9C8 = gSweepMesh->unk24;
+        D_8005EA08 = gSweepMesh->unk38;
+        D_8005E9F8 = gSweepMesh->unk28;
+        D_8005E9DC = gSweepMesh->unk3A;
+        loadEntityRecord(slot, idx, gSweepMesh, activeSkin);
+        gSweepMesh->unk3E = 2;
+        if (gSweepMesh->unk12 == 0) {
+            computeModelBounds(gSweepMesh, gSweepMesh->unkC);
+            func_802315A0(gSweepMesh, gSweepMesh);
             func_802339EC();
         }
         return 1;

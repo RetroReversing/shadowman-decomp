@@ -21,7 +21,7 @@ M2C_UNK func_80115EA0(M2C_UNK);                     /* extern */
 M2C_UNK func_80116200(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
 M2C_UNK func_8022D404();                            /* extern */
-M2C_UNK func_8022F430();                            /* extern */
+M2C_UNK initAnimCache();                            /* extern */
 M2C_UNK func_802305A0();                            /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80027940;
@@ -35,7 +35,7 @@ void func_80103210(s32 arg0) {
     initDmaManager();
     func_80104460();
     func_80107BC0();
-    func_8022F430();
+    initAnimCache();
     func_802305A0();
     func_8022D404();
     func_8021D5A0(arg0);

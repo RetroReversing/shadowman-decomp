@@ -84,7 +84,7 @@ f32 func_8011B7E0(f32, f32);
 ProjectVertex *allocTrailVertices(s32);
 void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
 void func_80239974(f32 *, f32 *, f32 *);
-f32 func_802403D4(ProjectVec *, ProjectVec *, f32);
+f32 sweepSegmentFiltered(ProjectVec *, ProjectVec *, f32);
 void func_8025DAB8(ProjectVec *, f32 *);
 ProjectTexture *effectGetHandle(s32);
 s32 modelSlotRequest(s32, s8, s32);
@@ -141,7 +141,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
 
     sweepFilterFlags = arg4;
-    hit = func_802403D4(&work.start, &work.end, 1.0f);
+    hit = sweepSegmentFiltered(&work.start, &work.end, 1.0f);
     glowTexture = effectGetHandle(0x1A);
     if (!glowTexture) return;
 

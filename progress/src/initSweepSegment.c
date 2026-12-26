@@ -17,7 +17,7 @@ typedef struct {
 extern Vec3f gSweepOffset;
 extern s32 sweepStopOnHit;
 
-void initSweepSegment(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
+/* Sets up a swept-sphere segment from one point to another, relative to gSweepOffset, with its bounds, length and reach, and resets the hit state. */ void initSweepSegment(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->from.x = from->x - gSweepOffset.x;
     sweep->from.y = from->y - gSweepOffset.y;
     sweep->from.z = from->z - gSweepOffset.z;

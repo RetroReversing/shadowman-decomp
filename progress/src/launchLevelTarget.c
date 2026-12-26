@@ -14,7 +14,7 @@ typedef struct {
     u8 padC[0xC];
     s32 unk18;
 } State5290;
-extern State5290 D_8002DBD0;
+extern State5290 gSlotObjects;
 extern f32 gRotationMatrix[];
 extern s32 gInputFlags;
 extern Obj5290 effectMatrices;
@@ -34,7 +34,7 @@ static inline void rotate5290(Vec5290 *v, f32 *m, Vec5290 *dst) {
 
 /* Launches the level target upward (a stronger launch when the player's input or state asks for it), queues its burst effect, and sets its state. */ void launchLevelTarget(void) {
     Vec5290 v;
-    if (D_8002DBD0.unk8 != 0 || D_8002DBD0.unk18 != 0 || (gInputFlags & 0x80)) {
+    if (gSlotObjects.unk8 != 0 || gSlotObjects.unk18 != 0 || (gInputFlags & 0x80)) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218488;
         v.z = *(f32 *)0x21848C;

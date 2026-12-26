@@ -1,6 +1,6 @@
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern s32 D_8002DBD0;
+extern s32 gSlotObjects;
 extern f32 D_8003AD88;
 extern s32 effectMatrices;
 extern s32 levelTarget[];
@@ -32,7 +32,7 @@ void func_802CD43C(void) {
         }
     }
     {
-        char *base = (char *)&D_8002DBD0;
+        char *base = (char *)&gSlotObjects;
         f32 v;
         if (*(s32 *)(base + 8) != 0) {
             if (*(s32 *)(base + 0x18) != 0) {

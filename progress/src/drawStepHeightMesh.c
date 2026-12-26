@@ -20,7 +20,7 @@ extern s16 D_80059404;
 extern V80226BCC D_80059410;
 extern s16 drawFaceTotal;
 extern O80226BCC *stepHeightState;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
@@ -28,7 +28,7 @@ extern s32 sweepMesh;
 void drawStepHeightMesh(void)
 {
     f32 matrix[4][4];
-    s32 sweep = sweepMesh;
+    s32 sweep = gSweepMesh;
     void *gfxMtx;
     s32 trailVtx;
     Gfx80226BCC *dl;

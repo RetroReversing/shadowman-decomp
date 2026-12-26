@@ -29,31 +29,31 @@ typedef struct {
     s32 unk_08;
 } Info_80234CE8;
 
-extern Obj_80234CE8 *activeObject;
+extern Obj_80234CE8 *gActiveObject;
 extern Info_80234CE8 *activeSkin;
-extern Ctx_80234CE8 *sweepMesh;
+extern Ctx_80234CE8 *gSweepMesh;
 extern s32 D_80061988;
 extern s32 D_80061978;
-extern s32 sweepContactCount;
+extern s32 gSweepContactCount;
 extern Pos_80234CE8 D_8005EA70;
 extern Vec_80234CE8 gSweepOffset;
-extern Row_80234CE8 sweepContacts[];
+extern Row_80234CE8 gSweepContacts[];
 void func_80234DC8(s32);
 
 s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
-    sweepMesh = activeObject->unk_64;
+    gSweepMesh = gActiveObject->unk_64;
     D_80061988 = activeSkin->unk_04;
     D_80061978 = activeSkin->unk_08;
     D_8005EA70.x = arg0->x;
     D_8005EA70.y = arg0->y;
     D_8005EA70.z = arg0->z;
     D_8005EA70.unk_0C = arg1;
-    if (sweepMesh->unk_3E == 2) {
+    if (gSweepMesh->unk_3E == 2) {
         D_8005EA70.x -= gSweepOffset.x;
         D_8005EA70.y -= gSweepOffset.y;
         D_8005EA70.z -= gSweepOffset.z;
         func_80234DC8(0);
-        sweepContacts[sweepContactCount].unk_00 = -1;
+        gSweepContacts[gSweepContactCount].unk_00 = -1;
     }
-    return sweepContactCount;
+    return gSweepContactCount;
 }

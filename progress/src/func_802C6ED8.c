@@ -18,13 +18,13 @@ M2C_UNK func_802C2F30();                            /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
 M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
-M2C_UNK func_802C413C();                            /* extern */
+M2C_UNK queueLevelTargetEffect();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern M2C_UNK effectMatrices;
 extern M2C_UNK levelTarget;
 
 void func_802C6ED8(void) {
-    func_802C413C();
+    queueLevelTargetEffect();
     func_802C37BC();
     updateEffectAnchorMotion(*(f32 *)0x218534);
     updateSurfaceContactState();

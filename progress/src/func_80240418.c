@@ -17,9 +17,9 @@ typedef struct {
     s32 unk78;
 } State418;
 
-extern Src418 *activeObject;
+extern Src418 *gActiveObject;
 extern s32 activeSkin;
-extern Obj418 *sweepMesh;
+extern Obj418 *gSweepMesh;
 extern State418 sweepState;
 extern s32 sweepHitFlag;
 extern s32 sweepStopOnHit;
@@ -35,10 +35,10 @@ s32 func_80240418(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     Obj418 *obj;
     s32 tmp;
 
-    obj = activeObject->unk64;
-    tmp = activeObject->unk6C;
+    obj = gActiveObject->unk64;
+    tmp = gActiveObject->unk6C;
     state->unk78 = 0;
-    sweepMesh = obj;
+    gSweepMesh = obj;
     activeSkin = tmp;
     if (obj == 0) {
         goto fail;

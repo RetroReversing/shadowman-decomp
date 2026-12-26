@@ -17,7 +17,7 @@ void modelSlotRequest(s32, s8, s32);
 void func_802D1F00(void);
 extern s8 D_8002C1BC;
 extern SC2A0 D_8002C2A0;
-extern SDBD0 D_8002DBD0;
+extern SDBD0 gSlotObjects;
 extern s32 D_8002DBD4;
 extern s32 D_800458F0;
 extern s32 D_800458F4;
@@ -62,10 +62,10 @@ s32 resetLevelRuntime(void) {
     D_80074F70[9] = camSnap->unk1E8[9];
     D_80074F70[10] = camSnap->unk1E8[10];
     D_80074F70[11] = camSnap->unk1E8[11];
-    requestKindEffect(D_8002DBD0.unk4, 0, 0);
-    requestKindEffect(D_8002DBD0.unk14, 1, 0);
+    requestKindEffect(gSlotObjects.unk4, 0, 0);
+    requestKindEffect(gSlotObjects.unk14, 1, 0);
     waitPiDmaDone();
-    if (D_8002DBD0.unk14 != -1 && D_80075F58.unk8 == D_8002DBD0.unk14) {
+    if (gSlotObjects.unk14 != -1 && D_80075F58.unk8 == gSlotObjects.unk14) {
         D_80075F58.unk8 = -1;
     }
     if (D_8002DBD4 != -1 && D_80075F58.unkA == D_8002DBD4) {

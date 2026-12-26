@@ -45,7 +45,7 @@ extern Vec802757B4 levelTarget[];
 extern Vec802757B4 playerAimOrigin;
 extern Vec802757B4 playerAimTarget;
 extern Actor802757B4 *gPlayerActor;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 
 /* When the player's target is in the weapon's range band: with fireFlag 0 it fires slot and returns 1; otherwise it aims the player's shot at the level target. Returns 0 if nothing was done. */ s32 tryPlayerAimOrFire(s32 slot, f32 fireFlag) {
     if (gPlayerActor->unk20 == -1 && gPlayerActor->unk14 <= 0 && gPlayerActor->unk4F < 2) {
@@ -61,7 +61,7 @@ extern f32 D_8007B0A4;
                 func_802753F0();
                 return 1;
             }
-            D_8007B0A4 = gPlayerActor->unk6C;
+            gPlayerSweepFraction = gPlayerActor->unk6C;
             if (gPlayerActor->unk6C != *(f32 *)0x214278) {
                 gPlayerActor->unk6C = *(f32 *)0x214278;
                 gPlayerActor->unk44 &= ~0x400;

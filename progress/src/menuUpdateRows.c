@@ -42,10 +42,10 @@ extern char D_2D6E08[], D_2D6E10[], D_2D6E24[], D_2D6E28[];
 
 void func_802D980C(MenuOwner *);
 void func_802D95CC(MenuOwner *, s32);
-void func_802D9400(MenuOwner *);
+void handleSaveSlotAction(MenuOwner *);
 void runTextPageHook(MenuOwner *);
-s32 func_80229AAC(MenuList *);
-MenuItem *func_80229AD8(MenuList *, s32);
+s32 menuListCount(MenuList *);
+MenuItem *menuListItemAt(MenuList *, s32);
 s32 func_801186D0(s32, const char *, ...);
 
 /* Per-frame update for a scrollable option menu: handles the option-row toggles and
@@ -59,10 +59,10 @@ void menuUpdateRows(MenuOwner *owner) {
     if (owner->menu == NULL) {
         return;
     }
-    selection = func_80229AAC(owner->menu);
+    selection = menuListCount(owner->menu);
     if (D_8007DC29) {
         if (gMenuState.option2) {
-            item = func_80229AD8(owner->menu, gMenuState.option2);
+            item = menuListItemAt(owner->menu, gMenuState.option2);
             item->flags &= 0xFF7F;
             gMenuState.alternate = 0;
             if (gMenuState.timer < 0x49 || !gMenuState.ready) {
@@ -74,7 +74,7 @@ void menuUpdateRows(MenuOwner *owner) {
             }
         }
         if (gMenuState.option1) {
-            item = func_80229AD8(owner->menu, gMenuState.option1);
+            item = menuListItemAt(owner->menu, gMenuState.option1);
             if (gMenuState.active) {
                 item->flags &= 0xFF7F;
             } else {
@@ -83,28 +83,28 @@ void menuUpdateRows(MenuOwner *owner) {
         }
         if ((gMenuNavFlags & 0x9000) && !(owner->flags & 0x80)) {
             if (selection == gMenuState.option0) {
-                if (!(func_80229AD8(owner->menu, selection)->flags & 0x80)) {
+                if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
                     func_802D95CC(owner, 0);
                 }
             } else if (selection == gMenuState.option2) {
-                if (!(func_80229AD8(owner->menu, selection)->flags & 0x80)) {
+                if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
                     func_802D95CC(owner, 2);
                 }
             } else if (selection == gMenuState.option1) {
-                if (!(func_80229AD8(owner->menu, selection)->flags & 0x80)) {
+                if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
                     func_802D95CC(owner, 1);
                 }
             } else if (selection == gMenuState.cancel) {
                 runTextPageHook(owner);
             } else if (selection >= gMenuState.start) {
-                func_802D9400(owner);
+                handleSaveSlotAction(owner);
             }
         } else if ((gMenuNavFlags & 0x4000) && !(owner->flags & 0x80)) {
             if (selection >= gMenuState.start) {
-                owner->menu->selected = func_80229AD8(owner->menu, gMenuState.selected);
+                owner->menu->selected = menuListItemAt(owner->menu, gMenuState.selected);
                 gMenuState.mode = 3;
             } else {
                 runTextPageHook(owner);
@@ -119,7 +119,7 @@ void menuUpdateRows(MenuOwner *owner) {
                 owner->menu->selected = owner->menu->selected->previous;
             }
         }
-        item = func_80229AD8(D_8007E074, gMenuState.start);
+        item = menuListItemAt(D_8007E074, gMenuState.start);
         for (selection = gMenuState.first; item != NULL; selection++) {
             if (selection >= 16) {
                 break;
@@ -151,7 +151,7 @@ void menuUpdateRows(MenuOwner *owner) {
             item = item->next;
         }
     } else if (selection >= gMenuState.start) {
-        owner->menu->selected = func_80229AD8(owner->menu, gMenuState.selected);
+        owner->menu->selected = menuListItemAt(owner->menu, gMenuState.selected);
         gMenuState.mode = 3;
     }
 }

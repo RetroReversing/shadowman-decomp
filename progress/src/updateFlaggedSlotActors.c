@@ -21,7 +21,7 @@ typedef struct { f32 x, y; } Pair_BD98;
 
 extern World_BD98 D_80044EB0;
 extern s32 D_80044E90;
-extern Mode_BD98 D_8002DBD0;
+extern Mode_BD98 gSlotObjects;
 extern Trace_BD98 sweepState;
 extern Anim_BD98 effectMatrices;
 extern Actor_BD98 levelTarget;
@@ -30,7 +30,7 @@ extern Vec3_BD98 effectTargetTravel;
 extern s32 effectSide;
 extern Actor_BD98 *followActor;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_802403D4(Vec3_BD98 *, Vec3_BD98 *, f32);
+void sweepSegmentFiltered(Vec3_BD98 *, Vec3_BD98 *, f32);
 void updateLevelTargetFollow(void);
 double sqrt(double);
 #define SQ(x) ((x) * (x))
@@ -67,13 +67,13 @@ double sqrt(double);
             player->motion.x = 0;
             player->motion.y = 0;
             player->motion.z = 0;
-            if (D_8002DBD0.unk8 == 0) {
-                if (D_8002DBD0.unk18 == 0) {
+            if (gSlotObjects.unk8 == 0) {
+                if (gSlotObjects.unk18 == 0) {
                     queueEffectRequest(player, &effectMatrices, 0x53, 0xA, 0x19, 2);
                 } else {
                     queueEffectRequest(player, &effectMatrices, 0x55, 0xA, 0x19, 2);
                 }
-            } else if (D_8002DBD0.unk18 == 0) {
+            } else if (gSlotObjects.unk18 == 0) {
                 queueEffectRequest(player, &effectMatrices, 0x54, 0xA, 0x19, 2);
             }
             dist = sqrt(SQ(player->position.x - actor->position.x) + SQ(player->position.y - actor->position.y) + SQ(player->position.z - actor->position.z));
@@ -124,7 +124,7 @@ double sqrt(double);
                     return;
                 }
             }
-            func_802403D4(&oldPos, &levelTarget.position, 1.0f);
+            sweepSegmentFiltered(&oldPos, &levelTarget.position, 1.0f);
             if (sweepState.hit) {
                 followActor = NULL;
                 queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x19, 2);
@@ -134,7 +134,7 @@ double sqrt(double);
             }
             testPos = levelTarget.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
-            func_802403D4(&levelTarget.position, &testPos, 5.0f);
+            sweepSegmentFiltered(&levelTarget.position, &testPos, 5.0f);
             if (!sweepState.hit || sweepState.model != followActor->model) {
                 followActor = NULL;
                 queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);

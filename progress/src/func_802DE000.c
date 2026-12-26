@@ -28,9 +28,9 @@ typedef struct {
 
 s32 contRamRead(void *, s32, u16, u8 *);
 s32 repairPakIdBlock(Pfs_802DE000 *, PackId_802DE000 *, PackId_802DE000 *);
-s32 func_802DE618(Pfs_802DE000 *, PackId_802DE000 *);
+s32 pfsRestoreIdBlock(Pfs_802DE000 *, PackId_802DE000 *);
 s32 pfsSelectBank(Pfs_802DE000 *);
-void func_802DEC84(u16 *, u16 *, u16 *);
+void pakIdChecksums(u16 *, u16 *, u16 *);
 
 s32 func_802DE000(Pfs_802DE000 *pfs) {
     u8 temp[32];
@@ -52,10 +52,10 @@ s32 func_802DE000(Pfs_802DE000 *pfs) {
     if (ret != 0) {
         return ret;
     }
-    func_802DEC84((u16 *)temp, &sum, &isum);
+    pakIdChecksums((u16 *)temp, &sum, &isum);
     id = (PackId_802DE000 *)temp;
     if (((PackId_802DE000 *)temp)->checksum != sum || ((PackId_802DE000 *)temp)->inverted_checksum != isum) {
-        ret = func_802DE618(pfs, id);
+        ret = pfsRestoreIdBlock(pfs, id);
         if (ret == 10) {
             ret = repairPakIdBlock(pfs, id, &newid);
             if (ret != 0) {

@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z, d; } NormBA800;
 typedef struct { u16 v; u16 pad[2]; } IdxBA800;
 typedef struct { u8 pad0[0x18]; s16 *verts; NormBA800 *norms; IdxBA800 *idx; } MeshBA800;
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 normal; } PolyBA800;
-extern MeshBA800 *sweepMesh;
+extern MeshBA800 *gSweepMesh;
 
 /* Tests a projected point against every edge of a sweep polygon. The dominant axis of the polygon normal picks the 2D plane; returns 0 as soon as the point is outside one edge, otherwise 1. */
 s32 testPointInSweepPoly(f32 pointU, f32 pointV, f32 pointW, PolyBA800 *poly) {
@@ -32,8 +32,8 @@ f32 __repair_phase_queryU;
     uCoords = 0;
     vCoords = uCoords;
     flipWinding = 0;
-    meshVerts = sweepMesh->verts;
-    normal = &sweepMesh->norms[poly->normal];
+    meshVerts = gSweepMesh->verts;
+    normal = &gSweepMesh->norms[poly->normal];
     edgesLeft = poly->count;
     absNx = __builtin_fabsf(normal->x);
     absNy = __builtin_fabsf(normal->y);
@@ -74,7 +74,7 @@ f32 __repair_phase_queryU;
     }
     if (!flipWinding) {
         edgesLeft--;
-        curIdx = &sweepMesh->idx[poly->first];
+        curIdx = &gSweepMesh->idx[poly->first];
         prevIdx = curIdx + (poly->count - 1);
         for (; edgesLeft != -1; edgesLeft--) {
 { f32 qu, qv, qs;            vertOffset = prevIdx->v * 3;
@@ -93,7 +93,7 @@ f32 __repair_phase_queryU;
         }
     } else {
         edgesLeft--;
-        prevIdx = &sweepMesh->idx[poly->first];
+        prevIdx = &gSweepMesh->idx[poly->first];
         curIdx = prevIdx + (poly->count - 1);
         for (; edgesLeft != -1; edgesLeft--) {
             a_b1 = prevIdx->v * 3;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8002DBD0[];
+extern char gSlotObjects[];
 extern int D_80075580;
 s32 queueEffectRequest();
 s32 func_80265348();
@@ -22,7 +22,7 @@ s32 func_802CD63C();
 s32 queueEffectRequest(void *, char *, s32, s32, s32, s32);
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern char D_8002DBD0[];
+extern char gSlotObjects[];
 extern char effectMatrices[];
 extern char levelTarget[];
 
@@ -31,7 +31,7 @@ extern char levelTarget[];
     void *effectCtl;
     f32 anchorSpeed;
     func_802CC680();
-    effectCtl = D_8002DBD0;
+    effectCtl = gSlotObjects;
     if (M2C_FIELD(effectCtl, s32 *, 8) != 0) {
         if (M2C_FIELD(effectCtl, s32 *, 0x18) != 0) {
             anchorSpeed = *(f32 *)0x2187F0;

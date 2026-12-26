@@ -57,7 +57,7 @@ extern u8 effectMatrices[], levelTarget[], stepperSoundPos[];
 
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
-void func_80231198(void *, f32, Vec48D18 *);
+void sampleKeyTrack(void *, f32, Vec48D18 *);
 void computeModelBounds(void *, void *);
 void applyActorScale(Actor48D18 *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
@@ -84,7 +84,7 @@ static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player, 
     player->track = trk;
     player->time = 0.0f;
     player->mode = 2;
-    func_80231198(player->track, player->time, &player->position);
+    sampleKeyTrack(player->track, player->time, &player->position);
     player->previous = player->position;
     func_80247600(object);
 }
@@ -163,7 +163,7 @@ modeZero:
             state->active = 1;
             state->mode = 1;
             state->owner = actor;
-            func_80231198(player->track, player->time, &player->position);
+            sampleKeyTrack(player->track, player->time, &player->position);
             player->previous = player->position;
             actor->height += player->position.y;
             actor->y += player->position.y;

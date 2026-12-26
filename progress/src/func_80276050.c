@@ -4,7 +4,7 @@ extern Ent gWeaponTable[];
 extern u8 *gPlayerMotion;
 extern u8 *gPlayerActor;
 extern struct { u8 p[0x78]; s32 f78; f32 f7C; f32 f80; f32 f84; u8 p2[4]; u8 *f8C; u8 *f90; } sweepState;
-s32 func_802403D4(Vec3 *, Vec3 *, f32);
+s32 sweepSegmentFiltered(Vec3 *, Vec3 *, f32);
 
 void func_80276050(void) {
     Vec3 a;
@@ -15,7 +15,7 @@ void func_80276050(void) {
     b.x = a.x;
     b.y = *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x214290;
     b.z = a.z;
-    func_802403D4(&a, &b, 5.0f);
+    sweepSegmentFiltered(&a, &b, 5.0f);
     if (sweepState.f78 != 0) {
         *(s32 *)(gPlayerActor + 0xDC) = *(s32 *)(sweepState.f8C + 0x1C) + *(u16 *)(sweepState.f90 + 8) * 0x10;
         *(f32 *)(gPlayerActor + 0xD8) = sweepState.f84;

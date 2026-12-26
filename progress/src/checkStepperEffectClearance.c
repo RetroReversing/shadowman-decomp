@@ -10,7 +10,7 @@ extern Group D_80044EB0[2];
 extern Rec30E40 D_80030E40;
 extern char effectMatrices[];
 extern char levelTarget[];
-extern PtrObj *sweepMesh;
+extern PtrObj *gSweepMesh;
 extern s32 D_800755F8;
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
@@ -42,16 +42,16 @@ s32 checkStepperEffectClearance(void)
       if (slotInfo == NULL) {
         break;
       }
-      sweepMesh = D_80044EB0[0].s[slotIndex].p;
-      meshPoint = &sweepMesh->f1C[slotInfo->index];
+      gSweepMesh = D_80044EB0[0].s[slotIndex].p;
+      meshPoint = &gSweepMesh->f1C[slotInfo->index];
       if (D_80044EB0[0].s[slotIndex].obj != NULL) {
         if (D_80044EB0[0].s[slotIndex].obj->f88 == 0) {
           if (meshPoint->y < -0.8f) {
             return 0;
           }
         } else {
-          sweepMesh = D_80044EB0[0].s[slotIndex].p;
-          meshPoint = &sweepMesh->f1C[slotInfo->index];
+          gSweepMesh = D_80044EB0[0].s[slotIndex].p;
+          meshPoint = &gSweepMesh->f1C[slotInfo->index];
           if (meshPoint != NULL) {
             localX = meshPoint->x;
             localY = meshPoint->y;

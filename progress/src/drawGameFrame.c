@@ -7,14 +7,14 @@ s32 findModelBankObject();
 void func_80232310();
 void func_802387D0();
 void func_8023934C();
-void func_80241EF8();
+void updatePaletteCycles();
 void emitStepperDisplayList();
 void func_80242E68();
 void updateTextScroll();
 void func_8022DEB0();
 void func_8025D540();
 void func_802610F4();
-void func_802688E8();
+void drawActiveActorOverlay();
 void func_80268F50();
 void func_80273634();
 void updateAndDrawObjects();
@@ -40,9 +40,9 @@ typedef struct { u32 w0; u32 w1; } Gfx;
 #define GFX(a, b) { Gfx *g = (*(Gfx **)&D_8005387C)++; g->w0 = (a); g->w1 = (b); }
 
 /* Draws one game frame: world, objects, effects, HUD overlays and the level-transition checks, in fixed draw order. */ void drawGameFrame(void) {
-    func_80241EF8();
+    updatePaletteCycles();
     func_802387D0();
-    func_802688E8();
+    drawActiveActorOverlay();
     emitStepperDisplayList();
     if (objectUpdatesPaused == 0) {
         func_80232310(findModelBankObject(activeModelBank, activeTeam));

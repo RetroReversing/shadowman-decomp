@@ -1,7 +1,7 @@
 u32 randomInt(void);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void buildObjectPoseMatrixAlt(void *, void *, void *);      /* extern */
-s32 func_802403D4(f32 *, f32 *, f32);           /* extern */
+s32 sweepSegmentFiltered(f32 *, f32 *, f32);           /* extern */
 void setPlayerState(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
 f32 func_802738C8(Vec3f71370, f32, f32);
@@ -208,7 +208,7 @@ void func_80271370(void) {
     sp28[0] += temp_v0->unk24;
     sp28[1] = sp18[1];
     sp28[2] += temp_v0->unk2C;
-    func_802403D4(sp18, sp28, (f32) gWeaponTable[gPlayerActor->unk40].unk3C);
+    sweepSegmentFiltered(sp18, sp28, (f32) gWeaponTable[gPlayerActor->unk40].unk3C);
     temp_f21 = (f32) sweepHitFlag;
     sweepStartOnlyMode = 0;
     if (!(gPlayerActor->unk10C->unk1C & 0x20)) {

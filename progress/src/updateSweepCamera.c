@@ -53,8 +53,8 @@ typedef struct
 extern Cam levelTarget;
 extern s32 effectMatrices;
 extern Game D_80044EB0;
-extern Entry sweepContacts[];
-extern s32 sweepMesh;
+extern Entry gSweepContacts[];
+extern s32 gSweepMesh;
 extern V3 effectTargetTravel;
 f32 sqrtf(f32, f32);
 f32 fabsf(f32);
@@ -86,8 +86,8 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
     offZ = a->pos.z - levelTarget.pos.z;
     if ((((((offX * offX) + (offY * offY)) + (offZ * offZ)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
-      sweepMesh = sweepContacts[D_80044EB0.unk178].a;
-      if (sweepContacts[D_80044EB0.unk178].actor == a)
+      gSweepMesh = gSweepContacts[D_80044EB0.unk178].a;
+      if (gSweepContacts[D_80044EB0.unk178].actor == a)
       {
         toActor.x = a->pos.x - levelTarget.pos.x;
         toActor.z = a->pos.z - levelTarget.pos.z;

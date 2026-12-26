@@ -3,7 +3,7 @@ typedef struct {u8 pad0[0x20];s16 unk20;u8 pad22[0x1A];u8 unk3C;u8 pad3D[3];u8 u
 typedef struct {u8 pad0[0x24];Vec pos;} Camera;
 typedef struct {u8 pad0[0x30];f32 unk30;u8 pad34[0x38];} Weapon;
 extern void func_802776D8(); extern void func_802753F0(void); extern void setPlayerAimLine(Vec,Vec,f32);
-extern Weapon gWeaponTable[]; extern Camera *gPlayerMotion; extern Vec levelTarget[]; extern Vec playerAimOrigin,playerAimTarget; extern Actor *gPlayerActor; extern f32 D_8007B0A4;
+extern Weapon gWeaponTable[]; extern Camera *gPlayerMotion; extern Vec levelTarget[]; extern Vec playerAimOrigin,playerAimTarget; extern Actor *gPlayerActor; extern f32 gPlayerSweepFraction;
 s32 func_802750B4(s32 arg0,f32 arg1) {
 if(gPlayerActor->unk3C==4) {
  if(arg1>0.0f) {
@@ -13,7 +13,7 @@ if(gPlayerActor->unk3C==4) {
  gPlayerActor->unk70.z=levelTarget[3].z;
  gPlayerActor->unk44|=0x40; func_802776D8(arg0&0xFF); func_802753F0(); return 1;
  }
- D_8007B0A4=gPlayerActor->unk6C;
+ gPlayerSweepFraction=gPlayerActor->unk6C;
  if(gPlayerActor->unk6C!=*(f32*)0x214250){gPlayerActor->unk6C=*(f32*)0x214250;gPlayerActor->unk44&=~0x400;}
  playerAimTarget.x=levelTarget[3].x; playerAimTarget.z=levelTarget[3].z; playerAimTarget.y=levelTarget[3].y+*(f32*)0x214254;
  playerAimOrigin.x=gPlayerMotion->pos.x; playerAimOrigin.y=gPlayerMotion->pos.y+gWeaponTable[gPlayerActor->unk40].unk30+*(f32*)0x214258; playerAimOrigin.z=gPlayerMotion->pos.z;

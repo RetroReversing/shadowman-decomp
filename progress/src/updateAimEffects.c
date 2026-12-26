@@ -19,7 +19,7 @@ typedef struct {
 } C7ABC_Vec;
 
 extern s32 gInputFlags;
-extern u8 D_8002DBD0[];
+extern u8 gSlotObjects[];
 extern u8 D_80030E40[];
 extern u8 D_80044EB0[];
 extern s32 sweepHitFlag;
@@ -60,7 +60,7 @@ f32 probeAimClearance(void *);
 
     horiz = (s32)sweepLevelTargetHeight(stepperSoundPos);
     vert = (s32)probeAimClearance(stepperSoundPos);
-    inputFlags = D_8002DBD0;
+    inputFlags = gSlotObjects;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
@@ -159,7 +159,7 @@ f32 probeAimClearance(void *);
                 if (func_802C7FF4() && func_802C7A50())
                     queueEffectRequest(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
             } else if (func_802C7FF4() && func_802C7A50()) {
-                exitFlags = D_8002DBD0;
+                exitFlags = gSlotObjects;
                 if (*(s32 *)(exitFlags + 8) != 0)
                     queueEffectRequest(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
                 else if (*(s32 *)(exitFlags + 0x18) != 0)

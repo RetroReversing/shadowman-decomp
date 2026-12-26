@@ -3,7 +3,7 @@ extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern f32 sweepNormalY;
-extern void *sweepMesh;
+extern void *gSweepMesh;
 
 void computeSweepSurfaceFrame(void *arg0) {
     f32 *p;
@@ -14,7 +14,7 @@ void computeSweepSurfaceFrame(void *arg0) {
     f32 nx;
     f32 nz;
 
-    p = (f32 *)((*(u16 *)((u8 *)arg0 + 8) * 0x10) + *(s32 *)((u8 *)sweepMesh + 0x1C));
+    p = (f32 *)((*(u16 *)((u8 *)arg0 + 8) * 0x10) + *(s32 *)((u8 *)gSweepMesh + 0x1C));
     x = -p[0];
     y = -p[1];
     z = -p[2];

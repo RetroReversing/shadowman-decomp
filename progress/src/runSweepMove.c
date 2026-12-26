@@ -44,12 +44,12 @@ extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, sweepNormalY;
 extern u16 sweepProbeFlags;
 extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
-extern SweepContact sweepContacts[];
+extern SweepContact gSweepContacts[];
 extern f32 D_80061960, D_80061964, D_80061968, sweepHitFraction, sweepBestFraction;
 extern s32 sweepHitIndex;
 extern s32 sweepHitProbe;
 extern u16 D_80061982;
-extern SweepMesh *sweepMesh;
+extern SweepMesh *gSweepMesh;
 extern void mtxMulPoint(f32, f32, f32, void *, void *);
 extern void transformVecByMatrix(f32, f32, f32, void *, void *);
 extern s32 sweepSphereAgainstMeshes(SweepVec *, SweepVec *, s32, s32);
@@ -125,7 +125,7 @@ void runSweepMove(Sweep *sweep, f32 bounce) {
                         s32 index = sweepHitIndex;
                         if (index != -1) {
                             probe->surface = ((u16 *)&sweepHitIndex)[1];
-                            probe->contacts[pass] = sweepContacts[index];
+                            probe->contacts[pass] = gSweepContacts[index];
                         } else {
                             probe->contacts[pass].mesh = 0;
                             probe->contacts[pass].transform = 0;
@@ -146,11 +146,11 @@ void runSweepMove(Sweep *sweep, f32 bounce) {
             break;
         }
         {
-            SweepMesh *mesh = sweepContacts[sweepHitIndex].mesh;
+            SweepMesh *mesh = gSweepContacts[sweepHitIndex].mesh;
             SweepHit *hit;
-            transform = sweepContacts[sweepHitIndex].transform;
-            hit = sweepContacts[sweepHitIndex].hit;
-            sweepMesh = mesh;
+            transform = gSweepContacts[sweepHitIndex].transform;
+            hit = gSweepContacts[sweepHitIndex].hit;
+            gSweepMesh = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
                 transformVecByMatrix(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
@@ -183,7 +183,7 @@ void runSweepMove(Sweep *sweep, f32 bounce) {
             sweep->contactId = D_80061982;
             x = D_80061960 + fx;
             y = D_80061964 + fy;
-            sweepNormalY = -sweepMesh->planes[hit->plane][1];
+            sweepNormalY = -gSweepMesh->planes[hit->plane][1];
             sweep->planeNormal = sweepNormalY;
             z = D_80061968 + fz;
             computeSweepSurfaceFrame(hit);
@@ -212,7 +212,7 @@ void runSweepMove(Sweep *sweep, f32 bounce) {
         vy = my * cosPitch + mz2 * sinPitch;
         vz = mx * -sinYaw + nx2 * cosYaw;
         /*B*/
-        if (sweepMesh->flags & 2) {
+        if (gSweepMesh->flags & 2) {
             mtxMulPoint(x, y, z, &rotated, D_8005EA60->matrix);
             x = rotated.x + D_8005EA60->origin.x;
             y = rotated.y + D_8005EA60->origin.y;

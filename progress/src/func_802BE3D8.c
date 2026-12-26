@@ -60,7 +60,7 @@ M2C_UNK updateLevelTargetZones(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK updateLockOnTargets();                            /* extern */
-M2C_UNK func_802C296C();                            /* extern */
+M2C_UNK refreshLockOnSelection();                            /* extern */
 M2C_UNK updateLevelTargetFollow();                            /* extern */
 M2C_UNK func_802CC1F0();                            /* extern */
 M2C_UNK modelSlotRequest(s32, s8, M2C_UNK);            /* extern */
@@ -72,7 +72,7 @@ extern s32 gInputFlags;
 extern u16 D_8002D422;
 extern s32 gInputPressed;
 extern u16 D_8002D426;
-extern M2C_UNK D_8002DBD0;
+extern M2C_UNK gSlotObjects;
 extern s32 D_80030E34;
 extern M2C_UNK D_80030E40;
 extern M2C_UNK D_8003A4F4;
@@ -378,7 +378,7 @@ void func_802BE3D8(void) {
             modelSlotRequest(activeModelBank, levelTarget.slot, 0);
             D_8006A5B8 = 0;
             {
-                s32 *p = (s32 *)&D_8002DBD0;
+                s32 *p = (s32 *)&gSlotObjects;
                 p[3] = 0;
                 p[7] = 0;
             }
@@ -502,7 +502,7 @@ block_19:
             D_8007BE18 = 0;
             D_8007BDFC = 0;
             updateLockOnTargets();
-            func_802C296C();
+            refreshLockOnSelection();
             updateEffectTargetAim();
             func_802BCA28();
             func_802BC2F4();

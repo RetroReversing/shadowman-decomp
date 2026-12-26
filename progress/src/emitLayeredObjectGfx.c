@@ -8,7 +8,7 @@ typedef struct {
     u32 seg4C;
 } Obj_802245B8;
 extern s32 stepHeightState;
-extern s32 D_80069838;
+extern s32 activeLightCount;
 extern u32 glowTexture;
 extern Gfx_802245B8 *D_8005387C;
 extern Gfx_802245B8 *D_80056998;
@@ -17,7 +17,7 @@ s32 func_802228F0(s32, f32 *);
 void *func_8021D4C0(void);
 void func_8011365C(f32 *, void *);
 Gfx_802245B8 *allocGfxWords(s32);
-Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
+Gfx_802245B8 *emitLightsGfx(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
 void func_80225660(u16);
 void func_802256EC(u16);
@@ -44,12 +44,12 @@ void emitLayeredObjectGfx(void *unused, Obj_802245B8 *obj) {
         return;
     }
     func_8011365C(worldMtx, mtxPtr);
-    if ((obj->flags.half & 8) && D_80069838 != 0) {
-        listStart = allocGfxWords(D_80069838 + 6);
+    if ((obj->flags.half & 8) && activeLightCount != 0) {
+        listStart = allocGfxWords(activeLightCount + 6);
         if (listStart == 0) {
             return;
         }
-        cursor = func_80238A54(listStart, worldMtx);
+        cursor = emitLightsGfx(listStart, worldMtx);
         maskA = 0x38;
     } else {
         listStart = allocGfxWords(4);

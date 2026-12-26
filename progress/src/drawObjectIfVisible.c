@@ -44,7 +44,7 @@ typedef struct {
 
 extern s32 glowTexture;
 extern View8023E2AC *stepHeightState;
-extern Model8023E2AC *sweepMesh;
+extern Model8023E2AC *gSweepMesh;
 extern u8 levelTarget[];
 
 void emitObjectDisplayLists(void *, s32);
@@ -68,7 +68,7 @@ void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
     Child8023E2AC *child;
     u8 *instMtx;
 
-    sweepMesh = obj->model;
+    gSweepMesh = obj->model;
     info = inst->info;
     if ((glowTexture = obj->visible) != 0) {
         func_802397D0(stepHeightState->mtx);
@@ -100,9 +100,9 @@ void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
                 clipMask &= 0xFFFD;
             }
             if (inst->extra != 0) {
-                func_8023EB4C(sweepMesh, inst);
+                func_8023EB4C(gSweepMesh, inst);
             }
-            if (sweepMesh->flags & 8) {
+            if (gSweepMesh->flags & 8) {
                 func_802383C0((u8 *) obj);
             }
             emitObjectDisplayLists(obj, (clipMask >> 1) & 1);

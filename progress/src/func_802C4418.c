@@ -9,7 +9,7 @@ void func_802C2CC0(void);
 void func_802C2F30(void);
 void updateSurfaceContactState(void);
 void func_802C3BC0(void);
-void func_802C413C(void);
+void queueLevelTargetEffect(void);
 void func_802C45AC(void);
 void func_802CC190(void);
 
@@ -32,7 +32,7 @@ void func_802C4418(void) {
     func_802C2CC0();
     func_802C3BC0();
     func_802C2F30();
-    func_802C413C();
+    queueLevelTargetEffect();
     updateSurfaceContactState();
     func_802CC190();
 }

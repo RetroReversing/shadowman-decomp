@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x3B]; u8 state; u8 pad3C[0x54]; u16 u90; u8 pad92[0xE]
 typedef struct { u8 pad0[0x24]; f32 pos[3]; } P45;
 extern G45 *gPlayerActor;
 extern P45 *gPlayerMotion;
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 s32 playPositionalSound();
 u32 randomInt(void);
 void func_80270E0C(f32);
@@ -43,7 +43,7 @@ void func_80284B3C(void);
             return;
         }
         gPlayerActor->a0--;
-        if (func_802701A4(gPlayerActor->c8, gPlayerActor->cc, gPlayerActor->d0, gPlayerMotion->pos[0], gPlayerMotion->pos[1], gPlayerMotion->pos[2], *(f32 *)0x214DA0) == *(f32 *)0x214DA4 && gPlayerActor->a0 > 0) {
+        if (sqDistanceWithin(gPlayerActor->c8, gPlayerActor->cc, gPlayerActor->d0, gPlayerMotion->pos[0], gPlayerMotion->pos[1], gPlayerMotion->pos[2], *(f32 *)0x214DA0) == *(f32 *)0x214DA4 && gPlayerActor->a0 > 0) {
             break;
         }
         if (gPlayerActor->u90 == 0) {

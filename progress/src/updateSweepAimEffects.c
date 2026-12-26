@@ -28,12 +28,12 @@ extern Obj levelTarget;
 extern Cam effectMatrices;
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern Flags D_8002DBD0;
+extern Flags gSlotObjects;
 extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
 extern f32 effectParticleIds;
 extern Player sweepState;
-extern Mdl *sweepMesh;
+extern Mdl *gSweepMesh;
 extern s32 D_80030E40;
 extern s32 D_800458B0;
 extern s32 D_80044E90;
@@ -57,14 +57,14 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     if (D_80044EC6 == 0) func_80265348();
     func_802CC680();
     if (!(gInputFlags & 1)) queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
-    if (D_8002DBD0.x8 != 0) {
-        if (D_8002DBD0.x18 != 0) {
+    if (gSlotObjects.x8 != 0) {
+        if (gSlotObjects.x18 != 0) {
             updateEffectAnchorMotion(K(0x218774));
             D_8003ACE8 = K(0x218778);
         } else {
             goto common;
         }
-    } else if (D_8002DBD0.x18 != 0) {
+    } else if (gSlotObjects.x18 != 0) {
     common:
         inputFlags = gInputFlags;
         if (D_8002DBD8 != 0) {
@@ -104,7 +104,7 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     func_802BAAF8(&aimLocal, &aimWorld, aimRadius);
     sweep = &sweepState;
     if (sweep->x78 != 0) {
-        sweepMesh = sweep->x8C;
+        gSweepMesh = sweep->x8C;
         if (fabsf(((Ent16 *)((u8 *)sweep->x8C->x1C + (sweep->x90->x8 << 4)))->y) < K(0x2187B0)) {
             aimWorld.y += K(0x2187B4);
             aimLocal.y += K(0x2187B4);

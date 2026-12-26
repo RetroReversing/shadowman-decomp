@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80231198(void *, f32, void *);         /* extern */
+M2C_UNK sampleKeyTrack(void *, f32, void *);         /* extern */
 extern f32 gFragVelocityScale;
 
 void func_80263D48(void *arg0) {
@@ -27,5 +27,5 @@ void func_80263D48(void *arg0) {
     if (temp_fv0f < temp_fv0) {
         M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_fv0 - temp_fv0f);
     }
-    func_80231198(temp_a0, (f32) (s32) M2C_FIELD(arg0, f32 *, 0xC), arg0);
+    sampleKeyTrack(temp_a0, (f32) (s32) M2C_FIELD(arg0, f32 *, 0xC), arg0);
 }

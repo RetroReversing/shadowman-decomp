@@ -1,7 +1,7 @@
 void *findModelBankObject(void *, s32);
-extern void *activeObject;
+extern void *gActiveObject;
 extern void *activeModelBank;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 
 void func_80233DC4(void) {
     s32 *node;
@@ -18,8 +18,8 @@ void func_80233DC4(void) {
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;
-            activeObject = r;
-            sweepMesh = v;
+            gActiveObject = r;
+            gSweepMesh = v;
         } while (cond != 0);
     }
 }

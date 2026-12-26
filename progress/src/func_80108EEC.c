@@ -8,7 +8,7 @@ extern s32 D_80044E90;
 extern Base D_80044EB0;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
-extern Dat *sweepMesh;
+extern Dat *gSweepMesh;
 void func_80239F50(void *, f32 *, void *);
 
 s32 func_80108EEC(void) {
@@ -36,8 +36,8 @@ s32 func_80108EEC(void) {
         if (c == NULL) {
             break;
         }
-        sweepMesh = D_80044EB0.ent[i].unk0;
-        a = sweepMesh->unk1C + c->unk8 * 16;
+        gSweepMesh = D_80044EB0.ent[i].unk0;
+        a = gSweepMesh->unk1C + c->unk8 * 16;
         if (a != NULL) {
             b = D_80044EB0.ent[i].unk4;
             if (b != NULL) {

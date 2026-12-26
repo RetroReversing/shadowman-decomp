@@ -131,7 +131,7 @@ extern Game *activeSkin;
 extern s32 D_800458F0;
 extern Obj *gPlayerMotion;
 extern Player *gPlayerActor;
-extern Ent *D_8007B1A0;
+extern Ent *gPlayerWeaponState;
 extern s16 D_8004EC26;
 extern u16 D_800273F0;
 extern u16 D_800273F4;
@@ -221,17 +221,17 @@ void func_80282AB0(void) {
     t->m40 = D_800273F0;
     t->m48 = D_800273F4;
     t->m20 = *(f32 *) 0x214C68;
-    D_8007B1A0 = t;
+    gPlayerWeaponState = t;
     if (D_8004EC80.m3 == 0) {
         if (D_8004EC26 == -1) {
             gPlayerMotion->m1C = func_80236880(&gPlayerMotion->m24, &stepperSoundPos);
             return;
         }
         t->m128 = 1;
-        D_8007B1A0->m12C = 1200;
+        gPlayerWeaponState->m12C = 1200;
         D_8004EC80.m3 = 1;
-        func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
-        D_8007B1A0->m28 = findNearestPathNode(&gPlayerMotion->m24, 2000.0f);
+        func_8010D13C(gPlayerWeaponState, (char *) gPlayerWeaponState + 0x74, &D_800331B8);
+        gPlayerWeaponState->m28 = findNearestPathNode(&gPlayerMotion->m24, 2000.0f);
         gPlayerActor->m44 &= ~0x40000;
         setPlayerState(2);
         func_80283994();
@@ -241,55 +241,55 @@ void func_80282AB0(void) {
     }
     playerTurnDelta();
     if (gPlayerActor->m3B != 1) {
-        func_8010C0E8(D_8007B1A0);
-        func_8010BF6C(D_8007B1A0);
+        func_8010C0E8(gPlayerWeaponState);
+        func_8010BF6C(gPlayerWeaponState);
     }
-    func_8010B800(D_8007B1A0);
+    func_8010B800(gPlayerWeaponState);
     v = gPlayerActor->m3B;
     if (v != 0 && v != 0xE && v != 0xD) {
         s = func_8010BABC(3);
         if ((u16) s != 0xFFFF && gPlayerActor->m3B != 0x14) {
-            D_8007B1A0->m2C = s;
-            D_8007B1A0->m13D = 0;
+            gPlayerWeaponState->m2C = s;
+            gPlayerWeaponState->m13D = 0;
             setPlayerState(0x14);
         }
         if ((D_8004EC88.m0 == gPlayerMotion || D_8004EC88.m4 == gPlayerMotion)
             && gPlayerActor->m3B != 0x15 && gPlayerActor->m3B != 0x16) {
-            D_8007B1A0->m13E += D_80052776;
-            if (D_8007B1A0->m13E >= 0x3D) {
+            gPlayerWeaponState->m13E += D_80052776;
+            if (gPlayerWeaponState->m13E >= 0x3D) {
                 setPlayerState(0x15);
                 if ((randomInt() & 1) && gPlayerActor->m80 > *(f32 *) 0x214C6C) {
                     setPlayerState(0x16);
                 }
-                D_8007B1A0->m13C = 0;
+                gPlayerWeaponState->m13C = 0;
             }
         } else {
-            D_8007B1A0->m13E = 0;
+            gPlayerWeaponState->m13E = 0;
         }
-        if (D_8007B1A0->m138 >= 8) {
-            Link *l = D_8007B1A0->m104;
-            if (l->mC != &D_80033620 && l != (Link *) ((char *) D_8007B1A0 + 0x74)) {
-                func_8010D1A0(D_8007B1A0);
-                func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0xBC, &D_80033620);
+        if (gPlayerWeaponState->m138 >= 8) {
+            Link *l = gPlayerWeaponState->m104;
+            if (l->mC != &D_80033620 && l != (Link *) ((char *) gPlayerWeaponState + 0x74)) {
+                func_8010D1A0(gPlayerWeaponState);
+                func_8010D13C(gPlayerWeaponState, (char *) gPlayerWeaponState + 0xBC, &D_80033620);
             }
         }
-        if (D_8007B1A0->m128 == 0) {
-            if (D_8007B1A0->m12C < 1200) {
-                D_8007B1A0->m12C += gFragDecaySteps;
+        if (gPlayerWeaponState->m128 == 0) {
+            if (gPlayerWeaponState->m12C < 1200) {
+                gPlayerWeaponState->m12C += gFragDecaySteps;
             } else {
-                D_8007B1A0->m128 = 1;
+                gPlayerWeaponState->m128 = 1;
             }
         }
         if (*(f64 *) 0x214C70 < __builtin_fabs(gPlayerMotion->m24.y - D_80075590)) {
-            D_8007B1A0->m140 += D_80052776;
-            if (D_8007B1A0->m140 >= 0x29) {
-                D_8007B1A0->m142 = 1;
+            gPlayerWeaponState->m140 += D_80052776;
+            if (gPlayerWeaponState->m140 >= 0x29) {
+                gPlayerWeaponState->m142 = 1;
             } else {
-                D_8007B1A0->m142 = 0;
+                gPlayerWeaponState->m142 = 0;
             }
         } else {
-            D_8007B1A0->m140 = 0;
-            D_8007B1A0->m142 = 0;
+            gPlayerWeaponState->m140 = 0;
+            gPlayerWeaponState->m142 = 0;
         }
     }
     if (!(gPlayerActor->m3B == 0xD || gPlayerActor->m3B == 0xE) || D_00209890[currentLevel].m8 == 1) {
@@ -337,58 +337,58 @@ void func_80282AB0(void) {
         return;
     case 2:
         gPlayerActor->m44 &= ~0x8000;
-        func_8010D9EC(D_8007B1A0->m104, D_8007B1A0);
+        func_8010D9EC(gPlayerWeaponState->m104, gPlayerWeaponState);
         break;
     case 12:
-        if (D_8007B1A0->m54 == 0) {
-            D_8007B1A0->m54 = 1;
-            D_8007B1A0->m4E = 0;
-            D_8007B1A0->m52 = 0;
+        if (gPlayerWeaponState->m54 == 0) {
+            gPlayerWeaponState->m54 = 1;
+            gPlayerWeaponState->m4E = 0;
+            gPlayerWeaponState->m52 = 0;
         }
         func_80274A90(2, &D_80033148, 4);
-        D_8007B1A0->m5D = 1;
+        gPlayerWeaponState->m5D = 1;
         break;
     case 20:
-        switch (D_8007B1A0->m13D) {
+        switch (gPlayerWeaponState->m13D) {
         case 0:
-            D_8007B1A0->m28 = -3;
-            D_8007B1A0->m13D++;
+            gPlayerWeaponState->m28 = -3;
+            gPlayerWeaponState->m13D++;
         case 1:
-            func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
-            if (updateWalkerSteering(D_8007B1A0) != 0) {
+            func_8010BD70(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
+            if (updateWalkerSteering(gPlayerWeaponState) != 0) {
                 setPlayerState(2);
             }
             break;
         }
         break;
     case 21:
-        func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
-        switch (D_8007B1A0->m13C) {
+        func_8010BD70(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
+        switch (gPlayerWeaponState->m13C) {
         case 0:
-            D_8007B1A0->m28 = -3;
-            if ((D_8007B1A0->m2C = func_8010D490(&gPlayerMotion->m24, D_8007B1A0->m44, D_8007B1A0->m48)) == -1) {
+            gPlayerWeaponState->m28 = -3;
+            if ((gPlayerWeaponState->m2C = func_8010D490(&gPlayerMotion->m24, gPlayerWeaponState->m44, gPlayerWeaponState->m48)) == -1) {
                 setPlayerState(2);
             }
-            D_8007B1A0->m13C++;
+            gPlayerWeaponState->m13C++;
             break;
         case 1:
-            if (updateWalkerSteering(D_8007B1A0) != 0) {
+            if (updateWalkerSteering(gPlayerWeaponState) != 0) {
                 setPlayerState(2);
             }
             break;
         }
         break;
     case 22:
-        func_8010BCF4(D_8007B1A0);
-        switch (D_8007B1A0->m13C) {
+        func_8010BCF4(gPlayerWeaponState);
+        switch (gPlayerWeaponState->m13C) {
         case 0:
-            func_8010BE98(D_8007B1A0, 9);
-            D_8007B1A0->m13C++;
+            func_8010BE98(gPlayerWeaponState, 9);
+            gPlayerWeaponState->m13C++;
             break;
         case 1:
             if (func_8010D988() != 0) {
-                func_8010BD70(D_8007B1A0, 8);
-                D_8007B1A0->m13C++;
+                func_8010BD70(gPlayerWeaponState, 8);
+                gPlayerWeaponState->m13C++;
             }
             break;
         case 2:
@@ -402,8 +402,8 @@ void func_80282AB0(void) {
         setPlayerState(2);
         break;
     }
-    func_8010E7D8(D_8007B1A0, &D_800337F4);
-    func_8010CDA8(gPlayerActor, D_8007B1A0);
+    func_8010E7D8(gPlayerWeaponState, &D_800337F4);
+    func_8010CDA8(gPlayerActor, gPlayerWeaponState);
     D_8004EC88.m0 = 0;
     D_8004EC88.m4 = 0;
 }

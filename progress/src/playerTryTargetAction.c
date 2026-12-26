@@ -14,7 +14,7 @@ extern Vec playerAimTarget;
 extern Actor *gPlayerActor;
 extern f32 D_8007B008[];
 extern f32 D_8007B010;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 
 /* Starts a targeted player action when the player is in range and facing the target, and runs its aim timer; returns 1 once the action has been triggered. */ s32 playerTryTargetAction(f32 distance, s32 actionId) {
     f32 turnDelta;
@@ -25,7 +25,7 @@ extern f32 D_8007B0A4;
             return 1;
         }
         turnDelta = playerTurnDelta(gPlayerActor);
-        D_8007B0A4 = gPlayerActor->unk6C;
+        gPlayerSweepFraction = gPlayerActor->unk6C;
         restValue = *(f32 *)0x213F30;
         if (gPlayerActor->unk6C != restValue) {
             gPlayerActor->unk6C = restValue;
@@ -44,7 +44,7 @@ extern f32 D_8007B0A4;
             playerAimOrigin.y = gPlayerMotion->pos.y + gWeaponTable[gPlayerActor->unk40].unk30 + *(f32 *)0x213F38;
             playerAimOrigin.z = gPlayerMotion->pos.z;
             setPlayerAimLine(playerAimOrigin, playerAimTarget, *(f32 *)0x213F3C);
-            if (D_8007B0A4 == 0.0f) {
+            if (gPlayerSweepFraction == 0.0f) {
                 gPlayerActor->unk54 = 1;
             }
         } else {

@@ -14,52 +14,52 @@ typedef struct
   f32 m34;
   f32 m38;
 } Rec;
-s32 updateWalkerPath(void *arg0, s32 arg1)
+/* Advances a walker along the path toward goalNode and reports the path state (0 = none, 1 = reached start, 2 = at goal, 3 = stepped to next node). */ s32 updateWalkerPath(void *walker, s32 goalNode)
 {
-  Rec *r = arg0;
-  s16 t;
-  s16 w;
-  if (arg1 != (-1))
+  Rec *rec = walker;
+  s16 node;
+  s16 goal;
+  if (goalNode != (-1))
   {
-    if (r->m28 == (-3))
+    if (rec->m28 == (-3))
     {
-      t = findNearestPathNode(gPlayerMotion + 0x24, 0x44FA0000);
-      r->m28 = t;
-      r->m2A = t;
+      node = findNearestPathNode(gPlayerMotion + 0x24, 0x44FA0000);
+      rec->m28 = node;
+      rec->m2A = node;
       {
         {
           {
             {
-              r->m30 = *((f32 *) (4 + (((char *) pathNodes) + (t * 0x34))));
+              rec->m30 = *((f32 *) (4 + (((char *) pathNodes) + (node * 0x34))));
             }
           }
         }
       }
-      r->m34 = *((f32 *) ((((char *) pathNodes) + (r->m2A * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) pathNodes) + (r->m2A * 0x34)) + 0xC));
+      rec->m34 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 0xC));
       return 1;
     }
-    r->m2C = arg1;
+    rec->m2C = goalNode;
     getPathSearchDepth();
-    runPathSearch(r->m2C, 0x23);
+    runPathSearch(rec->m2C, 0x23);
     pathPendingGoal = -1;
-    pathGoalNode = r->m2C;
-    w = r->m2C;
-    if (r->m28 == r->m2C)
+    pathGoalNode = rec->m2C;
+    goal = rec->m2C;
+    if (rec->m28 == rec->m2C)
     {
-      r->m2A = r->m2C;
-      r->m30 = *((f32 *) ((((char *) pathNodes) + (w * 0x34)) + 4));
-      r->m34 = *((f32 *) ((((char *) pathNodes) + (r->m2A * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) pathNodes) + (r->m2A * 0x34)) + 0xC));
+      rec->m2A = rec->m2C;
+      rec->m30 = *((f32 *) ((((char *) pathNodes) + (goal * 0x34)) + 4));
+      rec->m34 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 0xC));
       return 2;
     }
-    t = requestPathNextNode(r->m28, w);
-    r->m2A = t;
-    if (((u32) t) <= getPathSearchDepth())
+    node = requestPathNextNode(rec->m28, goal);
+    rec->m2A = node;
+    if (((u32) node) <= getPathSearchDepth())
     {
-      r->m30 = *((f32 *) ((((char *) pathNodes) + (t * 0x34)) + 4));
-      r->m34 = *((f32 *) ((((char *) pathNodes) + (t * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) pathNodes) + (t * 0x34)) + 0xC));
+      rec->m30 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 4));
+      rec->m34 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 0xC));
       return 3;
     }
     return 0;

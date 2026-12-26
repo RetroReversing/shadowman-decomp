@@ -15,7 +15,7 @@ extern s32 D_80033700;
 extern s32 D_80033738;
 extern void *gPlayerMotion;
 extern f32 D_80075590;
-extern void *D_8007B1A0;
+extern void *gPlayerWeaponState;
 
 /* Picks the entry list for an actor's animation roll: the kind comes from func_8010EA2C, the weights come from the actor's table at +0x120, and the entries are queued into a list. */
 s32 *chooseWeightedAnimEntry(void *actor) {
@@ -77,7 +77,7 @@ s32 *chooseWeightedAnimEntry(void *actor) {
                 func_8010D6D8(entries, &D_800336A8, &entryCount);
                 break;
             case 1:
-                if ((*(u8 *)((s8 *)D_8007B1A0 + 0x142)) == 0) {
+                if ((*(u8 *)((s8 *)gPlayerWeaponState + 0x142)) == 0) {
                     func_8010D6D8(entries, &D_80033208, &entryCount);
                     func_8010D6D8(entries, &D_80033270, &entryCount);
                     func_8010D6D8(entries, &D_80033270, &entryCount);

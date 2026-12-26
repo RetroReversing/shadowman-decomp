@@ -31,9 +31,9 @@ extern Sphere D_80044EB0[];
 extern ColliderSet D_800453D8;
 extern Vec3f gSweepOffset;
 extern f32 sweepNormalY;
-extern Candidate sweepContacts[];
-extern s32 sweepContactCount;
-extern Model *sweepMesh;
+extern Candidate gSweepContacts[];
+extern s32 gSweepContactCount;
+extern Model *gSweepMesh;
 extern World effectMatrices;
 extern Body levelTarget;
 extern s32 D_8007BE5C;
@@ -69,8 +69,8 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             flags[i] = 0;
         }
     }
-    for (n = 0; n < sweepContactCount; n++) {
-        obj = sweepContacts[n].object;
+    for (n = 0; n < gSweepContactCount; n++) {
+        obj = gSweepContacts[n].object;
         for (i = 0; i < 15; i++) {
             if (flags[i] == 0) {
                 continue;
@@ -79,7 +79,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if (flags[i] & 0x20) {
                     continue;
                 }
-                sweepMesh = sweepContacts[n].model;
+                gSweepMesh = gSweepContacts[n].model;
                 local.x = pos[i].x - gSweepOffset.x;
                 local.y = pos[i].y - gSweepOffset.y;
                 local.z = pos[i].z - gSweepOffset.z;
@@ -91,13 +91,13 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if ((flags[i] & 0x20) && cls->touch != D_247600) {
                     continue;
                 }
-                sweepMesh = obj->model;
-                local.x = pos[i].x - sweepContacts[n].object->pos.x;
-                local.y = pos[i].y - sweepContacts[n].object->pos.y;
-                local.z = pos[i].z - sweepContacts[n].object->pos.z;
+                gSweepMesh = obj->model;
+                local.x = pos[i].x - gSweepContacts[n].object->pos.x;
+                local.y = pos[i].y - gSweepContacts[n].object->pos.y;
+                local.z = pos[i].z - gSweepContacts[n].object->pos.z;
                 mtxRotateVec(&local, &local, obj->rot);
             }
-            plane = &sweepMesh->planes[sweepContacts[n].face->plane];
+            plane = &gSweepMesh->planes[gSweepContacts[n].face->plane];
             if (!(flags[i] & 1)) {
                 if (obj->actor != NULL) {
                     sweepNormalY = -plane->y * obj->rot[4];
@@ -111,7 +111,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             if ((effectMatrices.surfaces[effectMatrices.index].flags & 0x40) && i != 0 && i != 5) {
                 continue;
             }
-            if ((flags[i] & 0x10) && !(sweepContacts[n].face->type & 0x22)) {
+            if ((flags[i] & 0x10) && !(gSweepContacts[n].face->type & 0x22)) {
                 continue;
             }
             dist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
@@ -120,7 +120,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
-                if (testPointInSweepPoly(hit.x, hit.y, hit.z, sweepContacts[n].face)) {
+                if (testPointInSweepPoly(hit.x, hit.y, hit.z, gSweepContacts[n].face)) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {

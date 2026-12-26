@@ -40,7 +40,7 @@ extern s32 currentLevel;
 extern KindInfo gWeaponTable[];
 extern WeaponInfo D_209890[];
 extern s16 lastNearestNode;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 extern f32 D_8007B00C;
 extern f32 D_8007B010;
 
@@ -153,17 +153,17 @@ void func_802705B8(s32 arg0) {
         to.y += 100.0f;
     }
     from.z = gPlayerMotion->pos.z;
-    D_8007B0A4 = gPlayerActor->unk6C;
-    if (D_8007B0A4 == -1.0f) {
+    gPlayerSweepFraction = gPlayerActor->unk6C;
+    if (gPlayerSweepFraction == -1.0f) {
         setPlayerAimLine(from, to, 1.0f);
         return;
     }
     gPlayerActor->unk6C = -1.0f;
     gPlayerActor->unk44 &= ~0x400;
     if (gPlayerActor->unk48 & 0x1000) {
-        D_8007B0A4 = 1.0f;
+        gPlayerSweepFraction = 1.0f;
     }
-    if (D_8007B0A4 == 0.0f) {
+    if (gPlayerSweepFraction == 0.0f) {
         gPlayerActor->unk44 |= 0x40000000;
     }
     if (func_80276148() == 0) {
@@ -185,14 +185,14 @@ void func_802705B8(s32 arg0) {
         return;
     }
     if (D_209890[currentLevel].unk18 == 0) {
-        if (D_8007B0A4 > 0.0f) {
+        if (gPlayerSweepFraction > 0.0f) {
             gPlayerActor->unk44 &= ~0x40000000;
             func_80273FB8();
             return;
         }
-        D_8007B0A4 = 0.0f;
+        gPlayerSweepFraction = 0.0f;
     }
-    if (D_8007B0A4 > 0.0f) {
+    if (gPlayerSweepFraction > 0.0f) {
         gPlayerActor->unk44 &= ~0x40000000;
         if (func_80276148() != 9 && func_80276148() >= 7 && !(gPlayerActor->unk48 & 0x800) && gPlayerActor->unk4F == 0 &&
             (randomInt() & 0x7F) > 60) {

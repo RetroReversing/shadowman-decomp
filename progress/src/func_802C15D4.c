@@ -1,7 +1,7 @@
 typedef struct { s32 a; s32 b; s32 c; } Trip;
 typedef struct { s32 field_0; s32 field_4; u8 field_8; u8 pad_9[3]; Trip field_C; s32 field_18; f32 field_1C; f32 field_20; } Rec;
 extern Trip D_80045680;
-extern s32 D_8002DBD0[];
+extern s32 gSlotObjects[];
 extern s32 **gPointBuckets;
 extern f32 D_80044E9C;
 extern s32 D_80045678;
@@ -19,7 +19,7 @@ void func_802C15D4(s32 arg0) {
 
     for (i = 0; i < 0xE; i++) {
         rec = &D_8004568C[i];
-        if (rec->field_8 == 1 && D_8002DBD0[5] == rec->field_0) {
+        if (rec->field_8 == 1 && gSlotObjects[5] == rec->field_0) {
             D_80045678 = 0;
             D_8004567C = rec->field_4;
             D_80045680 = rec->field_C;

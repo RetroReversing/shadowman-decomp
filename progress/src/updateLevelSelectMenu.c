@@ -9,7 +9,7 @@ extern s32 D_25FB40;
 extern s8 D_8002C1BC;
 extern s32 gInputPressed;
 typedef struct { s32 a; s32 b; } Pair;
-extern u8 D_8002DBD0[];
+extern u8 gSlotObjects[];
 extern s32 D_80030C74;
 extern s32 chosenLevelIndex;
 extern Pair D_80044E84;
@@ -48,7 +48,7 @@ extern Ent levelSelectEntries[];
       if (levelSelectEntries[levelSelectIndex].flag != 0) {
         chosenLevelIndex = levelSelectIndex;
         {
-          u8 *p = D_8002DBD0;
+          u8 *p = gSlotObjects;
           D_80044E84.a = *(s32 *)(p + 4);
           D_80044E84.b = *(s32 *)(p + 0x14);
         }

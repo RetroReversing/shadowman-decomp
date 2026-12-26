@@ -6,9 +6,9 @@ typedef struct { u8 pad0[0xC]; Sph47 s; Node47 *nodes; u8 pad18[4]; Pln47 *plane
 typedef struct { u8 pad0[0x34]; s32 m34; u8 pad38[0x2C]; Obj47 *obj; } Owner47;
 typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;
 void worldToLocalPoint(s32, Vec47 *, void *);
-extern Hit47 sweepContacts[];
-extern s32 sweepContactCount;
-extern Obj47 *sweepMesh;
+extern Hit47 gSweepContacts[];
+extern s32 gSweepContactCount;
+extern Obj47 *gSweepMesh;
 
 /* Collects the mesh nodes whose spheres and planes touch a sphere at xform/radius. */
 void gatherSweepContacts(s32 xform, f32 radius, Owner47 *owner) {
@@ -29,16 +29,16 @@ void gatherSweepContacts(s32 xform, f32 radius, Owner47 *owner) {
     dist = dx * dx + dy * dy + dz * dz;
     if (dist < objRadiusSq + slack) {
         f32 planeReach = radius;
-        s32 count = sweepContactCount;
-        Hit47 *hit = &sweepContacts[count];
+        s32 count = gSweepContactCount;
+        Hit47 *hit = &gSweepContacts[count];
         Node47 *node;
         Pln47 *planes;
         s32 remaining;
 
-        sweepMesh = owner->obj;
-        node = sweepMesh->nodes;
-        remaining = sweepMesh->count;
-        planes = sweepMesh->planes;
+        gSweepMesh = owner->obj;
+        node = gSweepMesh->nodes;
+        remaining = gSweepMesh->count;
+        planes = gSweepMesh->planes;
         while (--remaining != -1) {
             if (!(node->flags & 1)) {
                 Pln47 *plane = &planes[node->plane];
@@ -52,7 +52,7 @@ void gatherSweepContacts(s32 xform, f32 radius, Owner47 *owner) {
                         if (count >= 1000) {
                             break;
                         }
-                        hit->obj = sweepMesh;
+                        hit->obj = gSweepMesh;
                         hit->node = node;
                         hit->owner = owner;
                         hit++;
@@ -62,6 +62,6 @@ void gatherSweepContacts(s32 xform, f32 radius, Owner47 *owner) {
             }
             node++;
         }
-        sweepContactCount = count;
+        gSweepContactCount = count;
     }
 }

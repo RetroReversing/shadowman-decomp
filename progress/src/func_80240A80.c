@@ -1,7 +1,7 @@
 s32 func_80240918(void *);
 u16 sweepMeshTriangles(u16, u16);
 extern void *activeSkin;
-extern void *sweepMesh;
+extern void *gSweepMesh;
 extern u8 sweepState;
 void func_80240A80(s32 arg0) {
     u8 *temp_s0;
@@ -21,7 +21,7 @@ char __repair_stack_padding[8];
         } else {
             temp_s0_2 = *(u8 **)((u8 *)activeSkin + 4) + (arg0 * 0x22);
             if (func_80240918(temp_s0_2 + 0xE) != 0) {
-                temp_v1 = *(u8 **)((u8 *)sweepMesh + 0x1C) + (*(s16 *)temp_s0_2 * 0x10);
+                temp_v1 = *(u8 **)((u8 *)gSweepMesh + 0x1C) + (*(s16 *)temp_s0_2 * 0x10);
                 dot = (*(f32 *)(s1 + 0) * *(f32 *)temp_v1) + (*(f32 *)(s1 + 4) * *(f32 *)(temp_v1 + 4)) + (*(f32 *)(s1 + 8) * *(f32 *)(temp_v1 + 8)) + *(f32 *)(temp_v1 + 0xC);
                 *(f32 *)((u8 *)__builtin_frame_address(0) + 0x10) = dot;
                 if (dot < 0.0f) {

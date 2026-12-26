@@ -16,7 +16,7 @@ M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /*
 s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
-M2C_UNK func_802C413C();                            /* extern */
+M2C_UNK queueLevelTargetEffect();                            /* extern */
 M2C_UNK updateLockOnAimYaw();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
@@ -29,7 +29,7 @@ void func_802C6664(void) {
     if (func_802654BC() != 0) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x2D, 2);
     }
-    func_802C413C();
+    queueLevelTargetEffect();
     if (((gInputFlags & 0x28) != 0x28) && !(gInputFlags & 0x01000000)) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
     }

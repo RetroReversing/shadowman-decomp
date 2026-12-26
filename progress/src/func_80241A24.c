@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *activeObject;
+extern void *gActiveObject;
 
 typedef struct { float field_0; float field_4; float field_8; float field_C; float field_10; float field_14; unsigned char pad_18[104]; float field_80; float field_84; float field_88; } __repair_record_arg0;
 void func_80241A24(void *arg0) {
     void **__base_D_8005E9EC;
-    __base_D_8005E9EC = &activeObject;
+    __base_D_8005E9EC = &gActiveObject;
     ((__repair_record_arg0*)arg0)->field_0 = (f32) (((__repair_record_arg0*)arg0)->field_0 + M2C_FIELD((*__base_D_8005E9EC), f32 *, 0x24));
     ((__repair_record_arg0*)arg0)->field_C = (f32) (((__repair_record_arg0*)arg0)->field_C + M2C_FIELD((*__base_D_8005E9EC), f32 *, 0x24));
     ((__repair_record_arg0*)arg0)->field_80 = (f32) (((__repair_record_arg0*)arg0)->field_80 + M2C_FIELD((*__base_D_8005E9EC), f32 *, 0x24));

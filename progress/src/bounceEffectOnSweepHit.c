@@ -8,7 +8,7 @@ extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 extern s8 D_8007BD5C;
 extern EffectBank *currentOwnerType;
 extern Vec3f D_8007DB88;
@@ -46,7 +46,7 @@ void bounceEffectOnSweepHit(Effect *effect, Hit *hit)
         effect->pos.z += dir.z * travelled;
         bounceFactor = currentOwnerType->types[effect->type].bounce;
         remaining = travelLen - travelled;
-        sweepMesh = hit->mesh;
+        gSweepMesh = hit->mesh;
         computeSweepSurfaceFrame(hit->face);
         reflX = dir.x; reflY = dir.y; reflZ = dir.z;
         a = reflX*D_8005EA44 + reflZ*-D_8005EA4C;

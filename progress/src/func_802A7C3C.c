@@ -17,16 +17,16 @@ typedef struct {
 } Data802A7C3C;
 
 s32 func_80268E6C(s32, s32);
-extern Slot802A7C3C D_8002DBD0[];
+extern Slot802A7C3C gSlotObjects[];
 extern Data802A7C3C pendingLevel;
 
 s32 func_802A7C3C(void)
 {
     s32 i;
 
-    if (D_8002DBD0[0].state == 0xA) {
+    if (gSlotObjects[0].state == 0xA) {
         i = 0;
-    } else if (D_8002DBD0[1].state == 0xA) {
+    } else if (gSlotObjects[1].state == 0xA) {
         i = 1;
     } else {
         return 0;

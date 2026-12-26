@@ -40,7 +40,7 @@ typedef struct {
     f32 plane_y;
 } S_Hit_2416BC;
 
-extern S_World_2416BC *sweepMesh;
+extern S_World_2416BC *gSweepMesh;
 extern S_Hit_2416BC sweepState;
 extern s32 sweepFilterFlags;
 
@@ -55,7 +55,7 @@ void sweepStartHitTriangles(s32 arg0, s32 arg1) {
     s32 pi;
     f32 y;
 
-    tri = &sweepMesh->triangles[arg0];
+    tri = &gSweepMesh->triangles[arg0];
     i = arg1 - 1;
     if (arg1 != 0) {
         do {
@@ -63,7 +63,7 @@ void sweepStartHitTriangles(s32 arg0, s32 arg1) {
         if (!f || (sweepFilterFlags & 4)) {
             if (spherePolyBoundsTest((u8 *)tri, &sweepState.x, sweepState.radius) != 0) {
                 do { pi = tri->plane;
-                     plane = sweepMesh->planes;
+                     plane = gSweepMesh->planes;
                      plane += pi;
                      d[0] = sweepState.x * plane->nx
                           + sweepState.y * plane->ny
@@ -72,14 +72,14 @@ void sweepStartHitTriangles(s32 arg0, s32 arg1) {
                 if (d[0] < 0.0f) {
                     d[0] = -d[0];
                     if (d[0] < sweepState.radius) {
-                        y = sweepMesh->planes[tri->plane].ny;
+                        y = gSweepMesh->planes[tri->plane].ny;
                         sweepState.hit = 1;
                         sweepState.nx = sweepState.x;
                         sweepState.ny = sweepState.y;
                         sweepState.nz = sweepState.z;
                         sweepState.dist = 0.0f;
                         sweepState.tri = tri;
-                        sweepState.world = sweepMesh;
+                        sweepState.world = gSweepMesh;
                         sweepState.plane_y = y;
                         return;
                     }

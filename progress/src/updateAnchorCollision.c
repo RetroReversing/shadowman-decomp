@@ -96,7 +96,7 @@ extern SceneState effectMatrices;
 extern ViewState levelTarget;
 extern Vec3 D_8007BDA8;
 extern Vec3 effectTargetTravel;
-extern Mesh *sweepMesh;
+extern Mesh *gSweepMesh;
 extern f32 gSweepOffset[];
 extern s16 D_80075546;
 extern u32 gInputFlags;
@@ -170,7 +170,7 @@ inline static f32 inline_fn(f32 arg0)
       {
         break;
       }
-      sweepMesh = mesh;
+      gSweepMesh = mesh;
       vertex = &mesh->vertices[region->vertex];
       if (vertex == NULL)
       {
@@ -206,8 +206,8 @@ inline static f32 inline_fn(f32 arg0)
       {
         goto next_entry;
       }
-      faces = &sweepMesh->faces[region->firstFace];
-      heights = sweepMesh->heights;
+      faces = &gSweepMesh->faces[region->firstFace];
+      heights = gSweepMesh->heights;
       j = 1;
       top = heights[faces->index].height;
       count = region->count;

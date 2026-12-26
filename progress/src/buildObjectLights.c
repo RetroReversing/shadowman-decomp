@@ -8,8 +8,8 @@ typedef struct { u8 r, g, b, pad3, r2, g2, b2, pad7; s8 x, y, z, padB; u8 padC[4
 typedef struct { u8 r, g, b, pad3, r2, g2, b2, pad7; } Ambient;
 typedef struct { Ambient ambient; Light lights[6]; } Lights;
 typedef struct { s16 id; s16 unk2; Vec pos; f32 unk10; f32 range; f32 unk18; u8 r, g, b, a; u8 pad20[0x3C]; } PointLight;
-extern Lights *D_80069750;
-extern s32 D_80069838;
+extern Lights *activeLights;
+extern s32 activeLightCount;
 extern Color D_80069730, D_8005E9E4;
 extern f32 D_8002D2C8, D_8002D2CC, D_8002D2D0;
 extern PointLight *gFragPool;
@@ -24,12 +24,12 @@ void *allocVertexScratch(s32);
     PointLight *p;
     u32 i;
 
-    D_80069838 = 0;
-    buf = D_80069750 = allocVertexScratch(0x68);
+    activeLightCount = 0;
+    buf = activeLights = allocVertexScratch(0x68);
     if (buf == NULL) return;
-    D_80069750->ambient.r = D_80069750->ambient.r2 = D_80069730.r;
-    D_80069750->ambient.g = D_80069750->ambient.g2 = D_80069730.g;
-    D_80069750->ambient.b = D_80069750->ambient.b2 = D_80069730.b;
+    activeLights->ambient.r = activeLights->ambient.r2 = D_80069730.r;
+    activeLights->ambient.g = activeLights->ambient.g2 = D_80069730.g;
+    activeLights->ambient.b = activeLights->ambient.b2 = D_80069730.b;
     light = buf->lights;
     if (obj->flags & 8) {
         light->r = light->r2 = D_8005E9E4.r;
@@ -39,7 +39,7 @@ void *allocVertexScratch(s32);
         light->y = -D_8002D2CC * 127.0f;
         light->z = -D_8002D2D0 * 127.0f;
         light++;
-        D_80069838++;
+        activeLightCount++;
     }
     if (obj->flags & 4) {
         SVec *c = &obj->model->center;
@@ -70,8 +70,8 @@ pos.x = x; pos.z = z;}
                 light->y = d.y * dist;
                 light->z = d.z * dist;
                 light++;
-                D_80069838++;
-                if (D_80069838 >= 6) break;
+                activeLightCount++;
+                if (activeLightCount >= 6) break;
             }
         }
     }

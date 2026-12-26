@@ -8,13 +8,13 @@ void worldToLocalPoint();
 s32 spherePolyBoundsTest(SweepHit *, SweepVec *, f32);
 extern f32 sweepNormalY;
 extern u16 sweepProbeFlags;
-extern SweepContact sweepContacts[];
-extern s32 sweepContactCount;
+extern SweepContact gSweepContacts[];
+extern s32 gSweepContactCount;
 extern f32 sweepHitFraction;
 extern f32 sweepBestFraction;
 extern s32 sweepHitIndex;
 extern s32 sweepHitProbe;
-extern SweepMesh *sweepMesh;
+extern SweepMesh *gSweepMesh;
 
 /* Sweeps a sphere of `radius` from `start` to `end` against the sweep contacts and
  * records the nearest hit (index, fraction, probe). Returns 1 if any contact was hit. */
@@ -30,14 +30,14 @@ s32 sweepSphereAgainstMeshes(SweepVec *start, SweepVec *end, f32 radius, u16 pro
 
     found = 0;
     lastTransform = NULL;
-    for (contactIndex = 0; contactIndex < sweepContactCount; contactIndex++) {
-        surface = sweepContacts[contactIndex].hit;
-        transform = sweepContacts[contactIndex].transform;
-        sweepMesh = sweepContacts[contactIndex].mesh;
-        plane = &sweepMesh->planes[surface->plane];
+    for (contactIndex = 0; contactIndex < gSweepContactCount; contactIndex++) {
+        surface = gSweepContacts[contactIndex].hit;
+        transform = gSweepContacts[contactIndex].transform;
+        gSweepMesh = gSweepContacts[contactIndex].mesh;
+        plane = &gSweepMesh->planes[surface->plane];
         if ((sweepProbeFlags & 0x10) && !(surface->flags & 0x22)) continue;
         if ((sweepProbeFlags & 0x20) && !(surface->flags & 0x10)) continue;
-        if (sweepMesh->flags & 2) {
+        if (gSweepMesh->flags & 2) {
             sweepNormalY = -plane->b * transform->matrix[1][1];
         } else {
             sweepNormalY = -plane->b;
@@ -47,7 +47,7 @@ s32 sweepSphereAgainstMeshes(SweepVec *start, SweepVec *end, f32 radius, u16 pro
         }
         if (lastTransform != transform) {
             lastTransform = transform;
-            if (sweepMesh->flags & 2) {
+            if (gSweepMesh->flags & 2) {
                 worldToLocalPoint(start, &localStart, transform->matrix);
                 worldToLocalPoint(end, &localEnd, transform->matrix);
             } else {

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x14]; f32 unk14; } Glob802972BC;
 extern s32 sweepHitFlag;
 extern u8 D_80036C90[];
 extern Glob802972BC pendingLevel;
-void func_802403D4(Vec802972BC *, Vec802972BC *, f32);
+void sweepSegmentFiltered(Vec802972BC *, Vec802972BC *, f32);
 void initObjectOnSweepSurface(Obj802972BC *, s32);
 
 void func_802972BC(Obj802972BC *arg0) {
@@ -17,7 +17,7 @@ void func_802972BC(Obj802972BC *arg0) {
     end.x += arg0->vel.x * pendingLevel.unk14;
     end.y += arg0->vel.y * pendingLevel.unk14;
     end.z += arg0->vel.z * pendingLevel.unk14;
-    func_802403D4(&start, &end, 1.0f);
+    sweepSegmentFiltered(&start, &end, 1.0f);
     if (sweepHitFlag == 1) {
         if (arg0->unk48 == D_80036C90) {
             initObjectOnSweepSurface(arg0, 0);

@@ -4,7 +4,7 @@ extern const s32 D_102698[];
 extern const u8 D_1026B0[];
 extern u8 D_80028620[];
 extern u8 D_80028644[];
-u8 *func_80118778(const u8 *, s32);
+u8 *strChr(const u8 *, s32);
 
 #define ATOI(i, a) for (i = 0; *a >= '0' && *a <= '9'; a++) if (i < 999) i = i * 10 + *a - '0';
 #define PUT(p, n) if (0 < (n)) { if ((arg = (*prout)(arg, p, n)) != 0) x.nchar += (n); else return x.nchar; }
@@ -31,7 +31,7 @@ u8 *func_80118778(const u8 *, s32);
         }
         s++;
         x.flags = 0;
-        for (; (t = func_80118778(D_102690, *s)) != 0; s++) {
+        for (; (t = strChr(D_102690, *s)) != 0; s++) {
             x.flags |= D_102698[t - D_102690];
         }
         if (*s == '*') {
@@ -52,7 +52,7 @@ u8 *func_80118778(const u8 *, s32);
         } else {
             ATOI(x.prec, s);
         }
-        x.qual = func_80118778(D_1026B0, *s) ? *s++ : 0;
+        x.qual = strChr(D_1026B0, *s) ? *s++ : 0;
         if (x.qual == 'l' && *s == 'l') {
             x.qual = 'L';
             s++;

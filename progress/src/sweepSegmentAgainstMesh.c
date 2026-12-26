@@ -14,9 +14,9 @@ void func_80240A80(s32);
 void func_802412CC(void);
 void initSweepSegment(s32, s32, f32, S_401D0 *);
 void func_80241A24(S_401D0 *);
-extern R_401D0 *activeObject;
+extern R_401D0 *gActiveObject;
 extern s32 activeSkin;
-extern T_401D0 *sweepMesh;
+extern T_401D0 *gSweepMesh;
 extern S_401D0 sweepState;
 extern S_401D0 D_8006A5C0;
 extern s32 sweepHitFlag;
@@ -26,9 +26,9 @@ extern f32 D_8006A6DC;
 
 /* Sweeps a segment against the active object's mesh with the enabled filters and returns the hit distance, or 0 when nothing is hit. */ f32 sweepSegmentAgainstMesh(s32 startPos, s32 endPos, f32 maxDist) {
     D_8006A5B8++;
-    sweepMesh = activeObject->unk_64;
-    activeSkin = activeObject->unk_6C;
-    if (sweepMesh == NULL || sweepMesh->unk_3E != 2) {
+    gSweepMesh = gActiveObject->unk_64;
+    activeSkin = gActiveObject->unk_6C;
+    if (gSweepMesh == NULL || gSweepMesh->unk_3E != 2) {
         sweepHitFlag = 0;
         return 0.0f;
     }

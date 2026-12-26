@@ -34,7 +34,7 @@ void func_802C1780(s32);
 extern const StageEntry D_209890[];
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern PendingPair D_8002DBD0;
+extern PendingPair gSlotObjects;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
 extern s32 D_80030E34;
@@ -63,7 +63,7 @@ void updatePendingEffectRequests(void) {
         } else {
             func_802C1780(1);
         }
-        if ((gInputFlags & 0x100) && D_8002DBD0.first == 7) {
+        if ((gInputFlags & 0x100) && gSlotObjects.first == 7) {
             func_802C1730(0);
         } else {
             func_802C1780(0);
@@ -74,7 +74,7 @@ void updatePendingEffectRequests(void) {
     }
     if (objectUpdatesPaused == 0) {
         PendingPair *pending;
-        pending = &D_8002DBD0;
+        pending = &gSlotObjects;
         if (pending->first != 0x1D && pending->second != 0x1D) {
             if (pending->first == -1 && pending->second == pending->first) {
                 if (D_80044E84.first != pending->second) {
@@ -107,7 +107,7 @@ void updatePendingEffectRequests(void) {
         func_802C15D4(1);
     }
     if (D_800755F8 == 0 && !(gInputFlags & 0x800)) {
-        if (D_8002DBD0.first == 6) {
+        if (gSlotObjects.first == 6) {
             requests = &effectMatrices;
             if (requests->request != 0x7F && (gInputPressed & 0x100)) {
                 queueEffectRequest(&levelTarget, requests, 0x7F, 0xA, 0x28, 2);
@@ -121,7 +121,7 @@ void updatePendingEffectRequests(void) {
                 queueEffectRequest(&levelTarget, requests, -1, 0xA, 0x28, 1);
             }
         }
-        if (D_8002DBD0.first == 3 && effectMatrices.first == -1) {
+        if (gSlotObjects.first == 3 && effectMatrices.first == -1) {
             if (effectMatrices.request != 0x81) {
                 queueEffectRequest(&levelTarget, &effectMatrices, 0x100, 0xA, 0x28, 0);
             }
@@ -138,7 +138,7 @@ check_pending:
     }
     if ((u16)D_80044E9A & 0x400) {
         PendingPair *pending;
-        pending = &D_8002DBD0;
+        pending = &gSlotObjects;
         if (pending->first != -1 || pending->second != -1) {
             func_802C0C1C(0);
         } else {
@@ -161,7 +161,7 @@ check_pending:
         }
     }
     if (gInputPressed & 0x100) {
-        if (D_8002DBD0.first != -1) {
+        if (gSlotObjects.first != -1) {
             if (gInputFlags & 0x800) {
                 func_802C0E80(0);
             }

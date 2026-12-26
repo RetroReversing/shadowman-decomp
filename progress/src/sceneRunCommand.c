@@ -23,7 +23,7 @@ typedef struct {
     s32 unk0c;
 } ActorSlot472C;
 
-extern ActorSlot472C D_8002DBD0[];
+extern ActorSlot472C gSlotObjects[];
 extern Actor472C *D_8007B0B8, *D_8007B1D0;
 extern Actor472C *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
@@ -45,7 +45,7 @@ s32 entryHasStatus(s32);
 void func_802601F4(s32);
 void func_802604A0(void);
 void func_8029E488(Actor472C *);
-void func_802470A0(s32, s32);
+void spawnSlotObject(s32, s32);
 void func_802A44F4(void);
 void func_8025BF10(void *);
 void func_80264698(s32);
@@ -108,15 +108,15 @@ void *sceneRunCommand(Command472C *cmd)
         return cmd->next;
     }
     case 5:
-        func_802470A0(8, 0);
+        spawnSlotObject(8, 0);
         return cmd->next;
     case 6: {
-        Actor472C *actor = D_8002DBD0[0].actor;
+        Actor472C *actor = gSlotObjects[0].actor;
         actor->script = NULL;
-        D_8002DBD0[0].actor = NULL;
+        gSlotObjects[0].actor = NULL;
         D_8007B1D0 = actor;
-        D_8002DBD0[0].status = 0;
-        D_8002DBD0[0].id = -1;
+        gSlotObjects[0].status = 0;
+        gSlotObjects[0].id = -1;
         break;
     }
     case 7: {
@@ -152,15 +152,15 @@ void *sceneRunCommand(Command472C *cmd)
         func_8027006C();
         return cmd->next;
     case 14:
-        func_802470A0(0x1d, 1);
+        spawnSlotObject(0x1d, 1);
         return cmd->next;
     case 15: {
-        Actor472C *actor = D_8002DBD0[1].actor;
+        Actor472C *actor = gSlotObjects[1].actor;
         D_8007B0B8 = actor;
         actor->script = NULL;
-        D_8002DBD0[1].actor = NULL;
-        D_8002DBD0[1].status = 0;
-        D_8002DBD0[1].id = -1;
+        gSlotObjects[1].actor = NULL;
+        gSlotObjects[1].status = 0;
+        gSlotObjects[1].id = -1;
         break;
     }
     case 16: {

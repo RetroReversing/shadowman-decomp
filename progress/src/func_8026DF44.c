@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *allocZeroedBlock(s32, M2C_UNK, M2C_UNK);         /* extern */
-M2C_UNK func_8026DC98(s32, s16, void *);            /* extern */
+M2C_UNK readRandomEntries(s32, s16, void *);            /* extern */
 
 void func_8026DF44(s32 arg0, s16 arg1, void **arg2) {
     void *temp_a2;
@@ -24,5 +24,5 @@ void func_8026DF44(s32 arg0, s16 arg1, void **arg2) {
     temp_a2 = allocZeroedBlock(arg1 * 0xC, 2, 0);
     M2C_FIELD(temp_v0, s16 *, 0) = arg1;
     M2C_FIELD(temp_v0, void **, 4) = temp_a2;
-    func_8026DC98(arg0, arg1, temp_a2);
+    readRandomEntries(arg0, arg1, temp_a2);
 }

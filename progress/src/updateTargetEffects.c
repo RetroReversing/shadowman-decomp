@@ -7,7 +7,7 @@ f32 func_802BAAF8(void *, f32 *, f32);
 extern s32 gRotationMatrix;
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern s32 D_8002DBD0;
+extern s32 gSlotObjects;
 extern s32 D_800458AC;
 extern s32 gFragTimeSteps;
 extern s32 sweepHitFlag;
@@ -115,7 +115,7 @@ void updateTargetEffects(void)
   {
     queueEffectRequest(inline_fn(), &effectMatrices, 0x37, 0xA, 0x28, 2);
   }
-  __base_D_8002DBD0 = &D_8002DBD0;
+  __base_D_8002DBD0 = &gSlotObjects;
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 0x18))) != 0)
   {
     queueEffectRequest(&levelTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);

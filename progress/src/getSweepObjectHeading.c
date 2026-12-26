@@ -9,7 +9,7 @@ typedef struct {
     MeshFace *faces;
 } SweepMesh;
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 box; } SweepObj;
-extern SweepMesh *sweepMesh;
+extern SweepMesh *gSweepMesh;
 extern SweepMesh *D_8006A59C;
 
 /* Heading of a sweep object. If its box offset is zero, it uses the direction of the
@@ -30,7 +30,7 @@ f32 getSweepObjectHeading(SweepObj *obj) {
     x = m->boxes[obj->box].x;
     z = m->boxes[obj->box].z;
     if (x == 0.0f && z == 0.0f) {
-        sweepMesh = m;
+        gSweepMesh = m;
         for (i = 0; i < obj->count - 1; i++) {
             s32 ia = m->faces[obj->first + i].v;
             s32 ib;

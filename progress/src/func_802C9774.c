@@ -4,7 +4,7 @@ typedef struct { s32 x; f32 y; } U;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 gInputPressed;
-extern T D_8002DBD0;
+extern T gSlotObjects;
 extern U D_80045420;
 extern f32 D_800458C4;
 extern s32 effectMatrices;
@@ -16,7 +16,7 @@ void func_802C9774(void) {
     if (gInputPressed.value & 0x80) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
     }
-    if (D_8002DBD0.b != 0 && D_8002DBD0.a != 0) {
+    if (gSlotObjects.b != 0 && gSlotObjects.a != 0) {
         queueEffectRequest(&levelTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
     }
 }

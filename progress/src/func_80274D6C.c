@@ -11,7 +11,7 @@ extern Vec levelTarget[];
 extern Vec playerAimOrigin;
 extern Vec playerAimTarget;
 extern Actor *gPlayerActor;
-extern f32 D_8007B0A4;
+extern f32 gPlayerSweepFraction;
 
 s32 func_80274D6C(s32 arg0, f32 arg1) {
     if (gPlayerActor->unk20 == -1 && gPlayerActor->unk4F < 2) {
@@ -25,7 +25,7 @@ s32 func_80274D6C(s32 arg0, f32 arg1) {
             func_802753F0();
             return 1;
         }
-        D_8007B0A4 = gPlayerActor->unk6C;
+        gPlayerSweepFraction = gPlayerActor->unk6C;
         if (gPlayerActor->unk6C != *(f32 *)0x214230) {
             gPlayerActor->unk6C = *(f32 *)0x214230;
             gPlayerActor->unk44 &= ~0x400;

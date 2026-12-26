@@ -55,9 +55,9 @@ typedef struct
   s16 anim;
 } Animation;
 extern Control D_80044EB0;
-extern Entry sweepContacts[];
+extern Entry gSweepContacts[];
 extern s32 D_80030E54;
-extern s32 sweepMesh;
+extern s32 gSweepMesh;
 extern Animation effectMatrices;
 extern Camera levelTarget;
 extern u8 stepperSoundPos[];
@@ -120,11 +120,11 @@ void func_802C0C1C(s32);
   {
     return;
   }
-  entries = sweepContacts;
+  entries = gSweepContacts;
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
-  sweepMesh = id;
+  gSweepMesh = id;
   if (selected != actor)
   {
     return;
