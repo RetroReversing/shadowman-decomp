@@ -143737,5 +143737,22 @@
   "created_at": 1798267523.549362,
   "score_before": 355,
   "score_after": 355
+ },
+ {
+  "function": "func_80108630",
+  "text": "Plain C cannot give these bytes; only the user's yes to volatile on D_8004DAD4 is missing (typed source with it: 0 in the isolated judge, not submitted). RTL evidence: the plain and the volatile compile have the same insns up to and including .jump2, except the /v flag on the counter's load and store: `insn 250 (set (mem:QI (lo_sum s5 D_8004DAD4)) v0)` directly before `jump_insn 252`, no label or insn between. reorg.c fill_simple_delay_slots takes the insn just above a j unless it is volatile, an asm, longer than one instruction, or below a label. The first is `volatile`, the second is not C, the third contradicts the target's hoisted `lui $s5`, and jump2 threads away any label before a plain j. So the target's `sb; j; addiu $s4,$s4,1` needs a volatile store (1050 without). Independent evidence: func_80108908 (matched with the workaround `(D_8004DAD4 << 0x18) <= 0` on a u8) reads the counter `lbu; sll 24; blez`; `extern volatile s8 D_8004DAD4; if (D_8004DAD4 <= 0)` is also 0 there, and plain s8, an s8 array element or an (s8) cast are 360 (combine folds them to lb). func_80107BC0 is 0 with it too. New dead ends here: do-while(0) round the increment 1150, through a pointer 1050, u8 1050.",
+  "by": "manual-2aa6389de1a449bb",
+  "created_at": 1798268124.550376,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "func_802D0B28",
+  "text": "Plain C cannot give these bytes; only the user's yes to volatile on D_800458D0 is missing (typed source with it: 0 in the isolated judge, not submitted). Best plain form: `extern s32 D_800458D0[]` read as D_800458D0[0], and the D_800458D0 store written before `D_8005E9F0->unk14 = D_80061A10;` = 270 (plain scalar 6760, array alone 390). An element is in-struct, so cse drops it at each store through a pointer and all 7 table reads load it again. Two rows are left, and they contradict each other. (1) `lw $v1, D_800458D0` for the D_8007BF18 read sits above `sw $v0, 0x28($a1)`: in .sched the in-struct load (insn 463) has a true dependence on that store (insn 452), so it cannot pass; only a scalar has none, and cse never reloads a scalar over those stores (6760). (2) `sw $v0, D_800458D0; lw $v0, D_800458D0` back to back with unk14's store above both: cse forwards the stored register unless an aliasing store comes between, and one that aliases also keeps its place in sched after the D_800458D0 store (`sw D; sw 0x14; lw D`). `mem/v` satisfies both. Dead ends: last read through *(s32 *) or as *D (390), last read through a const cast 330, the stored local set again 440, both 380, do-while(0) round the store 855; a struct member is the same as the array (390). func_802D0868 (matched, D_800458D0 volatile) is 4590 without volatile and 3075 with array elements.",
+  "by": "manual-2aa6389de1a449bb",
+  "created_at": 1798268208.504392,
+  "score_before": 2630,
+  "score_after": 270,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
  }
 ]
