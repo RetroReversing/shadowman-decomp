@@ -17,7 +17,7 @@ M2C_UNK func_802383C0(void *);                      /* extern */
 M2C_UNK func_802397D0(s32);                         /* extern */
 M2C_UNK func_8023981C(s32);                         /* extern */
 M2C_UNK func_802398C8(f32 *, f32 *, f32 *);         /* extern */
-M2C_UNK func_8023B714(s32, f32 *, s32);             /* extern */
+M2C_UNK buildObjectPoseMatrixAlt(s32, f32 *, s32);             /* extern */
 extern s32 glowTexture;
 extern void *D_80045978;
 extern s32 stepHeightState;
@@ -43,7 +43,7 @@ void func_80285B4C(void) {
         ((__repair_record_temp_s1*)temp_s1)->field_18 = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_1C = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_20 = (f32) *(f32 *)0x214ED4;
-        func_8023B714(temp_s1 + 0x18, &sp10, gPlayerMotion + 0x24);
+        buildObjectPoseMatrixAlt(temp_s1 + 0x18, &sp10, gPlayerMotion + 0x24);
         ((__repair_record_temp_s1*)temp_s1)->field_24 = (f32) *(f32 *)0x214ED8;
         ((__repair_record_temp_s1*)temp_s1)->field_28 = (f32) *(f32 *)0x214EE0;
         ((__repair_record_temp_s1*)temp_s1)->field_2C = (f32) *(f32 *)0x214EDC;

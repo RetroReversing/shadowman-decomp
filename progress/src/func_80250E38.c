@@ -37,10 +37,10 @@ typedef struct {
 
 extern Table50 D_20321C;
 extern Vec50 D_8002DCC8[];
-extern Entity50 effectTarget;
+extern Entity50 levelTarget;
 extern Vec50 D_80074F70;
 extern State50 *D_80072D10;
-extern s32 D_80074BB0, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
+extern s32 currentLevel, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
 extern s8 D_80075F21;
 extern struct { s32 mode, area; } D_800458F0;
 extern s32 gFragDecaySteps;
@@ -50,7 +50,7 @@ extern void func_80250C2C(Entity50 *, State50 *);
 extern void func_80250D5C(Entity50 *, State50 *);
 extern void func_802D2B40(s32);
 extern s32 playPositionalSound(s16, Vec50 *, s32);
-extern void *func_80109918(Vec50 *, s32, u16);
+extern void *queuePointEffect(Vec50 *, s32, u16);
 extern void releaseSoundEntry(void *);
 extern void func_802D1C9C(void);
 
@@ -73,7 +73,7 @@ f32 __repair_phase_min;
     f32 radius;
     f64 epsilon;
 
-    switch (D_80074BB0) {
+    switch (currentLevel) {
     case 6: index = 0; break;
     case 7: index = 1; break;
     case 8: index = 2; break;
@@ -130,7 +130,7 @@ f32 __repair_phase_min;
             func_802D2B40(0);
             entity->selected = 0;
             playPositionalSound(0x186, &entity->position, 0);
-            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+            D_80072C48 = queuePointEffect(&entity->position, 0x7F, 0x185);
         }
         return;
     case 2:
@@ -160,7 +160,7 @@ f32 __repair_phase_min;
     case 3:
         if (state->timer == 0) {
             func_80250C2C(entity, state);
-            mode = D_80074BB0;
+            mode = currentLevel;
             state->saved = entity->position;
             switch (mode) {
             case 6:
@@ -174,7 +174,7 @@ f32 __repair_phase_min;
                 entity->position.x += *(f32 *)0x20325C;
                 break;
             }
-            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+            D_80072C48 = queuePointEffect(&entity->position, 0x7F, 0x185);
             state->timer = 1;
             return;
         }
@@ -221,7 +221,7 @@ f32 __repair_phase_min;
             state->state = 1;
             releaseSoundEntry(D_80072C48);
             func_802D1C9C();
-            D_80074F70 = effectTarget.position;
+            D_80074F70 = levelTarget.position;
             return;
         }
         break;

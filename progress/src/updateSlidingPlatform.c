@@ -35,12 +35,12 @@ typedef struct
   s16 id;
 } Arg;
 s32 playPositionalSound(s32, Vec *, s32);
-s32 func_80109918(Vec *, s32, s32);
+s32 queuePointEffect(Vec *, s32, s32);
 s32 releaseSoundEntry(s32);
 f32 vecDistance(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern f32 gFragVelocityScale;
 extern u8 stepperSoundPos[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
@@ -71,14 +71,14 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
       {
         if (args->id == 0x164)
         {
-          slideState->snd = func_80109918(pos, 0x7F, 0xF4);
+          slideState->snd = queuePointEffect(pos, 0x7F, 0xF4);
         }
         slideState->state = 2;
         if (args->id == 0x21F)
         {
           playPositionalSound(0x184, pos, 0);
         }
-        if (D_80074BB0 == 0xE)
+        if (currentLevel == 0xE)
         {
           playPositionalSound(-1, pos, 0);
         }
@@ -94,7 +94,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
     {
       slideState->t = 0.0f;
       slideState->state = 0;
-      if (D_80074BB0 == 0xE)
+      if (currentLevel == 0xE)
       {
         playPositionalSound(0x1CE, &obj->pos, 0);
       }

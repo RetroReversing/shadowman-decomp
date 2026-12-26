@@ -21,25 +21,25 @@ extern u8 D_80036B9C[];
 extern VecA550 gSparkOffsets[];
 extern void *gSparkEffects[];
 extern VecA550 gSparkPositions[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 gUpdateFlags;
-extern u8 D_8007DB98;
-void *func_80109918(s32, s32, u16);
+extern u8 objectUpdatesPaused;
+void *queuePointEffect(s32, s32, u16);
 u32 randomInt(void);
 void drawTrailSegment(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8025B6C0(void);
+void updateAndDrawActor(void);
 void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /* Draws a beam from the actor upward for mode 1, and for mode 2 also draws a beam plus five sparks around the actor that fly off with random velocity. */ void updateActorBeamEffects(ObjectA550 *obj)
 {
   ActorA550 *actor;
-  if (D_8007DB98 != 0)
+  if (objectUpdatesPaused != 0)
   {
     return;
   }
-  func_8025B6C0();
+  updateAndDrawActor();
   if (!(gUpdateFlags & 2))
   {
     return;
@@ -79,7 +79,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
       u8 colors[8];
       u8 reverse = 0;
       u32 i;
-      if ((D_80074BB0 == 3) || (D_80074BB0 == 0x13))
+      if ((currentLevel == 3) || (currentLevel == 0x13))
       {
         reverse = 1;
       }
@@ -120,7 +120,7 @@ void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32,
         if (gSparkEffects[i] == NULL)
         {
           gSparkPositions[i] = point;
-          gSparkEffects[i] = func_80109918((s32) &gSparkPositions[i], 0x7F, 0xE8);
+          gSparkEffects[i] = queuePointEffect((s32) &gSparkPositions[i], 0x7F, 0xE8);
         }
         glowTexture = D_80036B9C;
         drawTrailSegment(&actor->pos, &point, randomFloatRange(1.5f) + 6.0f, 0, 60, 2, 0, colors);

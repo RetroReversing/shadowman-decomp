@@ -1,5 +1,5 @@
 extern char D_80036664[];
-extern char effectTarget[];
+extern char levelTarget[];
 u32 randomInt(void);
 void fireMuzzleAtTarget(char *, void *);
 typedef struct { f32 x, y, z; } Vec3;
@@ -10,7 +10,7 @@ void func_80291F6C(void) {
     f32 x;
     f32 z;
     f32 center;
-    char *base = effectTarget;
+    char *base = levelTarget;
     s32 zRemainder;
 
     v = *(Vec3 *)(base + 0x24);

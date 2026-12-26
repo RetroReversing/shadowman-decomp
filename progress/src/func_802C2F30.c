@@ -1,18 +1,18 @@
 extern s32 gInputFlags;
 extern s16 effectMatrices[];
-extern s32 effectTarget[];
+extern s32 levelTarget[];
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 void func_802C2F30(void) {
     if (gInputFlags & 0x40) {
         if (effectMatrices[2] == 1) {
-            queueEffectRequest(effectTarget, effectMatrices, 0xB, 0xA, 0, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0xB, 0xA, 0, 2);
         } else if (effectMatrices[2] == 0) {
-            queueEffectRequest(effectTarget, effectMatrices, 0xA, 0xA, 0, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0xA, 0xA, 0, 2);
         } else if (effectMatrices[2] == 4) {
-            queueEffectRequest(effectTarget, effectMatrices, 0x72, 0xA, 0x1E, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0x72, 0xA, 0x1E, 2);
         } else {
-            queueEffectRequest(effectTarget, effectMatrices, 0xA, 0xA, 0xA, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0xA, 0xA, 0xA, 2);
         }
     }
 }

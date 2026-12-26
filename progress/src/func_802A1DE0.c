@@ -40,11 +40,11 @@ typedef struct {
     s32 unk_0;
     f32 unk_4;
 } Time_802A1DE0;
-void func_80239C38(f32 *, f32 *);
+void buildRotationMatrix(f32 *, f32 *);
 void func_8025DCDC(u8, u8, u8, u8);
-void func_8025DD7C(Rec_802A1DE0 *, s32, s32, s32);
+void drawEffectObject(Rec_802A1DE0 *, s32, s32, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, s32);
+s32 effectSampleTexture(s32, s32);
 extern Entry_802A1DE0 effectPartTexTable[];
 extern Time_802A1DE0 D_8007DB88;
 
@@ -68,7 +68,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
         rec.unk_18 = rec.unk_1C = rec.unk_20 = 0.0f;
         rec.unk_30 = obj->unk_4C;
         rec.unk_70 = 0xFF;
-        rec.unk_64 = func_802968C0(obj->unk_6C, obj->unk_58);
+        rec.unk_64 = effectSampleTexture(obj->unk_6C, obj->unk_58);
         rec.unk_68 = rec.unk_6C = 0;
         {
             u32 first;
@@ -81,7 +81,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
             }
             rec.unk_70 = first;
         }
-        func_80239C38(&obj->unk_24, rec.mtx);
+        buildRotationMatrix(&obj->unk_24, rec.mtx);
         if (!(obj->unk_72 & 2)) {
             u32 alpha;
             x_2 = obj->unk_0C;
@@ -96,7 +96,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
                 alpha = t;
             }
             rec.unk_70 = ((u8 *)&alpha)[3];
-            func_8025DD7C(&rec, 2, 6, 0);
+            drawEffectObject(&rec, 2, 6, 0);
         } else {
             u32 color;
             x_3 = obj->unk_0C;
@@ -112,7 +112,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
                 color = t;
             }
             func_8025DCDC(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
-            func_8025DD7C(&rec, 6, 0x46, 0);
+            drawEffectObject(&rec, 6, 0x46, 0);
         }
     }
 }

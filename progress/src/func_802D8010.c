@@ -7,7 +7,7 @@ extern s8 D_8002C1BC;
 extern char *D_80052778;
 extern s32 D_800591E0;
 extern s16 D_8007DB74;
-extern u8 effectClock[];
+extern u8 pendingLevel[];
 void func_8022AD94(s32);
 void func_80103B98(s32);
 void func_8022AD04(void *, s32);
@@ -32,8 +32,8 @@ void func_802D8010(void) {
         D_8002C1BC = 1;
         D_80052778 = D_25C440;
     }
-    if (effectClock[2] == 0 && effectClock[0x8C] != 5) {
-        effectClock[4] = 0;
+    if (pendingLevel[2] == 0 && pendingLevel[0x8C] != 5) {
+        pendingLevel[4] = 0;
     }
     D_8007DB74 = 0;
 }

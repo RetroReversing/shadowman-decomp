@@ -49,17 +49,17 @@ typedef struct {
 
 extern Vec5724C D_203750;
 extern RoomList5724C D_20375C;
-extern s32 D_8002D2B4, D_800753E4, gFragDecaySteps;
+extern s32 activeTeam, D_800753E4, gFragDecaySteps;
 extern u32 stepperMode;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **gPointBuckets;
 extern Node5724C *D_80075510;
-extern Instance5724C effectTarget;
+extern Instance5724C levelTarget;
 extern Positions5724C D_80074F70;
 extern Vec5724C D_800751C8, stepperSoundPos;
 
 s32 playPositionalSound(s16, s32, s32);
-s32 func_80109918(Vec5724C *, s32, s32);
+s32 queuePointEffect(Vec5724C *, s32, s32);
 void releaseSoundEntry(s32);
 void func_80257138(Node5724C *, s32);
 void func_802571C0(Node5724C *);
@@ -182,7 +182,7 @@ set_destination:
         }
         if (state->phase == 3) {
             playPositionalSound(0x1BB, (s32)&obj->pos, 0);
-            state->sound = func_80109918(&obj->pos, 0x7F, -1);
+            state->sound = queuePointEffect(&obj->pos, 0x7F, -1);
         }
         obj->command = 0;
         break;
@@ -196,7 +196,7 @@ set_destination:
             D_800753E4 = 3;
             room = obj->room;
             D_80075510->status = 1;
-            D_8002D2B4 = room;
+            activeTeam = room;
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
@@ -275,7 +275,7 @@ set_destination:
                     other->active = 0;
                     if (state->changeRoom == 1) {
                         D_800753E4 = 0;
-                        D_80074F70.current = effectTarget.pos;
+                        D_80074F70.current = levelTarget.pos;
                         D_80074F70.previous = D_80074F70.current;
                         D_80075510->status = 2;
                         obj->command = 0;
@@ -300,8 +300,8 @@ set_destination:
     case 4:
         other = state->partnerInstance->state;
         D_80075510->status = 2;
-        if (__builtin_fabsf(effectTarget.pos.x - obj->pos.x) > 200.0f ||
-            __builtin_fabsf(effectTarget.pos.z - obj->pos.z) > 200.0f) {
+        if (__builtin_fabsf(levelTarget.pos.x - obj->pos.x) > 200.0f ||
+            __builtin_fabsf(levelTarget.pos.z - obj->pos.z) > 200.0f) {
             if (other->phase == 1) {
                 f32 origin, offset;
                 other->active = 1;

@@ -5,7 +5,7 @@ void func_802DA134(void *, void *);
 void memsetBytes(void *, s32, s32);
 u8 func_802DA048(u8);
 s32 func_80116EB0(void *, void *, s32);
-s32 func_80116D80(void *, void *, s32);
+s32 osRecvMesg(void *, void *, s32);
 s32 mapSaveStatus(s32);
 void func_802295C0(void *, s32);
 void writeSaveFile(void *);
@@ -35,7 +35,7 @@ void func_802D928C(void *arg0) {
         saveRequest.resp = p;
         saveRequest.addr = 0x4900;
         func_80116EB0(D_8005901C, D_80046380, 1);
-        func_80116D80(gMenuState, &resp.msg, 1);
+        osRecvMesg(gMenuState, &resp.msg, 1);
         saveRequest.unk5 = p[3];
     }
     switch (mapSaveStatus(resp.msg)) {

@@ -12,7 +12,7 @@ extern u8 D_8005901C[];
 extern s8 D_8007DC29;
 extern Q2BC gMenuState;
 s32 func_80116EB0(void *, void *, s32);
-s32 func_80116D80(void *, void *, s32);
+s32 osRecvMesg(void *, void *, s32);
 s32 mapSaveStatus(s32);
 void func_802DA5CC(s32);
 s32 func_802DA6E0(void);
@@ -29,7 +29,7 @@ void func_802DA2BC(O2BC *o) {
     saveRequest.unk0 = 0;
     saveRequest.unk4 = 0;
     func_80116EB0(D_8005901C, D_80046380, 1);
-    func_80116D80(&gMenuState, &msg, 1);
+    osRecvMesg(&gMenuState, &msg, 1);
     r = mapSaveStatus(msg);
     D_8004638C = 0;
 #define PUSH(off) func_80229470(D_8007DB68->unk8 + off); o->stack[(s16)o->count++] = D_8007DB68->unk4; return

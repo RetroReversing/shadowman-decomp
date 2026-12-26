@@ -1,4 +1,4 @@
-extern s32 func_80241504(s32, s32, f32, void *, f32);
+extern s32 segmentHitsSphere(s32, s32, f32, void *, f32);
 extern void spawnSurfaceEffect(f32, s32, s32, s32);
 extern char D_212078[];
 extern s32 gPlayerMotion;
@@ -20,7 +20,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
   {
     pad[0] = 0;
   }
-  if (func_80241504(arg0, arg1, a2, stepperSoundPos, thr) != 0)
+  if (segmentHitsSphere(arg0, arg1, a2, stepperSoundPos, thr) != 0)
   {
     base = effectMatrices;
     n = *((s16 *) (base + 0x3E));
@@ -30,7 +30,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
       f32 y = thr;
       do {
       char *table = D_212078;
-      if (func_80241504(arg0, arg1, a2, p + 0x24, y) != 0)
+      if (segmentHitsSphere(arg0, arg1, a2, p + 0x24, y) != 0)
       {
         s32 idx = gPlayerActor[0x40];
         s32 v = table[(idx * 0x6C) + 0x24];

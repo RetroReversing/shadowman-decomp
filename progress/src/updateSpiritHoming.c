@@ -59,8 +59,8 @@ typedef struct {
     SpiritMesh copy;
 } SpiritMeshes;
 
-extern SpiritPlayer effectTarget;
-extern SpiritTime effectClock;
+extern SpiritPlayer levelTarget;
+extern SpiritTime pendingLevel;
 extern SpiritColor gSpiritColor[4];
 extern SpiritMeshes *gSpiritMeshes;
 extern u16 gEffectFlags[];
@@ -70,10 +70,10 @@ extern s32 gSpiritDisplayId;
 void releaseSoundEntry(s8 *);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void func_8025DCDC(u8, u8, u8, u8);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 u8 collectSpirit(void *);
 u8 *effectGetHandle(s32);
-s32 func_802968C0(s32, s32);
+s32 effectSampleTexture(s32, s32);
 s32 func_80296A04(s32);
 void drawSpiritTrail(void *);
 void playSpiritSound(void *, s32);
@@ -85,11 +85,11 @@ void playSpiritSound(void *, s32);
     s32 mode;
     u8 alpha;
 
-    delta.x = obj->pos.x - effectTarget.pos.x;
-    delta.y = obj->pos.y - effectTarget.pos.y;
-    delta.z = obj->pos.z - effectTarget.pos.z;
+    delta.x = obj->pos.x - levelTarget.pos.x;
+    delta.y = obj->pos.y - levelTarget.pos.y;
+    delta.z = obj->pos.z - levelTarget.pos.z;
     if (obj->active == 0) {
-        obj->angles.y += effectClock.dt * 2.5f;
+        obj->angles.y += pendingLevel.dt * 2.5f;
         if (!(gEffectFlags[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             if (attachment != NULL && attachment->effect != NULL) {
@@ -108,17 +108,17 @@ void playSpiritSound(void *, s32);
         obj->pos.x -= delta.x * 0.25f;
         obj->pos.y -= delta.y * 0.25f;
         obj->pos.z -= delta.z * 0.25f;
-        obj->angles.y += effectClock.dt * 8.5f;
-        obj->remaining -= effectClock.dt;
+        obj->angles.y += pendingLevel.dt * 8.5f;
+        obj->remaining -= pendingLevel.dt;
         if (obj->remaining <= 0.0f) {
             obj->remaining = 0.0f;
         }
     }
-    obj->frame += effectClock.dt;
+    obj->frame += pendingLevel.dt;
     if (func_80296A04(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
-    if (effectClock.disabled != 0 && obj->active == 0) {
+    if (pendingLevel.disabled != 0 && obj->active == 0) {
         return;
     }
     drawSpiritTrail(obj);
@@ -141,11 +141,11 @@ void playSpiritSound(void *, s32);
     if (draw.display != NULL) {
         draw.pos = obj->pos;
         draw.angles = obj->angles;
-        draw.anim = func_802968C0(0xC, 0);
+        draw.anim = effectSampleTexture(0xC, 0);
         draw.extra0 = draw.extra1 = 0;
         draw.scale = obj->scale * 0.005882353f;
         draw.alpha = 255;
         func_8025DCDC(alpha, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&draw, 4, mode, 0);
+        drawEffectObject(&draw, 4, mode, 0);
     }
 }

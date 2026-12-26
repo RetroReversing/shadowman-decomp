@@ -62,7 +62,7 @@ extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *gPlayerActor;
 extern f32 effectAmountRate;
-extern u8 D_8007DB98;
+extern u8 objectUpdatesPaused;
 
 s32 randomInt(void);
 void memsetBytes(void *, s32, s32);
@@ -291,7 +291,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     {
       ring->timer -= effectAmountRate;
     }
-    if (ring->count != 0 && D_8007DB98 == 0)
+    if (ring->count != 0 && objectUpdatesPaused == 0)
     {
       glowTexture = D_80036B9C;
       spA0[1].x = 0.0f;

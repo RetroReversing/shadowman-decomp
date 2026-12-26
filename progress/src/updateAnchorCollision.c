@@ -93,16 +93,16 @@ extern GroupState *D_80045404;
 extern S_D_80044EB0 D_80044EB0;
 extern S_D_80044EB0 D_80045068;
 extern SceneState effectMatrices;
-extern ViewState effectTarget;
+extern ViewState levelTarget;
 extern Vec3 D_8007BDA8;
-extern Vec3 D_8007BE08;
+extern Vec3 effectTargetTravel;
 extern Mesh *sweepMesh;
 extern f32 D_8005EA30[];
 extern s16 D_80075546;
 extern u32 gInputFlags;
 void vecNormalize(Vec3 *);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-void func_802BAC20(f32, f32);
+void tryAdvanceEffectTarget(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
 {
   out->x = ((in->x * matrix[0][0]) + (in->y * matrix[0][1])) + (in->z * matrix[0][2]);
@@ -115,7 +115,7 @@ inline static f32 inline_fn(f32 arg0)
   return arg0;
 }
 
-/* Keeps effectTarget clear of the ground and walls: checks the terrain height below it in both mesh groups, then probes forward along its motion and applies the correction when it would hit something. */ void updateAnchorCollision(void)
+/* Keeps levelTarget clear of the ground and walls: checks the terrain height below it in both mesh groups, then probes forward along its motion and applies the correction when it would hit something. */ void updateAnchorCollision(void)
 {
   Vec3 pos;
   Vec3 end;
@@ -232,7 +232,7 @@ inline static f32 inline_fn(f32 arg0)
         }
         while (0);
       }
-      relative = top - (inline_fn(effectTarget.pos.y) - F32_AT(0x217F70));
+      relative = top - (inline_fn(levelTarget.pos.y) - F32_AT(0x217F70));
       object = owner->entries[i].object;
       if (object->type != NULL)
       {
@@ -246,7 +246,7 @@ inline static f32 inline_fn(f32 arg0)
       {
         second = base * F32_AT(0x217F78);
         first = relative + F32_AT(0x217F7C);
-        func_802BAC20(first, second);
+        tryAdvanceEffectTarget(first, second);
         return;
       }
       next_entry:
@@ -261,20 +261,20 @@ inline static f32 inline_fn(f32 arg0)
     return;
   }
   movement = (D_8007BDA8.x * D_8007BDA8.x) + (D_8007BDA8.z * D_8007BDA8.z);
-  direction = (effectTarget.direction.x * effectTarget.direction.x) + (effectTarget.direction.z * effectTarget.direction.z);
+  direction = (levelTarget.direction.x * levelTarget.direction.x) + (levelTarget.direction.z * levelTarget.direction.z);
   if (!(((direction * F32_AT(0x217F80)) < movement) || (movement < F32_AT(0x217F84))))
   {
     return;
   }
   limit = F32_AT(0x217F88);
-  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((D_8007BE08.x * D_8007BE08.x) + (D_8007BE08.y * D_8007BE08.y)) + ((&D_8007BE08)->z * D_8007BE08.z))))
+  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((effectTargetTravel.x * effectTargetTravel.x) + (effectTargetTravel.y * effectTargetTravel.y)) + ((&effectTargetTravel)->z * effectTargetTravel.z))))
   {
     return;
   }
-  pos.x = effectTarget.pos.x;
-  pos.z = effectTarget.pos.z;
-  pos.y = effectTarget.pos.y - F32_AT(0x217F90);
-  end = effectTarget.direction;
+  pos.x = levelTarget.pos.x;
+  pos.z = levelTarget.pos.z;
+  pos.y = levelTarget.pos.y - F32_AT(0x217F90);
+  end = levelTarget.direction;
   vecNormalize(&end);
   {
     f32 x = *(volatile f32 *)&end.x;
@@ -293,7 +293,7 @@ inline static f32 inline_fn(f32 arg0)
     first = distance;
     second = F32_AT(0x217F9C);
   }
-  func_802BAC20(first, second);
+  tryAdvanceEffectTarget(first, second);
 
 }
 

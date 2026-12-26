@@ -21,12 +21,12 @@ typedef struct
   Vec9617C origin;
 } ParticleOrigin9617C;
 extern ParticleState9617C *gSwirlEffectAlt;
-extern ParticleOrigin9617C effectTarget;
+extern ParticleOrigin9617C levelTarget;
 extern u8 gSwirlColor[4];
 extern u8 D_80036A28[];
 extern s32 gFragTimeSteps[];
 extern s32 glowTexture;
-void *func_80109918(s32, s32, u16);
+void *queuePointEffect(s32, s32, u16);
 void releaseSoundEntry(void *);
 u32 randomInt(void);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -58,7 +58,7 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
     case 0:
       if (gSwirlEffectAlt->sound == NULL)
     {
-      gSwirlEffectAlt->sound = func_80109918((s32) (&effectTarget.origin), 0x7F, 0x1AE);
+      gSwirlEffectAlt->sound = queuePointEffect((s32) (&levelTarget.origin), 0x7F, 0x1AE);
     }
       effectDrawSwirl(gSwirlEffectAlt, D_80036A28, 0x46, 0x40);
       if (gSwirlEffectAlt->scale < 0xA0)
@@ -68,7 +68,7 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
     else
     {
       releaseSoundEntry(gSwirlEffectAlt->sound);
-      gSwirlEffectAlt->sound = func_80109918((s32) (&effectTarget.origin), 0x7F, 0x1AD);
+      gSwirlEffectAlt->sound = queuePointEffect((s32) (&levelTarget.origin), 0x7F, 0x1AD);
       gSwirlEffectAlt->phase++;
     }
       break;
@@ -91,9 +91,9 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
                 point.y *= (f32)gSwirlEffectAlt->scale;
                 point.z *= (f32)gSwirlEffectAlt->scale;
                 mul(&point, &point, m);
-                point.x += effectTarget.origin.x;
-                point.y += effectTarget.origin.y + 48.0f;
-                point.z += effectTarget.origin.z;
+                point.x += levelTarget.origin.x;
+                point.y += levelTarget.origin.y + 48.0f;
+                point.z += levelTarget.origin.z;
                 if (glowTexture != 0) {
                     spriteAddBillboard(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
                                   gSwirlColor[0], gSwirlColor[1], gSwirlColor[2], gSwirlColor[3],

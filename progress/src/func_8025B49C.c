@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void playPositionalSound(s32, void *, s32);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 void pushNearbyObjects(void *, f32);
 void func_8026E4CC(void *, s32);
 extern s32 gFragDecaySteps;
@@ -21,7 +21,7 @@ void func_8025B49C(void *arg0) {
         M2C_FIELD(temp_s1, s32 *, 0) = 1;
         if (M2C_FIELD(temp_s0, s16 *, 0x7A) == 0x7F) {
             M2C_FIELD(temp_s0, s16 *, 0x7A) = 1;
-            func_8023A0DC(0.0f, 0.0f, (f32) M2C_FIELD(temp_s0, s16 *, 0x7C), &sp[0], (u8 *)temp_s0 + 0x34);
+            mtxMulPoint(0.0f, 0.0f, (f32) M2C_FIELD(temp_s0, s16 *, 0x7C), &sp[0], (u8 *)temp_s0 + 0x34);
             M2C_FIELD(temp_s0, f32 *, 0x24) = M2C_FIELD(temp_s0, f32 *, 0x24) + sp[0];
             M2C_FIELD(temp_s0, f32 *, 0x28) = M2C_FIELD(temp_s0, f32 *, 0x28) + sp[1];
             M2C_FIELD(temp_s0, f32 *, 0x2C) = M2C_FIELD(temp_s0, f32 *, 0x2C) + sp[2];
@@ -47,7 +47,7 @@ void func_8025B49C(void *arg0) {
             M2C_FIELD(temp_s0, s16 *, 0x7A) = 1;
             M2C_FIELD(temp_s1, s32 *, 0) = 3;
         }
-        func_8023A0DC(0.0f, 0.0f, (f32) var_a2, &sp[0], (u8 *)temp_s0 + 0x34);
+        mtxMulPoint(0.0f, 0.0f, (f32) var_a2, &sp[0], (u8 *)temp_s0 + 0x34);
         M2C_FIELD(temp_s0, f32 *, 0x24) = M2C_FIELD(temp_s0, f32 *, 0x24) + sp[0];
         M2C_FIELD(temp_s0, f32 *, 0x28) = M2C_FIELD(temp_s0, f32 *, 0x28) + sp[1];
         M2C_FIELD(temp_s0, f32 *, 0x2C) = M2C_FIELD(temp_s0, f32 *, 0x2C) + sp[2];

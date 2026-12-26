@@ -17,7 +17,7 @@ typedef struct {
 } StepperObj;
 typedef struct { u8 p0[8]; StepperObj *obj; u8 pC[8]; s16 unk14; } StepperArg;
 
-void func_8023A0DC(f32, f32, f32, Vec3f *, void *);
+void mtxMulPoint(f32, f32, f32, Vec3f *, void *);
 f32 vecDistance(void *, Vec3f *);
 void pushNearbyObjects(StepperObj *, f32);
 u8 hasNearbyFlaggedObj(StepperObj *, f32);
@@ -49,7 +49,7 @@ void updateStepper(StepperArg *arg)
     switch (st->state) {
     case 0:
         func_8025A340(arg);
-        func_8023A0DC(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &st->pos, obj->unk34);
+        mtxMulPoint(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &st->pos, obj->unk34);
         st->pos.x += obj->vel.x;
         st->pos.y += obj->vel.y;
         st->pos.z += obj->vel.z;

@@ -1,6 +1,6 @@
 typedef struct { s32 unk_00; u8 unk_04; } S802D9658;
 void func_80116EB0(void *, void *, s32);
-void func_80116D80(void *, s32 *, s32);
+void osRecvMesg(void *, s32 *, s32);
 void func_802295C0(void *, s32);
 u32 mapSaveStatus(s32);
 extern u8 D_80046380[];
@@ -23,7 +23,7 @@ void func_802D9658(void *arg0) {
     saveRequest.unk_00 = 0;
     saveRequest.unk_04 = 0;
     func_80116EB0(D_8005901C, D_80046380, 1);
-    func_80116D80(gMenuState, &sp10, 1);
+    osRecvMesg(gMenuState, &sp10, 1);
     res = mapSaveStatus(sp10);
     switch (res) {
     case 0:
@@ -39,7 +39,7 @@ void func_802D9658(void *arg0) {
     default:
         saveRequest.unk_00 = 3;
         func_80116EB0(D_8005901C, D_80046380, 1);
-        func_80116D80(gMenuState, &sp10, 1);
+        osRecvMesg(gMenuState, &sp10, 1);
         res = mapSaveStatus(sp10);
         D_8004638C = 1;
         if (res == 0) {

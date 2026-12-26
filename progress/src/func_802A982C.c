@@ -30,9 +30,9 @@ void func_802A7CD4(Obj982C *);
 s32 randomInt(void);
 void *allocZeroed(s32, s32, s32);
 f32 randomFloatUpTo(f32);
-s32 func_80109918(void *, s32, s16);
+s32 queuePointEffect(void *, s32, s16);
 extern const s16 D_216C26;
-extern Data982C effectTarget;
+extern Data982C levelTarget;
 
 void func_802A982C(Obj982C *c)
 {
@@ -61,7 +61,7 @@ void func_802A982C(Obj982C *c)
   }
   if (c->flags & 2)
   {
-    c->vel = effectTarget.vel;
+    c->vel = levelTarget.vel;
   }
-  c->sound = func_80109918(c->pos, 0x7F, D_216C26);
+  c->sound = queuePointEffect(c->pos, 0x7F, D_216C26);
 }

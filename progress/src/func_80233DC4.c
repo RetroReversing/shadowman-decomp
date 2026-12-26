@@ -1,6 +1,6 @@
 void *func_80233CD8(void *, s32);
-extern void *D_8005E9EC;
-extern void *D_8005EA14;
+extern void *activeObject;
+extern void *activeModelBank;
 extern s32 sweepMesh;
 
 void func_80233DC4(void) {
@@ -10,15 +10,15 @@ void func_80233DC4(void) {
     s32 v;
     s32 cond;
 
-    node = *(s32 **)D_8005EA14;
+    node = *(s32 **)activeModelBank;
     if (*node != 0) {
         do {
             inner = *(s32 **)(*(s32 *)((s8 *)node + 8) + 0x6C);
-            r = func_80233CD8(D_8005EA14, *inner);
+            r = func_80233CD8(activeModelBank, *inner);
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;
-            D_8005E9EC = r;
+            activeObject = r;
             sweepMesh = v;
         } while (cond != 0);
     }

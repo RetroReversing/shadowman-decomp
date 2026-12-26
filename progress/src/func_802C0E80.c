@@ -1,7 +1,7 @@
 extern void releaseSoundEntry(s32);
 extern void func_80246F50(s32, s32);
 extern void func_80268E6C(s32, s32);
-extern void func_8026B618(s32, s32);
+extern void loadSlotEffectParams(s32, s32);
 extern void playSpiritSound(void *, s32);
 extern void requestKindEffect(s32, s32, s32);
 extern s32 D_8002DBD0[];
@@ -20,7 +20,7 @@ void func_802C0E80(s16 arg0) {
         releaseSoundEntry(D_80036B10);
         D_80036B10 = 0;
     }
-    func_8026B618(0, 0);
+    loadSlotEffectParams(0, 0);
     if (D_8002DBD0[5] != 7) {
         func_80268E6C(4, -0x2710);
     }

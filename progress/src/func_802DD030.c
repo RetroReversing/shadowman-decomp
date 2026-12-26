@@ -26,15 +26,15 @@ typedef struct {
     u16 inverted_checksum;
 } PackId802DD030;
 
-s32 func_80114D60(void *, s32, s32, void *);
+s32 contRamRead(void *, s32, s32, void *);
 void func_80115764(void);
 void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
 s32 pfsRepairCorruptDirs(Pfs802DD030 *);
-s32 func_802DE330(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
+s32 repairPakIdBlock(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
 void func_802DEC84(u16 *, u16 *, u16 *);
-s32 func_802DED94(Pfs802DD030 *);
+s32 pfsSelectBank(Pfs802DD030 *);
 
 s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     s32 k;
@@ -55,11 +55,11 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->channel = channel;
     pfs->status = 0;
     pfs->activebank = 0;
-    ret = func_802DED94(pfs);
+    ret = pfsSelectBank(pfs);
     if (ret != 0) {
         return ret;
     }
-    ret = func_80114D60(pfs->queue, pfs->channel, 1, temp);
+    ret = contRamRead(pfs->queue, pfs->channel, 1, temp);
     if (ret != 0) {
         return ret;
     }
@@ -72,7 +72,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
         }
     }
     if (!(id->deviceid & 1)) {
-        ret = func_802DE330(pfs, id, &newid);
+        ret = repairPakIdBlock(pfs, id, &newid);
         if (ret != 0) {
             return ret;
         }
@@ -91,7 +91,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = func_80114D60(pfs->queue, pfs->channel, 7, pfs->label);
+    ret = contRamRead(pfs->queue, pfs->channel, 7, pfs->label);
     if (ret != 0) {
         return ret;
     }

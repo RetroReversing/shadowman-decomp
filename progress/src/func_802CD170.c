@@ -2,7 +2,7 @@ extern s32 gInputFlags;
 extern s32 D_8002DBD0[];
 extern f32 D_8003AD20;
 extern s32 effectMatrices;
-extern s32 effectTarget;
+extern s32 levelTarget;
 extern s32 D_80075580;
 extern f32 D_2187C0, D_2187C4, D_2187C8, D_2187CC, D_2187D0, D_2187D4;
 void func_802CC680(void);
@@ -35,7 +35,7 @@ void func_802CD170(void) {
     }
     func_80265348();
     if ((gInputFlags & 2) == 0)
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
     if (func_802654E8() == 0)
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x31, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x31, 0xA, 0x28, 2);
 }

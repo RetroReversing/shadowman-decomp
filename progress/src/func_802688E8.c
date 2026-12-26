@@ -30,15 +30,15 @@ typedef struct
   u8 *bits;
 } LvlL;
 extern s32 glowTexture;
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
 extern s32 D_8005E6F0;
-extern LvlL *D_8005E9F0;
-extern s32 D_8005EA14;
+extern LvlL *activeSkin;
+extern s32 activeModelBank;
 extern u8 *stepHeightState;
 extern CamL D_80075610;
-extern u8 D_8007DB98;
+extern u8 objectUpdatesPaused;
 extern f32 D_20E1D4;
 void modelSlotRequest(s32, s32, s32);
 unsigned int func_80232908(void *);
@@ -48,17 +48,17 @@ void func_8011365C(void *, void *);
 void applyActorScale(CamL *);
 void func_802397D0(void *);
 void func_802398C8(void *, void *, void *);
-void func_80223F4C(CamL *, s32);
+void drawLayeredObject(CamL *, s32);
 void func_8023981C(void *);
 void func_802688E8(void)
 {
   f32 mf[4][4];
   void *m;
-  if ((D_800305A0 != 0) && (D_8007DB98 == 0))
+  if ((D_800305A0 != 0) && (objectUpdatesPaused == 0))
   {
-    modelSlotRequest(D_8005EA14, D_8002D2B4, 0);
+    modelSlotRequest(activeModelBank, activeTeam, 0);
     D_8005E6F0 = func_80232908(stepHeightState);
-    if ((D_8005E9F0->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
+    if ((activeSkin->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
     {
       if (func_80222860(stepHeightState + 0x3C, mf))
       {
@@ -76,7 +76,7 @@ void func_802688E8(void)
           func_802397D0(stepHeightState + 0x3C);
           func_802398C8(stepHeightState + 0x3C, D_80075610.unk34, stepHeightState + 0x3C);
           glowTexture = D_80075610.unk80;
-          func_80223F4C(&D_80075610, 1);
+          drawLayeredObject(&D_80075610, 1);
           func_8023981C(stepHeightState + 0x3C);
           GCMD(0xE7000000, 0);
           GCMD(0xD9FFFFFF, 1);

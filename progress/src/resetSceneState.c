@@ -27,7 +27,7 @@ extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s8 D_8004DF42;
 extern s32 *D_80052778;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_80074C20;
 extern u8 D_80074C32;
 extern s8 D_80074C33;
@@ -96,13 +96,13 @@ void resetSceneState(void) {
     func_8025FDC4();
     {
         LevelEntry *e = (LevelEntry *)D_209890;
-        if (e[D_80074BB0].value == 0) {
+        if (e[currentLevel].value == 0) {
             D_80074C32 = 1;
         } else {
             D_80074C32 = 2;
         }
     }
-    if (((u32)(D_80074BB0 - 4)) >= 0xC) {
+    if (((u32)(currentLevel - 4)) >= 0xC) {
         D_80074C32 |= 4;
     }
     if (func_80268AF8(8) != 0) {

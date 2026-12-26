@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playPositionalSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 s32 func_8024F654(void *);                          /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
 void func_8024F6D4(void *arg0) {
@@ -23,6 +23,6 @@ void func_8024F6D4(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, void **, 8);
     if ((*M2C_FIELD(temp_s0, s32 **, 0x6C) == 1) && (gameFlagIsSet(0xA2) == 0) && (func_8024F654(temp_s0) & 0xFF)) {
         playPositionalSound(0x195, temp_s0 + 0x24, 0);
-        func_8026E26C(0xA2);
+        setGameFlag(0xA2);
     }
 }

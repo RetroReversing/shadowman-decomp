@@ -75,9 +75,9 @@ typedef struct {
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
 extern s32 gFragTimeSteps[];
-extern s32 D_8002D2B4, stepperMode, D_8005EA0C, D_80069738;
+extern s32 activeTeam, stepperMode, D_8005EA0C, D_80069738;
 extern PuzzleObject ***gPointBuckets;
-extern PuzzleRoom *D_8005E9F0;
+extern PuzzleRoom *activeSkin;
 extern PuzzleEffect *gFragPool;
 
 extern s32 findFreeFragSlot(void);
@@ -85,10 +85,10 @@ extern void func_80237470(void *);
 extern void updateArmSwingMotion(void *);
 extern void applyActorScale(void *);
 extern s32 playPositionalSound(s16, s32, s32);
-extern s8 *func_80109918(s32, s32, u16);
+extern s8 *queuePointEffect(s32, s32, u16);
 extern void releaseSoundEntry(s8 *);
 extern s32 gameFlagIsSet(s32);
-extern void func_8026E26C(s32);
+extern void setGameFlag(s32);
 
 #define PUZZLE_FLOAT(addr) (*(const f32 *)(addr))
 
@@ -169,7 +169,7 @@ s32 __repair_phase_i;
                     if (partModel->group == state->index) {
                         state->arm1 = partModel;
                         D_8005EA0C = partModel->room;
-                        state->sound1 = func_80109918((s32)&partModel->pos, 0x7F, 0x19D);
+                        state->sound1 = queuePointEffect((s32)&partModel->pos, 0x7F, 0x19D);
                         i++;
                     }
                     break;
@@ -183,7 +183,7 @@ s32 __repair_phase_i;
                     if (partModel->group == state->index) {
                         state->arm2 = partModel;
                         D_8005EA0C = partModel->room;
-                        state->sound2 = func_80109918((s32)&partModel->pos, 0x7F, 0x19E);
+                        state->sound2 = queuePointEffect((s32)&partModel->pos, 0x7F, 0x19E);
                         i++;
                     }
                     break;
@@ -256,7 +256,7 @@ s32 __repair_phase_i;
             playPositionalSound(0x1A5, (s32)&state->arm1->pos, 0);
             releaseSoundEntry(state->sound1);
             releaseSoundEntry(state->sound2);
-            func_8026E26C(flags.flag[state->index]);
+            setGameFlag(flags.flag[state->index]);
         }
         break;
     case 4:
@@ -307,7 +307,7 @@ s32 __repair_phase_i;
         return;
     }
     effect = state->effect;
-    if (model->room == D_8002D2B4 && gFragPool == D_8005E9F0->effects &&
+    if (model->room == activeTeam && gFragPool == activeSkin->effects &&
         (!effect || effect->owner != object)) {
         slot = findFreeFragSlot();
         if (slot != -1) {

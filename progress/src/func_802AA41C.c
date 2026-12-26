@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec_AA41C;
 typedef struct { u8 pad0[0x1C]; s32 unk1C; u8 pad20[0x34]; Vec_AA41C pos; u8 pad60[0xC]; u8 unk6C[1]; } Obj_AA41C;
-s32 func_80109918(Vec_AA41C *, s32, s16);
+s32 queuePointEffect(Vec_AA41C *, s32, s16);
 void func_80239A94(f32);
 void makeDirectionMatrix(void *, f32 *);
 void spawnEffectNode(Vec_AA41C *, Vec_AA41C *, void *, s32, s32, s32);
@@ -37,5 +37,5 @@ void func_802AA41C(Obj_AA41C *obj)
     mul_AA41C(&b, &a, m);
     spawnEffectNode(&obj->pos, &b, D_217A8C, 2, 0, 0);
   }
-  obj->unk1C = func_80109918(&obj->pos, 0x7F, D_216C26);
+  obj->unk1C = queuePointEffect(&obj->pos, 0x7F, D_216C26);
 }

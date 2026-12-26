@@ -4,12 +4,12 @@ void func_802630C8(void *);
 void func_8026304C(void *);
 void updateCameraView(void);
 void func_80263CB0(void *);
-void func_80263DFC(void *);
+void updateFollowCamera(void *);
 void updateCameraOrbit(void *);
 void func_80233F78(void *);
 void func_8021F064(void);
-extern void *D_8005EA14;
-extern void *D_8002D2B4;
+extern void *activeModelBank;
+extern void *activeTeam;
 extern f32 cameraLerpDivisor;
 extern s32 D_80030C74;
 extern char D_80030C68[];
@@ -26,7 +26,7 @@ void func_80262ED8(void)
   f32 fv;
   s32 mode;
   static void *dummy[] = {&&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7};
-  modelSlotRequest(D_8005EA14, D_8002D2B4, 0);
+  modelSlotRequest(activeModelBank, activeTeam, 0);
   fv = *(f32 *)0x0020DD38;
   if (D_80030C74 != 0)
   {
@@ -60,7 +60,7 @@ Lcase4:
   func_80233F78(&D_800753E8);
   goto Lskip;
 Lcase5:
-  func_80263DFC(&D_80075078);
+  updateFollowCamera(&D_80075078);
   func_80233F78(&D_80075078);
   goto Lskip;
 Lcase6:

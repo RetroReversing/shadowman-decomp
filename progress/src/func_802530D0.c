@@ -5,7 +5,7 @@
 s32 playPositionalSound(s32, void *, s32);
 s32 func_80109450(s16, s32, void *);
 void stopSoundHandle(s32);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 
 void func_802530D0(void *arg0) {
@@ -61,7 +61,7 @@ void func_802530D0(void *arg0) {
         if (fabs((f64)(F(s0, 4) - F(s1, 0x1C))) < *(f64 *)0x203370) {
             W(s0, 0) = 3;
             F(s1, 0x1C) = F(s0, 4);
-            func_8026E26C(0x2D);
+            setGameFlag(0x2D);
             stopSoundHandle(W(s0, 0xC));
             playPositionalSound(0x178, s1 + 0x24, 0);
             return;

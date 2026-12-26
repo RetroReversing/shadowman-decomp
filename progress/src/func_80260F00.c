@@ -3,9 +3,9 @@ typedef struct { u8 pad0[0xC]; E80260F00 *entries; u8 pad10[0x12]; s16 count; } 
 void modelSlotRequest(s32, s32, s32);
 s32 func_80231D44(f32, f32, f32, f32 *);
 s32 func_80231C20(f32 *, s32);
-extern H80260F00 *D_8005E9F0;
-extern s32 D_8005EA14;
-extern s32 D_8002D2B4;
+extern H80260F00 *activeSkin;
+extern s32 activeModelBank;
+extern s32 activeTeam;
 extern f32 *stepHeightState;
 extern f32 D_8005EA30[3];
 extern s32 D_80074CF8[];
@@ -16,10 +16,10 @@ void func_80260F00(void) {
     E80260F00 *e;
     f32 box[6];
 
-    modelSlotRequest(D_8005EA14, D_8002D2B4, n);
+    modelSlotRequest(activeModelBank, activeTeam, n);
     i = n;
-    e = D_8005E9F0->entries;
-    while (i < D_8005E9F0->count) {
+    e = activeSkin->entries;
+    while (i < activeSkin->count) {
         if (e->type == 5) {
             if (func_80231D44(stepHeightState[0], stepHeightState[1], stepHeightState[2], e->box) != 0) {
                 found = 0;

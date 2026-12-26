@@ -7,7 +7,7 @@ s32 func_80104BC0(void *, s32);
 void waitPiDmaDone(void);
 void func_80225570(void);
 void func_80229470(void *);
-Root8A *func_8022ADB0(void *, s32, Blk5 *);
+Root8A *loadRelocatedBlob(void *, s32, Blk5 *);
 void func_8022B090(void);
 void func_8022B588(void *);
 void func_8022EFF4(void *, s32, s32);
@@ -20,10 +20,10 @@ extern u8 D_109620[];
 extern u8 D_228904[];
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
-extern u16 *D_8002C114[];
+extern u16 *frameBuffers[];
 extern u16 *D_8002C11C;
 extern s8 D_8002C1BC;
-extern s32 D_8002C240;
+extern s32 frameBufferIndex;
 extern s32 gPointListD;
 extern u8 D_8004ADF8[];
 extern u8 D_8004AE08[];
@@ -52,14 +52,14 @@ void func_80228A8C(void) {
     func_8022B588(gMenuState);
     func_8022B090();
     dst = D_8002C11C;
-    src = D_8002C114[(D_8002C240 + 1) % 2];
+    src = frameBuffers[(frameBufferIndex + 1) % 2];
     for (i = 0; i < gfxClipWidth * gfxClipHeight; i++) {
         *dst++ = *src++ | 1;
     }
     D_8002C1BC = 1;
     D_80052778 = D_228904;
     func_80225570();
-    D_80059648 = func_8022ADB0(D_8004ADF8, 1, &blk);
+    D_80059648 = loadRelocatedBlob(D_8004ADF8, 1, &blk);
     if (D_80059648 == NULL) {
         D_8002C1BC = 1;
         D_80052778 = D_80059668;

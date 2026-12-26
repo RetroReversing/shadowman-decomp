@@ -3,7 +3,7 @@ s32 collectVisibleRegionFaces();
 s32 func_80232D34();
 extern s32 D_8002D2B0;
 extern s32 D_8005E9BC;
-extern void *D_8005E9F0;
+extern void *activeSkin;
 
 void func_80232664(s32 arg0_in) {
   s32 arg0;
@@ -26,12 +26,12 @@ void func_80232664(s32 arg0_in) {
             bit = *(u8 *)((*__base_D_8002D2B0) + (arg0_in >> 3)) & (1 << (arg0_in & 7));
         }
         if (bit != 0) {
-            temp_s0 = *(s32 *)((s8 *)D_8005E9F0 + 8) + (arg0_in * 0x28);
+            temp_s0 = *(s32 *)((s8 *)activeSkin + 8) + (arg0_in * 0x28);
             func_80232D34(temp_s0 + 0xC, arg0_in);
             collectVisibleRegionFaces(temp_s0, 0);
         }
     } else {
-        rec = (s16 *)((s8 *)*(s32 *)((s8 *)D_8005E9F0 + 4) + (arg0 * 0x22));
+        rec = (s16 *)((s8 *)*(s32 *)((s8 *)activeSkin + 4) + (arg0 * 0x22));
         k = &D_8005E9B0;
         side = (((f32 *)((f32 *)((s8 *)D_8005E9BC + rec[0] * 0x10)))[0] * k[0] + ((f32 *)((f32 *)((s8 *)D_8005E9BC + rec[0] * 0x10)))[1] * k[1] + ((f32 *)((f32 *)((s8 *)D_8005E9BC + rec[0] * 0x10)))[2] * k[2] + ((f32 *)((f32 *)((s8 *)D_8005E9BC + rec[0] * 0x10)))[3]) < 0.0f ? 0 : 1;
         if (side) {

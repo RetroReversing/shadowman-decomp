@@ -30,12 +30,12 @@ typedef struct
   u8 pad[0x10];
 } Frame8029B570;
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8029B570 *);
-s32 func_80296698(s32);
+s32 effectGetFrameCount(s32);
 Frame8029B570 *effectGetHandle(s32);
-void func_802973F4(void *, f32);
+void updateSweptObject(void *, f32);
 extern Frame8029B570 *glowTexture;
 extern Col8029B570 D_800619F0;
-extern Time8029B570 effectClock;
+extern Time8029B570 pendingLevel;
 inline static s32 isBefore(s32 frame, s32 count)
 {
   return frame < count;
@@ -45,11 +45,11 @@ void func_8029B570(Obj8029B570 *arg0)
 {
   f32 step;
   s32 frame;
-  func_802973F4(arg0, 0.4f);
-  step = effectClock.unk14 * (*((f32 *) 0x215B80));
+  updateSweptObject(arg0, 0.4f);
+  step = pendingLevel.unk14 * (*((f32 *) 0x215B80));
   arg0->unk4C = (arg0->unk54 / arg0->unk50) * (*((f32 *) 0x215B84));
   arg0->unk1C -= step;
-  arg0->unk54 -= effectClock.unk14;
+  arg0->unk54 -= pendingLevel.unk14;
   if (arg0->unk54 <= 0.0f)
   {
     arg0->unk54 = 0.0f;
@@ -59,7 +59,7 @@ void func_8029B570(Obj8029B570 *arg0)
   {
     (void)&frame;
     frame = arg0->unk58;
-    if (!isBefore(frame, func_80296698(arg0->unk6C)))
+    if (!isBefore(frame, effectGetFrameCount(arg0->unk6C)))
     {
       arg0->unk54 = 0.0f;
       return;

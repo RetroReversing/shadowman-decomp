@@ -6,16 +6,16 @@ typedef struct { VecB pos0; u8 pad0C[0x18]; VecB pos; } CamB;
 typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0x54]; PathB *path; } TgtB;
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
 void getLookAngles(void *, void *, f32 *);
-void func_80239A3C(f32);
+void setYRotationMatrix(f32);
 void mtxRotateVec(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 extern KindB D_212078[];
-extern s32 D_8002D390;
+extern s32 gRotationMatrix;
 extern s32 gInputFlags;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
 extern CamB *gPlayerMotion;
-extern ActB effectTarget;
+extern ActB levelTarget;
 
 /* Steers an actor that chases the player: updates its yaw toward the player, measures distance, and when close and in chase mode turns and moves the anchor and actor away from the player. */ void updateChaseMotion(ObjB *arg0)
 {
@@ -33,19 +33,19 @@ extern ActB effectTarget;
 
   actor = arg0->actor;
   path = actor->path;
-  dx = effectTarget.pos.x - gPlayerMotion->pos.x;
-  dz = effectTarget.pos.z - gPlayerMotion->pos.z;
-  dy = effectTarget.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
+  dx = levelTarget.pos.x - gPlayerMotion->pos.x;
+  dz = levelTarget.pos.z - gPlayerMotion->pos.z;
+  dy = levelTarget.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
-    getLookAngles(&effectTarget.pos, (u8 *)actor + 0x24, (f32 *)&rot);
+    getLookAngles(&levelTarget.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
-      dx = effectTarget.pos.x - gPlayerMotion->pos0.x;
-      dz = effectTarget.pos.z - gPlayerMotion->pos0.z;
+      dx = levelTarget.pos.x - gPlayerMotion->pos0.x;
+      dz = levelTarget.pos.z - gPlayerMotion->pos0.z;
       kind = &D_212078[path->kind];
-      dy = effectTarget.pos.y - (gPlayerMotion->pos.y + kind->height);
+      dy = levelTarget.pos.y - (gPlayerMotion->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {
         if (dist < kind->near10 * kind->near10) {
@@ -53,36 +53,36 @@ extern ActB effectTarget;
         }
         if (path->f44 & 0x80) {
           if (gInputFlags & 2) {
-            a = effectTarget.yaw + 180.0f - rot.y;
+            a = levelTarget.yaw + 180.0f - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
             if (a > 190.0f) rot.y -= 60.0f;
             else rot.y += 60.0f;
           } else {
-            a = effectTarget.yaw - rot.y;
+            a = levelTarget.yaw - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
             if (a > 190.0f) rot.y -= 45.0f;
             else rot.y += 45.0f;
           }
-          func_80239A3C(rot.y);
+          setYRotationMatrix(rot.y);
           if (D_800458F0 == 0) {
-            mtxRotateVec(&effectTarget.pos0C, &m28, &D_8002D390);
-            func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
-            effectTarget.pos0C.x += move.x;
-            effectTarget.pos0C.z += move.z;
-            if (effectTarget.pos0C.y > 0.0f) effectTarget.pos0C.y = 0.0f;
+            mtxRotateVec(&levelTarget.pos0C, &m28, &gRotationMatrix);
+            mtxMulPoint(0.0f, 0.0f, -4.0f, &move, &gRotationMatrix);
+            levelTarget.pos0C.x += move.x;
+            levelTarget.pos0C.z += move.z;
+            if (levelTarget.pos0C.y > 0.0f) levelTarget.pos0C.y = 0.0f;
             if (D_80044EC6 == 0) {
-              effectTarget.pos0C.z = 0.0f;
-              effectTarget.pos0C.x = 0.0f;
+              levelTarget.pos0C.z = 0.0f;
+              levelTarget.pos0C.x = 0.0f;
             }
             if (path->b3C != 3) {
-              func_80239A3C(rot.y + 180.0f);
-              mtxRotateVec(&actor->pos0C, &m28, &D_8002D390);
+              setYRotationMatrix(rot.y + 180.0f);
+              mtxRotateVec(&actor->pos0C, &m28, &gRotationMatrix);
               if (m28.z > 0.5f) {
-                func_8023A0DC(0.0f, 0.0f, -5.0f, &move, &D_8002D390);
+                mtxMulPoint(0.0f, 0.0f, -5.0f, &move, &gRotationMatrix);
                 actor->pos0C.x += move.x;
                 actor->pos0C.y += move.y;
                 actor->pos0C.z += move.z;

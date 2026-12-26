@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 func_80257068(f32, f32, s32);                   /* extern */
 M2C_UNK func_80257138(void *, s32);                 /* extern */
 M2C_UNK modelSlotRequest(s32, s32, M2C_UNK);            /* extern */
-extern s32 *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 *activeSkin;
+extern s32 activeModelBank;
 
 void func_802571C0(void *arg0) {
     s32 *__base_D_8005EA14;
@@ -25,8 +25,8 @@ void func_802571C0(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 8);
-    temp_s1 = D_8005E9F0;
-    __base_D_8005EA14 = &D_8005EA14;
+    temp_s1 = activeSkin;
+    __base_D_8005EA14 = &activeModelBank;
     modelSlotRequest((*__base_D_8005EA14), M2C_FIELD(temp_s0, s8 *, 0x71), 1);
     temp_v0 = func_80257068(M2C_FIELD(temp_s0, f32 *, 0x24), M2C_FIELD(temp_s0, f32 *, 0x28), M2C_FIELD(temp_s0, s32 *, 0x2C));
     if (temp_v0 >= 0) {

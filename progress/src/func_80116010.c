@@ -7,7 +7,7 @@ extern u32 D_80050430;
 extern u32 D_80050434;
 extern u64 D_80050438;
 ViContext *func_80116190(void);
-s32 func_80116D80(void *, void *, s32);
+s32 osRecvMesg(void *, void *, s32);
 s32 func_80116EB0(void *, void *, s32);
 void func_80116410(void);
 u32 osGetCount(void);
@@ -29,7 +29,7 @@ void func_80116010(void *arg) {
     }
     dm = (DevMgr *) arg;
     while (1) {
-        func_80116D80(dm->evtQueue, &mb, 1);
+        osRecvMesg(dm->evtQueue, &mb, 1);
         switch (mb->hdr.type) {
         case 13:
             func_80116410();

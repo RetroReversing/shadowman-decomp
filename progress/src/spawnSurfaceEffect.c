@@ -15,11 +15,11 @@ extern S75518 effectMatrices;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
 extern S75558 *cameraTargets;
-extern S75568 effectTarget;
+extern S75568 levelTarget;
 extern u8 stepperSoundPos[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
-extern u8 D_8007DB98;
+extern u8 objectUpdatesPaused;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80267A40(void);
 void playStepperEffect(void *, s32, s32);
@@ -33,10 +33,10 @@ void playPositionalSound(s32, void *, s32);
     f32 unused0[4];
     V3f pos;
     f32 unused1[4];
-    S75568 *obj = &effectTarget;
+    S75568 *obj = &levelTarget;
 
     pos = obj->unk24;
-    if ((D_800752D0 != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && D_8007DB98 == 0))
+    if ((D_800752D0 != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && objectUpdatesPaused == 0))
         && (arg2 != 3 || !(D_80030E54 & 4)) && !(gEffectFlags & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
@@ -48,11 +48,11 @@ void playPositionalSound(s32, void *, s32);
         if (D_800755F8 != 0) {
             if (effectMatrices.unkA != 0 || effectMatrices.unk2E < 0x19) {
                 if (effectMatrices.unk22 == 0x2D) {
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x2D, 0, 0x14, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2D, 0, 0x14, 2);
                 } else if (effectMatrices.unk22 == 0x2E) {
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x2E, 0, 0x14, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2E, 0, 0x14, 2);
                 } else if (effectMatrices.unk22 == 0x2F) {
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x2F, 0, 0x14, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2F, 0, 0x14, 2);
                 } else {
                     func_80267A40();
                 }
@@ -63,27 +63,27 @@ void playPositionalSound(s32, void *, s32);
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
-                queueEffectRequest(&effectTarget, &effectMatrices, 0xB4, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &effectMatrices, 0xB4, 0, 0x14, 2);
                 break;
             case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
-                queueEffectRequest(&effectTarget, &effectMatrices, 0xB3, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &effectMatrices, 0xB3, 0, 0x14, 2);
                 break;
             case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
-                queueEffectRequest(&effectTarget, &effectMatrices, 0xB7, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &effectMatrices, 0xB7, 0, 0x14, 2);
                 break;
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)randomInt() % 3) {
                 case 0:
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x6A, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x6A, 0, 0, 2);
                     break;
                 case 1:
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x68, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x68, 0, 0, 2);
                     break;
                 case 2:
                 default:
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x69, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x69, 0, 0, 2);
                     break;
                 }
                 break;

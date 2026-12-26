@@ -24,8 +24,8 @@ typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } Surface;
 typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; Surface *surfaces; } World;
 
 void mtxRotateVec(Vec3f *, Vec3f *, f32 *);
-void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
-s32 func_802BA800(f32, f32, f32, Face *);
+void mtxMulPoint(f32, f32, f32, Vec3f *, f32 *);
+s32 testPointInSweepPoly(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere D_80044EB0[];
 extern ColliderSet D_800453D8;
@@ -35,7 +35,7 @@ extern Candidate sweepContacts[];
 extern s32 sweepContactCount;
 extern Model *sweepMesh;
 extern World effectMatrices;
-extern Body effectTarget;
+extern Body levelTarget;
 extern s32 D_8007BE5C;
 extern Plane *D_8007BE60;
 extern Vec3f D_8007BE68;
@@ -60,10 +60,10 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], effectTarget.rot);
-            pos[i].x += effectTarget.pos.x;
-            pos[i].y += effectTarget.pos.y;
-            pos[i].z += effectTarget.pos.z;
+            mtxMulPoint(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], levelTarget.rot);
+            pos[i].x += levelTarget.pos.x;
+            pos[i].y += levelTarget.pos.y;
+            pos[i].z += levelTarget.pos.z;
             flags[i] = D_800453D8.entries[i].flags;
         } else {
             flags[i] = 0;
@@ -120,7 +120,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
-                if (func_802BA800(hit.x, hit.y, hit.z, sweepContacts[n].face)) {
+                if (testPointInSweepPoly(hit.x, hit.y, hit.z, sweepContacts[n].face)) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {

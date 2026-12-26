@@ -7,7 +7,7 @@ s32 pushNearbyObjects(void *, f32);
 s32 gameFlagIsSet(s32);
 f32 vecDistance(void *, void *);
 s32 playPositionalSound(s16, s32, s32);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 extern u8 stepperSoundPos[];
 
 void func_8024FB70(Arg8024FB70 *arg0) {
@@ -45,7 +45,7 @@ void func_8024FB70(Arg8024FB70 *arg0) {
             st->timer = st->limit;
             st->state = 5;
         }
-        func_8023A0DC(0.0f, 0.0f, (f32)step, &v, obj->mtx);
+        mtxMulPoint(0.0f, 0.0f, (f32)step, &v, obj->mtx);
         obj->pos.x += v.x;
         obj->pos.y += v.y;
         obj->pos.z += v.z;
@@ -65,7 +65,7 @@ void func_8024FB70(Arg8024FB70 *arg0) {
             st->state = 3;
             playPositionalSound(0x1C3, (s32)&obj->pos, 0);
         }
-        func_8023A0DC(0.0f, 0.0f, (f32)-step, &v, obj->mtx);
+        mtxMulPoint(0.0f, 0.0f, (f32)-step, &v, obj->mtx);
         obj->pos.x += v.x;
         obj->pos.y += v.y;
         obj->pos.z += v.z;

@@ -13,7 +13,7 @@ void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void spawnEffectNode(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
 extern Camera *gPlayerMotion;
-extern Player effectTarget;
+extern Player levelTarget;
 extern Actor *gPlayerActor;
 
 static inline void rotate(f32 *out, f32 *in, f32 *m) {
@@ -23,41 +23,42 @@ static inline void rotate(f32 *out, f32 *in, f32 *m) {
     out[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
+/* Fires a muzzle shot: spawns the muzzle effect, then launches a shot at the target when the muzzle is aimed within its cone, or at the player's aim point otherwise. */
 void fireMuzzleAtTarget(Muzzle *muzzle, Vec *target) {
-    Vec pos;
-    Vec dir;
-    Vec spin;
-    Vec delta;
-    f32 limit;
+    Vec muzzlePos;
+    Vec muzzleDir;
+    Vec spinVel;
+    Vec aimDelta;
+    f32 coneCos;
 
-    transformPointByMatrix(gPlayerActor->skeleton, muzzle->bone, muzzle, &pos);
-    rotate(&dir.x, &muzzle->dir.x, gPlayerActor->skeleton->matrices[muzzle->bone]);
-    delta.x = target->x - pos.x;
-    delta.y = target->y - pos.y;
-    delta.z = target->z - pos.z;
-    vecNormalize(&delta);
-    limit = func_8011B910(muzzle->angle * 0.017453294f);
-    spin.x = 0.0f;
-    spin.y = muzzle->speed;
-    spin.z = 0.0f;
+    transformPointByMatrix(gPlayerActor->skeleton, muzzle->bone, muzzle, &muzzlePos);
+    rotate(&muzzleDir.x, &muzzle->dir.x, gPlayerActor->skeleton->matrices[muzzle->bone]);
+    aimDelta.x = target->x - muzzlePos.x;
+    aimDelta.y = target->y - muzzlePos.y;
+    aimDelta.z = target->z - muzzlePos.z;
+    vecNormalize(&aimDelta);
+    coneCos = func_8011B910(muzzle->angle * 0.017453294f);
+    spinVel.x = 0.0f;
+    spinVel.y = muzzle->speed;
+    spinVel.z = 0.0f;
     if (muzzle->effect != -1) {
-        func_802A1A98(&pos, &dir, &spin, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
+        func_802A1A98(&muzzlePos, &muzzleDir, &spinVel, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
     }
-    if (fabs(delta.x * dir.x + delta.y * dir.y + delta.z * dir.z) >= limit) {
-        delta.x = effectTarget.pos.x - gPlayerMotion->pos.x;
-        delta.y = effectTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
-        delta.z = effectTarget.pos.z - gPlayerMotion->pos.z;
-        delta.x += effectTarget.dir.x * 20.0f;
-        delta.y += effectTarget.dir.y * 20.0f;
-        delta.z += effectTarget.dir.z * 20.0f;
-        spawnEffectNode(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
+    if (fabs(aimDelta.x * muzzleDir.x + aimDelta.y * muzzleDir.y + aimDelta.z * muzzleDir.z) >= coneCos) {
+        aimDelta.x = levelTarget.pos.x - gPlayerMotion->pos.x;
+        aimDelta.y = levelTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
+        aimDelta.z = levelTarget.pos.z - gPlayerMotion->pos.z;
+        aimDelta.x += levelTarget.dir.x * 20.0f;
+        aimDelta.y += levelTarget.dir.y * 20.0f;
+        aimDelta.z += levelTarget.dir.z * 20.0f;
+        spawnEffectNode(&muzzlePos, &aimDelta, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     } else {
-        dir.x = effectTarget.pos.x - gPlayerMotion->pos.x;
-        dir.y = effectTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
-        dir.z = effectTarget.pos.z - gPlayerMotion->pos.z;
-        dir.x += effectTarget.dir.x * 20.0f;
-        dir.y += effectTarget.dir.y * 20.0f;
-        dir.z += effectTarget.dir.z * 20.0f;
-        spawnEffectNode(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
+        muzzleDir.x = levelTarget.pos.x - gPlayerMotion->pos.x;
+        muzzleDir.y = levelTarget.pos.y - (gPlayerMotion->pos.y + 100.0f);
+        muzzleDir.z = levelTarget.pos.z - gPlayerMotion->pos.z;
+        muzzleDir.x += levelTarget.dir.x * 20.0f;
+        muzzleDir.y += levelTarget.dir.y * 20.0f;
+        muzzleDir.z += levelTarget.dir.z * 20.0f;
+        spawnEffectNode(&muzzlePos, &muzzleDir, &D_2177EC[muzzle->weapon], 0, 1, gPlayerActor->owner);
     }
 }

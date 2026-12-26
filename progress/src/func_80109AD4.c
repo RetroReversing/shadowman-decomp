@@ -6,8 +6,8 @@ s32 func_80231D44(f32, f32, f32, void *);
 s32 func_80108B80(void);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802391FC(void *);
-extern s32 gUpdateFlags, D_800458F0, D_80074BB0;
-extern G effectClock;
+extern s32 gUpdateFlags, D_800458F0, currentLevel;
+extern G pendingLevel;
 extern volatile s16 D_8004DF18;
 extern s16 D_8004DF40;
 extern P *stepHeightState;
@@ -15,7 +15,7 @@ extern P *stepHeightState;
 void func_80109AD4(Obj *a) {
     S *s = a->p;
 
-    if ((gUpdateFlags & 1) && D_800458F0 == 0 && effectClock.unk6 != 1 && effectClock.unk8C != 5 &&
+    if ((gUpdateFlags & 1) && D_800458F0 == 0 && pendingLevel.unk6 != 1 && pendingLevel.unk8C != 5 &&
         s != 0 && s->state != 2 && s->id != D_8004DF18 &&
         func_80231D44(stepHeightState->x, stepHeightState->y, stepHeightState->z, s->box)) {
         if (s->state == 1) {
@@ -24,7 +24,7 @@ void func_80109AD4(Obj *a) {
         }
         {
             static void *const keepjt[3] = { &&La, &&Lb, &&Ldef };
-            s32 swv = D_80074BB0;
+            s32 swv = currentLevel;
             if ((u32)swv < 0x13) {
                 goto *(void *)jtbl_1006A0[swv];
             }

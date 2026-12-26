@@ -20,13 +20,13 @@ struct Obj96D8C {
     u8 pad58[0x18];
     s16 level;
 };
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern Type96D8C D_80036C00, D_80036C08, D_80036C10, D_80036C20, D_80036D40, D_80036D48, D_80036D50, D_80036D58;
 extern s32 D_80074CF8[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
 extern Obj96D8C *D_8007BAF4;
-extern u8 effectClock[];
+extern u8 pendingLevel[];
 
 void func_80296D8C(void) {
     Obj96D8C *obj;
@@ -44,7 +44,7 @@ void func_80296D8C(void) {
         next = obj->next;
         found = 1;
         if (obj->type != NULL) {
-            if (obj->level != -1 && obj->level != D_8002D2B4) {
+            if (obj->level != -1 && obj->level != activeTeam) {
                 found = 0;
                 if (obj->type == &D_80036C10 || obj->type == &D_80036D40) {
                     for (i = 0; D_80074CF8[i] != -1; i++) {
@@ -55,8 +55,8 @@ void func_80296D8C(void) {
                     }
                 }
             }
-            if (found == 1 && effectClock[0x23] == 0) {
-                if (effectClock[0x20] == 1) {
+            if (found == 1 && pendingLevel[0x23] == 0) {
+                if (pendingLevel[0x20] == 1) {
                     if (obj->type == &D_80036C00 || obj->type == &D_80036C08 || obj->type == &D_80036C20 ||
                         obj->type == &D_80036C10 || obj->type == &D_80036D50 || obj->type == &D_80036D48 ||
                         obj->type == &D_80036D58) {

@@ -7,8 +7,8 @@ typedef struct
 extern s32 transformPointByMatrix();
 extern void func_802667A4();
 extern void func_802667B8();
-extern void func_8026B618();
-extern void func_8026B718();
+extern void loadSlotEffectParams();
+extern void setSlotEffectFlag();
 extern s32 spawnEffectNode();
 extern void playSpiritSound();
 extern s32 D_2178CC[];
@@ -68,6 +68,6 @@ void func_8026671C(s32 arg0)
   {
     playSpiritSound(sp28, 0x48);
   }
-  func_8026B618(arg0, 1);
-  func_8026B718(arg0, 0);
+  loadSlotEffectParams(arg0, 1);
+  setSlotEffectFlag(arg0, 0);
 }

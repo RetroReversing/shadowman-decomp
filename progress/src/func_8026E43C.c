@@ -16,7 +16,7 @@ M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8025DF30();                            /* extern */
 M2C_UNK func_80268E9C();                            /* extern */
 extern M2C_UNK D_80030610;
-extern M2C_UNK D_80075F20;
+extern M2C_UNK pendingSpawn;
 extern s8 D_80075F21;
 extern M2C_UNK D_80075F68;
 extern s16 D_80075F80;
@@ -27,7 +27,7 @@ void func_8026E43C(s32 arg0) {
     void *var_v0;
 
     func_8025DF30();
-    memsetBytes(&D_80075F20, 0, 0x34);
+    memsetBytes(&pendingSpawn, 0, 0x34);
     var_v1 = 0xF;
     __base_D_80030610 = &D_80030610;
     var_v0 = (void *) ((0x1E) + (s32) __base_D_80030610);

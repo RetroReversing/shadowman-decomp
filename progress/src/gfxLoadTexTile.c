@@ -25,20 +25,21 @@ typedef struct { u32 w0; u32 w1; } LGfx;
     TILESIZE(p, 0xF2, 0, ((w) - 1) << 2, ((h) - 1) << 2); \
 }
 
-LGfx *gfxLoadTexTile(LGfx *gfx, u8 size, s32 fmt, void *image, s16 width, s16 height)
+/* Appends the RDP commands that load a texture into tile 0 of the display list: the image address, tile setup, and tile size. texSize selects the texel size (0 = 4-bit, 1 = 8-bit, 2 = 16-bit, 3 = 32-bit). Returns the position after the last command. */
+LGfx *gfxLoadTexTile(LGfx *gfx, u8 texSize, s32 texFmt, void *imageAddr, s16 texWidth, s16 texHeight)
 {
-    switch (size) {
+    switch (texSize) {
     case 0:
-        LOADTILE4(gfx++, image, fmt, width, height);
+        LOADTILE4(gfx++, imageAddr, texFmt, texWidth, texHeight);
         break;
     case 1:
-        LOADTILE(gfx++, image, fmt, 1, 1, width, height);
+        LOADTILE(gfx++, imageAddr, texFmt, 1, 1, texWidth, texHeight);
         break;
     case 2:
-        LOADTILE(gfx++, image, fmt, 2, 2, width, height);
+        LOADTILE(gfx++, imageAddr, texFmt, 2, 2, texWidth, texHeight);
         break;
     case 3:
-        LOADTILE(gfx++, image, fmt, 3, 2, width, height);
+        LOADTILE(gfx++, imageAddr, texFmt, 3, 2, texWidth, texHeight);
         break;
     }
     return gfx;

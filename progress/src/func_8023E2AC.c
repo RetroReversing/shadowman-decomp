@@ -45,7 +45,7 @@ typedef struct {
 extern s32 glowTexture;
 extern View8023E2AC *stepHeightState;
 extern Model8023E2AC *sweepMesh;
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 
 void func_80224240(void *, s32);
 void func_802383C0(u8 *);
@@ -89,7 +89,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
                 }
             } } while (0);
         }
-        if (arg0 == (Obj8023E2AC *) effectTarget) {
+        if (arg0 == (Obj8023E2AC *) levelTarget) {
             func_802BD278();
         }
         func_8023981C(stepHeightState->mtx);

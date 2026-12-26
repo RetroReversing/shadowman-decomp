@@ -23,7 +23,7 @@ s32 effectGetHandle(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
 extern Texture *glowTexture;
 extern Vec3f *stepHeightState;
-extern GameState effectClock;
+extern GameState pendingLevel;
 
 void func_80298AF4(Spark *arg0) {
     Vec3f delta;
@@ -51,9 +51,9 @@ void func_80298AF4(Spark *arg0) {
         arg0->vel.y = arg0->target.y - arg0->pos.y;
         arg0->vel.z = arg0->target.z - arg0->pos.z;
     }
-    arg0->pos.x += arg0->vel.x * effectClock.dt;
-    arg0->pos.y += arg0->vel.y * effectClock.dt;
-    arg0->pos.z += arg0->vel.z * effectClock.dt;
+    arg0->pos.x += arg0->vel.x * pendingLevel.dt;
+    arg0->pos.y += arg0->vel.y * pendingLevel.dt;
+    arg0->pos.z += arg0->vel.z * pendingLevel.dt;
     for (i = 2; i != 0; i--) {
         vel.x = arg0->vel.x * randomFloatUpTo(2.0f) * -0.25f;
         vel.y = arg0->vel.y * randomFloatUpTo(2.0f) * -0.25f;
@@ -63,7 +63,7 @@ void func_80298AF4(Spark *arg0) {
         pos.z = arg0->pos.z + randomFloatRange(3.0f);
         func_8029B6C4(&pos, &vel);
     }
-    arg0->life -= effectClock.dt;
+    arg0->life -= pendingLevel.dt;
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }

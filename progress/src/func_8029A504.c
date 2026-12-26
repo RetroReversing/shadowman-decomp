@@ -28,11 +28,11 @@ typedef struct {
 } Rec_8029A504;
 typedef union { u32 w; u8 b[4]; } Col_8029A504;
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029A504;
-extern Time_8029A504 effectClock;
+extern Time_8029A504 pendingLevel;
 f32 randomFloatUpTo(f32);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 
 void func_8029A504(Obj_8029A504 *obj)
 {
@@ -41,17 +41,17 @@ void func_8029A504(Obj_8029A504 *obj)
     s32 a;
 
     obj->pos.y += obj->unk1C;
-    obj->unk1C += (randomFloatUpTo(*(f32 *)0x215AAC) + *(f32 *)0x215AB0) * effectClock.unk14;
+    obj->unk1C += (randomFloatUpTo(*(f32 *)0x215AAC) + *(f32 *)0x215AB0) * pendingLevel.unk14;
     obj->vel.y += obj->unk34;
-    obj->unk34 += effectClock.unk14 * *(f32 *)0x215AB4;
+    obj->unk34 += pendingLevel.unk14 * *(f32 *)0x215AB4;
     if (obj->unk4C > 0.0f) {
-        obj->unk4C -= effectClock.unk14 * *(f32 *)0x215AB8;
+        obj->unk4C -= pendingLevel.unk14 * *(f32 *)0x215AB8;
     }
-    obj->unk54 -= effectClock.unk14;
+    obj->unk54 -= pendingLevel.unk14;
     if (obj->unk54 <= 0.0f) {
         obj->unk54 = 0.0f;
     }
-    a = func_802968C0(3, 0.0f);
+    a = effectSampleTexture(3, 0.0f);
     if (a != 0) {
         rec.pos = obj->pos;
         rec.unk64 = a;
@@ -72,6 +72,6 @@ void func_8029A504(Obj_8029A504 *obj)
         }
         rec.unk70 = ((u8 *)&col.w)[3];
         rec.unk80 = effectGetHandle(8) + 0x10;
-        func_8025DD7C(&rec, 0, 6, 0);
+        drawEffectObject(&rec, 0, 6, 0);
     }
 }

@@ -3,7 +3,7 @@ extern s32 gFragDecaySteps;
 extern s32 func_80245684(A *);
 extern void func_80245614(A *);
 extern void playPositionalSound(s32,void *,s32);
-extern void func_8023A0DC(f32,f32,f32,void *,void *);
+extern void mtxMulPoint(f32,f32,f32,void *,void *);
 s32 func_80243D30(A *a) {
 void *b=a->b; s32 mode=a->state;
 switch(mode) {
@@ -16,7 +16,7 @@ case 0: break;
 case 2: {
 a->acc += gFragDecaySteps * 4;
 if (a->lim < a->acc) a->state=3;
-{ f32 out[3]; func_8023A0DC(0.0f,0.0f,gFragDecaySteps * 4,out,(char*)b+0x34);
+{ f32 out[3]; mtxMulPoint(0.0f,0.0f,gFragDecaySteps * 4,out,(char*)b+0x34);
 *(f32*)((char*)b+0x24)-=out[0]; *(f32*)((char*)b+0x28)-=out[1]; *(f32*)((char*)b+0x2C)-=out[2]; }
 break; }
 case 3: func_80245614(a); *(s16*)((char*)b+0x7A)=0; break;

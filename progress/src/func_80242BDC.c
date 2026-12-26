@@ -21,7 +21,7 @@ extern s32 D_8002D484;
 extern s32 D_8005EA0C;
 extern O80242BDC D_8006A9D8[];
 extern R80242BDC D_800707A8[];
-extern P80242BDC effectTarget;
+extern P80242BDC levelTarget;
 extern u8 stepperSoundPos[];
 s32 func_80231D44(f32, f32, f32, void *);
 f32 func_80236970(void *, V3_80242BDC *, s32);
@@ -66,7 +66,7 @@ void func_80242BDC(void) {
             pos.z = e->pos.z;
             inside = func_80236970(stepperSoundPos, &pos, e->unk34);
         } else {
-            inside = func_80231D44(effectTarget.pos.x, effectTarget.pos.y - *(f32 *)0x2027F0, effectTarget.pos.z, e->box);
+            inside = func_80231D44(levelTarget.pos.x, levelTarget.pos.y - *(f32 *)0x2027F0, levelTarget.pos.z, e->box);
         }
         switch (e->state) {
         case 0:

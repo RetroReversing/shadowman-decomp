@@ -13,11 +13,11 @@ typedef struct
 } Obj93;
 s32 playPositionalSound(s32, void *, s32);
 s32 randomInt();
-s32 func_80239A3C(f32);
+s32 setYRotationMatrix(f32);
 s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
 f32 func_802403D4(Vec3 *, Vec3 *, f32);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-extern f32 D_8002D390[3][3];
+extern f32 gRotationMatrix[3][3];
 extern s32 gInputFlags;
 extern s32 gInputPressed;
 extern s32 D_8002DBD0[];
@@ -25,10 +25,10 @@ extern s32 gFragTimeSteps[];
 extern s32 sweepFilterFlags;
 extern f32 gFragVelocityScale;
 extern s32 effectMatrices;
-extern Obj93 effectTarget;
+extern Obj93 levelTarget;
 extern s32 stepperSoundPos;
 extern s32 D_8007BD90;
-extern s32 D_8007BE30;
+extern s32 effectSide;
 extern void *D_8007BE7C;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
 {
@@ -50,28 +50,28 @@ void updateTargetMarkerEffects(void)
   localOffset.x = 0.0f;
   localOffset.y = *((f32 *) 0x2185A8);
   localOffset.z = *((f32 *) 0x2185AC);
-  func_80239A3C(effectTarget.rot);
-  mtx_mul(&worldPos, &localOffset, D_8002D390);
+  setYRotationMatrix(levelTarget.rot);
+  mtx_mul(&worldPos, &localOffset, gRotationMatrix);
   radius = *((f32 *) 0x2185B0);
-  worldPos.x += effectTarget.pos.x;
-  worldPos.y += effectTarget.pos.y;
-  worldPos.z += effectTarget.pos.z;
-  if (func_802BAAF8(&effectTarget.pos, &worldPos, radius) != 0.0f)
+  worldPos.x += levelTarget.pos.x;
+  worldPos.y += levelTarget.pos.y;
+  worldPos.z += levelTarget.pos.z;
+  if (func_802BAAF8(&levelTarget.pos, &worldPos, radius) != 0.0f)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  localOffset = effectTarget.pos;
+  localOffset = levelTarget.pos;
   sweepFilterFlags = 3;
   localOffset.y += *((f32 *) 0x2185B4);
   localOffset.z += radius;
   localOffset.x += radius;
-  if (func_802403D4(&effectTarget.pos, &localOffset, 5.0f) == 0.0f)
+  if (func_802403D4(&levelTarget.pos, &localOffset, 5.0f) == 0.0f)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
   {
     f32 bobValue;
-    if (D_8007BE30 == -1)
+    if (effectSide == -1)
     {
       bobValue = *(f32 *)((s8 *)&D_8007BD90 + 4) + gFragVelocityScale * *(f32 *)0x2185B8;
       *(f32 *)((s8 *)&D_8007BD90 + 4) = bobValue;
@@ -84,19 +84,19 @@ void updateTargetMarkerEffects(void)
   }
   if (gInputPressed & 0x80)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
   if (!(gInputFlags & 2))
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x37, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x37, 0xA, 0x28, 2);
   }
   if (D_8002DBD0[6] != 0)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
   }
   if (D_8002DBD0[2] != 0)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
   }
   if ((((u32) (state[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
   {

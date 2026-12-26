@@ -2,12 +2,12 @@ typedef struct { int a; int b; } P;
 extern s32 gInputFlags;
 extern P D_80075508;
 extern char effectMatrices[];
-extern char effectTarget[];
+extern char levelTarget[];
 extern char stepperSoundPos[];
 extern u8 D_8007DBC1;
 void releaseSoundEntry(int);
 void queueEffectRequest();
-void func_8026B618(int, int);
+void loadSlotEffectParams(int, int);
 void playSpiritSound(char *, int);
 
 void func_802CE770(void) {
@@ -19,7 +19,7 @@ void func_802CE770(void) {
             }
             playSpiritSound(stepperSoundPos, 0x23);
         }
-        func_8026B618(1, 0);
-        queueEffectRequest(effectTarget, effectMatrices, 0xED, 0xA, 0x46, 1);
+        loadSlotEffectParams(1, 0);
+        queueEffectRequest(levelTarget, effectMatrices, 0xED, 0xA, 0x46, 1);
     }
 }

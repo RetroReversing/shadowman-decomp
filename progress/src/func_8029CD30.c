@@ -47,21 +47,21 @@ typedef struct
   s32 tex;
   s32 d;
 } Info_9CD30;
-extern Timer_9CD30 effectClock;
+extern Timer_9CD30 pendingLevel;
 extern Info_9CD30 effectPartTexTable[];
 void func_802972BC(Obj_9CD30 *);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, s32);
+s32 effectSampleTexture(s32, s32);
 void func_8025DAB8(Vec_9CD30 *, f32 (*)[3]);
 void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
-void func_8025DD7C(Draw_9CD30 *, s32, s32, s32);
+void drawEffectObject(Draw_9CD30 *, s32, s32, s32);
 void func_8029CD30(Obj_9CD30 *obj)
 {
   Draw_9CD30 d;
   f32 m[4][3];
   u32 i; 
-  obj->timer -= effectClock.dt;
+  obj->timer -= pendingLevel.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
@@ -69,7 +69,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   if (obj->state == 0)
   {
     func_802972BC(obj);
-    obj->vy -= effectClock.dt * (*((f32 *) 0x215C70));
+    obj->vy -= pendingLevel.dt * (*((f32 *) 0x215C70));
   }
   else
     if (obj->state == 1)
@@ -85,7 +85,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   {
     do { d.pos = obj->pos;
     d.rot = obj->rot;
-    d.model = func_802968C0(obj->type, 0);
+    d.model = effectSampleTexture(obj->type, 0);
     d.unk68 = 0;
     d.unk6C = 0;
     if (obj->state == 0)
@@ -111,7 +111,7 @@ void func_8029CD30(Obj_9CD30 *obj)
     func_8025DAB8(&d.rot, d.mtx); } while (0);
     if (obj->state != 2)
     {
-      func_8025DD7C(&d, 2, 4, -1);
+      drawEffectObject(&d, 2, 4, -1);
     }
     else
     {
@@ -126,7 +126,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       func_80239974(d.mtx, m, d.mtx);
       d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
       func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
-      func_8025DD7C(&d, 6, 6, -1);
+      drawEffectObject(&d, 6, 6, -1);
     }
   }
 }

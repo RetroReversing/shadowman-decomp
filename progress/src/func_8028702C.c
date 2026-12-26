@@ -5,7 +5,7 @@ void func_8010D6D8(s32 *, void *, u16 *);
 void *func_8010D6F8(void *, s32 *, u16);
 s32 func_8010EA2C(void);
 u32 randomInt(void);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 extern char D_8003489C[];
 extern char D_800348E0[];
 extern char D_80034924[];
@@ -42,7 +42,7 @@ void *func_8028702C(Obj8028702C *obj) {
             func_8010D6D8(list, D_80034924, &count);
             break;
         case 1:
-            func_8023A0DC(0.0f, 0.0f, 1.0f, &v, D_8007559C);
+            mtxMulPoint(0.0f, 0.0f, 1.0f, &v, D_8007559C);
             if (v.x * obj->unk4 + v.z * obj->unkC < 0.0f || (s32)randomInt() % 8 == 1) {
                 func_8010D6D8(list, D_80034A90, &count);
             } else {

@@ -9,7 +9,7 @@ extern s32 gFragDecaySteps;
 extern V3 stepperSoundPos;
 void playPositionalSound(s16, s32, s32);
 f32 vecDistance(V3 *, V3 *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 
 void func_8024B4B0(Arg8024B4B0 *arg0) {
     Obj8024B4B0 *obj = arg0->obj;
@@ -20,7 +20,7 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
     V3 p;
     f32 dist;
 
-    func_8023A0DC(def->x, def->y, def->z, &p, obj->mtx);
+    mtxMulPoint(def->x, def->y, def->z, &p, obj->mtx);
     p.x += obj->origin.x;
     p.y += obj->origin.y;
     p.z += obj->origin.z;

@@ -12,10 +12,10 @@ typedef struct {
 
 extern s32 D_80044FB8;
 extern TransitionRequest effectMatrices;
-extern u8 effectTarget;
+extern u8 levelTarget;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
-#define REQUEST(id, channel) queueEffectRequest(&effectTarget, &effectMatrices, (id), 10, duration, (channel))
+#define REQUEST(id, channel) queueEffectRequest(&levelTarget, &effectMatrices, (id), 10, duration, (channel))
 
 /* Queues the effect request for an action kind on one channel. The kind selects the
  * effect ID pair; the channel picks the first or second entry. */

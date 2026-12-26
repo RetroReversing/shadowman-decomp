@@ -32,7 +32,7 @@ extern f32 D_8002D204;
 extern S_D_80030610 D_80030610[];
 extern S_D_80030E40 D_80030E40;
 extern s32 *D_80059644;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern u16 D_80075F48;
 typedef struct 
 {
@@ -105,11 +105,11 @@ inline static const f32 inline_fn()
     }
 
   }
-  if (D_80074BB0 != 0x15)
+  if (currentLevel != 0x15)
   {
     y = inline_fn();
     queueSprite(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 34, D_80059644[4] + 32, D_80059644[4], 0, 0, color.r, color.g, color.b, color.a);
-    do { idx = ((s16 *) (&D_80074BB0))[1];
+    do { idx = ((s16 *) (&currentLevel))[1];
     if (idx > (16 - 1))
     {
       idx -= 16;
@@ -126,7 +126,7 @@ inline static const f32 inline_fn()
     queueSprite(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a);
     drawTextString(D_101760, D_2013E0, 185, 70, 0, color, sx, sy);
   }
-  drawTextString(D_100F80, func_8025FD6C(D_80074BB0), 160, 20, 1, color, sx, sy);
+  drawTextString(D_100F80, func_8025FD6C(currentLevel), 160, 20, 1, color, sx, sy);
   func_80227D60(color.a);
 }
 

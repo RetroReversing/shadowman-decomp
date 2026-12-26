@@ -1,5 +1,5 @@
 u32 randomInt(void);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawnEffectNode(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
@@ -22,7 +22,7 @@ void func_80287EC0(void)
     len = *(f32 *)0x215064;
     off.y = *(f32 *)(gPlayerMotion + 0x1C) - *(f32 *)0x215068;
     *(s32 *)&off.z = 0;
-    func_8023A0DC(zero, zero, len, &pos.x, gPlayerMotion + 0x34);
+    mtxMulPoint(zero, zero, len, &pos.x, gPlayerMotion + 0x34);
     pos.x += *(f32 *)(gPlayerMotion + 0x24);
     pos.y += *(f32 *)(gPlayerMotion + 0x28) + *(f32 *)0x21506C;
     pos.z += *(f32 *)(gPlayerMotion + 0x2C);
@@ -32,6 +32,6 @@ void func_80287EC0(void)
     func_802A1A98(&pos.x, &vel.x, &off.x, 0x14, *(f32 *)0x215070, *(f32 *)0x215070, 0);
     randomInt();
     randomInt();
-    func_8023A0DC(zero, zero, len, &dir.x, gPlayerMotion + 0x34);
+    mtxMulPoint(zero, zero, len, &dir.x, gPlayerMotion + 0x34);
     spawnEffectNode(&pos.x, &dir.x, D_217AAC, 0, 1, gPlayerActor[0x40]);
 }

@@ -27,9 +27,9 @@ typedef struct {
     s16 unk16;
 } S80075510;
 
-s32 func_80109918(void *, s32, s32);
+s32 queuePointEffect(void *, s32, s32);
 void releaseSoundEntry(s32);
-void func_8023B630(void *, void *, void *);
+void buildObjectPoseMatrix(void *, void *, void *);
 extern f32 gFragVelocityScale;
 extern S80075510 *D_80075510;
 
@@ -52,7 +52,7 @@ void func_80258994(Arg80258994 *arg0) {
             data->state = 2;
             obj->unk7A = 0;
             D_80075510->unk16 = 2;
-            data->sound = func_80109918(obj->unk24, 0x7F, 0x17B);
+            data->sound = queuePointEffect(obj->unk24, 0x7F, 0x17B);
         }
         break;
     case 2:
@@ -64,7 +64,7 @@ void func_80258994(Arg80258994 *arg0) {
         }
         D_80075510->unk16 = 2;
         obj->unk18 = data->base + data->offset;
-        func_8023B630(&obj->unk18, obj->unk34, obj->unk24);
+        buildObjectPoseMatrix(&obj->unk18, obj->unk34, obj->unk24);
         break;
     }
 }

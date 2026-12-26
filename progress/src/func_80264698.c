@@ -17,27 +17,27 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
-extern s32 D_8007BDE8[];
+extern s32 gPendingLockOnTargets[];
 extern EffectEntries effectMatrices;
 extern EffectState sweepState;
-extern CameraInfo effectTarget;
+extern CameraInfo levelTarget;
 extern u8 stepperSoundPos[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
 extern WeaponInfo D_209890[];
 extern f32 D_8007559C[3][3];
 extern s8 *memsetBytes(s8 *, s8, s32);
-extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
+extern void buildObjectPoseMatrixAlt(Vec3f *, Mtx43 *, Vec3f *);
 extern void transformPointByMatrix(EffectEntries *, s32, Vec3f *, Vec3f *);
-extern void func_802401D0(void *, Vec3f *, f32);
-extern void func_802645F0(s32, Vec3f *, Vec3f *);
-extern void func_80265E80(Vec3f *, s32);
+extern void sweepSegmentAgainstMesh(void *, Vec3f *, f32);
+extern void aimSlotAtLockOnTarget(s32, Vec3f *, Vec3f *);
+extern void addSlotMuzzleOffset(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
-extern void func_8026B618(s32, s8);
-extern void func_8026B718(s32, s8);
+extern void loadSlotEffectParams(s32, s8);
+extern void setSlotEffectFlag(s32, s8);
 extern void spawnEffect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 spawnEffectNode(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
@@ -91,12 +91,12 @@ void func_80264698(s32 mode)
     localDirection.z = scale;
     if (D_800752D0 != 0) {
         position = *stepHeightState;
-        func_80265E80(&position, mode);
+        addSlotMuzzleOffset(&position, mode);
         direction.x = D_8007BB10.x - position.x;
         direction.y = D_8007BB10.y - position.y;
         direction.z = D_8007BB10.z - position.z;
-    } else if (D_8007BDE8[mode] != 0) {
-        func_802645F0(mode, &direction, &position);
+    } else if (gPendingLockOnTargets[mode] != 0) {
+        aimSlotAtLockOnTarget(mode, &direction, &position);
         direction.x *= scale;
         direction.y *= scale;
         direction.z *= scale;
@@ -104,22 +104,22 @@ void func_80264698(s32 mode)
         rot = D_8007559C;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {
-        point = effectTarget.angle;
+        point = levelTarget.angle;
         point.x -= 90.0f;
-        func_8023B714(&point, &matrix, &effectTarget.eye);
+        buildObjectPoseMatrixAlt(&point, &matrix, &levelTarget.eye);
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }
     D_8007BD90 = 0;
-    if (D_209890[D_80074BB0].kind == 1) {
-        func_8026B618(mode, 2);
-        func_8026B718(mode, 0);
+    if (D_209890[currentLevel].kind == 1) {
+        loadSlotEffectParams(mode, 2);
+        setSlotEffectFlag(mode, 0);
         if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
             sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&effectTarget, &position, 1.0f);
+                sweepSegmentAgainstMesh(&levelTarget, &position, 1.0f);
             } else {
-                func_802401D0(stepperSoundPos, &position, 1.0f);
+                sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
             }
             if (sweepState.overridePosition != 0) {
                 position.x = sweepState.position.x;
@@ -129,10 +129,10 @@ void func_80264698(s32 mode)
         }
         switch (mode) {
         case 0:
-            func_802AAD2C(&position, &direction, D_8007BDE8[0], D_21782C, 0);
+            func_802AAD2C(&position, &direction, gPendingLockOnTargets[0], D_21782C, 0);
             break;
         case 1:
-            func_802AAD2C(&position, &direction, D_8007BDE8[1], D_21782C, 0);
+            func_802AAD2C(&position, &direction, gPendingLockOnTargets[1], D_21782C, 0);
             break;
         }
         func_80268E6C(4, -10000);
@@ -140,9 +140,9 @@ void func_80264698(s32 mode)
         if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
             sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&effectTarget, &position, 1.0f);
+                sweepSegmentAgainstMesh(&levelTarget, &position, 1.0f);
             } else {
-                func_802401D0(stepperSoundPos, &position, 1.0f);
+                sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
             }
             if (sweepState.overridePosition != 0) {
                 position.x = sweepState.position.x;
@@ -151,8 +151,8 @@ void func_80264698(s32 mode)
             }
         }
         effect = spawnEffectNode(&position, &direction, D_2177EC, 0, 0, 0);
-        func_8026B618(mode, 1);
-        func_8026B718(mode, 0);
+        loadSlotEffectParams(mode, 1);
+        setSlotEffectFlag(mode, 0);
         if (effect != 0) {
             memsetBytes((s8 *) &result, 0, sizeof(result));
             switch (mode) {

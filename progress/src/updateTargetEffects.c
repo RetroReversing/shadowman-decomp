@@ -1,10 +1,10 @@
 s32 playPositionalSound(s32, void *, s32);
 s32 randomInt();
-s32 func_80239A3C(f32);
+s32 setYRotationMatrix(f32);
 s32 queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
-s32 func_802401D0(void *, f32 *, f32);
+s32 sweepSegmentAgainstMesh(void *, f32 *, f32);
 f32 func_802BAAF8(void *, f32 *, f32);
-extern s32 D_8002D390;
+extern s32 gRotationMatrix;
 extern s32 gInputFlags;
 extern s32 gInputPressed;
 extern s32 D_8002DBD0;
@@ -13,9 +13,9 @@ extern s32 gFragTimeSteps;
 extern s32 D_8006A588;
 extern s32 sweepFilterFlags;
 extern s32 effectMatrices;
-extern s32 effectTarget;
+extern s32 levelTarget;
 extern s32 D_8007BD90;
-extern s32 D_8007BE30;
+extern s32 effectSide;
 extern void *D_8007BE7C;
 extern f32 gFragVelocityScale;
 typedef struct 
@@ -24,7 +24,7 @@ typedef struct
 } Vec3;
 inline static s32 *inline_fn()
 {
-  return &effectTarget;
+  return &levelTarget;
 }
 
 inline static char *inline_fn2(s32 *arg0)
@@ -56,32 +56,32 @@ void updateTargetEffects(void)
   localOffset.v[0] = 0.0f;
   localOffset.v[1] = *((f32 *) 0x218590);
   localOffset.v[2] = *((f32 *) 0x218594);
-  func_80239A3C(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
+  setYRotationMatrix(*((f32 *) (((s8 *) inline_fn()) + 0x1C)));
   temp2 = (s8 *) localOffset.v;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
-  temp_1 = (void *) (&effectTarget); temp_2 = (void *) inline_fn2(temp_1);
+  temp_1 = (void *) (&levelTarget); temp_2 = (void *) inline_fn2(temp_1);
   targetPos = temp_2;
-  rotatedX = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
+  rotatedX = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 8))));
   radius = *((f32 *) 0x218598);
-  rotatedY = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x14))));
-  rotatedZ = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 0x20))));
+  rotatedY = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0xC)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0x10))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0x14))));
+  rotatedZ = ((localOffset.v[0] * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0x18)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0x1C))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&gRotationMatrix)) + 0x20))));
   worldPos.v[0] = rotatedX;
   worldPos.v[1] = rotatedY;
   worldPos.v[2] = rotatedZ;
-  worldPos.v[0] = rotatedX + (*((f32 *) (((s8 *) (&effectTarget)) + 0x24)));
+  worldPos.v[0] = rotatedX + (*((f32 *) (((s8 *) (&levelTarget)) + 0x24)));
   worldPos.v[1] = rotatedY + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
   worldPos.v[2] = rotatedZ + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
   if (func_802BAAF8(targetPos, worldPos.v, radius) != 0.0f)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
   }
-  localOffset = *((Vec3 *) (((s8 *) (&effectTarget)) + 0x24));
+  localOffset = *((Vec3 *) (((s8 *) (&levelTarget)) + 0x24));
   sweepFilterFlags = 3;
   localOffset.v[1] += *((f32 *) 0x21859C);
   localOffset.v[2] += radius;
   localOffset.v[0] += radius;
-  func_802401D0(targetPos, localOffset.v, 5.0f);
+  sweepSegmentAgainstMesh(targetPos, localOffset.v, 5.0f);
   if (D_8006A588 == 0)
   {
     queueEffectRequest(inline_fn(), &effectMatrices, 0x12, 0xA, 0x28, 2);
@@ -94,7 +94,7 @@ void updateTargetEffects(void)
     }
     while (0);
   }
-  if (D_8007BE30 == (-1))
+  if (effectSide == (-1))
   {
     nextBob = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (gFragVelocityScale * (*((f32 *) 0x2185A0)));
     *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = nextBob;
@@ -118,7 +118,7 @@ void updateTargetEffects(void)
   __base_D_8002DBD0 = &D_8002DBD0;
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 0x18))) != 0)
   {
-    queueEffectRequest(&effectTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
   }
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 8))) != 0)
   {

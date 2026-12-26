@@ -10,10 +10,10 @@ typedef struct {
 } Obj_272F38;
 typedef struct Node_272F38 { struct Node_272F38 *next; s32 unk4; Obj_272F38 *obj; } Node_272F38;
 void getLookAngles(Vec_272F38 *, Vec_272F38 *, f32 *);
-void func_80239A3C(f32);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void setYRotationMatrix(f32);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 extern Type_272F38 D_212078[];
-extern u8 D_8002D390[];
+extern u8 gRotationMatrix[];
 extern Node_272F38 ***gPointGroupTable;
 extern Obj_272F38 *gPlayerMotion;
 extern State_272F38 *gPlayerActor;
@@ -81,8 +81,8 @@ f32 __repair_phase_t;
           if (t > 180.0f) ang[1] -= 90.0f;
           else ang[1] += 90.0f;
         }
-        func_80239A3C(ang[1]);
-        func_8023A0DC(0.0f, 0.0f, -4.0f, v, D_8002D390);
+        setYRotationMatrix(ang[1]);
+        mtxMulPoint(0.0f, 0.0f, -4.0f, v, gRotationMatrix);
         gPlayerMotion->vel.x = v[0];
         gPlayerMotion->vel.y = v[1];
         gPlayerMotion->vel.z = v[2];

@@ -22,7 +22,7 @@ extern f32 D_80030E48;
 extern s16 D_80044EC6;
 extern f32 D_800458A8;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802CBF54(void) {
     M2C_UNK *__base_D_80075518;
@@ -31,7 +31,7 @@ void func_802CBF54(void) {
     if (M2C_FIELD(__base_D_80075518, s16 *, 0x2E) == 0) {
         D_80030E40 = 0;
     }
-    __base_D_80075568 = &effectTarget;
+    __base_D_80075568 = &levelTarget;
     if (M2C_FIELD(__base_D_80075568, f32 *, 0x10) <= 0.0f) {
         queueEffectRequest(__base_D_80075568, __base_D_80075518, 0x14, 0xA, 0x1E, 2);
     }

@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, s16, M2C_UNK, s32, s32); /* extern */
 extern f32 D_80045440;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802C3DA0(void) {
     M2C_UNK *__base_D_80075518;
     if ((D_80045440 == *(f32 *)0x218410)) {
         __base_D_80075518 = &effectMatrices;
         if ((M2C_FIELD(__base_D_80075518, u16 *, 0x1C) & 2)) {
-            queueEffectRequest(&effectTarget, __base_D_80075518, M2C_FIELD(__base_D_80075518, s16 *, 0x22), 0x14, (s32) M2C_FIELD(__base_D_80075518, s16 *, 0x28), 2);
+            queueEffectRequest(&levelTarget, __base_D_80075518, M2C_FIELD(__base_D_80075518, s16 *, 0x22), 0x14, (s32) M2C_FIELD(__base_D_80075518, s16 *, 0x28), 2);
         }
     }
 }

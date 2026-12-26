@@ -5,9 +5,9 @@ typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; 
 s32 func_802DECCC(OSPfs *);
 s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_802DCD30(OSPfs *, s32 *);
-s32 func_802DE974(OSPfs *, __OSInode *, u8, u8);
+s32 pfsSyncIndexTable(OSPfs *, __OSInode *, u8, u8);
 s32 pfsDeclearPage(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
-s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 contRamWrite(void *, s32, u16, u8 *, s32);
 
 /* Allocates a save file of file_size_in_bytes on the controller pak: finds a free
  * directory slot, then chains free pages across banks into an inode list, and
@@ -61,7 +61,7 @@ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name
         return 8;
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        if ((ret = func_802DE974(pfs, &bankInode, 0, bank)) != 0) {
+        if ((ret = pfsSyncIndexTable(pfs, &bankInode, 0, bank)) != 0) {
             return ret;
         }
         if ((ret = pfsDeclearPage(pfs, &bankInode, file_size_in_pages, &start_page, bank, &declaredPages, &last_page)) != 0) {
@@ -74,7 +74,7 @@ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name
             } else {
                 chainInode.inode_page[prevLastPage].inode_t.bank = bank;
                 chainInode.inode_page[prevLastPage].inode_t.page = start_page;
-                if ((ret = func_802DE974(pfs, &chainInode, 1, prevBank)) != 0) {
+                if ((ret = pfsSyncIndexTable(pfs, &chainInode, 1, prevBank)) != 0) {
                     return ret;
                 }
             }
@@ -97,7 +97,7 @@ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name
     }
     chainInode.inode_page[prevLastPage].inode_t.bank = bank;
     chainInode.inode_page[prevLastPage].inode_t.page = start_page;
-    if ((ret = func_802DE974(pfs, &chainInode, 1, prevBank)) != 0) {
+    if ((ret = pfsSyncIndexTable(pfs, &chainInode, 1, prevBank)) != 0) {
         return ret;
     }
     dirEntry.start_page = firstPage;
@@ -110,7 +110,7 @@ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name
     for (i = 0; i < 4; i++) {
         dirEntry.ext_name[i] = *ext_name++;
     }
-    if ((ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dirEntry, 0)) != 0) {
+    if ((ret = contRamWrite(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dirEntry, 0)) != 0) {
         return ret;
     }
     return 0;

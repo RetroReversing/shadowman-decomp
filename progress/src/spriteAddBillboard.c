@@ -31,13 +31,14 @@ extern s16 D_800569F0;
 extern s16 D_800569F2;
 extern SpriteEntry D_80056A00[];
 void func_8021E744(u32 *);
-void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
+
+/* Projects a billboard sprite at world position (x, y, z) into screen space and appends it to the sprite list. Culls it when it is behind the camera, off screen, too small, or disabled by attr11. */
+void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 attrE, u8 attrF, u8 attr10, u8 attr11, u32 *arg10)
 {
   SpriteCam *cam = stepHeightState;
-  f32 zc;
-  f32 wc;
-  f32 inv;
-  f32 dz;
+  f32 viewZ;
+  f32 viewW;
+  f32 depthNorm;
   f32 sxNum;
   f32 syNum;
   s32 sx;
@@ -47,8 +48,8 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
   s16 left;
   s16 top;
   s16 depth;
-  SpriteEntry *e;
-  if (!arg9)
+  SpriteEntry *entry;
+  if (!attr11)
   {
     return;
   }
@@ -56,24 +57,24 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
   {
     return;
   }
-  zc = (((D_80058E20[0][2] * x) + (D_80058E20[1][2] * y)) + (D_80058E20[2][2] * z)) + D_80058E20[3][2];
-  if (zc <= (20.0f))
+  viewZ = (((D_80058E20[0][2] * x) + (D_80058E20[1][2] * y)) + (D_80058E20[2][2] * z)) + D_80058E20[3][2];
+  if (viewZ <= (20.0f))
   {
     return;
   }
-  wc = (((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)) + D_80058E20[3][3];
-  if (wc == 0.0f)
+  viewW = (((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)) + D_80058E20[3][3];
+  if (viewW == 0.0f)
   {
     return;
   }
-  dz = zc / wc;
+  depthNorm = viewZ / viewW;
   sxNum = (((D_80058E20[0][0] * x) + (D_80058E20[1][0] * y)) + (D_80058E20[2][0] * z)) + D_80058E20[3][0];
   syNum = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
-  sx = ((sxNum / wc) * cam->scaleX + cam->offX) * 4.0f;
-  sy = ((syNum / wc) * cam->scaleY + cam->offY) * 4.0f;
-  zc = 1.0f / zc;
-  w = (((sizeX * cam->scaleX) * zc) * scale) * (4.0f);
-  h = (((sizeY * cam->scaleXAlt) * zc) * scale) * (4.0f);
+  sx = ((sxNum / viewW) * cam->scaleX + cam->offX) * 4.0f;
+  sy = ((syNum / viewW) * cam->scaleY + cam->offY) * 4.0f;
+  viewZ = 1.0f / viewZ;
+  w = (((sizeX * cam->scaleX) * viewZ) * scale) * (4.0f);
+  h = (((sizeY * cam->scaleXAlt) * viewZ) * scale) * (4.0f);
   if (w < 4)
   {
     return;
@@ -100,26 +101,24 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
   {
     return;
   }
-  if ((1.0f) < __builtin_fabsf(dz))
+  if ((1.0f) < __builtin_fabsf(depthNorm))
   {
     return;
   }
-  depth = dz * (32720.0f);
+  depth = depthNorm * (32720.0f);
   func_8021E744(arg10);
-  e = &D_80056A00[D_80058E08];
+  entry = &D_80056A00[D_80058E08];
   *arg10 = ((*arg10) & 0xFF80FFFF) | (((((*arg10) >> 16) & 0x7F) | 2) << 16);
-  e->type = 0;
-  e->x = left;
-  e->y = top;
-  e->depth = depth;
-  e->w = w;
-  e->h = h;
-  e->unkE = arg6;
-  e->unkF = arg7;
-  e->unk10 = arg8;
-  e->unk11 = arg9;
+  entry->type = 0;
+  entry->x = left;
+  entry->y = top;
+  entry->depth = depth;
+  entry->w = w;
+  entry->h = h;
+  entry->unkE = attrE;
+  entry->unkF = attrF;
+  entry->unk10 = attr10;
+  entry->unk11 = attr11;
   D_80058E0C += 6;
   D_80058E08++;
 }
-
-

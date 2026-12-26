@@ -25,12 +25,12 @@ M2C_UNK func_8025C60C();                            /* extern */
 M2C_UNK func_8025C654();                            /* extern */
 M2C_UNK func_8025C7C0();                            /* extern */
 M2C_UNK func_8025C8D4();                            /* extern */
-M2C_UNK func_8025CAA4();                            /* extern */
+M2C_UNK startPendingLevel();                            /* extern */
 M2C_UNK func_8025CD54();                            /* extern */
 M2C_UNK func_8025CDE4();                            /* extern */
 M2C_UNK func_8025CE04();                            /* extern */
 M2C_UNK func_8025FEE8(M2C_UNK);                     /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 M2C_UNK func_8026ED04();                            /* extern */
 M2C_UNK func_8026ED10();                            /* extern */
 M2C_UNK func_80292DC0();                            /* extern */
@@ -78,15 +78,15 @@ void func_8025C440(void) {
     func_8025C5DC();
     func_8025C654();
     func_80292DC0();
-    func_8025CAA4();
+    startPendingLevel();
     D_80030C50 = 0;
     func_8025C60C();
     func_8025C7C0();
     func_8025C8D4();
     func_8025CDE4();
     func_8025CE04();
-    func_8026E26C(0x2E);
-    func_8026E26C(0x32);
+    setGameFlag(0x2E);
+    setGameFlag(0x32);
     func_8025FEE8(0);
     func_8026ED04();
     D_80031211 = 0;

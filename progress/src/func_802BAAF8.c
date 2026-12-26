@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802401D0();                            /* extern */
+M2C_UNK sweepSegmentAgainstMesh();                            /* extern */
 extern s32 sweepFilterFlags;
 
 void func_802BAAF8(void) {
     sweepFilterFlags = 1;
-    func_802401D0();
+    sweepSegmentAgainstMesh();
 }

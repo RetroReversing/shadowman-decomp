@@ -42,12 +42,12 @@ s32 func_80104BC0(s32 *, s32);
 s32 func_80106874(s32);
 void func_80106848(s32, s32);
 void func_80118370(s32, s32);
-void func_8010FD60(void *, s16);
+void setCurrentSndVoice(void *, s16);
 s32 func_8011B5BC(void);
 void func_8011B5CC(void);
 s32 func_8011B460(s32, s32, void *);
-s32 func_8010F130(void *);
-void func_8010F0E0(void *, s16);
+s32 sndVoiceBusy(void *);
+void releaseSndVoice(void *, s16);
 s32 func_8010F020(void *, void *);
 void alSndpSetPitch(void *, f32);
 void alSndpSetVol(void *, s16);
@@ -120,7 +120,7 @@ void musicPlayerUpdate(void)
       break;
 
     case 1:
-      func_8010FD60(player, gMusicState.sound);
+      setCurrentSndVoice(player, gMusicState.sound);
       if (!func_8011B5BC())
     {
       alSndpStop(player);
@@ -166,7 +166,7 @@ void musicPlayerUpdate(void)
     case 3:
       if (func_8011B5BC())
     {
-      func_8010FD60(player, gMusicState.sound);
+      setCurrentSndVoice(player, gMusicState.sound);
       alSndpStop(player);
       gMusicState.state = 2;
     }
@@ -178,8 +178,8 @@ void musicPlayerUpdate(void)
       break;
 
     case 2:
-      func_8010FD60(player, gMusicState.sound);
-      if (func_8010F130(player))
+      setCurrentSndVoice(player, gMusicState.sound);
+      if (sndVoiceBusy(player))
     {
       break;
     }
@@ -198,7 +198,7 @@ void musicPlayerUpdate(void)
       else
       {
         func_8011B5CC();
-        func_8010F0E0(player, gMusicState.sound);
+        releaseSndVoice(player, gMusicState.sound);
         gMusicState.track = -1;
         gMusicState.state = 0;
       }
@@ -206,7 +206,7 @@ void musicPlayerUpdate(void)
     else
     {
       func_8011B5CC();
-      func_8010F0E0(player, gMusicState.sound);
+      releaseSndVoice(player, gMusicState.sound);
       gMusicState.state = 0;
     }
       break;
@@ -221,7 +221,7 @@ void musicPlayerUpdate(void)
       gMusicState.sound = func_8010F020(player, &D_8001E598);
       if (gMusicState.sound >= 0)
     {
-      func_8010FD60(player, gMusicState.sound);
+      setCurrentSndVoice(player, gMusicState.sound);
       if (gMusicState.loop)
       {
         alSndpSetPitch(player, 0.5f);

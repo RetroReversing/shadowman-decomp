@@ -1,4 +1,4 @@
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 extern void *cameraTargets;
 extern u8 D_80075598[];
 
@@ -8,7 +8,7 @@ void func_802BA3A8(f32 arg0, f32 arg1, f32 arg2) {
     s16 *g;
     f32 x, y, z;
 
-    func_8023A0DC(arg0, arg1, arg2, t, D_80075598 + 4);
+    mtxMulPoint(arg0, arg1, arg2, t, D_80075598 + 4);
     arg0 *= *(f32 *)0x217F34;
     arg1 *= *(f32 *)0x217F34;
     arg2 *= *(f32 *)0x217F34;

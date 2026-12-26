@@ -27,15 +27,15 @@ typedef struct {
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029D2F8;
 typedef struct { s32 pad; f32 step; } Step_8029D2F8;
 typedef struct { u8 pad[0x24]; Vec3_8029D2F8 pos; } Cam_8029D2F8;
-extern Time_8029D2F8 effectClock;
+extern Time_8029D2F8 pendingLevel;
 extern Step_8029D2F8 D_8007DB88;
-extern Cam_8029D2F8 effectTarget;
+extern Cam_8029D2F8 levelTarget;
 extern s32 D_8002C6C4;
 void func_80260AAC();
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 void func_8025DCDC(u8, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 
 void func_8029D2F8(Obj_8029D2F8 *obj)
 {
@@ -44,17 +44,17 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
 
     if (obj->state == 0) {
         obj->vel.y += D_8007DB88.step * *(f32 *)0x215CB4;
-        d.x = obj->pos.x - effectTarget.pos.x;
-        d.y = obj->pos.y - effectTarget.pos.y;
-        d.z = obj->pos.z - effectTarget.pos.z;
+        d.x = obj->pos.x - levelTarget.pos.x;
+        d.y = obj->pos.y - levelTarget.pos.y;
+        d.z = obj->pos.z - levelTarget.pos.z;
         if (d.x * d.x + d.y * d.y + d.z * d.z < *(f32 *)0x215CB8) {
             func_80260AAC();
             obj->state++;
         }
     } else {
-        obj->vel.y += effectClock.unk14 * *(f32 *)0x215CBC;
-        obj->unk4C += effectClock.unk14 * *(f32 *)0x215CC0;
-        obj->unk54 -= effectClock.unk14;
+        obj->vel.y += pendingLevel.unk14 * *(f32 *)0x215CBC;
+        obj->unk4C += pendingLevel.unk14 * *(f32 *)0x215CC0;
+        obj->unk54 -= pendingLevel.unk14;
         if (obj->unk54 <= 0.0f) {
             obj->unk54 = 0.0f;
         }
@@ -66,7 +66,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
 
         rec.pos = obj->pos;
         rec.vel = obj->vel;
-        rec.unk64 = func_802968C0(8, 0.0f);
+        rec.unk64 = effectSampleTexture(8, 0.0f);
         rec.unk6C = 0;
         rec.unk68 = 0;
         rec.unk30 = obj->unk4C;
@@ -85,6 +85,6 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
             mode = 4;
         }
         func_8025DCDC(v, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&rec, 4, mode, 0);
+        drawEffectObject(&rec, 4, mode, 0);
     }
 }

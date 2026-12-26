@@ -17,10 +17,10 @@ s32 playPositionalSound();
 s32 findFreeFragSlot();
 s32 gameFlagIsSet();
 extern s32 stepperMode;
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern s32 gPointBuckets;
 extern char gFragTimeSteps[];
-extern void *D_8005E9F0;
+extern void *activeSkin;
 extern s32 D_80069738;
 extern void *gFragPool;
 
@@ -149,7 +149,7 @@ state3:
     case 3:
     case 4:
         fragSlot = M2C_FIELD(state, void **, 0x10);
-        if ((M2C_FIELD(actor, s8 *, 0x71) == D_8002D2B4) && (gFragPool == M2C_FIELD(D_8005E9F0, s32 *, 0x10)) && ((fragSlot == NULL) || (M2C_FIELD(fragSlot, s32 *, 0x2C) != obj))) {
+        if ((M2C_FIELD(actor, s8 *, 0x71) == activeTeam) && (gFragPool == M2C_FIELD(activeSkin, s32 *, 0x10)) && ((fragSlot == NULL) || (M2C_FIELD(fragSlot, s32 *, 0x2C) != obj))) {
             slot = findFreeFragSlot();
             if (slot != -1) {
                 slotInit = *(f32 *)0x203820;

@@ -1,4 +1,4 @@
-s32 func_80109918(void *, s32, s32);
+s32 queuePointEffect(void *, s32, s32);
 s32 randomInt();
 f32 randomFloatUpTo(f32 a);
 s32 func_802A7CD4();
@@ -60,7 +60,7 @@ void func_802B4218(Obj *arg0)
   { extern s16 D_00216C1C; pitch = D_00216C1C; }
   arg0->f51 = 0;
   arg0->f98 = temp_fv0;
-  arg0->f1C = func_80109918(arg0->f54, 0x7F, pitch);
+  arg0->f1C = queuePointEffect(arg0->f54, 0x7F, pitch);
 }
 
 

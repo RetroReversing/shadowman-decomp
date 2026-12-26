@@ -9,7 +9,7 @@ u32 func_80227024(u32);
 u8 *func_80118778(u8 *, s32);
 s32 func_8011C6D0(u8 *, u8 **, s32);
 u32 func_8011C8B0(u8 *, u8 **, s32);
-f64 func_8011C0B0(u8 *, u8 **);
+f64 strToDouble(u8 *, u8 **);
 s32 func_80227064(u8 *input, u8 *format0, void ***args)
 {
   u8 *format;
@@ -491,7 +491,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
         return assigned;
       }
         *end = 0;
-        realValue = func_8011C0B0(buffer, &end);
+        realValue = strToDouble(buffer, &end);
         if (end == buffer)
       {
         return assigned;

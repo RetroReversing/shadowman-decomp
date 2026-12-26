@@ -49,7 +49,7 @@ typedef struct {
 } EventFlag;
 
 extern s32 D_800753E4;
-extern EventActor effectMatrices, effectTarget;
+extern EventActor effectMatrices, levelTarget;
 extern EventFlag *D_80075510;
 extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
@@ -62,17 +62,17 @@ void func_80108AAC(s16, s32, s32);
 s32 playPositionalSound(s16, EventVec *, s32);
 void stopSoundHandle(s32);
 u32 randomInt(void);
-void func_8021FB8C(s16, s16, s16, s16, s16, s16, void *, void *,
+void queueTexRect(s16, s16, s16, s16, s16, s16, void *, void *,
                    u16, u16, u8, u8, u8, u8);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8023A0DC(f32, f32, f32, EventVec *, f32 (*)[3]);
+void mtxMulPoint(f32, f32, f32, EventVec *, f32 (*)[3]);
 void queueEffectRequest(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
 void vec3Normalize(EventVec *);
 s32 func_80268AF8(s32);
 void func_80268E6C(s32, s32);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 void func_8026E4CC(EventActor *, s32);
 void func_80293208(EventState *);
@@ -109,7 +109,7 @@ s32 func_8024423C(EventState *event)
             D_8002D488 = 1;
             func_80268E6C(4, -10100);
             func_802C0C1C(1);
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x76, 10, 70, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
@@ -117,7 +117,7 @@ s32 func_8024423C(EventState *event)
             event->state = 2;
             event->limit = event->scale * 100;
             D_8002D48C = event->limit;
-            D_8006A9CC = playPositionalSound(0xD5, &effectTarget.origin, 1);
+            D_8006A9CC = playPositionalSound(0xD5, &levelTarget.origin, 1);
             D_8006A9C4 = 255;
             D_80075510->state = 1;
         }
@@ -151,13 +151,13 @@ s32 func_8024423C(EventState *event)
 
                     D_8006A9C4 -= gFragDecaySteps + 1;
                     if (gameFlagIsSet(8) == 0) {
-                        func_8026E26C(8);
+                        setGameFlag(8);
                     }
                     func_8026E4CC(actor, 0);
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
                     func_80108AAC(0x70, 0x3F, 0x7FFF);
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x78, 10, 30, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
@@ -165,13 +165,13 @@ s32 func_8024423C(EventState *event)
                     stopSoundHandle(D_8006A9CC);
                     playPositionalSound(0xD4, &actor->origin, 0);
                     coord = actor->coord;
-                    func_8023A0DC(coord->x, coord->y, coord->z, &position, actor->matrix);
+                    mtxMulPoint(coord->x, coord->y, coord->z, &position, actor->matrix);
                     position.x += actor->translation.x;
                     position.y += actor->translation.y;
                     position.z += actor->translation.z;
-                    direction.x = effectTarget.origin.x - position.x;
-                    direction.y = (effectTarget.origin.y + 500.0f) - position.y;
-                    direction.z = effectTarget.origin.z - position.z;
+                    direction.x = levelTarget.origin.x - position.x;
+                    direction.y = (levelTarget.origin.y + 500.0f) - position.y;
+                    direction.z = levelTarget.origin.z - position.z;
                     spread = 20.0f;
                     vec3Normalize(&direction);
                     for (i = 25; i >= 0; i--) {
@@ -188,8 +188,8 @@ s32 func_8024423C(EventState *event)
                         func_8029ACC8(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                 } else {
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x77, 10, 30, 2);
-                    playPositionalSound(0xCE, &effectTarget.origin, 0);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x77, 10, 30, 2);
+                    playPositionalSound(0xCE, &levelTarget.origin, 0);
                     control->mode = 0;
                     event->state = 0;
                     D_8002D488 = 0;
@@ -204,7 +204,7 @@ s32 func_8024423C(EventState *event)
             }
         } else {
             if (D_8006A9C4 != 0) {
-                func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, NULL,
+                queueTexRect(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, NULL,
                               0, 3, D_8006A9C4, D_8006A9C4, D_8006A9C4, D_8006A9C4);
             }
             D_8006A9C4 -= (gFragDecaySteps + 1) * 2;

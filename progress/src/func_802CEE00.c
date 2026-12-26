@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802CEE00(void) {
-    queueEffectRequest(&effectTarget, &effectMatrices, -1, 0xA, 0, 1);
+    queueEffectRequest(&levelTarget, &effectMatrices, -1, 0xA, 0, 1);
 }

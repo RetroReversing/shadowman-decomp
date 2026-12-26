@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 extern u32 D_80036E08;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 extern M2C_UNK D_8007BBD0;
 extern void *D_8007BD70;
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
@@ -21,7 +21,7 @@ void func_802A7A58(void *arg0) {
     f32 temp_fv0, temp_fv0f, temp_fv1, temp_fv1f;
     void *temp_v0;
     if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 5) * 0x10 + M2C_FIELD(D_8007BD70, s32 *, 8)), u8 *, 0x30) & 2) {
-        __base_D_80075568 = &effectTarget;
+        __base_D_80075568 = &levelTarget;
         temp_fv0f = M2C_FIELD(__base_D_80075568, f32 *, 0x24) - M2C_FIELD(arg0, f32 *, 0x54);
         temp_fv1f = M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x58);
         temp_fv1 = M2C_FIELD(__base_D_80075568, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x5C);

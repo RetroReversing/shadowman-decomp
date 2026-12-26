@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 playPositionalSound(M2C_UNK, void *, M2C_UNK);
 M2C_UNK stopSoundHandle(s32);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 M2C_UNK pushNearbyObjects(void *, f32);
 extern s32 D_8002DDA4;
 extern void *stepHeightState;
@@ -70,7 +70,7 @@ void func_802532D0(void *arg0) {
                 D_8002DDA4 = -1;
             }
         }
-        func_8023A0DC((f32) var_s2, 0, 0, &sp18, temp_s1 + 0x34);
+        mtxMulPoint((f32) var_s2, 0, 0, &sp18, temp_s1 + 0x34);
         M2C_FIELD(temp_s1, f32 *, 0x24) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x24) + sp18);
         M2C_FIELD(temp_s1, f32 *, 0x28) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x28) + sp1C);
         M2C_FIELD(temp_s1, f32 *, 0x2C) = (f32) (M2C_FIELD(temp_s1, f32 *, 0x2C) + sp20);

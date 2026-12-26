@@ -36,19 +36,19 @@ typedef struct
   f32 matrix[3][3];
 } Matrix662B4;
 extern s32 func_80108B30(void);
-extern s32 func_80109918(s32, s32, s16);
+extern s32 queuePointEffect(s32, s32, s16);
 extern s16 D_216C08;
 extern void func_80109DB4();
 extern void memsetBytes(void *, s32, s32);
 extern void func_8022B114(s32, f32, f32, f32);
-extern void func_8023B714(Vec662B4 *, f32 (*)[3], f32 *);
+extern void buildObjectPoseMatrixAlt(Vec662B4 *, f32 (*)[3], f32 *);
 extern void transformPointByMatrix(void *, s32, void *, void *);
-extern f32 func_802401D0(void *, void *, f32);
-extern void func_802645F0(s32, void *, void *);
-extern void func_80265E80(f32 *, s32);
+extern f32 sweepSegmentAgainstMesh(void *, void *, f32);
+extern void aimSlotAtLockOnTarget(s32, void *, void *);
+extern void addSlotMuzzleOffset(f32 *, s32);
 extern s32 func_80268AF8(s32);
-extern void func_8026B618(s32, s8);
-extern void func_8026B718(s32, s8);
+extern void loadSlotEffectParams(s32, s8);
+extern void setSlotEffectFlag(s32, s8);
 extern s32 spawnEffectNode(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
 extern void playSpiritSound(void *, s32);
 extern char D_21798C[];
@@ -59,13 +59,13 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern s32 D_80075508[];
 extern Model662B4 effectMatrices;
-extern Object662B4 effectTarget;
+extern Object662B4 levelTarget;
 extern char stepperSoundPos[];
 extern Matrix662B4 D_80075598;
 extern s32 D_800755F8;
 extern Vec662B4 D_8007BB10;
-extern s32 D_8007BDE8[];
-extern u8 effectClock[];
+extern s32 gPendingLockOnTargets[];
+extern u8 pendingLevel[];
 /* Per-frame spirit emitter for effect slot arg0: aims a velocity from the effect frame or the stepper/camera target, spawns the spirit particle, and starts or stops its looping sound. */ void updateSpiritEmitter(s32 arg0)
 {
   Vec662B4 dir;
@@ -106,7 +106,7 @@ extern u8 effectClock[];
     f32 y;
     f32 z;
     pos = *stepHeightState;
-    func_80265E80(&pos.x, arg0);
+    addSlotMuzzleOffset(&pos.x, arg0);
     x = D_8007BB10.x - pos.x;
     y = D_8007BB10.y - pos.y;
     z = D_8007BB10.z - pos.z;
@@ -115,12 +115,12 @@ extern u8 effectClock[];
     vel.z = z;
   }
   else
-    if (D_8007BDE8[arg0] != 0)
+    if (gPendingLockOnTargets[arg0] != 0)
   {
     f32 x;
     f32 y;
     f32 z;
-    func_802645F0(arg0, &vel, &pos);
+    aimSlotAtLockOnTarget(arg0, &vel, &pos);
     x = vel.x * speed;
     y = vel.y * speed;
     z = vel.z * speed;
@@ -142,10 +142,10 @@ extern u8 effectClock[];
   else
   {
     Vec662B4 *in = &dir;
-    origin = effectTarget.position;
+    origin = levelTarget.position;
     origin.x -= *((f32 *) 0x20DEE8);
     m = matrix;
-    func_8023B714(op, m, effectTarget.rotation);
+    buildObjectPoseMatrixAlt(op, m, levelTarget.rotation);
     vel.x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
     vel.y = ((in->x * m[1][0]) + (in->y * m[1][1])) + (in->z * m[1][2]);
     vel.z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
@@ -156,11 +156,11 @@ extern u8 effectClock[];
     sweepFilterFlags = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(&effectTarget, &pos, 1.0f);
+      sweepSegmentAgainstMesh(&levelTarget, &pos, 1.0f);
     }
     else
     {
-      func_802401D0(stepperSoundPos, &pos, 1.0f);
+      sweepSegmentAgainstMesh(stepperSoundPos, &pos, 1.0f);
     }
     if (sweepState.active != 0)
     {
@@ -170,14 +170,14 @@ extern u8 effectClock[];
     }
   }
   result = spawnEffectNode(&pos, &vel, D_21798C, 0, 0, 0);
-  if (effectClock[arg0 + 0x48] == 0)
+  if (pendingLevel[arg0 + 0x48] == 0)
   {
     playSpiritSound(stepperSoundPos, 0x21);
   }
   if (result != 0)
   {
- do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = func_80109918((s32) stepperSoundPos, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
-    func_8026B718(arg0, -1);
+ do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = queuePointEffect((s32) stepperSoundPos, 0x7F, D_216C08); } loadSlotEffectParams(arg0, 1); } while (0);
+    setSlotEffectFlag(arg0, -1);
     func_8022B114(3, 2.0f, 1.0f, 0.0f);
   }
   if ((func_80268AF8(7) == 0) && (func_80108B30() == 0))

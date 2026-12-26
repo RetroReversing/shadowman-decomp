@@ -34,7 +34,7 @@ extern s32 D_8002D474;
 extern s32 D_8005E9E4;
 extern s32 entityStream;
 extern s32 D_8005EA10;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern s32 D_80069730;
 extern s32 D_8006A9A0;
 
@@ -50,7 +50,7 @@ void func_8023375C(s32 arg0) {
     f32 temp_fs0;
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(func_80233CD8(D_8005EA14, arg0), M2C_UNK **, 0x6C);
+    temp_s1 = M2C_FIELD(func_80233CD8(activeModelBank, arg0), M2C_UNK **, 0x6C);
     D_8002D2C0 = (f32) readStreamS16(entityStream) * (temp_fs0 = *(f32 *)0x2022E4);
     D_8002D2C4 = (f32) readStreamS16(entityStream) * temp_fs0;
     D_8002D2C8 = -((f32) readStreamS16(entityStream) * (temp_fs0 = *(f32 *)0x2022E8));

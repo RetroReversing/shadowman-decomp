@@ -29,7 +29,7 @@ typedef struct
 } Work;
 s8 *memsetBytes(s8 *, s8, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 void updateRippleVertices(Handle *, u8, s32, s32, f32);
 void func_8026CB44(Handle *, u16);
 void func_802397D0(void *);
@@ -71,7 +71,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
     {
         goto loop_goto_1;
     }
-    arg8 = func_802968C0(arg0, (f32) d);
+    arg8 = effectSampleTexture(arg0, (f32) d);
   }
   { s32 a = arg9; s32 b = arg10; f32 f = arg11; work.anim = arg8; updateRippleVertices(&handle, arg7, a, b, f); }
   func_8026CB44(&handle, arg3);

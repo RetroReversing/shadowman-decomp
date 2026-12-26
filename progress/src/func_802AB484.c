@@ -39,9 +39,9 @@ extern Texture *glowTexture;
 extern Texture *D_8005E90C;
 Vertex *allocTrailVertices(s32);
 void drawTexturedPolyStrip(Vertex *, u32, s32, Texture *, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 Texture *effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 u8 func_802B6E08(void);
@@ -70,23 +70,23 @@ void func_802AB484(Effect *effect) {
         if (glowTexture != 0) {
             switch ((u32)effect->frame) {
             case 0:
-                render.image = func_802968C0(2, 0.0f);
+                render.image = effectSampleTexture(2, 0.0f);
                 break;
             case 1:
             case 2:
             case 3:
-                render.image = func_802968C0(2, 1.0f);
+                render.image = effectSampleTexture(2, 1.0f);
                 break;
             case 4:
             case 5:
             case 6:
             case 7:
-                render.image = func_802968C0(2, 2.0f);
+                render.image = effectSampleTexture(2, 2.0f);
                 break;
             case 8:
             case 9:
             case 10:
-                render.image = func_802968C0(2, 3.0f);
+                render.image = effectSampleTexture(2, 3.0f);
                 break;
             }
             render.texture = effectGetHandle(6);
@@ -104,7 +104,7 @@ void func_802AB484(Effect *effect) {
                     render.alpha = 254;
                 }
                 makeDirectionMatrix(effect->transform, render.matrix);
-                func_8025DD7C(&render, 2, 6, -1);
+                drawEffectObject(&render, 2, 6, -1);
             }
         }
     }

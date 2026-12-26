@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; s16 unk4; u8 pad6[0x16]; s16 unk1C; u8 pad1E[0x12];
 typedef struct { u8 pad0[0x44]; s32 unk44; u8 pad48[0xC4]; Anim *unk10C; } Actor;
 typedef struct { u8 pad0[0xC]; Vec vel; u8 pad18[0x1C]; u8 unk34[4]; } Camera;
 typedef struct { u8 pad0[0x1C]; Vec unk1C; } Out;
-extern void func_8023A0DC(f32, f32, f32, Vec *, void *);
+extern void mtxMulPoint(f32, f32, f32, Vec *, void *);
 extern void func_80273C5C(void);
 extern void playerApplyMoveStep(f32, f32, f32, s16);
 extern s32 gFragTimeSteps[];
@@ -32,7 +32,7 @@ void func_80273E28(void) {
         y = cam->vel.y;
         z = cam->vel.z;
         damp = anim->unk30[anim->unk4].unk24;
-        func_8023A0DC(anim->unk30[anim->unk4].unkC, anim->unk30[anim->unk4].unk10, anim->unk30[anim->unk4].unk14, &accel, cam->unk34);
+        mtxMulPoint(anim->unk30[anim->unk4].unkC, anim->unk30[anim->unk4].unk10, anim->unk30[anim->unk4].unk14, &accel, cam->unk34);
         for (i = 0; i < gFragTimeSteps[1]; i++) {
             x += accel.x;
             y += accel.y;

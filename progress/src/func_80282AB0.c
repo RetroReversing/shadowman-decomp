@@ -127,7 +127,7 @@ typedef struct {
     Obj *m4;
 } Pair;
 
-extern Game *D_8005E9F0;
+extern Game *activeSkin;
 extern s32 D_800458F0;
 extern Obj *gPlayerMotion;
 extern Player *gPlayerActor;
@@ -145,7 +145,7 @@ extern s32 stepperSoundPos;
 extern u32 gFragDecaySteps;
 extern u16 D_80052776;
 extern f32 D_80075590;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern Room D_00209890[];
 extern u8 D_8007B008;
 extern char D_00214C30[];
@@ -197,7 +197,7 @@ void func_80282AB0(void) {
     Ctl *q;
 
     memsetBytes(&buf, 0, 0xC);
-    if (D_8005E9F0->m14->m3E != 2) {
+    if (activeSkin->m14->m3E != 2) {
         return;
     }
     func_8010B5DC();
@@ -292,7 +292,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m142 = 0;
         }
     }
-    if (!(gPlayerActor->m3B == 0xD || gPlayerActor->m3B == 0xE) || D_00209890[D_80074BB0].m8 == 1) {
+    if (!(gPlayerActor->m3B == 0xD || gPlayerActor->m3B == 0xE) || D_00209890[currentLevel].m8 == 1) {
         updatePlayerDamage();
     }
     switch (gPlayerActor->m3B) {
@@ -314,7 +314,7 @@ void func_80282AB0(void) {
             }
         } else if (q->m4 == 0x12) {
             if (func_80272100(0xD) != 0) {
-                s32 x = D_00209890[D_80074BB0].m8;
+                s32 x = D_00209890[currentLevel].m8;
                 gPlayerActor->mA0 = 0;
                 if (x == 0) {
                     if (randomInt() & 0x10) {

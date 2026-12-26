@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3_9DBC;
 Vec3_9DBC *func_801043F8();
 s32 func_80104E4C();
 void func_80109870();
-void func_80109918();
+void queuePointEffect();
 u32 randomInt(void);
 s32 readStreamU8();
 s16 readStreamS16();
@@ -35,7 +35,7 @@ void func_80109DBC(void) {
             p->z = readStreamU32(entityStream);
             switch (readStreamU8(entityStream)) {
             case 0:
-                func_80109918(p, 0x7F, readStreamS16(entityStream));
+                queuePointEffect(p, 0x7F, readStreamS16(entityStream));
                 break;
             case 1:
                 count = readStreamU8(entityStream);

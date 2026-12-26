@@ -24,7 +24,7 @@ void *allocTrailVertices(s32);
 s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void *effectGetHandle(s32);
 extern u8 *glowTexture;
-extern State effectClock;
+extern State pendingLevel;
 #define TEX ((Tex *) glowTexture)
 
 void func_802A3CDC(Obj *arg0)
@@ -46,7 +46,7 @@ void func_802A3CDC(Obj *arg0)
     arg0->pos.y += arg0->vel.y;
     arg0->pos.z += arg0->vel.z;
     trail = arg0->trail;
-    arg0->unk54 -= effectClock.unk14;
+    arg0->unk54 -= pendingLevel.unk14;
     if (arg0->unk54 <= 0.0f) {
         arg0->unk54 = 0.0f;
     }
@@ -57,12 +57,12 @@ void func_802A3CDC(Obj *arg0)
     arg0->vel.y = pos[1] - arg0->pos.y;
     arg0->vel.z = pos[2] - arg0->pos.z;
     if (arg0->unk72 == 1) {
-        arg0->unk28 -= effectClock.unk14 * 8.0f;
+        arg0->unk28 -= pendingLevel.unk14 * 8.0f;
     } else {
-        arg0->unk28 += effectClock.unk14 * 8.0f;
+        arg0->unk28 += pendingLevel.unk14 * 8.0f;
     }
-    arg0->prev.y += effectClock.unk14 * 12.0f;
-    arg0->unk4C += effectClock.unk14 * 4.0f;
+    arg0->prev.y += pendingLevel.unk14 * 12.0f;
+    arg0->unk4C += pendingLevel.unk14 * 4.0f;
     glowTexture = effectGetHandle(0xC);
     if (glowTexture != NULL && trail != NULL) {
         if (trail->start-- == 0) {

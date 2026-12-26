@@ -4,10 +4,10 @@ typedef struct { char pad0[0x14]; s32 unk14; } S802BE2D0Flags;
 typedef struct { char pad0[7]; u8 unk7; } S802BE2D0State;
 extern S802BE2D0 D_80044EB0;
 extern S802BE2D0Flags D_80030E40;
-extern S802BE2D0State effectClock;
+extern S802BE2D0State pendingLevel;
 extern u8 D_8004DF50[];
 extern u8 stepperSoundPos[];
-void func_802A52E4(s32, s32);
+void startEffectSlot(s32, s32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 
 void func_802BE2D0(void) {
@@ -22,9 +22,9 @@ void func_802BE2D0(void) {
             if (p->slots[i].obj != 0 && *(s32 *)(p->slots[i].obj + 0x88) == 0
                 && D_8004DF50[p->slots[i].data[2]] == 0xA) {
                 if (D_80030E40.unk14 & 2) {
-                    func_802A52E4(2, 0x10);
-                    func_802A52E4(2, 0x14);
-                } else if (effectClock.unk7 == 0) {
+                    startEffectSlot(2, 0x10);
+                    startEffectSlot(2, 0x14);
+                } else if (pendingLevel.unk7 == 0) {
                     spawnSurfaceEffect(*(f32 *)0x218174, stepperSoundPos, 9, 0x16);
                 }
                 break;

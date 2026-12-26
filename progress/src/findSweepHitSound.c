@@ -44,7 +44,7 @@ extern SweepTable D_80044EB0;
 extern s32 D_800458B0;
 extern void *sweepMesh;
 extern u8 effectMatrices[];
-extern SweepCamera effectTarget;
+extern SweepCamera levelTarget;
 
 /* Scans the sweep entries for one whose point lies inside the hit band and
  * picks the sound for the sector its angle falls in. Queues the sound once
@@ -97,7 +97,7 @@ s32 findSweepHitSound(void)
       if ((pt->y < bandHigh) && (bandLow < pt->y))
       {
         angle = sqrtf(pt->x, pt->z) * angleScale;
-        angle -= effectTarget.rotY;
+        angle -= levelTarget.rotY;
         { f32 z = zeroAngle; while (angle < z) { angle += fullTurn; } }
 
         while (fullTurn < angle)
@@ -140,7 +140,7 @@ s32 findSweepHitSound(void)
       }
       if ((height < bandHigh) && (bandLow < height))
       {
- do { angle = sqrtf(pt->x, pt->z) * angleScale; angle -= effectTarget.rotY; { f32 z = zeroAngle; while (angle < z) { angle += fullTurn; } } while (fullTurn < angle) { angle -= fullTurn; } if (((*((f32 *) 0x2186C4)) < angle) && (angle < sector1)) { soundId = 0x6D; } else if ((sector1 <= angle) && (angle < sector2)) { soundId = 0x6E; } else if ((sector2 <= angle) && (angle < (*((f32 *) 0x2186C8)))) { soundId = 0x6C; } else { soundId = 0x6B; } } while (0);
+ do { angle = sqrtf(pt->x, pt->z) * angleScale; angle -= levelTarget.rotY; { f32 z = zeroAngle; while (angle < z) { angle += fullTurn; } } while (fullTurn < angle) { angle -= fullTurn; } if (((*((f32 *) 0x2186C4)) < angle) && (angle < sector1)) { soundId = 0x6D; } else if ((sector1 <= angle) && (angle < sector2)) { soundId = 0x6E; } else if ((sector2 <= angle) && (angle < (*((f32 *) 0x2186C8)))) { soundId = 0x6C; } else { soundId = 0x6B; } } while (0);
       }
     }
   }
@@ -149,7 +149,7 @@ s32 findSweepHitSound(void)
   {
     if (D_800458B0 == 0)
     {
-      queueEffectRequest(&effectTarget, effectMatrices, soundId, 10, 50, 2);
+      queueEffectRequest(&levelTarget, effectMatrices, soundId, 10, 50, 2);
       D_800458B0 = 1;
     }
     return 1;

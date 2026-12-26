@@ -36,7 +36,7 @@ typedef struct { u8 pad0[0x1C]; f32 yaw; u8 pad20[4]; Vec3_D6A0 pos; } Actor_D6A
 
 extern Brain_D6A0 *gPlayerActor;
 extern Actor_D6A0 *gPlayerMotion;
-extern Actor_D6A0 effectTarget;
+extern Actor_D6A0 levelTarget;
 extern u16 D_80052776;
 extern f32 D_8007B250;
 extern f32 D_8007B254;
@@ -148,18 +148,18 @@ void func_8028D6A0(void)
         D_8007B254 = func_802701A4(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 300.0f);
         if (D_8007B254 != -1.0f) {
             gPlayerActor->unkD0 = 0.0f;
-            gPlayerActor->target.x = effectTarget.pos.x;
-            gPlayerActor->target.y = effectTarget.pos.y;
-            gPlayerActor->target.z = effectTarget.pos.z;
+            gPlayerActor->target.x = levelTarget.pos.x;
+            gPlayerActor->target.y = levelTarget.pos.y;
+            gPlayerActor->target.z = levelTarget.pos.z;
             gPlayerActor->unk92 = 2;
         }
         if (gPlayerActor->unk92 != 0) {
             if (D_8007B250 != -1.0f) {
                 gPlayerActor->unk92 = 1;
                 gPlayerActor->unkD0 = 0.0f;
-                gPlayerActor->target.x = effectTarget.pos.x;
-                gPlayerActor->target.y = effectTarget.pos.y;
-                gPlayerActor->target.z = effectTarget.pos.z;
+                gPlayerActor->target.x = levelTarget.pos.x;
+                gPlayerActor->target.y = levelTarget.pos.y;
+                gPlayerActor->target.z = levelTarget.pos.z;
                 gPlayerActor->unk9C = 4;
             }
             if (D_8007B254 == -1.0f || D_8007B250 == -1.0f) {

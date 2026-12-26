@@ -6,7 +6,7 @@ typedef struct {
     f32 mtx[3][3];
 } Obj_8028E3E8;
 
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 void applyActorScale(void *);
 void playerApplyMoveStep(f32, f32, f32, s32);
 extern s32 gFragDecaySteps;
@@ -24,7 +24,7 @@ void func_8028E3E8(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     vy = gPlayerMotion->vy;
     vz = gPlayerMotion->vz;
     applyActorScale(gPlayerMotion);
-    func_8023A0DC(arg0, arg1, arg2, &accel, gPlayerMotion->mtx);
+    mtxMulPoint(arg0, arg1, arg2, &accel, gPlayerMotion->mtx);
     sumZ = sumX = sumY = 0.0f;
     frames = gFragDecaySteps;
     for (i = 0.0f; i < frames; i += 1.0f) {

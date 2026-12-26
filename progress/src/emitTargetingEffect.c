@@ -32,10 +32,10 @@ extern Vec3f *stepHeightState;
 extern s32 D_800458F0;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern s32 D_8007BDE8[];
+extern s32 gPendingLockOnTargets[];
 extern EffectEntries effectMatrices;
 extern EffectState sweepState;
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 extern u8 stepperSoundPos[];
 extern u8 D_21780C[];
 extern f32 D_8007559C[3][3];
@@ -47,9 +47,9 @@ extern void func_8022B114(s32, f32, f32, f32);
 extern f32 randomFloatRange(f32);
 extern f32 randomFloatUpTo(f32);
 extern void transformPointByMatrix(EffectEntries *, s32, Vec3f *, Vec3f *);
-extern void func_802401D0(void *, Vec3f *, f32);
-extern void func_802645F0(s32, Vec3f *, Vec3f *);
-extern void func_80265E80(Vec3f *, s32);
+extern void sweepSegmentAgainstMesh(void *, Vec3f *, f32);
+extern void aimSlotAtLockOnTarget(s32, Vec3f *, Vec3f *);
+extern void addSlotMuzzleOffset(Vec3f *, s32);
 extern void *func_802A1140(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 spawnEffectNode(Vec3f *, Vec3f *, void *, s32, s32, s32);
@@ -107,15 +107,15 @@ void emitTargetingEffect(s32 mode)
   if (D_800752D0 != 0)
   {
     position = *stepHeightState;
-    func_80265E80(&position, mode);
+    addSlotMuzzleOffset(&position, mode);
     direction.x = D_8007BB10.x - position.x;
     direction.y = D_8007BB10.y - position.y;
     direction.z = D_8007BB10.z - position.z;
   }
   else
-    if (D_8007BDE8[mode] != 0)
+    if (gPendingLockOnTargets[mode] != 0)
   {
-    func_802645F0(mode, &direction, &position);
+    aimSlotAtLockOnTarget(mode, &direction, &position);
     direction.x *= scale;
     direction.y *= scale;
     direction.z *= scale;
@@ -130,11 +130,11 @@ void emitTargetingEffect(s32 mode)
     sweepFilterFlags = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(effectTarget, &position, 1.0f);
+      sweepSegmentAgainstMesh(levelTarget, &position, 1.0f);
     }
     else
     {
-      func_802401D0(stepperSoundPos, &position, 1.0f);
+      sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
     }
     if (sweepState.overridePosition != 0)
     {

@@ -78,7 +78,7 @@ extern Obj *D_8004EC88[];
 extern s32 gFragDecaySteps;
 extern u16 D_80052776;
 extern Obj *gPlayerMotion;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern Player *gPlayerActor;
 extern Boss *D_8007B1E0;
 extern u32 D_8007B1E4;
@@ -131,7 +131,7 @@ void func_802869E0(void)
         D_8007B1E0->field28 = func_8010C8C8(&gPlayerMotion->pos, 2000.0f);
         D_8007B1E0->field170++;
     }
-    if ((gPlayerActor->mode != 0xD && gPlayerActor->mode != 0xE) || D_209890[D_80074BB0].field8 == 1) {
+    if ((gPlayerActor->mode != 0xD && gPlayerActor->mode != 0xE) || D_209890[currentLevel].field8 == 1) {
         updatePlayerDamage();
     }
     if (func_8026F8FC() == 0) {
@@ -198,7 +198,7 @@ void func_802869E0(void)
         }
         /* fall through */
     case 14:
-        if (D_209890[D_80074BB0].field8 == 1) {
+        if (D_209890[currentLevel].field8 == 1) {
             gPlayerActor->field5A = 1;
             gPlayerActor->flags &= ~0x2000;
         }

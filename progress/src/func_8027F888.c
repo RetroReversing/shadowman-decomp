@@ -1,6 +1,6 @@
 s32 randomInt();
-void func_8023B714(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void buildObjectPoseMatrixAlt(void *, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { char pad[0x18]; Vec3 rot; Vec3 out; } Cam;
 typedef struct {
@@ -29,8 +29,8 @@ void func_8027F888(void)
   gPlayerActor->angle = a;
   cam->rot.y = a;
   cam->rot.z = zero;
-  func_8023B714(&cam->rot, mtx, &cam->out);
-  func_8023A0DC(zero, zero, (f32)(randomInt() % gPlayerActor->unk9E), &v, mtx);
+  buildObjectPoseMatrixAlt(&cam->rot, mtx, &cam->out);
+  mtxMulPoint(zero, zero, (f32)(randomInt() % gPlayerActor->unk9E), &v, mtx);
   gPlayerActor->pos.x = gPlayerActor->base.x + v.x;
   gPlayerActor->pos.y = gPlayerActor->base.y + v.y;
   gPlayerActor->pos.z = gPlayerActor->base.z + v.z;

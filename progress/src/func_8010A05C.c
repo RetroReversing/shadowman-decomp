@@ -21,7 +21,7 @@ extern s16 D_8004DF40, D_8004E050, D_8007336A;
 extern s8 D_8001FDF2, D_80075F21;
 extern u8 D_8007AFBC, D_8007B008;
 extern s32 D_800458F0, D_8005E9D8, D_800755F8;
-extern u32 D_80074BB0;
+extern u32 currentLevel;
 extern u8 stepperSoundPos[];
 
 void func_80107D8C(s32, s16, s32, s32);
@@ -63,8 +63,8 @@ void func_8010A05C(void)
         func_80107D8C(0x14, D_8007336A, 0, 0x7F);
         D_8001FDF2 = 0;
     }
-    if ((u32)D_80074BB0 < 0x14) {
-        goto *jtbl_100730[D_80074BB0];
+    if ((u32)currentLevel < 0x14) {
+        goto *jtbl_100730[currentLevel];
     }
     goto Lend;
 L0:
@@ -177,7 +177,7 @@ L4:
     if (!D_8004E050 || func_80108B80()) goto Lend;
     switch (D_8004E050) {
     case 1:
-        func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+        func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
         break;
     case 2:
         func_80107D8C(0x14, 0x27, 0, 0x7F);
@@ -187,25 +187,25 @@ L4:
     goto Lend;
 L5:
     if (!D_8004E050 || func_80108B80()) goto Lend;
-    func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+    func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L6:
     if (func_80108B80()) goto Lend;
     if (D_8004E050) {
-        func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+        func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if ((s16)D_8004DF18 == 0x38) {
-        func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+        func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
     }
     goto Lend;
 L7:
     if (D_8004E050) {
         if (func_80108B80()) goto Lend;
-        func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+        func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if (gameFlagIsSet(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
-        func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
+        func_80107D8C(0x14, D_209890[currentLevel].music, 0, 0x7F);
     }
     goto Lend;
 L8:

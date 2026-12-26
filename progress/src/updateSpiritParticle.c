@@ -1,9 +1,9 @@
 f32 randomFloatUpTo(f32);
 s32 func_8025DAB8(void *, void *);
-s32 func_8025DD7C(void *, s32, s32, s32);
+s32 drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, s32);
-s32 func_802973F4(void *, f32);
+s32 effectSampleTexture(s32, s32);
+s32 updateSweptObject(void *, f32);
 s32 playSpiritSound(void *, s32);
 typedef struct {
     f32 pos[3];
@@ -24,8 +24,8 @@ typedef struct {
 typedef struct { u8 pad00[0x14]; f32 unk14; } S8007DB78;
 typedef struct { u8 pad00[0x0C]; f32 unk0C; f32 unk10; f32 unk14; u8 pad18[0x0C]; f32 unk24; f32 unk28; f32 unk2C; } S80075568;
 typedef struct { u8 pad00[8]; s32 unk08; u8 pad0C[4]; } S8002C63C;
-extern S8007DB78 effectClock;
-extern S80075568 effectTarget;
+extern S8007DB78 pendingLevel;
+extern S80075568 levelTarget;
 extern S8002C63C effectPartTexTable;
 typedef struct { f32 x; f32 y; f32 z; } Vec3_8029;
 typedef struct {
@@ -66,33 +66,33 @@ void updateSpiritParticle(S8029AD6C *spirit) {
     spirit->unk30[0] = spirit->unk30[0] * *(f32 *)0x215B20;
     spirit->unk30[1] = spirit->unk30[1] * *(f32 *)0x215B20;
     spirit->unk30[2] = spirit->unk30[2] * *(f32 *)0x215B20;
-    temp = spirit->unk54 - effectClock.unk14;
+    temp = spirit->unk54 - pendingLevel.unk14;
     spirit->unk54 = temp;
     if (temp <= 0.0f) {
         spirit->unk54 = 0.0f;
     }
-    spirit->unk24[0] = spirit->unk24[0] + (spirit->unk30[0] * effectClock.unk14);
-    spirit->unk24[1] = spirit->unk24[1] + (spirit->unk30[1] * effectClock.unk14);
-    spirit->unk24[2] = spirit->unk24[2] + (spirit->unk30[2] * effectClock.unk14);
+    spirit->unk24[0] = spirit->unk24[0] + (spirit->unk30[0] * pendingLevel.unk14);
+    spirit->unk24[1] = spirit->unk24[1] + (spirit->unk30[1] * pendingLevel.unk14);
+    spirit->unk24[2] = spirit->unk24[2] + (spirit->unk30[2] * pendingLevel.unk14);
     if (spirit->unk6C == 0x1A) {
-        if (func_802973F4(spirit, 0.57f) & 0xFF) {
-            spirit->unk18[1] = spirit->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B24);
+        if (updateSweptObject(spirit, 0.57f) & 0xFF) {
+            spirit->unk18[1] = spirit->unk18[1] - (pendingLevel.unk14 * *(f32 *)0x215B24);
         }
-        dx = spirit->pos[0] - effectTarget.unk24;
+        dx = spirit->pos[0] - levelTarget.unk24;
         loc.vecA0[0] = dx;
-        dy = (spirit->pos[1] - effectTarget.unk28) - *(f32 *)0x215B28;
+        dy = (spirit->pos[1] - levelTarget.unk28) - *(f32 *)0x215B28;
         loc.vecA0[1] = dy;
-        dz = spirit->pos[2] - effectTarget.unk2C;
+        dz = spirit->pos[2] - levelTarget.unk2C;
         loc.vecA0[2] = dz;
         if (((dx * dx) + (dy * dy) + (dz * dz)) < *(f32 *)0x215B2C) {
             c30 = *(f32 *)0x215B30;
-            spirit->unk18[0] = spirit->unk18[0] + (effectTarget.unk0C * (randomFloatUpTo(c30) + c30));
+            spirit->unk18[0] = spirit->unk18[0] + (levelTarget.unk0C * (randomFloatUpTo(c30) + c30));
             spirit->unk18[1] = spirit->unk18[1] + (randomFloatUpTo(*(f32 *)0x215B34) + *(f32 *)0x215B38);
-            spirit->unk18[2] = spirit->unk18[2] + (effectTarget.unk14 * (randomFloatUpTo(c30) + c30));
+            spirit->unk18[2] = spirit->unk18[2] + (levelTarget.unk14 * (randomFloatUpTo(c30) + c30));
             playSpiritSound(spirit, 0x28);
         }
-    } else if (func_802973F4(spirit, 0.4f) & 0xFF) {
-        spirit->unk18[1] = spirit->unk18[1] - (effectClock.unk14 * *(f32 *)0x215B3C);
+    } else if (updateSweptObject(spirit, 0.4f) & 0xFF) {
+        spirit->unk18[1] = spirit->unk18[1] - (pendingLevel.unk14 * *(f32 *)0x215B3C);
     }
     if ((spirit->unk73 == 0) && (spirit->unk54 <= *(f32 *)0x215B40)) {
         temp44 = *(f32 *)0x215B44;
@@ -100,7 +100,7 @@ void updateSpiritParticle(S8029AD6C *spirit) {
         spirit->unk50 = temp44;
         spirit->unk54 = temp44;
     }
-    temp_v0 = func_802968C0(spirit->unk6C, spirit->unk58);
+    temp_v0 = effectSampleTexture(spirit->unk6C, spirit->unk58);
     if (temp_v0 != 0) {
         temp_v0_2 = effectGetHandle(((S8002C63C *)((u8 *)&effectPartTexTable + (spirit->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
@@ -125,7 +125,7 @@ void updateSpiritParticle(S8029AD6C *spirit) {
                 loc.f80 = ((u8 *)&loc.fB0)[3];
                 var_a2 = 6;
             }
-            func_8025DD7C(loc.field10, 2, var_a2, -1);
+            drawEffectObject(loc.field10, 2, var_a2, -1);
         }
     }
 }

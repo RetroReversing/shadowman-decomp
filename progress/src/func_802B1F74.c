@@ -60,9 +60,9 @@ typedef struct {
 
 void *allocTrailVertices(s32);
 s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 extern Tex802B *glowTexture;
@@ -95,7 +95,7 @@ void func_802B1F74(Obj802B *arg0)
     if (fx.unk80 != 0) {
         zero = 0.0f;
         fx.unk24 = arg0->pos.i;
-        fx.unk64 = func_802968C0(0x1C, zero);
+        fx.unk64 = effectSampleTexture(0x1C, zero);
         fx.unk20 = zero;
         fx.unk18 = zero;
         fx.unk6C = 0;
@@ -104,7 +104,7 @@ void func_802B1F74(Obj802B *arg0)
         fx.unk1C = *(f32 *)0x2169B0;
         fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
         makeDirectionMatrix(arg0->unk6C, fx.unk34);
-        func_8025DD7C(&fx, 2, 0x46, -1);
+        drawEffectObject(&fx, 2, 0x46, -1);
     }
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {

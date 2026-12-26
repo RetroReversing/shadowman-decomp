@@ -8,8 +8,8 @@ extern s32 D_80045C40;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
 extern s32 D_800753E4;
-extern s32 D_8005EA14;
-extern s32 D_8002D2B4;
+extern s32 activeModelBank;
+extern s32 activeTeam;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
 extern s32 gFragDecaySteps;
@@ -19,7 +19,7 @@ extern s32 D_8002D48C;
 s32 func_8022B588(s32);
 void func_8022B090(void);
 s32 func_80245684(A43B08 *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 void modelSlotRequest(s32, s32, s32);
 void func_80263020(void *, void *, void *);
 void func_80245614(A43B08 *);
@@ -40,13 +40,13 @@ s32 func_80243B08(A43B08 *arg0) {
                 D_80075510->unk16 = 1;
             }
             arg0->unk38 = arg0->unk18;
-            func_8023A0DC(0.0f, 0.0f, 1000.0f, &D_80070798, c->unk34);
+            mtxMulPoint(0.0f, 0.0f, 1000.0f, &D_80070798, c->unk34);
             D_80070798.x += c->unk58.x;
             D_80070798.y += c->unk58.y;
             D_80070798.z += c->unk58.z;
             D_800753E4 = 3;
-            D_8002D2B4 = c->unk71;
-            modelSlotRequest(D_8005EA14, D_8002D2B4, 1);
+            activeTeam = c->unk71;
+            modelSlotRequest(activeModelBank, activeTeam, 1);
             func_80263020(D_800751C8, c->unk24, &D_80070798);
             arg0->state = 2;
         } else {
@@ -67,7 +67,7 @@ s32 func_80243B08(A43B08 *arg0) {
                     next = D_800755D9;
                     arg0->state = 3;
                 } while (0);
-                D_8002D2B4 = next;
+                activeTeam = next;
             }
         }
         break;

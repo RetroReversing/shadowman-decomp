@@ -14,7 +14,7 @@ typedef struct A { char pad[8]; O2 *o; } A;
 extern s32 D_80072C28;
 extern s32 D_8005276C;
 extern s32 gFragTimeSteps;
-s32 func_80109918(void *, s32, s32);
+s32 queuePointEffect(void *, s32, s32);
 void releaseSoundEntry(s32);
 void func_8026E4CC(O2 *, s32);
 
@@ -37,7 +37,7 @@ void func_8024EB78(A *arg0) {
         r[0] = 1;
         r[1] = 0x168;
         q->f1C = f;
-        r[2] = func_80109918(o->pad24, 0x7F, 0x17B);
+        r[2] = queuePointEffect(o->pad24, 0x7F, 0x17B);
         break;
     }
     case 1:

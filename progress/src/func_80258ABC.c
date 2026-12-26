@@ -1,5 +1,5 @@
 s32 gameFlagIsSet(s32);
-void func_8023B630(f32 *,f32 *,f32 *);
+void buildObjectPoseMatrix(f32 *,f32 *,f32 *);
 void playPositionalSound(s32, void *, s32);
 typedef struct { s32 state; unsigned char pad_4[8]; f32 vel; } S80258ABC;
 typedef struct { u8 pad0[0x18]; f32 pos; u8 pad1C[8]; f32 v24[4]; f32 v34[4]; u8 pad44[0x28]; S80258ABC *data; u8 pad70[0xA]; s16 unk7A; } O80258ABC;
@@ -20,7 +20,7 @@ void func_80258ABC(A80258ABC *arg0) {
         if (gameFlagIsSet(0x9A) != 0) {
             obj->pos = *(f32 *)0x203838;
             data->state = 4;
-            func_8023B630(&obj->pos, obj->v34, obj->v24);
+            buildObjectPoseMatrix(&obj->pos, obj->v34, obj->v24);
         }
         break;
     case 1:
@@ -59,7 +59,7 @@ void func_80258ABC(A80258ABC *arg0) {
                 }
             if (--i != 0) goto update;
         }
-        func_8023B630(&obj->pos, obj->v34, obj->v24);
+        buildObjectPoseMatrix(&obj->pos, obj->v34, obj->v24);
         break;
     }
 }

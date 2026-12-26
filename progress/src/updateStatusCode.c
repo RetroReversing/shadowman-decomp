@@ -14,7 +14,7 @@ typedef struct {
 } CueEntry;
 s16 lookupCodeByName(u8 *, s8 *);
 s32 entryHasStatus(s32);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 s32 allGameFlagsMatch(s32);
 extern CueEntry D_218F8C[];
@@ -27,7 +27,7 @@ extern u8 *D_80045BC0[];
 extern s32 D_80045C08;
 extern s16 D_8007C32A;
 extern u8 D_8007C340[];
-extern u8 effectClock[];
+extern u8 pendingLevel[];
 
 /* Picks the next status code to show (from the cue table or the rotating
  * list) and writes its two characters into the status text. Returns 1 when a
@@ -49,7 +49,7 @@ s32 updateStatusCode(void)
     cursor++;
   }
 
-  if ((u32)(effectClock[0x8C] - 4) < 2U)
+  if ((u32)(pendingLevel[0x8C] - 4) < 2U)
   {
     entryIdx = D_21A15C[D_800305B8].code;
     cursor[2] = D_80045BC0[entryIdx][0];
@@ -58,7 +58,7 @@ s32 updateStatusCode(void)
     return 1;
   }
   else
-    if (effectClock[0x8D] == 0)
+    if (pendingLevel[0x8D] == 0)
   {
     cursor[2] = D_80045BC0[D_80045C08][0];
     cursor[3] = D_80045BC0[D_80045C08][1];
@@ -79,28 +79,28 @@ s32 updateStatusCode(void)
     D_80045BBC = 1;
     if (gameFlagIsSet(0xE) != 0)
     {
-      func_8026E26C(0xC);
-      func_8026E26C(0xD);
+      setGameFlag(0xC);
+      setGameFlag(0xD);
     }
     else
       if (gameFlagIsSet(0xD) != 0)
     {
-      func_8026E26C(0xC);
+      setGameFlag(0xC);
     }
     __repair_phase_a = entryHasStatus(0x10);
     __repair_result_a = entryHasStatus(0x11);
     activeCount = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (entryHasStatus(0x1C) & 0xFF);
     if (activeCount > 0)
     {
-      func_8026E26C(0x13);
+      setGameFlag(0x13);
     }
     if (activeCount >= 2)
     {
-      func_8026E26C(0x14);
+      setGameFlag(0x14);
     }
     if (activeCount >= 3)
     {
-      func_8026E26C(0x15);
+      setGameFlag(0x15);
     }
     i = entryIdx;
     while (D_218F8C[i].list != 0)
@@ -110,7 +110,7 @@ s32 updateStatusCode(void)
       {
         if (entry->code != 0)
         {
-          func_8026E26C(entry->code);
+          setGameFlag(entry->code);
         }
         {
           u8 first = entry->charA;

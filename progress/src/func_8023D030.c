@@ -76,10 +76,10 @@ typedef struct { s32 indices[3]; } ChannelOrder;
 
 void func_8022F9D8(TrackRef *);
 void func_802398C8(f32 *, f32 *, f32 *);
-void func_80239C38(f32 *, f32 *);
+void buildRotationMatrix(f32 *, f32 *);
 void func_8023E928(Quat *, f32 *);
 void func_8023EE74(Quat *, f32 *);
-void func_8023EF3C(f32 *, Quat *);
+void matrixToQuat(f32 *, Quat *);
 void func_8023F364(Quat *, Quat *, Quat *, f32);
 void func_8023F678(Quat *, Quat *, f32);
 extern ChannelOrder D_2025F0;
@@ -317,7 +317,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             arg3->time = 80;
         }
         if (arg3->euler[0] != 0.0f || arg3->euler[1] != 0.0f || arg3->euler[2] != 0.0f) {
-            func_80239C38(arg3->euler, mtx1);
+            buildRotationMatrix(arg3->euler, mtx1);
             func_802398C8(mtx1, mtx2, mtx1);
             mtx1[0] = mtx2[0];
         }
@@ -462,7 +462,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     }
     func_802398C8(arg4, mtx2, arg2->m);
     if (arg3 != NULL && arg3->weight != 0.0f) {
-        func_8023EF3C(arg2->m, &qa);
+        matrixToQuat(arg2->m, &qa);
         func_8023E928(&qb, arg3->euler2);
         func_8023F364(&qa, &qb, &qc, arg3->weight);
         func_8023EE74(&qc, arg2->m);

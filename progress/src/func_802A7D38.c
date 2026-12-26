@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x1C]; f32 f1C; } Info;
 typedef struct { u8 pad[8]; Info *info; u8 pad2[0x14]; } Entry;
 typedef struct { u8 pad[0x50]; u8 flags; u8 pad51; s16 id; Vec3 pos; u8 pad60[0xC]; Vec3 vel; } Obj;
-extern f32 effectTarget[];
+extern f32 levelTarget[];
 extern Entry D_2177EC[];
 void vec3Normalize(Vec3 *a, f32 b);
 void quatFromVectors(void *a, void *b, void *c);
@@ -16,11 +16,11 @@ void func_802A7D38(Obj *arg0, f32 arg1) {
     Vec3 *vp;
 
     if (arg0->flags & 2) {
-        do { d.x = effectTarget[9] - arg0->pos.x; } while (0);
-        { do { do { d.y = effectTarget[10] - arg0->pos.y; } while (0); } while (0); }
+        do { d.x = levelTarget[9] - arg0->pos.x; } while (0);
+        { do { do { d.y = levelTarget[10] - arg0->pos.y; } while (0); } while (0); }
         {
             f32 gz, pz;
-            do { gz = effectTarget[11]; do { pz = arg0->pos.z; } while (0); } while (0);
+            do { gz = levelTarget[11]; do { pz = arg0->pos.z; } while (0); } while (0);
             do { vp = &v; } while (0); d.z = gz - pz;
         }
         *vp = arg0->vel;

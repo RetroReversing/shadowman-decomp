@@ -49,13 +49,13 @@ extern u8 D_8002C1BC;
 extern u8 D_8002DBB0[];
 extern u8 D_8004ADF8[];
 extern void *D_80052778;
-extern u8 D_800596B0[];
+extern u8 gTextWindow[];
 extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
-extern Flags6DA8 D_80075F20;
-extern State6DA8 effectClock;
+extern Flags6DA8 pendingSpawn;
+extern State6DA8 pendingLevel;
 void func_8023040C(s32);
-void *func_8022ADB0(s32, s16, void *);
+void *loadRelocatedBlob(s32, s16, void *);
 void func_80229470(void *);
 void func_802294D4(void *);
 
@@ -72,13 +72,13 @@ void func_80246DA8(Arg6DA8 *arg0) {
     }
     D_8002C1BC = 1;
     D_80052778 = D_246C08;
-    D_80072BB0 = func_8022ADB0((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (effectClock.unk8E << 1)), &cfg);
+    D_80072BB0 = loadRelocatedBlob((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (pendingLevel.unk8E << 1)), &cfg);
     func_80229470(D_80072BB0->unk8);
-    func_802294D4(D_800596B0);
+    func_802294D4(gTextWindow);
     if ((u8 *)arg0 == D_8002DBB0) {
         node = D_80072BB0->unk8->unk4;
         if (node != NULL) {
-            Flags6DA8 *flags = &D_80075F20;
+            Flags6DA8 *flags = &pendingSpawn;
             f32 limit = *(f32 *)0x202C44;
             do {
                 if (node->unk28 != NULL) {
@@ -92,7 +92,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
                     }
                     if (!(flags->unk2C & v)) {
                         node->unk28 = NULL;
-                        *(void **)((s32)node + (effectClock.unk8E << 2)) = D_202C3C;
+                        *(void **)((s32)node + (pendingLevel.unk8E << 2)) = D_202C3C;
                     }
                 }
                 node = node->unk34;

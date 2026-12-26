@@ -13,17 +13,17 @@ extern s32 gInputFlags, D_800458C8, gFragDecaySteps, sweepMesh, D_8006A588, swee
 extern s32 D_8002DBD0[];
 extern Collision sweepState;
 extern Player effectMatrices;
-extern char effectTarget[], D_80075598[];
+extern char levelTarget[], D_80075598[];
 extern Vec3 stepperSoundPos;
 
 void queueEffectRequest(void *, Player *, s32, s32, s32, s32);
-void func_802401D0(Vec3 *, Vec3 *, f32);
+void sweepSegmentAgainstMesh(Vec3 *, Vec3 *, f32);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-void func_802C77B4(void);
+void updateLevelTargetSweep(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
 f32 func_802C880C(void *);
-s32 func_802C9C58(void);
+s32 checkStepperEffectClearance(void);
 f32 func_802C9F60(Vec3 *);
 f32 func_802CA1E4(Vec3 *);
 f32 func_802CA45C(Vec3 *);
@@ -79,35 +79,35 @@ void func_802CB1D8(void) {
     if (status[6]) right = 0;
     player = &effectMatrices;
     if (player->state == 0x1A) {
-        if (!left) queueEffectRequest(effectTarget, player, 0x3F, 0xA, 0x46, 2);
-        if (!right) queueEffectRequest(effectTarget, player, 0x3E, 0xA, 0x46, 2);
+        if (!left) queueEffectRequest(levelTarget, player, 0x3F, 0xA, 0x46, 2);
+        if (!right) queueEffectRequest(levelTarget, player, 0x3E, 0xA, 0x46, 2);
     } else if (player->state == 0x3E) {
-        if (right && left) queueEffectRequest(effectTarget, player, 0xA4, 0xA, 0x14, 2);
+        if (right && left) queueEffectRequest(levelTarget, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
             if (func_802CB0EC() != 0.0f) {
                 effectMatrices.anim->speed = *(f32 *)0x21868C;
-                queueEffectRequest(effectTarget, &effectMatrices, 0x40, 0xA, 0x14, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x40, 0xA, 0x14, 2);
             } else {
                 effectMatrices.anim->speed = *(f32 *)0x218694;
-                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
             }
         }
     } else if (player->state == 0x3F) {
         if (right) {
             if (left) {
                 player->anim->speed = *(f32 *)0x218690;
-                queueEffectRequest(effectTarget, player, 0xA5, 0xA, 0x14, 2);
+                queueEffectRequest(levelTarget, player, 0xA5, 0xA, 0x14, 2);
             }
         } else {
             effectMatrices.anim->speed = *(f32 *)0x218694;
-            queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
         }
     }
 
-    func_802C77B4();
-    if ((!left && !right) || !func_802C9C58()) {
+    updateLevelTargetSweep();
+    if ((!left && !right) || !checkStepperEffectClearance()) {
         effectMatrices.anim->speed = *(f32 *)0x218698;
-        queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
     }
 
     if (gInputFlags & 2) {
@@ -118,12 +118,12 @@ void func_802CB1D8(void) {
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
         if (func_802CB0EC() != 0.0f) {
-            if (player->state == 0x3E) queueEffectRequest(effectTarget, player, 0x40, 0xA, 0, 2);
-            else if (player->state == 0x3F) queueEffectRequest(effectTarget, player, 0x4A, 0xA, 0, 2);
-            else queueEffectRequest(effectTarget, player, 0x49, 0xA, 0, 2);
+            if (player->state == 0x3E) queueEffectRequest(levelTarget, player, 0x40, 0xA, 0, 2);
+            else if (player->state == 0x3F) queueEffectRequest(levelTarget, player, 0x4A, 0xA, 0, 2);
+            else queueEffectRequest(levelTarget, player, 0x49, 0xA, 0, 2);
         } else {
             player->anim->speed = speed;
-            queueEffectRequest(effectTarget, player, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(levelTarget, player, 0x12, 0xA, 0x28, 2);
             player->unk22 = 0x40;
         }
     }
@@ -143,7 +143,7 @@ void func_802CB1D8(void) {
         next.y += model->pos.y;
         next.z += model->pos.z;
         sweepFilterFlags = 3;
-        func_802401D0(start, &next, 1.0f);
+        sweepSegmentAgainstMesh(start, &next, 1.0f);
         if (!D_8006A588) {
             if (func_802C7FF4() && func_802C7A50()) {
                 queueEffectRequest(model, &effectMatrices, 0x21, 0xA, 0x1E, 2);

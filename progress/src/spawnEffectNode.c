@@ -76,11 +76,11 @@ extern View D_80075574;
 extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
 s32 playPositionalSound(s16, s32, s32);
-void *func_80109918(s32, s32, s16);
+void *queuePointEffect(s32, s32, s16);
 s8 *memsetBytes(s8 *, s8, s32);
 f32 randomFloatUpTo(f32);
 void mtxRotateVec(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 void vec3Normalize(void *);
 void playSweepSlotSound(void *, s32);
 s32 func_802A6650(SpawnDef *);
@@ -148,7 +148,7 @@ static inline SpawnNode *popNode(void) {
     }
     if (spawnDef->entries[node->index].flags & 2) {
         mtxRotateVec(&D_80075574, &localDir, D_80075574.m);
-        func_8023A0DC(0.0f, 0.0f, localDir.z, &camOffset, D_80075574.m);
+        mtxMulPoint(0.0f, 0.0f, localDir.z, &camOffset, D_80075574.m);
         node->dir.x += camOffset.x;
         node->dir.y += camOffset.y;
         node->dir.z += camOffset.z;
@@ -162,7 +162,7 @@ static inline SpawnNode *popNode(void) {
     if (D_800458F0[0] == 0 || (s16) node->subtype != 2) {
         playSweepSlotSound(node, 0);
         if (node->def->entries[node->index].sound38.word != -1) {
-            node->sound = func_80109918((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
+            node->sound = queuePointEffect((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }
     }
     node->next = D_8007BD64;

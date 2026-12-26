@@ -17,7 +17,7 @@ typedef struct A80244A58 {
 extern s32 gFragDecaySteps;
 s32 func_80245684(A80244A58 *);
 void func_80245614(A80244A58 *);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 
 s32 func_80244A58(A80244A58 *a) {
     B80244A58 *b;
@@ -43,7 +43,7 @@ s32 func_80244A58(A80244A58 *a) {
             b->unk_7A = 1;
             a->unk_08 = 3;
         }
-        func_8023A0DC(0.0f, gFragDecaySteps * 3, 0.0f, vec, b->unk_34);
+        mtxMulPoint(0.0f, gFragDecaySteps * 3, 0.0f, vec, b->unk_34);
         b->pos[0] += vec[0];
         b->pos[1] += vec[1];
         b->pos[2] += vec[2];

@@ -3,14 +3,14 @@ typedef struct { u8 pad[0x64]; Obj8022F17C *obj; u8 pad2[0x18]; s32 buf; } S8007
 typedef struct { u8 pad[0x30]; u32 flags; } S80075F20;
 extern u8 D_8007DC04;
 extern u8 D_8007BD98;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_8004563C;
 extern s32 D_8002D250;
 extern s32 D_80030E54;
 extern s32 D_8004AE38;
 extern s32 D_80075560[];
-extern S80075568 effectTarget;
-extern S80075F20 D_80075F20;
+extern S80075568 levelTarget;
+extern S80075F20 pendingSpawn;
 void func_8023B8B8(void *, s32, s32, void *, void *, s32);
 s32 func_802304E0(s32);
 void func_8022C730(s32, s32, s32);
@@ -24,7 +24,7 @@ void func_8022F17C(u8 arg0)
   s32 n2;
   s32 idx;
   if (D_8007DC04 != 5) {
-    switch (D_80074BB0) {
+    switch (currentLevel) {
     case 9:
     case 12:
     case 14:
@@ -49,15 +49,15 @@ void func_8022F17C(u8 arg0)
             case 15: idx = 0x1F; break;
             }
           }
-          func_8023B8B8(&D_8004AE38, n, n2, &effectTarget.obj, D_80075560, 0x8202);
-          effectTarget.buf = func_802304E0(0x4000);
-          func_8022C730(idx, effectTarget.buf, 1);
-          D_80075560[1] = func_802304E0(effectTarget.obj->count << 3);
-          memcpy((u8 *)D_80075560[1], effectTarget.obj->rows, effectTarget.obj->count << 3);
-          if (D_80075F20.flags & 4) {
-            func_802BFBB0(effectTarget.obj, 0.5f);
+          func_8023B8B8(&D_8004AE38, n, n2, &levelTarget.obj, D_80075560, 0x8202);
+          levelTarget.buf = func_802304E0(0x4000);
+          func_8022C730(idx, levelTarget.buf, 1);
+          D_80075560[1] = func_802304E0(levelTarget.obj->count << 3);
+          memcpy((u8 *)D_80075560[1], levelTarget.obj->rows, levelTarget.obj->count << 3);
+          if (pendingSpawn.flags & 4) {
+            func_802BFBB0(levelTarget.obj, 0.5f);
           }
-          if (D_80075F20.flags & 0x400) {
+          if (pendingSpawn.flags & 0x400) {
             func_802BFAE8(2.0f);
           }
         }

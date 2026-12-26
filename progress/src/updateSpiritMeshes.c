@@ -1,5 +1,5 @@
 f32 randomFloatUpTo(f32);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 typedef struct { f32 x, y, z; } V3D5;
 typedef struct {
     V3D5 trail[30];
@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { ArmD5 arms[10]; f32 power; } GroupD5;
 typedef struct { s32 frame; s32 pad4; GroupD5 groups[2]; } StateD5;
 extern StateD5 *gSpiritMeshes;
-extern u8 D_8007DB98;
+extern u8 objectUpdatesPaused;
 
 static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
     f32 x = in->x, y = in->y, z = in->z;
@@ -35,7 +35,7 @@ static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
     if (--gSpiritMeshes->frame == -1) {
         gSpiritMeshes->frame = 29;
     }
-    if (D_8007DB98 == 1) {
+    if (objectUpdatesPaused == 1) {
         g = &gSpiritMeshes->groups[1];
         g->power += 0.25f;
     } else {
@@ -46,7 +46,7 @@ static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
         arm->angle.x += arm->spin.x;
         arm->angle.y += arm->spin.y;
         arm->angle.z += arm->spin.z;
-        func_80239C38(&arm->angle, m);
+        buildRotationMatrix(&arm->angle, m);
         if (randomFloatUpTo(10.0f) > 9.9f) {
             arm->spin.x = -arm->spin.x;
         }

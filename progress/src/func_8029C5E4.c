@@ -9,7 +9,7 @@ typedef struct {
     f32 unk_54;
     f32 unk_58;
 } Obj_8029C5E4;
-extern Timer_8029C5E4 effectClock;
+extern Timer_8029C5E4 pendingLevel;
 extern s32 glowTexture;
 extern u8 D_8007BAB4[];
 s32 effectGetHandle(s32);
@@ -19,12 +19,12 @@ void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_8029C5E4(Obj_8029C5E4 *obj) {
     u32 alpha;
 
-    obj->x += obj->vx * effectClock.dt;
-    obj->y += obj->vy * effectClock.dt;
-    obj->z += obj->vz * effectClock.dt;
-    obj->vy -= effectClock.dt * *(f32 *)0x215C34;
+    obj->x += obj->vx * pendingLevel.dt;
+    obj->y += obj->vy * pendingLevel.dt;
+    obj->z += obj->vz * pendingLevel.dt;
+    obj->vy -= pendingLevel.dt * *(f32 *)0x215C34;
     func_80297174(obj, 0.89f);
-    obj->unk_54 -= effectClock.dt;
+    obj->unk_54 -= pendingLevel.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }

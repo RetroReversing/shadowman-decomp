@@ -25,7 +25,7 @@ extern NmiData D_8000031C;
 extern u8 D_103298[];
 extern s32 D_80075B10;
 extern u8 D_8004DF48;
-extern BootState effectClock;
+extern BootState pendingLevel;
 void func_80116920(void);
 void __osGetSR(void);
 void func_801034E0(void);
@@ -41,8 +41,8 @@ void func_80103060(void) {
     }
     func_80116920();
     __osGetSR();
-    effectClock.unk90 = 0;
-    effectClock.unk8E = 0;
+    pendingLevel.unk90 = 0;
+    pendingLevel.unk8E = 0;
     if (D_8000030C == 1 && D_8000031C.magic == 0xC0DFACE) {
         D_8000031C.unk4 = 0;
     } else {
@@ -53,9 +53,9 @@ void func_80103060(void) {
         D_8000031C.unkA = 0;
     }
     D_80075B10 = 0xFF;
-    effectClock.unkA = 0;
-    effectClock.unkC = 0;
-    effectClock.unkD = 1;
+    pendingLevel.unkA = 0;
+    pendingLevel.unkC = 0;
+    pendingLevel.unkD = 1;
     D_8004DF48 = 0;
     func_801034E0();
     func_801069C0(D_103298, 0x80, 0, 0);

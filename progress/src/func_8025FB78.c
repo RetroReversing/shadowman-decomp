@@ -5,16 +5,16 @@ extern s32 D_800309F0;
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s32 *D_80052778;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_80074C24;
 extern s32 D_80074C28;
 extern u32 D_80074C2C;
 extern s8 D_80074C30;
 extern s8 D_80074C31;
-extern s8 D_80074C37;
-extern s8 D_80074C38;
-extern u8 D_80074C39;
-extern s32 effectClock;
+extern s8 levelSelectCol;
+extern s8 levelSelectRow;
+extern u8 levelSelectIndex;
+extern s32 pendingLevel;
 extern s32 gMenuState;
 void func_8022B090(void);
 void func_8022B588(s32 *);
@@ -49,7 +49,7 @@ void func_8025FB78(void)
   D_80074C28 = D_80074C24 + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
   func_80104980((var_s4 = 0, 0x4D), D_80074C28, &D_8004AE08, &D_8004AE18);
   func_80104980(0x4C, D_8002C11C, &D_8004AE08, &D_8004AE18);
-  var_s1 = (s8 *) (&effectClock);
+  var_s1 = (s8 *) (&pendingLevel);
   var_s0 = (s8 *) (&D_800309F0);
   init_entry:
   if (gameFlagIsSet(*((s16 *) var_s0)) != 0)
@@ -74,25 +74,25 @@ void func_8025FB78(void)
   {
     goto init_entry;
   }
-  if (D_80074BB0 != 0x15)
+  if (currentLevel != 0x15)
   {
-    D_80074C39 = *((u8 *) (((s8 *) (&D_80074BB0)) + 3));
-    if (D_80074C39 >= 0x10U)
+    levelSelectIndex = *((u8 *) (((s8 *) (&currentLevel)) + 3));
+    if (levelSelectIndex >= 0x10U)
     {
-      D_80074C39 = (*((u8 *) (((s8 *) (&D_80074BB0)) + 3))) - 0x10;
+      levelSelectIndex = (*((u8 *) (((s8 *) (&currentLevel)) + 3))) - 0x10;
     }
   }
   else
   {
-    D_80074C39 = 0;
+    levelSelectIndex = 0;
   }
   entries = (struct Entry *) &D_800309F0;
   var_s4 = 0;
   while (1)
   {
-    if (entries[var_s4].key == D_80074C39)
+    if (entries[var_s4].key == levelSelectIndex)
     {
-      D_80074C39 = var_s4;
+      levelSelectIndex = var_s4;
       break;
     }
     var_s4++;
@@ -102,8 +102,8 @@ void func_8025FB78(void)
     }
   }
 
-  D_80074C37 = inline_fn(D_80074C39) & 3;
-  D_80074C38 = (s8) (((u8) D_80074C39) >> 2);
+  levelSelectCol = inline_fn(levelSelectIndex) & 3;
+  levelSelectRow = (s8) (((u8) levelSelectIndex) >> 2);
 }
 
 

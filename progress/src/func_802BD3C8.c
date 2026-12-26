@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x16]; s16 unk16; } H_3C8;
 typedef struct { void *unk0; } E_3C8;
 extern S_3C8 stepperSoundPos;
 extern Vec3_3C8 effectAnchorPos;
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern E_3C8 **gPointBuckets;
 extern s32 D_80030C74;
 extern s32 D_80030E34;
@@ -13,9 +13,9 @@ extern s32 D_80030E3C;
 extern s32 D_8004567C;
 extern s32 D_80045678;
 extern Vec3_3C8 D_80045680;
-extern G_3C8 *D_8005E9F0;
+extern G_3C8 *activeSkin;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern s32 D_8006973C;
 extern s32 gFragPool;
 extern s32 D_80074BFC;
@@ -29,8 +29,8 @@ void modelSlotRequest(s32, s32, s32);
 
 void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
 {
-    modelSlotRequest(D_8005EA14, arg1, 1);
-    D_8002D2B4 = arg1;
+    modelSlotRequest(activeModelBank, arg1, 1);
+    activeTeam = arg1;
     playPositionalSound(0x1FB, &stepperSoundPos, 0);
     D_80030C74 = 5;
     D_80075510->unk16 = 2;
@@ -38,10 +38,10 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
     effectAnchorPos = *arg0;
     stepperSoundPos.unk4D = arg1;
     D_80030E34 = D_80030E3C;
-    if (D_8005E9F0->unk10 != 0) {
-        gFragPool = D_8005E9F0->unk10;
-        D_8006973C = D_8005E9F0->unk1C;
-        func_80237AA8(D_8005E9F0);
+    if (activeSkin->unk10 != 0) {
+        gFragPool = activeSkin->unk10;
+        D_8006973C = activeSkin->unk1C;
+        func_80237AA8(activeSkin);
     }
     D_80074BFC = 1;
     D_80045678 = 0;

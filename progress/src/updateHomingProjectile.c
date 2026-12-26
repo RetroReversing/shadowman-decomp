@@ -11,7 +11,7 @@ s32 updateCollisionOwner();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
-extern D75568_t effectTarget;
+extern D75568_t levelTarget;
 extern Vec3 effectSourcePoints;
 extern f32 effectAmountRate;
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
     Vec3 v84;
     Vec3 v90;
 } Rec;
-/* Steps a homing projectile: flies toward effectTarget when steering is on, then on impact spawns a burst and expires once its life runs out. */ void updateHomingProjectile(Rec *r) {
+/* Steps a homing projectile: flies toward levelTarget when steering is on, then on impact spawns a burst and expires once its life runs out. */ void updateHomingProjectile(Rec *r) {
     Vec3 burstPos;
     Vec3 hitPos;
     Vec3 toTarget;
@@ -44,9 +44,9 @@ typedef struct {
         r->v84.y += r->v90.y;
         r->v84.z += r->v90.z;
         if (r->m50 & 2) {
-            toTarget.x = effectTarget.v24.x - r->v54.x;
-            toTarget.y = effectTarget.v24.y - r->v54.y;
-            toTarget.z = effectTarget.v24.z - r->v54.z;
+            toTarget.x = levelTarget.v24.x - r->v54.x;
+            toTarget.y = levelTarget.v24.y - r->v54.y;
+            toTarget.z = levelTarget.v24.z - r->v54.z;
             heading = r->v6C;
             vec3Normalize(&heading);
             quatFromVectors(&heading, &toTarget, &turn);

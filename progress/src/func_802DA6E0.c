@@ -42,7 +42,7 @@ extern PReq saveRequest;
 extern u8 D_80046380[];
 extern u8 D_8005901C[];
 extern s32 D_2D70A8[];
-s32 func_80116D80(void *, void *, s32);
+s32 osRecvMesg(void *, void *, s32);
 s32 func_80116EB0(void *, void *, s32);
 void memsetBytes(void *, s32, s32);
 s32 mapSaveStatus(s32);
@@ -58,7 +58,7 @@ s32 func_802DA6E0(void)
   PEntry *e_3;
   PEntry *e_4;
 
-  func_80116D80(&gMenuState, &msg, 1);
+  osRecvMesg(&gMenuState, &msg, 1);
   result = mapSaveStatus(msg);
   switch ((u32) gMenuState.mode)
   {

@@ -1,4 +1,4 @@
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 func_80268AF8(s32);
 typedef struct { u8 pad0[8]; s16 flag; u8 padA[0x2A]; } E802C24F0;
 typedef struct { u8 pad0[0x20]; f32 a; f32 b; } O802C24F0;
@@ -9,7 +9,7 @@ f32 func_802C24F0(s32 arg0) {
     s32 q;
     switch (arg0) {
     case 7: case 25:
-        if (D_00209890[D_80074BB0].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }
+        if (D_00209890[currentLevel].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }
         q = func_80268AF8(4) / 1000;
         return (OBJ(0x217834)->b * (f32)q + 40.0f) * OBJ(0x217834)->a;
     case 26: RET(0x217814)

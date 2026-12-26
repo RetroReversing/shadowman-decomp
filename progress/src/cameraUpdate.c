@@ -27,7 +27,7 @@ extern s32 gFragTimeSteps[];
 extern CtlState gControllerState;
 extern s32 D_800590B0;
 extern f32 D_8005EA20[3];
-extern S_D_80075568_Layout effectTarget;
+extern S_D_80075568_Layout levelTarget;
 extern f64 fabs(f64);
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -69,10 +69,10 @@ void cameraUpdate(void *camera)
         D_8005EA20[0] = rotated[0];
         D_8005EA20[1] = rotated[1];
         D_8005EA20[2] = rotated[2];
-        cam->pos[0] = effectTarget.pos.x + rotated[0];
-        cam->pos[1] = effectTarget.pos.y + rotated[1];
-        cam->pos[2] = effectTarget.pos.z + rotated[2];
-        getLookAngles(cam->pos, &effectTarget.pos.x, rotated);
+        cam->pos[0] = levelTarget.pos.x + rotated[0];
+        cam->pos[1] = levelTarget.pos.y + rotated[1];
+        cam->pos[2] = levelTarget.pos.z + rotated[2];
+        getLookAngles(cam->pos, &levelTarget.pos.x, rotated);
         absDiff = rotated[0];
         wrap = *(f32 *)0x202304;
         rotated[0] = wrap - absDiff;

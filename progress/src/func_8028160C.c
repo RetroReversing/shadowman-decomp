@@ -1,5 +1,5 @@
 typedef struct { char p[0x34]; f32 f; char q[0x6C-0x38]; } Rec;
-s32 func_80109918(void *a, s32 b, s32 c);
+s32 queuePointEffect(void *a, s32 b, s32 c);
 void func_8027003C(void);
 void func_8027006C(void);
 extern Rec D_212078[];
@@ -23,6 +23,6 @@ void func_8028160C(void)
   gPlayerActor->flags44 |= 0x4080;
   gPlayerActor->value = (s16)D_212078[gPlayerActor->index].f;
   gPlayerActor->flags48 &= ~0x40;
-  gPlayerActor->result = func_80109918(&gPlayerMotion->x, 0x7F, 0xE1);
+  gPlayerActor->result = queuePointEffect(&gPlayerMotion->x, 0x7F, 0xE1);
   func_8027006C();
 }

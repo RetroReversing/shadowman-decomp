@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playPositionalSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, void *); /* extern */
-M2C_UNK func_80239A3C(f32);                         /* extern */
+M2C_UNK setYRotationMatrix(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
-M2C_UNK func_8023B630(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK buildObjectPoseMatrix(void *, M2C_UNK *, void *);   /* extern */
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 s32 gameFlagIsSet(M2C_UNK);                         /* extern */
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gRotationMatrix;
 extern M2C_UNK D_8002D3C0;
 extern f32 gFragVelocityScale;
 
@@ -39,13 +39,13 @@ void func_80257A6C(void *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0:
         if (((M2C_FIELD(temp_s0, s8 *, 0x71) == 0) && (gameFlagIsSet(0x5F) != 0)) || ((M2C_FIELD(temp_s0, s8 *, 0x71) == 6) && (gameFlagIsSet(0x60) != 0))) {
-            func_8023B630(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
+            buildObjectPoseMatrix(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
             if (M2C_FIELD(temp_s0, f32 *, 0x18) == 0.0f) {
                 func_80239A94(*(f32 *)0x2037AC);
                 func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);
             } else {
-                func_80239A3C(*(f32 *)0x2037B0);
-                func_802398C8(&D_8002D390, sp10, temp_s0 + 0x34);
+                setYRotationMatrix(*(f32 *)0x2037B0);
+                func_802398C8(&gRotationMatrix, sp10, temp_s0 + 0x34);
             }
             M2C_FIELD(temp_s1, s32 *, 0) = 3;
             return;
@@ -64,13 +64,13 @@ void func_80257A6C(void *arg0) {
         return;
 case1_zero:
         playPositionalSound(0x1C2, temp_s0 + 0x24, 0);
-        func_8026E26C(0x5F);
+        setGameFlag(0x5F);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
 case1_six:
         playPositionalSound(0x1C1, temp_s0 + 0x24, 0);
-        func_8026E26C(0x60);
+        setGameFlag(0x60);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
@@ -82,13 +82,13 @@ case1_six:
             M2C_FIELD(temp_s1, f32 *, 8) = temp_fv0f;
             M2C_FIELD(temp_s1, s32 *, 0) = 3;
         }
-        func_8023B630(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
+        buildObjectPoseMatrix(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
         if (M2C_FIELD(temp_s0, f32 *, 0x18) == 0.0f) {
             func_80239A94(-M2C_FIELD(temp_s1, f32 *, 8));
             func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);
         } else {
-            func_80239A3C(M2C_FIELD(temp_s1, f32 *, 8));
-            func_802398C8(&D_8002D390, sp10, temp_s0 + 0x34);
+            setYRotationMatrix(M2C_FIELD(temp_s1, f32 *, 8));
+            func_802398C8(&gRotationMatrix, sp10, temp_s0 + 0x34);
         }
         break;
     }

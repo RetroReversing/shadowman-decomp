@@ -1,8 +1,8 @@
 void func_8025DAB8(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, s32);
+s32 effectSampleTexture(s32, s32);
 s32 makeDirectionMatrix(void *, f32 (*)[3]);
 f32 func_802A65D0(void *, f32, f32);
 extern s32 D_8002C874;
@@ -57,7 +57,7 @@ void spawnBeamEffects(void *arg0)
     if (a->variant == 0) {
         f.from = a->startPos;
         f.to = a->endPos;
-        f.effectObj = func_802968C0(0x24, 0);
+        f.effectObj = effectSampleTexture(0x24, 0);
         f.unk7C = 0;
         f.unk78 = 0;
         f.alpha = 0xFF;
@@ -65,7 +65,7 @@ void spawnBeamEffects(void *arg0)
         f.scale = func_802A65D0(a, 1.0f, 0.95f);
         makeDirectionMatrix(&a->startDir, f.rotMatrix);
         if (f.effectHandle != 0) {
-            func_8025DD7C(f.displayBuf, 2, 6, -1);
+            drawEffectObject(f.displayBuf, 2, 6, -1);
             f.fromTail.x = a->startPos.x - (2.0f * a->startDir.x);
             f.fromTail.y = a->startPos.y - (2.0f * a->startDir.y);
             f.fromTail.z = a->startPos.z - (2.0f * a->startDir.z);
@@ -87,7 +87,7 @@ void spawnBeamEffects(void *arg0)
                     f.to = f.toTail;
                     f.alpha = (u8) (remaining - stepSize);
                     remaining = remaining - stepSize;
-                    func_8025DD7C(f.displayBuf, 2, 6, -1);
+                    drawEffectObject(f.displayBuf, 2, 6, -1);
                 }
             }
         }
@@ -103,7 +103,7 @@ void spawnBeamEffects(void *arg0)
         if (level != 0) {
             f.from = a->startPos;
             f.to = a->endPos;
-            f.effectObj = func_802968C0(0x23, 0);
+            f.effectObj = effectSampleTexture(0x23, 0);
             f.unk7C = 0;
             f.unk78 = 0;
             f.alpha = 0xFF;
@@ -112,12 +112,12 @@ void spawnBeamEffects(void *arg0)
             f.scale = scale - ((a->elapsed / a->duration) * scale);
             func_8025DAB8(&f.to.x, f.rotMatrix);
             func_8025DCDC(level, level, level, level);
-            func_8025DD7C(f.displayBuf, 6, 0x46, -1);
+            drawEffectObject(f.displayBuf, 6, 0x46, -1);
             f.to.x = f.to.x + *(f32 *)0x216A90;
             f.to.y = f.to.y + *(f32 *)0x216A90;
             f.to.z = f.to.z + *(f32 *)0x216A90;
             func_8025DAB8(&f.to.x, f.rotMatrix);
-            func_8025DD7C(f.displayBuf, 6, 0x46, -1);
+            drawEffectObject(f.displayBuf, 6, 0x46, -1);
         }
     }
 }

@@ -12,7 +12,7 @@ extern s32 gFragTimeSteps[];
 extern f32 gFragVelocityScale;
 extern FragVec gFragVelocities[];
 extern FragRotation gFragRotations[];
-void func_8025B6C0(void *);
+void updateAndDrawActor(void *);
 void func_8025BF10(void *);
 
 /* Per-frame update of shattered mesh fragments: pushes each face's vertices along its
@@ -71,7 +71,7 @@ void updateShatterFragments(FragObject *obj) {
                 }
             }
         }
-        func_8025B6C0(obj);
+        updateAndDrawActor(obj);
         gFragTimer -= gFragTimeSteps[1];
         if (gFragTimer <= 0) {
             gFragTimer = 0;

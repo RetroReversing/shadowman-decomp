@@ -38,7 +38,7 @@ extern s32 D_8004567C;
 extern V3 D_80045680;
 extern s8 D_80072D0C;
 extern u8 effectMatrices[];
-extern Obj802C1034 effectTarget;
+extern Obj802C1034 levelTarget;
 extern f32 D_8007BDA0;
 extern void *D_8007BE78;
 extern u8 gMenuState[];
@@ -69,7 +69,7 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
     if (actorId == 0x27 && (actor->flags & 0x1000)) return;
     __base_D_80045680 = &D_80045680;
     mtxmul(&offset, actor->mtx, __base_D_80045680);
-    target = &effectTarget;
+    target = &levelTarget;
     delta.x = actor->pos.x + offset.x - target->pos.x;
     delta.y = actor->pos.y + offset.y - target->pos.y;
     delta.z = actor->pos.z + offset.z - target->pos.z;

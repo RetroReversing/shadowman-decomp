@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSoundEntry(s32);                         /* extern */
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK loadSlotEffectParams(M2C_UNK, M2C_UNK);            /* extern */
 extern s32 gInputFlags;
 extern s32 D_80075500;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802CF39C(void) {
     s32 *__base_D_80075500;
     if (gInputFlags & 0x100) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x104, 0xA, 0x1E, 0);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x104, 0xA, 0x1E, 0);
     }
     __base_D_80075500 = &D_80075500;
     if ((*__base_D_80075500) != 0) {
         releaseSoundEntry((*__base_D_80075500));
         (*__base_D_80075500) = 0;
     }
-    func_8026B618(0, 0);
+    loadSlotEffectParams(0, 0);
 }

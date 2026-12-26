@@ -29,7 +29,7 @@ typedef struct
   u8 pad;
 } EffectColor;
 typedef f32 Matrix[4][3];
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern Vec3 D_80036974;
 extern u32 D_80074CF0;
 extern EffectColor D_80074E18[];
@@ -37,7 +37,7 @@ extern const Vec3 D_20DCB8;
 void modelSlotRequest(s32, s16, s32);
 s8 *memsetBytes(s8 *, s8, s32);
 f32 randomFloatUpTo(f32);
-void func_80239C38(Vec3 *, Matrix);
+void buildRotationMatrix(Vec3 *, Matrix);
 s32 func_8026E230(s32);
 Effect *func_8029EB04(Vec3 *, f32);
 Effect *func_8029D29C(Vec3 *);
@@ -70,7 +70,7 @@ inline static void scale(Vec3 *v, f32 amount)
   Effect *effect;
   u32 index;
   EffectColor *color;
-  modelSlotRequest(D_8005EA14, input->id, 1);
+  modelSlotRequest(activeModelBank, input->id, 1);
   pos.x = input->pos.x;
   pos.y = input->pos.y;
   pos.z = input->pos.z;
@@ -133,7 +133,7 @@ inline static void scale(Vec3 *v, f32 amount)
       Vec3 out;
       Matrix matrix;
       in = D_20DCB8;
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
       effect = func_802A07D0(&pos, &out, 7.0f, 60.0f);
@@ -145,7 +145,7 @@ inline static void scale(Vec3 *v, f32 amount)
       Vec3 v;
       Matrix matrix;
       memsetBytes((s8 *) (&v), 0, sizeof(v));
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       {
         f32 x = v.x;
         f32 y = v.y;
@@ -172,7 +172,7 @@ inline static void scale(Vec3 *v, f32 amount)
       Vec3 out;
       Matrix matrix;
       in = D_20DCB8;
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
       effect = func_802A51A8(&pos, &out);

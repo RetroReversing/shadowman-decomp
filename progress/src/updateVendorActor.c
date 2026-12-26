@@ -30,7 +30,7 @@ s32 *spawnObjectFromDef();
 s32 func_80262ED8();
 s32 func_80268AF8();
 s32 func_80268E6C();
-s32 func_8026E26C();
+s32 setGameFlag();
 s32 gameFlagIsSet();
 s32 func_802A2C1C();
 s32 func_802C0C1C();
@@ -40,7 +40,7 @@ extern s32 D_80030C74;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern Actor effectMatrices;
-extern Actor effectTarget;
+extern Actor levelTarget;
 extern s32 D_80075AA4;
 extern u8 D_8007DB9B;
 
@@ -50,7 +50,7 @@ extern u8 D_8007DB9B;
 #define K_202ED0 (*(f32 *)0x202ED0)
 #define K_202ED4 (*(f32 *)0x202ED4)
 
-/* Spawns the actor's object once, then reacts when the player (effectTarget) is near: on the action button it grants the flag-gated item for 100 of stat 8 or shows a refusal message, and inside the inner radius it counts and shows a one-time message. */ /* Vendor actor: once per instance it spawns its object, and when the player is close and presses the action button it sells a flag-gated item for 100 stat points, otherwise it shows the message for owned or unaffordable items. */ void updateVendorActor(Arg *ctx)
+/* Spawns the actor's object once, then reacts when the player (levelTarget) is near: on the action button it grants the flag-gated item for 100 of stat 8 or shows a refusal message, and inside the inner radius it counts and shows a one-time message. */ /* Vendor actor: once per instance it spawns its object, and when the player is close and presses the action button it sells a flag-gated item for 100 stat points, otherwise it shows the message for owned or unaffordable items. */ void updateVendorActor(Arg *ctx)
 {
     Actor *actor;
     Actor *anchor;
@@ -98,7 +98,7 @@ extern u8 D_8007DB9B;
         }
     }
 
-    anchor = &effectTarget;
+    anchor = &levelTarget;
     dx = actor->unk24 - anchor->unk24;
     dy = actor->unk28 - anchor->unk28;
     dz = actor->unk2C - anchor->unk2C;
@@ -121,7 +121,7 @@ extern u8 D_8007DB9B;
                 pushOffset[0] = 0.0f;
                 pushOffset[1] = 0.0f;
                 pushOffset[2] = K_202ED0;
-                func_8026E26C(actor->unk7A + 0x22);
+                setGameFlag(actor->unk7A + 0x22);
                 func_80268E6C(8, -0x64);
                 func_80268E6C(0, 0x3E8);
                 func_80268E6C(1, 0x2710);
@@ -141,10 +141,10 @@ extern u8 D_8007DB9B;
                 anchor->unk24 = actor->unk24 + worldX;
                 anchor->unk2C = actor->unk2C + localOffset[2];
                 anchor->unk1C = actor->unk1C;
-                applyActorScale(&effectTarget);
-                func_8023CEE0(&effectTarget, &effectMatrices);
+                applyActorScale(&levelTarget);
+                func_8023CEE0(&levelTarget, &effectMatrices);
                 func_80262ED8();
-                queueEffectRequest(&effectTarget, &effectMatrices, 0x7E, 0xA, 0x28, 2);
+                queueEffectRequest(&levelTarget, &effectMatrices, 0x7E, 0xA, 0x28, 2);
                 func_80246F50(5, 0);
             } else {
                 func_80108AAC(0x53, 0x3F, 0x7FFF);
@@ -155,7 +155,7 @@ extern u8 D_8007DB9B;
         D_80075AA4 += 1;
         if (gameFlagIsSet(0x28) == 0) {
             func_80108AAC(0x52, 0x3F, 0x7FFF);
-            func_8026E26C(0x28);
+            setGameFlag(0x28);
         }
     }
 }

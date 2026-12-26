@@ -1,5 +1,5 @@
 typedef struct { char pad[0x24]; f32 x, y, z; } S;
-extern S effectTarget;
+extern S levelTarget;
 extern s32 D_800755F8;
 extern s32 D_8007BE5C;
 void mtxRotateVec(void *, void *, void *);
@@ -15,9 +15,9 @@ void func_80247948(void *arg0) {
         func_8024E094();
     }
     if (D_8007BE5C != 0) {
-        v[0] = effectTarget.x - *(f32 *)(s0 + 0x24);
-        v[1] = effectTarget.y - *(f32 *)(s0 + 0x28);
-        v[2] = effectTarget.z - *(f32 *)(s0 + 0x2C);
+        v[0] = levelTarget.x - *(f32 *)(s0 + 0x24);
+        v[1] = levelTarget.y - *(f32 *)(s0 + 0x28);
+        v[2] = levelTarget.z - *(f32 *)(s0 + 0x2C);
         mtxRotateVec(v, w, s0 + 0x34);
         if (!(w[0] > *(f32 *)0x202C78) || !(w[2] < 0.0f)) return;
     }

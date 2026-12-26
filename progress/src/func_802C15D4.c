@@ -8,7 +8,7 @@ extern s32 D_80045678;
 extern s32 D_8004567C;
 extern Rec D_8004568C[];
 extern u8 effectMatrices[];
-extern s8 effectTarget[];
+extern s8 levelTarget[];
 extern f32 D_8007BDA0;
 extern u8 D_2C1034[];
 void func_80266BA4(s32, s32, void *);
@@ -25,9 +25,9 @@ void func_802C15D4(s32 arg0) {
             D_80045680 = rec->field_C;
             D_80044E9C = rec->field_1C;
             D_8007BDA0 = rec->field_20;
-            func_80266BA4(((struct { s32 m; } *)gPointBuckets[effectTarget[0x71]])->m, 2, D_2C1034);
+            func_80266BA4(((struct { s32 m; } *)gPointBuckets[levelTarget[0x71]])->m, 2, D_2C1034);
             if (D_80045678 != 0 && arg0 != 0) {
-                queueEffectRequest(effectTarget, effectMatrices, rec->field_18, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, effectMatrices, rec->field_18, 0xA, 0x28, 2);
             }
         }
     }

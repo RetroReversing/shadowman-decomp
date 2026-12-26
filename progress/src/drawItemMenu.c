@@ -25,9 +25,9 @@ extern u8 D_8004AE08[];
 extern u8 D_8004AE18[];
 extern u8 D_80074C30;
 extern u8 D_80074C31;
-extern u8 D_80074C37;
-extern u8 D_80074C38;
-extern u8 D_80074C39;
+extern u8 levelSelectCol;
+extern u8 levelSelectRow;
+extern u8 levelSelectIndex;
 extern u8 D_8007DC06;
 extern u16 D_80075F48;
 extern s32 D_8002C11C;
@@ -50,15 +50,15 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
   s32 col;
   s32 iconIndex;
   queueSprite(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
-  if (D_80074C39 < 17) {
-    if (D_800309F0[D_80074C39].enabled) {
-      drawTextString(D_100F80, D_800309F0[D_80074C39].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][1]);
+  if (levelSelectIndex < 17) {
+    if (D_800309F0[levelSelectIndex].enabled) {
+      drawTextString(D_100F80, D_800309F0[levelSelectIndex].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
+      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[levelSelectIndex].statsIndex][1]);
       drawTextString(D_100F80, text, 207, 188, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[D_80074C39].statsIndex][0]);
+      func_801186D0(text, D_20B32C, D_80030610[D_800309F0[levelSelectIndex].statsIndex][0]);
       drawTextString(D_100F80, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
-  } else if (D_80074C39 == 19) {
+  } else if (levelSelectIndex == 19) {
     drawTextString(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
   }
   func_801186D0(text, D_20B3BC, D_80075F48);
@@ -71,7 +71,7 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
       if (D_800309F0[itemIndex].enabled) {
         iconIndex = itemIndex;
         if (itemIndex == 0 && D_80030BD0) iconIndex = 17;
-        if (itemIndex == D_80074C39) {
+        if (itemIndex == levelSelectIndex) {
           if (iconIndex != D_80074C30) {
             D_80074C30 = iconIndex;
             if (D_80074C31) D_80074C28 -= D_80074C2C;
@@ -86,5 +86,5 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
     }
   }
 draw_cursor:
-  queueSprite(D_80074C37 * 28 + 179, D_80074C38 * 17 + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
+  queueSprite(levelSelectCol * 28 + 179, levelSelectRow * 17 + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
 }

@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK;
-M2C_UNK func_80116D80(M2C_UNK *, s32 *, M2C_UNK);
+M2C_UNK osRecvMesg(M2C_UNK *, s32 *, M2C_UNK);
 M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 allocVertexScratch(M2C_UNK);
 M2C_UNK func_802295C0(s32, s32);
@@ -25,7 +25,7 @@ void func_802D9180(s32 arg0) {
     *(s32 *)((s8 *)&saveRequest + 8) = 0x4900;
     *(s32 *)((s8 *)&saveRequest + 0x14) = temp_v0;
     func_80116EB0(&D_8005901C, &D_80046380, 1, 0x4900);
-    func_80116D80(&gMenuState, &sp10, 1);
+    osRecvMesg(&gMenuState, &sp10, 1);
     r = mapSaveStatus(sp10);
     switch (r) {
         case 2:

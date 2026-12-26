@@ -16,7 +16,7 @@ M2C_UNK func_802C2CC0();                            /* extern */
 M2C_UNK func_802C2F30();                            /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
-M2C_UNK func_802C3E58();                            /* extern */
+M2C_UNK probeSweepLanding();                            /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 
@@ -26,6 +26,6 @@ void func_802CC060(void) {
     updateEffectAnchorMotion(*(f32 *)0x2186E8);
     updateSurfaceContactState();
     func_802CC190();
-    func_802C3E58();
+    probeSweepLanding();
     func_802C2F30();
 }

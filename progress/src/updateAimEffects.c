@@ -25,7 +25,7 @@ extern u8 D_80044EB0[];
 extern s32 D_8006A588;
 extern s32 sweepFilterFlags;
 extern C7ABC_State effectMatrices;
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 extern u8 stepperSoundPos[];
 extern f32 D_8007559C[][3];
 extern s32 D_800755F8;
@@ -33,11 +33,11 @@ extern s32 D_800755F8;
 s32 func_80108B30(void);
 void func_80109DB4(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_802401D0(void *, C7ABC_Vec *, f32);
+void sweepSegmentAgainstMesh(void *, C7ABC_Vec *, f32);
 void func_80268E6C(s32, s32);
-void func_802A1FCC(f32, C7ABC_State *, s32, s32);
-void func_802A52E4(s32, s32);
-void func_802C77B4(void);
+void spawnEffectInstance(f32, C7ABC_State *, s32, s32);
+void startEffectSlot(s32, s32);
+void updateLevelTargetSweep(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
 f32 func_802C9F60(void *);
@@ -71,28 +71,28 @@ f32 func_802CA1E4(void *);
 
     if (effectMatrices.duration >= 0x10) {
         if (horiz == 0 && vert == 0) {
-            queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
             return;
         }
         state = effectMatrices.state;
         if (state == 0x17) {
             if (horiz == 0) {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x19, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x19, effectMatrices.frame, 0x28, 2);
             } else if (vert == 0) {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x18, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x18, effectMatrices.frame, 0x28, 2);
             }
         } else if (state == 0x18) {
             if (horiz == 0) {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         } else if (state == 0x19) {
             if (vert == 0) {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         }
-        func_802C77B4();
+        updateLevelTargetSweep();
         entryTable = D_80044EB0;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
             i = 0;
@@ -108,20 +108,20 @@ f32 func_802CA1E4(void *);
                     goto loop_goto_end_1;
                 if (slot->object[1] & 0x20) {
                     if (*(s32 *)(loopFlags + 0x14) & 1) {
-                        func_802A52E4(1, 9);
-                        func_802A52E4(1, 0xD);
-                        func_802A52E4(1, 7);
-                        func_802A52E4(1, 0xB);
+                        startEffectSlot(1, 9);
+                        startEffectSlot(1, 0xD);
+                        startEffectSlot(1, 7);
+                        startEffectSlot(1, 0xB);
                     } else {
                         if (func_80108B30() == 0) {
                             func_80109DB4(0);
                             func_80268E6C(1, -1000);
                         }
-                        func_802A1FCC(pitch, loopAnim, 9, 0);
-                        func_802A1FCC(pitch, loopAnim, 0xD, 0);
-                        func_802A1FCC(blend, loopAnim, 7, 0);
-                        func_802A1FCC(blend, loopAnim, 0xB, 0);
-                        queueEffectRequest(effectTarget, loopAnim, 0x12, 0xA, 0x28, 2);
+                        spawnEffectInstance(pitch, loopAnim, 9, 0);
+                        spawnEffectInstance(pitch, loopAnim, 0xD, 0);
+                        spawnEffectInstance(blend, loopAnim, 7, 0);
+                        spawnEffectInstance(blend, loopAnim, 0xB, 0);
+                        queueEffectRequest(levelTarget, loopAnim, 0x12, 0xA, 0x28, 2);
                         return;
                     }
                 }
@@ -154,7 +154,7 @@ f32 func_802CA1E4(void *);
             output.x += *(f32 *)(actor + 0x24);
             output.y += *(f32 *)(actor + 0x28);
             output.z += *(f32 *)(actor + 0x2C);
-            func_802401D0((u8 *)matrix - 0x10, &output, 1.0f);
+            sweepSegmentAgainstMesh((u8 *)matrix - 0x10, &output, 1.0f);
             if (D_8006A588 == 0) {
                 if (func_802C7FF4() && func_802C7A50())
                     queueEffectRequest(actor, exitAnim, 0x21, 0xA, 0x1E, 2);

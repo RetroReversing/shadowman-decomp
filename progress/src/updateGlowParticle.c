@@ -59,15 +59,15 @@ typedef struct
   ParticleVec position;
 } ParticleTarget;
 extern ParticleTexture *glowTexture;
-extern ParticleTarget effectTarget;
-extern ParticleClock effectClock;
+extern ParticleTarget levelTarget;
+extern ParticleClock pendingLevel;
 void *allocZeroed(s32, s32, s32);
 TrailVertex *allocTrailVertices(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void drawTexturedPolyStrip(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 ParticleTexture *effectGetHandle(s32);
 void func_8029B6C4(void *, void *);
 
@@ -105,7 +105,7 @@ void updateGlowParticle(Particle *p, Particle *parent)
       p->angles.x += p->angularVelocity.x;
       p->angles.y += p->angularVelocity.y;
       p->angles.z += p->angularVelocity.z;
-      func_80239C38(&p->angles, matrix);
+      buildRotationMatrix(&p->angles, matrix);
       {
         ParticleVec *local = &p->local;
         f32 x = local->x;
@@ -139,22 +139,22 @@ void updateGlowParticle(Particle *p, Particle *parent)
         case 1:
           range = 10.0f;
           jitter = randomFloatRange(range);
-                    p->velocity.x += (effectTarget.position.x + jitter - p->position.x) * (effectClock.dt * 0.012f);
+                    p->velocity.x += (levelTarget.position.x + jitter - p->position.x) * (pendingLevel.dt * 0.012f);
           jitter = randomFloatRange(range);
-          p->velocity.y += (effectTarget.position.y + 50.0f + jitter - p->position.y) * (effectClock.dt * 0.012f);
+          p->velocity.y += (levelTarget.position.y + 50.0f + jitter - p->position.y) * (pendingLevel.dt * 0.012f);
           jitter = randomFloatRange(range);
-          p->velocity.z += (effectTarget.position.z + jitter - p->position.z) * (effectClock.dt * 0.012f);
-          p->position.x += p->velocity.x * effectClock.dt;
-          p->position.y += p->velocity.y * effectClock.dt;
-          p->position.z += p->velocity.z * effectClock.dt;
-          p->remaining -= effectClock.dt;
+          p->velocity.z += (levelTarget.position.z + jitter - p->position.z) * (pendingLevel.dt * 0.012f);
+          p->position.x += p->velocity.x * pendingLevel.dt;
+          p->position.y += p->velocity.y * pendingLevel.dt;
+          p->position.z += p->velocity.z * pendingLevel.dt;
+          p->remaining -= pendingLevel.dt;
           if (p->remaining <= 0.0f)
           {
             p->remaining = 0.0f;
           }
-          p->velocity.x *= 0.85f / effectClock.dt;
-          p->velocity.y *= 0.85f / effectClock.dt;
-          p->velocity.z *= 0.85f / effectClock.dt;
+          p->velocity.x *= 0.85f / pendingLevel.dt;
+          p->velocity.y *= 0.85f / pendingLevel.dt;
+          p->velocity.z *= 0.85f / pendingLevel.dt;
           if (trail != NULL)
           {
             if (trail->index-- == 0)

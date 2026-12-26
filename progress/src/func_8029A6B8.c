@@ -25,17 +25,17 @@ typedef struct {
     Vec8029A6B8 unk24;
 } Src8029A6B8;
 
-extern Flags8029A6B8 effectClock;
+extern Flags8029A6B8 pendingLevel;
 extern char D_80036D58[];
-extern Src8029A6B8 effectTarget;
+extern Src8029A6B8 levelTarget;
 Obj8029A6B8 *func_80296BC0(s32, s32, void *);
 void func_80296CE0(s32);
 
 Obj8029A6B8 *func_8029A6B8(void) {
     Obj8029A6B8 *obj = NULL;
 
-    if (!effectClock.unk21) {
-        effectClock.unk21 = 1;
+    if (!pendingLevel.unk21) {
+        pendingLevel.unk21 = 1;
         obj = func_80296BC0(0, 0, D_80036D58);
         if (obj == NULL) {
             func_80296CE0(1);
@@ -44,7 +44,7 @@ Obj8029A6B8 *func_8029A6B8(void) {
         if (obj != NULL) {
             obj->unk28 = 0;
             obj->unk54 = obj->unk50 = *(f32 *)0x215AC4;
-            obj->pos = effectTarget.unk24;
+            obj->pos = levelTarget.unk24;
             obj->unk72 |= 8;
         }
     }

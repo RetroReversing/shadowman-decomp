@@ -29,8 +29,8 @@ typedef struct {
     s32 unk_08;
 } Info_80234CE8;
 
-extern Obj_80234CE8 *D_8005E9EC;
-extern Info_80234CE8 *D_8005E9F0;
+extern Obj_80234CE8 *activeObject;
+extern Info_80234CE8 *activeSkin;
 extern Ctx_80234CE8 *sweepMesh;
 extern s32 D_80061988;
 extern s32 D_80061978;
@@ -41,9 +41,9 @@ extern Row_80234CE8 sweepContacts[];
 void func_80234DC8(s32);
 
 s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
-    sweepMesh = D_8005E9EC->unk_64;
-    D_80061988 = D_8005E9F0->unk_04;
-    D_80061978 = D_8005E9F0->unk_08;
+    sweepMesh = activeObject->unk_64;
+    D_80061988 = activeSkin->unk_04;
+    D_80061978 = activeSkin->unk_08;
     D_8005EA70.x = arg0->x;
     D_8005EA70.y = arg0->y;
     D_8005EA70.z = arg0->z;

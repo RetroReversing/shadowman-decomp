@@ -7,7 +7,7 @@ extern s32 func_8027206C(s32, s32);
 extern f32 func_80272260(void);
 extern s32 func_80280FB4(s32);
 extern s32 func_80285564(s32);
-extern CamR effectTarget;
+extern CamR levelTarget;
 extern PathR *gPlayerActor;
 
 void func_80280E18(void) {
@@ -15,9 +15,9 @@ void func_80280E18(void) {
     u32 r;
 
     t = func_80272260();
-    gPlayerActor->v.x = effectTarget.pos.x;
-    gPlayerActor->v.y = effectTarget.pos.y;
-    gPlayerActor->v.z = effectTarget.pos.z;
+    gPlayerActor->v.x = levelTarget.pos.x;
+    gPlayerActor->v.y = levelTarget.pos.y;
+    gPlayerActor->v.z = levelTarget.pos.z;
     if (t > 150.0f && t < 210.0f) {
         r = randomInt() % 100;
         if (r < 50) {

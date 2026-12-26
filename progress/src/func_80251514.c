@@ -15,7 +15,7 @@ typedef struct
 extern s32 D_8002D4A4;
 extern f32 gFragVelocityScale;
 void playPositionalSound(s32, void *, s32);
-s32 func_80109918(void *, s32, s32);
+s32 queuePointEffect(void *, s32, s32);
 void releaseSoundEntry(s32);
 void func_80107D8C(s32, s32, s32, s32);
 void func_80251514(void *arg0)
@@ -43,7 +43,7 @@ void func_80251514(void *arg0)
     {
       func_80107D8C(0xA, 0x36, 1, 0x7F);
       r->f0 = 2;
-      r->f10 = func_80109918(d + 0x24, 0x7F, -1);
+      r->f10 = queuePointEffect(d + 0x24, 0x7F, -1);
       return;
     }
       break;

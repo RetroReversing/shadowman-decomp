@@ -23,7 +23,7 @@ extern s32 D_800458F0;
 extern s32 D_800458F4;
 extern s32 D_80045C40;
 extern s32 D_80052778;
-extern const s32 D_8005EA14;
+extern const s32 activeModelBank;
 extern s32 D_8006A504;
 extern f32 D_80074F70[12];
 extern s32 D_800753E4;
@@ -47,7 +47,7 @@ s32 func_802D1C9C(void) {
     D_80075510->unk16 = 2;
     D_80052778 = D_8007BF48.unk0;
     D_800753E4 = D_8007BF48.unk4;
-    modelSlotRequest(D_8005EA14, D_800755C0.unk19, 1);
+    modelSlotRequest(activeModelBank, D_800755C0.unk19, 1);
     src = (SBF58 *)&cameraState;
     D_80074F70[0] = src->unk1E8[0];
     D_80074F70[1] = src->unk1E8[1];

@@ -3,11 +3,11 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; V8028D pos; u8 pad30[4];
 typedef struct { u8 pad0[0xC]; V8028D vel; u8 pad18[0xC]; V8028D pos; } G8028D;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0x57]; u16 unk98; } P8028D;
 extern O8028D *gPlayerMotion;
-extern G8028D effectTarget;
+extern G8028D levelTarget;
 extern P8028D *gPlayerActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
-void func_8023A0DC(f32, f32, f32, V8028D *, void *);
+void mtxMulPoint(f32, f32, f32, V8028D *, void *);
 void spawnEffectNode(V8028D *, V8028D *, void *, s32, s32, s32);
 
 void func_8028D27C(void) {
@@ -22,17 +22,17 @@ void func_8028D27C(void) {
     in.y = gPlayerMotion->unk1C - shift;
     in.z = 0.0f;
     z = in.x;
-    func_8023A0DC(z, z, 250.0f, &p, gPlayerMotion->mtx);
+    mtxMulPoint(z, z, 250.0f, &p, gPlayerMotion->mtx);
     p.x += gPlayerMotion->pos.x;
     p.y += gPlayerMotion->pos.y;
     p.z += gPlayerMotion->pos.z;
     scale = *(f32 *)0x21541C;
-    d.x = effectTarget.pos.x - gPlayerMotion->pos.x;
-    d.y = effectTarget.pos.y - (gPlayerMotion->pos.y + shift);
-    d.z = effectTarget.pos.z - gPlayerMotion->pos.z;
-    d.x += effectTarget.vel.x * scale;
-    d.y += effectTarget.vel.y * scale;
-    d.z += effectTarget.vel.z * scale;
+    d.x = levelTarget.pos.x - gPlayerMotion->pos.x;
+    d.y = levelTarget.pos.y - (gPlayerMotion->pos.y + shift);
+    d.z = levelTarget.pos.z - gPlayerMotion->pos.z;
+    d.x += levelTarget.vel.x * scale;
+    d.y += levelTarget.vel.y * scale;
+    d.z += levelTarget.vel.z * scale;
     if (gPlayerActor->unk98 == 0) {
         spawnEffectNode(&p, &d, D_217BEC, 0, 1, gPlayerActor->unk40);
     } else {

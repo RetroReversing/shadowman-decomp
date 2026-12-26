@@ -8,15 +8,15 @@ extern T D_8002DBD0;
 extern U D_80045420;
 extern f32 D_800458C4;
 extern s32 effectMatrices;
-extern S effectTarget;
+extern S levelTarget;
 
 void func_802C9774(void) {
-    effectTarget.f -= D_800458C4;
-    D_80045420.y = effectTarget.f;
+    levelTarget.f -= D_800458C4;
+    D_80045420.y = levelTarget.f;
     if (gInputPressed.value & 0x80) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
     }
     if (D_8002DBD0.b != 0 && D_8002DBD0.a != 0) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x58, 0xA, 0x28, 2);
     }
 }

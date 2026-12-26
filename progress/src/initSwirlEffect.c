@@ -13,8 +13,8 @@ extern SwirlEffect *gSwirlEffectAlt;
 extern Vec3f gSwirlTexture[];
 extern Vec3f D_80036A28[];
 extern Vec3f gSwirlTextureAlt[];
-extern s32 D_80074BB0;
-extern Vec3f effectTarget[];
+extern s32 currentLevel;
+extern Vec3f levelTarget[];
 extern Vec3f gSwirlOrigin;
 extern void *allocZeroed(s32, s32, s32);
 extern void memsetBytes(void *, s32, s32);
@@ -43,10 +43,10 @@ void initSwirlEffect(void) {
             gSwirlEffectAlt->pos[i].y = randomInt() % 320;
             gSwirlEffectAlt->pos[i].z = randomInt() % 320;
         }
-        gSwirlEffectAlt->origin = effectTarget[3];
-        gSwirlOrigin = effectTarget[3];
-        playPositionalSound(0x1AB, &effectTarget[3], 0);
-        switch (D_80074BB0) {
+        gSwirlEffectAlt->origin = levelTarget[3];
+        gSwirlOrigin = levelTarget[3];
+        playPositionalSound(0x1AB, &levelTarget[3], 0);
+        switch (currentLevel) {
         case 9:
             for (i = 0; i < 4; i++) playPositionalSound(0x1AA, &gSwirlTexture[i], 0);
             break;

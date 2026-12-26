@@ -25,7 +25,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 | :-- | :-- | :-- |
 | The game's code in C | ⬜ in progress | 2,592 of 2,654 functions in C |
 | Compiles for a PC | ⬜ in progress | 230 of 236 functions compile |
-| Links for a PC | ⬜ in progress | 114 symbols still undefined |
+| Links for a PC | ⬜ in progress | 115 symbols still undefined |
 | Assets extracted | ⬜ in progress | 45 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc

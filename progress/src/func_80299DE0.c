@@ -1,5 +1,5 @@
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
-extern Time99DE0 effectClock;
+extern Time99DE0 pendingLevel;
 extern u8 *glowTexture;
 extern u8 D_80036B28[];
 u8 *effectGetHandle(s32);
@@ -26,13 +26,13 @@ void func_80299DE0(P99DE0 *p) {
     s32 size;
     f32 max;
 
-    p->x += p->vx * effectClock.dt;
-    p->y += p->vy * effectClock.dt;
-    p->z += p->vz * effectClock.dt;
+    p->x += p->vx * pendingLevel.dt;
+    p->y += p->vy * pendingLevel.dt;
+    p->z += p->vz * pendingLevel.dt;
     if (!(p->unk_72 & 1)) {
-        p->vy -= effectClock.dt * *(f32 *)0x215A7C;
+        p->vy -= pendingLevel.dt * *(f32 *)0x215A7C;
     }
-    p->unk_58 += p->unk_5C * effectClock.dt;
+    p->unk_58 += p->unk_5C * pendingLevel.dt;
     max = (s32)p->unk_50 - 1;
     if (max < p->unk_58) {
         p->unk_58 = max;

@@ -1,5 +1,5 @@
 extern int D_8002DBD0[];
-extern char D_8002D390[];
+extern char gRotationMatrix[];
 extern char D_80031C50[];
 extern int D_80072BFC;
 extern char *cameraTargets;
@@ -9,7 +9,7 @@ extern char D_8002DC0C[];
 void addSpotLightToRooms();
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
-void func_80239A3C(f32);
+void setYRotationMatrix(f32);
 
 void func_80247518(void) {
     float sp10[3];
@@ -30,8 +30,8 @@ body:
         sp10[1] = p[0x28 / 4];
         D_80072BFC = 1;
         sp10[2] = p[0x2C / 4];
-        func_80239A3C(D_80075584);
-        func_802397D0((f32 *)&D_8002D390);
+        setYRotationMatrix(D_80075584);
+        func_802397D0((f32 *)&gRotationMatrix);
         q = (int *)&D_8002DC0C;
         func_8023981C((f32 *)q);
         q[-7] = *(int *)&sp10[0];

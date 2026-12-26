@@ -8,7 +8,7 @@ extern f32 D_80030E48;
 extern s16 D_80044EC6;
 extern f32 D_800458A8;
 extern G effectMatrices;
-extern char effectTarget[];
+extern char levelTarget[];
 
 void func_802CC0B4(void) {
     *(s32 *)(effectMatrices.p30 + 0x410) = 0;
@@ -17,9 +17,9 @@ void func_802CC0B4(void) {
         func_802CBD70();
         if (effectMatrices.f4 != 0x14) {
             if (gInputFlags & 2) {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x15, 0xA, 0xA, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x15, 0xA, 0xA, 2);
             } else {
-                queueEffectRequest(effectTarget, &effectMatrices, 0x16, 0xA, 0x14, 2);
+                queueEffectRequest(levelTarget, &effectMatrices, 0x16, 0xA, 0x14, 2);
             }
         }
     }

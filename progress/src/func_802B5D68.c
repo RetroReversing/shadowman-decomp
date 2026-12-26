@@ -60,9 +60,9 @@ extern void drawTexturedPolyStrip(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomFloatRange(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
-extern void func_8025DD7C(TrailRender *, s32, s32, s32);
+extern void drawEffectObject(TrailRender *, s32, s32, s32);
 extern u8 *effectGetHandle(s32);
-extern s32 func_802968C0(s32, s32);
+extern s32 effectSampleTexture(s32, s32);
 extern void makeDirectionMatrix(TrailVec *, TrailMatrix *);
 extern f32 func_802A65D0(TrailObject *, f32, f32);
 
@@ -124,8 +124,8 @@ void func_802B5D68(TrailObject *obj)
   render.resource = effectGetHandle(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
   {
-    render.renderMode = func_802968C0(0x20, 0);
-    func_8025DD7C(&render, 2, 0x46, -1);
+    render.renderMode = effectSampleTexture(0x20, 0);
+    drawEffectObject(&render, 2, 0x46, -1);
   }
   else
   {

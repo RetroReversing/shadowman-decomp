@@ -48,9 +48,9 @@ typedef struct
   s32 d;
   s32 e;
 } Ent;
-Obj *func_8022ADB0(s32 *, s32, s32 *);
+Obj *loadRelocatedBlob(s32 *, s32, s32 *);
 s32 func_8022D430();
-s32 func_8022DAF0(u16);
+s32 setVideoMode(u16);
 void setEffectMode(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
@@ -82,13 +82,13 @@ extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
 extern s32 *D_80052778;
 extern u8 D_80059084;
-extern s32 D_80059818;
+extern s32 currentVideoMode;
 extern u8 *stepHeightState;
 extern u8 D_800752D8[];
 extern s32 D_80075F50;
 extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
-extern State effectClock;
+extern State pendingLevel;
 extern s8 D_8007DB82;
 /* Sets up the gameplay scene: waits for the pending DMA, initialises the scene subsystems, then runs the setup for the current scene phase. */ void initGameplayScene(void)
 {
@@ -99,20 +99,20 @@ extern s8 D_8007DB82;
   D_8002D18C = func_80221E98(0x35);
   func_80225570();
   func_802DB660();
-  D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, sp18.v);
+  D_8007DB68.ptr = loadRelocatedBlob(&D_8004ADF8, 0, sp18.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
   (&D_80000322)[-1] = 0;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
   func_8022E66C();
-  if (effectClock.f90 != 3)
+  if (pendingLevel.f90 != 3)
   {
     func_80268E9C();
   }
-  effectClock.f4 = 1;
-  effectClock.f8C = 3;
-  effectClock.f8D = 0;
+  pendingLevel.f4 = 1;
+  pendingLevel.f8C = 3;
+  pendingLevel.f8D = 0;
   D_800305B8 = 0;
   if (D_80000318 > 0x400000U)
   {
@@ -133,16 +133,16 @@ extern s8 D_8007DB82;
   *((f32 *) (D_800752D8 + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();
   D_8007DB68.unk8 = func_80104BF0(&D_8004AE08, 0x36);
-  switch ((u32) effectClock.f90)
+  switch ((u32) pendingLevel.f90)
   {
     case 0:
       func_80107D8C(0, 0x4B, 0, 0x7F);
       setEffectMode(1, 0x1E, 0, 0, 0);
       D_80000322 = 0;
-      effectClock.f90 = 1;
-      effectClock.f2 = 1;
-      effectClock.fA = 1;
-      effectClock.f8C = 5;
+      pendingLevel.f90 = 1;
+      pendingLevel.f2 = 1;
+      pendingLevel.fA = 1;
+      pendingLevel.f8C = 5;
       if (func_8022D430() == 0)
     {
       D_8001E400 = 0;
@@ -164,9 +164,9 @@ extern s8 D_8007DB82;
       break;
 
     case 1:
-      (&effectClock)->f8C = 5;
-      effectClock.f2 = 1;
-      effectClock.fA = 1;
+      (&pendingLevel)->f8C = 5;
+      pendingLevel.f2 = 1;
+      pendingLevel.fA = 1;
       D_8007DB68.unkC.b8 = 2;
       setEffectMode(4, 0x3C, 0, 0, 0);
       D_8002C1BC = 1;
@@ -185,8 +185,8 @@ extern s8 D_8007DB82;
       break;
 
     case 3:
-      effectClock.f8C = 1;
-      effectClock.f8D = 1;
+      pendingLevel.f8C = 1;
+      pendingLevel.f8D = 1;
       D_80075F50 = 0;
       D_8002C1BC = 1;
       D_80052778 = &D_2D8010;
@@ -195,9 +195,9 @@ extern s8 D_8007DB82;
 
   }
 
-  if (D_80059818 != D_80000322)
+  if (currentVideoMode != D_80000322)
   {
-    func_8022DAF0(D_80000322);
+    setVideoMode(D_80000322);
   }
   func_80229470(D_8007DB68.ptr->unk4);
   func_802DA500();

@@ -55,12 +55,12 @@ extern s32 D_8004EC88[];
 extern s32 gInputFlags;
 extern S108 D_212078[];
 extern S52 D_209890[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern f32 D_80075590;
 extern s32 stepperSoundPos;
 extern char D_80036650[];
 extern char D_80036640[];
-extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } effectTarget;
+extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } levelTarget;
 
 s32 func_80268AF8(s32);
 s32 gameFlagIsSet(s32);
@@ -202,9 +202,9 @@ void func_80290BE0(void) {
             Obj *p = gPlayerActor;
             if (p->f94 == 0) break;
             if (p->f20 != -1) break;
-            p->f70 = effectTarget.f24;
-            p->f74 = effectTarget.f28;
-            p->f78 = effectTarget.f2C;
+            p->f70 = levelTarget.f24;
+            p->f74 = levelTarget.f28;
+            p->f78 = levelTarget.f2C;
             p->f44 |= 0x40;
             func_802776D8(0x18);
         }
@@ -257,7 +257,7 @@ void func_80290BE0(void) {
         }
         func_80271F04(0x11, 0x19, 0xA);
         if (func_80272100(0xD) == 1) {
-            if (D_209890[D_80074BB0].f8 == 0) {
+            if (D_209890[currentLevel].f8 == 0) {
                 func_80108AAC((randomInt() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }

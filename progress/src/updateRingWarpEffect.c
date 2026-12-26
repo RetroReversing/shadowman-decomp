@@ -1,7 +1,7 @@
 f32 cosRadians(f32);
 s32 randomInt(void);
 f32 sinRadians(f32);
-s32 func_8021FB8C(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 queueTexRect(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
   u8 pad0[0x18];
@@ -22,9 +22,9 @@ extern s32 D_80036AF8;
 extern s32 D_80036D48;
 extern s32 D_80036D50;
 typedef struct { u8 pad[0x24]; Vec3 pos; } CameraOrigin;
-extern CameraOrigin effectTarget;
+extern CameraOrigin levelTarget;
 typedef struct { u8 pad[0x14]; f32 dt; u8 pad18[8]; u8 active; } EffectState;
-extern EffectState effectClock;
+extern EffectState pendingLevel;
 typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Effect;
 
 /* Updates a ring warp effect: spawns particles around the anchor in a circle that shrinks and grows, advances its phase, and draws the flash with alpha from its intensity. */ void updateRingWarpEffect(Effect *arg0)
@@ -38,13 +38,13 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
   CameraOrigin *origin;
   f32 zeroF;
 
-  arg0->pos = effectTarget.pos;
+  arg0->pos = levelTarget.pos;
   if (arg0->f54 >= 50.0f) radius = (100.0f - arg0->f54) * 2.0f + 32.0f;
   else radius = arg0->f54 * 2.0f + 32.0f;
-  pos.y = effectTarget.pos.y - 150.0f;
+  pos.y = levelTarget.pos.y - 150.0f;
   for (i = 0; i < 2; i++) {
-    pos.x = effectTarget.pos.x + sinRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
-    pos.z = effectTarget.pos.z + -cosRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    pos.x = levelTarget.pos.x + sinRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    pos.z = levelTarget.pos.z + -cosRadians((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
     particle = func_80296BC0(&pos, 0, &D_80036D48);
     if (particle != NULL) {
       particle->f54 = particle->f50 = 70.0f;
@@ -55,7 +55,7 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
       particle->f4C = 2.0f;
     }
   }
-  origin = &effectTarget;
+  origin = &levelTarget;
   pos.x = origin->pos.x + sinRadians((f32) (randomInt() % 360) * 0.017453294f) * 200.0f;
   pos.z = origin->pos.z + -cosRadians((f32) (randomInt() % 360) * 0.017453294f) * 200.0f;
   particle = func_80296BC0(&pos, 0, &D_80036D50);
@@ -71,21 +71,21 @@ typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Ef
   }
   arg0->f28 += 8.0f;
   intensity = arg0->f54;
-  arg0->f54 = intensity - effectClock.dt;
+  arg0->f54 = intensity - pendingLevel.dt;
   if (arg0->f54 <= 0.0f) arg0->f54 = 0.0f;
   if (intensity >= 90.0f) {
     intensity = 10.0f - (intensity - 90.0f);
-    if (arg0->f54 < 90.0f) effectClock.active = 1;
+    if (arg0->f54 < 90.0f) pendingLevel.active = 1;
   } else if (intensity >= 80.0f) {
     intensity = intensity - 80.0f;
   } else if (intensity >= 20.0f) {
     return;
   } else if (intensity >= 10.0f) {
     intensity = 10.0f - (intensity - 10.0f);
-    if (arg0->f54 < 10.0f) effectClock.active = 0;
+    if (arg0->f54 < 10.0f) pendingLevel.active = 0;
   }
   alpha = intensity * 25.5f;
   if (((u8 *) &alpha)[3]) {
-    func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
+    queueTexRect(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
   }
 }

@@ -25,7 +25,7 @@ typedef struct
   u8 pad0[0x14];
   f32 dt;
 } G17;
-extern G17 effectClock;
+extern G17 pendingLevel;
 extern s32 glowTexture;
 extern char D_800619F0[];
 s32 randomInt();
@@ -36,14 +36,14 @@ void func_802A17E0(O17 *obj)
 {
   T17 *t = obj->trail;
   V17 v;
-  obj->timer -= effectClock.dt;
+  obj->timer -= pendingLevel.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
   }
-  obj->pos.x += obj->vel.x * effectClock.dt;
-  obj->pos.y += obj->vel.y * effectClock.dt;
-  obj->pos.z += obj->vel.z * effectClock.dt;
+  obj->pos.x += obj->vel.x * pendingLevel.dt;
+  obj->pos.y += obj->vel.y * pendingLevel.dt;
+  obj->pos.z += obj->vel.z * pendingLevel.dt;
   v.x = -obj->vel.x;
   v.y = -obj->vel.y;
   v.z = -obj->vel.z;

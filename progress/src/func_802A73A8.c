@@ -7,14 +7,14 @@ typedef struct { u8 pad0[0x78]; s32 type; u8 pad7C[4]; f32 a, b, c; s32 d, e; u8
 typedef struct { u8 type; s32 d; s32 e; f32 a, b, c; T73 *obj; s32 pad1C; f32 f; } E73;
 extern L73 *D_8007BD70;
 extern f32 D_8007DB88[];
-extern s32 D_8005EA14;
-extern s32 D_8002D2B4;
+extern s32 activeModelBank;
+extern s32 activeTeam;
 extern s32 sweepFilterFlags;
 extern H73 sweepState;
 extern u32 D_80036E08;
 extern E73 D_8007BBD0[];
 s32 modelSlotRequest();
-void func_802401D0();
+void sweepSegmentAgainstMesh();
 
 static inline s32 nz73(s32 v) { return v != 0; }
 
@@ -38,9 +38,9 @@ void func_802A73A8(A73 *arg0) {
         if (start.x == end.x && start.y == end.y && start.z == end.z) {
             end.y += *(f32 *)0x216304;
         }
-        if (modelSlotRequest(D_8005EA14, D_8002D2B4, 0)) {
+        if (modelSlotRequest(activeModelBank, activeTeam, 0)) {
             sweepFilterFlags = flags;
-            func_802401D0(&start, &end, D_8007BD70->items[arg0->id].unk8);
+            sweepSegmentAgainstMesh(&start, &end, D_8007BD70->items[arg0->id].unk8);
             {
                 H73 *h = &sweepState;
                 s32 type = h->type;

@@ -17,29 +17,29 @@ s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
-M2C_UNK func_802C3E58();                            /* extern */
+M2C_UNK probeSweepLanding();                            /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802C6748(void) {
     if (((gInputFlags & 0x24) == 0x24) || (gInputFlags & 0x800000)) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0xAB, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0xAB, 0xA, 0x2D, 2);
     }
     if (((gInputFlags & 0x28) == 0x28) || (gInputFlags & 0x01000000)) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0xAA, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0xAA, 0xA, 0x2D, 2);
     }
     if (func_80265464() == 0) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 4, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 4, 0xA, 0x2D, 2);
     }
     if (func_802654BC() != 0) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x23, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x2D, 2);
     }
-    func_802C3E58();
+    probeSweepLanding();
     func_802C413C();
     if (!(gInputFlags & 1)) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
     }
     updateEffectAnchorMotion(*(f32 *)0x218500);
     updateSurfaceContactState();

@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 playPositionalSound();
 s32 findFreeFragSlot();
 s32 func_8026E4CC();
-extern s32 D_8002D2B4;
-extern void *D_8005E9F0;
+extern s32 activeTeam;
+extern void *activeSkin;
 extern s32 D_80069738;
 extern s32 gFragPool;
 
@@ -39,7 +39,7 @@ void func_802498A0(void *arg0) {
             playPositionalSound(-1, temp_s0 + 0x24, 0);
         }
         temp_s1 = (*(void ***)((s8 *)temp_s0 + 0x6C));
-        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (gFragPool == (*(s32 *)((s8 *)D_8005E9F0 + 0x10)))) {
+        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == activeTeam) && (gFragPool == (*(s32 *)((s8 *)activeSkin + 0x10)))) {
             var_v1 = *temp_s1;
             if ((var_v1 == NULL) || ((*(s32 *)((s8 *)var_v1 + 0x2C)) != arg0)) {
                 temp_v0 = findFreeFragSlot();

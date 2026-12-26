@@ -1,11 +1,11 @@
 f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);
-void *func_80109918(void *, s32, s16);
+void *queuePointEffect(void *, s32, s16);
 void releaseSoundEntry(void *);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-s32 func_80296698(s32);
+s32 effectGetFrameCount(s32);
 void spawnEffect(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
@@ -80,7 +80,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     dir[1] = randomFloatRange(10.0f);
                     dir[2] = randomFloatRange(10.0f);
                     r = randomFloatUpTo(20.0f) + 30.0f;
-                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomFloatUpTo(func_80296698(0x23) - 1), 3);
+                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomFloatUpTo(effectGetFrameCount(0x23) - 1), 3);
                 }
             }
             if ((randomInt() % 10) >= 7) {
@@ -106,7 +106,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                             releaseSoundEntry(obj->sound);
                         }
                         if (D_800458F0 == 0) {
-                            obj->sound = func_80109918(obj->f54, 0x7F, D_00216BFE);
+                            obj->sound = queuePointEffect(obj->f54, 0x7F, D_00216BFE);
                         }
                     } else {
                         obj->pos = *stepHeightState;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231A5C(void *);                          /* extern */
+s32 objectClipTest(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK applyActorScale(void *);                      /* extern */
 s32 func_802734B0();                                /* extern */
@@ -24,7 +24,7 @@ void func_802735A8(void *arg0) {
         if (func_802329F0(arg0, (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), u16 *, 0x12), 1) != 0) {
             M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | 0x10);
             applyActorScale(arg0);
-            M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | func_80231A5C(arg0));
+            M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | objectClipTest(arg0));
         }
     }
 }

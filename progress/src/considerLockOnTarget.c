@@ -28,7 +28,7 @@ extern s32 D_800752D0;
 extern u16 gEffectFlags;
 extern Camera1EB4 D_80075568;
 extern s32 D_800755F8;
-extern Actor1EB4 *D_8007BDE8[];
+extern Actor1EB4 *gPendingLockOnTargets[];
 extern s32 D_8007BDFC;
 extern s32 D_8007BE18;
 extern f32 D_8007BE74;
@@ -120,7 +120,7 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
             score = (score + 5.0f) * 0.16666667f;
             dist = 1.0f - dist / D_8007BEB4;
             dist *= (targetWeight * score);
-            if (actor == D_8007BDE8[0] || actor == D_8007BDE8[1]) {
+            if (actor == gPendingLockOnTargets[0] || actor == gPendingLockOnTargets[1]) {
                 dist *= 0.5f;
             }
             if (dist > D_8007BE74) {
@@ -132,13 +132,13 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
                     }
                     if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
                         D_8007BE74 = dist;
-                        D_8007BDE8[D_8004588C] = actor;
+                        gPendingLockOnTargets[D_8004588C] = actor;
                     }
                 } else {
                     D_8007BDFC++;
                     if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
                         D_8007BE74 = dist;
-                        D_8007BDE8[D_8004588C] = actor;
+                        gPendingLockOnTargets[D_8004588C] = actor;
                     }
                 }
             }

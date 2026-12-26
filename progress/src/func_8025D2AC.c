@@ -1,14 +1,14 @@
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Entry;
 typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
-extern u8 D_8007DB98;
-extern State effectClock;
-void func_8021FB8C();
+extern u8 objectUpdatesPaused;
+extern State pendingLevel;
+void queueTexRect();
 s32 func_80233CD8();
 void func_80232310();
 void func_802387D0();
 void func_8023934C();
 void func_80241EF8();
-void func_8024249C();
+void emitStepperDisplayList();
 void func_80242E68();
 void func_80228CE0();
 void func_8022DEB0();
@@ -21,18 +21,18 @@ void func_80296D8C();
 void func_8029FC10();
 void func_802A6334();
 void func_802B7760();
-void func_802D65E8();
+void drawWorldFrame();
 extern Entry D_209890[];
 extern s32 D_8002C0F0;
 extern s16 gfxClipWidth;
 extern s16 gfxClipHeight;
 extern u8 D_8002C1BD;
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern char D_80036AF8[];
 extern s32 D_800458F0;
 extern u32 *D_8005387C;
-extern s32 D_8005EA14;
-extern s32 D_80074BB0;
+extern s32 activeModelBank;
+extern s32 currentLevel;
 extern s32 D_80074BF0;
 extern u8 D_8007C2E1;
 
@@ -43,9 +43,9 @@ void func_8025D2AC(void) {
     func_80241EF8();
     func_802387D0();
     func_802688E8();
-    func_8024249C();
-    if (D_8007DB98 == 0) {
-        func_80232310(func_80233CD8(D_8005EA14, D_8002D2B4));
+    emitStepperDisplayList();
+    if (objectUpdatesPaused == 0) {
+        func_80232310(func_80233CD8(activeModelBank, activeTeam));
     }
     if (!(D_8002C0F0 & 0x8000)) {
         if (D_8002C1BD) {
@@ -57,25 +57,25 @@ void func_8025D2AC(void) {
     func_80273634();
     func_802B7760();
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
-        func_8021FB8C(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
+        queueTexRect(0, 0, gfxClipWidth, gfxClipHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
     func_8023934C(D_80074BF0);
-    func_802610F4(D_8002D2B4);
+    func_802610F4(activeTeam);
     func_80296D8C();
     func_802A6334();
-    if (effectClock.unk6 != 0) {
+    if (pendingLevel.unk6 != 0) {
         func_80228CE0();
     }
-    if (effectClock.unk20 == 0) {
+    if (pendingLevel.unk20 == 0) {
         func_8029FC10();
     }
     if (D_800458F0 != 0) {
-        func_802D65E8(0);
+        drawWorldFrame(0);
     }
     func_8022DEB0();
     func_80242E68();
-    if (effectClock.unk6 == 0 && D_800458F0 == 0) {
-        func_80268F50(D_209890[D_80074BB0].unk8);
+    if (pendingLevel.unk6 == 0 && D_800458F0 == 0) {
+        func_80268F50(D_209890[currentLevel].unk8);
     }
     func_8025D540();
 }

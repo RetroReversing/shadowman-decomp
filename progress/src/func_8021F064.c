@@ -3,7 +3,7 @@ void func_801133B0(void *, void *, void *);
 void func_8011360C(void *);
 void func_8011365C(void *, void *);
 void func_80222860(void *, void *);
-extern s32 D_8002C240;
+extern s32 frameBufferIndex;
 extern char D_80052780[];
 extern char D_800538C8[];
 extern s32 D_80058E00;
@@ -39,7 +39,7 @@ void func_8021F064(void) {
     sp10.unk_30[1] = *(f32 *)(stepHeightState + 0x64) * *(f32 *)(stepHeightState + 0x104);
     sp10.unk_30[2] = *(f32 *)(stepHeightState + 0x68);
     func_801133B0(&sp10, D_80052780, &sp10);
-    func_801133B0(&sp10, (char *)((D_8002C240 * 0x1888) + D_800538C8), D_80058E20);
+    func_801133B0(&sp10, (char *)((frameBufferIndex * 0x1888) + D_800538C8), D_80058E20);
     D_80058E00 = 0;
     D_80058E04 = 0;
 }

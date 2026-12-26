@@ -4,7 +4,7 @@ extern s32 gFragDecaySteps;
 extern s32 func_80245684(A_44924 *);
 extern void func_80245614(A_44924 *);
 extern void playPositionalSound(s32, void *, s32);
-extern void func_8023A0DC(f32, f32, f32, f32 *, void *);
+extern void mtxMulPoint(f32, f32, f32, f32 *, void *);
 s32 func_80244924(A_44924 *a) {
     B_44924 *b = a->b;
     switch (a->state) {
@@ -28,7 +28,7 @@ s32 func_80244924(A_44924 *a) {
             b->flag = 1;
             a->state = 3;
         }
-        func_8023A0DC(0.0f, 0.0f, gFragDecaySteps * 3, out, b->rot);
+        mtxMulPoint(0.0f, 0.0f, gFragDecaySteps * 3, out, b->rot);
         b->x += out[0];
         b->y += out[1];
         b->z += out[2];

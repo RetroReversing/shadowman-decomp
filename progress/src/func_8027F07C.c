@@ -3,8 +3,8 @@ typedef struct { u8 pad0[0x24]; V3L pos; } ObjL;
 typedef struct { u8 pad0[4]; s16 unk4; } SubL;
 typedef struct { u8 pad0[0x44]; s32 unk44; u8 pad48[9]; s8 unk51; u8 pad52[0x40]; s16 unk92; u8 pad94[0xE]; s16 unkA2; u8 padA4[0x68]; SubL *unk10C; } PlL;
 extern ObjL *gPlayerMotion;
-extern s32 D_80074BB0;
-extern ObjL effectTarget;
+extern s32 currentLevel;
+extern ObjL levelTarget;
 extern PlL *gPlayerActor;
 extern s32 D_8007B110;
 s32 randomInt(void);
@@ -23,8 +23,8 @@ void func_8027F07C(void) {
     } else {
         gPlayerActor->unkA2--;
     }
-    if (D_80074BB0 != 0x17 || --D_8007B110 <= 0) {
-        if (func_802701A4(effectTarget.pos.x, effectTarget.pos.y, effectTarget.pos.z,
+    if (currentLevel != 0x17 || --D_8007B110 <= 0) {
+        if (func_802701A4(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z,
                           gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {
             playPositionalSound(0x62, &gPlayerMotion->pos, 0);

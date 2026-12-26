@@ -36,12 +36,12 @@ extern Entity *gPlayerActor;
 extern u8 D_8007DC04;
 extern s16 D_8007B0A2;
 extern u8 D_80052777;
-extern f32 effectTarget[];
+extern f32 levelTarget[];
 extern const EntityType D_212078[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void updatePlayerDamage(void);
 u8 func_8026F8FC(void); u8 func_80272100(s32); void func_8027206C(s32, s32); void func_80272260(Entity *);
-void func_80275B84(s32, f32); void func_8023A0DC(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
+void func_80275B84(s32, f32); void mtxMulPoint(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
 void func_80271F88(s32, s32); void func_80270090(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
@@ -77,7 +77,7 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
     switch (gPlayerActor->state) {
     case 0:
         if (func_80272100(gPlayerActor->state) == 1) {
-            func_8023A0DC(0.0f, 0.0f, 200.0f, moveDelta, &gPlayerMotion->rot);
+            mtxMulPoint(0.0f, 0.0f, 200.0f, moveDelta, &gPlayerMotion->rot);
             gPlayerMotion->x += moveDelta[0];
             gPlayerMotion->y -= 100.0f;
             gPlayerMotion->z += moveDelta[2];
@@ -114,9 +114,9 @@ void func_8026F288(s32, f32); u8 func_8028633C(f32);
         if (gPlayerActor->state == 2) {
             gPlayerActor->unk94 = 0;
             if (gPlayerActor->unk16 == D_8007B0A2) {
-                gPlayerActor->unk70 = effectTarget[9];
-                gPlayerActor->unk74 = effectTarget[10];
-                gPlayerActor->unk78 = effectTarget[11];
+                gPlayerActor->unk70 = levelTarget[9];
+                gPlayerActor->unk74 = levelTarget[10];
+                gPlayerActor->unk78 = levelTarget[11];
                 gPlayerActor->flags |= 0x40;
                 func_802776D8(22);
                 return;

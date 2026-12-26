@@ -22,20 +22,20 @@ extern s32 gInputFlags;
 extern s32 D_800458AC;
 extern M2C_UNK effectMatrices;
 extern s16 D_80075522;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802C5028(void) {
     if ((gInputFlags & 0x24) != 0x24) {
         if (!(gInputFlags & 0x800000)) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 4, 0xA, 0x2D, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 4, 0xA, 0x2D, 2);
         }
     }
     if (!(gInputFlags & 1)) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x32, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x32, 0xA, 0x2D, 2);
     }
     if ((gInputFlags & 0x80) && (D_800458AC == 0)) {
         D_800458AC = 1;
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x94, 0xA, 0x2D, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x94, 0xA, 0x2D, 2);
     }
     func_802C49AC();
     updateEffectAnchorMotion(*(f32 *)0x218480);

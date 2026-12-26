@@ -19,7 +19,7 @@ typedef struct {
     u8 radius;
     u8 pad3D[0x2F];
 } InfoBDA0;
-void func_8023A0DC(f32, f32, f32, VecBDA0 *, f32 *);
+void mtxMulPoint(f32, f32, f32, VecBDA0 *, f32 *);
 s32 func_80240418(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 D_212078[];
 extern s32 sweepStartOnlyMode;
@@ -38,7 +38,7 @@ void func_8028BDA0(void) {
         start.z = gPlayerMotion->pos.z;
         start.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->type].height;
         radius = D_212078[gPlayerActor->type].radius;
-        func_8023A0DC(0.0f, 0.0f, radius, &end, gPlayerMotion->mtx);
+        mtxMulPoint(0.0f, 0.0f, radius, &end, gPlayerMotion->mtx);
         end.x += start.x;
         end.y += start.y;
         end.z += start.z;

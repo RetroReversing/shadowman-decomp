@@ -6,7 +6,7 @@ extern void func_802776D8(u8);
 extern void func_802712B0(f32, f32);
 extern void func_80270E0C(f32);
 extern Z *gPlayerMotion;
-extern Y effectTarget;
+extern Y levelTarget;
 extern char *gPlayerActor;
 
 void func_802754B0(void) {
@@ -14,9 +14,9 @@ void func_802754B0(void) {
     if (t < *(f32 *)0x214260 || *(f32 *)0x214264 < t) {
         char *p = gPlayerActor;
         *(s32 *)(p + 0x44) |= 0x40;
-        *(f32 *)(p + 0x70) = effectTarget.a;
-        *(f32 *)(p + 0x74) = effectTarget.b;
-        *(f32 *)(p + 0x78) = effectTarget.c;
+        *(f32 *)(p + 0x70) = levelTarget.a;
+        *(f32 *)(p + 0x74) = levelTarget.b;
+        *(f32 *)(p + 0x78) = levelTarget.c;
         func_802776D8(*(u8 *)(p + 0x3B));
         func_802712B0(gPlayerMotion->v, (f32)*(u16 *)(gPlayerActor + 0x2C));
         func_80270E0C((f32)*(s8 *)(gPlayerActor + 0x5C));

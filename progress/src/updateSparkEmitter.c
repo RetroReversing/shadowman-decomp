@@ -24,13 +24,13 @@ typedef union {
 } SavedStateBF94;
 
 extern SavedStateBF94 D_8005EA0C;
-extern EmitterStateBF94 effectClock;
+extern EmitterStateBF94 pendingLevel;
 extern u8 D_80036AF0;
 extern void *D_80036B10[];
 extern s32 D_800752D0;
 extern s16 D_216BDC[];
 
-void *func_80109918(EmitterBF94 *, s32, s16);
+void *queuePointEffect(EmitterBF94 *, s32, s16);
 void releaseSoundEntry(void *);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
@@ -65,7 +65,7 @@ void updateSparkEmitter(EmitterBF94 *emitter) {
     goto restore;
 
 modeZero:
-    state = &effectClock;
+    state = &pendingLevel;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
@@ -76,7 +76,7 @@ modeZero:
             D_80036AF0 = 1;
             sounds = D_80036B10;
             if (sounds[emitter->index] == NULL) {
-                sounds[emitter->index] = func_80109918(emitter, 127, D_216BDC[0]);
+                sounds[emitter->index] = queuePointEffect(emitter, 127, D_216BDC[0]);
             }
             emitter->timer = *(f32 *)0x215BE8;
         } else {
@@ -128,7 +128,7 @@ modeZero:
 modeOne:
     if (emitter->strength > 0.0f)
         emitter->strength -= *(f32 *)0x215C10;
-    state = &effectClock;
+    state = &pendingLevel;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;

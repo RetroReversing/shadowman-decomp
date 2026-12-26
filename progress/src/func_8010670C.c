@@ -1,5 +1,5 @@
 void *allocZeroed(s32, s32, s32);
-s32 func_80116D80(s32 *, s32 *, s32);
+s32 osRecvMesg(s32 *, s32 *, s32);
 s32 func_80116EB0(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
 extern s32 D_8004B44C;
@@ -32,6 +32,6 @@ s32 func_8010670C(s32 arg0, s32 arg1)
   m.p = temp_v0;
   *((s32 *) (((char *) temp_v0) + 8)) = arg1;
   func_80116EB0(&D_8004B44C, &m, 1);
-  func_80116D80(q, &buf[1], 1);
+  osRecvMesg(q, &buf[1], 1);
   return buf[1];
 }

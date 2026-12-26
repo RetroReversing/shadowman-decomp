@@ -35,15 +35,15 @@ typedef struct {
 
 extern MenuState gMenuState;
 extern u8 D_8007DC29;
-extern struct { u8 pad[0x8E]; u8 language; } effectClock;
+extern struct { u8 pad[0x8E]; u8 language; } pendingLevel;
 extern MenuList *D_8007E074;
-extern s32 D_800590C0;
+extern s32 gMenuNavFlags;
 extern char D_2D6E08[], D_2D6E10[], D_2D6E24[], D_2D6E28[];
 
 void func_802D980C(MenuOwner *);
 void func_802D95CC(MenuOwner *, s32);
 void func_802D9400(MenuOwner *);
-void func_8022954C(MenuOwner *);
+void runTextPageHook(MenuOwner *);
 s32 func_80229AAC(MenuList *);
 MenuItem *func_80229AD8(MenuList *, s32);
 s32 func_801186D0(s32, const char *, ...);
@@ -81,7 +81,7 @@ void menuUpdateRows(MenuOwner *owner) {
                 item->flags |= 0x80;
             }
         }
-        if ((D_800590C0 & 0x9000) && !(owner->flags & 0x80)) {
+        if ((gMenuNavFlags & 0x9000) && !(owner->flags & 0x80)) {
             if (selection == gMenuState.option0) {
                 if (!(func_80229AD8(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
@@ -98,16 +98,16 @@ void menuUpdateRows(MenuOwner *owner) {
                     func_802D95CC(owner, 1);
                 }
             } else if (selection == gMenuState.cancel) {
-                func_8022954C(owner);
+                runTextPageHook(owner);
             } else if (selection >= gMenuState.start) {
                 func_802D9400(owner);
             }
-        } else if ((D_800590C0 & 0x4000) && !(owner->flags & 0x80)) {
+        } else if ((gMenuNavFlags & 0x4000) && !(owner->flags & 0x80)) {
             if (selection >= gMenuState.start) {
                 owner->menu->selected = func_80229AD8(owner->menu, gMenuState.selected);
                 gMenuState.mode = 3;
             } else {
-                func_8022954C(owner);
+                runTextPageHook(owner);
             }
         } else if (selection >= gMenuState.start) {
             if (gMenuState.first && selection < gMenuState.start + gMenuState.skip) {
@@ -143,9 +143,9 @@ void menuUpdateRows(MenuOwner *owner) {
                 break;
             }
             if (gMenuState.rows[selection].used) {
-                func_801186D0(item->text[effectClock.language], D_2D6E08, selection + 1, gMenuState.rows[selection].name);
+                func_801186D0(item->text[pendingLevel.language], D_2D6E08, selection + 1, gMenuState.rows[selection].name);
             } else {
-                func_801186D0(item->text[effectClock.language], D_2D6E10, selection + 1, gMenuState.rows[selection].name,
+                func_801186D0(item->text[pendingLevel.language], D_2D6E10, selection + 1, gMenuState.rows[selection].name,
                               gMenuState.rows[selection].count, gMenuState.rows[selection].count == 1 ? D_2D6E24 : D_2D6E28);
             }
             item = item->next;

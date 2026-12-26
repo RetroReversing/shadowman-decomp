@@ -36,8 +36,8 @@ typedef struct {
     Part80249744 *unk10;
 } S8005E9F0;
 
-extern s32 D_8002D2B4;
-extern S8005E9F0 *D_8005E9F0;
+extern s32 activeTeam;
+extern S8005E9F0 *activeSkin;
 extern s32 D_80069738;
 extern Part80249744 *gFragPool;
 s32 findFreeFragSlot();
@@ -53,8 +53,8 @@ void func_80249744(Arg80249744 *arg0) {
     if (gameFlagIsSet(0xA7) != 0) {
         obj = arg0->obj;
         slot = obj->slot;
-        if (obj->unk71 == D_8002D2B4) {
-            if (gFragPool == D_8005E9F0->unk10) {
+        if (obj->unk71 == activeTeam) {
+            if (gFragPool == activeSkin->unk10) {
                 p = *slot;
                 if (p == NULL || p->owner != arg0) {
                     idx = findFreeFragSlot();

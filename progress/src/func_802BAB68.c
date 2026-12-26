@@ -1,11 +1,11 @@
 extern s32 func_802398C8(void *, void *, void *);
-extern void func_80239A3C(f32);
+extern void setYRotationMatrix(f32);
 extern void applyActorScale(void *);
 extern void func_802685F4(void);
-extern u8 D_8002D390[];
+extern u8 gRotationMatrix[];
 extern f32 D_80044E94;
 extern u8 D_800453D8[];
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 extern s32 D_800755F8;
 
 void func_802BAB68(void) {
@@ -16,7 +16,7 @@ void func_802BAB68(void) {
 
     func_802685F4();
     src = D_800453D8;
-    dst = effectTarget;
+    dst = levelTarget;
     a = *(f32 *)(src + 0x54);
     b = *(f32 *)(src + 0x58);
     c = *(f32 *)(src + 0x5C);
@@ -31,9 +31,9 @@ void func_802BAB68(void) {
     *(f32 *)(dst + 0x2C) = g;
     applyActorScale(dst);
     if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-        func_80239A3C(D_80044E94);
+        setYRotationMatrix(D_80044E94);
         temp_a0 = dst + 0x34;
-        func_802398C8(temp_a0, D_8002D390, temp_a0);
+        func_802398C8(temp_a0, gRotationMatrix, temp_a0);
         return;
     }
     D_80044E94 = 0.0f;

@@ -13,8 +13,8 @@ extern s32 D_800305B0;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern s32 *D_80052778;
-extern void *D_8005E9F0;
-extern s32 D_8005EA14;
+extern void *activeSkin;
+extern s32 activeModelBank;
 extern s32 *stepHeightState;
 extern s32 D_8006973C;
 extern s32 gFragPool;
@@ -33,12 +33,12 @@ void func_8025C7C0(void) {
         func_80107D8C(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;
-    modelSlotRequest(D_8005EA14, D_800755D9, 1);
-    temp_v1 = *(s32 *)((char *)D_8005E9F0 + 0x10);
+    modelSlotRequest(activeModelBank, D_800755D9, 1);
+    temp_v1 = *(s32 *)((char *)activeSkin + 0x10);
     if (temp_v1 != 0) {
         gFragPool = temp_v1;
-        D_8006973C = *(s16 *)((char *)D_8005E9F0 + 0x1C);
-        func_80237AA8(D_8005E9F0);
+        D_8006973C = *(s16 *)((char *)activeSkin + 0x1C);
+        func_80237AA8(activeSkin);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {
         D_80030E34 = D_80030E3C;

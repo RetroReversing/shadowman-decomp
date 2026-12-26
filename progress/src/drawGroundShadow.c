@@ -75,7 +75,7 @@ typedef struct {
 } ProjectScratch;
 
 extern ProjectTexture *glowTexture;
-extern s32 D_8005EA14, sweepFilterFlags;
+extern s32 activeModelBank, sweepFilterFlags;
 extern ProjectCamera *stepHeightState;
 extern ProjectResult sweepState;
 extern s8 D_800755D9;
@@ -138,7 +138,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     work.end = *point;
     work.start = work.end;
     work.end.y -= distance;
-    if (!modelSlotRequest(D_8005EA14, D_800755D9, 0)) return;
+    if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
 
     sweepFilterFlags = arg4;
     hit = func_802403D4(&work.start, &work.end, 1.0f);

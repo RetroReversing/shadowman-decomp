@@ -7,8 +7,8 @@ extern PifRam D_8004EE40[4];
 extern u8 D_8004EF40[32];
 extern u8 D_8004F060[32];
 u8 func_801154E0(u16);
-s32 func_80115120(void *, s32, u16, u8 *, s32);
-s32 func_80114D60(void *, s32, u16, u8 *);
+s32 contRamWrite(void *, s32, u16, u8 *, s32);
+s32 contRamRead(void *, s32, u16, u8 *);
 
 static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRam *mdata) {
     u8 *ptr = (u8 *) mdata->ramarray;
@@ -50,14 +50,14 @@ static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRa
     for (i = 0; i < 32; i++) {
         testData[i] = 254;
     }
-    result = func_80115120(mq, channel, 0x400, testData, 0);
+    result = contRamWrite(mq, channel, 0x400, testData, 0);
     if (result == 2) {
-        result = func_80115120(mq, channel, 0x400, testData, 0);
+        result = contRamWrite(mq, channel, 0x400, testData, 0);
     }
     if (result != 0) {
         return result;
     }
-    result = func_80114D60(mq, channel, 0x400, testData);
+    result = contRamRead(mq, channel, 0x400, testData);
     if (result == 2) {
         result = 4;
     }
@@ -70,14 +70,14 @@ static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRa
     for (i = 0; i < 32; i++) {
         testData[i] = 128;
     }
-    result = func_80115120(mq, channel, 0x400, testData, 0);
+    result = contRamWrite(mq, channel, 0x400, testData, 0);
     if (result == 2) {
-        result = func_80115120(mq, channel, 0x400, testData, 0);
+        result = contRamWrite(mq, channel, 0x400, testData, 0);
     }
     if (result != 0) {
         return result;
     }
-    result = func_80114D60(mq, channel, 0x400, testData);
+    result = contRamRead(mq, channel, 0x400, testData);
     if (result == 2) {
         result = 4;
     }

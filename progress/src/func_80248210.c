@@ -77,7 +77,7 @@ extern Vec3f gFragVelocities[];
 extern Actor *D_80073328;
 extern f32 gFragRotations[][12];
 extern Game *D_8007BD48;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern Ent209890 D_209890[];
 
 void func_80248210(Actor *arg0) {
@@ -206,13 +206,13 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
             switch ((s16)(obj->m7A - 2)) {
             case 31:
                 if (func_80268AF8(3) > 0) {
-                    if (D_209890[D_80074BB0].unk8 == 1) {
+                    if (D_209890[currentLevel].unk8 == 1) {
                         func_8029D29C(&pos);
                     }
                 }
                 break;
             case 30:
-                if (D_209890[D_80074BB0].unk8 == 1) {
+                if (D_209890[currentLevel].unk8 == 1) {
                     func_8029E4BC(&pos, 10.0f);
                 } else {
                     spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);

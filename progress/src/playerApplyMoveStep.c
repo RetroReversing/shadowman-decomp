@@ -5,7 +5,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
 typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 M2C_UNK func_80240418(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK func_80273868();
 M2C_UNK func_80273898();
@@ -99,7 +99,7 @@ block_28: {
         zero = 0.0f;
         temp_fs0 = (f32) D_212078[M2C_FIELD(gPlayerActor, u8 *, 0x40)].distance;
         temp_a1 = gPlayerMotion + 0x34;
-        func_8023A0DC(zero, zero, temp_fs0, sp28, temp_a1);
+        mtxMulPoint(zero, zero, temp_fs0, sp28, temp_a1);
         sweepStartOnlyMode = 1;
         sp28[0] += sp18[0];
         sp28[1] += sp18[1];

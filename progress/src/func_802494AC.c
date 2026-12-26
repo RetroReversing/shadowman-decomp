@@ -16,7 +16,7 @@ M2C_UNK func_80108AAC(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK playPositionalSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_8024ED8C();                            /* extern */
 M2C_UNK func_80266C04(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 extern M2C_UNK D_248C7C;
 
 void func_802494AC(void *arg0) {
@@ -31,7 +31,7 @@ void func_802494AC(void *arg0) {
         func_80108AAC(0x1D, 0x3F, 0x7FFF);
         playPositionalSound(-1, temp_s0, 0);
         playPositionalSound(0x165, temp_s0, 0);
-        func_8026E26C(0xA7);
+        setGameFlag(0xA7);
         M2C_FIELD(temp_s1, s16 *, 0x7A) = 0x7F;
     }
 }

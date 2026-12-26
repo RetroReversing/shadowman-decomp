@@ -20,7 +20,7 @@ typedef struct {
 s32 randomInt();
 void func_802A7CD4(Obj2798 *);
 f32 randomFloatRange(f32);
-s32 func_80109918(void *, s32, s16);
+s32 queuePointEffect(void *, s32, s16);
 void *allocZeroed(s32, s32, s32);
 void playTableSound(Obj2798 *, s32);
 extern const s16 D_216C1A;
@@ -59,6 +59,6 @@ void func_802B2798(Obj2798 *arg0) {
     }
 
     playTableSound(arg0, 0x29);
-    arg0->field_1C = func_80109918(arg0->field_54, 0x7F, D_216C1A);
+    arg0->field_1C = queuePointEffect(arg0->field_54, 0x7F, D_216C1A);
     arg0->field_50 |= 2;
 }

@@ -1,7 +1,7 @@
 s32 playPositionalSound(s32, void *, s32);
 s32 func_8025A390(s32);
 s32 func_802601F4(s32);
-s32 func_8026E26C(s32);
+s32 setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 typedef struct { s32 unk0; s32 id; s32 unk8; s32 unkC; } Slot8025A3D8;
 typedef struct { u8 pad0[0x24]; u8 pos[0x54]; u16 unk78; s16 unk7A; u8 pad7C[2]; u16 unk7E; } Obj8025A3D8;
@@ -9,7 +9,7 @@ extern s32 D_25A550;
 extern Slot8025A3D8 D_8002DBD0[];
 extern s32 gSparkEffects[];
 extern u8 D_80072D0C;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s16 D_80075F60;
 extern s16 D_80075F62;
 
@@ -28,7 +28,7 @@ void func_8025A3D8(void *arg0) {
         for (i = 0; i < 5; i++) {
             gSparkEffects[i] = 0;
         }
-        if (gameFlagIsSet(func_8025A390(D_80074BB0)) != 0) {
+        if (gameFlagIsSet(func_8025A390(currentLevel)) != 0) {
             obj->unk7E &= ~0x400;
             *state = 2;
         }
@@ -46,7 +46,7 @@ void func_8025A3D8(void *arg0) {
                     func_802601F4(0x14);
                     D_80075F62 = -1;
                 }
-                func_8026E26C(func_8025A390(D_80074BB0));
+                setGameFlag(func_8025A390(currentLevel));
                 playPositionalSound(0xEA, obj->pos, 0);
             }
         }

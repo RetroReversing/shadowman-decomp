@@ -113,7 +113,7 @@ extern u8 D_8004ADF8[];
 extern void *D_8004EC90[];
 extern s32 D_8005EA0C;
 extern u8 D_8005EA0F;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern Ai2830 *D_8007AFB0;
 extern void *D_8007B018[];
 extern u8 D_8007B0A8;
@@ -131,7 +131,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     u32 mask;
 
     D_8007B0A8 = 0;
-    if (type == 8 && D_80074BB0 == 0x12) {
+    if (type == 8 && currentLevel == 0x12) {
         type = 0x33;
     }
     if (type == 0x24 && (flags & 0xFF) == 0xB && gameFlagIsSet(0x8C) != 0) {

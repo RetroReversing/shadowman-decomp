@@ -38,8 +38,8 @@ typedef struct {
 } Model;
 
 extern S2DBD0 D_8002DBD0[];
-extern S7DB78 effectClock;
-extern u8 D_80030EA4[];
+extern S7DB78 pendingLevel;
+extern u8 spiritEmitterActive[];
 extern s32 D_80075500[];
 extern u8 stepperSoundPos[];
 extern u8 effectMatrices[];
@@ -59,7 +59,7 @@ extern s32 D_800755F8;
 extern u8 D_80031211;
 extern s32 D_8005E9CC;
 extern s32 D_80030C74;
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 extern s16 D_216C56;
 
 void *func_8029BF00();
@@ -72,13 +72,13 @@ void func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 func_80268AF8();
 void effectDrawRibbon();
 s32 func_80268E6C();
-s32 func_80109918();
+s32 queuePointEffect();
 void func_8026B858();
 void releaseSoundEntry();
 void func_8026413C();
-void func_8026B618();
+void loadSlotEffectParams();
 void playSpiritSound();
-void func_8026CF68(void *, f32, u8);
+void animateWaterVertices(void *, f32, u8);
 void func_8026CB44();
 void func_802397D0();
 void applyActorScale();
@@ -87,7 +87,7 @@ void func_802383C0();
 void func_802244AC();
 void func_8023981C();
 s32 effectGetHandle();
-void *func_802968C0();
+void *effectSampleTexture();
 void setEffectMode();
 void func_8029FD28();
 s32 func_8022DEA0();
@@ -112,23 +112,23 @@ void func_8026BA68(s32 arg0) {
 
     switch (D_8002DBD0[arg0].unk4) {
     case 11:
-        if (effectClock.unk48[arg0] == 0 && effectClock.unk38[arg0] == NULL) {
-            effectClock.unk38[arg0] = func_8029BF00(arg0);
-        } else if (effectClock.unk48[arg0] == 1 && effectClock.unk40[arg0] == 0.0f) {
-            Obj38 *p = effectClock.unk38[arg0];
+        if (pendingLevel.unk48[arg0] == 0 && pendingLevel.unk38[arg0] == NULL) {
+            pendingLevel.unk38[arg0] = func_8029BF00(arg0);
+        } else if (pendingLevel.unk48[arg0] == 1 && pendingLevel.unk40[arg0] == 0.0f) {
+            Obj38 *p = pendingLevel.unk38[arg0];
             if (p != NULL && p->unk73 == 0) {
-                if (D_80030EA4[arg0] == 0) {
+                if (spiritEmitterActive[arg0] == 0) {
                     p->unk54 = 1.0f;
                 } else {
                     p->unk54 = 200.0f;
                 }
                 p->unk73 = 1;
-                D_80030EA4[arg0] = 0;
+                spiritEmitterActive[arg0] = 0;
             }
         }
         break;
     case 30:
-        if (effectClock.unk48[arg0] != 1) {
+        if (pendingLevel.unk48[arg0] != 1) {
             break;
         }
         if (randomInt() % 10 >= 8) {
@@ -165,7 +165,7 @@ void func_8026BA68(s32 arg0) {
         if (func_80268AF8(5) == 0) {
             break;
         }
-        if (effectClock.unk48[arg0] == 1) {
+        if (pendingLevel.unk48[arg0] == 1) {
             memsetBytes(&v68, 0, 0xC);
             if (D_80030F74 < 29) {
                 switch (arg0) {
@@ -195,49 +195,49 @@ void func_8026BA68(s32 arg0) {
         break;
     case 10: {
         s32 r = 0;
-        if (effectClock.unk48[arg0] == 1) {
+        if (pendingLevel.unk48[arg0] == 1) {
             r = func_80268E6C(5, -6);
         }
-        if (r == -6 || effectClock.unk9 == 1) {
+        if (r == -6 || pendingLevel.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
-                D_80075500[arg0] = func_80109918(stepperSoundPos, 0x7F, D_216C56);
+                D_80075500[arg0] = queuePointEffect(stepperSoundPos, 0x7F, D_216C56);
             }
             func_8026B858(arg0);
-            if (effectClock.unk48[arg0] == 1) {
-                func_8029FB2C(stepperSoundPos, 2.0f, effectClock.e[arg0].f6C * 300.0f, (u32)(effectClock.e[arg0].f6C * 250.0f) & 0xFF,
-                              (u32)(effectClock.e[arg0].f6C * 143.0f) & 0xFF, 0);
+            if (pendingLevel.unk48[arg0] == 1) {
+                func_8029FB2C(stepperSoundPos, 2.0f, pendingLevel.e[arg0].f6C * 300.0f, (u32)(pendingLevel.e[arg0].f6C * 250.0f) & 0xFF,
+                              (u32)(pendingLevel.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;
-                if (effectClock.e[arg0].f6C < 1.0f) {
-                    effectClock.e[arg0].f6C += effectClock.unk14 * 0.0065f;
-                    if (1.0f < effectClock.e[arg0].f6C) {
-                        effectClock.e[arg0].f6C = 1.0f;
+                if (pendingLevel.e[arg0].f6C < 1.0f) {
+                    pendingLevel.e[arg0].f6C += pendingLevel.unk14 * 0.0065f;
+                    if (1.0f < pendingLevel.e[arg0].f6C) {
+                        pendingLevel.e[arg0].f6C = 1.0f;
                     }
                 } else {
-                    effectClock.e[arg0].f6C = 1.0f;
+                    pendingLevel.e[arg0].f6C = 1.0f;
                 }
                 }
             } else {
-                effectClock.e[arg0].f6C -= effectClock.e[arg0].f6C * 0.15f;
+                pendingLevel.e[arg0].f6C -= pendingLevel.e[arg0].f6C * 0.15f;
             }
-            if (0.0f < effectClock.e[arg0].f78) {
-                effectClock.e[arg0].f78 -= effectClock.e[arg0].f78 * 0.05f;
+            if (0.0f < pendingLevel.e[arg0].f78) {
+                pendingLevel.e[arg0].f78 -= pendingLevel.e[arg0].f78 * 0.05f;
             } else {
-                effectClock.e[arg0].f78 = 0.0f;
+                pendingLevel.e[arg0].f78 = 0.0f;
             }
-            effectClock.e[arg0].f70 += effectClock.e[arg0].f6C * (effectClock.unk14 * 0.5f);
+            pendingLevel.e[arg0].f70 += pendingLevel.e[arg0].f6C * (pendingLevel.unk14 * 0.5f);
         } else {
             if (D_80075500[arg0] != 0) {
                 releaseSoundEntry(D_80075500[arg0]);
                 D_80075500[arg0] = 0;
             }
-            effectClock.e[arg0].f6C -= effectClock.e[arg0].f6C * 0.25f;
+            pendingLevel.e[arg0].f6C -= pendingLevel.e[arg0].f6C * 0.25f;
             func_8026B858(arg0);
         }
         break;
     }
     case 2:
-        if (effectClock.unk48[arg0] == 1) {
+        if (pendingLevel.unk48[arg0] == 1) {
             u32 i;
             switch (arg0) {
             case 0:
@@ -247,48 +247,48 @@ void func_8026BA68(s32 arg0) {
                 transformPointByMatrix(effectMatrices, D_80072BCC, D_80030F9C, &v28);
                 break;
             }
-            for (i = 0; (f32)i < effectClock.e[arg0].f6C * 0.125f; i++) {
+            for (i = 0; (f32)i < pendingLevel.e[arg0].f6C * 0.125f; i++) {
                 f32 a;
                 v18.x = v18.z = 0.0f;
                 v18.y = randomFloatUpTo(0.5f) + 0.05f;
-                a = effectClock.e[arg0].f6C * 0.041666668f + randomFloatUpTo(0.2f);
+                a = pendingLevel.e[arg0].f6C * 0.041666668f + randomFloatUpTo(0.2f);
                 spawnEffect(0x2C, &v28, &v18, a, randomFloatUpTo(0.5f) + 0.08f, 1);
             }
-            if (effectClock.e[arg0].f6C < 48.0f) {
-                effectClock.e[arg0].f6C += effectClock.unk14 * 0.15f;
+            if (pendingLevel.e[arg0].f6C < 48.0f) {
+                pendingLevel.e[arg0].f6C += pendingLevel.unk14 * 0.15f;
             } else {
-                effectClock.e[arg0].f6C = 48.0f;
+                pendingLevel.e[arg0].f6C = 48.0f;
             }
         } else {
-            effectClock.e[arg0].f6C -= effectClock.unk14 * 0.5f;
-            if (effectClock.e[arg0].f6C < 0.0f) {
-                effectClock.e[arg0].f6C = 0.0f;
+            pendingLevel.e[arg0].f6C -= pendingLevel.unk14 * 0.5f;
+            if (pendingLevel.e[arg0].f6C < 0.0f) {
+                pendingLevel.e[arg0].f6C = 0.0f;
             }
         }
         break;
     case 29:
-        if (effectClock.unk48[arg0] == 1) {
-            effectClock.unk20 = 1;
-            effectClock.unk23 = 1;
+        if (pendingLevel.unk48[arg0] == 1) {
+            pendingLevel.unk20 = 1;
+            pendingLevel.unk23 = 1;
             func_8026413C(2);
-            effectClock.e[arg0].f74 = 0.0f;
-            effectClock.e[arg0].f78 = 0.0f;
-            func_8026B618(arg0, 2);
+            pendingLevel.e[arg0].f74 = 0.0f;
+            pendingLevel.e[arg0].f78 = 0.0f;
+            loadSlotEffectParams(arg0, 2);
             D_80075580 = 0;
             D_800755F8 = 0;
             playSpiritSound(stepHeightState + 0x60, 8);
             D_80031211 = 1;
             break;
         }
-        if (effectClock.unk48[arg0] != 2) {
+        if (pendingLevel.unk48[arg0] != 2) {
             break;
         }
         memsetBytes(mtx, 0, 0x30);
         {
-            u32 c = effectClock.e[arg0].f6C;
+            u32 c = pendingLevel.e[arg0].f6C;
             color = c;
         }
-        if (effectClock.e[arg0].f78 < 2.0f) {
+        if (pendingLevel.e[arg0].f78 < 2.0f) {
             model.pos = *(Vec3 *)stepHeightState;
             model.rx = 90.0f - ((Cam *)stepHeightState)->r[0];
             model.ry = -((Cam *)stepHeightState)->r[1];
@@ -301,8 +301,8 @@ void func_8026BA68(s32 arg0) {
             mtx[4] = 1.0f;
             mtx[8] = 1.0f;
             model.unk80 = effectGetHandle(0x13);
-            model.unk64 = func_802968C0(0xA, 0);
-            func_8026CF68(&model, (f32)D_8005276C, ((u8 *)&color)[3]);
+            model.unk64 = effectSampleTexture(0xA, 0);
+            animateWaterVertices(&model, (f32)D_8005276C, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             func_802397D0(stepHeightState + 0x3C);
             applyActorScale(&model);
@@ -315,7 +315,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.4f;
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
-            func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
+            animateWaterVertices(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             func_802397D0(stepHeightState + 0x3C);
             applyActorScale(&model);
@@ -328,7 +328,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.2f;
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
-            func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
+            animateWaterVertices(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = effectGetHandle(7);
             func_8026CB44(&model, 2);
             func_802397D0(stepHeightState + 0x3C);
@@ -339,45 +339,45 @@ void func_8026BA68(s32 arg0) {
             glowTexture = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(stepHeightState + 0x3C);
-            if (effectClock.e[arg0].f6C < 255.0f) {
-                effectClock.e[arg0].f6C += 0.8f;
+            if (pendingLevel.e[arg0].f6C < 255.0f) {
+                pendingLevel.e[arg0].f6C += 0.8f;
             } else {
-                effectClock.e[arg0].f6C = 255.0f;
+                pendingLevel.e[arg0].f6C = 255.0f;
             }
-            if (effectClock.e[arg0].f70 < 255.0f) {
-                effectClock.e[arg0].f70 += 0.15f;
+            if (pendingLevel.e[arg0].f70 < 255.0f) {
+                pendingLevel.e[arg0].f70 += 0.15f;
             } else {
-                effectClock.e[arg0].f70 = 255.0f;
+                pendingLevel.e[arg0].f70 = 255.0f;
             }
         }
-        effectClock.e[arg0].f74 += effectClock.unk14 * 0.5f;
-        if (200.0f < effectClock.e[arg0].f74 && effectClock.e[arg0].f78 == 0.0f) {
+        pendingLevel.e[arg0].f74 += pendingLevel.unk14 * 0.5f;
+        if (200.0f < pendingLevel.e[arg0].f74 && pendingLevel.e[arg0].f78 == 0.0f) {
             setEffectMode(4, 0x32, 0, 0, 0);
-            effectClock.e[arg0].f78 = 1.0f;
+            pendingLevel.e[arg0].f78 = 1.0f;
             func_8029FD28();
         }
-        if (effectClock.e[arg0].f78 == 1.0f) {
+        if (pendingLevel.e[arg0].f78 == 1.0f) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_802601CC();
                 if (D_8005E9CC == -1) {
                     setEffectMode(5, 0x32, 0, 0, 0);
-                    effectClock.unk23 = 0;
-                    effectClock.unk20 = 0;
-                    queueEffectRequest(effectTarget, effectMatrices, 1, 0xA, 0, 2);
+                    pendingLevel.unk23 = 0;
+                    pendingLevel.unk20 = 0;
+                    queueEffectRequest(levelTarget, effectMatrices, 1, 0xA, 0, 2);
                     func_80246F50(-1, 1);
                     requestKindEffect(-1, 1, 0);
                     D_80031211 = 0;
                     D_80030C74 = 5;
                 } else {
                     D_80031211 = 1;
-                    effectClock.unk23 = 1;
+                    pendingLevel.unk23 = 1;
                 }
             }
         }
-        func_8026B618(arg0, 2);
+        loadSlotEffectParams(arg0, 2);
         break;
     }
-    if (!(effectClock.unk2C[arg0] & 1)) {
-        effectClock.unk40[arg0] += effectClock.unk14;
+    if (!(pendingLevel.unk2C[arg0] & 1)) {
+        pendingLevel.unk40[arg0] += pendingLevel.unk14;
     }
 }

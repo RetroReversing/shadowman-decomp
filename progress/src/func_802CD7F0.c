@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80268AF8(M2C_UNK);                         /* extern */
 M2C_UNK func_80268E6C(M2C_UNK, s32);                /* extern */
-M2C_UNK func_8026B618(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8026B718(s32, M2C_UNK);                /* extern */
+M2C_UNK loadSlotEffectParams(s32, M2C_UNK);                /* extern */
+M2C_UNK setSlotEffectFlag(s32, M2C_UNK);                /* extern */
 s32 func_8026B72C(s32);                             /* extern */
 extern f32 gFragVelocityScale;
 
@@ -24,8 +24,8 @@ void func_802CD7F0(s32 arg0) {
 
     temp_fs0 = gFragVelocityScale * ((f32) func_80268AF8(3) * *(f32 *)0x2187FC) * *(f32 *)0x218800;
     if ((*(f32 *)0x218804 <= (f32) func_80268AF8(4)) && (func_8026B72C(arg0) <= 0)) {
-        func_8026B618(arg0, 1);
-        func_8026B718(arg0, -1);
+        loadSlotEffectParams(arg0, 1);
+        setSlotEffectFlag(arg0, -1);
     }
     func_80268E6C(4, (s32) temp_fs0);
 }

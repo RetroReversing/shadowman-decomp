@@ -1,7 +1,7 @@
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 s32 gameFlagIsSet(s32);
 s32 func_802C3E08(void) {
-    switch (D_80074BB0) {
+    switch (currentLevel) {
     case 0xC:
         return gameFlagIsSet(0x63);
     case 0xE:

@@ -4,7 +4,7 @@ void func_8025368C(s32);
 extern s32 D_20DEA4[];
 extern f32 effectParticleIds;
 extern f32 D_80075598[];
-extern s32 D_8007BDD4;
+extern s32 triggeredStepper;
 extern f32 D_8007BEB8[];
 
 void func_80265348(void) {
@@ -17,8 +17,8 @@ void func_80265348(void) {
     *(Words3 *)&w = *(Words3 *)&D_20DEA4[0];
     updateWaterSurfaceEffects();
     if (D_8007BEB8[1] == 0.0f) {
-        if (D_8007BDD4 != 0) {
-            func_8025368C(D_8007BDD4);
+        if (triggeredStepper != 0) {
+            func_8025368C(triggeredStepper);
         }
         wp = &w;
         p = &D_80075598[1];

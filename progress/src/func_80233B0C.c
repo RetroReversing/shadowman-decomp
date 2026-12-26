@@ -6,7 +6,7 @@ typedef struct { u8 pad0[4]; Tree22 *trees; Node28 *nodes; } TreeSet;
 typedef struct { u8 pad0[0x14]; Ent12 *ents; u8 pad18[8]; Ent6 *verts; } Model;
 extern s32 D_8005E9D0;
 extern u32 D_8005E9E8;
-extern TreeSet *D_8005E9F0;
+extern TreeSet *activeSkin;
 extern u32 D_8005EA00;
 extern s32 D_8005EA04;
 extern s32 D_800619D0;
@@ -17,7 +17,7 @@ void func_80233B0C(s32 arg0)
 {
     s16 total = 0;
     if (arg0 < 0) {
-        Node28 *node = &D_8005E9F0->nodes[~arg0];
+        Node28 *node = &activeSkin->nodes[~arg0];
         Ent12 *e;
         u32 min, max;
         s32 i, j;
@@ -56,7 +56,7 @@ void func_80233B0C(s32 arg0)
             }
         }
     } else {
-        func_80233B0C(D_8005E9F0->trees[arg0].left);
-        func_80233B0C(D_8005E9F0->trees[arg0].right);
+        func_80233B0C(activeSkin->trees[arg0].left);
+        func_80233B0C(activeSkin->trees[arg0].right);
     }
 }

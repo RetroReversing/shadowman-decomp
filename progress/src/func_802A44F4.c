@@ -20,7 +20,7 @@ extern M2C_UNK effectSourcePoints;
 extern M2C_UNK D_80036BB8;
 extern M2C_UNK D_80036BC4;
 extern M2C_UNK D_80036D00;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802A44F4(void) {
     char sp20[0x30];
@@ -28,8 +28,8 @@ void func_802A44F4(void) {
     void *temp_v0;
 
     func_8025DAB8(&effectSourcePoints, sp20);
-    func_8029C7DC(&effectTarget, &effectSourcePoints, &effectSourcePoints, &D_80036BB8, &effectSourcePoints, &D_80036BC4, *(f32 *)0x216150);
-    temp_v0 = func_80296BC0(&effectTarget, 0, &D_80036D00);
+    func_8029C7DC(&levelTarget, &effectSourcePoints, &effectSourcePoints, &D_80036BB8, &effectSourcePoints, &D_80036BC4, *(f32 *)0x216150);
+    temp_v0 = func_80296BC0(&levelTarget, 0, &D_80036D00);
     if (temp_v0 != NULL) {
         setEffectMode(1, 0x46, 0xFF, 0xFF, 0xFF);
         temp_fv0 = *(f32 *)0x216154;

@@ -18,7 +18,7 @@ typedef struct SpriteList20B14 {
 
 extern SpriteList20B14 *gSpriteList;
 extern Gfx20B14 *D_80056998;
-extern s32 D_800569CC;
+extern s32 spriteListCost;
 
 Gfx20B14 *allocGfxWords(s32);
 Gfx20B14 *gfxSpriteRows(Gfx20B14 *, Sprite20B14 *);
@@ -45,7 +45,7 @@ Gfx20B14 *gfxTexRect(Gfx20B14 *, s32, s32, s32, s32, s32, f32, f32, f32, f32, f3
     if (gSpriteList == NULL) {
         return;
     }
-    dl = allocGfxWords(D_800569CC);
+    dl = allocGfxWords(spriteListCost);
     if (dl == NULL) {
         return;
     }

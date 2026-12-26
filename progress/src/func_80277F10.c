@@ -9,7 +9,7 @@ s32 func_802383C0(void *);
 s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(f32 *, f32 *, f32 *);
-s32 func_8023B714(s32, f32 *, s32);
+s32 buildObjectPoseMatrixAlt(s32, f32 *, s32);
 
 void func_80277F10(void) {
     f32 v[12];
@@ -22,7 +22,7 @@ void func_80277F10(void) {
         s1->field_18 = 0;
         s1->field_1C = 0;
         s1->field_20 = 0;
-        func_8023B714((s32)s1 + 0x18, v, gPlayerMotion + 0x24);
+        buildObjectPoseMatrixAlt((s32)s1 + 0x18, v, gPlayerMotion + 0x24);
         s1->field_24 = *(f32 *)0x214300;
         s1->field_28 = *(f32 *)0x214308;
         s1->field_2C = *(f32 *)0x214304;

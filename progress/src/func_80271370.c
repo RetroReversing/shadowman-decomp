@@ -1,6 +1,6 @@
 u32 randomInt(void);
-void func_8023A0DC(f32, f32, f32, void *, void *);
-void func_8023B714(void *, void *, void *);      /* extern */
+void mtxMulPoint(f32, f32, f32, void *, void *);
+void buildObjectPoseMatrixAlt(void *, void *, void *);      /* extern */
 s32 func_802403D4(f32 *, f32 *, f32);           /* extern */
 void func_80270090(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
@@ -188,11 +188,11 @@ void func_80271370(void) {
     gPlayerMotion->unk0C = 0;
     gPlayerMotion->unk10 = 0;
     gPlayerMotion->unk14 = 0;
-    func_8023B714(&gPlayerMotion->unk18, gPlayerMotion->unk34, &gPlayerMotion->unk24);
+    buildObjectPoseMatrixAlt(&gPlayerMotion->unk18, gPlayerMotion->unk34, &gPlayerMotion->unk24);
     sp18[0] = gPlayerMotion->unk24;
     sp18[1] = gPlayerMotion->unk28;
     sp18[2] = gPlayerMotion->unk2C;
-    func_8023A0DC(0.0f, 0.0f, (f32) gPlayerActor->unk68, sp28, gPlayerMotion->unk34);
+    mtxMulPoint(0.0f, 0.0f, (f32) gPlayerActor->unk68, sp28, gPlayerMotion->unk34);
     gPlayerActor->unk68 = (u32) ((f32) gPlayerActor->unk68 + 100.0f);
     temp_a0_4 = gPlayerMotion;
     temp_a0_4->unk24 = (f32) (temp_a0_4->unk24 + sp28[0]);
@@ -203,7 +203,7 @@ void func_80271370(void) {
     sp18[1] = temp_a0_4->unk28 + D_212078[gPlayerActor->unk40].unk38;
     sp18[2] = temp_a0_4->unk2C;
     temp_a0_5 = temp_a0_4->unk34;
-    func_8023A0DC(0.0f, 0.0f, (f32) D_212078[gPlayerActor->unk40].unk3C, sp28, temp_a0_5);
+    mtxMulPoint(0.0f, 0.0f, (f32) D_212078[gPlayerActor->unk40].unk3C, sp28, temp_a0_5);
     temp_v0 = gPlayerMotion;
     sp28[0] += temp_v0->unk24;
     sp28[1] = sp18[1];

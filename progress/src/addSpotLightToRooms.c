@@ -26,9 +26,9 @@ typedef struct { Shade *shade; s32 color; } SavedShade;
 u8 *allocVertexScratch(s32);
 void releaseVertexScratch(void *);
 s32 modelSlotRequest(s32, s32, s32);
-extern Level *D_8005E9F0;
+extern Level *activeSkin;
 extern Shade *D_8005E9F8;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern Vec D_8005EA30;
 extern Model *sweepMesh;
 extern SavedShade savedShades[];
@@ -45,10 +45,10 @@ void addSpotLightToRooms(Spot *spot)
     f32 distSq, range, along, falloffSlope, lightScale, innerRadius, invRange;
     s32 roomsLeft;
 
-    if (!modelSlotRequest(D_8005EA14, D_800755D9, 0)) return;
+    if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
     vertLight = allocVertexScratch(sweepMesh->numVerts);
     if (vertLight == NULL) return;
-    room = D_8005E9F0->rooms;
+    room = activeSkin->rooms;
     falloffSlope = (spot->outer - spot->inner) / spot->range;
     range = spot->range;
     lightScale = spot->intensity * 255.0f;
@@ -60,7 +60,7 @@ void addSpotLightToRooms(Spot *spot)
     spotPos.x = spot->pos.x - D_8005EA30.x;
     spotPos.y = spot->pos.y - D_8005EA30.y;
     spotPos.z = spot->pos.z - D_8005EA30.z;
-    roomsLeft = D_8005E9F0->numRooms;
+    roomsLeft = activeSkin->numRooms;
     while (roomsLeft--) {
         Group *group = &sweepMesh->groups[room->group];
         Corner *corner = &sweepMesh->corners[group->firstCorner];

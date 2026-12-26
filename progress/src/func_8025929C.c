@@ -20,7 +20,7 @@ void func_8025929C(void *arg0) {
         }
         *(f32 *)((s8 *)temp_s0 + 16) = 0.0f;
         *(s16 *)((s8 *)temp_s1 + 0x7A) = 0;
-        func_80109918((s8 *)temp_s1 + 0x24, 0x7F, -1);
+        queuePointEffect((s8 *)temp_s1 + 0x24, 0x7F, -1);
         return;
     case 1:
         temp_fv0 = *(f32 *)((s8 *)temp_s0 + 16) + (gFragVelocityScale * *(f32 *)0x203890);

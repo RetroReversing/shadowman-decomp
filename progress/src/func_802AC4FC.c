@@ -32,8 +32,8 @@ extern V4FC D_8005EA30;
 extern s32 sweepFilterFlags;
 extern s16 D_216C2C;
 void func_802A7CD4(void *);
-void func_802401D0(V4FC *, V4FC *, f32);
-s32 func_80109918(void *, s32, s16);
+void sweepSegmentAgainstMesh(V4FC *, V4FC *, f32);
+s32 queuePointEffect(void *, s32, s16);
 
 void func_802AC4FC(O4FC *arg0) {
     V4FC dir;
@@ -55,7 +55,7 @@ void func_802AC4FC(O4FC *arg0) {
     end.x += dir.x;
     end.y += dir.y;
     end.z += dir.z;
-    func_802401D0(&start, &end, 16.0f);
+    sweepSegmentAgainstMesh(&start, &end, 16.0f);
     if (sweepState.hit == 1) {
         plane = &sweepState.mesh->planes[sweepState.tri->idx];
         arg0->plane = plane;
@@ -66,6 +66,6 @@ void func_802AC4FC(O4FC *arg0) {
     } else {
         arg0->plane = NULL;
     }
-    arg0->unk1C = func_80109918(&arg0->pos, 0x7F, D_216C2C);
+    arg0->unk1C = queuePointEffect(&arg0->pos, 0x7F, D_216C2C);
 }
 

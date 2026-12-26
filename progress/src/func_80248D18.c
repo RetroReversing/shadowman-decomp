@@ -49,11 +49,11 @@ typedef struct {
 extern State48D18 D_80073330;
 extern State48D18 *D_80073324;
 extern Entry48D18 ***gPointBuckets;
-extern u8 D_8002DC50, D_8007DB98;
+extern u8 D_8002DC50, objectUpdatesPaused;
 extern u32 D_8002D4B0;
 extern void *D_8003001C[], *D_80030030[];
 extern s32 D_80072C20;
-extern u8 effectMatrices[], effectTarget[], stepperSoundPos[];
+extern u8 effectMatrices[], levelTarget[], stepperSoundPos[];
 
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
@@ -110,7 +110,7 @@ u8 *__repair_phase_position;
 
     s32 mode;
 
-    if (D_8007DB98 != 0) {
+    if (objectUpdatesPaused != 0) {
         s16 trig = actor->trigger;
         if (trig == 1) {
             if (state != NULL) {
@@ -256,7 +256,7 @@ modeTwo:
             if ((u32)(other_2->player->mode - 1) < 2U) {
                 other_2->player->mode = 3;
                 playPositionalSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
-                queueEffectRequest(effectTarget, effectMatrices, 0, 10, 40, 2);
+                queueEffectRequest(levelTarget, effectMatrices, 0, 10, 40, 2);
             }
         }
         if (endTime48D18() <= player->time) {

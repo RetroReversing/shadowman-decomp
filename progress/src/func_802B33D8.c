@@ -3,7 +3,7 @@ extern const s16 D_216C3E;
 s32 randomInt();
 s32 func_802A7CD4(void *);
 f32 randomFloatRange(f32);
-s32 func_80109918(void *, s32, s16);
+s32 queuePointEffect(void *, s32, s16);
 
 typedef struct {
     unsigned char pad_0[0x1C];
@@ -55,6 +55,6 @@ void func_802B33D8(void *arg0) {
 
     ((__repair_record_arg0 *)arg0)->field_68 = 0;
     ((__repair_record_arg0 *)arg0)->field_51 = 0;
-    ((__repair_record_arg0 *)arg0)->field_1C = func_80109918((u8 *)arg0 + 0x54, 0x7F, D_216C3E);
+    ((__repair_record_arg0 *)arg0)->field_1C = queuePointEffect((u8 *)arg0 + 0x54, 0x7F, D_216C3E);
 }
 

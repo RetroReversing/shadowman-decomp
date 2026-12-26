@@ -8,19 +8,19 @@ extern s32 gInputFlags;
 extern S30E40 D_80030E40;
 extern f32 D_800458A8;
 extern S518 effectMatrices;
-extern S568 effectTarget;
+extern S568 levelTarget;
 
 void func_802C75E4(void) {
     if (effectMatrices.h == 0) {
         D_80030E40.a = 0;
     }
-    if (effectTarget.f <= 0.0f) {
+    if (levelTarget.f <= 0.0f) {
         if (effectMatrices.h >= 7) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x93, 0xA, 0x28, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x93, 0xA, 0x28, 2);
         }
     }
     if (D_80030E40.a >= 0x19) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x93, 0xA, 0x4B, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x93, 0xA, 0x4B, 2);
     }
     if (gInputFlags & 0x80) {
         D_80030E40.c = D_800458A8;

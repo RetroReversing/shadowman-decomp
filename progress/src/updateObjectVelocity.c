@@ -46,15 +46,15 @@ typedef struct {
 
 extern MotionPlayer effectMatrices;
 extern u16 gEffectFlags, D_8004541C;
-extern s32 gFragDecaySteps, D_80074BB0;
+extern s32 gFragDecaySteps, currentLevel;
 extern f32 D_80045418;
 extern MotionAccumulator D_80030E40;
-extern MotionVec D_8007BE08, D_8007BE68, D_8007BEB8;
+extern MotionVec effectTargetTravel, D_8007BE68, D_8007BEB8;
 extern MotionOutput D_800453D8;
 extern const MotionMap D_209890[];
 
 f32 func_8011BA50(f32, f32);
-void func_8023A0DC(f32, f32, f32, MotionVec *, f32 *);
+void mtxMulPoint(f32, f32, f32, MotionVec *, f32 *);
 
 static inline f32 weight(f32 t, f32 decay) {
     if (t == 1.0f) {
@@ -81,8 +81,8 @@ static inline f32 weight(f32 t, f32 decay) {
     index = effectMatrices.index;
     entries = effectMatrices.entries;
     decay = func_8011BA50(entries[index].factor, gFragVelocityScale);
-    func_8023A0DC(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
-    len = D_8007BE08.x * D_8007BE08.x + D_8007BE08.y * D_8007BE08.y + D_8007BE08.z * D_8007BE08.z;
+    mtxMulPoint(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
+    len = effectTargetTravel.x * effectTargetTravel.x + effectTargetTravel.y * effectTargetTravel.y + effectTargetTravel.z * effectTargetTravel.z;
     if (D_8004541C || len > 1.0f) {
         external = 1;
     }
@@ -119,7 +119,7 @@ static inline f32 weight(f32 t, f32 decay) {
             v.y = v.y + -1.0f - D_80045418;
         }
     }
-    func_8023A0DC(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &extra, obj->matrix);
+    mtxMulPoint(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &extra, obj->matrix);
     v.x += extra.x;
     v.y += extra.y;
     v.z += extra.z;
@@ -137,7 +137,7 @@ static inline f32 weight(f32 t, f32 decay) {
         y += gFragVelocityScale * v.y;
         z += gFragVelocityScale * v.z;
     }
-    if (D_80074BB0 != 12 && D_209890[D_80074BB0].enabled == 1) {
+    if (currentLevel != 12 && D_209890[currentLevel].enabled == 1) {
         if (y < -30.0f) {
             y = -30.0f;
         }

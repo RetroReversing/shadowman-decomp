@@ -4,7 +4,7 @@ typedef struct { unsigned char pad_0[12]; f32 f_C; f32 f_10; f32 f_14; unsigned 
 extern s32 func_80108B30(void);
 extern void func_801186D0(void *, void *, s16);
 extern void func_80229178(s32, void *, s32, s32);
-extern void func_8026E4E8(void *, s32);
+extern void recordFragmentImpact(void *, s32);
 extern s32 abs(s32);
 extern f32 gFragVelocityScale;
 extern s32 gUpdateFlags;
@@ -30,7 +30,7 @@ void func_80229320(Rec0 *arg0) {
                     if (cur != v) {
                         if (func_80108B30() == 0) {
                             o->s_7A = -3;
-                            func_8026E4E8((u8 *)o + 0x24, 0);
+                            recordFragmentImpact((u8 *)o + 0x24, 0);
                             func_801186D0(sp10, D_201D7C, o->s_7C);
                             func_80229178(0, sp10, 1, 0x7F);
                             o->f_14 = v;
@@ -42,7 +42,7 @@ void func_80229320(Rec0 *arg0) {
             d = abs(D_80052768 - D_80059690);
             if (d >= 0xD && o->f_10 != o->f_C) {
                 o->s_7A = -3;
-                func_8026E4E8((u8 *)o + 0x24, 0);
+                recordFragmentImpact((u8 *)o + 0x24, 0);
                 o->f_14 = *(f32 *)0x201DAC;
             }
         }

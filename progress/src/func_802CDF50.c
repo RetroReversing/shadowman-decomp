@@ -17,14 +17,14 @@ s32 func_80268AF8(M2C_UNK);                         /* extern */
 M2C_UNK func_802CD7F0(M2C_UNK);                     /* extern */
 extern s32 gInputFlags;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802CDF50(void) {
     M2C_UNK *__base_D_80075518;
     if (!(gInputFlags & 0x200) || (func_80268AF8(3) == 0)) {
         __base_D_80075518 = &effectMatrices;
         M2C_FIELD(M2C_FIELD(__base_D_80075518, void **, 0x44), f32 *, 0x20C) = (f32) *(f32 *)0x21882C;
-        queueEffectRequest(&effectTarget, __base_D_80075518, 0xD2, 0xA, 0, 1);
+        queueEffectRequest(&levelTarget, __base_D_80075518, 0xD2, 0xA, 0, 1);
     }
     func_802CD7F0(1);
 }

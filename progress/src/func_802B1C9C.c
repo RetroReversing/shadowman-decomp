@@ -30,10 +30,10 @@ typedef struct {
 
 extern s32 D_8002C834;
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 f32 func_802A65D0(void *, f32, f32);
 void makeDirectionMatrix(void *, void *);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 
 void func_802B1C9C(Obj802B1C9C *arg0) {
     Fx802B1C9C fx;
@@ -41,7 +41,7 @@ void func_802B1C9C(Obj802B1C9C *arg0) {
     fx.unk80 = effectGetHandle(D_8002C834);
     if (fx.unk80 != 0) {
         fx.unk24 = arg0->pos;
-        fx.unk64 = func_802968C0(0x1F, 0.0f);
+        fx.unk64 = effectSampleTexture(0x1F, 0.0f);
         fx.unk20 = 0.0f;
         fx.unk18 = 0.0f;
         fx.unk1C = *(f32 *)0x2169A0;
@@ -50,6 +50,6 @@ void func_802B1C9C(Obj802B1C9C *arg0) {
         fx.unk70 = 0xFF;
         fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
         makeDirectionMatrix(arg0->unk6C, fx.unk34);
-        func_8025DD7C(&fx, 2, 6, -1);
+        drawEffectObject(&fx, 2, 6, -1);
     }
 }

@@ -51,7 +51,7 @@ void func_8029045C(void);
 
 extern Player *gPlayerActor;
 extern Obj *gPlayerMotion;
-extern Obj effectTarget;
+extern Obj levelTarget;
 
 /* Per-frame update for the player's current mode: counts down timers, runs idle wander motion, and snaps the player back to its anchor position when reset. */ void updatePlayerMode(void)
 {
@@ -89,9 +89,9 @@ extern Obj effectTarget;
         }
         break;
     case 0x14:
-        gPlayerActor->pos.x = effectTarget.pos.x;
-        gPlayerActor->pos.y = effectTarget.pos.y;
-        gPlayerActor->pos.z = effectTarget.pos.z;
+        gPlayerActor->pos.x = levelTarget.pos.x;
+        gPlayerActor->pos.y = levelTarget.pos.y;
+        gPlayerActor->pos.z = levelTarget.pos.z;
         angle = gPlayerActor->angle + 180.0f;
         if (angle < 0.0f) {
             angle += 360.0f;

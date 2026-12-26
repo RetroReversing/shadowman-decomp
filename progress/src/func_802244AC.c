@@ -1,7 +1,7 @@
-void func_80223F4C();
+void drawLayeredObject();
 void func_80224240();
 void func_802245B8();
-s32 func_802249B0();
+s32 transformModelVerts();
 extern s32 glowTexture;
 extern u8 *stepHeightState;
 
@@ -29,14 +29,14 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             return;
         }
         if (*(u16 *)((u8 *)r + 0x3C) & 4) {
-            func_80223F4C(arg0, arg1 & 0xFF);
+            drawLayeredObject(arg0, arg1 & 0xFF);
             return;
         }
         for (i = 0; i < 0xC; i++) {
             p = (f32 *)(stepHeightState + i * 4);
             p[0xF] = p[0xF] * *(f32 *)0x200190;
         }
-        res = func_802249B0(r, 0, arg0->m64->m32, arg1 & 0xFF);
+        res = transformModelVerts(r, 0, arg0->m64->m32, arg1 & 0xFF);
         switch ((u32)res) {
         case 0:
             return;

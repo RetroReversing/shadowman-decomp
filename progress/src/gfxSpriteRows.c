@@ -5,55 +5,54 @@ typedef struct {
   s16 x; u16 y; s16 m4; s16 m6; s16 w; u16 h;
   s32 data; s32 pal; u8 fmt; u8 type;
 } Rec;
+
+/* Draws a tall texture as stacked strips: splits its rows into chunks that fit the texture-load size, draws each chunk that is on screen, then draws any leftover rows. */
 s32 gfxSpriteRows(s32 dl, Rec *rec)
 {
-  f32 f;
-  s16 count;
-  s16 rows;
-  s16 rowH;
-  s16 step;
-  s16 i;
+  f32 rowBytes;
+  s16 chunkCount;
+  s16 rowsPerChunk;
+  s16 chunkH;
+  s16 chunkBytes;
+  s16 chunk;
   s16 y;
-  s16 rest;
+  s16 remainderH;
   s32 data;
 
   do { if (rec->pal) {
     f32 numerator;
-    f = rec->w;
-    f *= gTexBytesPerPixel[rec->type];
+    rowBytes = rec->w;
+    rowBytes *= gTexBytesPerPixel[rec->type];
     numerator = 2048.0f;
-    rows = (s16)(numerator / f);
+    rowsPerChunk = (s16)(numerator / rowBytes);
   } else {
     f32 numerator;
-    f = rec->w;
-    f *= gTexBytesPerPixel[rec->type];
+    rowBytes = rec->w;
+    rowBytes *= gTexBytesPerPixel[rec->type];
     numerator = 4096.0f;
-    rows = (s16)(numerator / f);
+    rowsPerChunk = (s16)(numerator / rowBytes);
   } } while (0);
-  count = (s16)rec->h / rows;
-  rowH = (s16)rec->h / count;
+  chunkCount = (s16)rec->h / rowsPerChunk;
+  chunkH = (s16)rec->h / chunkCount;
   y = rec->y;
   data = rec->data;
-  step = rec->w * rowH * gTexBytesPerPixel[rec->type];
-  i = count - 1;
-  if (i != -1) {
+  chunkBytes = rec->w * chunkH * gTexBytesPerPixel[rec->type];
+  chunk = chunkCount - 1;
+  if (chunk != -1) {
     do {
       if (y >= gfxClipHeight) {
         return dl;
       }
-      if (y + rowH > 0) {
-        dl = gfxTexRect(dl, rec->type, rec->fmt, data, rec->w, rowH, rec->x, y, rec->x + rec->w, y + rowH, 1.0f, 1.0f);
+      if (y + chunkH > 0) {
+        dl = gfxTexRect(dl, rec->type, rec->fmt, data, rec->w, chunkH, rec->x, y, rec->x + rec->w, y + chunkH, 1.0f, 1.0f);
       }
-      data += step;
-      y += rowH;
-    } while (--i != -1);
+      data += chunkBytes;
+      y += chunkH;
+    } while (--chunk != -1);
   }
-  rest = rec->h + rec->y - y;
-  if (rest > 0 && y < gfxClipHeight) {
-    dl = gfxTexRect(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, 1.0f, 1.0f);
+  remainderH = rec->h + rec->y - y;
+  if (remainderH > 0 && y < gfxClipHeight) {
+    dl = gfxTexRect(dl, rec->type, rec->fmt, data, rec->w, remainderH, rec->x, y, rec->x + rec->w, y + remainderH, 1.0f, 1.0f);
   }
   return dl;
 }
-
-
-

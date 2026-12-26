@@ -24,7 +24,7 @@ extern void func_8010798C(DebugStats *);
 extern void func_8011365C(void *, void *);
 extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
-extern void func_80116D80(void *, s32, s32);
+extern void osRecvMesg(void *, s32, s32);
 extern s32 func_801186D0(char *, const char *, ...);
 extern void *func_8021D4C0(void);
 extern void func_8021D4DC(void);
@@ -34,11 +34,11 @@ extern void func_8021DFEC(void);
 extern void func_8021E1B8(void);
 extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
-extern void func_8021F4D0(void);
+extern void drawNodeList(void);
 extern void func_80220A84(void);
 extern void drawSpriteList(void);
 extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
-extern void func_802214F8(void *, char *, s32, s32, s32, s32, s32);
+extern void drawCenteredText(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
 extern void func_802226C4(s32);
 extern void func_80222A14(void);
@@ -58,9 +58,9 @@ extern s32 D_8002C100, D_8002C120;
 extern u16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002C1B8;
 extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
-extern s32 D_8002C240;
+extern s32 frameBufferIndex;
 extern u8 D_8002C270;
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern s32 D_80052760, gFragDecaySteps;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
@@ -70,7 +70,7 @@ typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr;
 extern s32 D_800591E0;
 extern Vec3f *stepHeightState;
 extern s32 D_800753E4;
-extern DebugPlayer effectTarget;
+extern DebugPlayer levelTarget;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
 
@@ -110,13 +110,13 @@ void func_8021D5A0(void)
         func_80222A14();
 
         aspect = (f32)gfxClipWidth / gfxClipHeight;
-        func_8011393C(D_80053888[D_8002C240].proj,
-                      (s16 *)&D_80053888[D_8002C240].persp,
+        func_8011393C(D_80053888[frameBufferIndex].proj,
+                      (s16 *)&D_80053888[frameBufferIndex].persp,
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
-        func_8011365C(D_80053888[D_8002C240].proj, &D_80053888[D_8002C240]);
+        func_8011365C(D_80053888[frameBufferIndex].proj, &D_80053888[frameBufferIndex]);
 
-        gCmd(D_8005387C++, 0xDB0E0000, D_80053888[D_8002C240].persp);
-        gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[D_8002C240]);
+        gCmd(D_8005387C++, 0xDB0E0000, D_80053888[frameBufferIndex].persp);
+        gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[frameBufferIndex]);
         func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
         identity = func_8021D4C0();
         func_8011365C(D_80052780, identity);
@@ -144,18 +144,18 @@ void func_8021D5A0(void)
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
                              (s32)stepHeightState->x, (s32)stepHeightState->y, (s32)stepHeightState->z,
-                             time, rate, D_8002D2B4, gFragDecaySteps);
+                             time, rate, activeTeam, gFragDecaySteps);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)effectTarget.pos.x, (s32)effectTarget.pos.y, (s32)effectTarget.pos.z,
-                             time, rate, effectTarget.mode, gFragDecaySteps);
+                             (s32)levelTarget.pos.x, (s32)levelTarget.pos.y, (s32)levelTarget.pos.z,
+                             time, rate, levelTarget.mode, gFragDecaySteps);
             }
             if (D_8002C270 != 0) {
                 func_801186D0(debug.position, D_20002C, debug.position);
             }
-            func_802214F8(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
+            drawCenteredText(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
         }
 
         if (D_8002C0F0 & 0x400) {
@@ -173,12 +173,12 @@ void func_8021D5A0(void)
         gCmd(D_80056998++, 0xE3000C00, 0);
         gCmd(D_80056998++, 0xE2001D00, 4);
         gCmd(D_80056998++, 0xFC119623, 0xFF2FFFFF);
-        func_8021F4D0();
+        drawNodeList();
         drawSpriteList();
         func_8021DFEC();
         func_802226C4(1);
         if (D_8002C1B8 > 0) {
-            func_80116D80(&D_80053860, 0, 1);
+            osRecvMesg(&D_80053860, 0, 1);
             D_8002C1B8--;
         }
         if (D_8002C1BC != 0) {

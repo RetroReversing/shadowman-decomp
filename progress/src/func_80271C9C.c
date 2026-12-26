@@ -5,7 +5,7 @@ extern O_71C9C *gPlayerMotion;
 extern V_71C9C D_8007AFC0;
 extern V_71C9C D_8007AFD0;
 extern T_71C9C *gPlayerActor;
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 void func_8026FCC4(V_71C9C, V_71C9C, f32);
 void func_80270090(u8);
 f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
@@ -14,7 +14,7 @@ f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
         D_8007AFC0.x = gPlayerMotion->pos.x;
         D_8007AFC0.y = gPlayerMotion->pos.y + arg1;
         D_8007AFC0.z = gPlayerMotion->pos.z;
-        func_8023A0DC(arg0, 0.0f, arg2, &D_8007AFD0, gPlayerMotion->rot);
+        mtxMulPoint(arg0, 0.0f, arg2, &D_8007AFD0, gPlayerMotion->rot);
         D_8007AFD0.x = D_8007AFC0.x + D_8007AFD0.x;
         D_8007AFD0.y = D_8007AFC0.y + D_8007AFD0.y;
         D_8007AFD0.z = D_8007AFC0.z + D_8007AFD0.z;

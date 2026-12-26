@@ -10,14 +10,14 @@ extern u8 D_80031211;
 extern f32 D_80045440;
 extern s32 D_800458F0;
 extern s32 *D_80052778;
-extern s32 D_800590C0;
+extern s32 gMenuNavFlags;
 extern s32 D_800590C4;
 extern s32 *D_80059668;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_800753E4;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
-extern s32 D_8007DB98;
+extern s32 objectUpdatesPaused;
 void func_8025D540(void)
 {
   s32 *temp_a0;
@@ -28,7 +28,7 @@ void func_8025D540(void)
   {
     D_80031211 ^= 1;
   }
-  if (((((((((((D_800590C0 & 0x1000) || (0x2000 & gInputPressed)) && (D_80074BB0 != 0x14)) && (D_80030E34 < 3)) && (!(gEffectFlags & 4))) && (D_800458F0 == 0)) && (((D_800753E4 == 0) || (D_800753E4 == 6)) || (D_800753E4 == 2))) && (!(D_8007DB98 & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(func_8022DEA0() & 0xFF))) && ((var_a0 = 0, D_80045440 == (*((f32 *) 0x20A1A0)))))
+  if (((((((((((gMenuNavFlags & 0x1000) || (0x2000 & gInputPressed)) && (currentLevel != 0x14)) && (D_80030E34 < 3)) && (!(gEffectFlags & 4))) && (D_800458F0 == 0)) && (((D_800753E4 == 0) || (D_800753E4 == 6)) || (D_800753E4 == 2))) && (!(objectUpdatesPaused & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(func_8022DEA0() & 0xFF))) && ((var_a0 = 0, D_80045440 == (*((f32 *) 0x20A1A0)))))
   {
     needle = D_8007551C;
     var_v1 = &D_800305FC;
@@ -42,7 +42,7 @@ void func_8025D540(void)
       var_v1 += 1;
     }
 
-    if (D_800590C0 & 0x1000)
+    if (gMenuNavFlags & 0x1000)
     {
       D_8002C1BC = 1;
       temp_a0 = D_80052778;

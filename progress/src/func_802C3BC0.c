@@ -1,22 +1,22 @@
-extern s32 gInputFlags, effectMatrices, effectTarget;
+extern s32 gInputFlags, effectMatrices, levelTarget;
 s32 queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_802C392C();
 void func_802C3BC0(void) {
     func_802C392C();
     if (gInputFlags & 0x20) {
         if (gInputFlags & 4) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x32, 10, 25, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x32, 10, 25, 2);
         } else if (gInputFlags & 8) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x33, 10, 25, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x33, 10, 25, 2);
         }
     } else if (gInputFlags & 4) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 6, 10, 75, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 6, 10, 75, 2);
     } else if (gInputFlags & 8) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 7, 10, 75, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 7, 10, 75, 2);
     }
     if (gInputFlags & 0x800000) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x32, 10, 25, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x32, 10, 25, 2);
     } else if (gInputFlags & 0x1000000) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x33, 10, 25, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x33, 10, 25, 2);
     }
 }

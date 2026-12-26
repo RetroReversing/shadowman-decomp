@@ -5,7 +5,7 @@ s32 func_802327B4();
 void func_80232664();
 extern s32 D_8002D2B0;
 extern s32 D_8005E9BC;
-extern void *D_8005E9F0;
+extern void *activeSkin;
 
 void func_80232414(s32 arg0_in, s32 arg1) {
     s32 arg0;
@@ -28,7 +28,7 @@ void func_80232414(s32 arg0_in, s32 arg1) {
             bit = *(u8 *)((*__base_D_8002D2B0) + (arg0_in >> 3)) & (1 << (arg0_in & 7));
         }
         if (bit != 0) {
-            temp_s0 = *(s32 *)((s8 *)D_8005E9F0 + 8) + (arg0_in * 0x28);
+            temp_s0 = *(s32 *)((s8 *)activeSkin + 8) + (arg0_in * 0x28);
             result = func_802327B4(temp_s0 + 0xC, arg1);
             if (result != -1) {
                 func_80232D34(temp_s0 + 0xC);
@@ -40,7 +40,7 @@ void func_80232414(s32 arg0_in, s32 arg1) {
             }
         }
     } else {
-        rec = (s16 *)((s8 *)*(s32 *)((s8 *)D_8005E9F0 + 4) + (arg0 * 0x22));
+        rec = (s16 *)((s8 *)*(s32 *)((s8 *)activeSkin + 4) + (arg0 * 0x22));
         result = func_802327B4((s8 *)rec + 0xE, arg1);
         if (result != -1) {
             if (result) {

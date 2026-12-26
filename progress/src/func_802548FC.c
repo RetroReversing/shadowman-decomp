@@ -17,7 +17,7 @@ s32 func_8025A390(s32);
 void func_8025BF10(Actor *);
 s32 gameFlagIsSet(s32);
 s32 func_8026E698(Vec3f *);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 void func_8026E82C(Vec3f *, s32);
 void func_8026E9C4(Obj *, s32);
 extern u32 stepperMode;
@@ -26,7 +26,7 @@ extern AnimDef D_8002DDAC[];
 extern SlideDef D_8002DF18[];
 extern Clock gFragTimeSteps;
 extern s32 D_8005EA0C;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern f32 gFragVelocityScale;
 extern Vec3f stepperSoundPos;
 
@@ -91,7 +91,7 @@ void func_802548FC(Actor *arg0) {
         switch (door->state) {
         case 0:
             if (arg0->id == 0x31) {
-                if (gameFlagIsSet(func_8025A390(D_80074BB0)) != 0) {
+                if (gameFlagIsSet(func_8025A390(currentLevel)) != 0) {
                     obj->m7A |= 2;
                 }
             } else {
@@ -150,11 +150,11 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         func_8026E9C4(obj, 2);
                         break;
                     case 9:
-                        if (D_80074BB0 == 8 && D_8005EA0C == 0) {
+                        if (currentLevel == 8 && D_8005EA0C == 0) {
                             if (gameFlagIsSet(0xA1) != 0) {
                                 break;
                             }
-                            func_8026E26C(0xA1);
+                            setGameFlag(0xA1);
                         }
                         SOUND(ADEF->m16);
                         door->state = 10;

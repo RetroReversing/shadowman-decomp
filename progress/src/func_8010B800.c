@@ -20,7 +20,7 @@ extern char D_212078[];
 extern char D_800273F8[];
 extern char D_80027400[];
 extern char D_80027408[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern void *gPlayerActor;
 
 typedef struct { char pad[8]; s16 val; } S_209890;
@@ -35,7 +35,7 @@ void func_8010B800(void *arg0) {
     temp_a2 = M2C_FIELD(arg0, u16 *, 0x50);
     if (!(temp_a2 & 2) && (M2C_FIELD(arg0, u16 *, 0x54) != 0)) {
         char *base = D_209890;
-        if (((S_209890 *)(base + D_80074BB0 * 0x34))->val == 1) {
+        if (((S_209890 *)(base + currentLevel * 0x34))->val == 1) {
             __base_D_212078 = D_212078;
             temp_v0 = M2C_FIELD(((M2C_FIELD(gPlayerActor, u8 *, 0x40) * 0x6C) + __base_D_212078), u16 *, 6);
             if (M2C_FIELD(gPlayerActor, s16 *, 0x5A) < ((s32) ((s16) temp_v0 + ((u32) (temp_v0 << 0x10) >> 0x1F)) >> 1)) {

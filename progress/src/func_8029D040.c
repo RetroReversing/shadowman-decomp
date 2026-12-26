@@ -14,7 +14,7 @@ typedef struct {
     u8 pad_70[3];
     s8 unk_73;
 } Obj_8029D040;
-extern Timer_8029D040 effectClock;
+extern Timer_8029D040 pendingLevel;
 extern s32 glowTexture;
 extern u8 D_8007BAB0[];
 s32 effectGetHandle(s32);
@@ -34,14 +34,14 @@ void func_8029D040(Obj_8029D040 *obj) {
             obj->unk_73++;
         }
     }
-    obj->unk_54 -= effectClock.dt;
+    obj->unk_54 -= pendingLevel.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }
-    obj->x += obj->vx * effectClock.dt;
-    obj->y += obj->vy * effectClock.dt;
-    obj->z += obj->vz * effectClock.dt;
-    obj->vy -= effectClock.dt * *(f32 *)0x215C90;
+    obj->x += obj->vx * pendingLevel.dt;
+    obj->y += obj->vy * pendingLevel.dt;
+    obj->z += obj->vz * pendingLevel.dt;
+    obj->vy -= pendingLevel.dt * *(f32 *)0x215C90;
     obj->unk_4C += *(f32 *)0x215C94;
     glowTexture = effectGetHandle(obj->unk_6C);
     if (glowTexture != 0) {

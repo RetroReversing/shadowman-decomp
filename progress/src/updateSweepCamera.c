@@ -50,12 +50,12 @@ typedef struct
   s16 unk176;
   s16 unk178;
 } Game;
-extern Cam effectTarget;
+extern Cam levelTarget;
 extern s32 effectMatrices;
 extern Game D_80044EB0;
 extern Entry sweepContacts[];
 extern s32 sweepMesh;
-extern V3 D_8007BE08;
+extern V3 effectTargetTravel;
 f32 sqrtf(f32, f32);
 f32 fabsf(f32);
 void func_802C0C1C(s32);
@@ -81,19 +81,19 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
   Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
-    offX = a->pos.x - effectTarget.pos.x;
-    offY = a->pos.y - effectTarget.pos.y;
-    offZ = a->pos.z - effectTarget.pos.z;
+    offX = a->pos.x - levelTarget.pos.x;
+    offY = a->pos.y - levelTarget.pos.y;
+    offZ = a->pos.z - levelTarget.pos.z;
     if ((((((offX * offX) + (offY * offY)) + (offZ * offZ)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
       sweepMesh = sweepContacts[D_80044EB0.unk178].a;
       if (sweepContacts[D_80044EB0.unk178].actor == a)
       {
-        toActor.x = a->pos.x - effectTarget.pos.x;
-        toActor.z = a->pos.z - effectTarget.pos.z;
+        toActor.x = a->pos.x - levelTarget.pos.x;
+        toActor.z = a->pos.z - levelTarget.pos.z;
         heading.y = sqrtf(toActor.x, toActor.z) * RO(0x202FD8);
         turnPeriod = RO(0x202FDC);
-        angleDiff = fabsf(effectTarget.rotY - heading.y);
+        angleDiff = fabsf(levelTarget.rotY - heading.y);
         if (turnPeriod < angleDiff)
         {
           angleDiff -= turnPeriod;
@@ -101,7 +101,7 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
         if ((angleDiff < RO(0x202FE0)) || (RO(0x202FE4) < angleDiff))
         {
           func_802C0C1C(1);
-          angleDiff = fabsf(effectTarget.rotY - a->rotY);
+          angleDiff = fabsf(levelTarget.rotY - a->rotY);
           if (turnPeriod <= angleDiff)
           {
             f32 f = turnPeriod;
@@ -120,10 +120,10 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
           {
             s->state = 2;
             s->target = a->unk24;
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 10, 0, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x50, 10, 0, 2);
             do
             {
- do { (cam = &effectTarget)->rotY = a->rotY - RO(0x202FF4); } while (0);
+ do { (cam = &levelTarget)->rotY = a->rotY - RO(0x202FF4); } while (0);
               stepSpeed = RO(0x202FF8);
             }
             while (0);
@@ -136,12 +136,12 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
             {
               s->state = 2;
               s->target = a->unk24;
-              queueEffectRequest(&effectTarget, &effectMatrices, 0x50, 10, 0, 2);
+              queueEffectRequest(&levelTarget, &effectMatrices, 0x50, 10, 0, 2);
             }
             while (0);
             do
             {
-              (cam = &effectTarget)->rotY = a->rotY;
+              (cam = &levelTarget)->rotY = a->rotY;
             }
             while (0);
             stepSpeed = RO(0x203004);
@@ -166,12 +166,12 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
             f32 xDiff = out.x - cam->pos.x;
             f32 yDiff = out.y - cam->pos.y;
             f32 zDiff;
-            D_8007BE08.x = xDiff;
+            effectTargetTravel.x = xDiff;
             zDiff = z - cam->pos.z;
-            D_8007BE08.y = yDiff;
+            effectTargetTravel.y = yDiff;
             out.z = z;
             cam->pos = out;
-            D_8007BE08.z = zDiff;
+            effectTargetTravel.z = zDiff;
           }
         }
       }

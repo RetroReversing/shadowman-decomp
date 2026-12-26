@@ -16,7 +16,7 @@ typedef struct {
 } Obj;
 typedef struct { u8 pad0[0x24]; V3 pos; } G75568;
 typedef struct { s32 unk0; s32 unk4; } G52770;
-extern G75568 effectTarget;
+extern G75568 levelTarget;
 extern G52770 gFragTimeSteps;
 extern s32 playPositionalSound(s32, void *, s32);
 extern f32 func_8023B800(V3 *, V3 *);
@@ -48,7 +48,7 @@ void func_80268678(void *arg0)
   }
   else
   {
-    from = effectTarget.pos;
+    from = levelTarget.pos;
     to = obj->pos;
     from.y = 0;
     to.y = 0;

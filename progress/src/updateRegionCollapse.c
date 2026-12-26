@@ -19,9 +19,9 @@ extern f32 D_8004543C, D_80045440;
 extern s32 D_8005E9CC;
 extern TransitionCamera *stepHeightState;
 extern TransitionPoint *regionClipFlags;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s16 effectMatrices[];
-extern s32 effectTarget;
+extern s32 levelTarget;
 extern TransitionMesh *D_800755CC;
 extern u8 D_80075F21;
 extern s32 D_8007BE00;
@@ -84,16 +84,16 @@ void updateRegionCollapse(void) {
         if (state[2] == 0x3A) {
             setEffectMode(4, 0x32, 0, 0, 0);
         }
-        queueEffectRequest(&effectTarget, state, 0, 0xA, 0, 2);
+        queueEffectRequest(&levelTarget, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
-            if (D_80074BB0 == 2 || D_80074BB0 == 0x12) {
+            if (currentLevel == 2 || currentLevel == 0x12) {
                 index += 7;
             }
-            if (D_80074BB0 == 0x13 || D_80074BB0 == 3) {
+            if (currentLevel == 0x13 || currentLevel == 3) {
                 index = 0xA;
             }
-            if (D_80074BB0 == 1 || D_80074BB0 == 0x11) {
+            if (currentLevel == 1 || currentLevel == 0x11) {
                 index = 6;
             }
             D_8005E9CC = table.entries[index].value;
@@ -106,7 +106,7 @@ void updateRegionCollapse(void) {
         if (D_8004543C == -1.0f) {
             D_8004543C = 1.0f;
             D_80045440 = -1.0f;
-            queueEffectRequest(&effectTarget, effectMatrices, 0, 0xA, 0, 2);
+            queueEffectRequest(&levelTarget, effectMatrices, 0, 0xA, 0, 2);
         }
     }
 }

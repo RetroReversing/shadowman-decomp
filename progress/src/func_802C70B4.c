@@ -3,7 +3,7 @@ extern s32 gInputFlags;
 extern s32 D_8002DBD0[];
 extern f32 gFragVelocityScale;
 extern char effectMatrices[];
-extern char effectTarget[];
+extern char levelTarget[];
 s32 queueEffectRequest();
 s32 updateSurfaceContactState();
 s32 func_802C43C0();
@@ -13,21 +13,21 @@ void func_802C70B4(void) {
     char *s;
     if (!(gInputFlags & 0x40)) {
         if (func_802C43C0() == 0) {
-            queueEffectRequest(effectTarget, effectMatrices, 0xD, 0xA, 0x1E, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0xD, 0xA, 0x1E, 2);
         } else {
-            queueEffectRequest(effectTarget, effectMatrices, 0xE, 0xA, 0x1E, 2);
+            queueEffectRequest(levelTarget, effectMatrices, 0xE, 0xA, 0x1E, 2);
         }
     }
     if (gInputFlags & 4) {
-        s = effectTarget;
+        s = levelTarget;
         *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) - gFragVelocityScale * D_8002D410[0];
     } else if (gInputFlags & 8) {
-        s = effectTarget;
+        s = levelTarget;
         *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) + gFragVelocityScale * D_8002D410[1];
     }
     q = (char*)D_8002DBD0;
     if (*(s32 *)(q + 0xC) == 0 && *(s32 *)(q + 0x1C) == 0) {
-        queueEffectRequest(effectTarget, effectMatrices, 0xC, 0xA, 0x46, 2);
+        queueEffectRequest(levelTarget, effectMatrices, 0xC, 0xA, 0x46, 2);
     }
     updateSurfaceContactState();
     func_802CC190();

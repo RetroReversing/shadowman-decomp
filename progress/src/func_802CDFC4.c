@@ -13,24 +13,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 queueEffectRequest();
-s32 func_8026B618();
+s32 loadSlotEffectParams();
 s32 func_802CE040();
 extern char D_209890[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern char effectMatrices[];
-extern char effectTarget[];
+extern char levelTarget[];
 extern s32 D_8007BD90;
 
 void func_802CDFC4(void) {
     char *__base_D_209890;
     if (D_8007BD90 != 0) {
         D_8007BD90 = 0;
-        func_8026B618(1, 0);
+        loadSlotEffectParams(1, 0);
         __base_D_209890 = D_209890;
-        if (M2C_FIELD(((D_80074BB0 * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-            queueEffectRequest(effectTarget, effectMatrices, 0xCB, 0xA, 0x28, 1);
+        if (M2C_FIELD(((currentLevel * 0x34) + __base_D_209890), s16 *, 8) == 0) {
+            queueEffectRequest(levelTarget, effectMatrices, 0xCB, 0xA, 0x28, 1);
         } else {
-            queueEffectRequest(effectTarget, effectMatrices, 0xD1, 0xA, 0x28, 1);
+            queueEffectRequest(levelTarget, effectMatrices, 0xD1, 0xA, 0x28, 1);
         }
     }
 }

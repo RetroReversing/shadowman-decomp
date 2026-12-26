@@ -44,7 +44,7 @@ extern s32 D_80052768;
 extern s32 gFragDecaySteps;
 extern f32 gFragVelocityScale;
 s32 playPositionalSound(s16, void *, s32);
-void *func_80109918(void *, s32, s16);
+void *queuePointEffect(void *, s32, s16);
 void releaseSoundEntry(void *);
 void func_8026E4CC(void *, s32);
 
@@ -82,7 +82,7 @@ void motionEventUpdate(MotionEvent *event)
             motion->phase = 3;
             motion->velocity = motion->fullVelocity;
             if (motion->soundId != 0) {
-                motion->sound = func_80109918(actor->soundSource, 0x7F, motion->soundId);
+                motion->sound = queuePointEffect(actor->soundSource, 0x7F, motion->soundId);
             }
         }
         break;
@@ -95,11 +95,11 @@ void motionEventUpdate(MotionEvent *event)
                 if (D_80052768 >= 0x1F) {
                     playPositionalSound(0x1CB, actor->soundSource, 0);
                 }
-                func_80109918(actor->soundSource, 0x7F, 0x1CA);
-                func_80109918(actor->soundSource, 0x7F, -1);
+                queuePointEffect(actor->soundSource, 0x7F, 0x1CA);
+                queuePointEffect(actor->soundSource, 0x7F, -1);
             }
             if (motion->soundId != 0) {
-                motion->sound = func_80109918(actor->soundSource, 0x7F, motion->soundId);
+                motion->sound = queuePointEffect(actor->soundSource, 0x7F, motion->soundId);
             }
         }
         break;

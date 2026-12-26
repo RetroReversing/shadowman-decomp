@@ -73,11 +73,11 @@ void func_80239480(void *);
 void func_8023959C(void *);
 f32 func_8025DA38(f32, f32, f32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
-void *func_802A1FCC(f32, s32, s32, s32);
+void *spawnEffectInstance(f32, s32, s32, s32);
 void playSweepSlotSound(void *, s32);
 void func_802A6DF4(void *);
 void func_802A73A8(void *);
-void func_802A75E4(void *, CollisionEntry *);
+void bounceEffectOnSweepHit(void *, CollisionEntry *);
 void func_802A7A58(void *);
 u8 func_802A7C3C(void *);
 extern u8 D_2A706C;
@@ -92,7 +92,7 @@ extern CollisionVec D_8007BD50;
 extern u8 D_8007BD5C;
 extern CollisionOwner *D_8007BD6C;
 extern CollisionClass *D_8007BD70;
-extern CollisionClock effectClock;
+extern CollisionClock pendingLevel;
 /* Per-frame collision update for one owner: dispatches contact callbacks for the nearest collision entry, then applies the owner's velocity to its position. */ void updateCollisionOwner(CollisionOwner *owner)
 {
   CollisionClass *type;
@@ -208,7 +208,7 @@ extern CollisionClock effectClock;
         switch (best->kind)
         {
           case 0:
-            func_802A75E4(owner, best);
+            bounceEffectOnSweepHit(owner, best);
             callback = D_8007BD70->callback;
             if (callback != NULL)
           {
@@ -217,7 +217,7 @@ extern CollisionClock effectClock;
             break;
 
           case 1:
-            func_802A75E4(owner, best);
+            bounceEffectOnSweepHit(owner, best);
             callback = D_8007BD70->callback;
             if (callback != NULL)
           {
@@ -237,7 +237,7 @@ extern CollisionClock effectClock;
                 converted += *((f64 *) 0x2162D8);
               }
               spawnSurfaceEffect((f32) converted, &owner->pos, 3, best->id + 0x16);
-              func_802A1FCC(*((f32 *) 0x2162E0), (s32) (&effectMatrices), best->id, 0);
+              spawnEffectInstance(*((f32 *) 0x2162E0), (s32) (&effectMatrices), best->id, 0);
             }
             else
             {
@@ -283,8 +283,8 @@ extern CollisionClock effectClock;
   }
   if ((owner->speed != 0.0f) && ((!(D_8007BD70->states[owner->state].moveFlags & 2)) || (D_8007BD5C == 0)))
   {
-    owner->pos.x += owner->velocity.x * effectClock.step;
-    owner->pos.y += owner->velocity.y * effectClock.step;
-    owner->pos.z += owner->velocity.z * effectClock.step;
+    owner->pos.x += owner->velocity.x * pendingLevel.step;
+    owner->pos.y += owner->velocity.y * pendingLevel.step;
+    owner->pos.z += owner->velocity.z * pendingLevel.step;
   }
 }

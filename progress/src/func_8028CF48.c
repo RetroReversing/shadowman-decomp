@@ -1,4 +1,4 @@
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 double fabs(double);
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0xC]; f32 vx, vy, vz; u8 pad30[4]; u8 mtx[0x24]; } O28CF48;
 typedef struct { u8 pad0[0x74]; f32 unk74; u8 pad78[0x26]; s16 unk9E; u8 padA0[0x10]; f32 unkB0; f32 unkB4; } P28CF48;
@@ -35,7 +35,7 @@ void func_8028CF48(void)
     if (gPlayerActor->unk9E == 4) {
         speed = gPlayerActor->unkB0 * 0.1f;
     }
-    func_8023A0DC(0.0f, side, speed, dir, gPlayerMotion->mtx);
+    mtxMulPoint(0.0f, side, speed, dir, gPlayerMotion->mtx);
     sx = 0.0f; sy = 0.0f; sz = 0.0f;
     k = 0.93f;
     x += dir[0]; y += dir[1]; z += dir[2];

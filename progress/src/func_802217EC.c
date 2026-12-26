@@ -9,7 +9,7 @@ typedef struct {
 extern f32 D_8002D200;
 extern f32 D_8002D204;
 extern u8 D_8002C260[];
-void func_8021FB8C(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
+void queueTexRect(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 
 s32 func_802217EC(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 oy, u8 r, u8 g, u8 b, u8 a)
 {
@@ -26,7 +26,7 @@ s32 func_802217EC(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 o
         py = ((f32) y + (f32) font->glyphs[ch].y - oy) * sy + oy;
         px *= D_8002D200;
         py *= D_8002D204;
-        func_8021FB8C((s16) px, (s16) py, (s16) (font->glyphs[ch].w * sx * D_8002D200), (s16) (font->glyphs[ch].h * sy * D_8002D204),
+        queueTexRect((s16) px, (s16) py, (s16) (font->glyphs[ch].w * sx * D_8002D200), (s16) (font->glyphs[ch].h * sy * D_8002D204),
             font->glyphs[ch].w, font->glyphs[ch].h, image, NULL, 3, D_8002C260[font->u.head.is8bit != 0], r, g, b, a);
     }
     return font->u.m.widths[ch] + 1;

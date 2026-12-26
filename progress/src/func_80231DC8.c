@@ -1,15 +1,15 @@
 typedef struct { s16 type; s16 id; f32 x0, x1, y0, y1, z0, z1; } Zone;
 typedef struct { s32 current; u8 p0[8]; Zone *zones; s32 unk10; u8 p1[8]; s16 unk1C; u8 p2[4]; s16 count; } Level;
-extern Level *D_8005E9F0;
+extern Level *activeSkin;
 extern s32 D_8002C0F0;
 extern s32 D_8002D290[];
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern s32 D_8005E9CC;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern s32 D_8006973C;
 extern s32 gFragPool;
 extern s32 D_800753E4;
-extern s8 effectTarget[];
+extern s8 levelTarget[];
 extern char D_2022CC[];
 void func_801186D0(char *, char *, s32);
 void func_80220F7C(f32, f32, f32, char *);
@@ -21,11 +21,11 @@ void func_802D10F0(s32);
 
 void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
     char buf[0x28];
-    Zone *z = D_8005E9F0->zones;
+    Zone *z = activeSkin->zones;
     s32 i;
 
     i = 0;
-    while (i < D_8005E9F0->count) {
+    while (i < activeSkin->count) {
         if (D_8002C0F0 & 0x200) {
             if ((z->type >= 0 && z->type < 4) || z->type == 6 || z->type == 5) {
                 func_801186D0(buf, D_2022CC, D_8002D290[z->type]);
@@ -35,13 +35,13 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
         if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
             switch (z->type) {
             case 0:
-                if (D_8005E9F0->current != z->id) {
-                    modelSlotRequest(D_8005EA14, z->id, 1);
-                    D_8002D2B4 = z->id;
+                if (activeSkin->current != z->id) {
+                    modelSlotRequest(activeModelBank, z->id, 1);
+                    activeTeam = z->id;
                     func_80234780();
-                    if (D_8005E9F0->unk10 != 0) {
-                        gFragPool = D_8005E9F0->unk10;
-                        D_8006973C = D_8005E9F0->unk1C;
+                    if (activeSkin->unk10 != 0) {
+                        gFragPool = activeSkin->unk10;
+                        D_8006973C = activeSkin->unk1C;
                         func_80237AA8();
                     }
                     return;
@@ -51,7 +51,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 if (D_800753E4 == 0) {
                     func_802D10F0(z->id);
                 }
-                if (effectTarget[0x71] == -1 && D_800753E4 == 4) {
+                if (levelTarget[0x71] == -1 && D_800753E4 == 4) {
                     func_802D10F0(z->id);
                 }
                 break;

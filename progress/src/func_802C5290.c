@@ -15,11 +15,11 @@ typedef struct {
     s32 unk18;
 } State5290;
 extern State5290 D_8002DBD0;
-extern f32 D_8002D390[];
+extern f32 gRotationMatrix[];
 extern s32 gInputFlags;
 extern Obj5290 effectMatrices;
-extern Obj5290 effectTarget;
-void func_80239A3C(f32);
+extern Obj5290 levelTarget;
+void setYRotationMatrix(f32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802C0C58(s32);
 s32 func_802C54E4(void);
@@ -38,18 +38,18 @@ void func_802C5290(void) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218488;
         v.z = *(f32 *)0x21848C;
-        func_80239A3C(effectTarget.angle);
-        rotate5290(&v, D_8002D390, &effectTarget.vel);
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        setYRotationMatrix(levelTarget.angle);
+        rotate5290(&v, gRotationMatrix, &levelTarget.vel);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
         func_802C0C58(1);
         effectMatrices.unk22 = 0x40;
     } else if (func_802C54E4() != 0) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218490;
         v.z = *(f32 *)0x218494;
-        func_80239A3C(effectTarget.angle);
-        rotate5290(&v, D_8002D390, &effectTarget.vel);
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x14, 2);
+        setYRotationMatrix(levelTarget.angle);
+        rotate5290(&v, gRotationMatrix, &levelTarget.vel);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x14, 2);
         func_802C0C58(1);
     }
 }

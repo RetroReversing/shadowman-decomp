@@ -14,7 +14,7 @@ typedef struct {
 typedef struct { u8 pad00[0x24]; Vec pos; } Instance;
 extern void *glowTexture;
 extern Color effectColor;
-extern Instance effectTarget;
+extern Instance levelTarget;
 void *effectGetHandle(s32);
 void vecNormalize(Vec *);
 void mtxFromAngles(Vec *, Mtx43 *);
@@ -87,9 +87,9 @@ void effectDrawSwirl(EffectState *effect, Vec *trailPoints, s32 ageLimit, s32 sa
         drawPos.x = scaledVel.x * rot.m[0][0] + scaledVel.y * rot.m[0][1] + scaledVel.z * rot.m[0][2];
         drawPos.y = scaledVel.x * rot.m[1][0] + scaledVel.y * rot.m[1][1] + scaledVel.z * rot.m[1][2];
         drawPos.z = scaledVel.x * rot.m[2][0] + scaledVel.y * rot.m[2][1] + scaledVel.z * rot.m[2][2];
-        drawPos.x += effectTarget.pos.x;
-        drawPos.y += effectTarget.pos.y + 48.0f;
-        drawPos.z += effectTarget.pos.z;
+        drawPos.x += levelTarget.pos.x;
+        drawPos.y += levelTarget.pos.y + 48.0f;
+        drawPos.z += levelTarget.pos.z;
         if (glowTexture != 0)
             spriteAddBillboard(drawPos.x, drawPos.y, drawPos.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, glowTexture);
     }

@@ -19,7 +19,7 @@ s32 func_8010EA2C(void);
 s32 randomInt(void);
 void func_8010D6D8(void *, char *, u16 *);
 char *func_8010D6F8(void *, void *, u16);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
 
 char *func_80278900(Obj80278900 *obj) {
     char *list[20];
@@ -52,7 +52,7 @@ char *func_80278900(Obj80278900 *obj) {
             break;
         case 1:
             func_8010D6D8(list, D_800316C8, &count);
-            func_8023A0DC(0.0f, 0.0f, 1.0f, &dir, D_80075598.m);
+            mtxMulPoint(0.0f, 0.0f, 1.0f, &dir, D_80075598.m);
             if (dir.x * obj->x + dir.z * obj->z < 0.0f || randomInt() % 8 == type) {
                 func_8010D6D8(list, D_80031730, &count);
             }

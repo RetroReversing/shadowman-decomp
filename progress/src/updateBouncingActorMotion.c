@@ -30,13 +30,13 @@ typedef struct
   u8 pad00[8];
   Actor594A4 *actor;
 } Object594A4;
-extern f32 D_8002D390[3][3];
+extern f32 gRotationMatrix[3][3];
 extern s32 gFragDecaySteps;
-extern void func_80239A3C(f32);
+extern void setYRotationMatrix(f32);
 extern f32 func_802403D4(Vec594A4 *, Vec594A4 *, f32);
 extern void func_8026E4CC(Actor594A4 *, s32);
 extern void releaseSoundEntry(s8 *);
-extern s8 *func_80109918(Vec594A4 *, s32, u16);
+extern s8 *queuePointEffect(Vec594A4 *, s32, u16);
 extern s32 playPositionalSound(s16, Vec594A4 *, s32);
 inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
 {
@@ -72,8 +72,8 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = -((motion->travel - (*((f32 *) 0x2038A8))) * ((f32) motion->direction));
-    func_80239A3C(actor->angle);
-    rotate594A4(&rotated, &offset, D_8002D390);
+    setYRotationMatrix(actor->angle);
+    rotate594A4(&rotated, &offset, gRotationMatrix);
     actor->pos.x = rotated.x + motion->pos.x;
     actor->pos.y = rotated.y + motion->pos.y;
     actor->pos.z = rotated.z + motion->pos.z;
@@ -107,7 +107,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
         {
           func_8026E4CC(actor, 2);
         }
-        motion->effect = func_80109918(&actor->pos, 0x7F, 0xED);
+        motion->effect = queuePointEffect(&actor->pos, 0x7F, 0xED);
         motion->state = 3;
       }
       motion->travel += gFragVelocityScale + gFragVelocityScale;
@@ -119,8 +119,8 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
       offset.x = 0.0f;
       offset.y = 0.0f;
       offset.z = -((motion->travel - (*((f32 *) 0x2038D0))) * ((f32) motion->direction));
-      func_80239A3C(actor->angle);
-      rotate594A4(&rotated, &offset, D_8002D390);
+      setYRotationMatrix(actor->angle);
+      rotate594A4(&rotated, &offset, gRotationMatrix);
       actor->pos.x = rotated.x + motion->pos.x;
       actor->pos.y = rotated.y + motion->pos.y;
       actor->pos.z = rotated.z + motion->pos.z;

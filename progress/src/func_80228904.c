@@ -1,6 +1,6 @@
 s32 func_8021FDEC(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_802255C0(void);
-s32 func_80229F98(void);
+s32 updateTextWindow(void);
 void func_8022AD94(s32);
 s32 func_8022DEA0(void);
 void func_8022DEB0(void);
@@ -45,7 +45,7 @@ void func_80228904(void) {
             func_8022AD94(D_80059648);
             func_8022FE7C(D_80059644);
             func_8023040C(1);
-        } else if (func_80229F98() == 0) {
+        } else if (updateTextWindow() == 0) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;
         }
     }

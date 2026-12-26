@@ -12,11 +12,11 @@ extern s32 D_80044E90;
 extern Actor *D_8007BE7C;
 extern s32 D_24D44C;
 extern f32 gFragVelocityScale;
-extern Camera effectTarget;
-extern f32 D_8007BED0;
+extern Camera levelTarget;
+extern f32 effectHeight;
 extern View D_800453D8;
 extern s32 D_800458C0;
-void func_80239C38(Vec3 *, Mat33 *);
+void buildRotationMatrix(Vec3 *, Mat33 *);
 static inline void mulVec(Vec3 *o, Mat33 *m, Vec3 *v) {
     o->x = v->x * m->m[0][0] + v->y * m->m[0][1] + v->z * m->m[0][2];
     o->y = v->x * m->m[1][0] + v->y * m->m[1][1] + v->z * m->m[1][2];
@@ -33,21 +33,21 @@ void func_802C8DBC(void) {
     D_80044E90 = 1;
     anim = D_8007BE7C->track->anim;
     if (anim->kind == &D_24D44C) {
-        D_8007BED0 += anim->move.y * gFragVelocityScale;
-        effectTarget.rot.y += anim->move.y * gFragVelocityScale;
+        effectHeight += anim->move.y * gFragVelocityScale;
+        levelTarget.rot.y += anim->move.y * gFragVelocityScale;
         rot = D_8007BE7C->rot;
         rot.x += anim->move.x * gFragVelocityScale;
         rot.y += anim->move.y * gFragVelocityScale;
         rot.z += anim->move.z * gFragVelocityScale;
-        func_80239C38(&rot, &mtx.r);
+        buildRotationMatrix(&rot, &mtx.r);
         dir.z = D_8007BD94;
         mulVec(&out, &mtx.r, &dir);
     } else {
         mulVec(&out, &D_8007BE7C->mtx, &dir);
     }
-    D_800453D8.pos.x = effectTarget.pos.x = D_8007BE7C->pos.x + out.x;
-    D_800453D8.pos.y = effectTarget.pos.y = D_8007BE7C->pos.y + out.y - D_800458C0;
-    effectTarget.unk10 = 0;
-    D_800453D8.pos.z = effectTarget.pos.z = D_8007BE7C->pos.z + out.z;
+    D_800453D8.pos.x = levelTarget.pos.x = D_8007BE7C->pos.x + out.x;
+    D_800453D8.pos.y = levelTarget.pos.y = D_8007BE7C->pos.y + out.y - D_800458C0;
+    levelTarget.unk10 = 0;
+    D_800453D8.pos.z = levelTarget.pos.z = D_8007BE7C->pos.z + out.z;
 }
 

@@ -32,11 +32,11 @@ extern s32 glowTexture;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 void drawTrailSegment(void *, void *, f32, s32, s32, s32, s32, void *);
 void func_8025DAB8(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void drawEffectObject(void *, s32, s32, s32);
 
 void func_802AE290(Obj_AE290 *arg0)
 {
@@ -74,7 +74,7 @@ void func_802AE290(Obj_AE290 *arg0)
     }
     draw.pos = arg0->pos;
     draw.rot = arg0->rot;
-    draw.unk64 = func_802968C0(0x11, 0.0f);
+    draw.unk64 = effectSampleTexture(0x11, 0.0f);
     draw.unk6C = 0;
     draw.unk68 = 0;
     draw.unk70 = 0xFF;
@@ -82,6 +82,6 @@ void func_802AE290(Obj_AE290 *arg0)
     func_8025DAB8(&draw.rot.x, draw.mtx);
     dead = ((arg0->unk30 / arg0->unk2C) * 255.0f);
     func_8025DCDC(draw.unk70, (u8)dead, (u8)dead, (u8)dead);
-    func_8025DD7C(&draw, 6, 0x46, -1);
+    drawEffectObject(&draw, 6, 0x46, -1);
   }
 }

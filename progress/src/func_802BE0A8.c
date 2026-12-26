@@ -8,9 +8,9 @@ s32 func_802BDF08(f32, f32, f32, void *, f32);
 extern Node802BE0A8 *D_8002E0A4;
 extern f32 effectParticleIds;
 extern s32 D_8005E9D8;
-extern Hdr802BE0A8 *D_8005E9F0;
+extern Hdr802BE0A8 *activeSkin;
 extern s32 D_8005E9F4;
-extern Pos802BE0A8 effectTarget;
+extern Pos802BE0A8 levelTarget;
 
 void func_802BE0A8(void) {
     s32 i;
@@ -20,8 +20,8 @@ void func_802BE0A8(void) {
 
     D_8005E9F4 = 0;
     D_8005E9D8 = 0;
-    count = D_8005E9F0->count;
-    rec = D_8005E9F0->recs;
+    count = activeSkin->count;
+    rec = activeSkin->recs;
     i = 0;
     if (count > 0) {
         f32 off = *(f32 *)0x218168;
@@ -29,7 +29,7 @@ void func_802BE0A8(void) {
         do {
             switch (rec->type) {
             case 2:
-                if (func_802BDF08(effectTarget.x, effectTarget.y - off, effectTarget.z, &rec->box, radius)) {
+                if (func_802BDF08(levelTarget.x, levelTarget.y - off, levelTarget.z, &rec->box, radius)) {
                     if (D_8005E9F4 == 0) {
                         effectParticleIds = rec->box.maxY;
                         D_8005E9F4 = 1;
@@ -39,7 +39,7 @@ void func_802BE0A8(void) {
                 }
                 break;
             case 6:
-                if (func_802BDF08(effectTarget.x, effectTarget.y - off, effectTarget.z, &rec->box, radius)) {
+                if (func_802BDF08(levelTarget.x, levelTarget.y - off, levelTarget.z, &rec->box, radius)) {
                     if (D_8005E9F4 == 0) {
                         D_8005E9F4 = 1;
                         effectParticleIds = rec->box.maxY;
@@ -56,7 +56,7 @@ void func_802BE0A8(void) {
     }
     node = D_8002E0A4;
     if (node != NULL) {
-        Pos802BE0A8 *pos = &effectTarget;
+        Pos802BE0A8 *pos = &levelTarget;
         f32 off2 = *(f32 *)0x218170;
         do {
             Box802BE0A8 *box = node->box;

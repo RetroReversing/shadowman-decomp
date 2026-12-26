@@ -6,7 +6,7 @@ extern GfxCmd *D_800569A4;
 extern f32 D_8002D204;
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
-extern s32 D_8002C240;
+extern s32 frameBufferIndex;
 extern ViewportData D_8002C100;
 extern ViewportData D_80059820[];
 
@@ -31,7 +31,7 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
         gSPViewport(D_80056998++, &D_8002C100);
         gSPViewport(D_800569A4++, &D_8002C100);
     } else {
-        tab = D_80059820; vp = &tab[D_8002C240];
+        tab = D_80059820; vp = &tab[frameBufferIndex];
         vp->vscale[2] = 0x3FF;
         vp->vtrans[3] = 0;
         vp->vtrans[2] = 0;

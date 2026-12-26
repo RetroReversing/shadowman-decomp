@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80297254();
-extern char effectClock[];
+extern char pendingLevel[];
 
 void func_8026D780(s32 arg0) {
     char *__base_D_8007DB78;
     void *temp_a0;
     void *temp_s0;
 
-    __base_D_8007DB78 = effectClock;
+    __base_D_8007DB78 = pendingLevel;
     temp_s0 = (arg0 * 4) + __base_D_8007DB78;
     temp_a0 = M2C_FIELD(temp_s0, void **, 0x38);
     if (temp_a0 != NULL) {

@@ -24,7 +24,7 @@ extern Texture *glowTexture;
 extern Vec3f effectSourcePoints;
 extern Texture D_80036B9C;
 extern u8 effectMatrices[];
-extern GameState effectClock;
+extern GameState pendingLevel;
 
 void func_802A2E54(Spark *arg0) {
     Vec3f pos;
@@ -46,19 +46,19 @@ void func_802A2E54(Spark *arg0) {
     f32 alphaStep;
 
     transformPointByMatrix(effectMatrices, arg0->bone, &effectSourcePoints, &pos);
-    arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * effectClock.dt;
-    arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * effectClock.dt;
-    arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * effectClock.dt;
-    arg0->pos.x += arg0->vel.x * effectClock.dt;
-    arg0->pos.y += arg0->vel.y * effectClock.dt;
-    arg0->pos.z += arg0->vel.z * effectClock.dt;
-    arg0->life -= effectClock.dt;
+    arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * pendingLevel.dt;
+    arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * pendingLevel.dt;
+    arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * pendingLevel.dt;
+    arg0->pos.x += arg0->vel.x * pendingLevel.dt;
+    arg0->pos.y += arg0->vel.y * pendingLevel.dt;
+    arg0->pos.z += arg0->vel.z * pendingLevel.dt;
+    arg0->life -= pendingLevel.dt;
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }
-    arg0->vel.x *= 0.85f / effectClock.dt;
-    arg0->vel.y *= 0.85f / effectClock.dt;
-    arg0->vel.z *= 0.85f / effectClock.dt;
+    arg0->vel.x *= 0.85f / pendingLevel.dt;
+    arg0->vel.y *= 0.85f / pendingLevel.dt;
+    arg0->vel.z *= 0.85f / pendingLevel.dt;
     tex = (Texture *)effectGetHandle(0x17);
     glowTexture = tex;
     if (tex != NULL) {

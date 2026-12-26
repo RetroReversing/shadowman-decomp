@@ -20,7 +20,7 @@ s32 func_8022C730(s16, s32, s32);
 void func_802397D0(void *);
 void func_8023981C(void *);
 void func_802398C8(void *, void *, void *);
-volatile unsigned int func_8023AFD0(void *arg0);
+volatile unsigned int updateObjectMotion(void *arg0);
 void applyActorScale(void *);
 s32 func_80268AF8(s32);
 
@@ -45,7 +45,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             }
             obj->unk24 = D_8007BE38;
             func_802397D0(stepHeightState + 0x3C);
-            func_8023AFD0(obj);
+            updateObjectMotion(obj);
             applyActorScale(obj);
             func_802398C8(&effectMatrices.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
             func_802398C8(stepHeightState + 0x3C, sp10, stepHeightState + 0x3C);

@@ -1,5 +1,5 @@
 u32 randomInt(void);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 f32 func_802759C4(f32);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawnEffectNode(f32 *, f32 *, void *, s32, s32, s32);
@@ -9,7 +9,7 @@ extern u8 *gPlayerActor;
 
 typedef struct { f32 x, y, z; } V2866B0;
 typedef struct { u8 pad[0x24]; V2866B0 pos; } G2866B0;
-extern G2866B0 effectTarget;
+extern G2866B0 levelTarget;
 
 static inline s32 rand2866B0(u16 n) {
     return (s32)randomInt() % n;
@@ -29,7 +29,7 @@ void func_802866B0(f32 x, f32 height) {
     zero = off.x;
     off.y = *(f32 *)(gPlayerMotion + 0x1C) - *(f32 *)0x214F70;
     *(s32 *)&off.z = 0;
-    func_8023A0DC(x, zero, 165.0f, &pos.x, gPlayerMotion + 0x34);
+    mtxMulPoint(x, zero, 165.0f, &pos.x, gPlayerMotion + 0x34);
     pos.x += *(f32 *)(gPlayerMotion + 0x24);
     pos.y += *(f32 *)(gPlayerMotion + 0x28) + height;
     pos.z += *(f32 *)(gPlayerMotion + 0x2C);
@@ -40,10 +40,10 @@ void func_802866B0(f32 x, f32 height) {
     rx = rand2866B0(60) + 1;
     ry = rand2866B0(60);
     rx -= *(f32 *)0x214F7C;
-    dir.x = (effectTarget.pos.x - *(f32 *)(gPlayerMotion + 0x24)) + rx;
+    dir.x = (levelTarget.pos.x - *(f32 *)(gPlayerMotion + 0x24)) + rx;
     temp = (f32)(ry + 1) - *(f32 *)0x214F7C;
-    dir.y = (effectTarget.pos.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x214F80) + temp;
-    dir.z = effectTarget.pos.z - *(f32 *)(gPlayerMotion + 0x2C) - rx;
+    dir.y = (levelTarget.pos.y - *(f32 *)(gPlayerMotion + 0x28) - *(f32 *)0x214F80) + temp;
+    dir.z = levelTarget.pos.z - *(f32 *)(gPlayerMotion + 0x2C) - rx;
     dir.y = func_802759C4(dir.y);
     spawnEffectNode(&pos.x, &dir.x, D_00217BAC, 0, 1, gPlayerActor[0x40]);
 }

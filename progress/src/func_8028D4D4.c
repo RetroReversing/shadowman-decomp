@@ -1,10 +1,10 @@
 typedef struct { f32 x, y, z; } V3;
-void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void mtxMulPoint(f32, f32, f32, V3 *, void *);
 s32 transformPointByMatrix();
 s32 spawnEffectNode();
 extern s32 D_217BCC;
 extern char *gPlayerMotion;
-extern char effectTarget[];
+extern char levelTarget[];
 extern s32 D_8007AF84;
 extern char *gPlayerActor;
 void func_8028D4D4(void)
@@ -25,9 +25,9 @@ void func_8028D4D4(void)
     zero.x = zero.y = zero.z = z;
     transformPointByMatrix(D_8007AF84, 0xF, &zero, &res);
     k = *(f32 *)0x215428;
-    func_8023A0DC(z, z, k, &out, gPlayerMotion + 0x34);
+    mtxMulPoint(z, z, k, &out, gPlayerMotion + 0x34);
   }
-  base = effectTarget;
+  base = levelTarget;
   delta.x = *(f32 *)(base + 0x24) - *(f32 *)(gPlayerMotion + 0x24);
   delta.y = *(f32 *)(base + 0x28) - *(f32 *)(gPlayerMotion + 0x28) - k;
   delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(gPlayerMotion + 0x2C);

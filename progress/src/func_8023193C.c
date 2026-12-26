@@ -1,4 +1,4 @@
-extern s32 func_8023A0DC(f32, f32, f32, f32 *, void *);
+extern s32 mtxMulPoint(f32, f32, f32, f32 *, void *);
 extern u8 *stepHeightState;
 
 s32 func_8023193C(f32 *arg0) {
@@ -8,7 +8,7 @@ s32 func_8023193C(f32 *arg0) {
     f32 k;
     s32 ret;
     ret = 1;
-    func_8023A0DC(arg0[0] - ((f32 *)stepHeightState)[0], arg0[1] - ((f32 *)stepHeightState)[1], arg0[2] - ((f32 *)stepHeightState)[2], out, stepHeightState + 0x3C);
+    mtxMulPoint(arg0[0] - ((f32 *)stepHeightState)[0], arg0[1] - ((f32 *)stepHeightState)[1], arg0[2] - ((f32 *)stepHeightState)[2], out, stepHeightState + 0x3C);
     w = arg0[3];
     if (out[2] + w <= 0.0f) {
         return 1;

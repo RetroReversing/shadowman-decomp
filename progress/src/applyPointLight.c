@@ -72,7 +72,7 @@ typedef struct
   u8 padC[0x14];
   s16 groupCount;
 } LitMap;
-extern LitMap *D_8005E9F0;
+extern LitMap *activeSkin;
 extern LitColor *D_8005E9F8;
 extern Vec3f D_8005EA30;
 extern LitWorld *sweepMesh;
@@ -121,8 +121,8 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   pos.x -= D_8005EA30.x;
   pos.y -= D_8005EA30.y;
   pos.z -= D_8005EA30.z;
-  group = D_8005E9F0->groups;
-  for (i = 0; i < D_8005E9F0->groupCount; i++, group++)
+  group = activeSkin->groups;
+  for (i = 0; i < activeSkin->groupCount; i++, group++)
   {
     f32 rad;
     d.x = group->x - pos.x;

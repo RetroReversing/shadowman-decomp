@@ -19,7 +19,7 @@ s32 playStepperEffect();
 s32 func_80268AF8();
 s32 func_80268E6C();
 extern char D_209890[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern f32 gFragVelocityScale;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
@@ -38,7 +38,7 @@ void func_802CC1F0(void) {
     if (!(gEffectFlags & 4)) {
         if (D_800755F8 != 0) {
             __base_D_209890 = D_209890;
-            if (M2C_FIELD(((D_80074BB0 * 0x34) + __base_D_209890), s16 *, 8) == 0) {
+            if (M2C_FIELD(((currentLevel * 0x34) + __base_D_209890), s16 *, 8) == 0) {
                 temp_s0 = func_80268E6C(2, (s32) -(gFragVelocityScale * *(f32 *)0x2186F0));
                 if ((func_80108B30() == 0) && (func_80268AF8(2) < 0x1388) && (func_80268AF8(2) >= 0xFA1)) {
                     temp_ret = randomInt();

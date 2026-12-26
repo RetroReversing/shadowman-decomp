@@ -56,25 +56,25 @@ extern s32 D_8004563C;
 extern SceneIndex D_80045640[];
 extern u8 D_8004566C[];
 extern Block45930 D_80045930;
-extern s32 D_8005EA14, sweepContactCount;
+extern s32 activeModelBank, sweepContactCount;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, cameraTargetIndex;
-extern s32 D_80074BB0, D_800752D0;
+extern s32 currentLevel, D_800752D0;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
 extern Anim effectMatrices;
 extern void *D_80075560;
-extern Instance effectTarget;
+extern Instance levelTarget;
 extern s32 D_800755F8;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
 extern Vec D_8007BDA8, effectAnchorPos;
-extern IVec D_8007BDE8, D_8007BE68, D_8007BEB8;
+extern IVec gPendingLockOnTargets, D_8007BE68, D_8007BEB8;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE2C, D_8007BE7C;
-extern struct { s32 x, y; } D_8007BE98;
-extern Save effectClock;
+extern struct { s32 x, y; } gLockOnTargets;
+extern Save pendingLevel;
 extern u8 D_8007DB79, D_8007DC04, D_8007DC05;
 
 void *func_801043F8(s32, s32, s32);
@@ -86,7 +86,7 @@ void queueEffectRequest(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 entryHasStatus(s32);
 void updateWaterSurfaceEffects(void);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 void func_802BDFA8(f32, f32, f32);
 void func_802BE0A8(f32, f32, f32);
 void func_802BF468(s32);
@@ -101,28 +101,28 @@ void func_802BFE08(void)
     s16 index;
     Slot *slot;
 
-    D_8007BD98 = D_209890[D_80074BB0].kind;
-    if (D_80074BB0 == 8 && D_21A15C[D_800305B8].kind == 0x10) {
-        effectTarget.pos.x = 21586.0f;
-        effectTarget.pos.y = 2763.0f;
-        effectTarget.pos.z = -2300.0f;
+    D_8007BD98 = D_209890[currentLevel].kind;
+    if (currentLevel == 8 && D_21A15C[D_800305B8].kind == 0x10) {
+        levelTarget.pos.x = 21586.0f;
+        levelTarget.pos.y = 2763.0f;
+        levelTarget.pos.z = -2300.0f;
     }
-    if (D_209890[D_80074BB0].kind == 0) D_8004563C = 1;
+    if (D_209890[currentLevel].kind == 0) D_8004563C = 1;
     else D_8004563C = 0;
-    D_80045930.m8 = &effectTarget;
+    D_80045930.m8 = &levelTarget;
     D_80045930.mC = &effectMatrices;
-    D_80045930.m1C = &effectTarget;
+    D_80045930.m1C = &levelTarget;
     D_80045930.m20 = &effectMatrices;
     func_8023DCBC(D_800374B4);
     D_800752D0 = 0;
-    effectTarget.anim = &effectMatrices;
+    levelTarget.anim = &effectMatrices;
     effectMatrices.m30 = D_8003A4F4;
     effectMatrices.m34 = D_800374B4;
     effectMatrices.m0 = effectMatrices.m2 = effectMatrices.m4 = -1;
     effectMatrices.m1E = effectMatrices.m20 = effectMatrices.m22 = -1;
-    queueEffectRequest(&effectTarget, &effectMatrices, 1, 0xA, 0, 2);
+    queueEffectRequest(&levelTarget, &effectMatrices, 1, 0xA, 0, 2);
     D_800755F8 = 0;
-    if (D_209890[D_80074BB0].kind == 0) {
+    if (D_209890[currentLevel].kind == 0) {
         D_8007BDF8 = 0;
         index = D_80045640[D_8004563C].index;
         D_80030E40.flags = 0;
@@ -132,26 +132,26 @@ void func_802BFE08(void)
         if (D_80045640[D_8004563C].index != -1) index = D_80045640[D_8004563C].index;
         else index = D_80044EA0[D_8007DB79];
         D_80030E40.flags = D_8004566C[D_8007DB79];
-        if (D_80030E40.flags & 1) func_8026E26C(0x40);
-        if (D_80030E40.flags & 2) func_8026E26C(0x41);
-        if (D_80030E40.flags & 4) func_8026E26C(0x42);
-        if (D_80030E40.flags & 8) func_8026E26C(0x43);
+        if (D_80030E40.flags & 1) setGameFlag(0x40);
+        if (D_80030E40.flags & 2) setGameFlag(0x41);
+        if (D_80030E40.flags & 4) setGameFlag(0x42);
+        if (D_80030E40.flags & 8) setGameFlag(0x43);
     }
-    D_80045438 = effectTarget.m34;
-    effectTarget.m68 = 0;
-    effectTarget.m30 = 1.0f;
-    if (D_80074BB0 == 0x10 && (entryHasStatus(0x10) + entryHasStatus(0x11) + entryHasStatus(0x1C) == 3 || D_8007DC04 == 4)) {
+    D_80045438 = levelTarget.m34;
+    levelTarget.m68 = 0;
+    levelTarget.m30 = 1.0f;
+    if (currentLevel == 0x10 && (entryHasStatus(0x10) + entryHasStatus(0x11) + entryHasStatus(0x1C) == 3 || D_8007DC04 == 4)) {
         if (D_8004563C < 2) {
             index = 5;
             D_8007BDF8 = 0;
             D_8007BD98 = 0;
         }
     }
-    effectTarget.model = func_801043F8(0x8D40, 2, 0);
+    levelTarget.model = func_801043F8(0x8D40, 2, 0);
     D_80075560 = func_801043F8(0xA28, 2, 0);
-    effectTarget.m80 = func_8021DD0C(D_8004AE48, index);
+    levelTarget.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
-    if (D_209890[D_80074BB0].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
+    if (D_209890[currentLevel].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
     effectMatrices.count = *effectMatrices.m48;
     effectMatrices.m40 = func_801043F8(effectMatrices.count * 0x40, 2, 0);
     effectMatrices.m44 = func_801043F8(effectMatrices.count * 0x30, 2, 0);
@@ -177,35 +177,35 @@ void func_802BFE08(void)
     D_80072C04 = 0xF;
     D_80072BD0 = 0x10;
     D_80072BC0 = 0x11;
-    func_8023EC64(effectTarget.model, &effectMatrices);
-    effectTarget.m7E |= 0xC;
-    applyActorScale(&effectTarget);
+    func_8023EC64(levelTarget.model, &effectMatrices);
+    levelTarget.m7E |= 0xC;
+    applyActorScale(&levelTarget);
     effectMatrices.m0 = -1;
     effectMatrices.m2 = -1;
-    queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0, 2);
-    func_8023CEE0(&effectTarget, &effectMatrices);
-    modelSlotRequest(D_8005EA14, effectTarget.room, 1);
-    func_802BDFA8(effectTarget.pos.x, effectTarget.pos.y, effectTarget.pos.z);
-    func_802BE0A8(effectTarget.pos.x, effectTarget.pos.y, effectTarget.pos.z);
-    if (effectClock.m23 == 0) {
+    queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0, 2);
+    func_8023CEE0(&levelTarget, &effectMatrices);
+    modelSlotRequest(activeModelBank, levelTarget.room, 1);
+    func_802BDFA8(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z);
+    func_802BE0A8(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z);
+    if (pendingLevel.m23 == 0) {
         updateWaterSurfaceEffects();
         func_802CC1F0();
     }
-    if (D_80074BB0 == 0x14 || effectClock.m8D == 0) {
+    if (currentLevel == 0x14 || pendingLevel.m8D == 0) {
         D_80075F58.m4 = -1;
         D_80075F58.m6 = -1;
         D_80075F58.m8 = -1;
         D_80075F58.mA = -1;
     }
     D_8007BE2C = 0;
-    D_8007BE98.x = D_8007BE98.y = 0;
-    D_8007BDE8.x = D_8007BDE8.y = 0;
-    D_8007BDE8.z = 0;
-    effectTarget.rot.x = 0.0f;
-    effectTarget.rot.y = 0.0f;
-    effectTarget.rot.z = 0.0f;
-    D_8007BDA8 = effectTarget.rot;
-    effectAnchorPos = effectTarget.pos;
+    gLockOnTargets.x = gLockOnTargets.y = 0;
+    gPendingLockOnTargets.x = gPendingLockOnTargets.y = 0;
+    gPendingLockOnTargets.z = 0;
+    levelTarget.rot.x = 0.0f;
+    levelTarget.rot.y = 0.0f;
+    levelTarget.rot.z = 0.0f;
+    D_8007BDA8 = levelTarget.rot;
+    effectAnchorPos = levelTarget.pos;
     D_8002DBD0.f18 = 0;
     D_8002DBD0.f08 = 0;
     D_8002DBD0.f00 = 0;
@@ -216,7 +216,7 @@ void func_802BFE08(void)
     D_8002DBD0.f14 = -1;
     D_80044E80 = 0;
     sweepContactCount = 0;
-    effectTarget.model->m12 = 0x82;
+    levelTarget.model->m12 = 0x82;
     D_8004541C.m0 = 0;
     for (i = 0; i < 15; i++) {
         slot = &D_80044EB0[i];
@@ -235,7 +235,7 @@ void func_802BFE08(void)
     D_8007BEB8.z = 0;
     D_8007BE7C = 0;
     D_8007BDF4 = 0;
-    effectTarget.m78 = (effectTarget.m78 & 0xFFF8) | 2;
-    D_80075510->m8 = &effectTarget;
-    if (D_209890[D_80074BB0].kind == 2) effectTarget.room = -1;
+    levelTarget.m78 = (levelTarget.m78 & 0xFFF8) | 2;
+    D_80075510->m8 = &levelTarget;
+    if (D_209890[currentLevel].kind == 2) levelTarget.room = -1;
 }

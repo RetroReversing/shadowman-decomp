@@ -57,19 +57,19 @@ typedef struct {
 extern Obj *gPlayerActor;
 extern Cam *gPlayerMotion;
 extern Node *pathNodes;
-extern S_D_80075568_Layout effectTarget;
+extern S_D_80075568_Layout levelTarget;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
 extern f32 D_8007B0F4;
-extern f32 D_8002D390;
+extern f32 gRotationMatrix;
 extern f32 D_80031C6C;
 
 s32 randomInt(void);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
-void func_80239A3C(f32);
+void setYRotationMatrix(f32);
 void func_80239A94(f32);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void mtxMulPoint(f32, f32, f32, f32 *, void *);
 void func_80270090(u8);
 void func_80270E0C(f32);
 f32 func_802712B0(f32, f32);
@@ -85,7 +85,7 @@ void updatePlayerDamage(void);
 void func_8027A428(void);
 void func_8027A7B0(s32, void *);
 void func_8027AAB0(f32, f32, f32, f32);
-void func_8027ACC4(f32, f32, f32);
+void spawnAimSparkBurst(f32, f32, f32);
 extern f32 fabsf(f32);
 extern f64 fabs(f64);
 
@@ -132,13 +132,13 @@ void func_80279A60(void) {
     }
     if (gPlayerActor->kind == 0x33) {
         D_8007B0F8 = 1;
-        func_8023A0DC(0.0f, 0.0f, 187.0f, &pos.x, gPlayerMotion->m34);
+        mtxMulPoint(0.0f, 0.0f, 187.0f, &pos.x, gPlayerMotion->m34);
         pos.x += gPlayerMotion->x24;
         pos.y += gPlayerMotion->y28 - *(f32 *)0x214400;
         pos.z += gPlayerMotion->z2C;
-        func_80239A3C(gPlayerMotion->f1C + *(f32 *)0x214404);
+        setYRotationMatrix(gPlayerMotion->f1C + *(f32 *)0x214404);
         func_80239A94(gPlayerMotion->f20 + *(f32 *)0x214408);
-        func_802397D0(&D_8002D390);
+        func_802397D0(&gRotationMatrix);
         func_8023981C(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;
     }
@@ -157,9 +157,9 @@ void func_80279A60(void) {
                 }
                 if (!(gPlayerActor->m96 & 3)) {
                     if (gPlayerActor->kind == 8) {
-                        func_8027ACC4(*(f32 *)0x214410, *(f32 *)0x214414, -310.0f);
+                        spawnAimSparkBurst(*(f32 *)0x214410, *(f32 *)0x214414, -310.0f);
                     } else {
-                        func_8027ACC4(*(f32 *)0x214418, *(f32 *)0x21441C, -187.0f);
+                        spawnAimSparkBurst(*(f32 *)0x214418, *(f32 *)0x21441C, -187.0f);
                     }
                 }
             }
@@ -260,9 +260,9 @@ void func_80279A60(void) {
         if (r != k) {
                 gPlayerActor->vD0 = 0.0f;
             gPlayerActor->vC8 = 0.0f;
-            gPlayerActor->x70 = effectTarget.pos.x;
-            gPlayerActor->y74 = effectTarget.pos.y;
-            gPlayerActor->z78 = effectTarget.pos.z;
+            gPlayerActor->x70 = levelTarget.pos.x;
+            gPlayerActor->y74 = levelTarget.pos.y;
+            gPlayerActor->z78 = levelTarget.pos.z;
             gPlayerActor->m94 = 2;
             gPlayerActor->mA0 = 6;
         }
@@ -270,9 +270,9 @@ void func_80279A60(void) {
             if (gPlayerActor->mA6 != 0 || D_8007B0F0 != k) {
                 gPlayerActor->m94 = 1;
                 gPlayerActor->vD0 = 0.0f;
-                gPlayerActor->x70 = effectTarget.pos.x;
-                gPlayerActor->y74 = effectTarget.pos.y;
-                gPlayerActor->z78 = effectTarget.pos.z;
+                gPlayerActor->x70 = levelTarget.pos.x;
+                gPlayerActor->y74 = levelTarget.pos.y;
+                gPlayerActor->z78 = levelTarget.pos.z;
                 gPlayerActor->mA0 = 2;
             }
                 if (gPlayerActor->mA6 == 0 && (D_8007B0F4 == *(f32 *)0x21445C || D_8007B0F0 == *(f32 *)0x21445C)) {

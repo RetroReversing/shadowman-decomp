@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023567C(void *, M2C_UNK);             /* extern */
+M2C_UNK runSweepMove(void *, M2C_UNK);             /* extern */
 extern void *gPlayerMotion;
 extern void *D_8007AF98;
 extern f32 D_8007AFEC;
@@ -107,7 +107,7 @@ void func_80273C5C(void) {
         (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m10) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gPlayerMotion)->mC);
         (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m14) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gPlayerMotion)->m10);
         (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m18) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gPlayerMotion)->m14);
-        func_8023567C(temp_s1, 0);
+        runSweepMove(temp_s1, 0);
         D_8007AFEC = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m54);
         D_8007AFF0 = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m58);
         D_8007AFF4 = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m5C);

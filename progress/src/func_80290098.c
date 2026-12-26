@@ -14,7 +14,7 @@ typedef struct {
 extern Obj_80290098 *gPlayerMotion;
 extern Unk_80290098 *gPlayerActor;
 u32 randomInt(void);
-void func_8023A0DC(f32, f32, f32, V3_80290098 *, f32 *);
+void mtxMulPoint(f32, f32, f32, V3_80290098 *, f32 *);
 void applyActorScale(void *);
 void func_80270E0C(f32);
 void func_802737DC(void);
@@ -25,7 +25,7 @@ void func_80290098(f32 arg0) {
     f32 zero = 0.0f;
 
     applyActorScale(gPlayerMotion);
-    func_8023A0DC(zero, zero, arg0, &out, gPlayerMotion->mtx);
+    mtxMulPoint(zero, zero, arg0, &out, gPlayerMotion->mtx);
     playerApplyMoveStep(out.x, gPlayerMotion->pos.y, out.z, 0x60);
     if (gPlayerActor->unk39 != 0) {
         gPlayerMotion->pos.x = zero;

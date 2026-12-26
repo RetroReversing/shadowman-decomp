@@ -18,13 +18,13 @@ extern s32 D_80059858;
 extern s32 D_8005985C;
 extern s32 D_80059860;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_8022F130(void) {
     M2C_UNK *__base_D_80075568;
     M2C_UNK *__base_D_80075518;
     D_8002D250 = 0;
-    __base_D_80075568 = &effectTarget;
+    __base_D_80075568 = &levelTarget;
     D_80059858 = M2C_FIELD(__base_D_80075568, s32 *, 0x64);
     D_80059840 = M2C_FIELD(__base_D_80075568, s32 *, 0x80);
     __base_D_80075518 = &effectMatrices;

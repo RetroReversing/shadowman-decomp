@@ -39,7 +39,7 @@ struct Obj {
     f32 m88;
 };
 
-s32 func_80109918(Vec3 *, s32, s32);
+s32 queuePointEffect(Vec3 *, s32, s32);
 void releaseSoundEntry(s32);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
@@ -58,7 +58,7 @@ void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
 extern s32 effectSourcePoints;
 extern s16 D_00216BC6;
-extern f32 effectClock[];
+extern f32 pendingLevel[];
 
 void func_802AF0B8(Obj *arg0) {
     f32 sp20[3];
@@ -78,25 +78,25 @@ void func_802AF0B8(Obj *arg0) {
         releaseProjectile(arg0);
         return;
     }
-    arg0->timer -= effectClock[5];
+    arg0->timer -= pendingLevel[5];
     if (arg0->timer <= 0.0f) {
         arg0->timer = 0.0f;
     }
     switch (arg0->state) {
     case 0:
         if (arg0->handle == 0) {
-            arg0->handle = func_80109918(&arg0->pos, 0x7F, D_00216BC6);
+            arg0->handle = queuePointEffect(&arg0->pos, 0x7F, D_00216BC6);
         }
         for (i = 0; i < 10; i++) {
             if (list->parts[i] != NULL) {
                 p = list->parts[i];
                 p->prev = p->pos;
                 sp50 = p->pos;
-                p->rot.x += effectClock[5] * 0.008f;
-                p->rot.y += effectClock[5] * 0.008f;
-                p->rot.z += effectClock[5] * 0.008f;
+                p->rot.x += pendingLevel[5] * 0.008f;
+                p->rot.y += pendingLevel[5] * 0.008f;
+                p->rot.z += pendingLevel[5] * 0.008f;
                 if (arg0->timer >= 260.0f) {
-                    f32 f = func_8011BA50(1.1f, effectClock[5]);
+                    f32 f = func_8011BA50(1.1f, pendingLevel[5]);
                     sp50.x *= f;
                     sp50.y *= f;
                     sp50.z *= f;
@@ -127,7 +127,7 @@ void func_802AF0B8(Obj *arg0) {
                 f32 f;
                 p = list->parts[i];
                 p->prev = p->pos;
-                f = func_8011BA50(0.925f, effectClock[5]);
+                f = func_8011BA50(0.925f, pendingLevel[5]);
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;
@@ -187,8 +187,8 @@ void func_802AF0B8(Obj *arg0) {
                 }
             }
         }
-        arg0->m20 += effectClock[5] * 0.15f;
-        arg0->m88 += effectClock[5] * 20.0f;
+        arg0->m20 += pendingLevel[5] * 0.15f;
+        arg0->m88 += pendingLevel[5] * 20.0f;
         break;
     }
     if (arg0->timer <= 0.0f) {

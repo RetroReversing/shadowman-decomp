@@ -26,7 +26,7 @@ extern void func_8011BFB0(char *, const char *);
 extern void queueSprite(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void drawTextString(const void *, char *, s32, s32, s32, Color, f32, f32);
-extern const char *func_802DB2C4(u16);
+extern const char *lookupItemLabel(u16);
 extern const u8 D_100F80[];
 extern const char D_20B078[], D_20B210[], D_20B280[];
 extern s32 D_8002C11C;
@@ -39,7 +39,7 @@ extern VideoConfig D_8006A4D0;
 extern s32 *D_80074C20;
 extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
 extern u32 D_80074C40;
-extern MenuState effectClock;
+extern MenuState pendingLevel;
 extern u8 D_8007DC06;
 
 void func_8025E214(void) {
@@ -88,11 +88,11 @@ void func_8025E214(void) {
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
             case 0:
-                func_801186D0(text, D_20B210, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), D_80030BEC[effectClock.language], func_802DB2C4(D_8006A4D0.values[6]), D_80030C04[effectClock.language]);
+                func_801186D0(text, D_20B210, lookupItemLabel(D_8006A4D0.values[8]), lookupItemLabel(D_8006A4D0.values[9]), D_80030BEC[pendingLevel.language], lookupItemLabel(D_8006A4D0.values[6]), D_80030C04[pendingLevel.language]);
                 textY = 200;
                 break;
             case 1:
-                func_801186D0(text, D_20B280, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), func_802DB2C4(D_8006A4D0.values[6]), D_80030C1C[D_8007DC06]);
+                func_801186D0(text, D_20B280, lookupItemLabel(D_8006A4D0.values[8]), lookupItemLabel(D_8006A4D0.values[9]), lookupItemLabel(D_8006A4D0.values[6]), D_80030C1C[D_8007DC06]);
                 textY = 205;
                 break;
             }

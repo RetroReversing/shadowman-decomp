@@ -25,7 +25,7 @@ extern Tbl D_212078[];
 extern s32 gFragTimeSteps[];
 extern u16 D_80052776;
 extern Player *gPlayerMotion;
-extern Player effectTarget;
+extern Player levelTarget;
 extern Glob *gPlayerActor;
 
 s32 func_8010BCF4(Actor *);
@@ -144,8 +144,8 @@ s32 __repair_phase_t;
                 b2.x += a->vx * 2000.0f;
                 b2.y += a->vy * 2000.0f + 40.0f;
                 b2.z += a->vz * 2000.0f;
-                r1 = func_802403D4(&effectTarget.pos, &b1, 10.0f);
-                r2 = func_802403D4(&effectTarget.pos, &b2, 10.0f);
+                r1 = func_802403D4(&levelTarget.pos, &b1, 10.0f);
+                r2 = func_802403D4(&levelTarget.pos, &b2, 10.0f);
                 if (r2 == 0.0f) r2 = 3.4028235e38f;
                 if (r1 == 0.0f) r1 = 3.4028235e38f;
                 if (r2 < r1) {
@@ -206,8 +206,8 @@ s32 __repair_phase_t;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
-                f32 dx = effectTarget.pos.x - gPlayerMotion->pos.x;
-                f32 dz = effectTarget.pos.z - gPlayerMotion->pos.z;
+                f32 dx = levelTarget.pos.x - gPlayerMotion->pos.x;
+                f32 dz = levelTarget.pos.z - gPlayerMotion->pos.z;
                 dist = __builtin_fabsf(dx * dx + dz * dz);
                 if (dist < n) {
                     spawnSurfaceEffect((f32)(D_212078[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
@@ -313,7 +313,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &effectTarget.pos, D_212078[gPlayerActor->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &levelTarget.pos, D_212078[gPlayerActor->f40].f10)) s->flag = 1;
             break;
         case 26:
             next = s->base + s->cur->arg;
@@ -327,8 +327,8 @@ s32 __repair_phase_t;
             break;
         }
         if (s->cur->type != 0x11 && s->f40 != 0.0f) {
-            f32 dx = effectTarget.pos.x - gPlayerMotion->pos.x;
-            f32 dz = effectTarget.pos.z - gPlayerMotion->pos.z;
+            f32 dx = levelTarget.pos.x - gPlayerMotion->pos.x;
+            f32 dz = levelTarget.pos.z - gPlayerMotion->pos.z;
             dist = __builtin_fabsf(dx * dx + dz * dz);
             if (dist < s->f40 * s->f40) {
                 s->flag = 1;

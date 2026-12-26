@@ -15,7 +15,7 @@ TexB808 *effectGetHandle(s32);
 extern TexB808 *glowTexture;
 extern f32 D_8002D330[];
 extern CamB808 *stepHeightState;
-extern State effectClock;
+extern State pendingLevel;
 extern f32 D_8007E080[4][32];
 extern f32 D_8007E280[4][32];
 extern f32 D_8007E480[4][32];
@@ -62,7 +62,7 @@ void func_802DB808(u8 alpha)
             if (i < 31) {
                 D_8007E080[row][i] += D_8007E080[row][i + 1] * 0.45f;
             }
-            D_8007E280[row][i] += D_8007E480[row][i] * effectClock.unk14;
+            D_8007E280[row][i] += D_8007E480[row][i] * pendingLevel.unk14;
         }
         width = span / n * 1.45f;
         v = 0.0f;

@@ -35,8 +35,8 @@ typedef struct {
 typedef struct { s32 pad[2]; s32 tex; s32 padC; } EffectTexRec;
 extern EffectSet *effectSetTable[];
 extern EffectTexRec effectPartTexTable[];
-extern EffectSlots effectClock;
-Model *func_802968C0(s32, f32);
+extern EffectSlots pendingLevel;
+Model *effectSampleTexture(s32, f32);
 
 /* Creates the display objects for every part of the effect set playing in the slot
  * of one spawn request, setting each part's texture, model, scale, alpha and spin. */
@@ -50,14 +50,14 @@ void spawnEffectSetParts(EffectSpawn *effect) {
     s32 j;
     u8 *color;
 
-    if (effectClock.set[slot] == -1) {
+    if (pendingLevel.set[slot] == -1) {
         return;
     }
-    set = &effectSetTable[effectClock.set[slot]][func_8026B72C(slot)];
+    set = &effectSetTable[pendingLevel.set[slot]][func_8026B72C(slot)];
     if (set == NULL) {
         return;
     }
-    entry = &set->entries[(u32) effectClock.entry[slot]];
+    entry = &set->entries[(u32) pendingLevel.entry[slot]];
     if (entry == NULL) {
         return;
     }
@@ -65,21 +65,21 @@ void spawnEffectSetParts(EffectSpawn *effect) {
         part = &entry->parts[i];
         obj = effect->obj;
         obj->tex = effectGetHandle(effectPartTexTable[part->id].tex);
-        obj->model = func_802968C0(part->id, part->frame);
+        obj->model = effectSampleTexture(part->id, part->frame);
         if (obj->tex == 0 || obj->model == NULL) {
             return;
         }
-        if (effectClock.scalePart[slot] == -1) {
-            obj->scale = effectClock.scale[slot];
-        } else if (effectClock.scalePart[slot] >= 0 && i == effectClock.scalePart[slot]) {
-            obj->scale = effectClock.scale[slot];
+        if (pendingLevel.scalePart[slot] == -1) {
+            obj->scale = pendingLevel.scale[slot];
+        } else if (pendingLevel.scalePart[slot] >= 0 && i == pendingLevel.scalePart[slot]) {
+            obj->scale = pendingLevel.scale[slot];
         } else {
             obj->scale = 1.0f;
         }
-        if (effectClock.alphaPart[slot] == -1) {
-            obj->alpha = (u32) effectClock.alpha[slot];
-        } else if (effectClock.alphaPart[slot] >= 0 && i == effectClock.alphaPart[slot]) {
-            obj->alpha = (u32) effectClock.alpha[slot];
+        if (pendingLevel.alphaPart[slot] == -1) {
+            obj->alpha = (u32) pendingLevel.alpha[slot];
+        } else if (pendingLevel.alphaPart[slot] >= 0 && i == pendingLevel.alphaPart[slot]) {
+            obj->alpha = (u32) pendingLevel.alpha[slot];
         } else {
             obj->alpha = 0xFF;
         }

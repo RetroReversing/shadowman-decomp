@@ -7,7 +7,7 @@ s32 func_80114094();
 s32 func_801141E0();
 s32 func_801144F0();
 s32 initControllerPak();
-s32 func_80116D80();
+s32 osRecvMesg();
 s32 func_80116EB0();
 s32 func_80116FE0();
 u32 func_80222088();
@@ -27,7 +27,7 @@ void func_80222258(void) {
     func_801141E0(gControllerState, gControllerState + 0x17C, gControllerState + 0x1C);
     func_80114000(gControllerState);
     do {
-    } while (func_80116D80(gControllerState, NULL, 0) == -1);
+    } while (osRecvMesg(gControllerState, NULL, 0) == -1);
     temp_s0 = (s32 *)D_80058F34;
     func_80114094(temp_s0);
     temp_s1 = (s32 *)((char *)temp_s0 - 0x2C);
@@ -41,17 +41,17 @@ void func_80222258(void) {
 for (;;)
 {
 loop_4:
-    func_80116D80(temp_s2, &sp10, 1);
+    osRecvMesg(temp_s2, &sp10, 1);
     var_s0 = (u32)sp10[0];
     switch (var_s0) {
     case 1:
         func_80114000(temp_s1);
-        func_80116D80(temp_s1, NULL, 1);
+        osRecvMesg(temp_s1, NULL, 1);
         func_80114094((char *)temp_s2 - 0xE8);
         break;
     case 2:
         func_80113F50(temp_s1);
-        func_80116D80(temp_s1, NULL, 1);
+        osRecvMesg(temp_s1, NULL, 1);
         func_80113FD8((char *)temp_s2 - 0xF8);
         break;
     case 4:

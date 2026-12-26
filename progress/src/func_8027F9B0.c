@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 randomInt();
-void func_8023A0DC(f32, f32, f32, void *, void *);
-s32 func_8023B714(void *, s32 *, void *);
+void mtxMulPoint(f32, f32, f32, void *, void *);
+s32 buildObjectPoseMatrixAlt(void *, s32 *, void *);
 extern void *gPlayerMotion;
 extern void *gPlayerActor;
 
@@ -19,8 +19,8 @@ void func_8027F9B0(void) {
     temp_v0 = randomInt();
     M2C_FIELD(gPlayerMotion, s32 *, 0x20) = 0;
     M2C_FIELD(gPlayerMotion, f32 *, 0x1C) = (f32) (temp_v0 % 360);
-    func_8023B714(gPlayerMotion + 0x18, &m2c_initial_frame.view_sp18.value, gPlayerMotion + 0x24);
-    func_8023A0DC(0, 0, (f32) (randomInt() % (s16) M2C_FIELD(gPlayerActor, s16 *, 0x9C)), &m2c_initial_frame.view_sp48.value, &m2c_initial_frame.view_sp18.value);
+    buildObjectPoseMatrixAlt(gPlayerMotion + 0x18, &m2c_initial_frame.view_sp18.value, gPlayerMotion + 0x24);
+    mtxMulPoint(0, 0, (f32) (randomInt() % (s16) M2C_FIELD(gPlayerActor, s16 *, 0x9C)), &m2c_initial_frame.view_sp48.value, &m2c_initial_frame.view_sp18.value);
     M2C_FIELD(gPlayerActor, f32 *, 0xC8) = (f32) (M2C_FIELD(gPlayerActor, f32 *, 0xB0) + m2c_initial_frame.view_sp48.value);
     M2C_FIELD(gPlayerActor, f32 *, 0xCC) = (f32) (M2C_FIELD(gPlayerActor, f32 *, 0xB4) + m2c_initial_frame.view_sp4C.value);
     M2C_FIELD(gPlayerActor, f32 *, 0xD0) = (f32) (M2C_FIELD(gPlayerActor, f32 *, 0xB8) + m2c_initial_frame.view_sp50.value);

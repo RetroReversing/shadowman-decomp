@@ -19,14 +19,14 @@ typedef struct {
 } CameraSubject;
 
 f32 fabsf(f32);
-void func_80234CDC(void);
+void resetSweepContacts(void);
 s32 func_80234CE8(f32 *, f32);
-void func_8023567C(CameraView *, f32);
+void runSweepMove(CameraView *, f32);
 s32 func_8023641C(f32 *, f32);
 void getLookAngles(f32 *, f32 *, f32 *);
-void func_80239A3C(f32);
+void setYRotationMatrix(f32);
 extern s32 D_8002D320;
-extern f32 D_8002D390[9];
+extern f32 gRotationMatrix[9];
 extern s32 gInputFlags;
 extern s32 gInputPressed;
 extern s32 D_8002D488;
@@ -50,7 +50,7 @@ extern s32 D_800753E4;
 extern CameraState *D_80075510;
 extern CameraSubject effectMatrices;
 extern CameraObject *cameraTargets;
-extern CameraPlayer effectTarget;
+extern CameraPlayer levelTarget;
 extern f32 D_80075580;
 extern f32 D_80075584;
 extern s32 D_800755F8;
@@ -60,9 +60,9 @@ static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
     f32 y = in->y;
     f32 z = in->z;
 
-    out[0] = x * D_8002D390[0] + y * D_8002D390[1] + z * D_8002D390[2];
-    out[1] = x * D_8002D390[3] + y * D_8002D390[4] + z * D_8002D390[5];
-    out[2] = x * D_8002D390[6] + y * D_8002D390[7] + z * D_8002D390[8];
+    out[0] = x * gRotationMatrix[0] + y * gRotationMatrix[1] + z * gRotationMatrix[2];
+    out[1] = x * gRotationMatrix[3] + y * gRotationMatrix[4] + z * gRotationMatrix[5];
+    out[2] = x * gRotationMatrix[6] + y * gRotationMatrix[7] + z * gRotationMatrix[8];
 }
 
 void func_802630C8(Camera *arg0) {
@@ -87,17 +87,17 @@ void func_802630C8(Camera *arg0) {
 
         D_800753E4 = 6;
         D_800752D0 = 1;
-        D_800751A4 = effectTarget.angle;
-        func_80239A3C(D_800751A4);
+        D_800751A4 = levelTarget.angle;
+        setYRotationMatrix(D_800751A4);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
-        D_80075078.pos.y = effectTarget.pos.y + 50.0f;
-        D_80075078.pos.x = effectTarget.pos.x + sp50.out.x * 30.0f;
-        D_80075078.pos.z = effectTarget.pos.z + sp50.out.z * 30.0f;
+        D_80075078.pos.y = levelTarget.pos.y + 50.0f;
+        D_80075078.pos.x = levelTarget.pos.x + sp50.out.x * 30.0f;
+        D_80075078.pos.z = levelTarget.pos.z + sp50.out.z * 30.0f;
         D_80075078.rot.x = D_80075078.rot.z = 0.0f;
-        D_80075078.rot.y = -effectTarget.angle;
+        D_80075078.rot.y = -levelTarget.angle;
         D_80075078.target.z = D_80075078.target.y = D_80075078.target.x = 0.0f;
         D_80075078.rot2.x = 0.0f;
-        D_80075078.rot2.y = -effectTarget.angle;
+        D_80075078.rot2.y = -levelTarget.angle;
         D_80075078.rot2.z = 0.0f;
     }
     if (D_800752D0 == 0) {
@@ -128,17 +128,17 @@ void func_802630C8(Camera *arg0) {
             D_80030E34 = 1;
         }
         if (D_80030E34 < 3) {
-            func_80239A3C(D_80075584 + D_80030C78 * 60);
+            setYRotationMatrix(D_80075584 + D_80030C78 * 60);
         } else {
-            func_80239A3C(D_80075584);
+            setYRotationMatrix(D_80075584);
         }
     }
     if ((D_80044FB8 != 0) || (effectMatrices.flags & 0x200) || (effectMatrices.mode == 0x40)) {
-        sp20 = effectTarget.pos;
+        sp20 = levelTarget.pos;
         sp20.y = cameraTargets->height;
         D_80030D00->unk10 = 10.0f;
     } else {
-        sp20 = effectTarget.pos;
+        sp20 = levelTarget.pos;
         sp20.y = effectMatrices.object->height;
         D_80030D00->unk10 = 24.0f;
     }
@@ -165,7 +165,7 @@ void func_802630C8(Camera *arg0) {
     if (effectMatrices.flags & 0x400) {
         sp10[1] = 0.0f;
     }
-    func_80234CDC();
+    resetSweepContacts();
     D_8002D320 = 1;
     range = D_80030D38[D_80030E34].range;
     sp30[0] = sp20.x + sp10[0] * 0.5f;
@@ -180,7 +180,7 @@ void func_802630C8(Camera *arg0) {
     D_80030CD4.dir.x = D_80030CD4.dir2.x = sp10[0];
     D_80030CD4.dir.y = D_80030CD4.dir2.y = sp10[1];
     D_80030CD4.dir.z = D_80030CD4.dir2.z = sp10[2];
-    func_8023567C(&D_80030CD4, 0.0f);
+    runSweepMove(&D_80030CD4, 0.0f);
     arg0->target.x = D_80030CD4.out.x;
     arg0->target.y = D_80030CD4.out.y;
     arg0->target.z = D_80030CD4.out.z;

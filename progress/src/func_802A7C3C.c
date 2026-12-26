@@ -18,7 +18,7 @@ typedef struct {
 
 s32 func_80268E6C(s32, s32);
 extern Slot802A7C3C D_8002DBD0[];
-extern Data802A7C3C effectClock;
+extern Data802A7C3C pendingLevel;
 
 s32 func_802A7C3C(void)
 {
@@ -31,9 +31,9 @@ s32 func_802A7C3C(void)
     } else {
         return 0;
     }
-    if (effectClock.flags[i] == 1) {
+    if (pendingLevel.flags[i] == 1) {
         if (func_80268E6C(5, -0x64) != 0) {
-            effectClock.timers[i].unk_00 = *(f32 *)0x216308;
+            pendingLevel.timers[i].unk_00 = *(f32 *)0x216308;
             return 1;
         }
     }

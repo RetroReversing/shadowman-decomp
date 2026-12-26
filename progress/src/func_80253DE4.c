@@ -1,6 +1,6 @@
 s32 playPositionalSound(s32, void *, s32);
 s32 stopSoundHandle(s32);
-s32 func_8026E26C(s32);
+s32 setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 extern f32 gFragVelocityScale;
 
@@ -34,7 +34,7 @@ void func_80253DE4(void *arg0) {
         if (*(s16 *)((s8 *)s0 + 0x7A) == st) {
             if (gameFlagIsSet(0x65) != 0) {
                 *(s32 *)((s8 *)s1 + 0xC) = playPositionalSound(-1, (u8 *)s0 + 0x24, 1);
-                func_8026E26C(0x9E);
+                setGameFlag(0x9E);
                 *(s32 *)((s8 *)s1 + 0) = 2;
                 return;
             }

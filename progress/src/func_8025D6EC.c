@@ -4,7 +4,7 @@ extern s32 D_8005276C;
 extern s32 gFragDecaySteps;
 extern f32 gFragVelocityScale;
 extern s32 gUpdateFlags;
-void func_8025CF80(void);
+void updateGameFrame(void);
 void func_80262ED8(void);
 void func_8025CE84(void);
 void func_8025D2AC(void);
@@ -22,7 +22,7 @@ void func_8025D6EC(void) {
         gFragVelocityScale = *(f32 *)0x20A1A4;
     }
     gUpdateFlags = 1;
-    func_8025CF80();
+    updateGameFrame();
     func_80262ED8();
     func_8025CE84();
     gUpdateFlags = 2;

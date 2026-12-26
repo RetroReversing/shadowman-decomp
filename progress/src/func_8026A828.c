@@ -70,7 +70,7 @@ extern s32 glowTexture;
 extern s32 D_8002C684[];
 extern s32 D_8002C7C4[];
 extern s32 D_8002C7D4[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern u16 D_80075B40[];
 typedef struct {
     u8 pad00[0x2C];
@@ -82,7 +82,7 @@ typedef struct {
     u8 pad4C[0x20];
     f32 vec[2][4];
 } SpawnGlobals;
-extern SpawnGlobals effectClock;
+extern SpawnGlobals pendingLevel;
 s32 func_8021DD0C(s32, s16);
 void func_80230D88(u16, SpawnModel **);
 void func_80231380(SpawnModel *, void *);
@@ -93,7 +93,7 @@ s32 func_8023B104(s32);
 SpawnObject *func_8023C3E0(void);
 s32 **func_80261408(void);
 s32 effectGetHandle(s32);
-s32 func_802968C0(s32, f32);
+s32 effectSampleTexture(s32, f32);
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
     SpawnObject *obj;
     s32 resource = type;
@@ -116,115 +116,115 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     switch (type) {
     case 7:
     case 25:
-        obj->model = (SpawnModel *)func_802968C0(4, 0.0f);
+        obj->model = (SpawnModel *)effectSampleTexture(4, 0.0f);
         obj->resource = effectGetHandle(D_8002C684[0]);
         resource = 4;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.active[slot] = 1;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        if (D_209890[D_80074BB0].mode == 1) {
-            effectClock.mode[slot] = 1;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.active[slot] = 1;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        if (D_209890[currentLevel].mode == 1) {
+            pendingLevel.mode[slot] = 1;
         } else {
-            effectClock.mode[slot] = 0;
+            pendingLevel.mode[slot] = 0;
         }
         break;
     case 11:
-        effectClock.mode[slot] = 2;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
+        pendingLevel.mode[slot] = 2;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 3:
-        effectClock.mode[slot] = 6;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
+        pendingLevel.mode[slot] = 6;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 2:
-        effectClock.mode[slot] = 5;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
-        effectClock.vec[slot][0] = 0.0f;
+        pendingLevel.mode[slot] = 5;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
+        pendingLevel.vec[slot][0] = 0.0f;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 30:
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.active[slot] = 1;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.mode[slot] = 3;
-        obj->model = (SpawnModel *)func_802968C0(7, 0.0f);
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.active[slot] = 1;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.mode[slot] = 3;
+        obj->model = (SpawnModel *)effectSampleTexture(7, 0.0f);
         resource = -1;
         obj->resource = 0;
-        effectClock.vec[slot][0] = 2.0f;
-        effectClock.vec[slot][1] = 6.0f;
+        pendingLevel.vec[slot][0] = 2.0f;
+        pendingLevel.vec[slot][1] = 6.0f;
         break;
     case 18:
-        effectClock.mode[slot] = 4;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
+        pendingLevel.mode[slot] = 4;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 10:
-        effectClock.mode[slot] = 7;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
-        effectClock.vec[slot][0] = 0.0f;
-        effectClock.vec[slot][1] = 0.0f;
-        effectClock.vec[slot][2] = 0.0f;
-        effectClock.vec[slot][3] = 0.0f;
+        pendingLevel.mode[slot] = 7;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
+        pendingLevel.vec[slot][0] = 0.0f;
+        pendingLevel.vec[slot][1] = 0.0f;
+        pendingLevel.vec[slot][2] = 0.0f;
+        pendingLevel.vec[slot][3] = 0.0f;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 29:
-        effectClock.mode[slot] = 8;
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.active[slot] = 0;
-        effectClock.vec[slot][0] = 0.0f;
-        effectClock.vec[slot][1] = 0.0f;
+        pendingLevel.mode[slot] = 8;
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.active[slot] = 0;
+        pendingLevel.vec[slot][0] = 0.0f;
+        pendingLevel.vec[slot][1] = 0.0f;
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 12:
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.active[slot] = 1;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.mode[slot] = 9;
-        obj->model = (SpawnModel *)func_802968C0(24, 0.0f);
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.active[slot] = 1;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.mode[slot] = 9;
+        obj->model = (SpawnModel *)effectSampleTexture(24, 0.0f);
         resource = 24;
         obj->resource = effectGetHandle(D_8002C7C4[0]);
         break;
     case 13:
-        effectClock.elapsed[slot] = 0.0f;
-        effectClock.active[slot] = 1;
-        effectClock.unk48[slot] = 0;
-        effectClock.unk4A[slot] = -1;
-        effectClock.mode[slot] = 10;
-        obj->model = (SpawnModel *)func_802968C0(25, 0.0f);
+        pendingLevel.elapsed[slot] = 0.0f;
+        pendingLevel.active[slot] = 1;
+        pendingLevel.unk48[slot] = 0;
+        pendingLevel.unk4A[slot] = -1;
+        pendingLevel.mode[slot] = 10;
+        obj->model = (SpawnModel *)effectSampleTexture(25, 0.0f);
         resource = 25;
         obj->resource = effectGetHandle(D_8002C7D4[0]);
         break;
@@ -232,7 +232,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         resource = -1;
         glowTexture = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = func_8023A1D0(D_203A10[type].archive, D_203A10[type].model);
-        effectClock.active[slot] = 0;
+        pendingLevel.active[slot] = 0;
         break;
     }
     if (!(D_203A10[type].flags & 0xC)) {

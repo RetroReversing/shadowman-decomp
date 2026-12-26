@@ -36,10 +36,10 @@ Shape *func_8023A1D0(s32, s32);
 void *func_801043F8(s32, s32, s32);
 void *func_8023B104(Model *);
 void func_80231380(Shape *, SVec *);
-void func_8023B630(Vec *, Matrix *, Vec *);
+void buildObjectPoseMatrix(Vec *, Matrix *, Vec *);
 Task *func_80239398(s32, Object *, s32, void *, s32);
 s32 *func_80261408(void);
-void func_80109918(Vec *, s32, s32);
+void queuePointEffect(Vec *, s32, s32);
 void func_8026199C(Object *);
 extern u16 D_80030C52;
 extern u8 D_8007DB7D;
@@ -157,7 +157,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     }
     func_80231380(obj->shape, &obj->shape->centre);
     obj->m71 = D_8005EA0C;
-    func_8023B630(&obj->rot, &obj->matrix, &obj->pos);
+    buildObjectPoseMatrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
         obj->task = func_80239398(gPointListD, obj, type, D_25B6C0, 2);
@@ -165,7 +165,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
         obj->task = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
-        func_80109918(&obj->pos, 0x7F, def->sound);
+        queuePointEffect(&obj->pos, 0x7F, def->sound);
     }
     if (type == 0x3D) {
         D_80045930.object = obj;

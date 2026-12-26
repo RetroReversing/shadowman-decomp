@@ -1,17 +1,17 @@
 s32 gameFlagIsSet(s32);
-extern s32 D_8002D4A8;
+extern s32 liftHeightLevel9;
 
 void func_80242F60(void) {
-    D_8002D4A8 = 0;
+    liftHeightLevel9 = 0;
     if (gameFlagIsSet(0x94)) {
-        D_8002D4A8 = 5;
+        liftHeightLevel9 = 5;
     } else if (gameFlagIsSet(0x93)) {
-        D_8002D4A8 = 4;
+        liftHeightLevel9 = 4;
     } else if (gameFlagIsSet(0x92)) {
-        D_8002D4A8 = 3;
+        liftHeightLevel9 = 3;
     } else if (gameFlagIsSet(0x91)) {
-        D_8002D4A8 = 2;
+        liftHeightLevel9 = 2;
     } else if (gameFlagIsSet(0x90)) {
-        D_8002D4A8 = 1;
+        liftHeightLevel9 = 1;
     }
 }

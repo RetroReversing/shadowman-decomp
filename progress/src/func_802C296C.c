@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x88]; Obj296C *unk88; } Ent296C;
 typedef struct { Ent296C *a; Ent296C *b; Ent296C *cur; } Sel296C;
 typedef struct { s32 unk0; s32 unk4; } BE70_296C;
 extern G296C effectMatrices;
-extern Sel296C D_8007BDE8;
+extern Sel296C gPendingLockOnTargets;
 extern BE70_296C D_8007BE70;
 extern s32 D_002C1E7C;
 extern s32 D_80030E34;
@@ -30,23 +30,23 @@ void func_802C296C(void) {
         return;
     }
     if (effectMatrices.unk0 != -1 && (effectMatrices.items[effectMatrices.unk0].flags4 & 2)) {
-        D_8007BDE8.cur = D_8007BDE8.a;
+        gPendingLockOnTargets.cur = gPendingLockOnTargets.a;
         return;
     }
     if (effectMatrices.unk2 != -1 && (effectMatrices.items[effectMatrices.unk2].flags4 & 2)) {
-        D_8007BDE8.cur = D_8007BDE8.b;
+        gPendingLockOnTargets.cur = gPendingLockOnTargets.b;
         return;
     }
-    if (D_8007BDE8.a != NULL) {
-        D_8007BDE8.cur = D_8007BDE8.a;
+    if (gPendingLockOnTargets.a != NULL) {
+        gPendingLockOnTargets.cur = gPendingLockOnTargets.a;
         return;
     }
-    if (D_8007BDE8.b != NULL) {
-        D_8007BDE8.cur = D_8007BDE8.b;
+    if (gPendingLockOnTargets.b != NULL) {
+        gPendingLockOnTargets.cur = gPendingLockOnTargets.b;
         return;
     }
      { f32 value = *(f32 *)0x218380;
-    ent = ((volatile Sel296C *)&D_8007BDE8)->cur;
+    ent = ((volatile Sel296C *)&gPendingLockOnTargets)->cur;
     *(volatile s32 *)&D_8004588C = 2;
     D_8007BE70.unk4 = 0;
     D_8007BEB4 = value;
@@ -55,7 +55,7 @@ void func_802C296C(void) {
     if (ent != NULL) {
         ent = (Ent296C *)ent->unk88;
         obj = (Obj296C *)ent;
-        D_8007BDE8.cur = NULL;
+        gPendingLockOnTargets.cur = NULL;
         if (obj->unk16 != 0x10) {
             considerLockOnTarget(obj, obj->unk8);
         }

@@ -14,11 +14,11 @@ typedef struct {
 } Obj8029B880;
 typedef struct { u8 pad[0x14]; f32 dt; } Time8029B880;
 typedef struct { u8 r, g, b, a; } Rgba8029B880;
-extern Time8029B880 effectClock;
+extern Time8029B880 pendingLevel;
 extern Rgba8029B880 D_800619F0;
 extern s32 glowTexture;
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-s32 func_80296698(s32);
+s32 effectGetFrameCount(s32);
 s32 effectGetHandle(s32);
 void func_80297174(void *, s32);
 
@@ -26,12 +26,12 @@ void func_8029B880(Obj8029B880 *obj) {
     f32 zero;
     s32 frame;
 
-    obj->x += obj->vx * effectClock.dt;
-    obj->y += obj->vy * effectClock.dt;
-    obj->z += obj->vz * effectClock.dt;
+    obj->x += obj->vx * pendingLevel.dt;
+    obj->y += obj->vy * pendingLevel.dt;
+    obj->z += obj->vz * pendingLevel.dt;
     func_80297174(obj, obj->unk5C);
     obj->size = obj->unk54 / obj->unk50 * obj->unkC;
-    obj->unk54 -= effectClock.dt;
+    obj->unk54 -= pendingLevel.dt;
     (void)&zero;
     zero = 0.0f;
     if (obj->unk54 <= zero) {
@@ -43,7 +43,7 @@ void func_8029B880(Obj8029B880 *obj) {
         s32 i;
         (void)&frame;
         frame = obj->frame;
-        n = func_80296698(obj->type);
+        n = effectGetFrameCount(obj->type);
         i = frame;
         i = i < n;
         if (!i) {

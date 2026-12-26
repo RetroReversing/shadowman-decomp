@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_80231A5C(void *);                          /* extern */
+u16 objectClipTest(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
 s32 func_80232BD8(void *, f32, M2C_UNK);            /* extern */
-M2C_UNK func_80234CDC();                            /* extern */
+M2C_UNK resetSweepContacts();                            /* extern */
 M2C_UNK func_80234CE8(void *, s32);                 /* extern */
 M2C_UNK func_802397D0(void *);              /* extern */
 M2C_UNK func_8023981C(void *);                      /* extern */
 M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_80239A3C(f32);                         /* extern */
-M2C_UNK func_8023AF20(void *);              /* extern */
-M2C_UNK func_8023AFD0(void *);                      /* extern */
+M2C_UNK setYRotationMatrix(f32);                         /* extern */
+M2C_UNK renderObject(void *);              /* extern */
+M2C_UNK updateObjectMotion(void *);                      /* extern */
 M2C_UNK applyActorScale(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK func_8023DD00(void *, void *);              /* extern */
@@ -37,7 +37,7 @@ u16 func_80276148(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
 M2C_UNK func_80277F10();                            /* extern */
 M2C_UNK func_80285B4C();                            /* extern */
-M2C_UNK func_8029EEBC(void *);                      /* extern */
+M2C_UNK buildGlowTrailQuad(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK updateChaseMotion(void *);
 s32 modelSlotRequest(s32, s8, M2C_UNK);                /* extern */
@@ -106,11 +106,11 @@ typedef struct {
     s16 m14;
 } Obj;
 extern UpdateEntry D_00212078[];
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gRotationMatrix;
 extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern Cam *sweepMesh;
 extern Actor *gPlayerMotion;
 extern s32 gUpdateFlags;
@@ -123,7 +123,7 @@ extern s32 *D_8007AFDC;
 extern f32 D_8007AFE4;
 extern State *gPlayerActor;
 extern s32 D_8007B09C;
-extern u8 D_8007DB98;
+extern u8 objectUpdatesPaused;
 
 #define XFORM(a) { \
     s16 *v = (a)->model->v; \
@@ -177,7 +177,7 @@ void func_80276424(Obj *arg0) {
             s2[0x18] = (s32) a->mtx;
         }
         D_8007AFB6 = gPlayerActor->m3B;
-        if (modelSlotRequest(D_8005EA14, a->m71, 2) == 0) {
+        if (modelSlotRequest(activeModelBank, a->m71, 2) == 0) {
             goto end;
         }
         if (sweepMesh == NULL) {
@@ -190,7 +190,7 @@ void func_80276424(Obj *arg0) {
         gPlayerActor->m44 &= ~0x20;
         playerBumpNearbyActors(gPlayerActor);
         if (gPlayerActor->m44 & 0x100000) {
-            func_80234CDC();
+            resetSweepContacts();
             func_80234CE8(a->pos, *s2);
         }
         if (D_80031211 == 0) {
@@ -251,11 +251,11 @@ void func_80276424(Obj *arg0) {
             func_80246720(gPlayerActor->m10C, a);
             func_8023DD00(a, gPlayerActor->m10C);
         }
-        func_8023AFD0(a);
+        updateObjectMotion(a);
     }
 part2:
     if (gUpdateFlags & 2) {
-        if (D_8007DB98 != 0) {
+        if (objectUpdatesPaused != 0) {
             goto end;
         }
         applyActorScale(a);
@@ -273,7 +273,7 @@ part2:
         } else {
             D_8007B09C = func_80232BD8(a, a->model->m12, 5);
         }
-        a->m78 = func_80231A5C(a);
+        a->m78 = objectClipTest(a);
         if (a->pos[0] + a->pos[1] + a->pos[2] == 0.0f) {
             D_8007B09C = 1;
             a->m78 = 2;
@@ -291,8 +291,8 @@ part2:
                 goto end;
             }
             func_802397D0(a->mtx);
-            func_80239A3C(a->m1C);
-            func_80239864(&D_8002D390, a->mtx);
+            setYRotationMatrix(a->m1C);
+            func_80239864(&gRotationMatrix, a->mtx);
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];
@@ -322,7 +322,7 @@ part2:
             if (gPlayerActor->m44 & 0x10) {
                 goto end;
             }
-            func_8023AF20(a);
+            renderObject(a);
             p = gPlayerActor;
             p->m48 |= 2;
             if (p->m44 & 4) {
@@ -330,7 +330,7 @@ part2:
             }
         }
         if (p->mDC != 0) {
-            func_8029EEBC(p);
+            buildGlowTrailQuad(p);
         }
     }
 end:

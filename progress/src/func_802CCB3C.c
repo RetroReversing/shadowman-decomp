@@ -15,20 +15,20 @@ typedef s32 M2C_UNK32;
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_802CC388(M2C_UNK);                     /* extern */
 M2C_UNK func_802CC640();                            /* extern */
-M2C_UNK func_802CC720(f32);                         /* extern */
+M2C_UNK updateEffectMotionFromInput(f32);                         /* extern */
 extern s32 gInputFlags;
 extern f32 D_800754F0;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 extern s32 D_800755F8;
 
 void func_802CCB3C(void) {
     if (!(gInputFlags & 0x80)) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x2A, 0xA, 0x118, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x2A, 0xA, 0x118, 2);
     }
     if ((D_800755F8 == 0) || (D_800754F0 < *(f32 *)0x218750)) {
         func_802CC640();
     }
-    func_802CC720(*(f32 *)0x218754);
+    updateEffectMotionFromInput(*(f32 *)0x218754);
     func_802CC388(0xA);
 }

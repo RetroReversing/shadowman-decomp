@@ -1,7 +1,7 @@
 void func_80238548(void *);
 void buildObjectLights(void);
 void func_80239864(void *, void *);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
 extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
@@ -18,15 +18,15 @@ extern f32 D_80069890;
 extern f32 D_80069894;
 extern f32 D_80069898;
 extern s32 D_8006989C;
-extern s32 effectTarget;
+extern s32 levelTarget;
 
 void func_802383C0(u8 *arg0) {
     if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
         buildObjectLights();
         return;
     }
-    if (arg0 != (u8 *)&effectTarget) {
-        func_80239C38(arg0 + 0x18, &D_80069848);
+    if (arg0 != (u8 *)&levelTarget) {
+        buildRotationMatrix(arg0 + 0x18, &D_80069848);
     } else {
         func_80239864(&D_8002D330, &D_80069848);
     }

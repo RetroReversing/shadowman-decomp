@@ -21,7 +21,7 @@ void func_802B798C(Rec *);
 void func_802B79FC(Rec *);
 void func_802B87E8(Rec *, s32, s32);
 void emitTrailSparks(Rec *, s32, s32);
-void func_802B9B60(Rec *, s32, s32);
+void spawnHitSparkEffects(Rec *, s32, s32);
 void func_802B9794(Rec *, s32, s32);
 void func_802B7394(Rec *, s32);
 void func_802B7A44(Rec *, s32, s32);
@@ -73,7 +73,7 @@ void func_802B7760(void) {
                 if (s0->f20 == NULL) func_802B79FC(s0);
                 goto a_end;
             a_4:
-                func_802B9B60(s0, s0->f00, s0->f08);
+                spawnHitSparkEffects(s0, s0->f00, s0->f08);
             a_end:
                 ;
             }

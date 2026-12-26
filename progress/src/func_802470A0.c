@@ -11,11 +11,11 @@ extern const Info D_00203A10[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
 extern u8 stepperSoundPos[];
-extern S8007DB78 effectClock;
+extern S8007DB78 pendingLevel;
 Obj *func_8026A828();
 void func_802393D4(void *arg0, void **arg1);
-void func_8026B618(s32 arg0, s32 arg1);
-void func_8026B718(s32 a, s32 b);
+void loadSlotEffectParams(s32 arg0, s32 arg1);
+void setSlotEffectFlag(s32 a, s32 b);
 
 void func_802470A0(s32 arg0, s32 arg1) {
     Ent *ent;
@@ -49,9 +49,9 @@ void func_802470A0(s32 arg0, s32 arg1) {
         
         
     }
-    if (effectClock.flags[arg1] & 1) {
-        func_8026B618(arg1, 0);
-        func_8026B718(arg1, -1);
+    if (pendingLevel.flags[arg1] & 1) {
+        loadSlotEffectParams(arg1, 0);
+        setSlotEffectFlag(arg1, -1);
     }
 }
 

@@ -3,8 +3,8 @@ typedef struct { s16 anim[3]; u8 pad6[0x16]; u16 flags; u8 pad1E[0x16]; void *un
 typedef struct { u8 pad0[0x90]; s16 unk90; u8 pad92[8]; u16 unk9A; u8 pad9C[0xA]; s16 unkA6; u8 padA8[0x64]; A10C *unk10C; } G;
 typedef struct { u8 pad0[0xC]; s16 unkC; s16 unkE; s16 unk10; } C64;
 typedef struct { V3 pos; u8 padC[0xC]; V3 rot; V3 prev; u8 pad30[0x34]; C64 *unk64; u8 pad68[9]; s8 unk71; u8 pad72[0x16]; s32 unk88; } Obj;
-extern G *D_8007B0B0;
-extern Obj *D_8007B0B4;
+extern G *gStepperActor;
+extern Obj *gStepperMotion;
 extern Obj *gPlayerMotion;
 extern G *gPlayerActor;
 extern u8 D_800312D0[];
@@ -17,7 +17,7 @@ void func_8027363C(s32, s32);
 
 void func_80277A34(void) {
     if (gameFlagIsSet(0x8A) == 0) {
-        G *g = D_8007B0B0;
+        G *g = gStepperActor;
         s32 state = g->unk9A;
         if (state == 2) {
             Obj *obj;
@@ -27,26 +27,26 @@ void func_80277A34(void) {
             g->unk10C->anim[2] = -1;
             g->unk10C->anim[1] = -1;
             g->unk10C->anim[0] = -1;
-            queueEffectRequest(D_8007B0B4, g->unk10C, 1, 10, 10, state);
-            D_8007B0B0->unk90 = 1;
-            D_8007B0B0->unk10C->flags &= ~2;
-            obj = D_8007B0B4;
+            queueEffectRequest(gStepperMotion, g->unk10C, 1, 10, 10, state);
+            gStepperActor->unk90 = 1;
+            gStepperActor->unk10C->flags &= ~2;
+            obj = gStepperMotion;
             pos = D_2142E8;
             rot = D_2142F4;
-            *(V3 *)((u8 *)D_8007B0B4 + 0x24) = pos;
-            *(V3 *)D_8007B0B4 = pos;
-            *(V3 *)((u8 *)D_8007B0B4 + 0x18) = rot;
-            applyActorScale(D_8007B0B4);
-            D_8007B0B4->unk64->unkC = 0;
-            gPlayerMotion = D_8007B0B4;
-            D_8007B0B4->unk64->unkE = 0;
-            gPlayerActor = D_8007B0B0;
-            D_8007B0B4->unk64->unk10 = 0;
-            applyActorScale(D_8007B0B4);
-            D_8007B0B0->unkA6 = 0x8C;
-            D_8007B0B0->unk9A = state;
-            if (D_8007B0B4->unk71 != 8) {
-                func_8027363C(D_8007B0B4->unk88, 8);
+            *(V3 *)((u8 *)gStepperMotion + 0x24) = pos;
+            *(V3 *)gStepperMotion = pos;
+            *(V3 *)((u8 *)gStepperMotion + 0x18) = rot;
+            applyActorScale(gStepperMotion);
+            gStepperMotion->unk64->unkC = 0;
+            gPlayerMotion = gStepperMotion;
+            gStepperMotion->unk64->unkE = 0;
+            gPlayerActor = gStepperActor;
+            gStepperMotion->unk64->unk10 = 0;
+            applyActorScale(gStepperMotion);
+            gStepperActor->unkA6 = 0x8C;
+            gStepperActor->unk9A = state;
+            if (gStepperMotion->unk71 != 8) {
+                func_8027363C(gStepperMotion->unk88, 8);
             }
         }
     }

@@ -1,7 +1,7 @@
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-s32 func_80296698(s32);
+s32 effectGetFrameCount(s32);
 void *func_80296BC0(s32, void *, void *);
 extern s32 D_80036BAC;
 extern s32 D_80036C98;
@@ -29,7 +29,7 @@ void *func_802A0D54(s32 arg0) {
     r = func_80296BC0(arg0, &D_80036BAC, &D_80036C98);
     if (r != NULL) {
         r->m58 = 0;
-        f = (f32) func_80296698(0x2D);
+        f = (f32) effectGetFrameCount(0x2D);
         r->m54 = f;
         r->m50 = f;
         g = randomFloatUpTo(*(f32 *)0x215F1C) + *(f32 *)0x215F20;

@@ -6,11 +6,11 @@ typedef struct { s32 c[4]; } C8022B5F0;
 void osCreateMesgQueue(void *, void **, s32);
 void func_80105B78(C8022B5F0 *, void *, s32);
 void func_80105BEC(C8022B5F0 *);
-void func_80116D80(void *, M8022B5F0 **, s32);
+void osRecvMesg(void *, M8022B5F0 **, s32);
 void func_80116EB0(void *, void *, s32);
 void func_8022B090(void);
 extern S8022B5F0 D_80059738;
-extern A8022B5F0 effectClock;
+extern A8022B5F0 pendingLevel;
 extern B8022B5F0 effectMatrices;
 extern s32 D_800458F0;
 extern u8 D_8005901C[];
@@ -29,9 +29,9 @@ void func_8022B5F0(void)
     D_80059738.unk2C = 0;
     func_80105B78(&client2, &D_80059738, 2);
     for (;;) {
-        func_80116D80(&D_80059738, &msg, 1);
+        osRecvMesg(&D_80059738, &msg, 1);
         if (msg == (M8022B5F0 *)2) {
-            if (effectClock.unk5 == 0 || D_800458F0 != 0 || (effectMatrices.unk1C & 4)) {
+            if (pendingLevel.unk5 == 0 || D_800458F0 != 0 || (effectMatrices.unk1C & 4)) {
                 func_8022B090();
             }
             if (D_8002D1E0[D_80059738.unk34]()) {
@@ -45,7 +45,7 @@ void func_8022B5F0(void)
         if (msg == (M8022B5F0 *)3) {
             func_80116EB0(D_8005901C, D_8002D1C0, 0);
             for (;;) {
-                func_80116D80(&D_80059738, &msg, 1);
+                osRecvMesg(&D_80059738, &msg, 1);
             }
         }
         {

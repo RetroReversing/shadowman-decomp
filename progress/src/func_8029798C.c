@@ -13,7 +13,7 @@ typedef struct {
 } Obj8029798C;
 typedef struct { u8 pad[0x14]; f32 dt; } Time8029798C;
 typedef struct { u8 r, g, b; } Rgb8029798C;
-extern Time8029798C effectClock;
+extern Time8029798C pendingLevel;
 extern Rgb8029798C D_80036B28;
 extern s32 glowTexture;
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -25,11 +25,11 @@ void func_8029798C(Obj8029798C *obj) {
     f32 max;
     f32 s;
 
-    obj->x += obj->vx * effectClock.dt;
-    obj->y += obj->vy * effectClock.dt;
-    obj->z += obj->vz * effectClock.dt;
-    obj->size += effectClock.dt * *(f32 *)0x215924;
-    obj->vy += effectClock.dt * *(f32 *)0x215928;
+    obj->x += obj->vx * pendingLevel.dt;
+    obj->y += obj->vy * pendingLevel.dt;
+    obj->z += obj->vz * pendingLevel.dt;
+    obj->size += pendingLevel.dt * *(f32 *)0x215924;
+    obj->vy += pendingLevel.dt * *(f32 *)0x215928;
     max = *(f32 *)0x21592C;
     if (obj->size > max) {
         obj->size = max;

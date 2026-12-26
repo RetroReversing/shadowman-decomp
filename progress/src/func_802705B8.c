@@ -32,11 +32,11 @@ typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 
 extern Brain *gPlayerActor;
 extern Actor *gPlayerMotion;
-extern Actor effectTarget;
+extern Actor levelTarget;
 extern Node *pathNodes;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern KindInfo D_212078[];
 extern WeaponInfo D_209890[];
 extern s16 D_8007B0A2;
@@ -141,12 +141,12 @@ void func_802705B8(s32 arg0) {
         func_8026F800(gPlayerActor->unk3B);
         return;
     }
-    gPlayerActor->dest.x = effectTarget.pos.x;
-    gPlayerActor->dest.y = effectTarget.pos.y;
-    gPlayerActor->dest.z = effectTarget.pos.z;
-    to.x = effectTarget.pos.x;
-    to.y = effectTarget.pos.y + -70.0f;
-    to.z = effectTarget.pos.z;
+    gPlayerActor->dest.x = levelTarget.pos.x;
+    gPlayerActor->dest.y = levelTarget.pos.y;
+    gPlayerActor->dest.z = levelTarget.pos.z;
+    to.x = levelTarget.pos.x;
+    to.y = levelTarget.pos.y + -70.0f;
+    to.z = levelTarget.pos.z;
     from.x = gPlayerMotion->pos.x;
     from.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->kind].height + 60.000004f;
     if (gPlayerActor->kind == 0x1F) {
@@ -184,7 +184,7 @@ void func_802705B8(s32 arg0) {
         func_802776D8(5);
         return;
     }
-    if (D_209890[D_80074BB0].unk18 == 0) {
+    if (D_209890[currentLevel].unk18 == 0) {
         if (D_8007B0A4 > 0.0f) {
             gPlayerActor->unk44 &= ~0x40000000;
             func_80273FB8();

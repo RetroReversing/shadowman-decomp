@@ -6,13 +6,13 @@ void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80247F98(s32);
 s32 func_80267AF4();
 void func_80268E6C(s32, s32);
-void func_8026B618(s32, s32);
+void loadSlotEffectParams(s32, s32);
 s32 gameFlagIsSet(s32);
 void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
-extern s32 D_80030C74, D_80074BB0, D_800752D0, D_800753E4, D_80075510, D_800755F8;
+extern s32 D_80030C74, currentLevel, D_800752D0, D_800753E4, D_80075510, D_800755F8;
 extern S75518 effectMatrices;
-extern s32 effectTarget[], stepperSoundPos[], gMenuState[];
+extern s32 levelTarget[], stepperSoundPos[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -40,22 +40,22 @@ extern Shooter *D_8007BD6C;
         return;
     }
     func_80268E6C(4, -10000);
-    func_8026B618(0, 0);
-    func_8026B618(1, 0);
+    loadSlotEffectParams(0, 0);
+    loadSlotEffectParams(1, 0);
     if (D_800755F8) {
         playPositionalSound(0xC3, stepperSoundPos, 0);
         queueEffectRequest(stepperSoundPos - 9, effectState, 0x67, 0xA, 0x78, 2);
         if (mode == 3) {
             func_802A2388(3, target, variant, 0, 0x6E);
         } else {
-            func_802A2388(0xA, target, variant, 0, D_80074BB0 ? 0x32A : 0x6E);
+            func_802A2388(0xA, target, variant, 0, currentLevel ? 0x32A : 0x6E);
         }
         return;
     }
     switch (mode) {
     case 8:
         func_802A2388(8, target, variant, 0, 0x6E);
-        queueEffectRequest(effectTarget, effectState, 0xB0, 0xA, 0x4B, 2);
+        queueEffectRequest(levelTarget, effectState, 0xB0, 0xA, 0x4B, 2);
         func_80247F98(D_80075510);
         return;
     case 9:
@@ -76,11 +76,11 @@ extern Shooter *D_8007BD6C;
             queueEffectRequest(stepperSoundPos - 9, effectState, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
-            queueEffectRequest(effectTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(levelTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, target, variant, 0, 0x6E);
             return;
         default:
-            queueEffectRequest(effectTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(levelTarget, effectState, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, target, variant, 0, 0x6E);
             return;
         }

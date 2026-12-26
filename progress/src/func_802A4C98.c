@@ -1,6 +1,6 @@
 extern void *D_80036B0C;
 extern s32 D_80036CA8;
-extern s32 effectTarget;
+extern s32 levelTarget;
 void *func_80296BC0(void *, s32, void *);
 typedef struct { unsigned char pad[80]; float x; float y; } Obj;
 volatile unsigned long long func_802A4C98(int arg0)
@@ -14,7 +14,7 @@ volatile unsigned long long func_802A4C98(int arg0)
   return;
 case0:
   if (D_80036B0C != 0) return;
-  temp_v0 = func_80296BC0(&effectTarget, 0, &D_80036CA8);
+  temp_v0 = func_80296BC0(&levelTarget, 0, &D_80036CA8);
   fx = *((f32 *)0x2161BC);
   fy = *((f32 *)0x2161C0);
   D_80036B0C = temp_v0;

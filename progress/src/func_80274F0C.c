@@ -36,7 +36,7 @@ extern void func_802753F0(void);
 extern void func_8026FCC4(Vec80274F0C, Vec80274F0C, f32);
 extern Weapon80274F0C D_212078[];
 extern Camera80274F0C *gPlayerMotion;
-extern Vec80274F0C effectTarget[];
+extern Vec80274F0C levelTarget[];
 extern Vec80274F0C D_8007AFC0;
 extern Vec80274F0C D_8007AFD0;
 extern Actor80274F0C *gPlayerActor;
@@ -48,9 +48,9 @@ s32 func_80274F0C(s32 arg0, f32 arg1) {
     if (gPlayerActor->unk20 == -1 && gPlayerActor->unk4F < 2) {
         if (arg1 == 0.0f) {
             gPlayerActor->unk4F = 0;
-            gPlayerActor->unk70.x = effectTarget[3].x;
-            gPlayerActor->unk70.y = effectTarget[3].y;
-            gPlayerActor->unk70.z = effectTarget[3].z;
+            gPlayerActor->unk70.x = levelTarget[3].x;
+            gPlayerActor->unk70.y = levelTarget[3].y;
+            gPlayerActor->unk70.z = levelTarget[3].z;
             gPlayerActor->unk44 |= 0x40;
             gPlayerActor->unk3C = 2;
             func_802776D8(arg0 & 0xFF);
@@ -62,9 +62,9 @@ s32 func_80274F0C(s32 arg0, f32 arg1) {
             gPlayerActor->unk6C = *(f32 *)0x214240;
             gPlayerActor->unk44 &= ~0x400;
         }
-        D_8007AFD0.x = effectTarget[3].x;
-        D_8007AFD0.y = effectTarget[3].y + *(f32 *)0x214244;
-        D_8007AFD0.z = effectTarget[3].z;
+        D_8007AFD0.x = levelTarget[3].x;
+        D_8007AFD0.y = levelTarget[3].y + *(f32 *)0x214244;
+        D_8007AFD0.z = levelTarget[3].z;
         D_8007AFC0.x = gPlayerMotion->pos.x;
         D_8007AFC0.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + *(f32 *)0x214248;
         D_8007AFC0.z = gPlayerMotion->pos.z;

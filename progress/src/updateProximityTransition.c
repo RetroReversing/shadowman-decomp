@@ -26,14 +26,14 @@ extern void func_80108AAC(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
 extern void func_8022B588(void *);
-extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void mtxMulPoint(f32, f32, f32, void *, void *);
 extern f32 func_8023B800(void *, void *);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
 extern void func_8025F15C(s16);
 extern void func_80263020(void *, void *, void *);
 extern void func_80268E6C(s32, s32);
-extern void func_8026E26C(s32);
+extern void setGameFlag(s32);
 extern void func_8026E4CC(void *, unsigned short);
 extern void func_802BAAF8(void *, void *, f32);
 extern void func_802BF468(s32);
@@ -41,8 +41,8 @@ extern s8 D_8001FDF2;
 extern s8 D_8002C1BC;
 extern s8 D_800755D9;
 extern u8 D_8007335C;
-extern u8 D_8007DB98;
-extern s32 D_8002D2B4;
+extern u8 objectUpdatesPaused;
+extern s32 activeTeam;
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 gInputPressed;
 extern s32 D_8002DC60;
@@ -54,12 +54,12 @@ extern u8 D_25EB34;
 extern u8 *D_80052778;
 extern s32 D_8006A588;
 extern s32 D_80073368;
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern s32 D_800753E4;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
 extern u8 effectMatrices[];
-extern u8 effectTarget[];
+extern u8 levelTarget[];
 extern u8 D_80075598[];
 extern u8 gMenuState[];
 extern TransitionVector stepperSoundPos;
@@ -83,7 +83,7 @@ inline static u8 *inline_fn()
     return;
   }
   flagOn = 1;
-  if (D_8007DB98 == flagOn)
+  if (objectUpdatesPaused == flagOn)
   {
     return;
   }
@@ -103,7 +103,7 @@ inline static u8 *inline_fn()
     }
     D_8007335C = 0;
     D_80073368 = (s16) (*((volatile u16 *) (&D_8004DF18)));
-    switch (D_80074BB0)
+    switch (currentLevel)
     {
       case 1: case 17:
         func_80107D8C(0x14, 0xA, 1, 0x7F);
@@ -136,20 +136,20 @@ inline static u8 *inline_fn()
     else
     {
       angle = *((f32 *) 0x202F48);
-      func_8023A0DC(angle, angle, 20.0f, &position, D_80075598 + 4);
+      mtxMulPoint(angle, angle, 20.0f, &position, D_80075598 + 4);
     }
     position.x += data->offset.x;
     position.y += data->offset.y;
     D_800753E4 = 3;
     position.z += data->offset.z;
-    D_8002D2B4 = data->field71;
+    activeTeam = data->field71;
     func_80263020(D_800751C8, &position, &data->origin);
     transition->state = 1;
     D_8002DC60 = -0x1CC;
     switch ((s16) (transition->type - 0xC))
     {
       case 7:
-        func_8026E26C(0x43);
+        setGameFlag(0x43);
         func_802BF468(0);
         goto defaultAction;
 
@@ -178,23 +178,23 @@ inline static u8 *inline_fn()
 
       case 8:
         func_80109DB4(4);
-        if (D_80074BB0 == 0x12)
+        if (currentLevel == 0x12)
       {
-        func_8026E26C(0x82);
+        setGameFlag(0x82);
       }
-        if (D_80074BB0 == 0x11)
+        if (currentLevel == 0x11)
       {
-        func_8026E26C(0x81);
+        setGameFlag(0x81);
       }
-        if (D_80074BB0 == 0x13)
+        if (currentLevel == 0x13)
       {
-        func_8026E26C(0x80);
+        setGameFlag(0x80);
       }
         break;
 
     }
 
-    queueEffectRequest(effectTarget, effectMatrices, 0, 0xA, 0, 2);
+    queueEffectRequest(levelTarget, effectMatrices, 0, 0xA, 0, 2);
     D_80045C40 = 0;
     D_80075510->state = 1;
     gInputPressed.value = 0;
@@ -206,7 +206,7 @@ inline static u8 *inline_fn()
   {
     D_800753E4 = 0;
     D_80030C74 = 1;
-    D_8002D2B4 = D_800755D9;
+    activeTeam = D_800755D9;
     D_80075510->state = 2;
     func_8026E4CC(data, 0);
     if (D_8007335C != 0)
@@ -224,7 +224,7 @@ inline static u8 *inline_fn()
     D_800753E4 = 0;
     D_80030C74 = 1;
     gInputPressed.value = 0;
-    D_8002D2B4 = D_800755D9;
+    activeTeam = D_800755D9;
     D_80075510->state = 2;
     if (D_8007335C != 0)
     {

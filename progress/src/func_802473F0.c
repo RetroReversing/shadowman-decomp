@@ -1,4 +1,4 @@
-s32 func_8023AFD0(s32);
+s32 updateObjectMotion(s32);
 s32 func_8024727C(s32, s16);
 s32 func_8026AF1C(volatile short);
 s32 spawnEffectSetParts(void *);
@@ -8,10 +8,10 @@ extern s32 gUpdateFlags;
 extern s32 D_800752D0;
 extern s32 cameraTargets;
 extern s32 D_8007BEA8;
-extern u8 effectClock[];
+extern u8 pendingLevel[];
 inline static int inline_fn(s16 arg0)
 {
-  return effectClock[arg0 + 0x2C] & 1;
+  return pendingLevel[arg0 + 0x2C] & 1;
 }
 
 void func_802473F0(void *arg0)
@@ -39,7 +39,7 @@ void func_802473F0(void *arg0)
     }
     func_8026BA68(temp_a0, 0);
     temp_s0 = *((s32 *) (((char *) arg0) + 8));
-    func_8023AFD0(temp_s0);
+    updateObjectMotion(temp_s0);
     func_8024727C(temp_s0, *((s16 *) (((char *) arg0) + 0x14)));
   }
 }

@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80237AA8(void);                 /* extern */
 M2C_UNK modelSlotRequest(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_8002D2B4;
-extern void *D_8005E9F0;
+extern s32 activeTeam;
+extern void *activeSkin;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 activeModelBank;
 extern s32 D_8006973C;
 extern s32 gFragPool;
 
@@ -25,11 +25,11 @@ typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[8];
 void func_8025D79C(s32 arg0) {
     s32 temp_a0;
 
-    modelSlotRequest(D_8005EA14, arg0, 1);
-    D_8002D2B4 = D_8005EA0C;
-    temp_a0 = ((__repair_record_D_8005E9F0*)D_8005E9F0)->field_10;
+    modelSlotRequest(activeModelBank, arg0, 1);
+    activeTeam = D_8005EA0C;
+    temp_a0 = ((__repair_record_D_8005E9F0*)activeSkin)->field_10;
     if (temp_a0 != 0) {
-        D_8006973C = (s32) ((__repair_record_D_8005E9F0*)D_8005E9F0)->field_1C;
+        D_8006973C = (s32) ((__repair_record_D_8005E9F0*)activeSkin)->field_1C;
         gFragPool = temp_a0;
         func_80237AA8();
     }

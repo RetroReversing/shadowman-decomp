@@ -1,5 +1,5 @@
 extern s32 gUpdateFlags;
-extern s32 D_80075F20;
+extern s32 pendingSpawn;
 extern s32 D_8002C2A0;
 void func_8024F54C(void *arg0) {
     f32 temp_fv0;
@@ -24,8 +24,8 @@ neg_path:
 joined:
             var_a0 = (s8 *)temp_s1 + 0x24;
             *(s16 *)((s8 *)temp_s1 + 0x7A) = 0;
-            func_8026E4E8(var_a0, 0);
-            flags = (s32 *)&D_80075F20;
+            recordFragmentImpact(var_a0, 0);
+            flags = (s32 *)&pendingSpawn;
             flags[11] = flags[11] | (1 << var_s0);
             playPositionalSound(8, 0, 0);
             func_802A0170();

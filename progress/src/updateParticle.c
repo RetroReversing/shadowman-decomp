@@ -40,7 +40,7 @@ void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *effectGetHandle(s32);
 void func_80297174(Particle802A12A8 *, f32);
 extern Tex802A12A8 *glowTexture;
-extern Clock802A12A8 effectClock;
+extern Clock802A12A8 pendingLevel;
 
 /* Advances one particle (fade in, move, spin, drag) and writes its textured quad for drawing. */
 void updateParticle(Particle802A12A8 *p)
@@ -60,19 +60,19 @@ void updateParticle(Particle802A12A8 *p)
             p->state++;
         }
     }
-    p->life -= effectClock.delta;
+    p->life -= pendingLevel.delta;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    p->x += p->velX * effectClock.delta;
-    p->y += p->velY * effectClock.delta;
-    p->z += p->velZ * effectClock.delta;
+    p->x += p->velX * pendingLevel.delta;
+    p->y += p->velY * pendingLevel.delta;
+    p->z += p->velZ * pendingLevel.delta;
     if (!(p->flags & 1)) {
-        p->velY -= effectClock.delta * -0.16f;
+        p->velY -= pendingLevel.delta * -0.16f;
     }
-    p->rotX += p->spinX * effectClock.delta;
-    p->rotY += p->spinY * effectClock.delta;
-    p->rotZ += p->spinZ * effectClock.delta;
+    p->rotX += p->spinX * pendingLevel.delta;
+    p->rotY += p->spinY * pendingLevel.delta;
+    p->rotZ += p->spinZ * pendingLevel.delta;
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;

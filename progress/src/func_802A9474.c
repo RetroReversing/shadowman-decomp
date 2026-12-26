@@ -1,11 +1,11 @@
 struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
 s32 effectGetHandle(s32 arg0);
-s32 func_802968C0(s32 arg0, f32 arg1);
+s32 effectSampleTexture(s32 arg0, f32 arg1);
 f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2);
 s32 makeDirectionMatrix(void *arg0, void *arg1);
 void func_8025DCDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void drawEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 typedef struct {
     u8 pad0[0x18];
@@ -36,7 +36,7 @@ void func_802A9474(void *arg0) {
         if (temp_v0 != 0) {
             fx.image = (temp_v0 + ((s32)*(f32 *)((u8 *)arg0 + 0x60) * 0x10));
             fx.pos = *(struct W3 *)((u8 *)arg0 + 0x54);
-            fx.id = func_802968C0(0x15, 0);
+            fx.id = effectSampleTexture(0x15, 0);
             fx.z = 0.0f;
             fx.x = 0.0f;
             fx.flags2 = 0;
@@ -46,7 +46,7 @@ void func_802A9474(void *arg0) {
             fx.scale = func_802A65D0(arg0, 1.0f, 0.95f);
             makeDirectionMatrix((u8 *)arg0 + 0x6C, fx.matrix);
             func_8025DCDC(var_s1, var_s1, var_s1, var_s1);
-            func_8025DD7C(&fx, 6, 0x46, -1);
+            drawEffectObject(&fx, 6, 0x46, -1);
         }
     }
 }

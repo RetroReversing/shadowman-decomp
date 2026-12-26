@@ -4,9 +4,9 @@ typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
 extern u8 gMenuState[];
 extern u16 gEffectFlags;
 extern Entry_80260888 D_80074C50[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern Count_80260888 D_80030610[];
-extern Stats_80260888 D_80075F20;
+extern Stats_80260888 pendingSpawn;
 extern s32 D_20B410[];
 extern u8 effectMatrices[];
 extern u8 stepperSoundPos[];
@@ -20,7 +20,7 @@ void func_8026413C(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80108AAC(s32, s32, s32);
 void func_802A376C(s32);
-void func_8026E26C(s32);
+void setGameFlag(s32);
 
 s32 collectSpirit(s32 key) {
     s32 level = 0;
@@ -35,18 +35,18 @@ s32 collectSpirit(s32 key) {
         for (i = 0; i < 20; i++) {
             if (D_80074C50[i].key == key) {
                 func_8026E1F0(D_80074C50[i].text);
-                if (D_80074BB0 >= 16) {
-                    D_80030610[D_80074BB0 - 16].count++;
+                if (currentLevel >= 16) {
+                    D_80030610[currentLevel - 16].count++;
                 } else {
-                    D_80030610[D_80074BB0].count++;
+                    D_80030610[currentLevel].count++;
                 }
                 break;
             }
         }
-        D_80075F20.total++;
+        pendingSpawn.total++;
         old = func_80268AF8(3);
         for (i = 0; i < 10; i++) {
-            if (D_80075F20.total >= D_20B410[i]) {
+            if (pendingSpawn.total >= D_20B410[i]) {
                 level = i + 1;
             }
         }
@@ -64,9 +64,9 @@ s32 collectSpirit(s32 key) {
             func_80108AAC(0x71, 0x3F, 0x7FFF);
         }
         func_802A376C(result);
-        func_8026E26C(9);
+        setGameFlag(9);
         if (level >= 2) {
-            func_8026E26C(0x16);
+            setGameFlag(0x16);
         }
     }
     return result;

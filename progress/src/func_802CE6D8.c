@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSoundEntry(s32);                         /* extern */
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK loadSlotEffectParams(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK playSpiritSound(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 gInputFlags;
 extern s32 D_80075508;
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 extern M2C_UNK stepperSoundPos;
 extern u8 D_8007DBC0;
 
@@ -34,7 +34,7 @@ void func_802CE6D8(void) {
             }
             playSpiritSound(&stepperSoundPos, 0x23);
         }
-        func_8026B618(0, 0);
-        queueEffectRequest(&effectTarget, &effectMatrices, 0xEA, 0xA, 0x46, 0);
+        loadSlotEffectParams(0, 0);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0xEA, 0xA, 0x46, 0);
     }
 }

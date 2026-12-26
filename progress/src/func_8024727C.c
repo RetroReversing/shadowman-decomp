@@ -4,7 +4,7 @@ extern void func_802397D0(f32 *);
 extern void func_8023981C(f32 *);
 extern void func_802398C8(f32 *, f32 *, f32 *);
 extern void mtxFromAngles(void *, f32 *);
-extern void func_8023B714(void *, void *, void *);
+extern void buildObjectPoseMatrixAlt(void *, void *, void *);
 extern s32 glowTexture;
 extern s32 D_8002DBD0[];
 extern s32 stepHeightState;
@@ -32,7 +32,7 @@ void func_8024727C(void *arg0, s32 arg1)
   }
   else
   {
-    func_8023B714(inline_fn(arg0) + 0x18, &sp10[0], inline_fn(arg0) + 0x24);
+    buildObjectPoseMatrixAlt(inline_fn(arg0) + 0x18, &sp10[0], inline_fn(arg0) + 0x24);
   }
   if ((*((f32 *) (inline_fn(arg0) + 0x30))) != (*((f32 *) 0x202C6C)))
   {

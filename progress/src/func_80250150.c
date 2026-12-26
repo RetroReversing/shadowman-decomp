@@ -6,17 +6,17 @@ typedef struct { u8 pad0[0xC]; Vec_80250150 unkC; Vec_80250150 rot; Vec_80250150
 extern Emit_80250150 D_8002DC8C;
 extern Emit_80250150 D_8002DCA4;
 extern u8 D_8004AEA0[];
-extern u8 D_8002D390[];
+extern u8 gRotationMatrix[];
 extern s32 D_80072C44;
 extern Vec_80250150 D_80073370;
 extern Vec_80250150 D_80073380;
-extern Cam_80250150 effectTarget;
-s32 func_80109918(u8 *, s32, s32);
+extern Cam_80250150 levelTarget;
+s32 queuePointEffect(u8 *, s32, s32);
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250150 *);
 void getLookAngles(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
-void func_80239A3C(f32);
-void func_8023A0DC(f32, f32, f32, Vec_80250150 *, void *);
+void setYRotationMatrix(f32);
+void mtxMulPoint(f32, f32, f32, Vec_80250150 *, void *);
 
 void func_80250150(Task_80250150 *task) {
     Obj_80250150 *obj = task->obj;
@@ -26,7 +26,7 @@ void func_80250150(Task_80250150 *task) {
         D_8002DC8C.unk14 = handle;
         D_8002DCA4.unk14 = handle;
         task->state++;
-        D_80072C44 = func_80109918((u8 *)&obj->pos, 0x7F, 0x145);
+        D_80072C44 = queuePointEffect((u8 *)&obj->pos, 0x7F, 0x145);
     } else {
         Vec_80250150 offset;
         f32 height;
@@ -39,16 +39,16 @@ void func_80250150(Task_80250150 *task) {
         obj->pos.y = D_8002DC8C.pos.y - *(f32 *)0x2031AC + height;
         obj->pos.z = D_8002DC8C.pos.z;
         getLookAngles(&D_8002DC8C, &D_8002DCA4, &obj->rot);
-        effectTarget.rot.x = obj->rot.x;
-        effectTarget.rot.y = obj->rot.y;
-        effectTarget.rot.z = obj->rot.z;
-        func_80239A3C(obj->rot.y);
-        func_8023A0DC(0.0f, *(f32 *)0x2031B4, 170.0f, &offset, D_8002D390);
-        effectTarget.pos.x = D_8002DC8C.pos.x + offset.x;
-        effectTarget.pos.y = D_8002DC8C.pos.y + offset.y + height;
-        effectTarget.pos.z = D_8002DC8C.pos.z + offset.z;
+        levelTarget.rot.x = obj->rot.x;
+        levelTarget.rot.y = obj->rot.y;
+        levelTarget.rot.z = obj->rot.z;
+        setYRotationMatrix(obj->rot.y);
+        mtxMulPoint(0.0f, *(f32 *)0x2031B4, 170.0f, &offset, gRotationMatrix);
+        levelTarget.pos.x = D_8002DC8C.pos.x + offset.x;
+        levelTarget.pos.y = D_8002DC8C.pos.y + offset.y + height;
+        levelTarget.pos.z = D_8002DC8C.pos.z + offset.z;
         k = *(f32 *)0x2031B8;
-        func_8023A0DC(0.0f, k, k, &offset, D_8002D390);
+        mtxMulPoint(0.0f, k, k, &offset, gRotationMatrix);
         D_80073370.x = D_8002DC8C.pos.x + offset.x;
         D_80073370.y = D_8002DC8C.pos.y + offset.y + height;
         D_80073370.z = D_8002DC8C.pos.z + offset.z;
@@ -56,8 +56,8 @@ void func_80250150(Task_80250150 *task) {
         D_80073380.x = obj->rot.x;
         D_80073380.y = obj->rot.y;
         D_80073380.z = obj->rot.z;
-        effectTarget.unkC.x = 0.0f;
-        effectTarget.unkC.y = 0.0f;
-        effectTarget.unkC.z = 0.0f;
+        levelTarget.unkC.x = 0.0f;
+        levelTarget.unkC.y = 0.0f;
+        levelTarget.unkC.z = 0.0f;
     }
 }

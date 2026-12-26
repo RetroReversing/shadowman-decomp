@@ -1,9 +1,9 @@
-s32 func_80239A3C(f32);
+s32 setYRotationMatrix(f32);
 s32 mtxRotateVec(f32 *, void *, s32 *);
-extern s32 D_8002D390;
+extern s32 gRotationMatrix;
 extern void *stepHeightState;
 extern s32 D_800753E4;
-extern s32 effectTarget;
+extern s32 levelTarget;
 typedef struct { f32 x,y,z; } Vec3;
 typedef struct { f32 f[16]; } Matrix;
 void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
@@ -18,12 +18,12 @@ void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
             arg0->z = x * m->f[6] + y * m->f[7] + z * m->f[8] + m->f[11];
         } else {
             f32 v[3];
-            f32 *p = (f32 *)&effectTarget;
+            f32 *p = (f32 *)&levelTarget;
             v[0] = (f32)arg1->x - p[9];
             v[1] = (f32)arg1->y - p[10];
             v[2] = (f32)arg1->z - p[11];
-            func_80239A3C(p[7]);
-            mtxRotateVec(v, arg0, &D_8002D390);
+            setYRotationMatrix(p[7]);
+            mtxRotateVec(v, arg0, &gRotationMatrix);
         }
     } else {
         *arg0 = *arg1;

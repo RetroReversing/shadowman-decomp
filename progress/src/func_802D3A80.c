@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #endif
 
 s32 entryHasStatus();
-void func_8026E26C(s32);
+void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
 extern s32 D_80045BBC;
-extern s32 D_80074BB0;
-extern s32 effectTarget[];
+extern s32 currentLevel;
+extern s32 levelTarget[];
 extern s8 D_80075F21;
 extern M2C_UNK D_8007C330;
 extern s32 D_8007C33C;
@@ -43,26 +43,26 @@ void func_802D3A80(void) {
 
     if ((u32) (D_8007DC04 - 4) >= 2U) {
         dst = (Words3 *)&D_8007C330;
-        src = (Words3 *)&effectTarget[0];
+        src = (Words3 *)&levelTarget[0];
         *dst = *(Words3 *)((s32 *)src + 9);
         temp_s1 = entryHasStatus(0x10);
         temp_s0 = entryHasStatus(0x11);
         temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (entryHasStatus(0x1C) & 0xFF);
-        if ((D_80074BB0 == 0x10) && (temp_s1_2 == 3) && (gameFlagIsSet(0x20) == 0)) {
+        if ((currentLevel == 0x10) && (temp_s1_2 == 3) && (gameFlagIsSet(0x20) == 0)) {
             if (gameFlagIsSet(0xE) != 0) {
                 func_802D2B40(6);
             } else {
                 func_802D2B40(7);
             }
-            func_8026E26C(0xF);
+            setGameFlag(0xF);
             D_80045BBC = 1;
             return;
         }
         if ((D_8007DC05 != 0) || (D_80075F21 != -1)) {
-            { u8 *bp = D_21A094; temp_a0 = bp + D_80074BB0 * 8; }
+            { u8 *bp = D_21A094; temp_a0 = bp + currentLevel * 8; }
             if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (gameFlagIsSet(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
-                func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[D_80074BB0].m4);
-                func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[D_80074BB0].m0);
+                setGameFlag(((struct __rows_D_21A094_8 *)D_21A094)->e[currentLevel].m4);
+                func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[currentLevel].m0);
                 if (D_8007C33C == 1) {
                     goto block_12;
                 }

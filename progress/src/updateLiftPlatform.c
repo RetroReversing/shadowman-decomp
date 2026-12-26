@@ -1,5 +1,5 @@
 s32 playPositionalSound();
-s32 func_80109918(void *, s32, s32);
+s32 queuePointEffect(void *, s32, s32);
 s32 func_80109A1C(s32);
 extern s32 D_8002DC40;
 extern void *gPointListD;
@@ -107,7 +107,7 @@ void updateLiftPlatform(void *liftObj)
       {
         platformPos = platform + 0x24;
         playPositionalSound(0x19A, platformPos, 0);
-        *((s32 *) (inline_fn(liftState) + 0x1C)) = func_80109918(platformPos, 0x7F, 0x19B);
+        *((s32 *) (inline_fn(liftState) + 0x1C)) = queuePointEffect(platformPos, 0x7F, 0x19B);
       }
     }
       break;
@@ -137,7 +137,7 @@ void updateLiftPlatform(void *liftObj)
           playPositionalSound(0x19A, platformPos_3, 0);
         }
         while (0);
-        *((s32 *) (inline_fn(liftState) + 0x1C)) = func_80109918(platformPos_3, 0x7F, 0x19B);
+        *((s32 *) (inline_fn(liftState) + 0x1C)) = queuePointEffect(platformPos_3, 0x7F, 0x19B);
       }
       *((s32 *) (inline_fn(liftState) + 0)) = 1;
     }

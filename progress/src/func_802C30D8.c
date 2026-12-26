@@ -9,7 +9,7 @@ extern u16 D_8004541C;
 extern s32 D_800458B0;
 extern f32 gFragVelocityScale;
 extern Rec18_30D8 effectMatrices;
-extern Rec68_30D8 effectTarget;
+extern Rec68_30D8 levelTarget;
 extern Vec3_30D8 effectAnchorPos;
 extern Vec3_30D8 D_8007BED8;
 
@@ -17,24 +17,24 @@ void func_802C30D8(void) {
     f32 dx, dy, dz;
 
     if (D_80044EC6 == 0) {
-        if (effectTarget.unk10 <= *(f32 *)0x2183BC) {
+        if (levelTarget.unk10 <= *(f32 *)0x2183BC) {
             effectMatrices.unk30->unk410 = 0;
             effectMatrices.unk30->unk40C = 0;
-            queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
         }
         if (D_8004541C != 0 && effectMatrices.unk2E >= 0x29) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x28, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
             D_800458B0 = 2;
-            D_8007BED8 = effectTarget.pos;
+            D_8007BED8 = levelTarget.pos;
         }
     } else if (effectMatrices.unk2E >= 0x29 || D_80045418 > *(f32 *)0x2183C0) {
-        dx = effectAnchorPos.x - effectTarget.pos.x;
-        dy = effectAnchorPos.y - effectTarget.pos.y;
-        dz = effectAnchorPos.z - effectTarget.pos.z;
+        dx = effectAnchorPos.x - levelTarget.pos.x;
+        dy = effectAnchorPos.y - levelTarget.pos.y;
+        dz = effectAnchorPos.z - levelTarget.pos.z;
         if (dx * dx + dy * dy + dz * dz < gFragVelocityScale * *(f32 *)0x2183C4) {
-            queueEffectRequest(&effectTarget, &effectMatrices, 0, 0xA, 0x28, 2);
+            queueEffectRequest(&levelTarget, &effectMatrices, 0, 0xA, 0x28, 2);
             D_800458B0 = 2;
-            D_8007BED8 = effectTarget.pos;
+            D_8007BED8 = levelTarget.pos;
         }
     }
 }

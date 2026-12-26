@@ -56,7 +56,7 @@ extern Model802C3274 *sweepMesh;
 extern s32 D_8006A588;
 extern Anim802C3274 effectMatrices;
 extern State802C3274 *D_80075548;
-extern Actor802C3274 effectTarget;
+extern Actor802C3274 levelTarget;
 extern Vec802C3274 D_8007BE68;
 extern Vec802C3274 D_8007BED8;
 
@@ -81,9 +81,9 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
     s32 i;
 
     if (D_800458B0 == 2) {
-        f32 dx = effectTarget.eye.x - D_8007BED8.x;
-        f32 dy = effectTarget.eye.y - D_8007BED8.y;
-        f32 dz = effectTarget.eye.z - D_8007BED8.z;
+        f32 dx = levelTarget.eye.x - D_8007BED8.x;
+        f32 dy = levelTarget.eye.y - D_8007BED8.y;
+        f32 dz = levelTarget.eye.z - D_8007BED8.z;
 
         if (dx * dx + dy * dy + dz * dz > 10000.0f) {
             D_800458B0 = 0;
@@ -92,21 +92,21 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
     if (D_80044EB0.count == 0) {
         D_800458B4 = 0;
         if (D_8004541C == 0) {
-            if (effectTarget.velocity <= -3.0f) {
-                rayStart = effectTarget.position;
-                rayEnd = effectTarget.position;
+            if (levelTarget.velocity <= -3.0f) {
+                rayStart = levelTarget.position;
+                rayEnd = levelTarget.position;
                 rayEnd.y -= 120.00001f;
                 func_802403D4(&rayStart, &rayEnd, 1.0f);
                 if (D_8006A588 == 0) {
                     effectMatrices.state->unk410 = 0;
                     effectMatrices.state->unk40C = 0;
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 }
             }
         } else if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 4.5f) {
-            if (effectTarget.velocity < -3.0f) {
-                rayStart = effectTarget.position;
-                rayEnd = effectTarget.position;
+            if (levelTarget.velocity < -3.0f) {
+                rayStart = levelTarget.position;
+                rayEnd = levelTarget.position;
                 rayEnd.y -= 120.00001f;
                 func_802BAAF8(&rayStart, &rayEnd, 1.0f);
                 if (D_8006A588 == 0) {
@@ -114,7 +114,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                         D_80075548->unk410 = 0;
                     }
                     effectMatrices.state->unk40C = 0;
-                    queueEffectRequest(&effectTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
                 }
             }
         } else {
@@ -169,7 +169,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
             }
             D_800458B4 += gFragTimeSteps[1];
             if (D_800458B4 >= 16 && D_800458B0 < 2) {
-                queueEffectRequest(&effectTarget, &effectMatrices, 0x6B, 0xA, 0x4B, 2);
+                queueEffectRequest(&levelTarget, &effectMatrices, 0x6B, 0xA, 0x4B, 2);
                 D_800458B4 = 0;
             }
         }

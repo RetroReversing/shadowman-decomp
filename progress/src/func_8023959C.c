@@ -1,4 +1,4 @@
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern void **gPointListD;
 extern s32 *D_80030C54;
 extern void **gPointBuckets;
@@ -17,7 +17,7 @@ void func_8023959C(void (*arg0)(void *, void *)) {
     void *info;
     s32 *s;
 
-    n = *(Node **)((void **)gPointBuckets)[D_8002D2B4];
+    n = *(Node **)((void **)gPointBuckets)[activeTeam];
     while (n != NULL) {
         next = n->next;
         if (n->flags & 2) {
@@ -31,7 +31,7 @@ void func_8023959C(void (*arg0)(void *, void *)) {
 
     {
         s32 i;
-        s = D_80030C54 + (D_8002D2B4 << 3);
+        s = D_80030C54 + (activeTeam << 3);
         for (i = 0; s[i] != -1; i++) {
             n = *(Node **)((void **)gPointBuckets)[s[i]];
             while (n != NULL) {

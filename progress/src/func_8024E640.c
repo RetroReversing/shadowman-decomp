@@ -5,7 +5,7 @@ typedef struct {
 } Words3;
 s32 randomInt();
 f32 randomFloatUpTo(f32);
-s32 func_8025B6C0();
+s32 updateAndDrawActor();
 s32 func_802A1140(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 D_2030A4[];
 extern s32 gUpdateFlags;
@@ -26,11 +26,11 @@ void func_8024E640(void *arg0)
   void *temp_v0;
   if (gUpdateFlags == 1)
   {
-    func_8025B6C0();
+    updateAndDrawActor();
     return;
   }
   *((Words3 *) sp30) = *((Words3 *) D_2030A4);
-  func_8025B6C0(arg0);
+  updateAndDrawActor(arg0);
   temp_s0 = *((void **) (inline_fn(arg0) + 8));
   temp_ft0f = *((f32 *) (inline_fn(sp30) + 4));
   temp_v0 = ((s8 *) temp_s0) + 0x34;

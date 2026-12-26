@@ -31,7 +31,7 @@ typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } E81380;
 extern C81380 *gPlayerMotion;
 extern P81380 *gPlayerActor;
 extern E81380 D_209890[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern u8 D_8007BDF8;
 extern s32 gFragDecaySteps;
 f32 func_80273A60(s32, s32, s32);
@@ -62,7 +62,7 @@ void func_80281380(void) {
         xform81380(&gPlayerMotion->pos, (s16 *)((u8 *)gPlayerMotion->unk64 + 0xC), gPlayerMotion->m);
     }
     o = gPlayerMotion->unk68;
-    if (D_209890[D_80074BB0].unk8 == 0 || D_8007BDF8 == 0) {
+    if (D_209890[currentLevel].unk8 == 0 || D_8007BDF8 == 0) {
         o->unkC = 0;
         return;
     }

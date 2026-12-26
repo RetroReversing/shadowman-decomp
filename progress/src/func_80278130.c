@@ -103,7 +103,7 @@ void func_8010E7D8();
 void func_8010CDA8();
 
 extern s32 D_800458F0;
-extern void *D_8005E9F0;
+extern void *activeSkin;
 extern void *gPlayerMotion;
 extern u16 D_800273F2;
 extern u16 D_800273F6;
@@ -114,7 +114,7 @@ extern u8 D_80031460[];
 extern Actor *gPlayerActor;
 extern ActorObj *D_8007B0C0;
 extern Row209890 D_209890[];
-extern s32 D_80074BB0;
+extern s32 currentLevel;
 extern u8 gFragTimeSteps[];
 extern u16 D_80052776;
 extern Vec3 D_80031730;
@@ -155,7 +155,7 @@ void func_80278130(void)
         func_802D2180(gPlayerMotion);
         return;
     }
-    if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
+    if (*(u8 *)(*(u8 **)((u8 *)activeSkin + 0x14) + 0x3E) == 2) {
         if (gameFlagIsSet(0x6F) != 0) {
             updatePlayerDamage();
         }
@@ -182,7 +182,7 @@ void func_80278130(void)
         gPlayerActor->flags &= ~0x10;
         func_8010B5DC();
         temp_a1 = gPlayerActor->mode;
-        if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
+        if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[currentLevel].field8 == 1) && (temp_a1 != 0x14)) {
             updatePlayerDamage();
         }
         if ((func_8026F8FC() & 0xFF) == 0) {
@@ -293,7 +293,7 @@ case1_lbl:
                     if ((func_80272100(0xD) & 0xFF) == 0) {
                         goto dispatch_end;
                     }
-                    row8 = D_209890[D_80074BB0].field8;
+                    row8 = D_209890[currentLevel].field8;
                     gPlayerActor->fieldA0 = 0;
                     if (row8 != 0) {
                         goto dispatch_end;

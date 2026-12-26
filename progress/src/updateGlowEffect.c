@@ -17,8 +17,8 @@ typedef struct {
 } Obj_E6A8;
 typedef struct { u8 pad0[0x14]; f32 dt; } Time_E6A8;
 typedef struct { u8 pad0[0x24]; Vec_E6A8 pos; } Actor_E6A8;
-extern Time_E6A8 effectClock;
-extern Actor_E6A8 effectTarget;
+extern Time_E6A8 pendingLevel;
+extern Actor_E6A8 levelTarget;
 extern s32 glowTexture;
 s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void playGlowStartSound(Obj_E6A8 *, s32);
@@ -37,26 +37,26 @@ void updateGlowEffect(Obj_E6A8 *obj)
     u32 i;
 
     if (obj->state == 0) {
-        obj->phase += effectClock.dt * 2.5f;
-        obj->time -= effectClock.dt;
+        obj->phase += pendingLevel.dt * 2.5f;
+        obj->time -= pendingLevel.dt;
         if (obj->time <= 0.0f) {
             obj->time = 0.0f;
         }
-        delta.x = obj->pos.x - effectTarget.pos.x;
-        delta.y = obj->pos.y - effectTarget.pos.y;
-        delta.z = obj->pos.z - effectTarget.pos.z;
+        delta.x = obj->pos.x - levelTarget.pos.x;
+        delta.y = obj->pos.y - levelTarget.pos.y;
+        delta.z = obj->pos.z - levelTarget.pos.z;
         if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             playGlowStartSound(obj, obj->unkC);
             obj->time = obj->life = 80.0f;
             obj->state++;
         }
     } else {
-        obj->phase += effectClock.dt * 8.5f;
-        obj->size -= effectClock.dt * 0.15f;
+        obj->phase += pendingLevel.dt * 8.5f;
+        obj->size -= pendingLevel.dt * 0.15f;
         if (obj->size < 0.0f) {
             obj->size = 0.0f;
         }
-        obj->time -= effectClock.dt;
+        obj->time -= pendingLevel.dt;
         if (obj->time <= 0.0f) {
             obj->time = 0.0f;
         }

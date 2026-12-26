@@ -17,7 +17,7 @@ typedef struct
 } G_2A78;
 void func_8022EF10(f32, f32, f32, f32, u8, s32, void *);
 void mtxRotateVec(void *, void *, void *);
-void func_802401D0(void *, void *, f32);
+void sweepSegmentAgainstMesh(void *, void *, f32);
 void func_80266C04(s32, void *);
 s32 effectGetHandle(s32);
 extern u8 D_2A290C[];
@@ -48,7 +48,7 @@ void func_802A2A78(void)
   end.x += start.x;
   end.y += start.y;
   end.z += start.z;
-  func_802401D0(&start, &end, 1.0f);
+  sweepSegmentAgainstMesh(&start, &end, 1.0f);
   D_8007BAE8 = start;
   D_8007BBC0 = end;
   D_80036B18 = 0;

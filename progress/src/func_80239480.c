@@ -1,4 +1,4 @@
-extern s32 D_8002D2B4;
+extern s32 activeTeam;
 extern s32 *D_80030C54;
 extern void **gPointGroupTable;
 
@@ -8,7 +8,7 @@ void func_80239480(void (*arg0)(void *, void *)) {
     void *next;
     void *cb;
 
-    p = *(void **)gPointGroupTable[D_8002D2B4];
+    p = *(void **)gPointGroupTable[activeTeam];
     while (p != NULL) {
         cb = *(void **)((u8 *)p + 8);
         next = *(void **)p;
@@ -19,7 +19,7 @@ void func_80239480(void (*arg0)(void *, void *)) {
     }
     {
         s32 i;
-        s = D_80030C54 + (D_8002D2B4 << 3);
+        s = D_80030C54 + (activeTeam << 3);
         for (i = 0; s[i] != -1; i++) {
             p = *(void **)gPointGroupTable[s[i]];
             while (p != NULL) {

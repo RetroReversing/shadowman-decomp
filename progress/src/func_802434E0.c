@@ -3,7 +3,7 @@ extern void func_80245614(void *);
 extern void func_8026E4CC(void *, int);
 extern void func_80107D8C(int, int, int, int);
 extern void playPositionalSound(int, void *, int);
-extern void func_8023AFD0(void *);
+extern void updateObjectMotion(void *);
 
 int func_802434E0(void *arg0) {
     char *obj;
@@ -28,7 +28,7 @@ int func_802434E0(void *arg0) {
             case 428:
                 break;
             }
-            func_8023AFD0(obj);
+            updateObjectMotion(obj);
             *(int *)((char *)arg0 + 8) = 3;
         }
         break;

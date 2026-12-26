@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80297254();                            /* extern */
-extern M2C_UNK effectClock;
+extern M2C_UNK pendingLevel;
 
 void func_8029AC84(void *arg0) {
     M2C_UNK *__base_D_8007DB78;
     if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
-        __base_D_8007DB78 = &effectClock;
+        __base_D_8007DB78 = &pendingLevel;
         M2C_FIELD(__base_D_8007DB78, s8 *, 0x20) = 0;
         M2C_FIELD(__base_D_8007DB78, s8 *, 0x21) = 0;
         M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;

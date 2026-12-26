@@ -17,14 +17,14 @@ M2C_UNK func_80236820();                            /* extern */
 M2C_UNK func_80241EAC();                            /* extern */
 M2C_UNK func_80242330(M2C_UNK);                     /* extern */
 M2C_UNK func_80242340();                            /* extern */
-extern s32 D_8005E9F0;
+extern s32 activeSkin;
 extern s32 D_800619D0;
 extern s32 screenVerts;
 extern s32 regionClipFlags;
 extern s32 D_8006A9A8;
 
 void func_80236750(void) {
-    D_8005E9F0 = 0;
+    activeSkin = 0;
     D_800619D0 = 0x136;
     D_8006A9A8 = 0;
     regionClipFlags = 0;

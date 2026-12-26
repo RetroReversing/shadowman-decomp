@@ -2,7 +2,7 @@
 
 s32 func_802329F0(void *, s32, s32);        /* extern */
 extern void *D_8007BD64;
-extern s32 effectClock;
+extern s32 pendingLevel;
 
 void func_802A6334(void) {
     s32 *__base_D_8007DB78;
@@ -18,7 +18,7 @@ void func_802A6334(void) {
             temp_s1 = (*(void **)((char *)(var_s0) + 8));
             temp_v1 = (*(s32 (**)(void *))((char *)(temp_s1) + 0x10));
             temp_s2 = (*(void **)((char *)(var_s0) + 0));
-            __base_D_8007DB78 = &effectClock;
+            __base_D_8007DB78 = &pendingLevel;
             if ((temp_v1 != NULL) && ((*(const u8 *)((char *)(__base_D_8007DB78) + 0xB)) == 0)) {
                 temp_v1(var_s0);
             }

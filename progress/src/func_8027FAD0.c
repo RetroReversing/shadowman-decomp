@@ -22,8 +22,8 @@ extern O7FAD0 *gPlayerMotion;
 extern S7FAD0 *gPlayerActor;
 extern s32 D_8007B110;
 extern s32 randomInt(void);
-extern void func_8023A0DC(f32, f32, f32, void *, void *);
-extern void func_8023B714(void *, void *, void *);
+extern void mtxMulPoint(f32, f32, f32, void *, void *);
+extern void buildObjectPoseMatrixAlt(void *, void *, void *);
 extern void func_8027003C(void);
 extern void func_8027006C(void);
 extern void func_8027206C(s32, s32);
@@ -53,8 +53,8 @@ void func_8027FAD0(void) {
         gPlayerMotion->unk18.z = 0.0f;
         gPlayerMotion->unk18.y = r % 360;
     }
-    func_8023B714(&gPlayerMotion->unk18, sp18, &gPlayerMotion->unk24);
-    func_8023A0DC(0.0f, 0.0f, randomInt() % gPlayerActor->unk9C, sp48, sp18);
+    buildObjectPoseMatrixAlt(&gPlayerMotion->unk18, sp18, &gPlayerMotion->unk24);
+    mtxMulPoint(0.0f, 0.0f, randomInt() % gPlayerActor->unk9C, sp48, sp18);
     gPlayerActor->unkA2 = (randomInt() & 0x3F) + 0x3F;
     gPlayerMotion->unk18.y = randomInt() % 360;
     gPlayerActor->unk90 = 0;

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023B714(s32, s32, s32);               /* extern */
+s32 buildObjectPoseMatrixAlt(s32, s32, s32);               /* extern */
 
 void applyActorScale(void *arg0) {
     f32 temp_fv0f;
 
-    func_8023B714(arg0 + 0x18, arg0 + 0x34, arg0 + 0x24);
+    buildObjectPoseMatrixAlt(arg0 + 0x18, arg0 + 0x34, arg0 + 0x24);
     temp_fv0f = (*(f32 *)((s8 *)arg0 + 0x30));
     if (temp_fv0f != *(f32 *)0x2024B0) {
         (*(f32 *)((s8 *)arg0 + 0x34)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x34)) * temp_fv0f);

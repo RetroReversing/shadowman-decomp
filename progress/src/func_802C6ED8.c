@@ -21,7 +21,7 @@ M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern M2C_UNK effectMatrices;
-extern M2C_UNK effectTarget;
+extern M2C_UNK levelTarget;
 
 void func_802C6ED8(void) {
     func_802C413C();
@@ -31,6 +31,6 @@ void func_802C6ED8(void) {
     func_802CC190();
     func_802C2F30();
     if (func_80265464() != 0) {
-        queueEffectRequest(&effectTarget, &effectMatrices, 0x31, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &effectMatrices, 0x31, 0xA, 0x28, 2);
     }
 }

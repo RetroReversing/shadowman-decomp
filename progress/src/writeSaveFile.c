@@ -2,10 +2,10 @@ extern u8 D_8000031C[];
 extern u8 D_80000325;
 extern u8 D_80075B13;
 extern u8 D_80074BB3;
-extern u8 effectClock[];
+extern u8 pendingLevel[];
 extern u8 D_80030630[];
 extern u8 D_80030610[];
-extern u8 D_80075F20[];
+extern u8 pendingSpawn[];
 extern u8 D_80075B14[];
 extern u8 D_80075F80[];
 extern u8 D_80075F68[];
@@ -23,7 +23,7 @@ extern f32 D_8004DF10[2];
 extern u8 *allocVertexScratch(s32);
 extern u32 func_801049E4(u8 *, u32);
 extern s32 func_80116EB0(void *, void *, s32);
-extern s32 func_80116D80(void *, s32 *, s32);
+extern s32 osRecvMesg(void *, s32 *, s32);
 extern u32 mapSaveStatus(s32);
 extern s32 func_802295C0(s32, s32);
 extern void *memcpy(void *, const void *, unsigned int);
@@ -66,13 +66,13 @@ extern s32 D_8007E060;
   u32 idx;
   s32 i;
 
-  D_80075F20[0] = D_80074BB3;
+  pendingSpawn[0] = D_80074BB3;
   saveImage = allocVertexScratch(0x4900);
   cursor = saveImage + 4;
   *((s32 *) saveImage) = 0x11;
   header.bytes[0] = (D_80000325);
   header.bytes[1] = D_80075B13;
-  settingsSrc = effectClock;
+  settingsSrc = pendingLevel;
   header.bits.enabledA = settingsSrc[0xC] != 0;
   header.bits.enabledB = settingsSrc[0xD] != 0;
   header.bytes[3] = D_8004DF10[0] * 100.0f;
@@ -110,7 +110,7 @@ extern s32 D_8007E060;
     cursor++;
   }
   while (idx < 0x10);
-  memcpy(cursor, D_80075F20, 0x34);
+  memcpy(cursor, pendingSpawn, 0x34);
   cursor += 0x34;
   memcpy(cursor, D_80075B14, 0x28);
   cursor += 0x28;
@@ -134,7 +134,7 @@ extern s32 D_8007E060;
   saveRequest.size = 0x4900;
   saveRequest.buffer = saveImage;
   func_80116EB0(D_8005901C, D_80046380, 1);
-  func_80116D80(gMenuState, &status, 1);
+  osRecvMesg(gMenuState, &status, 1);
   switch (mapSaveStatus(status))
   {
     case 2:

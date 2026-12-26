@@ -20,7 +20,7 @@ f32 func_802C880C(Obj_5B44 *);
 extern s32 gInputFlags;
 extern Glob_5B44 sweepState;
 extern char effectMatrices[];
-extern Rec_5B44 effectTarget;
+extern Rec_5B44 levelTarget;
 
 void func_802C5B44(void) {
     Vec3_5B44 v;
@@ -33,7 +33,7 @@ void func_802C5B44(void) {
     f32 x;
 
     if (func_802C4308() != 0 && !(gInputFlags & 1)) {
-    queueEffectRequest(&effectTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);return;}
+    queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);return;}
     {
         func_802C651C();
         func_802C5290();
@@ -42,11 +42,11 @@ void func_802C5B44(void) {
         v.x = 0.0f;
         v.y = k;
         v.z = *(f32 *)0x2184C8;
-        m = effectTarget.m;
+        m = levelTarget.m;
         out.x = src->y * m[0][1] + src->z * m[0][2];
         out.y = src->y * m[1][1] + src->z * m[1][2];
         out.z = src->y * m[2][1] + src->z * m[2][2];
-        rec = &effectTarget;
+        rec = &levelTarget;
         out.x += rec->pos.x;
         out.y += rec->pos.y;
         out.z += rec->pos.z;
@@ -66,7 +66,7 @@ void func_802C5B44(void) {
         }
     }
 normal:
-    queueEffectRequest(&effectTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+    queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
     return;
 angle:
     rec->unk1C = func_802C880C(obj);
