@@ -7,11 +7,11 @@ extern s32 func_8021DD0C(s32, s16);
 extern s32 func_8023CA10(s32, s32);
 extern void func_8023CD3C(s32, void *);
 extern const Weapon D_212078[];
-extern Obj *D_8006A4FC;
-extern Actor *D_8007AFF8;
+extern Obj *gPlayerMotion;
+extern Actor *gPlayerActor;
 void func_8026F6BC(u8 arg0) {
     s32 v;
-    D_8006A4FC->unk64 = func_8023A1D0(D_212078[arg0].file, D_212078[arg0].anim);
-    D_8006A4FC->unk80 = func_8021DD0C(D_212078[arg0].file, D_212078[arg0].model);
-    { Sub *s = D_8007AFF8->unk10C; s->unk48 = func_8023CA10(D_212078[arg0].file, D_212078[arg0].unk64); func_8023CD3C(s->unk48, D_8006A4FC->unk64); }
+    gPlayerMotion->unk64 = func_8023A1D0(D_212078[arg0].file, D_212078[arg0].anim);
+    gPlayerMotion->unk80 = func_8021DD0C(D_212078[arg0].file, D_212078[arg0].model);
+    { Sub *s = gPlayerActor->unk10C; s->unk48 = func_8023CA10(D_212078[arg0].file, D_212078[arg0].unk64); func_8023CD3C(s->unk48, gPlayerMotion->unk64); }
 }

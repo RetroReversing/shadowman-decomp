@@ -1,8 +1,8 @@
 
 extern const s16 D_216C3E;
-s32 func_80113AD0();
+s32 randomInt();
 s32 func_802A7CD4(void *);
-f32 func_8022EBE8(f32);
+f32 randomFloatRange(f32);
 s32 func_80109918(void *, s32, s16);
 
 typedef struct {
@@ -40,10 +40,10 @@ void func_802B33D8(void *arg0) {
     ((__repair_record_arg0 *)arg0)->field_48 = 0;
     ((__repair_record_arg0 *)arg0)->field_50 = flags | 1;
     ((__repair_record_arg0 *)arg0)->field_38 = f_init;
-    ret = func_80113AD0();
+    ret = randomInt();
     ((__repair_record_arg0 *)arg0)->field_8C = (f32)((s32)ret % 360);
     f_scale = *(f32 *)0x216A14;
-    fv = func_8022EBE8(f_scale);
+    fv = randomFloatRange(f_scale);
     ((__repair_record_arg0 *)arg0)->field_98 = fv;
     if (fv < 0.0f) {
         fv -= f_scale;

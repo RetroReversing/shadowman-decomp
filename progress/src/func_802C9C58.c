@@ -8,13 +8,13 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
 extern Group D_80044EB0[2];
 extern Rec30E40 D_80030E40;
-extern char D_80075518[];
-extern char D_80075568[];
-extern PtrObj *D_80061A10;
+extern char effectMatrices[];
+extern char effectAnchor[];
+extern PtrObj *sweepMesh;
 extern s32 D_800755F8;
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
-s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80268E6C(s32, s32);
 s32 func_802A1FCC(f32, void *, s32, s32);
 s32 func_802A52E4(s32, s32);
@@ -42,16 +42,16 @@ s32 func_802C9C58(void)
       if (info == NULL) {
         break;
       }
-      D_80061A10 = D_80044EB0[0].s[i].p;
-      q = &D_80061A10->f1C[info->index];
+      sweepMesh = D_80044EB0[0].s[i].p;
+      q = &sweepMesh->f1C[info->index];
       if (D_80044EB0[0].s[i].obj != NULL) {
         if (D_80044EB0[0].s[i].obj->f88 == 0) {
           if (q->y < -0.8f) {
             return 0;
           }
         } else {
-          D_80061A10 = D_80044EB0[0].s[i].p;
-          q = &D_80061A10->f1C[info->index];
+          sweepMesh = D_80044EB0[0].s[i].p;
+          q = &sweepMesh->f1C[info->index];
           if (q != NULL) {
             px = q->x;
             py = q->y;
@@ -90,11 +90,11 @@ s32 func_802C9C58(void)
             func_80268E6C(1, -1000);
             func_80109DB4(0);
           }
-          func_802A1FCC(30.0f, D_80075518, 9, 0);
-          func_802A1FCC(30.0f, D_80075518, 0xD, 0);
-          func_802A1FCC(15.0f, D_80075518, 7, 0);
-          func_802A1FCC(15.0f, D_80075518, 0xB, 0);
-          func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+          func_802A1FCC(30.0f, effectMatrices, 9, 0);
+          func_802A1FCC(30.0f, effectMatrices, 0xD, 0);
+          func_802A1FCC(15.0f, effectMatrices, 7, 0);
+          func_802A1FCC(15.0f, effectMatrices, 0xB, 0);
+          queueEffectRequest(effectAnchor, effectMatrices, 0x12, 0xA, 0x28, 2);
           return 1;
         }
       }

@@ -14,7 +14,7 @@ extern f32 D_80061970;
 extern f32 D_80061974;
 extern s32 D_8006197C;
 extern s32 D_80061980;
-extern Inst5FD8 *D_80061A10;
+extern Inst5FD8 *sweepMesh;
 s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
     V5FD8 hit, a, b;
     Obj5FD8 *last;
@@ -25,10 +25,10 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
 
     found = 0; last = NULL;
     for (i = 0; i < D_8006196C; i++) {
-        poly = D_8005EA80[i].poly; obj = D_8005EA80[i].obj; D_80061A10 = D_8005EA80[i].inst; plane = &D_80061A10->planes[poly->plane];
+        poly = D_8005EA80[i].poly; obj = D_8005EA80[i].obj; sweepMesh = D_8005EA80[i].inst; plane = &sweepMesh->planes[poly->plane];
         if ((D_8005EA5C & 0x10) && !(poly->flags & 0x22)) continue;
         if ((D_8005EA5C & 0x20) && !(poly->flags & 0x10)) continue;
-        if (D_80061A10->flags & 2) {
+        if (sweepMesh->flags & 2) {
             D_8005EA50 = -plane->b * obj->m[1][0];
         } else {
             D_8005EA50 = -plane->b;
@@ -36,7 +36,7 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
         if (!(D_8005EA5C & 1)) { if ((D_8005EA5C & 4) && D_8005EA50 > 0.05f) continue; }
         if (last != obj) {
             last = obj;
-            if (D_80061A10->flags & 2) {
+            if (sweepMesh->flags & 2) {
                 func_8023A048(start, &a, obj->m);
                 func_8023A048(end, &b, obj->m);
             } else {

@@ -13,8 +13,8 @@ typedef struct {
     u16 count;
 } Mesh_CF68;
 typedef struct { u8 pad0[0x64]; Mesh_CF68 *mesh; } Obj_CF68;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 f32 sqrtf(f32);
 
 void func_8026CF68(Obj_CF68 *obj, f32 angle, u8 alpha)
@@ -41,13 +41,13 @@ void func_8026CF68(Obj_CF68 *obj, f32 angle, u8 alpha)
         d = -sqrtf(x * x + z * z);
         col[ci].r = 0x14;
         c = &col[ci];
-        c->g = (u32) ((func_80113BE0((angle * 8.0f + d) * 0.017453294f) * 0.5f + 0.5f) * 64.0f + 64.0f);
+        c->g = (u32) ((sinRadians((angle * 8.0f + d) * 0.017453294f) * 0.5f + 0.5f) * 64.0f + 64.0f);
         col[ci].b = 0xFF;
         col[ci].a = alpha - (u32) (y * alpha * 0.0016750419f);
         s = x * 0.0034999999f;
-        s += func_80113BE0((d + angle) * 0.017453294f) * 0.75f;
+        s += sinRadians((d + angle) * 0.017453294f) * 0.75f;
         t = y * 0.0005f;
-        t += -func_801132A0((z * 0.5f + angle) * 0.017453294f) * 0.75f;
+        t += -cosRadians((z * 0.5f + angle) * 0.017453294f) * 0.75f;
         uv[ui].s = s * 1024.0f;
         uv[ui].t = t * 1024.0f;
     }

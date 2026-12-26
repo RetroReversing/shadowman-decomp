@@ -9,8 +9,8 @@ void func_8010B470(f32);
 s32 func_8010C170(void *, s32);
 s16 func_8010C8C8(Vec3 *, f32);
 extern Node *D_80036944;
-extern Actor *D_8006A4FC;
-extern Vec3 D_8007558C;
+extern Actor *gPlayerMotion;
+extern Vec3 stepperSoundPos;
 extern s16 D_8007B0A2;
 
 s32 func_8010C35C(Walker *r) {
@@ -22,7 +22,7 @@ s32 func_8010C35C(Walker *r) {
     f32 bias, min, max, dot, turn;
 
     if (r->goal == -2) {
-        r->goal = D_8007B0A2 = func_8010C8C8(&D_8007558C, 2000.0f);
+        r->goal = D_8007B0A2 = func_8010C8C8(&stepperSoundPos, 2000.0f);
     }
     bias = 1.0f;
     if (r->goal < 0) {
@@ -33,9 +33,9 @@ s32 func_8010C35C(Walker *r) {
         return 1;
     }
     node = (Node *)(r->next * sizeof(Node) + (s32)D_80036944);
-    dx = node->pos.x - D_8006A4FC->pos.x;
-    dy = node->pos.y - D_8006A4FC->pos.y;
-    dz = node->pos.z - D_8006A4FC->pos.z;
+    dx = node->pos.x - gPlayerMotion->pos.x;
+    dy = node->pos.y - gPlayerMotion->pos.y;
+    dz = node->pos.z - gPlayerMotion->pos.z;
     if (dx * dx + dy * dy + dz * dz < 13225.0f) {
         if (r->next == r->goal) {
             return 1;
@@ -43,9 +43,9 @@ s32 func_8010C35C(Walker *r) {
         r->cur = r->next;
         func_8010C170(r, r->goal);
     }
-    d.x = r->dest.x - D_8006A4FC->pos.x;
+    d.x = r->dest.x - gPlayerMotion->pos.x;
     d.y = 0.0f;
-    d.z = r->dest.z - D_8006A4FC->pos.z;
+    d.z = r->dest.z - gPlayerMotion->pos.z;
     dot = d.x * d.x + d.z * d.z;
     if (dot != 0.0f) {
         dot = 1.0 / sqrt(dot);

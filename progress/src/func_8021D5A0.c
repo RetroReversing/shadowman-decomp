@@ -61,16 +61,16 @@ extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
 extern s32 D_8002C240;
 extern u8 D_8002C270;
 extern s32 D_8002D2B4;
-extern s32 D_80052760, D_80052774;
+extern s32 D_80052760, gFragDecaySteps;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
 extern Gfx *D_8005387C, *D_80056998;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 D_800591E0;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *stepHeightState;
 extern s32 D_800753E4;
-extern DebugPlayer D_80075568;
+extern DebugPlayer effectAnchor;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
 
@@ -143,14 +143,14 @@ void func_8021D5A0(void)
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)D_8005EA2C->x, (s32)D_8005EA2C->y, (s32)D_8005EA2C->z,
-                             time, rate, D_8002D2B4, D_80052774);
+                             (s32)stepHeightState->x, (s32)stepHeightState->y, (s32)stepHeightState->z,
+                             time, rate, D_8002D2B4, gFragDecaySteps);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)D_80075568.pos.x, (s32)D_80075568.pos.y, (s32)D_80075568.pos.z,
-                             time, rate, D_80075568.mode, D_80052774);
+                             (s32)effectAnchor.pos.x, (s32)effectAnchor.pos.y, (s32)effectAnchor.pos.z,
+                             time, rate, effectAnchor.mode, gFragDecaySteps);
             }
             if (D_8002C270 != 0) {
                 func_801186D0(debug.position, D_20002C, debug.position);

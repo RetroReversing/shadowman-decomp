@@ -1,0 +1,20 @@
+typedef struct { f32 x,y,z; } Vec;
+typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; u8 pad48[7]; s8 unk4F; u8 pad50[0x1C]; f32 unk6C; Vec unk70; } Actor;
+typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
+typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
+extern void func_802776D8(); extern void func_802753F0(void); extern void func_8026FCC4(Vec,Vec,f32);
+extern Weapon D_212078[]; extern Camera *gPlayerMotion; extern Vec effectAnchor[]; extern Vec D_8007AFC0,D_8007AFD0; extern Actor *gPlayerActor; extern f32 D_8007B0A4;
+s32 func_8026FB38(s32 arg0) {
+ if (gPlayerActor->unk4F >= 2) return 0;
+ if (gPlayerActor->unk4F < 2) {
+  D_8007B0A4=gPlayerActor->unk6C;
+  if (gPlayerActor->unk6C != *(f32*)0x213F1C) { gPlayerActor->unk6C=*(f32*)0x213F1C; gPlayerActor->unk44 &= ~0x400; }
+  if (D_8007B0A4 != 0.0f) {
+   D_8007AFD0.x=effectAnchor[3].x; D_8007AFD0.y=effectAnchor[3].y+*(f32*)0x213F20; D_8007AFD0.z=effectAnchor[3].z;
+   D_8007AFC0.x=gPlayerMotion->pos.x; D_8007AFC0.y=gPlayerMotion->pos.y+D_212078[gPlayerActor->unk40].unk30+*(f32*)0x213F24; D_8007AFC0.z=gPlayerMotion->pos.z;
+   func_8026FCC4(D_8007AFC0,D_8007AFD0,*(f32*)0x213F28); return 0;
+  }
+  gPlayerActor->unk4F=0; gPlayerActor->unk70.x=effectAnchor[3].x; gPlayerActor->unk70.y=effectAnchor[3].y; gPlayerActor->unk70.z=effectAnchor[3].z;
+  func_802776D8(arg0&0xFF); func_802753F0(); return 1;
+ } return 0;
+}

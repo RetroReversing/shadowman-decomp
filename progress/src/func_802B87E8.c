@@ -57,28 +57,28 @@ typedef struct {
 } KindInfo;
 
 extern KindInfo D_00212078[];
-extern s32 *D_8002C1B0;
+extern s32 *effectDrawList;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
-extern RingActor *D_8007AFF8;
-extern f32 D_8007DB8C;
+extern RingActor *gPlayerActor;
+extern f32 effectAmountRate;
 extern u8 D_8007DB98;
 
-s32 func_80113AD0(void);
+s32 randomInt(void);
 void func_8011BA20(void *, s32, s32);
 s32 func_8021E37C(s32);
 void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
 void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-void func_80239AEC(Vec3f *, f32 *);
-void func_8023E724(Model *, u32, Vec3f *, Vec3f *);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void mtxFromAngles(Vec3f *, f32 *);
+void transformPointByMatrix(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void func_8029CFA0(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
-void func_802A6548(Vec3f *, s32);
+void playSpiritSound(Vec3f *, s32);
 void func_802B7394(RingObj *, s32);
 void func_802BA2B0(s32, s32, s32);
 
@@ -151,17 +151,17 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       ring->count++;
       for (k = 0; k < 15; k++)
       {
-        ring->rot[k].x = func_80113AD0() % 360;
-        ring->rot[k].y = func_80113AD0() % 360;
-        ring->rot[k].z = func_80113AD0() % 360;
-        ring->vel[k].x = func_8022EBE8(a1) + b1;
-        ring->vel[k].y = func_8022EBE8(a1) + b1;
-        ring->vel[k].z = func_8022EBE8(a1) + b1;
+        ring->rot[k].x = randomInt() % 360;
+        ring->rot[k].y = randomInt() % 360;
+        ring->rot[k].z = randomInt() % 360;
+        ring->vel[k].x = randomFloatRange(a1) + b1;
+        ring->vel[k].y = randomFloatRange(a1) + b1;
+        ring->vel[k].z = randomFloatRange(a1) + b1;
         ring->height[k] = 0;
       }
       if (arg1->kind == 0x19)
       {
-        func_802A6548(&arg2->unk24, 0x4A);
+        playSpiritSound(&arg2->unk24, 0x4A);
       }
     }
     ring->pos = arg2->unk24;
@@ -192,7 +192,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->flags[0] == 0)
       {
         func_8011BA20(&sp60, 0, 12);
-        D_8007AFF8 = arg1;
+        gPlayerActor = arg1;
         arg1->flags |= 0x10;
         ring->flags[0] = 1;
         model = arg1->model;
@@ -209,19 +209,19 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           c2 = 0.4f;
           for (i = 0; (f32)i < lim; i++)
           {
-            sp30.x = func_8022EBE8(a2);
-            sp30.y = func_8022EC3C(15.0f) + 5.0f;
-            sp30.z = func_8022EBE8(a2);
-            sp40.x = func_8022EC3C(b2);
-            sp40.y = func_8022EC3C(b2);
-            sp40.z = func_8022EC3C(b2);
-            sp50.x = func_8022EBE8(c2);
-            sp50.y = func_8022EBE8(c2);
-            sp50.z = func_8022EBE8(c2);
-            obj = func_80113AD0();
+            sp30.x = randomFloatRange(a2);
+            sp30.y = randomFloatUpTo(15.0f) + 5.0f;
+            sp30.z = randomFloatRange(a2);
+            sp40.x = randomFloatUpTo(b2);
+            sp40.y = randomFloatUpTo(b2);
+            sp40.z = randomFloatUpTo(b2);
+            sp50.x = randomFloatRange(c2);
+            sp50.y = randomFloatRange(c2);
+            sp50.z = randomFloatRange(c2);
+            obj = randomInt();
             obj %= 3;
-            t = func_8022EC3C(1.5f) + 0.5f;
-            func_8029ACC8(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, func_80113AD0() % 50 + 100);
+            t = randomFloatUpTo(1.5f) + 0.5f;
+            func_8029ACC8(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
           }
         }
         else
@@ -251,31 +251,31 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             {
               for (j = 0; j < n; j++)
               {
-                func_8023E724(model, i, &sp60, &sp70);
-                sp30.x = func_8022EBE8(a3);
-                sp30.y = func_8022EC3C(5.5f) + 2.5f;
-                sp30.z = func_8022EBE8(a3);
-                sp40.x = func_80113AD0() % 360;
-                sp40.y = func_80113AD0() % 360;
-                sp40.z = func_80113AD0() % 360;
-                sp50.x = func_8022EBE8(b3);
-                sp50.y = func_8022EBE8(b3);
-                sp50.z = func_8022EBE8(b3);
-                obj_c = func_80113AD0();
+                transformPointByMatrix(model, i, &sp60, &sp70);
+                sp30.x = randomFloatRange(a3);
+                sp30.y = randomFloatUpTo(5.5f) + 2.5f;
+                sp30.z = randomFloatRange(a3);
+                sp40.x = randomInt() % 360;
+                sp40.y = randomInt() % 360;
+                sp40.z = randomInt() % 360;
+                sp50.x = randomFloatRange(b3);
+                sp50.y = randomFloatRange(b3);
+                sp50.z = randomFloatRange(b3);
+                obj_c = randomInt();
                 obj_c %= 3;
-                t = func_8022EC3C(1.5f) + 0.5f;
-                func_8029ACC8(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, func_80113AD0() % 50 + 100);
+                t = randomFloatUpTo(1.5f) + 0.5f;
+                func_8029ACC8(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, randomInt() % 50 + 100);
               }
               sp30.x = sp30.y = sp30.z = 0.0f;
-              sp30.y = func_8022EC3C(0.6f) + 0.15f;
-              t = func_8022EC3C(4.5f) + 3.0f;
-              func_8029CFA0(&sp70, &sp30, t, func_8022EC3C(200.0f) + 180.0f);
+              sp30.y = randomFloatUpTo(0.6f) + 0.15f;
+              t = randomFloatUpTo(4.5f) + 3.0f;
+              func_8029CFA0(&sp70, &sp30, t, randomFloatUpTo(200.0f) + 180.0f);
               i++;
             }
             while (i < model->count);
           }
         }
-        func_802A6548(&arg2->unk24, 0x28);
+        playSpiritSound(&arg2->unk24, 0x28);
         switch (arg0->unkC)
         {
           case 5:
@@ -289,11 +289,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (ring->timer > 0.0f)
     {
-      ring->timer -= D_8007DB8C;
+      ring->timer -= effectAmountRate;
     }
     if (ring->count != 0 && D_8007DB98 == 0)
     {
-      D_8002C1B0 = D_80036B9C;
+      effectDrawList = D_80036B9C;
       spA0[1].x = 0.0f;
       spA0[3].x = 0.0f;
       cc = 5.0f;
@@ -311,7 +311,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           if (model != NULL)
           {
             func_8011BA20(&sp178, 0, 12);
-            func_8023E724(model, 0, &sp178, &sp120);
+            transformPointByMatrix(model, 0, &sp178, &sp120);
           }
           else
           {
@@ -375,7 +375,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           spA0[3].y -= sp90.y * 0.2f;
           spA0[4] = sp80;
           spA0[4].x += cc;
-          func_80239AEC(&ring->rot[ic], sp130);
+          mtxFromAngles(&ring->rot[ic], sp130);
           for (j = 0; j < 5; j++)
           {
             xform(&spA0[j], &spE0[j], sp130);
@@ -383,11 +383,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], D_8002C1B0);
+            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], effectDrawList);
           }
-          if (D_8002C1B0 != NULL)
+          if (effectDrawList != NULL)
           {
-            func_8021E81C(dl, 0, 0, 5, 0, D_8002C1B0);
+            func_8021E81C(dl, 0, 0, 5, 0, effectDrawList);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {
@@ -400,12 +400,12 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         }
         while (ic < ring->count);
       }
-      if (func_80113AD0() % 10 >= 4)
+      if (randomInt() % 10 >= 4)
       {
         a = 6.0f;
-        sp188.x = func_8022EBE8(a);
-        sp188.y = func_8022EBE8(a);
-        sp188.z = func_8022EBE8(a);
+        sp188.x = randomFloatRange(a);
+        sp188.y = randomFloatRange(a);
+        sp188.z = randomFloatRange(a);
         func_80298710(&sp120, &sp188);
       }
     }

@@ -1,4 +1,4 @@
-extern s32 D_800698A0;
+extern s32 gFragPool;
 extern s32 D_8006973C;
 extern s32 D_80069720;
 extern void func_80236E38(s32);
@@ -12,7 +12,7 @@ extern void func_802375D4(void *);
 extern void func_80237638(void *);
 extern void func_80247518(void);
 void func_80237750(void) {
-    u8 *p = (u8 *)D_800698A0;
+    u8 *p = (u8 *)gFragPool;
     s32 count;
     u32 i = 0;
     D_80069720 = 0;

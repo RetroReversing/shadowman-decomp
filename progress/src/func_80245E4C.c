@@ -39,7 +39,7 @@ s32 func_8024659C(s32, s16);
 s16 func_8023648C(s32);
 void func_80246168(Scratch *, s32);
 void func_8011BA20(void *, s32, s32);
-s32 func_80245898(Scratch *, Owner **);
+s32 findNearbyTargetPoint(Scratch *, Owner **);
 void func_802749F8(s32);
 Node *func_802457D0(Scratch *);
 void func_80245DE0(Record *);
@@ -67,7 +67,7 @@ void func_80245E4C(Arg0 *arg0) {
             func_8011BA20(&D_8006A9D8[i], 0, 0x50);
             D_8006A9D8[i].flags = sp.flags;
             D_8006A9D8[i].f8 = 0;
-            kind = func_80245898(&sp, &D_8006A9D8[i].owner);
+            kind = findNearbyTargetPoint(&sp, &D_8006A9D8[i].owner);
             D_8006A9D8[i].kind = kind;
             if (D_8006A9D8[i].owner != NULL && kind == 2) {
                 func_802749F8(D_8006A9D8[i].owner->f6C);

@@ -58,31 +58,31 @@ extern u8 D_8004566C[];
 extern Block45930 D_80045930;
 extern s32 D_8005EA14, D_8006196C;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
-extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, D_80072C1C;
+extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, cameraTargetIndex;
 extern s32 D_80074BB0, D_800752D0;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
-extern Anim D_80075518;
+extern Anim effectMatrices;
 extern void *D_80075560;
-extern Instance D_80075568;
+extern Instance effectAnchor;
 extern s32 D_800755F8;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
-extern Vec D_8007BDA8, D_8007BDB8;
+extern Vec D_8007BDA8, effectAnchorPos;
 extern IVec D_8007BDE8, D_8007BE68, D_8007BEB8;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE2C, D_8007BE7C;
 extern struct { s32 x, y; } D_8007BE98;
-extern Save D_8007DB78;
+extern Save effectSlots;
 extern u8 D_8007DB79, D_8007DC04, D_8007DC05;
 
 void *func_801043F8(s32, s32, s32);
 s32 func_8021DD0C(void *, s16);
-void func_8023B094(Instance *);
+void applyActorScale(Instance *);
 void func_8023CEE0(Instance *, Anim *);
 void func_8023DCBC(void *);
-void func_8023DF7C(Instance *, Anim *, s32, s32, s32, s32);
+void queueEffectRequest(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 func_8025FEA0(s32);
 void func_80267600(void);
@@ -93,7 +93,7 @@ void func_802BF468(s32);
 void func_802BF8EC(void);
 void func_802BFC3C(void);
 void func_802CC1F0(void);
-void func_802D0B28(s32, s32, s32);
+void modelSlotRequest(s32, s32, s32);
 
 void func_802BFE08(void)
 {
@@ -103,24 +103,24 @@ void func_802BFE08(void)
 
     D_8007BD98 = D_209890[D_80074BB0].kind;
     if (D_80074BB0 == 8 && D_21A15C[D_800305B8].kind == 0x10) {
-        D_80075568.pos.x = 21586.0f;
-        D_80075568.pos.y = 2763.0f;
-        D_80075568.pos.z = -2300.0f;
+        effectAnchor.pos.x = 21586.0f;
+        effectAnchor.pos.y = 2763.0f;
+        effectAnchor.pos.z = -2300.0f;
     }
     if (D_209890[D_80074BB0].kind == 0) D_8004563C = 1;
     else D_8004563C = 0;
-    D_80045930.m8 = &D_80075568;
-    D_80045930.mC = &D_80075518;
-    D_80045930.m1C = &D_80075568;
-    D_80045930.m20 = &D_80075518;
+    D_80045930.m8 = &effectAnchor;
+    D_80045930.mC = &effectMatrices;
+    D_80045930.m1C = &effectAnchor;
+    D_80045930.m20 = &effectMatrices;
     func_8023DCBC(D_800374B4);
     D_800752D0 = 0;
-    D_80075568.anim = &D_80075518;
-    D_80075518.m30 = D_8003A4F4;
-    D_80075518.m34 = D_800374B4;
-    D_80075518.m0 = D_80075518.m2 = D_80075518.m4 = -1;
-    D_80075518.m1E = D_80075518.m20 = D_80075518.m22 = -1;
-    func_8023DF7C(&D_80075568, &D_80075518, 1, 0xA, 0, 2);
+    effectAnchor.anim = &effectMatrices;
+    effectMatrices.m30 = D_8003A4F4;
+    effectMatrices.m34 = D_800374B4;
+    effectMatrices.m0 = effectMatrices.m2 = effectMatrices.m4 = -1;
+    effectMatrices.m1E = effectMatrices.m20 = effectMatrices.m22 = -1;
+    queueEffectRequest(&effectAnchor, &effectMatrices, 1, 0xA, 0, 2);
     D_800755F8 = 0;
     if (D_209890[D_80074BB0].kind == 0) {
         D_8007BDF8 = 0;
@@ -137,9 +137,9 @@ void func_802BFE08(void)
         if (D_80030E40.flags & 4) func_8026E26C(0x42);
         if (D_80030E40.flags & 8) func_8026E26C(0x43);
     }
-    D_80045438 = D_80075568.m34;
-    D_80075568.m68 = 0;
-    D_80075568.m30 = 1.0f;
+    D_80045438 = effectAnchor.m34;
+    effectAnchor.m68 = 0;
+    effectAnchor.m30 = 1.0f;
     if (D_80074BB0 == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || D_8007DC04 == 4)) {
         if (D_8004563C < 2) {
             index = 5;
@@ -147,14 +147,14 @@ void func_802BFE08(void)
             D_8007BD98 = 0;
         }
     }
-    D_80075568.model = func_801043F8(0x8D40, 2, 0);
+    effectAnchor.model = func_801043F8(0x8D40, 2, 0);
     D_80075560 = func_801043F8(0xA28, 2, 0);
-    D_80075568.m80 = func_8021DD0C(D_8004AE48, index);
+    effectAnchor.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
     if (D_209890[D_80074BB0].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
-    D_80075518.count = *D_80075518.m48;
-    D_80075518.m40 = func_801043F8(D_80075518.count * 0x40, 2, 0);
-    D_80075518.m44 = func_801043F8(D_80075518.count * 0x30, 2, 0);
+    effectMatrices.count = *effectMatrices.m48;
+    effectMatrices.m40 = func_801043F8(effectMatrices.count * 0x40, 2, 0);
+    effectMatrices.m44 = func_801043F8(effectMatrices.count * 0x30, 2, 0);
     D_80072BE4 = 3;
     D_80072BE0 = 2;
     D_80072BDC = 1;
@@ -166,7 +166,7 @@ void func_802BFE08(void)
     D_80072BF4 = 7;
     D_80072C00 = 8;
     D_80072BC8 = 9;
-    D_80072C1C = 4;
+    cameraTargetIndex = 4;
     D_80072C18 = 5;
     D_80072BD8 = 0;
     D_80072BF0 = 0x12;
@@ -177,21 +177,21 @@ void func_802BFE08(void)
     D_80072C04 = 0xF;
     D_80072BD0 = 0x10;
     D_80072BC0 = 0x11;
-    func_8023EC64(D_80075568.model, &D_80075518);
-    D_80075568.m7E |= 0xC;
-    func_8023B094(&D_80075568);
-    D_80075518.m0 = -1;
-    D_80075518.m2 = -1;
-    func_8023DF7C(&D_80075568, &D_80075518, 0, 0xA, 0, 2);
-    func_8023CEE0(&D_80075568, &D_80075518);
-    func_802D0B28(D_8005EA14, D_80075568.room, 1);
-    func_802BDFA8(D_80075568.pos.x, D_80075568.pos.y, D_80075568.pos.z);
-    func_802BE0A8(D_80075568.pos.x, D_80075568.pos.y, D_80075568.pos.z);
-    if (D_8007DB78.m23 == 0) {
+    func_8023EC64(effectAnchor.model, &effectMatrices);
+    effectAnchor.m7E |= 0xC;
+    applyActorScale(&effectAnchor);
+    effectMatrices.m0 = -1;
+    effectMatrices.m2 = -1;
+    queueEffectRequest(&effectAnchor, &effectMatrices, 0, 0xA, 0, 2);
+    func_8023CEE0(&effectAnchor, &effectMatrices);
+    modelSlotRequest(D_8005EA14, effectAnchor.room, 1);
+    func_802BDFA8(effectAnchor.pos.x, effectAnchor.pos.y, effectAnchor.pos.z);
+    func_802BE0A8(effectAnchor.pos.x, effectAnchor.pos.y, effectAnchor.pos.z);
+    if (effectSlots.m23 == 0) {
         func_80267600();
         func_802CC1F0();
     }
-    if (D_80074BB0 == 0x14 || D_8007DB78.m8D == 0) {
+    if (D_80074BB0 == 0x14 || effectSlots.m8D == 0) {
         D_80075F58.m4 = -1;
         D_80075F58.m6 = -1;
         D_80075F58.m8 = -1;
@@ -201,11 +201,11 @@ void func_802BFE08(void)
     D_8007BE98.x = D_8007BE98.y = 0;
     D_8007BDE8.x = D_8007BDE8.y = 0;
     D_8007BDE8.z = 0;
-    D_80075568.rot.x = 0.0f;
-    D_80075568.rot.y = 0.0f;
-    D_80075568.rot.z = 0.0f;
-    D_8007BDA8 = D_80075568.rot;
-    D_8007BDB8 = D_80075568.pos;
+    effectAnchor.rot.x = 0.0f;
+    effectAnchor.rot.y = 0.0f;
+    effectAnchor.rot.z = 0.0f;
+    D_8007BDA8 = effectAnchor.rot;
+    effectAnchorPos = effectAnchor.pos;
     D_8002DBD0.f18 = 0;
     D_8002DBD0.f08 = 0;
     D_8002DBD0.f00 = 0;
@@ -216,7 +216,7 @@ void func_802BFE08(void)
     D_8002DBD0.f14 = -1;
     D_80044E80 = 0;
     D_8006196C = 0;
-    D_80075568.model->m12 = 0x82;
+    effectAnchor.model->m12 = 0x82;
     D_8004541C.m0 = 0;
     for (i = 0; i < 15; i++) {
         slot = &D_80044EB0[i];
@@ -235,7 +235,7 @@ void func_802BFE08(void)
     D_8007BEB8.z = 0;
     D_8007BE7C = 0;
     D_8007BDF4 = 0;
-    D_80075568.m78 = (D_80075568.m78 & 0xFFF8) | 2;
-    D_80075510->m8 = &D_80075568;
-    if (D_209890[D_80074BB0].kind == 2) D_80075568.room = -1;
+    effectAnchor.m78 = (effectAnchor.m78 & 0xFFF8) | 2;
+    D_80075510->m8 = &effectAnchor;
+    if (D_209890[D_80074BB0].kind == 2) effectAnchor.room = -1;
 }

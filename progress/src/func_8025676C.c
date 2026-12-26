@@ -74,20 +74,20 @@ typedef struct {
 
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
-extern s32 D_80052770[];
-extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, D_80069738;
-extern PuzzleObject ***D_80030C58;
+extern s32 gFragTimeSteps[];
+extern s32 D_8002D2B4, stepperMode, D_8005EA0C, D_80069738;
+extern PuzzleObject ***gPointBuckets;
 extern PuzzleRoom *D_8005E9F0;
-extern PuzzleEffect *D_800698A0;
+extern PuzzleEffect *gFragPool;
 
-extern s32 func_80237428(void);
+extern s32 findFreeFragSlot(void);
 extern void func_80237470(void *);
-extern void func_80256178(void *);
-extern void func_8023B094(void *);
-extern s32 func_80109318(s16, s32, s32);
+extern void updateArmSwingMotion(void *);
+extern void applyActorScale(void *);
+extern s32 playPositionalSound(s16, s32, s32);
 extern s8 *func_80109918(s32, s32, u16);
 extern void func_80109A1C(s8 *);
-extern s32 func_8026E2F4(s32);
+extern s32 gameFlagIsSet(s32);
 extern void func_8026E26C(s32);
 
 #define PUZZLE_FLOAT(addr) (*(const f32 *)(addr))
@@ -109,7 +109,6 @@ static __inline__ u32 puzzleByte(f32 value, f32 limit) {
 }
 
 void func_8025676C(PuzzleObject *object) {
-    float limit2;
     const PuzzleFlags flags = D_203688;
     PuzzleModel *model = object->model;
     PuzzleState *state = model->state;
@@ -136,12 +135,12 @@ s32 __repair_phase_i;
     switch (state->mode) {
     case 0:
         state->index = model->command;
-        do { state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
+        state->speed = PUZZLE_FLOAT(0x2036D0);
+        state->angle = (state->index - 1) * PUZZLE_FLOAT(0x2036CC);
         state->mode = 1;
-        state->speed = PUZZLE_FLOAT(0x2036D0); } while (0);
         break;
     case 1:
-        node = *D_80030C58[model->room];
+        node = *gPointBuckets[model->room];
         room = D_8005EA0C;
         i = 0;
         while (node != NULL) {
@@ -208,7 +207,7 @@ s32 __repair_phase_i;
             state->mode = 6;
         } else if (!state->parts[2]) {
             state->mode = 6;
-        } else if (func_8026E2F4(flags.flag[state->index])) {
+        } else if (gameFlagIsSet(flags.flag[state->index])) {
             for (i = 0; i < 3; i++) {
                 part_c = state->parts[i]->state;
                 part_c->current = part_c->goal;
@@ -219,15 +218,15 @@ s32 __repair_phase_i;
             func_80109A1C(state->sound1);
             func_80109A1C(state->sound2);
             *state->platform->platformState = 1;
-            func_80256178(state);
-            func_8023B094(state->platform);
+            updateArmSwingMotion(state);
+            applyActorScale(state->platform);
         } else {
             state->mode = 3;
         }
         break;
     case 3:
         if (model->command == 3) {
-            __repair_phase_i = D_8002D4B4 - 1;
+            __repair_phase_i = stepperMode - 1;
             if ((u32)__repair_phase_i < 3U) {
                 state->parts[__repair_phase_i]->command = 1;
             }
@@ -237,31 +236,31 @@ s32 __repair_phase_i;
             f32 cur;
             do { cur = state->speed; } while (0);
             if (cur < PUZZLE_FLOAT(0x20371C)) {
-                f32 next = cur + D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                f32 next = cur + gFragVelocityScale * PUZZLE_FLOAT(0x203720);
                 state->speed = next;
                 if (PUZZLE_FLOAT(0x20371C) < next) {
                     state->speed = PUZZLE_FLOAT(0x20371C);
                 }
             }
         }
-        state->angle += state->speed * D_80074BC0;
+        state->angle += state->speed * gFragVelocityScale;
         if (PUZZLE_FLOAT(0x203724) <= state->angle) {
             state->angle -= PUZZLE_FLOAT(0x203724);
         }
-        func_80256178(state);
+        updateArmSwingMotion(state);
         if (((PuzzlePart *)state->parts[0]->state)->ready &&
             ((PuzzlePart *)state->parts[1]->state)->ready &&
             ((PuzzlePart *)state->parts[2]->state)->ready) {
             state->mode = 4;
-            func_80109318(-1, (s32)&state->arm1->pos, 0);
-            func_80109318(0x1A5, (s32)&state->arm1->pos, 0);
+            playPositionalSound(-1, (s32)&state->arm1->pos, 0);
+            playPositionalSound(0x1A5, (s32)&state->arm1->pos, 0);
             func_80109A1C(state->sound1);
             func_80109A1C(state->sound2);
             func_8026E26C(flags.flag[state->index]);
         }
         break;
     case 4:
-        ticks = D_80052770[1];
+        ticks = gFragTimeSteps[1];
         if (ticks != 0) {
             minSpeed = PUZZLE_FLOAT(0x203728);
             slowDown = PUZZLE_FLOAT(0x20372C);
@@ -277,12 +276,13 @@ s32 __repair_phase_i;
                         state->angle = angle - period;
                     }
                 } else {
-                    do { prevAngle = state->angle;
-                    state->angle = prevAngle + minSpeed;
+                    speed = state->angle;
+                    mark = PUZZLE_FLOAT(0x203734);
+                    state->angle = speed + minSpeed;
                     if (period <= state->angle) {
                         state->angle -= period;
-                    } } while (0);
-                    if (prevAngle < PUZZLE_FLOAT(0x203734) && PUZZLE_FLOAT(0x203734) <= state->angle) {
+                    }
+                    if (speed < mark && mark <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
                             func_80237470(state->effect);
@@ -295,7 +295,7 @@ s32 __repair_phase_i;
                 }
             } while (--ticks != 0);
         }
-        func_80256178(state);
+        updateArmSwingMotion(state);
         break;
     case 2:
     case 5:
@@ -307,12 +307,14 @@ s32 __repair_phase_i;
         return;
     }
     effect = state->effect;
-    if (model->room == D_8002D2B4 && D_800698A0 == D_8005E9F0->effects &&
+    if (model->room == D_8002D2B4 && gFragPool == D_8005E9F0->effects &&
         (!effect || effect->owner != object)) {
-        slot = func_80237428();
+        slot = findFreeFragSlot();
         if (slot != -1) {
             initial = PUZZLE_FLOAT(0x203738);
-            effect = &D_800698A0[slot];
+            effect = &gFragPool[slot];
+            state->effect = effect;
+            effect->owner = object;
             effect->unk18 = initial;
             effect->unk48 = initial;
             effect->oldPos.x = effect->pos.x;
@@ -320,8 +322,7 @@ s32 __repair_phase_i;
             effect->oldPos.z = effect->pos.z;
             effect->pos.x = state->pos.x;
             effect->pos.y = state->pos.y;
-            state->effect = effect;
-            effect->owner = object;
+            effect->pos.z = state->pos.z;
             effect->type = 6;
             effect->unk10 = PUZZLE_FLOAT(0x203740);
             effect->unk14 = PUZZLE_FLOAT(0x20373C);
@@ -336,9 +337,8 @@ s32 __repair_phase_i;
             effect->red = (u32)state->brightness;
             effect->green = (u32)state->brightness;
             effect->blue = (u32)state->brightness;
-            state->brightness -= (f32)D_80052770[1];
-            do { do { limit2 = 0.0f; } while (0); } while (0);
-            if (state->brightness <= limit2) {
+            state->brightness -= (f32)gFragTimeSteps[1];
+            if (state->brightness <= 0.0f) {
                 func_80237470(state->effect);
                 if (state->emitter) {
                     state->emitter->flags |= 4;

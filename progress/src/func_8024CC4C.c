@@ -57,14 +57,14 @@ typedef struct
 extern Control D_80044EB0;
 extern Entry D_8005EA80[];
 extern s32 D_80030E54;
-extern s32 D_80061A10;
-extern Animation D_80075518;
-extern Camera D_80075568;
-extern u8 D_8007558C[];
+extern s32 sweepMesh;
+extern Animation effectMatrices;
+extern Camera effectAnchor;
+extern u8 stepperSoundPos[];
 extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80267F78(f32, void *, s32, s32);
 void func_802A52E4(s32, s32);
 void func_802C0C1C(s32);
@@ -124,14 +124,14 @@ void func_8024CC4C(Object *obj)
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
-  D_80061A10 = id;
+  sweepMesh = id;
   if (selected != actor)
   {
     return;
   }
   if (D_80030E54 & 1)
   {
-    cam = &D_80075568;
+    cam = &effectAnchor;
     x = actor->pos.x - cam->pos.x;
     y = actor->pos.y - cam->pos.y;
     z = actor->pos.z - cam->pos.z;
@@ -196,9 +196,9 @@ void func_8024CC4C(Object *obj)
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
+queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 0xA, 0, 2);
 do {
-cam = &D_80075568;
+cam = &effectAnchor;
 cam->yaw = actor->yaw - 180.0f;
 } while (0);
 state->direction = 1;
@@ -217,8 +217,8 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-cam = &D_80075568;
+queueEffectRequest(&effectAnchor, &effectMatrices, 0x50, 0xA, 0, 2);
+cam = &effectAnchor;
 do {
 cam->yaw = actor->yaw;
 state->direction = -1;
@@ -240,13 +240,13 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
   }
   else
   {
-    anim = &D_80075518;
+    anim = &effectMatrices;
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
-      arg = D_8007558C;
+      arg = stepperSoundPos;
       func_80267F78(1000.0f, arg, 3, 0);
-      func_8023DF7C(arg - 0x24, anim, 0x90, 0xA, 0, 2);
+      queueEffectRequest(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }
   }
 }

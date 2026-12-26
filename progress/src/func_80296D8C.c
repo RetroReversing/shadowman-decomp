@@ -1,6 +1,6 @@
 extern void func_802427E8(void);
 extern void func_802428D8(void);
-extern void func_80295904(void);
+extern void updateSwirlEffect(void);
 extern void func_8029617C(void);
 extern void func_8029D5E0(void);
 extern void func_802A5A30(void);
@@ -26,7 +26,7 @@ extern s32 D_80074CF8[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
 extern Obj96D8C *D_8007BAF4;
-extern u8 D_8007DB78[];
+extern u8 effectSlots[];
 
 void func_80296D8C(void) {
     Obj96D8C *obj;
@@ -55,8 +55,8 @@ void func_80296D8C(void) {
                     }
                 }
             }
-            if (found == 1 && D_8007DB78[0x23] == 0) {
-                if (D_8007DB78[0x20] == 1) {
+            if (found == 1 && effectSlots[0x23] == 0) {
+                if (effectSlots[0x20] == 1) {
                     if (obj->type == &D_80036C00 || obj->type == &D_80036C08 || obj->type == &D_80036C20 ||
                         obj->type == &D_80036C10 || obj->type == &D_80036D50 || obj->type == &D_80036D48 ||
                         obj->type == &D_80036D58) {
@@ -71,7 +71,7 @@ void func_80296D8C(void) {
             obj->type->draw(obj);
         }
     }
-    func_80295904();
+    updateSwirlEffect();
     func_8029617C();
     func_802427E8();
 }

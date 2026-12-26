@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 m[3][3]; } M3;
 typedef struct { char pad[4]; s32 count; } T;
 typedef struct { char p0[0x24]; V3 pos; char p30[4]; M3 mtx; char p58[0x14]; T *t; char p70[0xC]; s16 delay; } O;
-void func_80109318(s32, V3 *, s32);
+void playPositionalSound(s32, V3 *, s32);
 void func_8023A0DC(f32, f32, f32, V3 *, M3 *);
 void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_21788C[];
@@ -23,6 +23,6 @@ void func_8024B800(char *arg0) {
         x.x = x.y = 0.0f; x.z = -32.0f;
         w.x = m->m[0][2] * -32.0f; w.y = m->m[1][2] * -32.0f; w.z = m->m[2][2] * -32.0f;
         func_802A5EC4(&v, &w, D_21788C, 0, 2, 0);
-        func_80109318(0x1A9, &o->pos, 0);
+        playPositionalSound(0x1A9, &o->pos, 0);
     }
 }

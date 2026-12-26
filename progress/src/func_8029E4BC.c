@@ -1,4 +1,4 @@
-f32 func_8022EBE8(f32);
+f32 randomFloatRange(f32);
 void *func_80296BC0(s32, s32, void *);
 void *func_80103878(s32, s32, s32);
 void *func_80299248(f32 *);
@@ -54,9 +54,9 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
             list->count = count;
             if (count != 0) {
                 do {
-                    vec[0] = func_8022EBE8(30.0f);
-                    vec[1] = func_8022EBE8(30.0f);
-                    vec[2] = func_8022EBE8(30.0f);
+                    vec[0] = randomFloatRange(30.0f);
+                    vec[1] = randomFloatRange(30.0f);
+                    vec[2] = randomFloatRange(30.0f);
                     if (vec[0] < 0.0f) {
                         vec[0] -= 15.0f;
                     } else {

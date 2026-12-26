@@ -20,14 +20,14 @@ typedef struct {
     s8 state;
 } Emitter;
 typedef struct { s32 field_0; f32 dt; } FrameTime;
-s32 func_80113AD0(void);
+s32 randomInt(void);
 void func_8022DDD0(s32, s32, s32, s32, s32);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
 Puff *func_802A3AD0(void *, s32);
 Debris *func_802A5EC4(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
-extern s32 D_80036B1C;
+extern s32 effectSourcePoints;
 extern Vec3A4D64 *D_80045AA0;
 extern FrameTime D_8007DB88;
 
@@ -48,49 +48,49 @@ void func_802A4D64(Emitter *arg0) {
             arg0->time = 0.0f;
         } else {
             for (i = 0; i < count; i++) {
-                vel.x = func_8022EBE8(30.0f);
-                vel.y = func_8022EC3C(20.0f);
-                vel.z = func_8022EBE8(30.0f);
-                puff = func_802A3AD0(arg0, func_80113AD0() % 2);
+                vel.x = randomFloatRange(30.0f);
+                vel.y = randomFloatUpTo(20.0f);
+                vel.z = randomFloatRange(30.0f);
+                puff = func_802A3AD0(arg0, randomInt() % 2);
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
-                debris = func_802A5EC4(arg0, &D_80036B1C, &D_21782C, 0, 1, 0);
+                debris = func_802A5EC4(arg0, &effectSourcePoints, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
-                        debris->vel.x = func_8022EBE8(4.0f);
+                        debris->vel.x = randomFloatRange(4.0f);
                         if (debris->vel.x < 0.0f) {
                             debris->vel.x -= 3.25f;
                         } else {
                             debris->vel.x += 3.25f;
                         }
                         debris->vel.y = 3.0f;
-                        debris->vel.z = func_8022EBE8(4.0f);
+                        debris->vel.z = randomFloatRange(4.0f);
                         if (debris->vel.z < 0.0f) {
                             debris->vel.z -= 3.25f;
                         } else {
                             debris->vel.z += 3.25f;
                         }
-                        debris->pos.x += func_8022EBE8(60.0f);
-                        debris->pos.z += func_8022EBE8(60.0f);
+                        debris->pos.x += randomFloatRange(60.0f);
+                        debris->pos.z += randomFloatRange(60.0f);
                     } else {
-                        debris->vel.x = func_8022EBE8(1.0f);
+                        debris->vel.x = randomFloatRange(1.0f);
                         if (debris->vel.x < 0.0f) {
                             debris->vel.x -= 1.25f;
                         } else {
                             debris->vel.x += 1.25f;
                         }
                         debris->vel.y = 6.0f;
-                        debris->vel.z = func_8022EBE8(1.0f);
+                        debris->vel.z = randomFloatRange(1.0f);
                         if (debris->vel.z < 0.0f) {
                             debris->vel.z -= 1.25f;
                         } else {
                             debris->vel.z += 1.25f;
                         }
-                        debris->pos.x += func_8022EBE8(30.0f);
-                        debris->pos.z += func_8022EBE8(30.0f);
+                        debris->pos.x += randomFloatRange(30.0f);
+                        debris->pos.z += randomFloatRange(30.0f);
                     }
-                    debris->pos.y += func_8022EC3C(40.0f) + 20.0f;
+                    debris->pos.y += randomFloatUpTo(40.0f) + 20.0f;
                     debris->origin = *origin;
                     debris->flags |= 4;
                 }

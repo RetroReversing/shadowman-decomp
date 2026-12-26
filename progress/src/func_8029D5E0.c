@@ -1,4 +1,4 @@
-f32 func_8022EC3C(f32);
+f32 randomFloatUpTo(f32);
 void func_80239C38(void *, void *);
 typedef struct { f32 x, y, z; } V3D5;
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 } ArmD5;
 typedef struct { ArmD5 arms[10]; f32 power; } GroupD5;
 typedef struct { s32 frame; s32 pad4; GroupD5 groups[2]; } StateD5;
-extern StateD5 *D_8007BB24;
+extern StateD5 *gSpiritMeshes;
 extern u8 D_8007DB98;
 
 static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
@@ -29,17 +29,17 @@ void func_8029D5E0(void) {
     f32 scale;
     f32 ox, oy, oz;
 
-    if (D_8007BB24 == NULL) {
+    if (gSpiritMeshes == NULL) {
         return;
     }
-    if (--D_8007BB24->frame == -1) {
-        D_8007BB24->frame = 29;
+    if (--gSpiritMeshes->frame == -1) {
+        gSpiritMeshes->frame = 29;
     }
     if (D_8007DB98 == 1) {
-        g = &D_8007BB24->groups[1];
+        g = &gSpiritMeshes->groups[1];
         g->power += 0.25f;
     } else {
-        g = &D_8007BB24->groups[0];
+        g = &gSpiritMeshes->groups[0];
     }
     for (i = 0; i < 10; i++) {
         arm = &g->arms[i];
@@ -47,16 +47,16 @@ void func_8029D5E0(void) {
         arm->angle.y += arm->spin.y;
         arm->angle.z += arm->spin.z;
         func_80239C38(&arm->angle, m);
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomFloatUpTo(10.0f) > 9.9f) {
             arm->spin.x = -arm->spin.x;
         }
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomFloatUpTo(10.0f) > 9.9f) {
             arm->spin.y = -arm->spin.y;
         }
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomFloatUpTo(10.0f) > 9.9f) {
             arm->spin.z = -arm->spin.z;
         }
-        if (g == &D_8007BB24->groups[1]) {
+        if (g == &gSpiritMeshes->groups[1]) {
             if (arm->spin.x < 0.0f) arm->spin.x -= 0.02f; else arm->spin.x += 0.02f;
             if (arm->spin.y < 0.0f) arm->spin.y -= 0.02f; else arm->spin.y += 0.02f;
             if (arm->spin.z < 0.0f) arm->spin.z -= 0.02f; else arm->spin.z += 0.02f;
@@ -68,14 +68,14 @@ void func_8029D5E0(void) {
         oy = arm->pos.y;
         oz = arm->pos.z;
         rotate(&arm->pos, m, &arm->offset);
-        arm->trail[D_8007BB24->frame] = arm->pos;
-        arm->vel[D_8007BB24->frame].x = (arm->pos.x - ox) * 1.5f;
-        arm->vel[D_8007BB24->frame].y = (arm->pos.y - oy) * 1.5f;
-        arm->vel[D_8007BB24->frame].z = (arm->pos.z - oz) * 1.5f;
+        arm->trail[gSpiritMeshes->frame] = arm->pos;
+        arm->vel[gSpiritMeshes->frame].x = (arm->pos.x - ox) * 1.5f;
+        arm->vel[gSpiritMeshes->frame].y = (arm->pos.y - oy) * 1.5f;
+        arm->vel[gSpiritMeshes->frame].z = (arm->pos.z - oz) * 1.5f;
         ox = (arm->pos.x - arm->offset.x) * scale;
         oy = (arm->pos.y - arm->offset.y) * scale;
         oz = (arm->pos.z - arm->offset.z) * scale;
-        k = D_8007BB24->frame;
+        k = gSpiritMeshes->frame;
         for (j = 30; j != 0; j--) {
             arm->trail[k].x += ox + arm->vel[k].x;
             arm->trail[k].y += oy + arm->vel[k].y;

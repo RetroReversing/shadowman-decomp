@@ -33,9 +33,9 @@ extern Vec3f D_8005EA30;
 extern f32 D_8005EA50;
 extern Candidate D_8005EA80[];
 extern s32 D_8006196C;
-extern Model *D_80061A10;
-extern World D_80075518;
-extern Body D_80075568;
+extern Model *sweepMesh;
+extern World effectMatrices;
+extern Body effectAnchor;
 extern s32 D_8007BE5C;
 extern Plane *D_8007BE60;
 extern Vec3f D_8007BE68;
@@ -60,10 +60,10 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], D_80075568.rot);
-            pos[i].x += D_80075568.pos.x;
-            pos[i].y += D_80075568.pos.y;
-            pos[i].z += D_80075568.pos.z;
+            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], effectAnchor.rot);
+            pos[i].x += effectAnchor.pos.x;
+            pos[i].y += effectAnchor.pos.y;
+            pos[i].z += effectAnchor.pos.z;
             flags[i] = D_800453D8.entries[i].flags;
         } else {
             flags[i] = 0;
@@ -79,7 +79,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if (flags[i] & 0x20) {
                     continue;
                 }
-                D_80061A10 = D_8005EA80[n].model;
+                sweepMesh = D_8005EA80[n].model;
                 local.x = pos[i].x - D_8005EA30.x;
                 local.y = pos[i].y - D_8005EA30.y;
                 local.z = pos[i].z - D_8005EA30.z;
@@ -91,13 +91,13 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if ((flags[i] & 0x20) && cls->touch != D_247600) {
                     continue;
                 }
-                D_80061A10 = obj->model;
+                sweepMesh = obj->model;
                 local.x = pos[i].x - D_8005EA80[n].object->pos.x;
                 local.y = pos[i].y - D_8005EA80[n].object->pos.y;
                 local.z = pos[i].z - D_8005EA80[n].object->pos.z;
                 func_80239FCC(&local, &local, obj->rot);
             }
-            plane = &D_80061A10->planes[D_8005EA80[n].face->plane];
+            plane = &sweepMesh->planes[D_8005EA80[n].face->plane];
             if (!(flags[i] & 1)) {
                 if (obj->actor != NULL) {
                     D_8005EA50 = -plane->y * obj->rot[4];
@@ -108,7 +108,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
             }
-            if ((D_80075518.surfaces[D_80075518.index].flags & 0x40) && i != 0 && i != 5) {
+            if ((effectMatrices.surfaces[effectMatrices.index].flags & 0x40) && i != 0 && i != 5) {
                 continue;
             }
             if ((flags[i] & 0x10) && !(D_8005EA80[n].face->type & 0x22)) {

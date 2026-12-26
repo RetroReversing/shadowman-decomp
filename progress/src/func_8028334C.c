@@ -1,7 +1,7 @@
 void func_8010D6D8(void *, s32 *, u16 *);
 s32 *func_8010D6F8(void *, s32 *, u16);
 s32 func_8010EA2C();
-s32 func_80113AD0();
+s32 randomInt();
 extern s32 D_80033208;
 extern s32 D_80033270;
 extern s32 D_800332F0;
@@ -13,7 +13,7 @@ extern s32 D_800336A8;
 extern s32 D_800336BC;
 extern s32 D_80033700;
 extern s32 D_80033738;
-extern void *D_8006A4FC;
+extern void *gPlayerMotion;
 extern f32 D_80075590;
 extern void *D_8007B1A0;
 
@@ -39,7 +39,7 @@ s32 *func_8028334C(void *arg0) {
         if (temp_fv0f <= temp_fv0) {
             return &D_800335DC;
         }
-        if (temp_fv0f <= (*(f32 *)((s8 *)D_8006A4FC + 0x28))) {
+        if (temp_fv0f <= (*(f32 *)((s8 *)gPlayerMotion + 0x28))) {
             return &D_800335DC;
         }
         return &D_800336BC;
@@ -49,7 +49,7 @@ s32 *func_8028334C(void *arg0) {
     temp_a0_2 = *(u8 *)((s8 *)temp_s1 + 0);
     sep_temp_a0_2 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 1)); temp_a0_2 = sep_temp_a0_2;
     sep_temp_a0_21 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 2)); temp_a0_2 = sep_temp_a0_21;
-    temp_v1 = func_80113AD0() % (s32)temp_a0_2;
+    temp_v1 = randomInt() % (s32)temp_a0_2;
     temp_fv0_2 = D_80075590;
     if (480.00003f <= temp_fv0_2) {
         switch (temp_s2 & 0xFF) {

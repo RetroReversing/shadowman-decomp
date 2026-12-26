@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 func_80273800(void); /* matched callee */
-extern void *D_8007AFF8;
+extern void *gPlayerActor;
 
 void func_802727A0(void) {
     s32 temp_v0;
@@ -47,5 +47,5 @@ void func_802727A0(void) {
         var_v1 = 0xA;
         break;
     }
-    M2C_FIELD(D_8007AFF8, s8 *, 0x14) = var_v1;
+    M2C_FIELD(gPlayerActor, s8 *, 0x14) = var_v1;
 }

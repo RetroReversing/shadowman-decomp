@@ -1,0 +1,41 @@
+extern void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
+void updateSurfaceContactState(void);
+void func_802C382C(void);
+void func_802C3934(f32);
+void func_802C49AC(void);
+void func_802CC190(void);
+extern s32 gInputFlags;
+extern s32 gInputPressed;
+extern f32 D_8003AFF8;
+extern s32 D_800458AC;
+extern s32 effectMatrices;
+extern s16 D_80075522;
+extern s32 effectAnchor;
+
+void func_802C4D0C(void) {
+    if ((gInputFlags & 0x24) != 0x24) {
+        if (!(gInputFlags & 0x800000)) {
+            queueEffectRequest(&effectAnchor, &effectMatrices, 0, 0xA, 0x2D, 2);
+        }
+    }
+    if (gInputFlags & 1) {
+        queueEffectRequest(&effectAnchor, &effectMatrices, 0x62, 0xA, 0x2D, 2);
+    }
+    if (gInputFlags & 2) {
+        D_8003AFF8 = *(f32 *)0x218470;
+    }
+    if ((*(volatile s32 *)&gInputFlags & 0x80) && (D_800458AC == 0)) {
+        D_800458AC = 1;
+        queueEffectRequest(&effectAnchor, &effectMatrices, 0x94, 0xA, 0x2D, 2);
+    }
+    func_802C49AC();
+    func_802C3934(*(f32 *)0x218474);
+    if (gInputPressed & 0x40) {
+        queueEffectRequest(&effectAnchor, &effectMatrices, 0x99, 0xA, 0x2D, 2);
+    }
+    updateSurfaceContactState();
+    if (D_80075522 == 0) {
+        func_802CC190();
+    }
+    func_802C382C();
+}

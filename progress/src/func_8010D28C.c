@@ -14,7 +14,7 @@ typedef struct
 } NearObj;
 f32 func_802403D4(void *, NVec *, f32);
 extern NearObj *D_80036944;
-extern u8 D_8007558C[];
+extern u8 stepperSoundPos[];
 s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
 {
   NVec src;
@@ -53,7 +53,7 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
           dst.x = cur.x;
           dst.z = cur.z;
           dst.y = cur.y + (50.0f);
-          if (func_802403D4(D_8007558C, &dst, radius) != 0.0f)
+          if (func_802403D4(stepperSoundPos, &dst, radius) != 0.0f)
           {
             if (func_802403D4(&src, &dst, radius) != 0.0f)
             {

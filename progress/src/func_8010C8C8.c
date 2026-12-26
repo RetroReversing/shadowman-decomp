@@ -4,7 +4,7 @@ void func_8010C7A4(u32, NearItem *);
 s32 func_80240418(f32 *, f32 *, f32, s32);
 s32 func_8029224C();
 extern NearObj *D_80036944;
-extern s32 D_8006A510[];
+extern s32 sweepState[];
 
 s16 func_8010C8C8(f32 *pos, f32 radius)
 {
@@ -61,7 +61,7 @@ s16 func_8010C8C8(f32 *pos, f32 radius)
                 vec[1] = obj->y + 100.0f;
                 vec[2] = obj->z;
                 func_80240418(pos, vec, 1.0f, 3);
-                if (D_8006A510[0x1E] == 0) {
+                if (sweepState[0x1E] == 0) {
                     if (count < p->val) {
                         return -1;
                     }

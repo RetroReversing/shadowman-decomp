@@ -3,7 +3,7 @@ s32 waitPiDmaDone();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_80233E50(s32 *, f32, f32, f32, f32, f32, f32);
-s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
+s32 queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_80246F50();
 extern s32 D_2D6340;
 extern s32 D_8002C0F0;
@@ -26,8 +26,8 @@ extern s32 D_8006A504;
 extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern void *D_80075510;
-extern s32 D_80075518;
-extern s32 D_80075568;
+extern s32 effectMatrices;
+extern s32 effectAnchor;
 extern s8 D_800755D9;
 extern s32 D_8007BE08;
 extern s32 D_8007BE68;
@@ -42,7 +42,7 @@ extern s32 D_8007C30C;
 extern s32 D_8007C310;
 extern s32 D_8007C314;
 extern u8 D_8007DC04;
-extern s32 D_8007DC30;
+extern s32 gMenuState;
 
 s32 func_802D1990(void) {
     void *temp_s0;
@@ -90,8 +90,8 @@ s32 func_802D1990(void) {
     }
     func_80246F50(-1, 0);
     func_80246F50(-1, 1);
-    func_8023DF7C(&D_80075568, &D_80075518, -1, 0xA, 0, 0);
-    func_8023DF7C(&D_80075568, &D_80075518, -1, 0xA, 0, 1);
+    queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0, 0);
+    queueEffectRequest(&effectAnchor, &effectMatrices, -1, 0xA, 0, 1);
     func_80233E50(&D_8007C140, 0.0f, 0.0f, (f32) D_8002C110, (f32) D_8002C112, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
     temp_s0 = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;
@@ -120,7 +120,7 @@ s32 func_802D1990(void) {
     D_80052778 = &D_2D6340;
     D_8007BF40 = 0;
     D_8004AEB4 = 0;
-    func_8022B588(&D_8007DC30);
+    func_8022B588(&gMenuState);
     func_8022B090();
     return 1;
 }

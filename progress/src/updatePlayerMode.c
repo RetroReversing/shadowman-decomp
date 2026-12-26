@@ -1,0 +1,161 @@
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct {
+    u8 pad00[0x38];
+    u8 field38;
+    u8 pad39[2];
+    u8 mode;
+    u8 pad3C[0x70 - 0x3C];
+    Vec3 pos;
+    u8 pad7C[0x84 - 0x7C];
+    f32 angle;
+    u8 pad88[8];
+    u16 field90;
+    u8 pad92[6];
+    u16 field98;
+    s16 field9A;
+    s16 field9C;
+    u8 pad9E[2];
+    s16 fieldA0;
+    u8 padA2[2];
+    s16 fieldA4;
+    s16 fieldA6;
+    s16 fieldA8;
+    s16 fieldAA;
+    s16 fieldAC;
+    u8 padAE[0xC8 - 0xAE];
+    Vec3 home;
+    f32 fieldD4;
+} Player;
+typedef struct {
+    u8 pad0[0x10];
+    f32 speed;
+    u8 pad14[8];
+    f32 angle;
+    u8 pad20[4];
+    Vec3 pos;
+} Obj;
+
+s32 playPositionalSound(s16, Vec3 *, s32);
+s32 randomInt(void);
+void func_80270090(u8);
+f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+void func_80270E0C(f32);
+void func_80270E5C(void);
+u8 func_80272144(f32, u8);
+void func_802745C4(s32, s32, s32, s32);
+void func_802776D8(u8);
+u8 func_8029001C(void);
+void func_80290098(f32);
+void func_80290320(void);
+void func_8029045C(void);
+
+extern Player *gPlayerActor;
+extern Obj *gPlayerMotion;
+extern Obj effectAnchor;
+
+/* Per-frame update for the player's current mode: counts down timers, runs idle wander motion, and snaps the player back to its anchor position when reset. */ void updatePlayerMode(void)
+{
+    f32 angle;
+
+    gPlayerMotion->speed = 0.0f;
+    gPlayerActor->fieldD4 -= 1.0f;
+    if (gPlayerActor->fieldD4 <= 0.0f) {
+        if (gPlayerActor->field38 == 1) {
+            gPlayerActor->fieldD4 = randomInt() % 63 + 63;
+        }
+        if (gPlayerActor->fieldD4 > 227.0f || gPlayerActor->field38 == 1) {
+            if (gPlayerActor->fieldD4 > 227.0f) {
+                playPositionalSound(0xB1, &gPlayerMotion->pos, 0);
+            } else {
+                playPositionalSound(randomInt() % 3 + 0x8E, &gPlayerMotion->pos, 0);
+            }
+        }
+    }
+    if (gPlayerActor->field98 != 0) {
+        gPlayerActor->field98--;
+    }
+    func_80270E5C();
+    switch (gPlayerActor->mode) {
+    case 0:
+        func_802745C4(-1, -1, -1, 0);
+        break;
+    case 1:
+        if (gPlayerActor->field38 == 1) {
+            if (func_80272144(1000.0f, 1) != 0 && func_8029001C() == 0) {
+                func_80270090(0x14);
+            }
+        } else {
+            func_80270090(2);
+        }
+        break;
+    case 0x14:
+        gPlayerActor->pos.x = effectAnchor.pos.x;
+        gPlayerActor->pos.y = effectAnchor.pos.y;
+        gPlayerActor->pos.z = effectAnchor.pos.z;
+        angle = gPlayerActor->angle + 180.0f;
+        if (angle < 0.0f) {
+            angle += 360.0f;
+        }
+        if (angle > 360.0f) {
+            angle -= 360.0f;
+        }
+        gPlayerMotion->angle = angle;
+        func_802776D8(gPlayerActor->mode);
+        gPlayerActor->fieldAC = 0x32;
+        gPlayerActor->fieldAA = 0xFA;
+        gPlayerActor->fieldA0 = 0xC8;
+        gPlayerActor->fieldD4 = randomInt() & 0xF;
+        func_80270090(2);
+        break;
+    case 2:
+        if (gPlayerActor->fieldAC != 0) {
+            gPlayerActor->fieldAC--;
+            func_80270E0C((s8)gPlayerActor->field9C);
+        }
+        if (gPlayerActor->fieldA4 != 0) {
+            gPlayerActor->fieldA4--;
+            gPlayerMotion->speed = 9.75f;
+        } else {
+            gPlayerMotion->speed = 0.0f;
+            if (gPlayerActor->fieldA6 != 0) {
+                gPlayerActor->fieldA8--;
+                if (gPlayerActor->fieldA8 < 0) {
+                    gPlayerActor->fieldA6--;
+                    gPlayerMotion->speed = -9.75f;
+                }
+            }
+        }
+        if (gPlayerActor->fieldA4 == 0 && gPlayerActor->fieldA6 == 0) {
+            gPlayerActor->fieldA6 = gPlayerActor->fieldA4 = (randomInt() & 0xF) + 0xF;
+            gPlayerActor->fieldA8 = randomInt() & 0x1E;
+        }
+        gPlayerActor->fieldA0--;
+        if (gPlayerActor->fieldAA != 0) {
+            gPlayerActor->fieldAA--;
+            if (gPlayerActor->fieldAA <= 0) {
+                gPlayerActor->fieldAA = randomInt() & 0x16;
+                gPlayerActor->fieldAC = randomInt() & 0x16;
+                if (randomInt() % 100 > 50) {
+                    gPlayerActor->field9C = (randomInt() & 7) + 7;
+                } else {
+                    gPlayerActor->field9C = -((randomInt() & 7) + 7);
+                }
+            }
+        }
+        if (func_802701A4(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 200.0f) != -1.0f || gPlayerActor->fieldA0 <= 0) {
+            gPlayerActor->field38 = 0;
+            if (gPlayerActor->field90 == 0) {
+                func_80290320();
+            } else {
+                func_8029045C();
+            }
+        }
+        if (gPlayerActor->field38 == 1) {
+            func_80290098(25.0f);
+        } else {
+            func_80290098(17.0f);
+        }
+        gPlayerActor->field9A = 0;
+        break;
+    }
+}

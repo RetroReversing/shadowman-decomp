@@ -17,9 +17,9 @@ typedef struct {
     u8 pad_90[8];
     f32 field_98;
 } Obj2798;
-s32 func_80113AD0();
+s32 randomInt();
 void func_802A7CD4(Obj2798 *);
-f32 func_8022EBE8(f32);
+f32 randomFloatRange(f32);
 s32 func_80109918(void *, s32, s16);
 void *func_80103878(s32, s32, s32);
 void func_802A6508(Obj2798 *, s32);
@@ -35,8 +35,8 @@ void func_802B2798(Obj2798 *arg0) {
     arg0->field_4A = 0xFF;
     arg0->field_50 |= 1;
     arg0->field_38 = 200.0f;
-    arg0->field_8C = func_80113AD0() % 360;
-    arg0->field_98 = func_8022EBE8(2.0f);
+    arg0->field_8C = randomInt() % 360;
+    arg0->field_98 = randomFloatRange(2.0f);
     if (arg0->field_98 < 0.0f) {
         arg0->field_98 -= 2.0f;
     } else {

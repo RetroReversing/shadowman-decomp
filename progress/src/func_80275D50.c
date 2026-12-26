@@ -14,7 +14,7 @@ typedef struct {
 extern const E209890 D_209890[];
 extern E212078 D_212078[];
 extern s32 D_80074BB0;
-extern S75D50 *D_8007AFF8;
+extern S75D50 *gPlayerActor;
 extern u8 D_80052777;
 extern void func_8026F6BC(s32);
 
@@ -24,41 +24,41 @@ static inline s32 clear75D50(s32 flags) {
 
 void func_80275D50(u8 arg0, u8 arg1) {
     if (D_209890[D_80074BB0].unk8 == 1) {
-        if (D_8007AFF8->unk5A < D_212078[D_8007AFF8->unk40].unk6) {
-            D_8007AFF8->unk48 |= 0x28000;
+        if (gPlayerActor->unk5A < D_212078[gPlayerActor->unk40].unk6) {
+            gPlayerActor->unk48 |= 0x28000;
             func_8026F6BC(arg0);
         } else {
-            D_8007AFF8->unk48 = clear75D50(D_8007AFF8->unk48 & ~0x8000);
+            gPlayerActor->unk48 = clear75D50(gPlayerActor->unk48 & ~0x8000);
             func_8026F6BC(arg1);
         }
-    } else if (D_8007AFF8->unk48 & 0x10000) {
-        D_8007AFF8->unk58 = 7;
-        D_8007AFF8->unk57 = 1;
+    } else if (gPlayerActor->unk48 & 0x10000) {
+        gPlayerActor->unk58 = 7;
+        gPlayerActor->unk57 = 1;
     }
-    if (D_8007AFF8->unk57 != 0) {
-        D_8007AFF8->unk57 -= D_80052777;
-        if (D_8007AFF8->unk57 <= 0) {
-            D_8007AFF8->unk58--;
-            if (D_8007AFF8->unk58 == 0) {
-                if (D_8007AFF8->unk48 & 0x8000) {
-                    D_8007AFF8->unk48 |= 0x20000;
+    if (gPlayerActor->unk57 != 0) {
+        gPlayerActor->unk57 -= D_80052777;
+        if (gPlayerActor->unk57 <= 0) {
+            gPlayerActor->unk58--;
+            if (gPlayerActor->unk58 == 0) {
+                if (gPlayerActor->unk48 & 0x8000) {
+                    gPlayerActor->unk48 |= 0x20000;
                     func_8026F6BC(arg0);
                 } else {
-                    D_8007AFF8->unk48 &= ~0x20000;
+                    gPlayerActor->unk48 &= ~0x20000;
                     func_8026F6BC(arg1);
                 }
                 {
-                    S75D50 *p = D_8007AFF8;
+                    S75D50 *p = gPlayerActor;
                     p->unk58 = 0;
                     p->unk57 = 0;
                 }
             } else {
-                D_8007AFF8->unk57 = D_8007AFF8->unk58;
-                if (D_8007AFF8->unk48 & 0x20000) {
-                    D_8007AFF8->unk48 &= ~0x20000;
+                gPlayerActor->unk57 = gPlayerActor->unk58;
+                if (gPlayerActor->unk48 & 0x20000) {
+                    gPlayerActor->unk48 &= ~0x20000;
                     func_8026F6BC(arg1);
                 } else {
-                    D_8007AFF8->unk48 |= 0x20000;
+                    gPlayerActor->unk48 |= 0x20000;
                     func_8026F6BC(arg0);
                 }
             }

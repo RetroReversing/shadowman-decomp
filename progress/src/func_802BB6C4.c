@@ -5,17 +5,17 @@ typedef struct { u8 pad0[0x3C]; u8 b3C; u8 pad3D[3]; u8 kind; u8 pad41[3]; s32 f
 typedef struct { VecB pos0; u8 pad0C[0x18]; VecB pos; } CamB;
 typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0x54]; PathB *path; } TgtB;
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
-void func_80236A18(void *, void *, f32 *);
+void getLookAngles(void *, void *, f32 *);
 void func_80239A3C(f32);
 void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 extern KindB D_212078[];
 extern s32 D_8002D390;
-extern s32 D_8002D420;
+extern s32 gInputFlags;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
-extern CamB *D_8006A4FC;
-extern ActB D_80075568;
+extern CamB *gPlayerMotion;
+extern ActB effectAnchor;
 
 void func_802BB6C4(ObjB *arg0)
 {
@@ -33,34 +33,34 @@ void func_802BB6C4(ObjB *arg0)
 
   actor = arg0->actor;
   path = actor->path;
-  dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-  dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-  dy = D_80075568.pos.y - (D_8006A4FC->pos.y + D_212078[path->kind].height);
+  dx = effectAnchor.pos.x - gPlayerMotion->pos.x;
+  dz = effectAnchor.pos.z - gPlayerMotion->pos.z;
+  dy = effectAnchor.pos.y - (gPlayerMotion->pos.y + D_212078[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
-    func_80236A18(&D_80075568.pos, (u8 *)actor + 0x24, (f32 *)&rot);
+    getLookAngles(&effectAnchor.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
-      dx = D_80075568.pos.x - D_8006A4FC->pos0.x;
-      dz = D_80075568.pos.z - D_8006A4FC->pos0.z;
+      dx = effectAnchor.pos.x - gPlayerMotion->pos0.x;
+      dz = effectAnchor.pos.z - gPlayerMotion->pos0.z;
       kind = &D_212078[path->kind];
-      dy = D_80075568.pos.y - (D_8006A4FC->pos.y + kind->height);
+      dy = effectAnchor.pos.y - (gPlayerMotion->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {
         if (dist < kind->near10 * kind->near10) {
           path->f44 |= 0x800000;
         }
         if (path->f44 & 0x80) {
-          if (D_8002D420 & 2) {
-            a = D_80075568.yaw + 180.0f - rot.y;
+          if (gInputFlags & 2) {
+            a = effectAnchor.yaw + 180.0f - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
             if (a > 190.0f) rot.y -= 60.0f;
             else rot.y += 60.0f;
           } else {
-            a = D_80075568.yaw - rot.y;
+            a = effectAnchor.yaw - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
@@ -69,14 +69,14 @@ void func_802BB6C4(ObjB *arg0)
           }
           func_80239A3C(rot.y);
           if (D_800458F0 == 0) {
-            func_80239FCC(&D_80075568.pos0C, &m28, &D_8002D390);
+            func_80239FCC(&effectAnchor.pos0C, &m28, &D_8002D390);
             func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
-            D_80075568.pos0C.x += move.x;
-            D_80075568.pos0C.z += move.z;
-            if (D_80075568.pos0C.y > 0.0f) D_80075568.pos0C.y = 0.0f;
+            effectAnchor.pos0C.x += move.x;
+            effectAnchor.pos0C.z += move.z;
+            if (effectAnchor.pos0C.y > 0.0f) effectAnchor.pos0C.y = 0.0f;
             if (D_80044EC6 == 0) {
-              D_80075568.pos0C.z = 0.0f;
-              D_80075568.pos0C.x = 0.0f;
+              effectAnchor.pos0C.z = 0.0f;
+              effectAnchor.pos0C.x = 0.0f;
             }
             if (path->b3C != 3) {
               func_80239A3C(rot.y + 180.0f);

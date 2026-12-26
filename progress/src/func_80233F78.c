@@ -16,9 +16,9 @@ typedef struct {
     f32 invAspect;
 } Camera;
 void func_80234780(void);
-void func_80239AEC(f32 *, f32 *);
+void mtxFromAngles(f32 *, f32 *);
 void func_80239D9C(f32 *, f32 *);
-extern Camera *D_8005EA2C;
+extern Camera *stepHeightState;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
 {
@@ -46,9 +46,9 @@ void func_80233F78(Camera *cam)
     cam->negHalfHeight = -cam->halfHeight;
     cam->aspect = cam->halfWidth / cam->halfHeight;
     cam->invAspect = 1.0f / cam->aspect;
-    D_8005EA2C = cam;
+    stepHeightState = cam;
     func_80239D9C(cam->angles, cam->view);
-    func_80239AEC(cam->angles, cam->inverse);
+    mtxFromAngles(cam->angles, cam->inverse);
     xform((f32 *)&work, (f32 *)&cam->pos, cam->view);
     cam->viewPos.x = -work.x;
     cam->viewPos.y = -work.y;

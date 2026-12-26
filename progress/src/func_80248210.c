@@ -46,18 +46,18 @@ typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; void *func; s16 id; } Actor;
 typedef struct { u8 pad0[0x52]; s16 mode; } Game;
 typedef struct { s32 pad[2]; s16 unk8; s16 unkA; u8 padC[0x28]; } Ent209890;
 
-s32 func_80109318();
-u32 func_80113AD0();
+s32 playPositionalSound();
+u32 randomInt();
 void *func_8011BA20();
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-s32 func_80239AEC();
-Actor *func_8025BA08();
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+s32 mtxFromAngles();
+Actor *spawnObjectFromDef();
 s32 func_8025BF10();
 s32 func_8025FEA0();
 s32 func_80268AF8();
 s32 func_8026E4CC();
-s32 func_80299D50(s32, Vec3f *, Vec3f *, f32, f32, s32);
+s32 spawnEffect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
 s32 func_8029E4BC(Vec3f *, f32);
 extern char D_203A10[];
@@ -70,12 +70,12 @@ extern char D_203AEC[];
 extern char D_203F90[];
 extern s16 D_8002DC44;
 extern s16 D_8002DC46;
-extern s32 D_8002DC48;
+extern s32 gFragTimer;
 extern s32 D_8005EA0C;
 extern Model D_80072CB8;
-extern Vec3f D_80072D18[];
+extern Vec3f gFragVelocities[];
 extern Actor *D_80073328;
-extern f32 D_80073390[][12];
+extern f32 gFragRotations[][12];
 extern Game *D_8007BD48;
 extern s32 D_80074BB0;
 extern Ent209890 D_209890[];
@@ -104,13 +104,13 @@ void func_80248210(Actor *arg0) {
     total = 0;
     func_8011BA20(&rot, 0, 0xC);
     spawned = NULL;
-    if (D_8002DC48 != 0) {
+    if (gFragTimer != 0) {
         func_8025BF10(D_80073328);
     }
     saved = D_8005EA0C;
     obj = arg0->obj;
     D_80073328 = arg0;
-    D_8002DC48 = 0xC8;
+    gFragTimer = 0xC8;
     D_8005EA0C = obj->m71;
     if (arg0->kind->flags & 0x10) {
         func_8026E4CC(obj, 0);
@@ -118,34 +118,34 @@ void func_80248210(Actor *arg0) {
     switch (arg0->id) {
     case 0x29:
     case 0x2B:
-        func_80109318(0xE5, &obj->pos, 0);
+        playPositionalSound(0xE5, &obj->pos, 0);
         break;
     case 0xE2:
-        spawned = func_8025BA08(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
-        func_80109318(0xD7, &obj->pos, 0);
+        spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
+        playPositionalSound(0xD7, &obj->pos, 0);
         break;
     case 0x40:
     case 0x17A:
     case 0x1CE ... 0x1CF:
-        func_80109318(0x150, &obj->pos, 0);
+        playPositionalSound(0x150, &obj->pos, 0);
         break;
     case 0x17C:
-        func_80109318(0x173, &obj->pos, 0);
+        playPositionalSound(0x173, &obj->pos, 0);
         break;
     case 0x6B ... 0x6C:
     case 0x17B:
     case 0x1C1:
     case 0x1CD:
-        func_80109318(0xD7, &obj->pos, 0);
+        playPositionalSound(0xD7, &obj->pos, 0);
         break;
     case 0x34:
     case 0x71:
     case 0x171:
     case 0x1C5:
-        func_80109318(-1, &obj->pos, 0);
+        playPositionalSound(-1, &obj->pos, 0);
         break;
     default:
-        func_80109318(0xD2, &obj->pos, 0);
+        playPositionalSound(0xD2, &obj->pos, 0);
         break;
     }
     if (obj->m80 != NULL) {
@@ -164,17 +164,17 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
             if (game != NULL) {
                 if (game->mode == 3) {
                     for (i = 0; i < 8; i++) {
-                        pos.x = obj->center.x + func_8022EBE8(obj->model->radius);
-                        pos.y = obj->center.y + func_8022EBE8(obj->model->radius);
-                        pos.z = obj->center.z + func_8022EBE8(obj->model->radius);
-                        func_80299D50(0xF, &pos, &rot, func_8022EC3C(4.0f) + 3.0f, func_8022EC3C(0.2f) + 0.2f, 1);
+                        pos.x = obj->center.x + randomFloatRange(obj->model->radius);
+                        pos.y = obj->center.y + randomFloatRange(obj->model->radius);
+                        pos.z = obj->center.z + randomFloatRange(obj->model->radius);
+                        spawnEffect(0xF, &pos, &rot, randomFloatUpTo(4.0f) + 3.0f, randomFloatUpTo(0.2f) + 0.2f, 1);
                     }
                     D_8002DC44 = 2;
                 } else {
                     D_8002DC44 = 0x19;
                 }
             }
-            func_80299D50(3, &obj->center, &rot, func_8022EC3C(16.0f) + 4.0f, func_8022EC3C(0.125f) + 0.1f, 1);
+            spawnEffect(3, &obj->center, &rot, randomFloatUpTo(16.0f) + 4.0f, randomFloatUpTo(0.125f) + 0.1f, 1);
             mesh = obj->model->meshes;
             for (i = 0; (obj->model->meshCount < 0x80 ? obj->model->meshCount : 0x80) > i; i++, mesh++, outMesh++) {
                 Tri *src;
@@ -188,13 +188,13 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                     dst[j].index = n;
                     dst[j].unk4 = 0;
                 }
-                D_80072D18[i].x = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.5f;
-                D_80072D18[i].y = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.25f;
-                D_80072D18[i].z = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.5f;
-                rot.x = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.y = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.z = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
-                func_80239AEC(&rot, D_80073390[i]);
+                gFragVelocities[i].x = (s32)randomInt() % D_8002DC44 - D_8002DC44 * 0.5f;
+                gFragVelocities[i].y = (s32)randomInt() % D_8002DC44 - D_8002DC44 * 0.25f;
+                gFragVelocities[i].z = (s32)randomInt() % D_8002DC44 - D_8002DC44 * 0.5f;
+                rot.x = (s32)randomInt() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.y = (s32)randomInt() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.z = (s32)randomInt() % D_8002DC46 - D_8002DC46 * 0.5f;
+                mtxFromAngles(&rot, gFragRotations[i]);
             }
 D_80072CB8.m32 = cnt = total < 0x201 ? total : 0x200; D_80072CB8.m36 = cnt; D_80072CB8.m38 = cnt;            D_80072CB8.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
             D_80072CB8.m1C = obj->model->m1C;
@@ -215,25 +215,25 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 if (D_209890[D_80074BB0].unk8 == 1) {
                     func_8029E4BC(&pos, 10.0f);
                 } else {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);
+                    spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);
                 }
                 break;
             case 33:
                 if (func_8025FEA0(0x1A) & 0xFF) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
+                    spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
                 }
                 break;
             case 32:
                 if (func_8025FEA0(0x1E) & 0xFF) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
+                    spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
                 }
                 break;
             case 0:
-                spawned = func_8025BA08(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
+                spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
                 break;
             case 34:
                 if ((func_8025FEA0(0xC) & 0xFF) || (func_8025FEA0(0xD) & 0xFF)) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
+                    spawned = spawnObjectFromDef(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
                 }
                 break;
             }

@@ -1,0 +1,64 @@
+typedef struct { f32 x, y, z; } V7FAD0;
+typedef struct { u8 pad0[0x18]; V7FAD0 unk18; V7FAD0 unk24; } O7FAD0;
+typedef struct {
+    u8 pad0[0x44];
+    s32 unk44;
+    s32 unk48;
+    u8 pad4C[0x90 - 0x4C];
+    s16 unk90;
+    u8 pad92[0xA];
+    s16 unk9C;
+    s16 unk9E;
+    u8 padA0[2];
+    s16 unkA2;
+    u8 padA4[0xC];
+    V7FAD0 unkB0;
+    V7FAD0 unkBC;
+    u8 padC8[0x114 - 0xC8];
+    void *unk114;
+} S7FAD0;
+extern u8 D_800321A8[];
+extern O7FAD0 *gPlayerMotion;
+extern S7FAD0 *gPlayerActor;
+extern s32 D_8007B110;
+extern s32 randomInt(void);
+extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void func_8023B714(void *, void *, void *);
+extern void func_8027003C(void);
+extern void func_8027006C(void);
+extern void func_8027206C(s32, s32);
+
+void func_8027FAD0(void) {
+    f32 sp18[12];
+    f32 sp48[4];
+
+    D_8007B110 = 0x4B0;
+    func_8027003C();
+    gPlayerActor->unk114 = D_800321A8;
+    gPlayerActor->unk44 |= 4;
+    gPlayerActor->unkB0.x = gPlayerMotion->unk24.x;
+    gPlayerActor->unkB0.y = gPlayerMotion->unk24.y;
+    gPlayerActor->unkB0.z = gPlayerMotion->unk24.z;
+    gPlayerActor->unk9C = 0x12C;
+    gPlayerActor->unkBC.x = gPlayerMotion->unk24.x;
+    {
+        gPlayerActor->unkBC.y = gPlayerMotion->unk24.y + *(f32 *)0x21497C;
+    }
+    gPlayerActor->unkBC.z = gPlayerMotion->unk24.z;
+    gPlayerActor->unk9E = 0x320;
+    gPlayerActor->unk48 &= ~0x40;
+    gPlayerMotion->unk18.x = 0.0f;
+    {
+        s32 r = randomInt();
+        gPlayerMotion->unk18.z = 0.0f;
+        gPlayerMotion->unk18.y = r % 360;
+    }
+    func_8023B714(&gPlayerMotion->unk18, sp18, &gPlayerMotion->unk24);
+    func_8023A0DC(0.0f, 0.0f, randomInt() % gPlayerActor->unk9C, sp48, sp18);
+    gPlayerActor->unkA2 = (randomInt() & 0x3F) + 0x3F;
+    gPlayerMotion->unk18.y = randomInt() % 360;
+    gPlayerActor->unk90 = 0;
+    func_8027206C(0, 0);
+    gPlayerActor->unk44 = (gPlayerActor->unk44 & ~2) | 0x100000;
+    func_8027006C();
+}

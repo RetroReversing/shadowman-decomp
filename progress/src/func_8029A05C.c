@@ -34,11 +34,11 @@ typedef struct {
     u8 h;
 } Tex;
 
-extern D_8007DB78_t D_8007DB78;
-extern Tex *D_8002C1B0;
-extern Vec3 *D_8005EA2C;
+extern D_8007DB78_t effectSlots;
+extern Tex *effectDrawList;
+extern Vec3 *stepHeightState;
 
-Tex *func_80296738(s32);
+Tex *effectGetHandle(s32);
 Vtx *func_8021E37C(s32);
 void func_8025DAB8(void *, f32 (*)[3]);
 void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
@@ -53,18 +53,18 @@ void func_8029A05C(Arg0 *arg0) {
     f32 t;
     u32 idx;
 
-    arg0->pos.x += arg0->vel.x * D_8007DB78.dt;
-    arg0->pos.y += arg0->vel.y * D_8007DB78.dt;
-    arg0->pos.z += arg0->vel.z * D_8007DB78.dt;
+    arg0->pos.x += arg0->vel.x * effectSlots.dt;
+    arg0->pos.y += arg0->vel.y * effectSlots.dt;
+    arg0->pos.z += arg0->vel.z * effectSlots.dt;
     arg0->size += *(f32 *)0x215A8C;
-    arg0->frame += arg0->frameSpeed * D_8007DB78.dt;
+    arg0->frame += arg0->frameSpeed * effectSlots.dt;
     t = (s32)arg0->frames - 1;
     if (t < arg0->frame) {
         arg0->frame = t;
         arg0->f54 = 0;
     }
-    D_8002C1B0 = func_80296738(arg0->texId);
-    if (D_8002C1B0 == NULL) {
+    effectDrawList = effectGetHandle(arg0->texId);
+    if (effectDrawList == NULL) {
         return;
     }
     v = func_8021E37C(4);
@@ -76,7 +76,7 @@ void func_8029A05C(Arg0 *arg0) {
     rows[2].z = rows[3].z = arg0->size;
     rows[0].x = rows[3].x = -arg0->size;
     rows[1].x = rows[2].x = arg0->size;
-    org = D_8005EA2C;
+    org = stepHeightState;
     for (i = 0; i < 4; i++) {
         tmp.x = rows[i].x * m[0][0] + rows[i].z * m[0][2] + arg0->pos.x;
         tmp.y = rows[i].x * m[1][0] + rows[i].z * m[1][2] + arg0->pos.y;
@@ -90,23 +90,23 @@ void func_8029A05C(Arg0 *arg0) {
     v[0].tc[0] = 0;
     v[0].color = -0x80;
     v[1].flag = 0;
-    v[1].tc[0] = D_8002C1B0->w << 6;
+    v[1].tc[0] = effectDrawList->w << 6;
     v[1].tc[1] = 0;
     v[1].color = -0x80;
     v[2].flag = 0;
-    v[2].tc[0] = D_8002C1B0->w << 6;
-    v[2].tc[1] = D_8002C1B0->h << 6;
+    v[2].tc[0] = effectDrawList->w << 6;
+    v[2].tc[1] = effectDrawList->h << 6;
     v[2].color = -0x80;
     v[3].flag = 0;
     v[3].tc[0] = 0;
-    v[3].tc[1] = D_8002C1B0->h << 6;
+    v[3].tc[1] = effectDrawList->h << 6;
     v[3].color = -0x80;
     if (!(*(f32 *)0x215A90 <= arg0->frame)) {
         idx = (s32)arg0->frame;
     } else {
         idx = (s32)(arg0->frame - *(f32 *)0x215A90) | 0x80000000;
     }
-    if (D_8002C1B0 != NULL) {
-        func_8021E81C(v, 0, 0, 4, 0, (u8 *)D_8002C1B0 + idx * 16);
+    if (effectDrawList != NULL) {
+        func_8021E81C(v, 0, 0, 4, 0, (u8 *)effectDrawList + idx * 16);
     }
 }

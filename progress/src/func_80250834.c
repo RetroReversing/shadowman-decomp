@@ -23,9 +23,9 @@ void func_80254840(Obj *, f32);
 u8 func_802546D0(Obj *, f32);
 void func_8025A340(Arg *);
 void func_8026E4CC(Obj *, s32);
-void func_80109318(s32, Vec *, s32);
-extern char D_8007558C[];
-extern f32 D_80074BC0;
+void playPositionalSound(s32, Vec *, s32);
+extern char stepperSoundPos[];
+extern f32 gFragVelocityScale;
 
 #define RO(addr) (*(f32 *)(addr))
 
@@ -76,31 +76,31 @@ void func_80250834(Arg *arg0)
         }
         break;
     case 3:
-        if (func_802369D8(D_8007558C, &s->pos) < RO(0x203210)) {
+        if (func_802369D8(stepperSoundPos, &s->pos) < RO(0x203210)) {
             if (arg0->unk14 == 0xF1) {
-                func_80109318(0x180, &obj->home, 0);
+                playPositionalSound(0x180, &obj->home, 0);
             }
             s->state = 4;
         }
         break;
     case 4:
-        obj->home.y += s->down * D_80074BC0;
+        obj->home.y += s->down * gFragVelocityScale;
         if (s->a.y <= obj->home.y) {
             obj->home.y = s->a.y;
             s->state = 5;
         }
         break;
     case 5:
-        if (RO(0x203214) < func_802369D8(D_8007558C, &s->pos)) {
+        if (RO(0x203214) < func_802369D8(stepperSoundPos, &s->pos)) {
             s->state = 6;
         }
         break;
     case 6:
-        if (RO(0x203218) < func_802369D8(D_8007558C, &s->pos) && !func_802546D0(obj, 90000.0f)) {
-            obj->home.y -= s->up * D_80074BC0;
+        if (RO(0x203218) < func_802369D8(stepperSoundPos, &s->pos) && !func_802546D0(obj, 90000.0f)) {
+            obj->home.y -= s->up * gFragVelocityScale;
             if (obj->home.y <= s->b.y) {
                 if (arg0->unk14 == 0xF1) {
-                    func_80109318(0x17F, &obj->home, 0);
+                    playPositionalSound(0x17F, &obj->home, 0);
                 }
                 obj->home.y = s->b.y;
                 s->state = 3;

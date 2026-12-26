@@ -31,14 +31,14 @@ typedef struct
   s32 unk0;
   f32 delta;
 } T2AC6AC;
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-void func_80299D50(s32, V2AC6AC *, s32 *, f32, f32, s32);
-R2AC6AC *func_8029B14C(V2AC6AC *, V2AC6AC *, f32, f32, s32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void spawnEffect(s32, V2AC6AC *, s32 *, f32, f32, s32);
+R2AC6AC *spawnSparkle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void func_802A6448(O2AC6AC *);
 void func_802A6508(O2AC6AC *, s32);
-void func_802A6808(O2AC6AC *);
-extern s32 D_80036B1C;
+void updateCollisionOwner(O2AC6AC *);
+extern s32 effectSourcePoints;
 extern T2AC6AC D_8007DB88;
 void func_802AC6AC(O2AC6AC *arg0)
 {
@@ -52,16 +52,16 @@ void func_802AC6AC(O2AC6AC *arg0)
   f32 c;
   f32 s;
   u32 i;
-  func_802A6808(arg0);
+  updateCollisionOwner(arg0);
   arg0->timer -= D_8007DB88.delta;
   if (arg0->timer <= 0.0f)
   {
     arg0->timer = 0.0f;
   }
-  r = func_8029B14C(&arg0->pos, &arg0->vel, 0.9f, 15.0f, 2);
+  r = spawnSparkle(&arg0->pos, &arg0->vel, 0.9f, 15.0f, 2);
   if (r != NULL)
   {
-    r->unkC = (r->unk4C = func_8022EC3C(40.0f) + (120.0f));
+    r->unkC = (r->unk4C = randomFloatUpTo(40.0f) + (120.0f));
   }
   n = arg0->plane;
   if (n != NULL)
@@ -77,19 +77,19 @@ void func_802AC6AC(O2AC6AC *arg0)
       v.z -= 2.0f * arg0->vel.z;
       {
         f32 factor = 0.15f;
-        f32 random = func_8022EC3C(factor);
-        func_80299D50(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
+        f32 random = randomFloatUpTo(factor);
+        spawnEffect(0x29, &v, &effectSourcePoints, 8.0f, random + factor, 1);
         c = factor;
       }
       point = &p;
       for (; i < 3; i++)
       {
         p = v;
-        p.x += func_8022EBE8(a);
-        p.y += func_8022EBE8(a);
-        p.z += func_8022EBE8(a);
-        s = func_8022EC3C(4.0f) + b;
-        func_80299D50(0x29, point, &D_80036B1C, s, func_8022EC3C(0.45f) + c, 1);
+        p.x += randomFloatRange(a);
+        p.y += randomFloatRange(a);
+        p.z += randomFloatRange(a);
+        s = randomFloatUpTo(4.0f) + b;
+        spawnEffect(0x29, point, &effectSourcePoints, s, randomFloatUpTo(0.45f) + c, 1);
       }
 
       if (!(arg0->flags & 4))

@@ -10,7 +10,7 @@ extern TreeSet *D_8005E9F0;
 extern u32 D_8005EA00;
 extern s32 D_8005EA04;
 extern s32 D_800619D0;
-extern Model *D_80061A10;
+extern Model *sweepMesh;
 extern u8 D_8007DB7D;
 
 void func_80233B0C(s32 arg0)
@@ -28,9 +28,9 @@ void func_80233B0C(s32 arg0)
         i = 0;
         max = 0;
         D_8005E9D0 += node->count;
-        e = &D_80061A10->ents[node->first];
+        e = &sweepMesh->ents[node->first];
         for (; i < node->count; e++, i++) {
-            Ent6 *v = &D_80061A10->verts[e->idx];
+            Ent6 *v = &sweepMesh->verts[e->idx];
             for (j = 0; j < e->n; j++, v++) {
                 if (v->v < min) {
                     min = v->v;

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; u8 unk24[0x10]; u8 unk34[0x24]; V43B08 unk58; u8
 typedef struct { s32 unk0; s32 unk4; } F43B08;
 typedef struct { u8 pad0[4]; s32 unk4; s32 state; C43B08 *unkC; F43B08 *unk10; u8 pad14[4]; s32 unk18; u8 pad1C[0x1C]; s32 unk38; } A43B08;
 typedef struct { u8 pad0[0x16]; s16 unk16; } P43B08;
-extern u8 D_8007DC30[];
+extern u8 gMenuState[];
 extern s32 D_80045C40;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
@@ -12,7 +12,7 @@ extern s32 D_8005EA14;
 extern s32 D_8002D2B4;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
-extern s32 D_80052774;
+extern s32 gFragDecaySteps;
 extern s8 D_800755D9;
 extern s32 D_80075B20;
 extern s32 D_8002D48C;
@@ -20,7 +20,7 @@ s32 func_8022B588(s32);
 void func_8022B090(void);
 s32 func_80245684(A43B08 *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
-void func_802D0B28(s32, s32, s32);
+void modelSlotRequest(s32, s32, s32);
 void func_80263020(void *, void *, void *);
 void func_80245614(A43B08 *);
 
@@ -32,7 +32,7 @@ s32 func_80243B08(A43B08 *arg0) {
     case 0:
         break;
     case 1:
-        func_8022B588((s32)D_8007DC30);
+        func_8022B588((s32)gMenuState);
         func_8022B090();
         if (func_80245684(arg0)) {
             if (f->unk0 & 0x40) {
@@ -46,7 +46,7 @@ s32 func_80243B08(A43B08 *arg0) {
             D_80070798.z += c->unk58.z;
             D_800753E4 = 3;
             D_8002D2B4 = c->unk71;
-            func_802D0B28(D_8005EA14, D_8002D2B4, 1);
+            modelSlotRequest(D_8005EA14, D_8002D2B4, 1);
             func_80263020(D_800751C8, c->unk24, &D_80070798);
             arg0->state = 2;
         } else {
@@ -55,7 +55,7 @@ s32 func_80243B08(A43B08 *arg0) {
         break;
     case 2:
         if (D_8002D488 != 1) {
-            arg0->unk38 -= D_80052774;
+            arg0->unk38 -= gFragDecaySteps;
         }
         if (arg0->unk38 < 0 || D_8002D488 == 2) {
             D_800753E4 = 0;

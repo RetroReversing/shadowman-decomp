@@ -11,8 +11,8 @@ extern f32 D_8007BD94;
 extern s32 D_80044E90;
 extern Actor *D_8007BE7C;
 extern s32 D_24D44C;
-extern f32 D_80074BC0;
-extern Camera D_80075568;
+extern f32 gFragVelocityScale;
+extern Camera effectAnchor;
 extern f32 D_8007BED0;
 extern View D_800453D8;
 extern s32 D_800458C0;
@@ -33,21 +33,21 @@ void func_802C8DBC(void) {
     D_80044E90 = 1;
     anim = D_8007BE7C->track->anim;
     if (anim->kind == &D_24D44C) {
-        D_8007BED0 += anim->move.y * D_80074BC0;
-        D_80075568.rot.y += anim->move.y * D_80074BC0;
+        D_8007BED0 += anim->move.y * gFragVelocityScale;
+        effectAnchor.rot.y += anim->move.y * gFragVelocityScale;
         rot = D_8007BE7C->rot;
-        rot.x += anim->move.x * D_80074BC0;
-        rot.y += anim->move.y * D_80074BC0;
-        rot.z += anim->move.z * D_80074BC0;
+        rot.x += anim->move.x * gFragVelocityScale;
+        rot.y += anim->move.y * gFragVelocityScale;
+        rot.z += anim->move.z * gFragVelocityScale;
         func_80239C38(&rot, &mtx.r);
         dir.z = D_8007BD94;
         mulVec(&out, &mtx.r, &dir);
     } else {
         mulVec(&out, &D_8007BE7C->mtx, &dir);
     }
-    D_800453D8.pos.x = D_80075568.pos.x = D_8007BE7C->pos.x + out.x;
-    D_800453D8.pos.y = D_80075568.pos.y = D_8007BE7C->pos.y + out.y - D_800458C0;
-    D_80075568.unk10 = 0;
-    D_800453D8.pos.z = D_80075568.pos.z = D_8007BE7C->pos.z + out.z;
+    D_800453D8.pos.x = effectAnchor.pos.x = D_8007BE7C->pos.x + out.x;
+    D_800453D8.pos.y = effectAnchor.pos.y = D_8007BE7C->pos.y + out.y - D_800458C0;
+    effectAnchor.unk10 = 0;
+    D_800453D8.pos.z = effectAnchor.pos.z = D_8007BE7C->pos.z + out.z;
 }
 

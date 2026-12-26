@@ -10,10 +10,10 @@ typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f angle; Vec3f eye; } CameraInfo;
 extern Vec3f D_80030E5C[];
 extern Vec3f D_8007BB10;
 extern Vec3f D_20DE20;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *stepHeightState;
 extern s32 D_80044FB8;
 extern s32 D_800458F0;
-extern s32 D_8006A5B4;
+extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
@@ -21,24 +21,24 @@ extern s32 D_80074BB0;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 D_8007BDE8[];
-extern EffectEntries D_80075518;
-extern EffectState D_8006A510;
-extern CameraInfo D_80075568;
-extern u8 D_8007558C[];
+extern EffectEntries effectMatrices;
+extern EffectState sweepState;
+extern CameraInfo effectAnchor;
+extern u8 stepperSoundPos[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
 extern WeaponInfo D_209890[];
 extern f32 D_8007559C[3][3];
 extern s8 *func_8011BA20(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
-extern void func_8023E724(EffectEntries *, s32, Vec3f *, Vec3f *);
+extern void transformPointByMatrix(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void func_802401D0(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
-extern void func_80299D50(s32, Vec3f *, Vec3f *, f32, f32, s32);
+extern void spawnEffect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
 
@@ -76,10 +76,10 @@ void func_80264698(s32 mode)
     localDirection.z = D_80030E5C[mode].z;
     switch (mode) {
     case 0:
-        func_8023E724(&D_80075518, 9, &localDirection, &position);
+        transformPointByMatrix(&effectMatrices, 9, &localDirection, &position);
         break;
     case 1:
-        func_8023E724(&D_80075518, 13, &localDirection, &position);
+        transformPointByMatrix(&effectMatrices, 13, &localDirection, &position);
         break;
     }
     if (D_80044FB8 != 0) {
@@ -90,7 +90,7 @@ void func_80264698(s32 mode)
     localDirection.y = 0.0f;
     localDirection.z = scale;
     if (D_800752D0 != 0) {
-        position = *D_8005EA2C;
+        position = *stepHeightState;
         func_80265E80(&position, mode);
         direction.x = D_8007BB10.x - position.x;
         direction.y = D_8007BB10.y - position.y;
@@ -104,9 +104,9 @@ void func_80264698(s32 mode)
         rot = D_8007559C;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {
-        point = D_80075568.angle;
+        point = effectAnchor.angle;
         point.x -= 90.0f;
-        func_8023B714(&point, &matrix, &D_80075568.eye);
+        func_8023B714(&point, &matrix, &effectAnchor.eye);
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }
@@ -114,17 +114,17 @@ void func_80264698(s32 mode)
     if (D_209890[D_80074BB0].kind == 1) {
         func_8026B618(mode, 2);
         func_8026B718(mode, 0);
-        if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
-            D_8006A5B4 = 3;
+        if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
+            sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&D_80075568, &position, 1.0f);
+                func_802401D0(&effectAnchor, &position, 1.0f);
             } else {
-                func_802401D0(D_8007558C, &position, 1.0f);
+                func_802401D0(stepperSoundPos, &position, 1.0f);
             }
-            if (D_8006A510.overridePosition != 0) {
-                position.x = D_8006A510.position.x;
-                position.y = D_8006A510.position.y;
-                position.z = D_8006A510.position.z;
+            if (sweepState.overridePosition != 0) {
+                position.x = sweepState.position.x;
+                position.y = sweepState.position.y;
+                position.z = sweepState.position.z;
             }
         }
         switch (mode) {
@@ -137,17 +137,17 @@ void func_80264698(s32 mode)
         }
         func_80268E6C(4, -10000);
     } else {
-        if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
-            D_8006A5B4 = 3;
+        if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20)) {
+            sweepFilterFlags = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&D_80075568, &position, 1.0f);
+                func_802401D0(&effectAnchor, &position, 1.0f);
             } else {
-                func_802401D0(D_8007558C, &position, 1.0f);
+                func_802401D0(stepperSoundPos, &position, 1.0f);
             }
-            if (D_8006A510.overridePosition != 0) {
-                position.x = D_8006A510.position.x;
-                position.y = D_8006A510.position.y;
-                position.z = D_8006A510.position.z;
+            if (sweepState.overridePosition != 0) {
+                position.x = sweepState.position.x;
+                position.y = sweepState.position.y;
+                position.z = sweepState.position.z;
             }
         }
         effect = func_802A5EC4(&position, &direction, D_2177EC, 0, 0, 0);
@@ -169,20 +169,20 @@ void func_80264698(s32 mode)
             }
             switch (mode) {
             case 0:
-                func_8023E724(&D_80075518, D_80072BC8, &point, &result);
+                transformPointByMatrix(&effectMatrices, D_80072BC8, &point, &result);
                 for (i = 0; i < 12; i++) {
-                    params.m[i] = D_80075518.matrices[D_80072BC8].m[i];
+                    params.m[i] = effectMatrices.matrices[D_80072BC8].m[i];
                 }
                 break;
             case 1:
-                func_8023E724(&D_80075518, D_80072BCC, &point, &result);
+                transformPointByMatrix(&effectMatrices, D_80072BCC, &point, &result);
                 for (i = 0; i < 12; i++) {
-                    params.m[i] = D_80075518.matrices[D_80072BCC].m[i];
+                    params.m[i] = effectMatrices.matrices[D_80072BCC].m[i];
                 }
                 break;
             }
             scaleVec = D_20DE20;
-            func_80299D50(3, &result, &scaleVec, 2.0f, 0.6f, 1);
+            spawnEffect(3, &result, &scaleVec, 2.0f, 0.6f, 1);
         }
     }
 }

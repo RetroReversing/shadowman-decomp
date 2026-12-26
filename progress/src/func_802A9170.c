@@ -1,9 +1,9 @@
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
 s32 func_8029BC3C(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
 s32 func_802A5D00(void *, f32 *);
 s32 func_802A6448(void *);
-s32 func_802A6808();
+s32 updateCollisionOwner();
 typedef struct { f32 f0; f32 dt; } Clock;
 extern Clock D_8007DB88;
 typedef struct { f32 x, y, z; } Vec3;
@@ -32,7 +32,7 @@ void func_802A9170(Obj *arg0)
   u32 i;
   f32 r;
 
-  func_802A6808();
+  updateCollisionOwner();
   if (arg0->f8->recs[arg0->f44].flags & 1) arg0->dir.y -= D_8007DB88.dt * 0.9f;
   arg0->f60 += D_8007DB88.dt * 0.75f;
   if (arg0->f60 > 3.0f) arg0->f60 = 0.0f;
@@ -42,9 +42,9 @@ void func_802A9170(Obj *arg0)
   vel.y *= 0.1f;
   vel.z *= 0.1f;
   for (i = 0; i < 3; i++) {
-    off.x = func_8022EBE8(20.0f);
-    off.y = func_8022EBE8(2.0f);
-    off.z = func_8022EBE8(4.0f) + 5.0f;
+    off.x = randomFloatRange(20.0f);
+    off.y = randomFloatRange(2.0f);
+    off.z = randomFloatRange(4.0f) + 5.0f;
     if (off.x < 0.0f) off.x -= 22.0f;
     else if (off.x > 0.0f) off.x += 22.0f;
     {
@@ -57,8 +57,8 @@ void func_802A9170(Obj *arg0)
     out.x += arg0->pos.x;
     out.y += arg0->pos.y;
     out.z += arg0->pos.z;
-    r = func_8022EC3C(10.0f) + 10.0f;
-    func_8029BC3C(&out, &vel, 0.96f, r, func_8022EC3C(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
+    r = randomFloatUpTo(10.0f) + 10.0f;
+    func_8029BC3C(&out, &vel, 0.96f, r, randomFloatUpTo(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
   }
   arg0->f30 -= D_8007DB88.dt;
   if (arg0->f30 <= 0.0f) arg0->f30 = 0.0f;

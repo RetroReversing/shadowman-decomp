@@ -18,14 +18,14 @@ typedef struct {
 } Obj;
 typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x80]; } State;
 
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-void *func_80296738(s32);
-extern u8 *D_8002C1B0;
-extern State D_8007DB78;
-#define TEX ((Tex *) D_8002C1B0)
+void *effectGetHandle(s32);
+extern u8 *effectDrawList;
+extern State effectSlots;
+#define TEX ((Tex *) effectDrawList)
 
 void func_802A3CDC(Obj *arg0)
 {
@@ -46,25 +46,25 @@ void func_802A3CDC(Obj *arg0)
     arg0->pos.y += arg0->vel.y;
     arg0->pos.z += arg0->vel.z;
     trail = arg0->trail;
-    arg0->unk54 -= D_8007DB78.unk14;
+    arg0->unk54 -= effectSlots.unk14;
     if (arg0->unk54 <= 0.0f) {
         arg0->unk54 = 0.0f;
     }
-    pos[0] = arg0->prev.x + func_80113BE0(arg0->unk28 * 0.017453294f) * arg0->unk4C;
+    pos[0] = arg0->prev.x + sinRadians(arg0->unk28 * 0.017453294f) * arg0->unk4C;
     pos[1] = arg0->prev.y;
-    pos[2] = arg0->prev.z - func_801132A0(arg0->unk28 * 0.017453294f) * arg0->unk4C;
+    pos[2] = arg0->prev.z - cosRadians(arg0->unk28 * 0.017453294f) * arg0->unk4C;
     arg0->vel.x = pos[0] - arg0->pos.x;
     arg0->vel.y = pos[1] - arg0->pos.y;
     arg0->vel.z = pos[2] - arg0->pos.z;
     if (arg0->unk72 == 1) {
-        arg0->unk28 -= D_8007DB78.unk14 * 8.0f;
+        arg0->unk28 -= effectSlots.unk14 * 8.0f;
     } else {
-        arg0->unk28 += D_8007DB78.unk14 * 8.0f;
+        arg0->unk28 += effectSlots.unk14 * 8.0f;
     }
-    arg0->prev.y += D_8007DB78.unk14 * 12.0f;
-    arg0->unk4C += D_8007DB78.unk14 * 4.0f;
-    D_8002C1B0 = func_80296738(0xC);
-    if (D_8002C1B0 != NULL && trail != NULL) {
+    arg0->prev.y += effectSlots.unk14 * 12.0f;
+    arg0->unk4C += effectSlots.unk14 * 4.0f;
+    effectDrawList = effectGetHandle(0xC);
+    if (effectDrawList != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;
         }
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    func_80222D10(verts, nv, 4, D_8002C1B0 + 0x30, arg0);
+                    func_80222D10(verts, nv, 4, effectDrawList + 0x30, arg0);
                 }
             }
         }

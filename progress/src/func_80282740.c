@@ -24,41 +24,41 @@ typedef struct {
 
 s32 func_80108AAC(s32, s32, s32);
 s32 func_80108B30(void);
-s32 func_80113AD0(void);
-s32 func_8023DF7C(void *, s32, s32, s32, s32, s32);
+s32 randomInt(void);
+s32 queueEffectRequest(void *, s32, s32, s32, s32, s32);
 s32 func_802D3708(void);
 extern s32 D_80032700;
 extern s32 D_800458F0;
 extern u16 D_80052776;
-extern Obj_8006A4FC *D_8006A4FC;
-extern S_D_80075568_Position D_80075568;
-extern Ent_8007AFF8 *D_8007AFF8;
+extern Obj_8006A4FC *gPlayerMotion;
+extern S_D_80075568_Position effectAnchor;
+extern Ent_8007AFF8 *gPlayerActor;
 
 void func_80282740(void) {
     f32 dx, dy, dz, dist;
     s32 snd;
 
-    dx = D_80075568.x - D_8006A4FC->x;
-    dy = D_80075568.y - D_8006A4FC->y;
-    dz = D_80075568.z - D_8006A4FC->z;
+    dx = effectAnchor.x - gPlayerMotion->x;
+    dy = effectAnchor.y - gPlayerMotion->y;
+    dz = effectAnchor.z - gPlayerMotion->z;
     dist = dx * dx + dy * dy + dz * dz;
 
     if (D_800458F0 == 0) {
         if (D_80032700 != 0) {
-            D_8006A4FC->unk64->unkC = 0;
-            D_8006A4FC->unk64->unkE = 0;
+            gPlayerMotion->unk64->unkC = 0;
+            gPlayerMotion->unk64->unkE = 0;
             D_80032700 = 0;
-            D_8006A4FC->unk64->unk10 = 0;
+            gPlayerMotion->unk64->unk10 = 0;
         }
-        if (D_8007AFF8->unk9C > 0) {
+        if (gPlayerActor->unk9C > 0) {
             if (func_80108B30() == 0) {
-                D_8007AFF8->unk9C -= D_80052776;
+                gPlayerActor->unk9C -= D_80052776;
             }
-        } else if (dist < 2250000.0f && (D_8007AFF8->unk48 & 2)) {
+        } else if (dist < 2250000.0f && (gPlayerActor->unk48 & 2)) {
             if (func_802D3708() == 1 && func_80108B30() == 0) {
-                D_8007AFF8->unk9C = 500;
-                func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 1, 0, 0, 2);
-                switch (func_80113AD0() % 6) {
+                gPlayerActor->unk9C = 500;
+                queueEffectRequest(gPlayerMotion, gPlayerActor->unk10C, 1, 0, 0, 2);
+                switch (randomInt() % 6) {
                 case 1:
                     func_80108AAC(0x36, 0x3F, 0x7FFF);
                     break;
@@ -79,14 +79,14 @@ void func_80282740(void) {
                 }
             }
         } else if (6250000.0f < dist) {
-            D_8007AFF8->unk9C = 0;
+            gPlayerActor->unk9C = 0;
         }
 
-        if (D_8007AFF8->unk1C != 0) {
-            D_8007AFF8->unk1C = 0;
+        if (gPlayerActor->unk1C != 0) {
+            gPlayerActor->unk1C = 0;
             if (func_80108B30() == 0) {
-                func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 3, 0, 0, 2);
-                switch (func_80113AD0() % 4) {
+                queueEffectRequest(gPlayerMotion, gPlayerActor->unk10C, 3, 0, 0, 2);
+                switch (randomInt() % 4) {
                 case 0:
                     snd = 0x3B;
                     break;
@@ -105,6 +105,6 @@ void func_80282740(void) {
         }
     } else {
         D_80032700 = 1;
-        D_8007AFF8->unk9C = 2000;
+        gPlayerActor->unk9C = 2000;
     }
 }

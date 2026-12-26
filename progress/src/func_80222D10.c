@@ -29,7 +29,7 @@ extern LGfx *D_8005387C;
 extern LGfx *D_80056998;
 extern LGfx *D_800569A4;
 extern f32 D_80058EA8[4][4];
-extern LCam *D_8005EA2C;
+extern LCam *stepHeightState;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0(void);
 void *func_8021E344(s32);
@@ -89,19 +89,19 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
         return;
     }
     if (offset != NULL) {
-        saved.x = D_8005EA2C->pos.x;
-        saved.y = D_8005EA2C->pos.y;
-        saved.z = D_8005EA2C->pos.z;
-        rotate(&delta, D_8005EA2C->rot, offset);
-        D_8005EA2C->pos.x += delta.x;
-        D_8005EA2C->pos.y += delta.y;
-        D_8005EA2C->pos.z += delta.z;
-        if (func_802228F0(D_8005EA2C->rot, mf) == 0) {
+        saved.x = stepHeightState->pos.x;
+        saved.y = stepHeightState->pos.y;
+        saved.z = stepHeightState->pos.z;
+        rotate(&delta, stepHeightState->rot, offset);
+        stepHeightState->pos.x += delta.x;
+        stepHeightState->pos.y += delta.y;
+        stepHeightState->pos.z += delta.z;
+        if (func_802228F0(stepHeightState->rot, mf) == 0) {
             return;
         }
-        D_8005EA2C->pos.x = saved.x;
-        D_8005EA2C->pos.y = saved.y;
-        D_8005EA2C->pos.z = saved.z;
+        stepHeightState->pos.x = saved.x;
+        stepHeightState->pos.y = saved.y;
+        stepHeightState->pos.z = saved.z;
         func_8011365C(mf, mtx);
     } else {
         func_8011365C(D_80058EA8, mtx);

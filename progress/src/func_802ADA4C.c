@@ -14,7 +14,7 @@ typedef struct
   u8 pad52[2];
   Vec_ADA4C pos;
 } Obj_ADA4C;
-s32 func_80113AD0(void);
+s32 randomInt(void);
 void func_8022B114(s32, f32, f32, f32);
 void func_80239480(void *);
 void func_80239A3C(f32);
@@ -46,7 +46,7 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
     Vec_ADA4C v;
     Vec_ADA4C *src;
     i = 0;
-    angle = func_80113AD0() % 360;
+    angle = randomInt() % 360;
     D_8007BD4C = obj;
     D_8007BD68 = 0;
     func_80239480(D_2ADCB4);

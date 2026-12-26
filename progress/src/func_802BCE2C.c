@@ -17,22 +17,22 @@ typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 extern const TransitionTable D_2180B8;
 extern f32 D_8004543C, D_80045440;
 extern s32 D_8005E9CC;
-extern TransitionCamera *D_8005EA2C;
-extern TransitionPoint *D_800619D8;
+extern TransitionCamera *stepHeightState;
+extern TransitionPoint *regionClipFlags;
 extern s32 D_80074BB0;
-extern s16 D_80075518[];
-extern s32 D_80075568;
+extern s16 effectMatrices[];
+extern s32 effectAnchor;
 extern TransitionMesh *D_800755CC;
 extern u8 D_80075F21;
 extern s32 D_8007BE00;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BEA8;
-extern s32 D_8007DC30[];
+extern s32 gMenuState[];
 void func_8022B090(void);
 s32 func_8022B588(s32);
 void func_8022DDD0(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 static inline void transform(TransitionPoint *out, Vec3 *in, f32 *m, f32 *scale) {
 f32 x = in->x * m[0] + in->y * m[1] + in->z * m[2] + m[9];
@@ -48,12 +48,12 @@ void func_802BCE2C(void) {
     TransitionPoint *point;
     s32 i, untouched, moved, count, index;
 
-    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * D_80074BC0;
+    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * gFragVelocityScale;
     count = D_800755CC->count;
-    transform(&center, &D_8007BEA8, (f32 *)&D_8005EA2C->matrix, &D_8005EA2C->scale);
+    transform(&center, &D_8007BEA8, (f32 *)&stepHeightState->matrix, &stepHeightState->scale);
     moved = 0;
     untouched = 0;
-    point = D_800619D8;
+    point = regionClipFlags;
     for (i = 0; i < count; i++, point++) {
         f32 distance, factor;
         delta.x = (point->x - center.x) * 0.25f;
@@ -79,11 +79,11 @@ void func_802BCE2C(void) {
 
     if ((D_80045440 > 300000.0f || moved == count) &&
         D_8004543C == 1.0f) {
-        s16 *state = D_80075518;
+        s16 *state = effectMatrices;
         if (state[2] == 0x3A) {
             func_8022DDD0(4, 0x32, 0, 0, 0);
         }
-        func_8023DF7C(&D_80075568, state, 0, 0xA, 0, 2);
+        queueEffectRequest(&effectAnchor, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
             if (D_80074BB0 == 2 || D_80074BB0 == 0x12) {
@@ -97,7 +97,7 @@ void func_802BCE2C(void) {
             }
             D_8005E9CC = table.entries[index].value;
             D_80075F21 = table.entries[index].id;
-            func_8022B588((s32)D_8007DC30);
+            func_8022B588((s32)gMenuState);
             func_8022B090();
         }
     }
@@ -105,7 +105,7 @@ void func_802BCE2C(void) {
         if (D_8004543C == -1.0f) {
             D_8004543C = 1.0f;
             D_80045440 = -1.0f;
-            func_8023DF7C(&D_80075568, D_80075518, 0, 0xA, 0, 2);
+            queueEffectRequest(&effectAnchor, effectMatrices, 0, 0xA, 0, 2);
         }
     }
 }

@@ -14,15 +14,15 @@ typedef struct {
   f32 unk54;
 } PObj;
 typedef struct { f32 unk0; f32 unk4; } PTime;
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
 PObj *func_80296BC0(PVec *, PVec *, void *);
-s32 func_80113AD0(void);
+s32 randomInt(void);
 extern u8 D_80036D90[];
 extern PTime D_8007DB88;
 
 static inline u32 ftou(f32 f) { return f; }
-static inline f32 rnd(f32 s) { return func_8022EBE8(s); }
+static inline f32 rnd(f32 s) { return randomFloatRange(s); }
 void func_80297F98(PObj *arg0)
 {
   PVec vel;
@@ -38,19 +38,19 @@ void func_80297F98(PObj *arg0)
   if (arg0->unk50 - 4.0f < arg0->unk54) {
     count = ftou(arg0->unk14);
     pos = arg0->pos;
-    pos.x += func_8022EBE8(5.0f);
-    pos.z += func_8022EBE8(5.0f);
+    pos.x += randomFloatRange(5.0f);
+    pos.z += randomFloatRange(5.0f);
     pos.y += 10.0f;
     for (i = 0; i < count; i++) {
       vel.x = rnd(arg0->unk0C);
       vel.z = rnd(arg0->unk0C);
-      vel.y = func_8022EC3C(arg0->unk10) + 5.0f;
+      vel.y = randomFloatUpTo(arg0->unk10) + 5.0f;
       p = func_80296BC0(&pos, &vel, D_80036D90);
       if (p != NULL) {
         p->unk50 = p->unk54 = 8.0f;
         p->unk4C = 1.0f;
-        p->unk24 = func_80113AD0() % 360;
-        p->unk30 = func_8022EBE8(4.0f);
+        p->unk24 = randomInt() % 360;
+        p->unk30 = randomFloatRange(4.0f);
       }
     }
   }

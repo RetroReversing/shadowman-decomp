@@ -1,0 +1,57 @@
+typedef struct { f32 x, y, z; } Vec3_3898;
+typedef struct { u8 pad0[0x3E]; s16 count; } S_80075518;
+typedef struct { u8 pad0[0x18]; Vec3_3898 vel; } P_3898;
+typedef struct { u8 pad0[0x72]; u8 unk72; s8 unk73; } A_3898;
+u32 randomInt(void);
+void func_8022DDD0(s32, s32, s32, s32, s32);
+s32 func_8022DEA0(void);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void transformPointByMatrix();
+P_3898 *func_802A3AD0();
+void func_802A5110();
+extern char effectSourcePoints[];
+extern S_80075518 effectMatrices;
+extern char stepperSoundPos[];
+
+void func_802A3898(A_3898 *arg0) {
+    Vec3_3898 vel;
+    Vec3_3898 pos;
+    u32 i;
+    P_3898 *p;
+
+    if (arg0->unk73 == 0 && !(func_8022DEA0() & 0xFF)) {
+        func_8022DDD0(1, 0xA, 0xFF, 0xFF, 0xFF);
+        arg0->unk73 = 1;
+    }
+    if (arg0->unk72 != 0) {
+        if ((s32)randomInt() % 10 >= 2) {
+            f32 r = *(f32 *)0x2160E4;
+            vel.x = randomFloatRange(r);
+            vel.y = randomFloatUpTo(*(f32 *)0x2160E8);
+            vel.z = randomFloatRange(r);
+            p = func_802A3AD0(stepperSoundPos, arg0->unk72);
+            if (p != NULL) {
+                p->vel = vel;
+            }
+        }
+        i = 0;
+        if (effectMatrices.count != 0) {
+            f32 a = *(f32 *)0x2160EC;
+            f32 b = *(f32 *)0x2160F0;
+            do {
+                if ((s32)randomInt() % 10 >= 6) {
+                    transformPointByMatrix(&effectMatrices, i, effectSourcePoints, &pos);
+                    pos.x += randomFloatRange(a);
+                    pos.y += randomFloatRange(a);
+                    pos.z += randomFloatRange(a);
+                    vel.x = randomFloatRange(b);
+                    vel.z = randomFloatRange(b);
+                    vel.y = randomFloatUpTo(*(f32 *)0x2160F4);
+                    func_802A5110(&pos, &vel);
+                }
+                i++;
+            } while (i < effectMatrices.count);
+        }
+    }
+}

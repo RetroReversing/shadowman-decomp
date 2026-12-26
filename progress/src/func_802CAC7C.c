@@ -6,18 +6,18 @@ typedef struct {
     s32 unk90;
 } S_D_8006A510;
 
-extern S_D_8006A510 D_8006A510;
+extern S_D_8006A510 sweepState;
 extern s32 D_8002DBD0[];
 extern s32 D_8002DBE8;
-extern s32 D_80052774;
-extern s32 D_80061A10;
-extern s32 D_8002D420;
+extern s32 gFragDecaySteps;
+extern s32 sweepMesh;
+extern s32 gInputFlags;
 extern u8 D_80075598[];
-extern u8 D_8007558C[];
-extern u8 D_80075568[];
-extern u8 D_80075518[];
+extern u8 stepperSoundPos[];
+extern u8 effectAnchor[];
+extern u8 effectMatrices[];
 
-void func_8023DF7C();
+void queueEffectRequest();
 s32 func_802C9C58();
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 f32 func_802C880C();
@@ -71,17 +71,17 @@ void func_802CAC7C(void)
     *(Vec3 *)sp18 = *(Vec3 *)(temp_v0 - 0x10);
     ((f32 *)sp18)[1] += temp_ft1f;
     temp_ft0 = func_802BAAF8((Vec3 *)p, (Vec3 *)sp28, 1.0f);
-    dev = &D_8006A510;
-    D_80061A10 = dev->unk8C;
+    dev = &sweepState;
+    sweepMesh = dev->unk8C;
     if ((dev->unk90 != 0) && (temp_ft0 != temp_fs0)) {
         i = 0;
-        if (D_80052774 > 0) {
+        if (gFragDecaySteps > 0) {
             fs1f = *(f32 *)0x21866C;
             fs0 = *(f32 *)0x218670;
             fs1 = *(f32 *)0x218674;
             fs0f = *(f32 *)0x218678;
             do {
-                tmp = func_802C880C(D_8006A510.unk90);
+                tmp = func_802C880C(sweepState.unk90);
                 cur = *(f32 *)(temp_s1 + 0x1C);
                 tmp -= cur;
                 if (fs1f < tmp) {
@@ -92,24 +92,24 @@ void func_802CAC7C(void)
                 }
                 i++;
                 *(f32 *)(temp_s1 + 0x1C) = cur + tmp * fs0f;
-            } while (i < D_80052774);
+            } while (i < gFragDecaySteps);
         }
     }
-    s1 = D_8007558C;
+    s1 = stepperSoundPos;
     if (func_802CA6E0(s1) == 0.0f) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(s1 - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
-    if (!(D_8002D420 & 8)) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
+    if (!(gInputFlags & 8)) {
+        queueEffectRequest(s1 - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
     db = D_8002DBD0;
     if (db[2] != 0 && db[6] != 0) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(s1 - 0x24, effectMatrices, 0x12, 0xA, 0x28, 2);
     }
     if (db[2] != 0 || D_8002DBE8 != 0) {
-        func_8023DF7C(D_80075568, D_80075518, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(effectAnchor, effectMatrices, 0x1A, 0xA, 0x28, 2);
     }
     if (func_802C9C58() == 0) {
-        func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(effectAnchor, effectMatrices, 0x12, 0xA, 0x28, 2);
     }
 }

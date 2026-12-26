@@ -1,18 +1,18 @@
 typedef struct { u8 pad[0x1C]; u16 flags; } S75518;
-void func_80109318(s32, void *, s32);
+void playPositionalSound(s32, void *, s32);
 void func_8022B090(void);
 void func_8022B588(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_80247F98(s32);
 s32 func_80267AF4();
 void func_80268E6C(s32, s32);
 void func_8026B618(s32, s32);
-s32 func_8026E2F4(s32);
+s32 gameFlagIsSet(s32);
 void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
 extern s32 D_80030C74, D_80074BB0, D_800752D0, D_800753E4, D_80075510, D_800755F8;
-extern S75518 D_80075518;
-extern s32 D_80075568[], D_8007558C[], D_8007DC30[];
+extern S75518 effectMatrices;
+extern s32 effectAnchor[], stepperSoundPos[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -22,20 +22,20 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
 {
     S75518 *p;
 
-    func_8022B588(D_8007DC30);
+    func_8022B588(gMenuState);
     func_8022B090();
     if (D_800752D0) {
         D_800752D0 = 0;
         D_800753E4 = 0;
         D_80030C74 = 1;
     }
-    p = &D_80075518;
+    p = &effectMatrices;
     if (p->flags & 4) {
         return;
     }
-    if (func_8026E2F4(0x8A)) {
-        func_80109318(0xC0, D_8007558C, 0);
-        func_8023DF7C(D_8007558C - 9, p, func_80267AF4(), 0xA, 0x4B, 2);
+    if (gameFlagIsSet(0x8A)) {
+        playPositionalSound(0xC0, stepperSoundPos, 0);
+        queueEffectRequest(stepperSoundPos - 9, p, func_80267AF4(), 0xA, 0x4B, 2);
         func_802D2B40(0x10);
         return;
     }
@@ -43,8 +43,8 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
     func_8026B618(0, 0);
     func_8026B618(1, 0);
     if (D_800755F8) {
-        func_80109318(0xC3, D_8007558C, 0);
-        func_8023DF7C(D_8007558C - 9, p, 0x67, 0xA, 0x78, 2);
+        playPositionalSound(0xC3, stepperSoundPos, 0);
+        queueEffectRequest(stepperSoundPos - 9, p, 0x67, 0xA, 0x78, 2);
         if (arg1 == 3) {
             func_802A2388(3, arg0, arg2, 0, 0x6E);
         } else {
@@ -55,39 +55,39 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
     switch (arg1) {
     case 8:
         func_802A2388(8, arg0, arg2, 0, 0x6E);
-        func_8023DF7C(D_80075568, p, 0xB0, 0xA, 0x4B, 2);
+        queueEffectRequest(effectAnchor, p, 0xB0, 0xA, 0x4B, 2);
         func_80247F98(D_80075510);
         return;
     case 9:
-        func_80109318(0xC2, D_8007558C, 0);
+        playPositionalSound(0xC2, stepperSoundPos, 0);
         func_802A2388(9, arg0, arg2, 0, 0x6E);
-        func_8023DF7C(D_8007558C - 9, p, 0xB2, 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundPos - 9, p, 0xB2, 0xA, 0x4B, 2);
         return;
     case 3:
-        func_80109318(0xC1, D_8007558C, 0);
+        playPositionalSound(0xC1, stepperSoundPos, 0);
         func_802A2388(3, arg0, arg2, 0, 0x6E);
-        func_8023DF7C(D_8007558C - 9, p, 0xB1, 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundPos - 9, p, 0xB1, 0xA, 0x4B, 2);
         return;
     case 5:
         switch (D_8007BD6C->owner->rows[D_8007BD6C->row].kind) {
         case 1:
             func_802A2388(3, arg0, arg2, 1, 0x6E);
-            func_80109318(0xC1, D_8007558C, 0);
-            func_8023DF7C(D_8007558C - 9, p, 0xB1, 0xA, 0x4B, 2);
+            playPositionalSound(0xC1, stepperSoundPos, 0);
+            queueEffectRequest(stepperSoundPos - 9, p, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
-            func_8023DF7C(D_80075568, p, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(effectAnchor, p, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, arg0, arg2, 0, 0x6E);
             return;
         default:
-            func_8023DF7C(D_80075568, p, func_80267AF4(), 0xA, 0x4B, 2);
+            queueEffectRequest(effectAnchor, p, func_80267AF4(), 0xA, 0x4B, 2);
             func_802A2388(5, arg0, arg2, 0, 0x6E);
             return;
         }
     default:
-        func_80109318(0xC0, D_8007558C, 0);
+        playPositionalSound(0xC0, stepperSoundPos, 0);
         func_802A2388(arg1, arg0, arg2, 0, 0x6E);
-        func_8023DF7C(D_8007558C - 9, &D_80075518, func_80267AF4(), 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundPos - 9, &effectMatrices, func_80267AF4(), 0xA, 0x4B, 2);
         return;
     }
 }

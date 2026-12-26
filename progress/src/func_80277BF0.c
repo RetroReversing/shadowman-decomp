@@ -48,18 +48,18 @@ typedef struct {
     Child *f8;
 } Arg0;
 
-s32 func_8026E2F4(s32);
-void func_8023B094(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 gameFlagIsSet(s32);
+void applyActorScale(void *);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_8027363C(void *, s32);
 void func_80273BCC(void);
 
 extern Vec3 D_2142E8;
 extern Vec3 D_2142F4;
-extern s32 D_8002D4B4;
+extern s32 stepperMode;
 extern s32 D_800312D0;
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gPlayerMotion;
+extern void *gPlayerActor;
 extern Base *D_8007B0B0;
 extern Dst *D_8007B0B4;
 
@@ -72,14 +72,14 @@ void func_80277BF0(Arg0 *arg0) {
     Vec3 pos;
     Vec3 rot;
 
-    if (func_8026E2F4(0x8A) != 0) {
+    if (gameFlagIsSet(0x8A) != 0) {
         return;
     }
     child = arg0->f8;
     if (child->f7A != 3) {
         return;
     }
-    mode = D_8002D4B4;
+    mode = stepperMode;
     switch (mode) {
     case 0:
         b_0 = D_8007B0B0;
@@ -87,22 +87,22 @@ void func_80277BF0(Arg0 *arg0) {
         b_0->f10C->f4 = -1;
         b_0->f10C->f2 = -1;
         b_0->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
+        queueEffectRequest(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
         D_8007B0B0->f90 = 0;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         child = arg0->f8;
         D_8007B0B4->f24 = child->f24;
         D_8007B0B4->f0 = child->f24;
         D_8007B0B4->f18 = child->f18;
-        func_8023B094(D_8007B0B4);
-        D_8006A4FC = D_8007B0B4;
-        D_8007AFF8 = D_8007B0B0;
+        applyActorScale(D_8007B0B4);
+        gPlayerMotion = D_8007B0B4;
+        gPlayerActor = D_8007B0B0;
         func_80273BCC();
         d = D_8007B0B4;
         d->f64->fC = 0;
         d->f64->fE = 0;
         d->f64->f10 = 0;
-        func_8023B094(d);
+        applyActorScale(d);
         D_8007B0B0->fA6 = 0x8C;
         D_8007B0B0->f9A = 1;
         break;
@@ -112,7 +112,7 @@ void func_80277BF0(Arg0 *arg0) {
         b_1->f10C->f4 = -1;
         b_1->f10C->f2 = -1;
         b_1->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
+        queueEffectRequest(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
         D_8007B0B0->f90 = mode;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         pos = D_2142E8;
@@ -120,14 +120,14 @@ void func_80277BF0(Arg0 *arg0) {
         D_8007B0B4->f24 = pos;
         D_8007B0B4->f0 = pos;
         D_8007B0B4->f18 = rot;
-        func_8023B094(D_8007B0B4);
+        applyActorScale(D_8007B0B4);
         d = D_8007B0B4;
         d->f64->fC = 0;
-        D_8006A4FC = d;
+        gPlayerMotion = d;
         d->f64->fE = 0;
-        D_8007AFF8 = D_8007B0B0;
+        gPlayerActor = D_8007B0B0;
         d->f64->f10 = 0;
-        func_8023B094(d);
+        applyActorScale(d);
         D_8007B0B0->fA6 = 0x8C;
         D_8007B0B0->f9A = 2;
         if (D_8007B0B4->f71 != 8) {

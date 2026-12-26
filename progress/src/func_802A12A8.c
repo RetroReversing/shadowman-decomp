@@ -33,14 +33,14 @@ typedef struct {
 } Particle802A12A8;
 typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
 
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 Vtx802A12A8 *func_8021E37C(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
-Tex802A12A8 *func_80296738(s32);
+Tex802A12A8 *effectGetHandle(s32);
 void func_80297174(Particle802A12A8 *, f32);
-extern Tex802A12A8 *D_8002C1B0;
-extern Clock802A12A8 D_8007DB78;
+extern Tex802A12A8 *effectDrawList;
+extern Clock802A12A8 effectSlots;
 
 void func_802A12A8(Particle802A12A8 *p)
 {
@@ -59,32 +59,32 @@ void func_802A12A8(Particle802A12A8 *p)
             p->state++;
         }
     }
-    p->life -= D_8007DB78.delta;
+    p->life -= effectSlots.delta;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    p->x += p->velX * D_8007DB78.delta;
-    p->y += p->velY * D_8007DB78.delta;
-    p->z += p->velZ * D_8007DB78.delta;
+    p->x += p->velX * effectSlots.delta;
+    p->y += p->velY * effectSlots.delta;
+    p->z += p->velZ * effectSlots.delta;
     if (!(p->flags & 1)) {
-        p->velY -= D_8007DB78.delta * -0.16f;
+        p->velY -= effectSlots.delta * -0.16f;
     }
-    p->rotX += p->spinX * D_8007DB78.delta;
-    p->rotY += p->spinY * D_8007DB78.delta;
-    p->rotZ += p->spinZ * D_8007DB78.delta;
+    p->rotX += p->spinX * effectSlots.delta;
+    p->rotY += p->spinY * effectSlots.delta;
+    p->rotZ += p->spinZ * effectSlots.delta;
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
-    D_8002C1B0 = func_80296738(p->texture);
-    if (D_8002C1B0 != NULL) {
+    effectDrawList = effectGetHandle(p->texture);
+    if (effectDrawList != NULL) {
         u32 fadeAlpha = p->life / p->duration * 130.0f;
 
         alpha = fadeAlpha;
         if (fadeAlpha != 0) {
             v = func_8021E37C(4);
             if (v != NULL) {
-                x = p->scale * (func_801132A0(p->rotX * 0.017453294f) * 16.0f);
-                y = p->scale * (func_80113BE0(p->rotX * 0.017453294f) * 16.0f);
+                x = p->scale * (cosRadians(p->rotX * 0.017453294f) * 16.0f);
+                y = p->scale * (sinRadians(p->rotX * 0.017453294f) * 16.0f);
                 v[0].z = 0;
                 v[1].z = 0;
                 v[2].z = 0;
@@ -110,16 +110,16 @@ void func_802A12A8(Particle802A12A8 *p)
                 frame = p->frame;
                 color = (r << 24) + (g << 16) + (b << 8) + (u8)*&alpha;
                 v[0].flag = 0;
-                v[0].s = D_8002C1B0[frame].width << 6;
+                v[0].s = effectDrawList[frame].width << 6;
                 v[0].t = 0;
                 v[0].color = color;
                 v[1].flag = 0;
-                v[1].s = D_8002C1B0[frame].width << 6;
-                v[1].t = D_8002C1B0[frame].height << 6;
+                v[1].s = effectDrawList[frame].width << 6;
+                v[1].t = effectDrawList[frame].height << 6;
                 v[1].color = color;
                 v[2].flag = 0;
                 v[2].s = 0;
-                v[2].t = D_8002C1B0[frame].height << 6;
+                v[2].t = effectDrawList[frame].height << 6;
                 v[2].color = color;
                 v[3].flag = 0;
                 v[3].t = 0;

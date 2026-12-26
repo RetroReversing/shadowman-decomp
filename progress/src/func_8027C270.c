@@ -49,13 +49,13 @@ typedef struct {
     u8 pad30[0x3C];
 } Rec212;
 
-extern Actor *D_8007AFF8;
-extern Cam *D_8006A4FC;
+extern Actor *gPlayerActor;
+extern Cam *gPlayerMotion;
 extern f32 D_8005E9E0;
-extern S_D_80075568_Layout D_80075568;
+extern S_D_80075568_Layout effectAnchor;
 extern Rec212 D_212078[];
 
-s32 func_80113AD0(void);
+s32 randomInt(void);
 s32 func_8026F760(f32);
 s32 func_8026FD80(f32, s32);
 void func_80270090(u8);
@@ -79,191 +79,191 @@ void func_8027C270(void) {
     s32 kind;
     s16 v;
 
-    if (D_8007AFF8->mAE-- <= 0) {
-        D_8007AFF8->mAE = 20;
-        func_8023204C(D_8006A4FC->m24, D_8006A4FC->m28, D_8006A4FC->m2C);
-        D_8007AFF8->mB4 = D_8005E9E0 - *(f32 *)0x214630;
+    if (gPlayerActor->mAE-- <= 0) {
+        gPlayerActor->mAE = 20;
+        func_8023204C(gPlayerMotion->m24, gPlayerMotion->m28, gPlayerMotion->m2C);
+        gPlayerActor->mB4 = D_8005E9E0 - *(f32 *)0x214630;
         return;
     }
     if (func_8026F8FC() == 0) {
         return;
     }
-    if (D_8006A4FC->m28 > D_8007AFF8->mB4) {
-        D_8006A4FC->m28 = D_8007AFF8->mB4;
+    if (gPlayerMotion->m28 > gPlayerActor->mB4) {
+        gPlayerMotion->m28 = gPlayerActor->mB4;
     }
     func_80270E5C();
-    switch (D_8007AFF8->m3B) {
+    switch (gPlayerActor->m3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(D_212078[D_8007AFF8->m40].m2C, 2);
+        func_8026FD80(D_212078[gPlayerActor->m40].m2C, 2);
         return;
     case 2:
         func_80271F88(0, 0);
-        if (D_8007AFF8->m3C == 4) {
-            c = D_8006A4FC;
-            b = &D_80075568;
+        if (gPlayerActor->m3C == 4) {
+            c = gPlayerMotion;
+            b = &effectAnchor;
             if (*(f32 *)0x2146A0 < __builtin_fabsf(c->m28 - b->pos.y)) {
-                D_8007AFF8->mBC = *(f32 *)0x2146A4;
+                gPlayerActor->mBC = *(f32 *)0x2146A4;
                 if (c->m28 > b->pos.y) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146A8;
+                    gPlayerActor->mBC = *(f32 *)0x2146A8;
                 }
             }
         }
-        if (D_8007AFF8->m3C == 2) {
-            if (D_8007AFF8->m9C != 0) {
-                D_8007AFF8->m9C--;
-            } else if (--D_8007AFF8->mA8 <= 0) {
-                D_8007AFF8->mA8 = 150;
-                if ((func_80113AD0() & 0x1F) >= 0x10) {
-                    D_8007AFF8->m9E = (func_80113AD0() & 6) - 3;
-                    D_8007AFF8->mA0 = (func_80113AD0() & 0x14) + 0x14;
+        if (gPlayerActor->m3C == 2) {
+            if (gPlayerActor->m9C != 0) {
+                gPlayerActor->m9C--;
+            } else if (--gPlayerActor->mA8 <= 0) {
+                gPlayerActor->mA8 = 150;
+                if ((randomInt() & 0x1F) >= 0x10) {
+                    gPlayerActor->m9E = (randomInt() & 6) - 3;
+                    gPlayerActor->mA0 = (randomInt() & 0x14) + 0x14;
                     func_80270090(0x14);
                 } else {
-                    D_8007AFF8->m9E = (func_80113AD0() & 4) - 2;
-                    D_8007AFF8->mA0 = (func_80113AD0() & 0xA) + 0xA;
+                    gPlayerActor->m9E = (randomInt() & 4) - 2;
+                    gPlayerActor->mA0 = (randomInt() & 0xA) + 0xA;
                     func_80270090(0x16);
                 }
             }
-            if (func_80113AD0() % 100 < 20) {
-                D_8007AFF8->mBC = 0;
-                if (func_80113AD0() % 100 < 16) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146AC;
+            if (randomInt() % 100 < 20) {
+                gPlayerActor->mBC = 0;
+                if (randomInt() % 100 < 16) {
+                    gPlayerActor->mBC = *(f32 *)0x2146AC;
                 }
-                if (func_80113AD0() % 100 < 4) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146B0;
+                if (randomInt() % 100 < 4) {
+                    gPlayerActor->mBC = *(f32 *)0x2146B0;
                 }
             }
         }
-        if (D_8007AFF8->m54-- <= 0) {
+        if (gPlayerActor->m54-- <= 0) {
             func_80270090(4);
         }
         break;
     case 4:
         func_802705B8(5);
-        D_8007AFF8->m54 = 10;
+        gPlayerActor->m54 = 10;
         break;
     case 5:
         func_80277400(2);
         break;
     case 3:
-        func_80270E0C((f32)(func_80113AD0() & 7));
-        D_8007AFF8->m54 = 10;
+        func_80270E0C((f32)(randomInt() & 7));
+        gPlayerActor->m54 = 10;
         func_80270090(2);
         break;
     case 15:
-        if (D_8007AFF8->m92 == 0) {
-            D_8007AFF8->m92 = 1;
-            if ((func_80113AD0() & 0x3F) >= 0x20) {
-                D_8007AFF8->m9E = -10;
+        if (gPlayerActor->m92 == 0) {
+            gPlayerActor->m92 = 1;
+            if ((randomInt() & 0x3F) >= 0x20) {
+                gPlayerActor->m9E = -10;
             } else {
-                D_8007AFF8->m9E = 10;
+                gPlayerActor->m9E = 10;
             }
-            D_8007AFF8->mA0 = func_80113AD0() % 3 + 15;
-        } else if (--D_8007AFF8->mA0 > 0) {
-            func_80270E0C(D_8007AFF8->m9E);
+            gPlayerActor->mA0 = randomInt() % 3 + 15;
+        } else if (--gPlayerActor->mA0 > 0) {
+            func_80270E0C(gPlayerActor->m9E);
         } else {
-            D_8007AFF8->m92 = 0;
+            gPlayerActor->m92 = 0;
             func_80270090(2);
         }
-        D_8006A4FC->mC = 0;
-        D_8006A4FC->m10 = 0;
-        D_8006A4FC->m14 = 0;
-        D_8007AFF8->m54 = 20;
+        gPlayerMotion->mC = 0;
+        gPlayerMotion->m10 = 0;
+        gPlayerMotion->m14 = 0;
+        gPlayerActor->m54 = 20;
         return;
     case 24:
-        if (D_8007AFF8->mA2-- <= 0) {
-            D_8007AFF8->m54 = 0;
+        if (gPlayerActor->mA2-- <= 0) {
+            gPlayerActor->m54 = 0;
             func_80270090(2);
         }
         break;
     case 21:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            s32 r = func_80113AD0();
-            D_8007AFF8->mBC = 0;
-            D_8007AFF8->mA2 = r % 25 + 25;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+        gPlayerMotion->m1C += gPlayerActor->m9E;
+        if (gPlayerActor->mA0-- <= 0) {
+            s32 r = randomInt();
+            gPlayerActor->mBC = 0;
+            gPlayerActor->mA2 = r % 25 + 25;
+            gPlayerActor->mA0 = randomInt() % 10 + 15;
             func_80270090(0x18);
         }
         break;
     case 20:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+        gPlayerMotion->m1C += gPlayerActor->m9E;
+        if (gPlayerActor->mA0-- <= 0) {
+            gPlayerActor->m9E -= gPlayerActor->m9E * 2;
+            gPlayerActor->mA0 = randomInt() % 10 + 15;
             func_80270090(0x15);
         }
         break;
     case 23:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+        gPlayerMotion->m1C += gPlayerActor->m9E;
+        if (gPlayerActor->mA0-- <= 0) {
+            gPlayerActor->m9E -= gPlayerActor->m9E * 2;
+            gPlayerActor->mA0 = randomInt() % 10 + 15;
             func_80270090(2);
         }
         break;
     case 22:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+        gPlayerMotion->m1C += gPlayerActor->m9E;
+        if (gPlayerActor->mA0-- <= 0) {
+            gPlayerActor->mA0 = randomInt() % 10 + 15;
             func_80270090(2);
         }
         break;
     case 25:
-        D_8007AFF8->m9E = (func_80113AD0() & 0x18) - 12;
-        D_8007AFF8->mA0 = (func_80113AD0() & 0xA) + 10;
+        gPlayerActor->m9E = (randomInt() & 0x18) - 12;
+        gPlayerActor->mA0 = (randomInt() & 0xA) + 10;
         func_80272314(0x7F, 0x17);
         break;
     }
-    if (D_8007AFF8->mAA != 0) {
-        D_8007AFF8->mAA--;
+    if (gPlayerActor->mAA != 0) {
+        gPlayerActor->mAA--;
     } else {
         kind = func_80273800();
-        if (kind != 0 && fabs(D_8006A4FC->m28 - D_80075568.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(D_212078[D_8007AFF8->m40].m10) == 1) {
+        if (kind != 0 && fabs(gPlayerMotion->m28 - effectAnchor.pos.y) < *(f64 *)0x2146B8) {
+            if ((u8)func_8026F760(D_212078[gPlayerActor->m40].m10) == 1) {
                 if (kind == 1) {
-                    D_8007AFF8->mAA = 60;
+                    gPlayerActor->mAA = 60;
                 }
                 if (kind == 2) {
-                    D_8007AFF8->mAA = 50;
+                    gPlayerActor->mAA = 50;
                 }
                 if (kind == 3) {
-                    D_8007AFF8->mAA = 40;
+                    gPlayerActor->mAA = 40;
                 }
                 if (kind == 4) {
-                    D_8007AFF8->mAA = 30;
+                    gPlayerActor->mAA = 30;
                 }
                 if (kind == 5) {
-                    D_8007AFF8->mAA = 20;
+                    gPlayerActor->mAA = 20;
                 }
                 if (kind == 6) {
-                    D_8007AFF8->mAA = 15;
+                    gPlayerActor->mAA = 15;
                 }
                 if (kind == 7) {
-                    D_8007AFF8->mAA = 10;
+                    gPlayerActor->mAA = 10;
                 }
                 if (kind == 8) {
-                    D_8007AFF8->mAA = 5;
+                    gPlayerActor->mAA = 5;
                 }
                 if (kind == 9) {
-                    D_8007AFF8->mAA = 2;
+                    gPlayerActor->mAA = 2;
                 }
-                D_8007AFF8->mAC = 2;
-                if ((func_80113AD0() & 0x3F) >= 0x20) {
-                    D_8007AFF8->m9E = -30;
+                gPlayerActor->mAC = 2;
+                if ((randomInt() & 0x3F) >= 0x20) {
+                    gPlayerActor->m9E = -30;
                 } else {
-                    D_8007AFF8->m9E = 30;
+                    gPlayerActor->m9E = 30;
                 }
             }
         }
-        D_8007AFF8->m9C = 50;
+        gPlayerActor->m9C = 50;
     }
-    D_8007AFF8->m10C[0xE] |= 0x60;
+    gPlayerActor->m10C[0xE] |= 0x60;
     func_80273E28();
     func_8027CBC8();
-    if (D_8007AFF8->m39 != 0) {
+    if (gPlayerActor->m39 != 0) {
         func_80270090(0xF);
     }
 }

@@ -1,35 +1,35 @@
 typedef struct { f32 x, y, z; } VecR;
 typedef struct { u8 pad0[0x24]; VecR pos; } CamR;
 typedef struct { u8 pad0[0x5C]; s8 b5C; u8 pad5D[0x13]; VecR v; u8 pad7C[0x1B]; s8 b97; } PathR;
-extern s32 func_80113AD0(void);
+extern s32 randomInt(void);
 extern s32 func_80270090(s32);
 extern s32 func_8027206C(s32, s32);
 extern f32 func_80272260(void);
 extern s32 func_80280FB4(s32);
 extern s32 func_80285564(s32);
-extern CamR D_80075568;
-extern PathR *D_8007AFF8;
+extern CamR effectAnchor;
+extern PathR *gPlayerActor;
 
 void func_802853B0(void) {
     f32 t;
     u32 r;
 
     t = func_80272260();
-    D_8007AFF8->v.x = D_80075568.pos.x;
-    D_8007AFF8->v.y = D_80075568.pos.y;
-    D_8007AFF8->v.z = D_80075568.pos.z;
+    gPlayerActor->v.x = effectAnchor.pos.x;
+    gPlayerActor->v.y = effectAnchor.pos.y;
+    gPlayerActor->v.z = effectAnchor.pos.z;
     if (t > 150.0f && t < 210.0f) {
-        r = func_80113AD0() % 100;
+        r = randomInt() % 100;
         if (r < 50) {
             func_8027206C(8, 0x4B);
             func_80270090(0x14);
         } else if (r < 75) {
             func_8027206C(2, 0);
-            D_8007AFF8->b5C = D_8007AFF8->b97;
+            gPlayerActor->b5C = gPlayerActor->b97;
             func_80270090(0x1B);
         } else {
             func_8027206C(1, 0);
-            D_8007AFF8->b5C = -D_8007AFF8->b97;
+            gPlayerActor->b5C = -gPlayerActor->b97;
             func_80270090(0x1B);
         }
     } else {

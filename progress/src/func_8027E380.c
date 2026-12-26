@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 void func_8027003C(char *); /* matched callee */
 void func_8027006C(void); /* matched callee */
 s32 func_8027206C(s32, s32); /* matched callee */
-extern void *D_8007AFF8;
+extern void *gPlayerActor;
 
 void func_8027E380(s8 *arg0) {
     func_8027003C(arg0);
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x20080);
-    M2C_FIELD(D_8007AFF8, s32 *, 0x48) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x48) & ~0x40);
+    M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x20080);
+    M2C_FIELD(gPlayerActor, s32 *, 0x48) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x48) & ~0x40);
     func_8027206C(0x12, 0);
     func_8027006C();
 }

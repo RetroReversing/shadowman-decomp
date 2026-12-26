@@ -17,12 +17,12 @@ typedef struct {
 } Obj_E6A8;
 typedef struct { u8 pad0[0x14]; f32 dt; } Time_E6A8;
 typedef struct { u8 pad0[0x24]; Vec_E6A8 pos; } Actor_E6A8;
-extern Time_E6A8 D_8007DB78;
-extern Actor_E6A8 D_80075568;
-extern s32 D_8002C1B0;
-s32 func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+extern Time_E6A8 effectSlots;
+extern Actor_E6A8 effectAnchor;
+extern s32 effectDrawList;
+s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_80260AF0(Obj_E6A8 *, s32);
-s32 func_80296738(s32);
+s32 effectGetHandle(s32);
 void func_8029931C(void *, Obj_E6A8 *);
 
 void func_8029E6A8(Obj_E6A8 *obj)
@@ -35,26 +35,26 @@ void func_8029E6A8(Obj_E6A8 *obj)
     u32 i;
 
     if (obj->state == 0) {
-        obj->unk28 += D_8007DB78.dt * 2.5f;
-        obj->time -= D_8007DB78.dt;
+        obj->unk28 += effectSlots.dt * 2.5f;
+        obj->time -= effectSlots.dt;
         if (obj->time <= 0.0f) {
             obj->time = 0.0f;
         }
-        d.x = obj->pos.x - D_80075568.pos.x;
-        d.y = obj->pos.y - D_80075568.pos.y;
-        d.z = obj->pos.z - D_80075568.pos.z;
+        d.x = obj->pos.x - effectAnchor.pos.x;
+        d.y = obj->pos.y - effectAnchor.pos.y;
+        d.z = obj->pos.z - effectAnchor.pos.z;
         if (d.x * d.x + d.y * d.y + d.z * d.z < 6400.0f) {
             func_80260AF0(obj, obj->unkC);
             obj->time = obj->life = 80.0f;
             obj->state++;
         }
     } else {
-        obj->unk28 += D_8007DB78.dt * 8.5f;
-        obj->size -= D_8007DB78.dt * 0.15f;
+        obj->unk28 += effectSlots.dt * 8.5f;
+        obj->size -= effectSlots.dt * 0.15f;
         if (obj->size < 0.0f) {
             obj->size = 0.0f;
         }
-        obj->time -= D_8007DB78.dt;
+        obj->time -= effectSlots.dt;
         if (obj->time <= 0.0f) {
             obj->time = 0.0f;
         }
@@ -67,8 +67,8 @@ void func_8029E6A8(Obj_E6A8 *obj)
             }
         }
     }
-    D_8002C1B0 = func_80296738(0x17);
-    if (D_8002C1B0 != 0) {
+    effectDrawList = effectGetHandle(0x17);
+    if (effectDrawList != 0) {
         if (obj->state == 0) {
             alpha = (u32) (obj->time / obj->life * 255.0f);
             size = obj->size * 60.0f;
@@ -84,8 +84,8 @@ void func_8029E6A8(Obj_E6A8 *obj)
             }
             col[i].a = alpha;
         }
-        if (D_8002C1B0 != 0) {
-            func_8021E990(obj->pos.x, obj->pos.y, obj->pos.z, size, size, 1.0f, col[0].r, col[0].g, col[0].b, col[0].a, D_8002C1B0);
+        if (effectDrawList != 0) {
+            spriteAddBillboard(obj->pos.x, obj->pos.y, obj->pos.z, size, size, 1.0f, col[0].r, col[0].g, col[0].b, col[0].a, effectDrawList);
         }
     }
 }

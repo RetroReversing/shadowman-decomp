@@ -15,11 +15,11 @@ s32 func_80262CA0();
 s32 func_80268840();
 s32 func_80268B14(f32, f32, f32, u8);
 s32 func_8026D8E0();
-s32 func_8026E2F4();
+s32 gameFlagIsSet();
 s32 func_80275578();
 s32 func_8029225C();
 s32 func_802D0850();
-s32 func_802D0B28();
+s32 modelSlotRequest();
 s32 func_802D1F54();
 s32 func_802D2C6C();
 void func_802566A8();
@@ -51,7 +51,7 @@ extern char D_2C0674[];
 extern s32 D_8002C0F0;
 extern s32 D_8002D2B4;
 extern s32 D_800305A0;
-extern s16 D_80052770;
+extern s16 gFragTimeSteps;
 extern s32 D_8005E90C;
 extern s32 D_8005EA14;
 extern s32 D_80072CB0;
@@ -75,7 +75,7 @@ void func_8025BF90(s32 arg0) {
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
     func_80268B14(236.0f, 160.0f, 64.0f, D_209890[arg0].unk9);
-    D_80052770 = 2;
+    gFragTimeSteps = 2;
     if (D_209890[arg0].unk18 != -1) {
         func_8029225C(D_209890[arg0].unkC, D_209890[arg0].unk18);
     }
@@ -112,19 +112,19 @@ void func_8025BF90(s32 arg0) {
         func_80259A2C();
         break;
     }
-    func_802D0B28(D_8005EA14, D_209890[arg0].unk4, 1);
+    modelSlotRequest(D_8005EA14, D_209890[arg0].unk4, 1);
     D_8002D2B4 = D_209890[arg0].unk4;
     func_80109DBC();
     func_802D1F54();
     func_80225CD0();
     switch (D_80074BB0) {
     case 0xC:
-        if (func_8026E2F4(0x63)) {
+        if (gameFlagIsSet(0x63)) {
             func_802422FC();
         }
         break;
     case 0xE:
-        if (func_8026E2F4(0x64)) {
+        if (gameFlagIsSet(0x64)) {
             func_802422FC();
         }
         break;

@@ -15,7 +15,7 @@ typedef struct {
     s32 count;
 } Sweep;
 extern Vec3f D_8005EA30;
-extern s32 D_8006A5B0;
+extern s32 sweepStopOnHit;
 
 void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->from.x = from->x - D_8005EA30.x;
@@ -50,6 +50,6 @@ void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->reach = sweep->bestReach = sweep->length + radius;
     sweep->hit = 0;
     sweep->count = 0;
-    D_8006A5B0 = 0;
+    sweepStopOnHit = 0;
 }
 

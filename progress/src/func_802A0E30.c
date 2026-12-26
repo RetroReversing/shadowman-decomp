@@ -6,13 +6,13 @@ typedef struct {
     Vec3f pos; f32 mC; f32 m10; f32 m14; Vec3f vel; u8 pad24[8]; f32 angle; u8 pad30[8]; f32 spin; u8 pad3C[0x10];
     f32 size; f32 maxLife; f32 life; f32 frame; f32 rate; u8 pad60[0x12]; u8 flags;
 } Particle;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 Vert *func_8021E37C(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
-Frame *func_80296738(s32);
-extern Frame *D_8002C1B0;
-extern Timer D_8007DB78;
+Frame *effectGetHandle(s32);
+extern Frame *effectDrawList;
+extern Timer effectSlots;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
 void func_802A0E30(Particle *p) {
@@ -22,24 +22,24 @@ void func_802A0E30(Particle *p) {
     u32 a;
     u32 color;
 
-    p->pos.x += p->vel.x * D_8007DB78.step;
-    p->pos.y += p->vel.y * D_8007DB78.step;
-    p->pos.z += p->vel.z * D_8007DB78.step;
+    p->pos.x += p->vel.x * effectSlots.step;
+    p->pos.y += p->vel.y * effectSlots.step;
+    p->pos.z += p->vel.z * effectSlots.step;
     p->vel.y *= 0.98f;
     p->angle += p->spin;
     p->size = p->frame / p->maxLife * p->mC + 6.5f;
-    p->frame += p->rate * D_8007DB78.step;
+    p->frame += p->rate * effectSlots.step;
     if (p->frame > (s32) (p->maxLife - 1.0f)) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
     }
-    D_8002C1B0 = func_80296738(0x2D);
-    if (D_8002C1B0 != NULL) {
+    effectDrawList = effectGetHandle(0x2D);
+    if (effectDrawList != NULL) {
         v = func_8021E37C(4);
         if (v != NULL) {
             frame = p->frame;
-            x = p->size * (func_801132A0(p->angle * 0.017453294f) * 4.0f);
-            y = p->size * (func_80113BE0(p->angle * 0.017453294f) * 4.0f);
+            x = p->size * (cosRadians(p->angle * 0.017453294f) * 4.0f);
+            y = p->size * (sinRadians(p->angle * 0.017453294f) * 4.0f);
             v[0].z = 0;
             v[1].z = 0;
             v[2].z = 0;
@@ -60,16 +60,16 @@ void func_802A0E30(Particle *p) {
                 color = PACK(a, a, a, a);
             }
             v[0].flag = 0;
-            v[0].s = D_8002C1B0[frame].w << 6;
+            v[0].s = effectDrawList[frame].w << 6;
             v[0].t = 0;
             v[0].color = color;
             v[1].flag = 0;
-            v[1].s = D_8002C1B0[frame].w << 6;
-            v[1].t = D_8002C1B0[frame].h << 6;
+            v[1].s = effectDrawList[frame].w << 6;
+            v[1].t = effectDrawList[frame].h << 6;
             v[1].color = color;
             v[2].flag = 0;
             v[2].s = 0;
-            v[2].t = D_8002C1B0[frame].h << 6;
+            v[2].t = effectDrawList[frame].h << 6;
             v[2].color = color;
             v[3].flag = 0;
             v[3].t = 0;

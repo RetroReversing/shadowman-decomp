@@ -1,6 +1,6 @@
 struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
-s32 func_80296738(s32 arg0);
+s32 effectGetHandle(s32 arg0);
 s32 func_802968C0(s32 arg0, f32 arg1);
 f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2);
 s32 func_802A5D00(void *arg0, void *arg1);
@@ -31,7 +31,7 @@ void func_802A9474(void *arg0) {
     temp_t = (u32)temp_fv0;
     var_s1 = temp_t;
     if (var_s1 != 0) {
-        temp_v0 = func_80296738(D_8002C794);
+        temp_v0 = effectGetHandle(D_8002C794);
         fx.image = temp_v0;
         if (temp_v0 != 0) {
             fx.image = (temp_v0 + ((s32)*(f32 *)((u8 *)arg0 + 0x60) * 0x10));

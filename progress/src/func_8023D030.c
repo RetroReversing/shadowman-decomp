@@ -286,7 +286,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
             qb.w = rk.to[3] * 0.000244140625f;
             func_8023F364(&qa, &qb, &quat, f);
             if (ch == 2 && arg3 != NULL && arg3->time > 0) {
-                m = (f32)arg3->time - D_80074BC0 * (f32)(D_8006A504 + 5);
+                m = (f32)arg3->time - gFragVelocityScale * (f32)(D_8006A504 + 5);
                 arg3->time = m;
                 if (m > 0) {
                     func_8023F364(&quat, &arg3->q, &quat, m * 0.0125f);

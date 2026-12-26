@@ -41,24 +41,24 @@ struct Obj {
 
 s32 func_80109918(Vec3 *, s32, s32);
 void func_80109A1C(s32);
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 f32 func_8011BA50(f32, f32);
 void func_8022B114(s32, f32, f32, f32);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-void func_80239AEC(Vec3 *, f32 *);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void mtxFromAngles(Vec3 *, f32 *);
 void func_80297254(Part *);
-void func_80299D50(s32, Vec3 *, s32 *, f32, f32, s32);
+void spawnEffect(s32, Vec3 *, s32 *, f32, f32, s32);
 void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
 void func_802A6448(Obj *);
 void func_802A64B0(Obj *, s32);
 void func_802A6508(Obj *, s32);
 void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
-extern s32 D_80036B1C;
+extern s32 effectSourcePoints;
 extern s16 D_00216BC6;
-extern f32 D_8007DB78[];
+extern f32 effectSlots[];
 
 void func_802AF0B8(Obj *arg0) {
     f32 sp20[3];
@@ -78,7 +78,7 @@ void func_802AF0B8(Obj *arg0) {
         func_802A6448(arg0);
         return;
     }
-    arg0->timer -= D_8007DB78[5];
+    arg0->timer -= effectSlots[5];
     if (arg0->timer <= 0.0f) {
         arg0->timer = 0.0f;
     }
@@ -92,16 +92,16 @@ void func_802AF0B8(Obj *arg0) {
                 p = list->parts[i];
                 p->prev = p->pos;
                 sp50 = p->pos;
-                p->rot.x += D_8007DB78[5] * 0.008f;
-                p->rot.y += D_8007DB78[5] * 0.008f;
-                p->rot.z += D_8007DB78[5] * 0.008f;
+                p->rot.x += effectSlots[5] * 0.008f;
+                p->rot.y += effectSlots[5] * 0.008f;
+                p->rot.z += effectSlots[5] * 0.008f;
                 if (arg0->timer >= 260.0f) {
-                    f32 f = func_8011BA50(1.1f, D_8007DB78[5]);
+                    f32 f = func_8011BA50(1.1f, effectSlots[5]);
                     sp50.x *= f;
                     sp50.y *= f;
                     sp50.z *= f;
                 }
-                func_80239AEC(&p->rot, sp60);
+                mtxFromAngles(&p->rot, sp60);
                 x = sp50.x;
                 y = sp50.y;
                 z = sp50.z;
@@ -127,7 +127,7 @@ void func_802AF0B8(Obj *arg0) {
                 f32 f;
                 p = list->parts[i];
                 p->prev = p->pos;
-                f = func_8011BA50(0.925f, D_8007DB78[5]);
+                f = func_8011BA50(0.925f, effectSlots[5]);
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;
@@ -147,8 +147,8 @@ void func_802AF0B8(Obj *arg0) {
             arg0->state++;
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
-                sp30.x += func_80113BE0(i * 1.0471977f) * 60.0f;
-                sp30.z -= func_801132A0(i * 1.0471977f) * 60.0f;
+                sp30.x += sinRadians(i * 1.0471977f) * 60.0f;
+                sp30.z -= cosRadians(i * 1.0471977f) * 60.0f;
                 sp20[1] = 20.0f;
                 sp20[0] = (sp30.x - arg0->pos.x) * 0.52f;
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.52f;
@@ -159,36 +159,36 @@ void func_802AF0B8(Obj *arg0) {
                 func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
             }
             func_8022B114(1, 90.0f, 15.0f, 20.0f);
-            func_80299D50(0x29, &arg0->pos, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+            spawnEffect(0x29, &arg0->pos, &effectSourcePoints, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
-                sp30.x += func_8022EBE8(75.0f);
-                sp30.y += func_8022EBE8(75.0f);
-                sp30.z += func_8022EBE8(75.0f);
-                func_80299D50(0x29, &sp30, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+                sp30.x += randomFloatRange(75.0f);
+                sp30.y += randomFloatRange(75.0f);
+                sp30.z += randomFloatRange(75.0f);
+                spawnEffect(0x29, &sp30, &effectSourcePoints, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
             }
-            func_802A7E94(&arg0->pos, &D_80036B1C, 500.0f, 500, 40, 10, 0);
+            func_802A7E94(&arg0->pos, &effectSourcePoints, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:
         if (arg0->timer > 10.0f) {
-            if (func_8022EC3C(10.0f) > 7.0f) {
+            if (randomFloatUpTo(10.0f) > 7.0f) {
                 sp30 = arg0->pos;
-                sp30.x += func_8022EBE8(240.0f);
-                sp30.y += func_8022EBE8(240.0f);
-                sp30.z += func_8022EC3C(140.0f);
-                func_80299D50(0x29, &sp30, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+                sp30.x += randomFloatRange(240.0f);
+                sp30.y += randomFloatRange(240.0f);
+                sp30.z += randomFloatUpTo(140.0f);
+                spawnEffect(0x29, &sp30, &effectSourcePoints, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
                 for (i = 0; i < 6; i++) {
                     sp40 = sp30;
-                    sp40.x += func_8022EBE8(75.0f);
-                    sp40.y += func_8022EBE8(75.0f);
-                    sp40.z += func_8022EBE8(75.0f);
-                    func_80299D50(0x29, &sp40, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+                    sp40.x += randomFloatRange(75.0f);
+                    sp40.y += randomFloatRange(75.0f);
+                    sp40.z += randomFloatRange(75.0f);
+                    spawnEffect(0x29, &sp40, &effectSourcePoints, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
                 }
             }
         }
-        arg0->m20 += D_8007DB78[5] * 0.15f;
-        arg0->m88 += D_8007DB78[5] * 20.0f;
+        arg0->m20 += effectSlots[5] * 0.15f;
+        arg0->m88 += effectSlots[5] * 20.0f;
         break;
     }
     if (arg0->timer <= 0.0f) {

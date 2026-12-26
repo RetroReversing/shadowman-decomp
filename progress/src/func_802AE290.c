@@ -28,10 +28,10 @@ typedef struct {
   u8 pad60[0x24];
   Vec3_AE290 rot;
 } Obj_AE290;
-extern s32 D_8002C1B0;
+extern s32 effectDrawList;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
-s32 func_80296738(s32);
+s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
 void func_8022E848(void *, void *, f32, s32, s32, s32, s32, void *);
 void func_8025DAB8(f32 *, f32 (*)[3]);
@@ -48,8 +48,8 @@ void func_802AE290(Obj_AE290 *arg0)
   u8 dead;
 
   path = arg0->path;
-  D_8002C1B0 = func_80296738(0x26);
-  if (D_8002C1B0 == 0) {
+  effectDrawList = effectGetHandle(0x26);
+  if (effectDrawList == 0) {
     return;
   }
   if (arg0->unk51 != 2) {
@@ -68,7 +68,7 @@ void func_802AE290(Obj_AE290 *arg0)
       func_8022E848(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), type, 0xFF, 0x46, 0, D_800619F0);
     }
   } else {
-    draw.unk80 = func_80296738(D_8002C754);
+    draw.unk80 = effectGetHandle(D_8002C754);
     if (draw.unk80 == 0) {
       return;
     }

@@ -37,7 +37,7 @@ typedef struct {
     u8 unk26[0x46];
 } EntityType;
 
-extern Entity *D_8007AFF8;
+extern Entity *gPlayerActor;
 extern const EntityType D_212078[];
 extern u8 D_8007DB80;
 
@@ -54,78 +54,78 @@ void func_80270E5C(void) {
     u32 flags;
     s32 threshold; f32 fthr;
 
-    D_8007AFF8->flags48 &= ~0x10000;
-    if (D_8007AFF8->effect == 0) {
+    gPlayerActor->flags48 &= ~0x10000;
+    if (gPlayerActor->effect == 0) {
         return;
     }
-    if (D_8007AFF8->kind == 0x26 && D_8007AFF8->unk38 == 2 && (D_8007AFF8->flags & 0x10000000)) {
-        func_80274A3C(D_8007AFF8);
+    if (gPlayerActor->kind == 0x26 && gPlayerActor->unk38 == 2 && (gPlayerActor->flags & 0x10000000)) {
+        func_80274A3C(gPlayerActor);
     }
-    if (!(D_8007AFF8->flags & 0x10000)) {
-        if (D_8007AFF8->kind != 8 && D_8007AFF8->kind != 0x33) {
+    if (!(gPlayerActor->flags & 0x10000)) {
+        if (gPlayerActor->kind != 8 && gPlayerActor->kind != 0x33) {
             func_802753F0();
         }
-        if (D_8007AFF8->reaction == 0) {
-            if (D_8007AFF8->linked == NULL || (D_8007AFF8->linked->effect &= 2) != 0) {
+        if (gPlayerActor->reaction == 0) {
+            if (gPlayerActor->linked == NULL || (gPlayerActor->linked->effect &= 2) != 0) {
                 func_80274574(-1);
             }
         } else {
-fthr = 100 - D_212078[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect * fthr * 0.01f; damage *= 0.8f;
-            if (D_8007AFF8->reaction == 0xE && !(D_8007AFF8->flags & 0x2000)) {
-                damage = D_8007AFF8->health;
+fthr = 100 - D_212078[gPlayerActor->kind].resistance; damage = gPlayerActor->effect * fthr * 0.01f; damage *= 0.8f;
+            if (gPlayerActor->reaction == 0xE && !(gPlayerActor->flags & 0x2000)) {
+                damage = gPlayerActor->health;
             }
             if (D_8007DB80 == 1) {
-                damage = D_8007AFF8->health;
+                damage = gPlayerActor->health;
             }
-            D_8007AFF8->health -= damage;
-            D_8007AFF8->flags48 |= 0x10000;
-            if (D_8007AFF8->flags48 & 0x800) {
-                pct = (s16)D_212078[D_8007AFF8->kind].health / 100;
-                if (D_8007AFF8->health <= pct * 20) {
-                    D_8007AFF8->flags48 &= ~0x800;
+            gPlayerActor->health -= damage;
+            gPlayerActor->flags48 |= 0x10000;
+            if (gPlayerActor->flags48 & 0x800) {
+                pct = (s16)D_212078[gPlayerActor->kind].health / 100;
+                if (gPlayerActor->health <= pct * 20) {
+                    gPlayerActor->flags48 &= ~0x800;
                 }
             }
-            if (D_8007AFF8->kind == 0x21) {
-                D_8007AFF8->unk18 = -1;
-                D_8007AFF8->unk22 = -1;
-                D_8007AFF8->unk4F = 0;
+            if (gPlayerActor->kind == 0x21) {
+                gPlayerActor->unk18 = -1;
+                gPlayerActor->unk22 = -1;
+                gPlayerActor->unk4F = 0;
             }
-            if (D_8007AFF8->health > 0) {
-                if (!(D_8007AFF8->flags & 0x4000)) {
-                    D_8007AFF8->flags &= ~1;
-                    D_8007AFF8->flags &= ~0x80000;
-                    if (D_212078[D_8007AFF8->kind].threshold <= damage) {
-                        D_8007AFF8->flags |= 0x80000;
-                        D_8007AFF8->flags48 &= ~0x4000;
+            if (gPlayerActor->health > 0) {
+                if (!(gPlayerActor->flags & 0x4000)) {
+                    gPlayerActor->flags &= ~1;
+                    gPlayerActor->flags &= ~0x80000;
+                    if (D_212078[gPlayerActor->kind].threshold <= damage) {
+                        gPlayerActor->flags |= 0x80000;
+                        gPlayerActor->flags48 &= ~0x4000;
                     } else { damage = 0.0f; }
-                    if (!(D_8007AFF8->flags & 0x80000) && D_8007AFF8->reaction == 0x13) {
-                        D_8007AFF8->effect = 0;
+                    if (!(gPlayerActor->flags & 0x80000) && gPlayerActor->reaction == 0x13) {
+                        gPlayerActor->effect = 0;
                         return;
                     }
-                    if (D_8007AFF8->flags48 & 0x4000) {
-                        D_8007AFF8->effect = 0;
+                    if (gPlayerActor->flags48 & 0x4000) {
+                        gPlayerActor->effect = 0;
                         return;
                     }
-                    D_8007AFF8->unk54 = 0;
+                    gPlayerActor->unk54 = 0;
                     func_80270090(0xC);
                 }
             } else {
-                if (func_802BA1A0(D_8007AFF8->kind) == 1 && D_8007AFF8->unk56 != 2) {
-                    D_8007AFF8->flags |= 0x2000;
+                if (func_802BA1A0(gPlayerActor->kind) == 1 && gPlayerActor->unk56 != 2) {
+                    gPlayerActor->flags |= 0x2000;
                 }
-                if ((D_8007AFF8->flags & 0x2000) && (D_8007AFF8->unk56 != 3 || func_802BA1A0(D_8007AFF8->kind) == 1)) {
-                    D_8007AFF8->flags48 &= ~0x4000;
-                    D_8007AFF8->flags &= ~1;
+                if ((gPlayerActor->flags & 0x2000) && (gPlayerActor->unk56 != 3 || func_802BA1A0(gPlayerActor->kind) == 1)) {
+                    gPlayerActor->flags48 &= ~0x4000;
+                    gPlayerActor->flags &= ~1;
                     func_80270090(0xE);
                 } else {
-                    D_8007AFF8->unk54 = 0;
+                    gPlayerActor->unk54 = 0;
                     func_80270090(0);
-                    D_8007AFF8->flags &= ~2;
+                    gPlayerActor->flags &= ~2;
                     func_80274468();
                 }
-                D_8007AFF8->health = 0;
+                gPlayerActor->health = 0;
             }
         }
     }
-    D_8007AFF8->effect = 0;
+    gPlayerActor->effect = 0;
 }

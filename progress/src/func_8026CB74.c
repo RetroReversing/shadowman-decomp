@@ -13,8 +13,8 @@ typedef struct {
     u16 count;
 } Model;
 typedef struct { u8 pad0[0x64]; Model *model; } ModelObj;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 
 void func_8026CB74(ModelObj *obj, u8 alpha, f32 rot, f32 phase, f32 t)
 {
@@ -39,14 +39,14 @@ void func_8026CB74(ModelObj *obj, u8 alpha, f32 rot, f32 phase, f32 t)
         colors[c].b = t * 255.0f;
         a = (phase + rot) * 0.017453294f;
         s = t + 0.8f;
-        ca = func_80113BE0(a) * 0.5f;
+        ca = sinRadians(a) * 0.5f;
         k = s * (ca * (1.0f - t) + 0.2f) * 0.01f;
         b = (dist + phase + rot) * 0.017453294f;
         p = x * k;
-        u = p + func_80113BE0(b) * 0.5f;
-        m = s * (-func_801132A0(a) * 0.5f + 0.2f) * 0.01f;
+        u = p + sinRadians(b) * 0.5f;
+        m = s * (-cosRadians(a) * 0.5f + 0.2f) * 0.01f;
         q = z * m;
-        cb = func_80113BE0(b) * 0.5f;
+        cb = sinRadians(b) * 0.5f;
         w = q + cb * (1.0f - t);
         uvs[uv].u = u * 1024.0f;
         uvs[uv].v = w * 1024.0f;

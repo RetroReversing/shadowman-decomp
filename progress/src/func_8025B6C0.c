@@ -43,10 +43,10 @@ void func_80239C38(f32 *, f32 (*)[3]);
 void func_8023AF20(GameObj *);
 void func_8023AFD0(GameObj *);
 void func_8025B40C(Actor *);
-s32 func_802D0B28(s32, s32, s32);
+s32 modelSlotRequest(s32, s32, s32);
 extern s32 D_8002D2B4;
 extern s32 D_8005EA14;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern u8 D_8007DB98;
 
 void func_8025B6C0(Actor *actor) {
@@ -60,11 +60,11 @@ void func_8025B6C0(Actor *actor) {
 
     obj = actor->obj;
     type = actor->type;
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         if (!(actor->unk16 & 4)) {
             def = actor->def;
             func_8023AFD0(obj);
-            if (func_802D0B28(D_8005EA14, obj->team, 0) != 0) {
+            if (modelSlotRequest(D_8005EA14, obj->team, 0) != 0) {
                 if (def->update != NULL) {
                     def->update(actor);
                 }
@@ -75,7 +75,7 @@ void func_8025B6C0(Actor *actor) {
             actor->unk16 &= ~4;
         }
     }
-    if (!(D_80074BF4 & 2)) {
+    if (!(gUpdateFlags & 2)) {
         return;
     }
     if ((obj->flags) & 0x1000) {

@@ -6,7 +6,7 @@ typedef struct { Mdl *mdl; Obj *obj; Pt *pt; } Ent;
 struct S_D_80044EB0 { u8 pad0[0x16]; s16 unk16; u8 pad18[4]; Ent ent[5]; };
 typedef struct { f32 x, y, z; } Vec3;
 extern S_D_80044EB0 D_80044EB0;
-extern Mdl *D_80061A10;
+extern Mdl *sweepMesh;
 extern s16 D_80075546;
 void func_802CBBA8(void);
 
@@ -44,9 +44,9 @@ void func_802CBD70(void) {
         if (obj == NULL) {
             continue;
         }
-        if (obj->unk88 == 0) { { Vt *vp = mdl->verts + pt->idx; h = vp->y; } D_80061A10 = mdl; if (h < -0.8f) { func_802CBBA8(); break; } } else {
+        if (obj->unk88 == 0) { { Vt *vp = mdl->verts + pt->idx; h = vp->y; } sweepMesh = mdl; if (h < -0.8f) { func_802CBBA8(); break; } } else {
             v = &mdl->verts[pt->idx];
-            D_80061A10 = mdl;
+            sweepMesh = mdl;
             if (v == NULL) {
                 continue;
             }

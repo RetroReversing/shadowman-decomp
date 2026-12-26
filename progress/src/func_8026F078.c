@@ -6,11 +6,11 @@ extern f32 func_80272260(void);
 extern void func_802776D8(s32);
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
-extern Camera *D_8006A4FC;
-extern Vec D_80075568[];
+extern Camera *gPlayerMotion;
+extern Vec effectAnchor[];
 extern Vec D_8007AFC0;
 extern Vec D_8007AFD0;
-extern Actor *D_8007AFF8;
+extern Actor *gPlayerActor;
 extern f32 D_8007B008[];
 extern f32 D_8007B010;
 extern f32 D_8007B0A4;
@@ -18,37 +18,37 @@ extern f32 D_8007B0A4;
 s32 func_8026F078(s8 arg0) {
     f32 d;
 
-    if (!(D_8007AFF8->unk48 & 0x1000)) {
-        D_8007AFF8->unk44 |= 0x80000000;
-        D_8007B0A4 = D_8007AFF8->unk6C;
-        if (D_8007AFF8->unk6C == 0.0f) {
-            D_8007AFF8->unk44 &= ~0x400;
-            D_8007AFF8->unk6C = -1.0f;
+    if (!(gPlayerActor->unk48 & 0x1000)) {
+        gPlayerActor->unk44 |= 0x80000000;
+        D_8007B0A4 = gPlayerActor->unk6C;
+        if (gPlayerActor->unk6C == 0.0f) {
+            gPlayerActor->unk44 &= ~0x400;
+            gPlayerActor->unk6C = -1.0f;
             return 0;
         }
         d = func_80272260();
         if (D_8007B0A4 > 0.0f || d < D_8007B008[1] || D_8007B010 < d) {
             Actor *a;
             Actor *a_b1;
-            D_8007AFF8->unk44 &= 0x7FFFFFFF;
+            gPlayerActor->unk44 &= 0x7FFFFFFF;
             func_802776D8(arg0 & 0xFF);
-            a = D_8007AFF8;
+            a = gPlayerActor;
             a->unk3C = 2;
             {
                 s32 flags = a->unk44;
-                a_b1 = D_8007AFF8;
+                a_b1 = gPlayerActor;
                 a->unk6C = -1.0f;
                 a->unk44 = flags & ~0x400;
             }
             a_b1->unk54 = 0xA;
             return 1;
         }
-        D_8007AFD0.x = D_80075568[3].x;
-        D_8007AFD0.y = D_80075568[3].y + 55.0f;
-        D_8007AFD0.z = D_80075568[3].z;
-        D_8007AFC0.x = D_8006A4FC->pos.x;
-        D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + 200.0f;
-        D_8007AFC0.z = D_8006A4FC->pos.z;
+        D_8007AFD0.x = effectAnchor[3].x;
+        D_8007AFD0.y = effectAnchor[3].y + 55.0f;
+        D_8007AFD0.z = effectAnchor[3].z;
+        D_8007AFC0.x = gPlayerMotion->pos.x;
+        D_8007AFC0.y = gPlayerMotion->pos.y + D_212078[gPlayerActor->unk40].unk30 + 200.0f;
+        D_8007AFC0.z = gPlayerMotion->pos.z;
         func_8026FCC4(D_8007AFC0, D_8007AFD0, 1.0f);
     }
     return 0;

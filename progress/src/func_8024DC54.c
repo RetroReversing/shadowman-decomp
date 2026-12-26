@@ -3,9 +3,9 @@ typedef struct { s32 phase; Vec vel; Vec full; s32 ramp; Vec org; Vec rad; f32 y
 typedef struct { u8 pad00[0x18]; Vec pos; Vec snd; u8 pad30[0x3C]; Motion *motion; u8 pad70[0xA]; s16 trigger; s16 reverse; } Actor;
 typedef struct { u8 pad00[0xC]; Vec vel; } Setup;
 typedef struct { u8 pad00[8]; Actor *actor; Setup *setup; } Event;
-extern s32 D_80052774;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+extern s32 gFragDecaySteps;
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 void func_8024DC54(Event *event) {
     Actor *a = event->actor;
     Motion *m = a->motion;
@@ -29,8 +29,8 @@ void func_8024DC54(Event *event) {
             m->phase = 3;
             m->vel = m->full;
         }
-        c = func_801132A0(a->pos.y * 0.017453294f);
-        s = func_80113BE0(a->pos.y * 0.017453294f);
+        c = cosRadians(a->pos.y * 0.017453294f);
+        s = sinRadians(a->pos.y * 0.017453294f);
         m->org.x = a->snd.x - c * 256.0f;
         m->org.z = a->snd.z + s * 256.0f;
         m->rad.x = c * 256.0f;
@@ -45,7 +45,7 @@ void func_8024DC54(Event *event) {
         }
         break;
     case 2:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFragDecaySteps; i++) {
             if (m->ramp < 300) {
                 m->ramp++;
             } else {
@@ -61,9 +61,9 @@ void func_8024DC54(Event *event) {
         }
         goto orbit;
     case 3:
-        a->pos.x += D_80074BC0 * m->vel.x;
-        a->pos.y += D_80074BC0 * m->vel.y;
-        a->pos.z += D_80074BC0 * m->vel.z;
+        a->pos.x += gFragVelocityScale * m->vel.x;
+        a->pos.y += gFragVelocityScale * m->vel.y;
+        a->pos.z += gFragVelocityScale * m->vel.z;
         if (a->trigger == 1) {
             m->phase = 4;
             m->ramp = 300;
@@ -71,7 +71,7 @@ void func_8024DC54(Event *event) {
         }
         goto orbit;
     case 4:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFragDecaySteps; i++) {
             if (m->ramp != 0) {
                 m->ramp--;
             } else {
@@ -86,7 +86,7 @@ void func_8024DC54(Event *event) {
             a->pos.z += m->vel.z;
         }
     orbit:
-        c = func_801132A0((a->pos.y - m->yaw) * 0.017453294f);
+        c = cosRadians((a->pos.y - m->yaw) * 0.017453294f);
         a->snd.x = m->org.x + m->rad.x * c;
         a->snd.z = m->org.z + m->rad.z * c;
         break;

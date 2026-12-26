@@ -8,7 +8,7 @@ typedef struct { u8 p0[8]; Obj53F08 *obj; } Arg53F08;
 void func_80254840(Obj53F08 *, f32);
 void func_8023A0DC(f32, f32, f32, Vec53F08 *, void *);
 f32 func_802369D8(void *, Vec53F08 *);
-extern char D_8007558C[];
+extern char stepperSoundPos[];
 
 void func_80253F08(Arg53F08 *arg0) {
     Obj53F08 *obj = arg0->obj;
@@ -49,25 +49,25 @@ void func_80253F08(Arg53F08 *arg0) {
         }
         break;
     case 3:
-        if (func_802369D8(D_8007558C, &s->pos) < *(f32 *)0x2033F8) {
+        if (func_802369D8(stepperSoundPos, &s->pos) < *(f32 *)0x2033F8) {
             s->state = 4;
         }
         break;
     case 4:
-        obj->home.y -= s->down * D_80074BC0;
+        obj->home.y -= s->down * gFragVelocityScale;
         if (obj->home.y <= s->a.y) {
             obj->home.y = s->a.y;
             s->state = 5;
         }
         break;
     case 5:
-        if (func_802369D8(D_8007558C, &s->pos) > *(f32 *)0x2033FC) {
+        if (func_802369D8(stepperSoundPos, &s->pos) > *(f32 *)0x2033FC) {
             s->state = 6;
         }
         break;
     case 6:
-        if (func_802369D8(D_8007558C, &s->pos) > *(f32 *)0x203400) {
-            obj->home.y += s->up * D_80074BC0;
+        if (func_802369D8(stepperSoundPos, &s->pos) > *(f32 *)0x203400) {
+            obj->home.y += s->up * gFragVelocityScale;
             if (s->b.y <= obj->home.y) {
                 obj->home.y = s->b.y;
                 s->state = 3;

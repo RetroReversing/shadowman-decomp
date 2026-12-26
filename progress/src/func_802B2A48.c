@@ -45,7 +45,7 @@ typedef struct {
 
 extern RibbonVec D_2169F0;
 extern RibbonMat D_8002D3C0;
-extern RibbonTexture *D_8002C1B0;
+extern RibbonTexture *effectDrawList;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *func_8021E37C(s32);
@@ -53,7 +53,7 @@ void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
 void func_80239A94(f32);
 void func_8025DD7C(RibbonDraw *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(RibbonVec *, RibbonMat *);
 f32 func_802A65D0(Ribbon *, f32, f32);
@@ -77,7 +77,7 @@ void func_802B2A48(Ribbon *ribbon)
     s32 passes;
     f32 angle, phase, t, tStep, phaseStep, radialStep;
 
-    draw.material = func_80296738(D_8002C844);
+    draw.material = effectGetHandle(D_8002C844);
     if (draw.material != 0) {
         draw.position = ribbon->pos;
         draw.mesh = func_802968C0(0x20, 0.0f);
@@ -97,7 +97,7 @@ void func_802B2A48(Ribbon *ribbon)
         return;
     radial = D_2169F0;
     data = ribbon->data;
-    D_8002C1B0 = D_80036B9C;
+    effectDrawList = D_80036B9C;
     if (data->count < 3)
         return;
 
@@ -163,8 +163,8 @@ void func_802B2A48(Ribbon *ribbon)
 r1 = red;
 g1 = green;
 b1 = blue;
-            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, D_8002C1B0 + 3);
-            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, D_8002C1B0 + 3);
+            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, effectDrawList + 3);
+            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, effectDrawList + 3);
 alpha -= alphaStep;
 red -= redStep;
 green -= greenStep;
@@ -174,11 +174,11 @@ blue -= blueStep;
             top2 = bottom2;
             top2.y += 2.0f;
             bottom2.y -= 2.0f;
-            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, D_8002C1B0 + 3);
-            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, D_8002C1B0 + 3);
+            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, effectDrawList + 3);
+            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, effectDrawList + 3);
         }
         if (vertexCount > 0) {
-            func_80222D10(vertices, vertexCount, 4, D_8002C1B0, &ribbon->pos);
+            func_80222D10(vertices, vertexCount, 4, effectDrawList, &ribbon->pos);
         }
         phase += phaseStep;
     }

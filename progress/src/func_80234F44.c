@@ -7,7 +7,7 @@ typedef struct { Model4F44 *model; void *obj; Face4F44 *face; } Hit4F44;
 extern void *D_8005E9EC;
 extern Hit4F44 D_8005EA80[];
 extern s32 D_8006196C;
-extern Model4F44 *D_80061A10;
+extern Model4F44 *sweepMesh;
 //INL
 void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
 {
@@ -27,8 +27,8 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
     s32 count = D_8006196C;
     Hit4F44 *hit = &D_8005EA80[count];
     
-    Face4F44 *face = D_80061A10->faces + first;
-    Plane4F44 *planes = D_80061A10->planes;
+    Face4F44 *face = sweepMesh->faces + first;
+    Plane4F44 *planes = sweepMesh->planes;
     while (--num != -1)
     {
       if (!(face->flags & 1))
@@ -43,7 +43,7 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
           if (ex * ex + ey * ey + ez * ez < fr + k)
           {
             if (count >= 1000) break;
-            hit->model = D_80061A10;
+            hit->model = sweepMesh;
             hit->face = face;
             hit->obj = D_8005E9EC;
             hit++;

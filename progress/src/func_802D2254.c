@@ -28,7 +28,7 @@ extern void func_802D282C(void);
 extern void func_802D25C0(void);
 extern void func_80233F78(void *);
 extern void func_80263CB0(void *);
-extern void func_80236A18(f32 *, f32 *, f32 *);
+extern void getLookAngles(f32 *, f32 *, f32 *);
 extern f64 func_8011BDB0(f64);
 
 void func_802D2254(void)
@@ -54,7 +54,7 @@ void func_802D2254(void)
         func_802D27D0();
         a = s_1->v1E8;
         b = *D_80045930[s_1->idx].v;
-        func_80236A18(&a.x, &b.x, &s_1->v20C.x);
+        getLookAngles(&a.x, &b.x, &s_1->v20C.x);
         s_1->v20C.x = -s_1->v20C.x;
         s_1->v20C.y = -s_1->v20C.y;
         func_802D282C();
@@ -72,7 +72,7 @@ void func_802D2254(void)
         func_802D27D0();
         a = s_3->v1E8;
         b = *D_80045930[s_3->idx].v;
-        func_80236A18(&a.x, &b.x, &s_3->v20C.x);
+        getLookAngles(&a.x, &b.x, &s_3->v20C.x);
         s_3->v20C.x = -s_3->v20C.x;
         s_3->v20C.y = -s_3->v20C.y;
         func_802D282C();
@@ -84,7 +84,7 @@ void func_802D2254(void)
         s_4 = &D_8007BF58;
         a = s_4->p0;
         b = s_4->q0;
-        func_80236A18(&a.x, &b.x, &s_4->v200.x);
+        getLookAngles(&a.x, &b.x, &s_4->v200.x);
         s_4->v200.x = -s_4->v200.x;
         s_4->v200.y = -s_4->v200.y;
         s_4->v1E8 = s_4->p0;

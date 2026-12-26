@@ -1,8 +1,8 @@
-s32 func_80113AD0(void);
+s32 randomInt(void);
 
 s32 func_80267AF4(void) {
     s32 r;
-    switch (func_80113AD0() % 5) {
+    switch (randomInt() % 5) {
     case 0:
     default:
         r = 0x4F;

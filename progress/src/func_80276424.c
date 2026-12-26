@@ -23,14 +23,14 @@ M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
 M2C_UNK func_80239A3C(f32);                         /* extern */
 M2C_UNK func_8023AF20(void *);              /* extern */
 M2C_UNK func_8023AFD0(void *);                      /* extern */
-M2C_UNK func_8023B094(void *);                      /* extern */
+M2C_UNK applyActorScale(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK func_8023DD00(void *, void *);              /* extern */
 M2C_UNK func_8023E2AC(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
 M2C_UNK func_80246720(void *, void *);              /* extern */
 s32 func_80272100(u8);                              /* extern */
-M2C_UNK func_80272F38(void *);                      /* extern */
+M2C_UNK playerBumpNearbyActors(void *);                      /* extern */
 s32 func_802734B0(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
 u16 func_80276148(void);                             /* extern */
@@ -40,7 +40,7 @@ M2C_UNK func_80285B4C();                            /* extern */
 M2C_UNK func_8029EEBC(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK func_802BB6C4(void *);
-s32 func_802D0B28(s32, s8, M2C_UNK);                /* extern */
+s32 modelSlotRequest(s32, s8, M2C_UNK);                /* extern */
 typedef struct {
     char pad0[0x60];
     void (*update)(void);
@@ -111,9 +111,9 @@ extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
 extern s32 D_8005EA14;
-extern Cam *D_80061A10;
-extern Actor *D_8006A4FC;
-extern s32 D_80074BF4;
+extern Cam *sweepMesh;
+extern Actor *gPlayerMotion;
+extern s32 gUpdateFlags;
 extern s8 D_800755D9;
 extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
@@ -121,7 +121,7 @@ extern Obj *D_8007AFAC;
 extern s16 D_8007AFB6;
 extern s32 *D_8007AFDC;
 extern f32 D_8007AFE4;
-extern State *D_8007AFF8;
+extern State *gPlayerActor;
 extern s32 D_8007B09C;
 extern u8 D_8007DB98;
 
@@ -155,120 +155,120 @@ void func_80276424(Obj *arg0) {
     u8 t;
 
     a = arg0->actor;
-    D_8006A4FC = a;
+    gPlayerMotion = a;
     st = a->state;
     idx = arg0->m14;
-    D_8007AFF8 = st;
+    gPlayerActor = st;
     D_8007AF84 = st->m10C;
     s6 = D_8005EA0C;
     s2 = NULL;
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         func_802BB6C4(arg0);
-        if (!(D_80074BF4 & 1)) {
+        if (!(gUpdateFlags & 1)) {
             goto part2;
         }
-        if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (D_8007AFF8->m44 & 0x02000000)
+        if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (gPlayerActor->m44 & 0x02000000)
               || (func_802734B0(a) != 0 && func_802329F0(a, a->model->m12, 5) != 0))) {
             goto end;
         }
-        if (D_8007AFF8->m44 & 0x100000) {
-            D_8007AFDC = D_8007AFF8->m114;
-            s2 = D_8007AFF8->m114;
+        if (gPlayerActor->m44 & 0x100000) {
+            D_8007AFDC = gPlayerActor->m114;
+            s2 = gPlayerActor->m114;
             s2[0x18] = (s32) a->mtx;
         }
-        D_8007AFB6 = D_8007AFF8->m3B;
-        if (func_802D0B28(D_8005EA14, a->m71, 2) == 0) {
+        D_8007AFB6 = gPlayerActor->m3B;
+        if (modelSlotRequest(D_8005EA14, a->m71, 2) == 0) {
             goto end;
         }
-        if (D_80061A10 == NULL) {
-            D_8007AFF8->mE2 = 1;
+        if (sweepMesh == NULL) {
+            gPlayerActor->mE2 = 1;
         } else {
-            D_8007AFF8->mE2 = D_80061A10->m3E != 2;
+            gPlayerActor->mE2 = sweepMesh->m3E != 2;
         }
         func_8027368C(arg0);
         D_8007AFAC = arg0;
-        D_8007AFF8->m44 &= ~0x20;
-        func_80272F38(D_8007AFF8);
-        if (D_8007AFF8->m44 & 0x100000) {
+        gPlayerActor->m44 &= ~0x20;
+        playerBumpNearbyActors(gPlayerActor);
+        if (gPlayerActor->m44 & 0x100000) {
             func_80234CDC();
             func_80234CE8(a->pos, *s2);
         }
         if (D_80031211 == 0) {
-            if (!(D_8007AFF8->m44 & 0x04000000)) {
+            if (!(gPlayerActor->m44 & 0x04000000)) {
                 fn = D_00212078[idx].update;
                 if (fn != NULL) {
-                    if (D_8007AFF8->m40 == 0x1F) {
+                    if (gPlayerActor->m40 == 0x1F) {
                         D_8007AFA8 = D_8007AFE4;
                         D_8007AFE4 = *(f32 *)0x2142A4;
                     }
-                    if (D_8007AFF8->m40 == 0x37) {
+                    if (gPlayerActor->m40 == 0x37) {
                         D_8007AFA8 = D_8007AFE4;
                         D_8007AFE4 = *(f32 *)0x2142A8;
                     }
-                    D_8007AFF8->m48 &= ~0x100000;
+                    gPlayerActor->m48 &= ~0x100000;
                     if (a->m71 == D_800755D9 || (a->m78 |= 8) != 0
-                        || (D_8007AFF8->m48 |= 0x100000, func_80276148() == 9)) {
+                        || (gPlayerActor->m48 |= 0x100000, func_80276148() == 9)) {
                         fn();
                     }
-                    D_8007AFF8->m48 &= ~0x80000;
-                    if (D_8007AFF8->m40 == 0x1F || D_8007AFF8->m40 == 0x37) {
+                    gPlayerActor->m48 &= ~0x80000;
+                    if (gPlayerActor->m40 == 0x1F || gPlayerActor->m40 == 0x37) {
                         D_8007AFE4 = D_8007AFA8;
                     }
                 }
             }
-            func_802BA110(D_8007AFF8, D_8006A4FC);
-            D_8007AFF8->m44 &= ~0x800000;
+            func_802BA110(gPlayerActor, gPlayerMotion);
+            gPlayerActor->m44 &= ~0x800000;
         }
-        if (D_8007AFF8->m4C != 0) {
-            D_8007AFF8->m4C -= D_80052777;
-            if (D_8007AFF8->m4C < 0) {
-                D_8007AFF8->m4C = 0;
+        if (gPlayerActor->m4C != 0) {
+            gPlayerActor->m4C -= D_80052777;
+            if (gPlayerActor->m4C < 0) {
+                gPlayerActor->m4C = 0;
             }
         }
-        if (D_8007AFF8->m3B == 2) {
-            if (D_8007AFF8->m69 != 0) {
-                D_8007AFF8->m69 -= D_80052777;
-                if (D_8007AFF8->m69 < 0) {
-                    D_8007AFF8->m69 = 0;
+        if (gPlayerActor->m3B == 2) {
+            if (gPlayerActor->m69 != 0) {
+                gPlayerActor->m69 -= D_80052777;
+                if (gPlayerActor->m69 < 0) {
+                    gPlayerActor->m69 = 0;
                 }
             }
         }
-        if (D_8007AFF8->m3B != 0xA && D_8007AFF8->m3B != 6) {
-            if (D_8007AFF8->m14 != 0) {
-                D_8007AFF8->m14 -= D_80052777;
-                if (D_8007AFF8->m14 < 0) {
-                    D_8007AFF8->m14 = 0;
+        if (gPlayerActor->m3B != 0xA && gPlayerActor->m3B != 6) {
+            if (gPlayerActor->m14 != 0) {
+                gPlayerActor->m14 -= D_80052777;
+                if (gPlayerActor->m14 < 0) {
+                    gPlayerActor->m14 = 0;
                 }
             }
         }
-        if (D_8007AFF8->m10C != NULL) {
-            if ((D_8007AFF8->m44 & 0x10000000) && D_8007AFF8->m40 != 0x38 && D_8007AFF8->m40 != 0x26) {
+        if (gPlayerActor->m10C != NULL) {
+            if ((gPlayerActor->m44 & 0x10000000) && gPlayerActor->m40 != 0x38 && gPlayerActor->m40 != 0x26) {
                 goto part2;
             }
             if (D_80031211 != 0) {
                 goto part2;
             }
-            func_80246720(D_8007AFF8->m10C, a);
-            func_8023DD00(a, D_8007AFF8->m10C);
+            func_80246720(gPlayerActor->m10C, a);
+            func_8023DD00(a, gPlayerActor->m10C);
         }
         func_8023AFD0(a);
     }
 part2:
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         if (D_8007DB98 != 0) {
             goto end;
         }
-        func_8023B094(a);
-        if (func_802734B0(a) == 0 && !(D_8007AFF8->m44 & 0x02000000)) {
+        applyActorScale(a);
+        if (func_802734B0(a) == 0 && !(gPlayerActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;
             func_802763B4((s16) s6);
             return;
         }
         a->m7E |= 0x20;
-        if (D_8007AFF8->m10C != NULL && ((D_8007AFF8->m10C->m1C & 0x20) || D_8007AFF8->m40 == 0x15
-                || D_8007AFF8->m40 == 2 || D_8007AFF8->m40 == 0x3A || D_8007AFF8->m40 == 0x3C
-                || D_8007AFF8->m40 == 0x3B)) {
+        if (gPlayerActor->m10C != NULL && ((gPlayerActor->m10C->m1C & 0x20) || gPlayerActor->m40 == 0x15
+                || gPlayerActor->m40 == 2 || gPlayerActor->m40 == 0x3A || gPlayerActor->m40 == 0x3C
+                || gPlayerActor->m40 == 0x3B)) {
             D_8007B09C = func_802329F0(a, a->model->m12, 5);
         } else {
             D_8007B09C = func_80232BD8(a, a->model->m12, 5);
@@ -285,9 +285,9 @@ part2:
             XFORM2(a);
             goto end;
         }
-        D_8007AFF8->m48 &= ~2;
-        if (D_8007AFF8->m10C != NULL) {
-            if (D_8007AFF8->m44 & 0x10) {
+        gPlayerActor->m48 &= ~2;
+        if (gPlayerActor->m10C != NULL) {
+            if (gPlayerActor->m44 & 0x10) {
                 goto end;
             }
             func_802397D0(a->mtx);
@@ -296,11 +296,11 @@ part2:
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];
-            func_8023CEE0(a, D_8007AFF8->m10C);
-            func_8023E7C4(D_8007AFF8->m10C, a);
+            func_8023CEE0(a, gPlayerActor->m10C);
+            func_8023E7C4(gPlayerActor->m10C, a);
             XFORM2(a);
-            func_8023E2AC(a, D_8007AFF8->m10C);
-            switch (D_8007AFF8->m40) {
+            func_8023E2AC(a, gPlayerActor->m10C);
+            switch (gPlayerActor->m40) {
             case 0x1D:
                 func_80285B4C();
                 break;
@@ -309,21 +309,21 @@ part2:
                 break;
             }
             func_8023981C(a->mtx);
-            D_8007AFF8->m48 |= 2;
-            if (D_8007AFF8->m3B == 0 && (func_80272100(D_8007AFF8->m3B) & 0xFF) == 1) {
-                D_8007AFF8->m44 |= 4;
+            gPlayerActor->m48 |= 2;
+            if (gPlayerActor->m3B == 0 && (func_80272100(gPlayerActor->m3B) & 0xFF) == 1) {
+                gPlayerActor->m44 |= 4;
             }
-            p = D_8007AFF8;
+            p = gPlayerActor;
             if (p->m44 & 4) {
                 goto end;
             }
         } else {
             XFORM2(a);
-            if (D_8007AFF8->m44 & 0x10) {
+            if (gPlayerActor->m44 & 0x10) {
                 goto end;
             }
             func_8023AF20(a);
-            p = D_8007AFF8;
+            p = gPlayerActor;
             p->m48 |= 2;
             if (p->m44 & 4) {
                 goto end;

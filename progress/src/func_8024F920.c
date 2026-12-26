@@ -4,11 +4,11 @@ typedef struct { s32 state; u8 pad4[0x18]; s32 timer; s32 limit; } St8024F920;
 typedef struct { u8 pad0[0x24]; Vec8024F920 pos; u8 pad30[4]; u8 mtx[0x30]; Info8024F920 *info; u8 pad68[4]; St8024F920 *st; } Obj8024F920;
 typedef struct { u8 pad0[8]; Obj8024F920 *obj; } Arg8024F920;
 s32 func_80254840(void *, f32);
-s32 func_8026E2F4(s32);
+s32 gameFlagIsSet(s32);
 f32 func_802369D8(void *, void *);
-s32 func_80109318(s16, s32, s32);
+s32 playPositionalSound(s16, s32, s32);
 void func_8023A0DC(f32, f32, f32, void *, void *);
-extern u8 D_8007558C[];
+extern u8 stepperSoundPos[];
 
 void func_8024F920(Arg8024F920 *arg0) {
     Obj8024F920 *obj = arg0->obj;
@@ -26,19 +26,19 @@ void func_8024F920(Arg8024F920 *arg0) {
         st->state = 1;
         break;
     case 1:
-        if (func_8026E2F4(0x9B)) {
+        if (gameFlagIsSet(0x9B)) {
             st->state = 3;
         }
         break;
     case 3:
-        if (func_802369D8(D_8007558C, &obj->pos) < *(f32 *)0x203130) {
+        if (func_802369D8(stepperSoundPos, &obj->pos) < *(f32 *)0x203130) {
             st->timer = 0;
             st->state = 4;
-            func_80109318(0x1C4, (s32)&obj->pos, 0);
+            playPositionalSound(0x1C4, (s32)&obj->pos, 0);
         }
         break;
     case 4:
-        step = -(D_80074BC0 * *(f32 *)0x203134);
+        step = -(gFragVelocityScale * *(f32 *)0x203134);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;
@@ -51,14 +51,14 @@ void func_8024F920(Arg8024F920 *arg0) {
         obj->pos.z += v.z;
         break;
     case 5:
-        if (*(f32 *)0x203138 < func_802369D8(D_8007558C, &obj->pos)) {
+        if (*(f32 *)0x203138 < func_802369D8(stepperSoundPos, &obj->pos)) {
             st->timer = 0;
             st->state = 6;
-            func_80109318(0x1C3, (s32)&obj->pos, 0);
+            playPositionalSound(0x1C3, (s32)&obj->pos, 0);
         }
         break;
     case 6:
-        step = -(D_80074BC0 * 2.0f);
+        step = -(gFragVelocityScale * 2.0f);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;

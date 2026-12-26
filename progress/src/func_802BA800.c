@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z, d; } NormBA800;
 typedef struct { u16 v; u16 pad[2]; } IdxBA800;
 typedef struct { u8 pad0[0x18]; s16 *verts; NormBA800 *norms; IdxBA800 *idx; } MeshBA800;
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 normal; } PolyBA800;
-extern MeshBA800 *D_80061A10;
+extern MeshBA800 *sweepMesh;
 
 s32 func_802BA800(f32 u, f32 v, f32 w, PolyBA800 *poly) {
     s16 *pu;
@@ -31,8 +31,8 @@ f32 __repair_phase_queryU;
     pu = 0;
     pv = pu;
     flip = 0;
-    verts = D_80061A10->verts;
-    n = &D_80061A10->norms[poly->normal];
+    verts = sweepMesh->verts;
+    n = &sweepMesh->norms[poly->normal];
     i = poly->count;
     ax = __builtin_fabsf(n->x);
     ay = __builtin_fabsf(n->y);
@@ -73,7 +73,7 @@ f32 __repair_phase_queryU;
     }
     if (!flip) {
         i--;
-        cur = &D_80061A10->idx[poly->first];
+        cur = &sweepMesh->idx[poly->first];
         prev = cur + (poly->count - 1);
         for (; i != -1; i--) {
 { f32 qu, qv, qs;            a = prev->v * 3;
@@ -92,7 +92,7 @@ f32 __repair_phase_queryU;
         }
     } else {
         i--;
-        prev = &D_80061A10->idx[poly->first];
+        prev = &sweepMesh->idx[poly->first];
         cur = prev + (poly->count - 1);
         for (; i != -1; i--) {
             a_b1 = prev->v * 3;

@@ -4,7 +4,7 @@ typedef struct { u16 v; s16 s, t; } Corner;
 typedef struct { u8 count; u8 flags; u8 pad2[4]; u16 first; u8 pad8[10]; } Face;
 typedef struct { u8 pad0[0x20]; Corner *corners; } XModel;
 extern SVtx *D_800619D4;
-extern XVtx *D_800619D8;
+extern XVtx *regionClipFlags;
 
 static inline s32 facing(XModel *model, Face *face)
 {
@@ -24,7 +24,7 @@ static inline s32 outside(XModel *model, Face *face)
     Corner *c = &model->corners[face->first];
     s32 mask = 0xFF;
     s32 i;
-    for (i = 0; i < face->count; i++, c++) mask &= D_800619D8[c->v].flags;
+    for (i = 0; i < face->count; i++, c++) mask &= regionClipFlags[c->v].flags;
     return mask;
 }
 s32 func_80224CFC(XModel *model, Face *face, s32 count, s32 mode, u8 clip)

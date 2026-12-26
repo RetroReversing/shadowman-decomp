@@ -18,11 +18,11 @@ typedef struct {
 } SndGlob;
 
 extern SndState D_8004DAEC;
-extern SndGlob D_8004DA90;
+extern SndGlob gMusicState;
 extern volatile s8 D_8004DAD4;
 extern f32 D_8004DF10;
 extern u8 D_8004DF20[];
-void func_80107E64(void);
+void musicPlayerUpdate(void);
 void func_8010FD60(void *, s16);
 s32 func_8010F130(void *);
 void func_8010F0E0(void *, s16);
@@ -45,7 +45,7 @@ void func_80108630(void) {
     void *sndp;
 
     sndp = &D_8004DAEC;
-    func_80107E64();
+    musicPlayerUpdate();
     index = -1;
     slot = D_8004DAEC.slots;
     for (i = 0; i < 16; i++, slot++) {
@@ -102,7 +102,7 @@ void func_80108630(void) {
             func_801085C4(sndp);
             break;
         case 3:
-            D_8004DA90.unk8 = msg;
+            gMusicState.unk8 = msg;
             break;
         case 4:
             func_8010830C(msg);

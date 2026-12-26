@@ -14,16 +14,16 @@ typedef struct {
     u8 pad7C[0x14];
     Target587C *target;
 } State587C;
-extern State587C D_8006A510;
-extern s32 D_8002D420;
-extern Obj587C D_80075568;
-extern u8 D_80075518[];
+extern State587C sweepState;
+extern s32 gInputFlags;
+extern Obj587C effectAnchor;
+extern u8 effectMatrices[];
 s32 func_802C4308(void);
 void func_802C5290(void);
 void func_802C651C(void);
 void func_802BAAF8(Vec587C *, Vec587C *, f32);
 f32 func_802C880C(Target587C *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
 static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
     out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
@@ -32,8 +32,8 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
 }
 
 void func_802C587C(void) {
-    if (func_802C4308() != 0 && !(D_8002D420 & 8)) {
-        func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    if (func_802C4308() != 0 && !(gInputFlags & 8)) {
+        queueEffectRequest(&effectAnchor, effectMatrices, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
@@ -46,34 +46,34 @@ void func_802C587C(void) {
         v.x = 64.0f;
         v.y = 0.0f;
         v.z = 0.0f;
-        rotate(&start, &v, D_80075568.matrix);
-        start.x += D_80075568.pos.x;
-        start.y += D_80075568.pos.y;
-        start.z += D_80075568.pos.z;
+        rotate(&start, &v, effectAnchor.matrix);
+        start.x += effectAnchor.pos.x;
+        start.y += effectAnchor.pos.y;
+        start.z += effectAnchor.pos.z;
         v.x = 64.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        rotate(&end, &v, D_80075568.matrix);
-        end.x += D_80075568.pos.x;
-        end.y += D_80075568.pos.y;
-        end.z += D_80075568.pos.z;
+        rotate(&end, &v, effectAnchor.matrix);
+        end.x += effectAnchor.pos.x;
+        end.y += effectAnchor.pos.y;
+        end.z += effectAnchor.pos.z;
         func_802BAAF8(&start, &end, 1.0f);
-        if (D_8006A510.target == 0 || D_8006A510.unk78 == 0 || !(D_8006A510.target->flags & 8)) {
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+        if (sweepState.target == 0 || sweepState.unk78 == 0 || !(sweepState.target->flags & 8)) {
+    queueEffectRequest(&effectAnchor, effectMatrices, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
-            f32 angle = func_802C880C(D_8006A510.target);
-            f32 diff = fabsf(angle - D_80075568.angle);
+            f32 angle = func_802C880C(sweepState.target);
+            f32 diff = fabsf(angle - effectAnchor.angle);
 
             if (diff > 360.0f) {
                 diff -= 360.0f;
             }
             if (diff < 10.0f || diff > 350.0f) {
-                D_80075568.angle = angle;
+                effectAnchor.angle = angle;
                 return;
             }
         }
     }
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    queueEffectRequest(&effectAnchor, effectMatrices, 0x35, 0xA, 0x1E, 2);
 }

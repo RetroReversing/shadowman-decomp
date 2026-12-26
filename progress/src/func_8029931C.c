@@ -58,17 +58,17 @@ typedef struct
   u8 pad[0x24];
   ParticleVec position;
 } ParticleTarget;
-extern ParticleTexture *D_8002C1B0;
-extern ParticleTarget D_80075568;
-extern ParticleClock D_8007DB78;
+extern ParticleTexture *effectDrawList;
+extern ParticleTarget effectAnchor;
+extern ParticleClock effectSlots;
 void *func_80103878(s32, s32, s32);
 TrailVertex *func_8021E37C(s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
+void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
 void func_80239C38(void *, void *);
-ParticleTexture *func_80296738(s32);
+ParticleTexture *effectGetHandle(s32);
 void func_8029B6C4(void *, void *);
 
 void func_8029931C(Particle *p, Particle *parent)
@@ -138,23 +138,23 @@ void func_8029931C(Particle *p, Particle *parent)
 
         case 1:
           range = 10.0f;
-          jitter = func_8022EBE8(range);
-                    p->velocity.x += (D_80075568.position.x + jitter - p->position.x) * (D_8007DB78.dt * 0.012f);
-          jitter = func_8022EBE8(range);
-          p->velocity.y += (D_80075568.position.y + 50.0f + jitter - p->position.y) * (D_8007DB78.dt * 0.012f);
-          jitter = func_8022EBE8(range);
-          p->velocity.z += (D_80075568.position.z + jitter - p->position.z) * (D_8007DB78.dt * 0.012f);
-          p->position.x += p->velocity.x * D_8007DB78.dt;
-          p->position.y += p->velocity.y * D_8007DB78.dt;
-          p->position.z += p->velocity.z * D_8007DB78.dt;
-          p->remaining -= D_8007DB78.dt;
+          jitter = randomFloatRange(range);
+                    p->velocity.x += (effectAnchor.position.x + jitter - p->position.x) * (effectSlots.dt * 0.012f);
+          jitter = randomFloatRange(range);
+          p->velocity.y += (effectAnchor.position.y + 50.0f + jitter - p->position.y) * (effectSlots.dt * 0.012f);
+          jitter = randomFloatRange(range);
+          p->velocity.z += (effectAnchor.position.z + jitter - p->position.z) * (effectSlots.dt * 0.012f);
+          p->position.x += p->velocity.x * effectSlots.dt;
+          p->position.y += p->velocity.y * effectSlots.dt;
+          p->position.z += p->velocity.z * effectSlots.dt;
+          p->remaining -= effectSlots.dt;
           if (p->remaining <= 0.0f)
           {
             p->remaining = 0.0f;
           }
-          p->velocity.x *= 0.85f / D_8007DB78.dt;
-          p->velocity.y *= 0.85f / D_8007DB78.dt;
-          p->velocity.z *= 0.85f / D_8007DB78.dt;
+          p->velocity.x *= 0.85f / effectSlots.dt;
+          p->velocity.y *= 0.85f / effectSlots.dt;
+          p->velocity.z *= 0.85f / effectSlots.dt;
           if (trail != NULL)
           {
             if (trail->index-- == 0)
@@ -172,7 +172,7 @@ void func_8029931C(Particle *p, Particle *parent)
       break;
   }
 
-  if (func_8022EC3C(10.0f) > 7.0f)
+  if (randomFloatUpTo(10.0f) > 7.0f)
   {
     direction.x = -p->velocity.x;
     direction.y = -p->velocity.y;
@@ -205,11 +205,11 @@ void func_8029931C(Particle *p, Particle *parent)
     colors[i].a = ((u8 *) &alpha)[3];
   }
 
-  texture = func_80296738(0x17);
-  D_8002C1B0 = texture;
+  texture = effectGetHandle(0x17);
+  effectDrawList = texture;
   if (texture != NULL)
   {
-    func_8021E990(position.x, position.y, position.z, scale, scale, 1.0f,
+    spriteAddBillboard(position.x, position.y, position.z, scale, scale, 1.0f,
                   colors[0].r, colors[0].g, colors[0].b, colors[0].a, texture);
   }
   if (trail != NULL && trail->count >= 2)
@@ -230,8 +230,8 @@ void func_8029931C(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      D_8002C1B0 = func_80296738(0x18);
-      if (D_8002C1B0 != NULL)
+      effectDrawList = effectGetHandle(0x18);
+      if (effectDrawList != NULL)
       {
         vertexCount = 0;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
@@ -276,22 +276,22 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].s = D_8002C1B0->width << 6;
+          vertices[i + 1].s = effectDrawList->width << 6;
           vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
-          vertices[i + 2].s = D_8002C1B0->width << 6;
-          vertices[i + 2].t = D_8002C1B0->height << 6;
+          vertices[i + 2].s = effectDrawList->width << 6;
+          vertices[i + 2].t = effectDrawList->height << 6;
           vertices[i + 2].rgba = rgba;
           vertices[i + 3].flag = 0;
           vertices[i + 3].s = 0;
-          vertices[i + 3].t = D_8002C1B0->height << 6;
+          vertices[i + 3].t = effectDrawList->height << 6;
           vertices[i + 3].rgba = rgba;
           shade = (u32) fade;
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, D_8002C1B0, p);
+        func_80222D10(vertices, vertexCount, 4, effectDrawList, p);
       }
     }
   }

@@ -34,17 +34,17 @@ typedef struct {
 } Brain_D6A0;
 typedef struct { u8 pad0[0x1C]; f32 yaw; u8 pad20[4]; Vec3_D6A0 pos; } Actor_D6A0;
 
-extern Brain_D6A0 *D_8007AFF8;
-extern Actor_D6A0 *D_8006A4FC;
-extern Actor_D6A0 D_80075568;
+extern Brain_D6A0 *gPlayerActor;
+extern Actor_D6A0 *gPlayerMotion;
+extern Actor_D6A0 effectAnchor;
 extern u16 D_80052776;
 extern f32 D_8007B250;
 extern f32 D_8007B254;
 extern s16 D_80036410[];
 
-s32 func_80109318(s16, Vec3_D6A0 *, s32);
-s32 func_80113AD0(void);
-void func_8023B094(Actor_D6A0 *);
+s32 playPositionalSound(s16, Vec3_D6A0 *, s32);
+s32 randomInt(void);
+void applyActorScale(Actor_D6A0 *);
 s32 func_8026F8FC(void);
 void func_80270090(u8);
 void func_80270E0C(f32);
@@ -75,58 +75,58 @@ void func_8028D6A0(void)
     f32 a;
 
     func_80270E5C();
-    if (D_8007AFF8->flags & 0x10000000) {
+    if (gPlayerActor->flags & 0x10000000) {
         return;
     }
-    D_8007AFF8->flags &= ~0x40;
+    gPlayerActor->flags &= ~0x40;
     if (!(u8)func_8026F8FC()) {
         return;
     }
-    D_8007AFF8->timer -= D_80052776;
-    if (D_8007AFF8->timer < 0) {
-        D_8007AFF8->timer = func_80113AD0() % 127 + 127;
-        func_80109318(0x34, &D_8006A4FC->pos, 0);
+    gPlayerActor->timer -= D_80052776;
+    if (gPlayerActor->timer < 0) {
+        gPlayerActor->timer = randomInt() % 127 + 127;
+        playPositionalSound(0x34, &gPlayerMotion->pos, 0);
     }
-    D_8006A4FC->yaw = D_8007AFF8->yaw;
-    func_8023B094(D_8006A4FC);
-    dist = D_8007AFF8->dist;
-    if (D_8007AFF8->state >= 2 && D_8007AFF8->state != 21) {
+    gPlayerMotion->yaw = gPlayerActor->yaw;
+    applyActorScale(gPlayerMotion);
+    dist = gPlayerActor->dist;
+    if (gPlayerActor->state >= 2 && gPlayerActor->state != 21) {
         D_8007B250 = func_80272214(4000.0f);
-        if ((u8)func_8028DD98(D_8007AFF8->state, dist) == 1 && D_8007AFF8->unk14 <= 0) {
-            D_8007AFF8->unk14 = 0x1E;
+        if ((u8)func_8028DD98(gPlayerActor->state, dist) == 1 && gPlayerActor->unk14 <= 0) {
+            gPlayerActor->unk14 = 0x1E;
             func_80270090(6);
         }
-        if (D_8007AFF8->unk92 == 1 || D_8007AFF8->unk92 == 2) {
+        if (gPlayerActor->unk92 == 1 || gPlayerActor->unk92 == 2) {
             a = func_80272260();
             WRAP(a)
             if (a > 170.0f && a < 190.0f) {
-                D_8007AFF8->turn *= 0.75f;
+                gPlayerActor->turn *= 0.75f;
             }
-            func_80270E0C(D_8007AFF8->turn);
+            func_80270E0C(gPlayerActor->turn);
         } else {
-            D_8007AFF8->unkD0 = 5.0f;
-            if (D_8007AFF8->turn != 0) {
-                turn = fabs(D_8007AFF8->turn);
-                if (turn < func_802712B0(D_8006A4FC->yaw, D_8007AFF8->unk2C)) {
-                    func_80270E0C(D_8007AFF8->turn);
-                    if (D_8007AFF8->unk96 == 1) {
-                        D_8007AFF8->unkD0 = 10.0f;
+            gPlayerActor->unkD0 = 5.0f;
+            if (gPlayerActor->turn != 0) {
+                turn = fabs(gPlayerActor->turn);
+                if (turn < func_802712B0(gPlayerMotion->yaw, gPlayerActor->unk2C)) {
+                    func_80270E0C(gPlayerActor->turn);
+                    if (gPlayerActor->unk96 == 1) {
+                        gPlayerActor->unkD0 = 10.0f;
                     } else {
-                        D_8007AFF8->unkD0 = 0.0f;
+                        gPlayerActor->unkD0 = 0.0f;
                     }
                 }
             }
         }
-        func_8028E3E8(D_8007AFF8->unkC8, D_8007AFF8->unkCC, D_8007AFF8->unkD0, 0.9f);
-        D_8007AFF8->yaw = D_8006A4FC->yaw;
+        func_8028E3E8(gPlayerActor->unkC8, gPlayerActor->unkCC, gPlayerActor->unkD0, 0.9f);
+        gPlayerActor->yaw = gPlayerMotion->yaw;
     }
-    switch (D_8007AFF8->state) {
+    switch (gPlayerActor->state) {
     case 0:
         func_802745C4(6, 7, 6, 0x4B);
         return;
     case 1:
-        D_8007AFF8->flags |= 0x10000;
-        D_8007AFF8->flags &= ~0x08000000;
+        gPlayerActor->flags |= 0x10000;
+        gPlayerActor->flags &= ~0x08000000;
         func_80272100(21);
         return;
     case 2:
@@ -138,55 +138,55 @@ void func_8028D6A0(void)
         func_80270090(20);
         break;
     case 20:
-        D_8007AFF8->unkC4 = 15.0f;
+        gPlayerActor->unkC4 = 15.0f;
         func_8028DFC0();
-        D_8007AFF8->unk92 = 0;
-        D_8007AFF8->unkD0 = 5.0f;
-        D_8007AFF8->target.x = D_8007AFF8->home.x;
-        D_8007AFF8->target.y = D_8007AFF8->home.y;
-        D_8007AFF8->target.z = D_8007AFF8->home.z;
-        D_8007B254 = func_802701A4(D_8007AFF8->home.x, D_8007AFF8->home.y, D_8007AFF8->home.z, D_8006A4FC->pos.x, D_8006A4FC->pos.y, D_8006A4FC->pos.z, 300.0f);
+        gPlayerActor->unk92 = 0;
+        gPlayerActor->unkD0 = 5.0f;
+        gPlayerActor->target.x = gPlayerActor->home.x;
+        gPlayerActor->target.y = gPlayerActor->home.y;
+        gPlayerActor->target.z = gPlayerActor->home.z;
+        D_8007B254 = func_802701A4(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 300.0f);
         if (D_8007B254 != -1.0f) {
-            D_8007AFF8->unkD0 = 0.0f;
-            D_8007AFF8->target.x = D_80075568.pos.x;
-            D_8007AFF8->target.y = D_80075568.pos.y;
-            D_8007AFF8->target.z = D_80075568.pos.z;
-            D_8007AFF8->unk92 = 2;
+            gPlayerActor->unkD0 = 0.0f;
+            gPlayerActor->target.x = effectAnchor.pos.x;
+            gPlayerActor->target.y = effectAnchor.pos.y;
+            gPlayerActor->target.z = effectAnchor.pos.z;
+            gPlayerActor->unk92 = 2;
         }
-        if (D_8007AFF8->unk92 != 0) {
+        if (gPlayerActor->unk92 != 0) {
             if (D_8007B250 != -1.0f) {
-                D_8007AFF8->unk92 = 1;
-                D_8007AFF8->unkD0 = 0.0f;
-                D_8007AFF8->target.x = D_80075568.pos.x;
-                D_8007AFF8->target.y = D_80075568.pos.y;
-                D_8007AFF8->target.z = D_80075568.pos.z;
-                D_8007AFF8->unk9C = 4;
+                gPlayerActor->unk92 = 1;
+                gPlayerActor->unkD0 = 0.0f;
+                gPlayerActor->target.x = effectAnchor.pos.x;
+                gPlayerActor->target.y = effectAnchor.pos.y;
+                gPlayerActor->target.z = effectAnchor.pos.z;
+                gPlayerActor->unk9C = 4;
             }
             if (D_8007B254 == -1.0f || D_8007B250 == -1.0f) {
-                D_8007AFF8->unkD0 = 5.0f;
-                D_8007AFF8->unk92 = 0;
-                D_8007AFF8->target.x = D_8007AFF8->home.x;
-                D_8007AFF8->target.y = D_8007AFF8->home.y;
-                D_8007AFF8->target.z = D_8007AFF8->home.z;
+                gPlayerActor->unkD0 = 5.0f;
+                gPlayerActor->unk92 = 0;
+                gPlayerActor->target.x = gPlayerActor->home.x;
+                gPlayerActor->target.y = gPlayerActor->home.y;
+                gPlayerActor->target.z = gPlayerActor->home.z;
             }
         }
-        if (D_8007AFF8->unk92 != 0) {
-            D_8007AFF8->unk9E = 0;
-            D_8007AFF8->turn = 0;
+        if (gPlayerActor->unk92 != 0) {
+            gPlayerActor->unk9E = 0;
+            gPlayerActor->turn = 0;
             a = func_80272260();
             WRAP(a)
             if (a < 160.0f || a > 200.0f) {
-                D_8007AFF8->flags &= ~0x40;
-                func_802776D8(D_8007AFF8->state);
+                gPlayerActor->flags &= ~0x40;
+                func_802776D8(gPlayerActor->state);
             }
         } else {
-            D_8007AFF8->turn = 0;
-            D_8007AFF8->unk9E = 1;
-            D_8007AFF8->flags &= ~0x40;
-            func_802776D8(D_8007AFF8->state);
+            gPlayerActor->turn = 0;
+            gPlayerActor->unk9E = 1;
+            gPlayerActor->flags &= ~0x40;
+            func_802776D8(gPlayerActor->state);
         }
-        D_8007AFF8->flags &= ~0x10000;
-        D_8007AFF8->flags |= 0x08000000;
+        gPlayerActor->flags &= ~0x10000;
+        gPlayerActor->flags |= 0x08000000;
         func_80270090(2);
         break;
     case 12:
@@ -203,9 +203,9 @@ void func_8028D6A0(void)
         }
         break;
     }
-    a = D_8007AFF8->unk84;
+    a = gPlayerActor->unk84;
     a += 180.0f;
     WRAP(a)
-    D_8006A4FC->yaw = a;
-    func_8023B094(D_8006A4FC);
+    gPlayerMotion->yaw = a;
+    applyActorScale(gPlayerMotion);
 }

@@ -17,21 +17,21 @@ s32 func_802D688C(void);
 extern CmdEntry D_2188A0[];
 extern s32 D_2286E8;
 extern u8 D_8002C1BC;
-extern s32 D_8002D420;
+extern s32 gInputFlags;
 extern s32 D_800458F4;
 extern u8 D_80045C48;
 extern f32 D_80045C4C;
 extern Cmd *D_80045F84;
 extern s32 D_80045F88;
-extern S52770 D_80052770;
+extern S52770 gFragTimeSteps;
 extern s32 *D_80052778;
 extern s32 D_800590C0;
-extern f32 D_80074BC0;
+extern f32 gFragVelocityScale;
 extern s32 D_800753E4;
 extern SBF58 D_8007BF58;
 extern u8 D_8007C328;
 extern E14 *D_8007C440;
-extern SDB78 D_8007DB78;
+extern SDB78 effectSlots;
 extern u8 D_8007DB7A;
 
 void func_802D6340(void) {
@@ -46,7 +46,7 @@ void func_802D6340(void) {
     }
     func_8025D6EC();
     func_802D5DF0();
-    if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (D_8002D420 & 0x400))) {
+    if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (gInputFlags & 0x400))) {
         D_8007BF58.unk350 = 0;
         D_8007BF58.unk358 = 0;
         D_8007BF58.unk360 = 0;
@@ -57,9 +57,9 @@ void func_802D6340(void) {
     }
     if (D_8007BF58.unk370 >= *D_8007BF58.unk4) {
         if (func_802D688C() != 0) {
-            if ((u32)(D_8007DB78.unk8C - 4) < 2U) {
+            if ((u32)(effectSlots.unk8C - 4) < 2U) {
                 if (D_80045F88 == -1) {
-                    D_8007DB78.unk90 = 2;
+                    effectSlots.unk90 = 2;
                 }
                 waitPiDmaDone();
                 func_802D1C9C();
@@ -71,7 +71,7 @@ void func_802D6340(void) {
         }
     }
     if (D_80045C48 != 0) {
-        D_80045C4C -= D_80074BC0 * *(f32 *)0x21D410;
+        D_80045C4C -= gFragVelocityScale * *(f32 *)0x21D410;
         if (D_80045C4C < 0.0f) {
             D_80045C4C = 0.0f;
             D_80045C48 = 0;
@@ -81,5 +81,5 @@ void func_802D6340(void) {
     if (D_8007C440[D_800458F4].unk10 != 0 && D_8007C328 != 0) {
         func_802D1C9C();
     }
-    D_8007BF58.unk344 += D_80052770.unk4;
+    D_8007BF58.unk344 += gFragTimeSteps.unk4;
 }

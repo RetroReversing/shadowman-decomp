@@ -5,10 +5,10 @@ typedef struct { s32 unk0; u8 pad4[4]; s32 unk8; u8 padC[4]; u32 type; u8 pad14[
 typedef struct { u8 pad0[0x10C]; Model *model; } Actor;
 extern f32 D_8007DB88[];
 s8 *func_8011BA20(void *, s32, s32);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-void func_8023E724(void *, s32, void *, void *);
-s32 func_80299D50(s32, Vec3 *, Vec3 *, f32, f32, s32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void transformPointByMatrix(void *, s32, void *, void *);
+s32 spawnEffect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void func_802BA2B0(s32, s32, s32);
 void func_802B9940(Effect *arg0, Actor *arg1) {
     if (arg0->unk16 == 1) {
@@ -34,17 +34,17 @@ void func_802B9940(Effect *arg0, Actor *arg1) {
                     count = model->count;
                 }
                 for (i = 0; i < count; i++) {
-                    dir.x = func_8022EBE8(2.0f);
-                    dir.y = func_8022EC3C(2.0f);
-                    dir.z = func_8022EBE8(2.0f);
-                    func_8023E724(model, i, &offset, &pos);
+                    dir.x = randomFloatRange(2.0f);
+                    dir.y = randomFloatUpTo(2.0f);
+                    dir.z = randomFloatRange(2.0f);
+                    transformPointByMatrix(model, i, &offset, &pos);
                     switch (arg0->type) {
                     case 1:
-                        func_80299D50(0x4B, &pos, &dir, func_8022EC3C(8.0f) + 1.4f, func_8022EC3C(0.1f) + 0.2f, 1);
+                        spawnEffect(0x4B, &pos, &dir, randomFloatUpTo(8.0f) + 1.4f, randomFloatUpTo(0.1f) + 0.2f, 1);
                         break;
                     case 2:
                     case 3:
-                        func_80299D50(3, &pos, &dir, func_8022EC3C(8.0f) + 1.4f, func_8022EC3C(0.1f) + 0.2f, 1);
+                        spawnEffect(3, &pos, &dir, randomFloatUpTo(8.0f) + 1.4f, randomFloatUpTo(0.1f) + 0.2f, 1);
                         break;
                     }
                 }

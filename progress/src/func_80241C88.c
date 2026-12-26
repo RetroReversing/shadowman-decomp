@@ -19,7 +19,7 @@ typedef struct {
     s32 f98;
 } C241;
 typedef struct { u8 p0[0x58]; f32 f58; } A241;
-extern s32 D_8006A5B0;
+extern s32 sweepStopOnHit;
 
 void func_80241C88(A241 *arg0, s32 arg1, C241 *c) {
     c->prev.x = c->b.x;
@@ -42,7 +42,7 @@ c->end.y = c->a.y + c->dir.y * 0.5f;
 c->end.z = c->a.z + c->dir.z * 0.5f;
 c->f74 = c->f58 * 0.5f;
 c->f58 = arg0->f58;
-D_8006A5B0 = 0;
+sweepStopOnHit = 0;
 c->f78 = 0;
 c->f98 = 0;
 }

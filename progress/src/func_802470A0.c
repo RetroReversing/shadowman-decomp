@@ -10,8 +10,8 @@ extern Rec D_8002DBD0[];
 extern const Info D_00203A10[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
-extern u8 D_8007558C[];
-extern S8007DB78 D_8007DB78;
+extern u8 stepperSoundPos[];
+extern S8007DB78 effectSlots;
 Obj *func_8026A828();
 void func_802393D4(void *arg0, void **arg1);
 void func_8026B618(s32 arg0, s32 arg1);
@@ -21,7 +21,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
     Ent *ent;
     f32 r;
 
-    D_8002DBD0[arg1].obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
+    D_8002DBD0[arg1].obj = func_8026A828(stepperSoundPos, stepperSoundPos - 0xC, arg0, 0, arg1);
     func_802393D4(D_8002DBD0[arg1].obj, D_80075510);
     D_8002DBD0[arg1].obj->func = D_002473F0;
     D_8002DBD0[arg1].obj->id = arg1;
@@ -49,7 +49,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
         
         
     }
-    if (D_8007DB78.flags[arg1] & 1) {
+    if (effectSlots.flags[arg1] & 1) {
         func_8026B618(arg1, 0);
         func_8026B718(arg1, -1);
     }

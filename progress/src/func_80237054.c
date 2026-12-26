@@ -75,7 +75,7 @@ typedef struct
 extern LitMap *D_8005E9F0;
 extern LitColor *D_8005E9F8;
 extern Vec3f D_8005EA30;
-extern LitWorld *D_80061A10;
+extern LitWorld *sweepMesh;
 extern LitSave D_80061A20[];
 extern u32 D_80069720;
 inline static float inline_fn(f32 arg0, f32 arg1)
@@ -139,14 +139,14 @@ void func_80237054(Light *light)
         LitWorld *world;
         u16 areaIndex;
         LitArea *areaPtr;
-        world = D_80061A10;
+        world = sweepMesh;
         areaIndex = grp->area;
         areaPtr = &world->areas[areaIndex];
         poly = &world->polys[areaPtr->firstPoly];
     }
     for (j = 0; j < grp->polyCount; j++, poly++)
     {
-      v = &D_80061A10->verts[poly->vtx * 3];
+      v = &sweepMesh->verts[poly->vtx * 3];
       d.x = v[0] - pos.x;
       d.y = v[1] - pos.y;
       d.z = v[2] - pos.z;

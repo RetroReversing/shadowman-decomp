@@ -2,14 +2,14 @@ typedef struct { f32 x, y, z; s32 flags; } XVtx;
 typedef struct { s16 x, y, z; } SVtx;
 typedef struct { u8 pad0[0x3C]; f32 m[3][3]; f32 t[3]; u8 pad6C[0x60]; f32 sx; u8 padD0[4]; f32 sy; u8 padD8[8]; f32 ox; f32 oy; u8 padE8[0x1C]; f32 aspect; } XView;
 typedef struct { u8 pad0[0x18]; SVtx *verts; } XModel;
-extern XView *D_8005EA2C;
+extern XView *stepHeightState;
 extern SVtx *D_800619D4;
-extern XVtx *D_800619D8;
+extern XVtx *regionClipFlags;
 
 s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
 {
-    XVtx *out = D_800619D8;
-    XView *view = D_8005EA2C;
+    XVtx *out = regionClipFlags;
+    XView *view = stepHeightState;
     SVtx *v = &model->verts[first];
     f32 aspect = view->aspect;
     f32 (*m)[3] = view->m;

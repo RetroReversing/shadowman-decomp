@@ -34,15 +34,15 @@ typedef struct
   u8 pad10[4];
   s16 id;
 } Arg;
-s32 func_80109318(s32, Vec *, s32);
+s32 playPositionalSound(s32, Vec *, s32);
 s32 func_80109918(Vec *, s32, s32);
 s32 func_80109A1C(s32);
 f32 func_802369D8(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 D_80074BB0;
-extern f32 D_80074BC0;
-extern u8 D_8007558C[];
+extern f32 gFragVelocityScale;
+extern u8 stepperSoundPos[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -65,7 +65,7 @@ void func_8024ACE0(Arg *a0)
     case 3:
         pos = &obj->pos;
         {
-      f32 d = func_802369D8(D_8007558C, pos);
+      f32 d = func_802369D8(stepperSoundPos, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < d)
       {
@@ -76,11 +76,11 @@ void func_8024ACE0(Arg *a0)
         s->state = 2;
         if (a0->id == 0x21F)
         {
-          func_80109318(0x184, pos, 0);
+          playPositionalSound(0x184, pos, 0);
         }
         if (D_80074BB0 == 0xE)
         {
-          func_80109318(-1, pos, 0);
+          playPositionalSound(-1, pos, 0);
         }
       }
     }
@@ -89,14 +89,14 @@ void func_8024ACE0(Arg *a0)
     case 2:
         old = s->t;
         D_8002DC40 = 1;
-        s->t -= D_80074BC0 * (*((f32 *) 0x202E34));
+        s->t -= gFragVelocityScale * (*((f32 *) 0x202E34));
         if (s->t <= 0.0f)
     {
       s->t = 0.0f;
       s->state = 0;
       if (D_80074BB0 == 0xE)
       {
-        func_80109318(0x1CE, &obj->pos, 0);
+        playPositionalSound(0x1CE, &obj->pos, 0);
       }
       obj->pos = s->pos;
       if (a0->id == 0x164)
@@ -108,7 +108,7 @@ void func_8024ACE0(Arg *a0)
     }
         if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < old)) && (s->t <= (*((f32 *) 0x202E38))))
     {
-      func_80109318(0x182, &obj->pos, 0);
+      playPositionalSound(0x182, &obj->pos, 0);
     }
         v.x = s->t * info->off.x;
         v.y = s->t * info->off.y;
@@ -120,7 +120,7 @@ void func_8024ACE0(Arg *a0)
         break;
 
     case 1:
-        s->t += D_80074BC0 * (*((f32 *) 0x202E3C));
+        s->t += gFragVelocityScale * (*((f32 *) 0x202E3C));
         D_8002DC40 = 1;
         if ((*((f32 *) 0x202E40)) <= s->t)
     {
@@ -128,7 +128,7 @@ void func_8024ACE0(Arg *a0)
       s->state = 3;
       if (a0->id == 0x21F)
       {
-        func_80109318(0x183, &obj->pos, 0);
+        playPositionalSound(0x183, &obj->pos, 0);
       }
       if (a0->id == 0x164)
       {

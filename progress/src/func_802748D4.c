@@ -1,0 +1,64 @@
+extern u8 D_212078[];
+extern u8 *gPlayerActor;
+u32 randomInt(void);
+s32 func_8026F078(s32);
+void func_80270090(s32);
+void func_8027206C(s16, s16);
+inline static int inline_fn(u8 arg0, int arg1)
+{
+  return (arg0 & arg1) * 100;
+}
+
+inline static u8 *inline_fn2(u8 *arg0, int arg1)
+{
+  return arg0 + arg1;
+}
+
+inline static f32 *inline_fn23(u8 *arg0)
+{
+  return (f32 *) arg0;
+}
+
+void func_802748D4(s32 arg0, short arg1)
+{
+  u8 *__base_D_212078;
+  u8 *ent;
+  f32 r;
+  u16 var;
+  if ((func_8026F078(2) & 0xFF) != 1)
+  {
+    __base_D_212078 = D_212078;
+    ent = inline_fn2(__base_D_212078, gPlayerActor[0x40] * 0x6C);
+    r = *((f32 *) (gPlayerActor + 0x80));
+    var = 2;
+    if ((!(r < ((*((f32 *) (ent + 0x14))) * (*((f32 *) (ent + 0x14)))))) && (!(((*((f32 *) (ent + 0x18))) * (*inline_fn23(ent + 0x18))) < r)))
+    {
+      if (!((*((u32 *) (gPlayerActor + 0x44))) & 0x400))
+      {
+        u16 var_a1;
+        s32 divisor;
+        void *temp_v0;
+        var_a1 = 0;
+        if (((u8) arg1) >= 2U)
+        {
+          u16 m;
+          divisor = inline_fn(arg1, 0xFF);
+          m = (u16) (((s32) randomInt()) % (divisor - 1));
+          var_a1 = m / 100;
+        }
+        temp_v0 = (void *) (((var_a1 & 0xFFFF) * 4) + arg0);
+        func_8027206C(*((s16 *) ((s8 *) ((void *) (((var_a1 & 0xFFFF) * 4) + arg0)))), *((s16 *) (((s8 *) temp_v0) + 2)));
+        var = 10;
+        goto block_7;
+      }
+    }
+    else
+    {
+      block_7:
+      func_80270090(var);
+
+    }
+  }
+}
+
+

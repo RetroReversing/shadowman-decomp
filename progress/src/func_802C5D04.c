@@ -17,13 +17,13 @@ typedef struct {
 } SwingState;
 
 extern SwingVec D_218414, D_8007BE68;
-extern SwingActor D_80075568;
-extern u8 D_80075518[];
+extern SwingActor effectAnchor;
+extern u8 effectMatrices[];
 extern f32 D_8007559C[3][3];
-extern SwingState D_8006A510;
-extern s32 D_8002D420;
+extern SwingState sweepState;
+extern s32 gInputFlags;
 
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_802BAAF8(SwingVec *, SwingVec *, f32);
 void func_802C5290(void);
 void func_802C651C(void);
@@ -58,82 +58,82 @@ void func_802C5D04(void) {
     u8 *target_4;
 
     axis = D_218414;
-    D_80075568.velocity.x = 0.0f;
-    D_80075568.velocity.y = 0.0f;
-    D_80075568.velocity.z = 0.0f;
-    if (D_8002D420 & 1) {
+    effectAnchor.velocity.x = 0.0f;
+    effectAnchor.velocity.y = 0.0f;
+    effectAnchor.velocity.z = 0.0f;
+    if (gInputFlags & 1) {
         height = 85.99999f;
         v.x = 0.0f;
         v.y = height;
         v.z = 50.0f;
-        swingRotate(&start, &v, D_80075568.matrix);
-        swingOffset(&start, &D_80075568);
-        v = D_80075568.position;
+        swingRotate(&start, &v, effectAnchor.matrix);
+        swingOffset(&start, &effectAnchor);
+        v = effectAnchor.position;
         v.y += height;
         func_802BAAF8(&v, &start, 1.0f);
-        target_1 = D_8006A510.target;
-        if (target_1 && D_8006A510.active && (target_1[1] & 8)) {
-            func_8023DF7C(&D_80075568, D_80075518, 0x34, 0xA, 0x1E, 2);
+        target_1 = sweepState.target;
+        if (target_1 && sweepState.active && (target_1[1] & 8)) {
+            queueEffectRequest(&effectAnchor, effectMatrices, 0x34, 0xA, 0x1E, 2);
         }
     } else {
-        if (D_8002D420 & 4) {
+        if (gInputFlags & 4) {
             v.x = -64.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            swingRotate(&start, &v, D_80075568.matrix);
-            swingOffset(&start, &D_80075568);
+            swingRotate(&start, &v, effectAnchor.matrix);
+            swingOffset(&start, &effectAnchor);
             v.y = 0.0f;
             v.z = 80.0f;
-            swingRotate(&end, &v, D_80075568.matrix);
-            swingOffset(&end, &D_80075568);
+            swingRotate(&end, &v, effectAnchor.matrix);
+            swingOffset(&end, &effectAnchor);
             func_802BAAF8(&start, &end, 1.0f);
-            target_2 = D_8006A510.target;
-            if (target_2 && D_8006A510.active && (target_2[1] & 8)) {
-                angle_1 = fabsf(func_802C880C(target_2) - D_80075568.angle);
+            target_2 = sweepState.target;
+            if (target_2 && sweepState.active && (target_2[1] & 8)) {
+                angle_1 = fabsf(func_802C880C(target_2) - effectAnchor.angle);
                 wrap_1 = 360.0f;
                 if (wrap_1 < angle_1) {
                     angle_1 -= wrap_1;
                 }
                 if (angle_1 < 10.0f || 350.0f < angle_1) {
-                    swingRotate(&D_8007BE68, &axis, D_80075568.matrix);
-                    func_8023DF7C(&D_80075568, D_80075518, 0x9F, 0xA, 0x1E, 2);
+                    swingRotate(&D_8007BE68, &axis, effectAnchor.matrix);
+                    queueEffectRequest(&effectAnchor, effectMatrices, 0x9F, 0xA, 0x1E, 2);
                 }
             }
         }
-        if (D_8002D420 & 8) {
-v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, D_80075568.matrix);swingOffset(&start, &D_80075568);v.x = 64.0f;v.y = 0.0f;v.z = 80.0f;swingRotate(&end, &v, D_80075568.matrix);swingOffset(&end, &D_80075568);
+        if (gInputFlags & 8) {
+v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, effectAnchor.matrix);swingOffset(&start, &effectAnchor);v.x = 64.0f;v.y = 0.0f;v.z = 80.0f;swingRotate(&end, &v, effectAnchor.matrix);swingOffset(&end, &effectAnchor);
             func_802BAAF8(&start, &end, 1.0f);
-            target_3 = D_8006A510.target;
-            if (target_3 && D_8006A510.active && (target_3[1] & 8)) {
-                angle_2 = fabsf(func_802C880C(target_3) - D_80075568.angle);
+            target_3 = sweepState.target;
+            if (target_3 && sweepState.active && (target_3[1] & 8)) {
+                angle_2 = fabsf(func_802C880C(target_3) - effectAnchor.angle);
                 wrap_2 = 360.0f;
                 if (wrap_2 < angle_2) {
                     angle_2 -= wrap_2;
                 }
                 if (angle_2 < 10.0f || 350.0f < angle_2) {
-                    swingRotate(&D_8007BE68, &axis, D_80075568.matrix);
-                    func_8023DF7C(&D_80075568, D_80075518, 0xA0, 0xA, 0x1E, 2);
+                    swingRotate(&D_8007BE68, &axis, effectAnchor.matrix);
+                    queueEffectRequest(&effectAnchor, effectMatrices, 0xA0, 0xA, 0x1E, 2);
                 }
             }
         }
-        if (D_8002D420 & 2) {
-            func_8023DF7C(&D_80075568, D_80075518, 0xA1, 0xA, 0x1E, 2);
+        if (gInputFlags & 2) {
+            queueEffectRequest(&effectAnchor, effectMatrices, 0xA1, 0xA, 0x1E, 2);
         }
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 50.0f;
-        swingRotate(&start, &v, D_80075568.matrix);
-        swingOffset(&start, &D_80075568);
-        v = D_80075568.position;
+        swingRotate(&start, &v, effectAnchor.matrix);
+        swingOffset(&start, &effectAnchor);
+        v = effectAnchor.position;
         func_802BAAF8(&v, &start, 1.0f);
-        target_4 = D_8006A510.target;
-        if (!target_4 || !D_8006A510.active) {
-            D_80075568.velocity.x = 0.0f;
-            D_80075568.velocity.y = 0.0f;
-            D_80075568.velocity.z = 0.0f;
-            func_8023DF7C(&D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+        target_4 = sweepState.target;
+        if (!target_4 || !sweepState.active) {
+            effectAnchor.velocity.x = 0.0f;
+            effectAnchor.velocity.y = 0.0f;
+            effectAnchor.velocity.z = 0.0f;
+            queueEffectRequest(&effectAnchor, effectMatrices, 0x12, 0xA, 0x28, 2);
         } else {
-            D_80075568.angle = func_802C880C(target_4);
+            effectAnchor.angle = func_802C880C(target_4);
         }
         func_802C651C();
         func_802C5290();

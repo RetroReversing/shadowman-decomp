@@ -1,5 +1,5 @@
 extern s32 func_80245684(void *);
-extern s32 func_8026E2F4(s32);
+extern s32 gameFlagIsSet(s32);
 extern s32 func_8026E26C(s32);
 extern void func_80245614(void *);
 s32 func_80245458(void *arg0) {
@@ -11,13 +11,13 @@ s32 func_80245458(void *arg0) {
             void *p = *(void **)((u8 *)obj + 0x6C);
             switch (*((u8 *)p + 0x38)) {
             case 0:
-                if (!func_8026E2F4(0x67)) func_8026E26C(0x67);
+                if (!gameFlagIsSet(0x67)) func_8026E26C(0x67);
                 break;
             case 1:
-                if (!func_8026E2F4(0x68)) func_8026E26C(0x68);
+                if (!gameFlagIsSet(0x68)) func_8026E26C(0x68);
                 break;
             case 2:
-                if (!func_8026E2F4(0x69)) func_8026E26C(0x69);
+                if (!gameFlagIsSet(0x69)) func_8026E26C(0x69);
                 break;
             case 3: *((u16 *)((u8 *)p + 0x96)) = 4; break;
             case 4: *((u16 *)((u8 *)p + 0x96)) = 5; break;

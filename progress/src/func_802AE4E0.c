@@ -1,11 +1,11 @@
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
-void *func_80299D50(s32, f32 *, void *, f32, f32, s32);
+f32 randomFloatRange(f32);
+f32 randomFloatUpTo(f32);
+void *spawnEffect(s32, f32 *, void *, f32, f32, s32);
 void *func_802A1FCC(f32, s32, s32, s32);
 void func_802A6508(void *, s32);
 void func_802A6588(void *, void *);
 void func_802BA1E4(s32, void *, void *);
-extern s32 D_80036B1C;
+extern s32 effectSourcePoints;
 extern s32 D_8007BD38;
 extern s32 D_8007BD3C;
 typedef f32 (*Atan2Fn)(f32, f32);
@@ -55,12 +55,12 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       pos[0] = obj->x;
       pos[1] = obj->y;
       pos[2] = obj->z;
-      func_80299D50(0x29, pos, &D_80036B1C, 8.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+      spawnEffect(0x29, pos, &effectSourcePoints, 8.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
       for (i = 0; i < 6; i++) {
-        pos[0] = obj->x + func_8022EBE8(75.0f);
-        pos[1] = obj->y + func_8022EBE8(75.0f);
-        pos[2] = obj->z + func_8022EBE8(75.0f);
-        func_80299D50(0x29, pos, &D_80036B1C, func_8022EC3C(4.0f) + 2.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+        pos[0] = obj->x + randomFloatRange(75.0f);
+        pos[1] = obj->y + randomFloatRange(75.0f);
+        pos[2] = obj->z + randomFloatRange(75.0f);
+        spawnEffect(0x29, pos, &effectSourcePoints, randomFloatUpTo(4.0f) + 2.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
       }
       func_802A1FCC(40.0f, D_8007BD38, D_8007BD3C, 1);
       obj->unk_30 = obj->unk_2C = 0.0f;
@@ -72,10 +72,10 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       obj->state = 2;
       obj->unk_30 = obj->unk_2C = 25.0f;
       for (i = 0; i < 6; i++) {
-        pos[0] = obj->x + func_8022EBE8(50.0f);
-        pos[1] = obj->y + func_8022EBE8(50.0f);
-        pos[2] = obj->z + func_8022EBE8(50.0f);
-        func_80299D50(0x29, pos, &D_80036B1C, func_8022EC3C(3.0f) + 1.5f, func_8022EC3C(0.45f) + 0.15f, 1);
+        pos[0] = obj->x + randomFloatRange(50.0f);
+        pos[1] = obj->y + randomFloatRange(50.0f);
+        pos[2] = obj->z + randomFloatRange(50.0f);
+        spawnEffect(0x29, pos, &effectSourcePoints, randomFloatUpTo(3.0f) + 1.5f, randomFloatUpTo(0.45f) + 0.15f, 1);
       }
     }
   }

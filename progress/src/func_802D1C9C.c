@@ -12,8 +12,8 @@ void func_8022F360(void);
 void func_8022FE7C(s32);
 void func_8023040C(s32);
 void func_80230A3C();
-void func_802C074C(s32, s32, s32);
-void func_802D0B28(s32, s8, s32);
+void requestKindEffect(s32, s32, s32);
+void modelSlotRequest(s32, s8, s32);
 void func_802D1F00(void);
 extern s8 D_8002C1BC;
 extern SC2A0 D_8002C2A0;
@@ -47,7 +47,7 @@ s32 func_802D1C9C(void) {
     D_80075510->unk16 = 2;
     D_80052778 = D_8007BF48.unk0;
     D_800753E4 = D_8007BF48.unk4;
-    func_802D0B28(D_8005EA14, D_800755C0.unk19, 1);
+    modelSlotRequest(D_8005EA14, D_800755C0.unk19, 1);
     src = (SBF58 *)&D_8007BF58;
     D_80074F70[0] = src->unk1E8[0];
     D_80074F70[1] = src->unk1E8[1];
@@ -61,8 +61,8 @@ s32 func_802D1C9C(void) {
     D_80074F70[9] = src->unk1E8[9];
     D_80074F70[10] = src->unk1E8[10];
     D_80074F70[11] = src->unk1E8[11];
-    func_802C074C(D_8002DBD0.unk4, 0, 0);
-    func_802C074C(D_8002DBD0.unk14, 1, 0);
+    requestKindEffect(D_8002DBD0.unk4, 0, 0);
+    requestKindEffect(D_8002DBD0.unk14, 1, 0);
     waitPiDmaDone();
     if (D_8002DBD0.unk14 != -1 && D_80075F58.unk8 == D_8002DBD0.unk14) {
         D_80075F58.unk8 = -1;

@@ -2,7 +2,7 @@ s32 func_801043F8(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
 s32 func_80230EC0(s32, s32);
 s32 func_8023A1D0(s32, s16);
-extern s32 D_8002C1B0;
+extern s32 effectDrawList;
 
 typedef struct {
     s32 unk0;
@@ -51,7 +51,7 @@ Inst *func_8023B104(Src *arg0)
         inst->unkC = arg0->unkC;
         rows = arg0->rows;
         for (i = 0; i < arg0->count; i++) {
-            D_8002C1B0 = rows[i].unkC = func_8021DD0C(rows[i].unk4, rows[i].unkA);
+            effectDrawList = rows[i].unkC = func_8021DD0C(rows[i].unk4, rows[i].unkA);
             rows[i].unk0 = func_8023A1D0(rows[i].unk4, rows[i].unk8);
         }
         inst->unk0 = 0;

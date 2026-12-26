@@ -7,7 +7,7 @@ typedef struct { Vec290C pos; u8 padC[0x64 - 0xC]; Shape290C *shape; u8 pad68[4]
 typedef struct { u8 pad0[8]; Actor290C *actor; } Arg290C;
 s32 func_80241504(Vec290C *a, Vec290C *b, f32 r1, Vec290C *p, f32 r2);
 extern s8 D_80036B18;
-extern Obj290C *D_8007AFF8;
+extern Obj290C *gPlayerActor;
 extern Vec290C D_8007BAE8;
 extern Vec290C D_8007BB10;
 extern Vec290C D_8007BBC0;
@@ -22,7 +22,7 @@ void func_802A290C(Arg290C *arg0) {
 
     if (actor != NULL) {
         obj = actor->obj;
-        D_8007AFF8 = obj;
+        gPlayerActor = obj;
         if (obj->flags & 0x08000000) {
             if (func_80241504(&D_8007BAE8, &D_8007BBC0, 2.0f, &actor->pos, actor->shape->radius)) {
                 skel = obj->skel;

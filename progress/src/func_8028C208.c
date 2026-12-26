@@ -22,12 +22,12 @@ typedef struct {
 } Obj;
 s32 func_80273868(void);
 s32 func_80273BCC(void);
-extern u8 *D_8006A4FC;
-extern Obj *D_8007AFF8;
+extern u8 *gPlayerMotion;
+extern Obj *gPlayerActor;
 extern V3 D_8007B220;
 void func_8028C208(void) {
     u32 k1 = 0x22088, k2 = 0xFFFEFFFF, k3 = 0x02000002;
-    Obj *p = D_8007AFF8;
+    Obj *p = gPlayerActor;
     p->x90 = 0;
     p->x22 = -1;
     p->x16 = -1;
@@ -38,9 +38,9 @@ void func_8028C208(void) {
     p->x94 = 0;
     p->xBC = 0;
     p->xB8 = 0;
-    D_8007AFF8->x3C = 2;
-    D_8007AFF8->flags = ((((D_8007AFF8->flags | k1) & k2 & ~0x10) | k3 | 0x08000000) & 0xFEFFFFFF) | 4;
-    D_8007B220 = *(V3 *)(D_8006A4FC + 0x24);
+    gPlayerActor->x3C = 2;
+    gPlayerActor->flags = ((((gPlayerActor->flags | k1) & k2 & ~0x10) | k3 | 0x08000000) & 0xFEFFFFFF) | 4;
+    D_8007B220 = *(V3 *)(gPlayerMotion + 0x24);
     func_80273BCC();
     func_80273868();
 }

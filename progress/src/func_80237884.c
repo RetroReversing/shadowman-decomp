@@ -33,9 +33,9 @@ typedef struct ObjB {
     u8 r, g, b, pad6B[7];
     u8 flags;
 } ObjB;
-s32 func_80237428(void);
+s32 findFreeFragSlot(void);
 extern s32 D_80069738;
-extern Glow *D_800698A0;
+extern Glow *gFragPool;
 extern ObjB *D_8007BAF4;
 extern ObjA *D_8007BD64;
 
@@ -56,11 +56,11 @@ void func_80237884(void) {
             if (a->flags & 1) {
                 g = a->glow;
                 if (g == NULL) {
-                    idx = func_80237428();
+                    idx = findFreeFragSlot();
                     if (idx == -1) {
                         return;
                     }
-                    g = &D_800698A0[idx];
+                    g = &gFragPool[idx];
                     a->glow = g;
                     g->unk20 = 1000000.0f;
                     g->unk24 = 1000000.0f;
@@ -91,11 +91,11 @@ void func_80237884(void) {
             if (b->flags & 4) {
                 g = b->glow;
                 if (g == NULL) {
-                    idx = func_80237428();
+                    idx = findFreeFragSlot();
                     if (idx == -1) {
                         return;
                     }
-                    g = &D_800698A0[idx];
+                    g = &gFragPool[idx];
                     b->glow = g;
                     g->unk20 = 1000000.0f;
                     g->unk24 = 1000000.0f;

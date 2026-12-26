@@ -3,7 +3,7 @@ typedef struct { s32 unk0; Vec761 pos; u8 pad10[0x24]; } Rec761;
 typedef struct { f32 key; s16 val; } Item761;
 typedef struct { char pad[0x78]; s32 unk78; } State761;
 extern Rec761 *D_80036944;
-extern State761 D_8006A510;
+extern State761 sweepState;
 s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
 void func_80270238(u32, Item761 *);
 s32 func_8029224C(void);
@@ -67,7 +67,7 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
                     target.z = rec->pos.z;
                     func_80240418(arg0, &target, 10.0f, 3);
                     count--;
-                    if (D_8006A510.unk78 == 0) {
+                    if (sweepState.unk78 == 0) {
                         if (p->val > n) return -1;
                         return p->val;
                     }

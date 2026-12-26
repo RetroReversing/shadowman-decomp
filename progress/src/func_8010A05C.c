@@ -22,13 +22,13 @@ extern s8 D_8001FDF2, D_80075F21;
 extern u8 D_8007AFBC, D_8007B008;
 extern s32 D_800458F0, D_8005E9D8, D_800755F8;
 extern u32 D_80074BB0;
-extern u8 D_8007558C[];
+extern u8 stepperSoundPos[];
 
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
-s32 func_80109318(s16, s32, s32);
-void func_80109A78(s32);
-s32 func_8026E2F4(s32);
+s32 playPositionalSound(s16, s32, s32);
+void stopSoundHandle(s32);
+s32 gameFlagIsSet(s32);
 
 static void *const jtbl_100730[20] = {
     (void *)0x0010A5CC, (void *)0x0010A3C0, (void *)0x0010A1C0, (void *)0x0010A160,
@@ -44,16 +44,16 @@ void func_8010A05C(void)
     if (!D_8004DF42.active) {
         if (D_800755F8) {
             if (!D_8005E9D8) {
-                D_8004DF42.handle = func_80109318(0x149, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playPositionalSound(0x149, (s32)stepperSoundPos, 1);
             } else {
-                D_8004DF42.handle = func_80109318(0x141, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playPositionalSound(0x141, (s32)stepperSoundPos, 1);
             }
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;
             }
         }
     } else if (!D_800755F8) {
-        func_80109A78(D_8004DF42.handle);
+        stopSoundHandle(D_8004DF42.handle);
         D_8004DF42.active = 0;
     }
 
@@ -68,7 +68,7 @@ void func_8010A05C(void)
     }
     goto Lend;
 L0:
-    if (func_8026E2F4(0x7F)) {
+    if (gameFlagIsSet(0x7F)) {
         if ((s16)D_8004DF18 != 0x14 && func_80108B80()) goto Lend;
         func_80107D8C(0x14, 0x16, 0, 0x7F);
     } else {
@@ -204,7 +204,7 @@ L7:
         if (func_80108B80()) goto Lend;
         func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
         D_8004E050 = 0;
-    } else if (func_8026E2F4(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
+    } else if (gameFlagIsSet(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
         func_80107D8C(0x14, D_209890[D_80074BB0].music, 0, 0x7F);
     }
     goto Lend;

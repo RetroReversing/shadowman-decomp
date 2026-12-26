@@ -25,12 +25,12 @@ typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
 typedef struct { Shade *shade; s32 color; } SavedShade;
 u8 *func_8021E320(s32);
 void func_8021E3BC(void *);
-s32 func_802D0B28(s32, s32, s32);
+s32 modelSlotRequest(s32, s32, s32);
 extern Level *D_8005E9F0;
 extern Shade *D_8005E9F8;
 extern s32 D_8005EA14;
 extern Vec D_8005EA30;
-extern Model *D_80061A10;
+extern Model *sweepMesh;
 extern SavedShade D_80061A20[];
 extern u32 D_80069720;
 extern s8 D_800755D9;
@@ -43,8 +43,8 @@ void func_80237F4C(Spot *spot)
     f32 t, r, dot, slope, scale, inner, inv;
     s32 count;
 
-    if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
-    buf = func_8021E320(D_80061A10->numVerts);
+    if (!modelSlotRequest(D_8005EA14, D_800755D9, 0)) return;
+    buf = func_8021E320(sweepMesh->numVerts);
     if (buf == NULL) return;
     room = D_8005E9F0->rooms;
     slope = (spot->outer - spot->inner) / spot->range;
@@ -60,9 +60,9 @@ void func_80237F4C(Spot *spot)
     pos.z = spot->pos.z - D_8005EA30.z;
     count = D_8005E9F0->numRooms;
     while (count--) {
-        Group *g = &D_80061A10->groups[room->group];
-        Corner *c = &D_80061A10->corners[g->firstCorner];
-        SVec *v = &D_80061A10->verts[room->firstVert];
+        Group *g = &sweepMesh->groups[room->group];
+        Corner *c = &sweepMesh->corners[g->firstCorner];
+        SVec *v = &sweepMesh->verts[room->firstVert];
         f32 rad, sum;
         d.x = room->center.x - pos.x;
         d.y = room->center.y - pos.y;

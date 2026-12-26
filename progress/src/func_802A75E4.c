@@ -3,12 +3,12 @@ typedef struct { u8 pad0[0x28]; f32 bounce; u8 pad2C[7]; u8 flags; u8 pad34[0x1C
 typedef struct { u8 pad0[8]; EffectType *types; } EffectBank;
 typedef struct { u8 pad0[0x44]; s32 type; u8 pad48[8]; u8 flags; u8 pad51[3]; Vec3f pos; u8 pad60[0xC]; Vec3f vel; } Effect;
 typedef struct { s32 unk0; s32 mesh; s32 face; Vec3f pos; u8 pad18[8]; f32 fraction; } Hit;
-extern Vec3f D_80036B1C;
+extern Vec3f effectSourcePoints;
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
-extern s32 D_80061A10;
+extern s32 sweepMesh;
 extern s8 D_8007BD5C;
 extern EffectBank *D_8007BD70;
 extern Vec3f D_8007DB88;
@@ -26,7 +26,7 @@ void func_802A75E4(Effect *effect, Hit *hit)
 
     if (!(D_8007BD70->types[effect->type].flags & 2)) {
         effect->pos = hit->pos;
-        effect->vel = D_80036B1C;
+        effect->vel = effectSourcePoints;
     }
     if (D_8007BD70->types[effect->type].flags & 2) {
         to = effect->pos;
@@ -45,7 +45,7 @@ void func_802A75E4(Effect *effect, Hit *hit)
         effect->pos.z += dir.z * done;
         bounce = D_8007BD70->types[effect->type].bounce;
         rem = len - done;
-        D_80061A10 = hit->mesh;
+        sweepMesh = hit->mesh;
         func_80235F38(hit->face);
         x = dir.x; y = dir.y; z = dir.z;
  a = x*D_8005EA44 + z*-D_8005EA4C;

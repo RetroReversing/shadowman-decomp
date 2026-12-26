@@ -7,16 +7,16 @@ extern s32 D_8002D2B4;
 extern s32 D_8005E9CC;
 extern s32 D_8005EA14;
 extern s32 D_8006973C;
-extern s32 D_800698A0;
+extern s32 gFragPool;
 extern s32 D_800753E4;
-extern s8 D_80075568[];
+extern s8 effectAnchor[];
 extern char D_2022CC[];
 void func_801186D0(char *, char *, s32);
 void func_80220F7C(f32, f32, f32, char *);
 s32 func_80231D44(f32, f32, f32, f32 *);
 void func_80234780(void);
 void func_80237AA8(void);
-void func_802D0B28(s32, s32, s32);
+void modelSlotRequest(s32, s32, s32);
 void func_802D10F0(s32);
 
 void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
@@ -36,11 +36,11 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
             switch (z->type) {
             case 0:
                 if (D_8005E9F0->current != z->id) {
-                    func_802D0B28(D_8005EA14, z->id, 1);
+                    modelSlotRequest(D_8005EA14, z->id, 1);
                     D_8002D2B4 = z->id;
                     func_80234780();
                     if (D_8005E9F0->unk10 != 0) {
-                        D_800698A0 = D_8005E9F0->unk10;
+                        gFragPool = D_8005E9F0->unk10;
                         D_8006973C = D_8005E9F0->unk1C;
                         func_80237AA8();
                     }
@@ -51,7 +51,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 if (D_800753E4 == 0) {
                     func_802D10F0(z->id);
                 }
-                if (D_80075568[0x71] == -1 && D_800753E4 == 4) {
+                if (effectAnchor[0x71] == -1 && D_800753E4 == 4) {
                     func_802D10F0(z->id);
                 }
                 break;

@@ -81,24 +81,24 @@ typedef struct {
 } Type2830;
 
 void *func_801043F8(s32, s32, s32);
-s32 func_80113AD0(void);
+s32 randomInt(void);
 s32 func_8021DD0C(s32, s16);
 void *func_80239398(s32, void *, s32, void *, s32);
 void *func_8023A1D0(s32, s32);
-void func_8023B094(void *);
+void applyActorScale(void *);
 void *func_8023B104(void *);
 Obj2830 *func_8023C3E0(void);
 void *func_8023CA10(s32, s32);
 void func_8023CD3C(void *, void *);
 void func_8023CEE0(void *, void *);
 void func_8023DCBC(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void func_8023E7C4(void *, void *);
 s32 *func_80261418(void);
 u32 func_80268AF8(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
 s32 func_8026E230(s32);
-s32 func_8026E2F4(s32);
+s32 gameFlagIsSet(s32);
 s32 func_8026E698(Vec3 *);
 void *func_8026ED38(void *, s16);
 void func_80274A3C(Ai2830 *);
@@ -134,7 +134,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     if (type == 8 && D_80074BB0 == 0x12) {
         type = 0x33;
     }
-    if (type == 0x24 && (flags & 0xFF) == 0xB && func_8026E2F4(0x8C) != 0) {
+    if (type == 0x24 && (flags & 0xFF) == 0xB && gameFlagIsSet(0x8C) != 0) {
         return NULL;
     }
     switch (type) {
@@ -219,8 +219,8 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         func_8023CD3C(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
         anim->unk40 = func_801043F8(anim->unk3E * 0x40, 2, 0);
-        func_8023DF7C(obj, anim, 0, 0x14, 0, 2);
-        func_8023B094(obj);
+        queueEffectRequest(obj, anim, 0, 0x14, 0, 2);
+        applyActorScale(obj);
         func_8023CEE0(obj, anim);
         func_8023E7C4(anim, obj);
         obj->unk0.x = obj->unk24.x;
@@ -241,7 +241,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         D_8007AFB0->unk3C = 3;
     }
     D_8007AFB0->unk51 = 3;
-    D_8007AFB0->unk53 = func_80113AD0() % 10;
+    D_8007AFB0->unk53 = randomInt() % 10;
     D_8007AFB0->unk40 = type;
     D_8007AFB0->unk44 |= 0x8000102;
     D_8007AFB0->unk48 |= 0x40;
@@ -292,7 +292,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         func_80274A3C(D_8007AFB0);
     }
     obj->unk78 = -1;
-    func_8023B094(obj);
+    applyActorScale(obj);
     func_802BA2CC(ai, obj);
     return ai;
 }

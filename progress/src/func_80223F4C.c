@@ -21,7 +21,7 @@ extern s32 D_8002C0F0;
 extern LGfx *D_8005387C;
 extern LGfx *D_80056998;
 extern LGfx *D_800569A4;
-extern s32 D_8005EA2C;
+extern s32 stepHeightState;
 
 #define CMD(pkt, a, b) { LGfx *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
@@ -63,7 +63,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
   if (rec->flags.uh & 8) {
     func_802387D8(obj);
   }
-  if (func_802228F0(D_8005EA2C + 0x3C, mf) == 0) {
+  if (func_802228F0(stepHeightState + 0x3C, mf) == 0) {
     return;
   }
   m = func_8021D4C0();

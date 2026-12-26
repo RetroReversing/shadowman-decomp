@@ -10,7 +10,7 @@ extern u32 D_8006973C;
 extern LightOut D_80069758[];
 extern u8 D_80069848[];
 extern s32 D_8006989C;
-extern Light *D_800698A0;
+extern Light *gFragPool;
 
 static inline void transform(Vec *out, SVec *in, f32 *m) {
     f32 x = in->x;
@@ -38,7 +38,7 @@ void func_80238548(Obj *obj) {
 
     transform(&pos, &obj->model->center, obj->mtx);
     out = D_80069758;
-    light = D_800698A0;
+    light = gFragPool;
     for (i = 0; i < D_8006973C; i++) {
         if (D_8006989C < 8) {
             if (light->id != -1) {

@@ -64,7 +64,7 @@ struct SpawnNode
   SpawnVec dir;
   u8 pad78[0x24];
 };
-extern SpawnVec D_80036B1C;
+extern SpawnVec effectSourcePoints;
 extern s32 D_800458F0[];
 typedef struct 
 {
@@ -75,13 +75,13 @@ typedef struct { SpawnVec rot; u8 pad0C[0x1C]; f32 m[3][3]; } View;
 extern View D_80075574;
 extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
-s32 func_80109318(s16, s32, s32);
+s32 playPositionalSound(s16, s32, s32);
 void *func_80109918(s32, s32, s16);
 s8 *func_8011BA20(s8 *, s8, s32);
-f32 func_8022EC3C(f32);
+f32 randomFloatUpTo(f32);
 void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
-void func_8025D960(void *);
+void vec3Normalize(void *);
 void func_802A64B0(void *, s32);
 s32 func_802A6650(SpawnDef *);
 static inline SpawnNode *popNode(void) {
@@ -106,7 +106,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     }
     if (!(u8) func_802A6650(info)) {
         if (info->entries[0].sound4C.word != -1) {
-            func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0);
+            playPositionalSound(info->entries[0].sound4C.half.low, (s32) pos, 0);
         }
         return NULL;
     }
@@ -126,12 +126,12 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     if (pos != NULL) {
         node->pos = *pos;
     } else {
-        node->pos = D_80036B1C;
+        node->pos = effectSourcePoints;
     }
     if (dir != NULL) {
         node->dir = *dir;
     } else {
-        node->dir = D_80036B1C;
+        node->dir = effectSourcePoints;
     }
     node->flags = flags;
     node->def = def;
@@ -140,8 +140,8 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     node->unk18 = 0;
     node->flags &= 0xFB;
     if (info->entries[node->index].flags & 1) {
-        func_8025D960(&node->dir);
-        scale = func_8022EC3C(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
+        vec3Normalize(&node->dir);
+        scale = randomFloatUpTo(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
         node->dir.x *= scale;
         node->dir.y *= scale;
         node->dir.z *= scale;

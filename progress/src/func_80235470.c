@@ -8,7 +8,7 @@ typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;
 void func_8023A048(s32, Vec47 *, void *);
 extern Hit47 D_8005EA80[];
 extern s32 D_8006196C;
-extern Obj47 *D_80061A10;
+extern Obj47 *sweepMesh;
 
 void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
     Vec47 pos;
@@ -34,10 +34,10 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
         Pln47 *planes;
         s32 n;
 
-        D_80061A10 = owner->obj;
-        node = D_80061A10->nodes;
-        n = D_80061A10->count;
-        planes = D_80061A10->planes;
+        sweepMesh = owner->obj;
+        node = sweepMesh->nodes;
+        n = sweepMesh->count;
+        planes = sweepMesh->planes;
         while (--n != -1) {
             if (!(node->flags & 1)) {
                 Pln47 *pl = &planes[node->plane];
@@ -51,7 +51,7 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
                         if (num >= 1000) {
                             break;
                         }
-                        out->obj = D_80061A10;
+                        out->obj = sweepMesh;
                         out->node = node;
                         out->owner = owner;
                         out++;

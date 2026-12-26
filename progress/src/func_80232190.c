@@ -31,7 +31,7 @@ typedef struct
   u16 count;
 } Mesh80232190;
 extern f32 fabsf(f32);
-extern void *D_80061A10;
+extern void *sweepMesh;
 s32 func_80232190(Sphere80232190 *s, Mesh80232190 *mesh)
 {
   f32 rr;
@@ -42,7 +42,7 @@ s32 func_80232190(Sphere80232190 *s, Mesh80232190 *mesh)
   f32 z;
   s32 i;
   f32 dx, dy, dz, fr;
-  D_80061A10 = mesh;
+  sweepMesh = mesh;
   rr = (s->r * s->r) * 4.0f;
   planes = mesh->planes;
   face = mesh->faces;

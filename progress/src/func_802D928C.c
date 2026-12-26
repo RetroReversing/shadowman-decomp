@@ -6,14 +6,14 @@ void func_8011BA20(void *, s32, s32);
 u8 func_802DA048(u8);
 s32 func_80116EB0(void *, void *, s32);
 s32 func_80116D80(void *, void *, s32);
-s32 func_802D9EC4(s32);
+s32 mapSaveStatus(s32);
 void func_802295C0(void *, s32);
-void func_802D85E8(void *);
-extern u8 D_8007DC30[];
+void writeSaveFile(void *);
+extern u8 gMenuState[];
 extern u8 D_8005901C[];
 extern u8 D_80046380[];
 extern u8 D_002D6DB4[];
-extern Si802D928C D_8007DC10;
+extern Si802D928C saveRequest;
 extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E044;
@@ -27,18 +27,18 @@ void func_802D928C(void *arg0) {
     req.magic = 0x4E534445;
     func_802DA134(D_002D6DB4, req.name);
     func_8011BA20(req.data, 0, 4);
-    req.data[0] = func_802DA048(D_8007DC30[0x3EA]);
-    D_8007DC10.cmd = 5;
-    D_8007DC10.req = &req;
+    req.data[0] = func_802DA048(gMenuState[0x3EA]);
+    saveRequest.cmd = 5;
+    saveRequest.req = &req;
     {
         u8 *p = resp.b;
-        D_8007DC10.resp = p;
-        D_8007DC10.addr = 0x4900;
+        saveRequest.resp = p;
+        saveRequest.addr = 0x4900;
         func_80116EB0(D_8005901C, D_80046380, 1);
-        func_80116D80(D_8007DC30, &resp.msg, 1);
-        D_8007DC10.unk5 = p[3];
+        func_80116D80(gMenuState, &resp.msg, 1);
+        saveRequest.unk5 = p[3];
     }
-    switch (func_802D9EC4(resp.msg)) {
+    switch (mapSaveStatus(resp.msg)) {
     case 2:
         func_802295C0(arg0, D_8007E03C);
         break;
@@ -56,7 +56,7 @@ void func_802D928C(void *arg0) {
         break;
     default:
         D_8007DC15 = resp.b[3];
-        func_802D85E8(arg0);
+        writeSaveFile(arg0);
         break;
     }
 }

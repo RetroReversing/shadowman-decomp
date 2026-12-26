@@ -41,7 +41,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
   {
     if (!func_80227024(*format))
     {
-      remaining = str_len(format);
+      remaining = strLen(format);
       if (remaining > 0)
       {
         while ((remaining--) > 0)

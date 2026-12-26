@@ -16,7 +16,7 @@ extern f32 D_8002D390[9];
 extern AnimInfo D_8003A4F4[];
 extern Sweep D_800453D8;
 extern s16 D_8007551C;
-extern Player D_80075568;
+extern Player effectAnchor;
 extern Vec3f D_8007BE08;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -36,19 +36,19 @@ s32 func_802BAC20(f32 rise, f32 reach)
     Vec3f old;
     f32 dx, dy, dz;
 
-    old = D_80075568.pos;
+    old = effectAnchor.pos;
     local.x = 0.0f;
     local.y = 0.0f;
     local.z = reach;
     if (D_8003A4F4[D_8007551C].speed < 0.0f) {
         local.z = -reach;
     }
-    func_80239A3C(D_80075568.yaw);
+    func_80239A3C(effectAnchor.yaw);
     xform((f32 *)&step, (f32 *)&local, D_8002D390);
     step.y = rise;
-    D_800453D8.start.x = D_80075568.pos.x;
-    D_800453D8.start.y = D_80075568.pos.y;
-    D_800453D8.start.z = D_80075568.pos.z;
+    D_800453D8.start.x = effectAnchor.pos.x;
+    D_800453D8.start.y = effectAnchor.pos.y;
+    D_800453D8.start.z = effectAnchor.pos.z;
     D_800453D8.motion.x = -step.x * 0.1f;
     D_800453D8.motion.y = rise;
     D_800453D8.motion.z = -step.z * 0.1f;
@@ -56,15 +56,15 @@ s32 func_802BAC20(f32 rise, f32 reach)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     func_80234CDC();
-    func_80234CE8(&D_80075568.pos, D_800453D8.radius);
+    func_80234CE8(&effectAnchor.pos, D_800453D8.radius);
     func_802657F8();
     func_8023567C(&D_800453D8, 0.0f);
-    D_80075568.pos.x = D_800453D8.end.x;
-    D_80075568.pos.y = D_800453D8.end.y;
-    D_80075568.pos.z = D_800453D8.end.z;
-    D_800453D8.start.x = D_80075568.pos.x;
-    D_800453D8.start.y = D_80075568.pos.y;
-    D_800453D8.start.z = D_80075568.pos.z;
+    effectAnchor.pos.x = D_800453D8.end.x;
+    effectAnchor.pos.y = D_800453D8.end.y;
+    effectAnchor.pos.z = D_800453D8.end.z;
+    D_800453D8.start.x = effectAnchor.pos.x;
+    D_800453D8.start.y = effectAnchor.pos.y;
+    D_800453D8.start.z = effectAnchor.pos.z;
     D_800453D8.motion.x = step.x * 1.1f;
     D_800453D8.motion.y = 0.0f;
     D_800453D8.motion.z = step.z * 1.1f;
@@ -72,17 +72,17 @@ s32 func_802BAC20(f32 rise, f32 reach)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     func_80234CDC();
-    func_80234CE8(&D_80075568.pos, D_800453D8.radius);
+    func_80234CE8(&effectAnchor.pos, D_800453D8.radius);
     func_802657F8();
     func_8023567C(&D_800453D8, 0.0f);
-    D_80075568.pos.x = D_800453D8.end.x;
-    D_80075568.pos.y = D_800453D8.end.y;
-    D_80075568.pos.z = D_800453D8.end.z;
-    dx = D_80075568.pos.x - old.x;
-    dy = D_80075568.pos.y - old.y;
-    dz = D_80075568.pos.z - old.z;
+    effectAnchor.pos.x = D_800453D8.end.x;
+    effectAnchor.pos.y = D_800453D8.end.y;
+    effectAnchor.pos.z = D_800453D8.end.z;
+    dx = effectAnchor.pos.x - old.x;
+    dy = effectAnchor.pos.y - old.y;
+    dz = effectAnchor.pos.z - old.z;
     if (fabsf(dy - rise) > 20.0f || fabsf(dx - step.x) > 20.0f || fabsf(dz - step.z) > 20.0f) {
-        D_80075568.pos = old;
+        effectAnchor.pos = old;
         return 0;
     }
     D_8007BE08.x += dx;

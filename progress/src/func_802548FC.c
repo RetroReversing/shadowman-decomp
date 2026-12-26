@@ -8,27 +8,27 @@ typedef struct { u8 pad0[0x24]; Vec3f pos; u8 pad30[4]; f32 mtx[9]; u8 pad58[0x1
 typedef struct { u8 pad0[0xC]; Vec3f move; } Kind;
 typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; s32 m10; s16 id; } Actor;
 typedef struct { s32 m0; s32 ticks; } Clock;
-s32 func_80109318(s32, Vec3f *, s32);
+s32 playPositionalSound(s32, Vec3f *, s32);
 f32 func_802369D8(void *, void *);
 f32 func_8023B800(void *, void *);
 s32 func_802546D0(Obj *, f32);
 s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
 void func_8025BF10(Actor *);
-s32 func_8026E2F4(s32);
+s32 gameFlagIsSet(s32);
 s32 func_8026E698(Vec3f *);
 void func_8026E26C(s32);
 void func_8026E82C(Vec3f *, s32);
 void func_8026E9C4(Obj *, s32);
-extern u32 D_8002D4B4;
+extern u32 stepperMode;
 extern s32 D_8002DC40;
 extern AnimDef D_8002DDAC[];
 extern SlideDef D_8002DF18[];
-extern Clock D_80052770;
+extern Clock gFragTimeSteps;
 extern s32 D_8005EA0C;
 extern s32 D_80074BB0;
-extern f32 D_80074BC0;
-extern Vec3f D_8007558C;
+extern f32 gFragVelocityScale;
+extern Vec3f stepperSoundPos;
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
     f32 x = in->x;
@@ -40,9 +40,9 @@ static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
 }
 #define ADEF ((AnimDef *) door->def)
 #define SDEF ((SlideDef *) door->def)
-#define SOUND(s) func_80109318(s, &obj->pos, 0)
-#define FORWARD() { anim->tick += D_80052770.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame++; } }
-#define BACK() { anim->tick += D_80052770.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame--; } }
+#define SOUND(s) playPositionalSound(s, &obj->pos, 0)
+#define FORWARD() { anim->tick += gFragTimeSteps.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame++; } }
+#define BACK() { anim->tick += gFragTimeSteps.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame--; } }
 #define MOVE() { \
     in.x = door->t * kind->move.x; in.y = door->t * kind->move.y; in.z = door->t * kind->move.z; \
     xform(&in, &out, obj->mtx); \
@@ -60,7 +60,7 @@ void func_802548FC(Actor *arg0) {
     s32 i;
     SlideDef *d;
 
-    if (func_8023B800(&D_8007558C, obj) < 40000.0f && door->open == 0 && door->state != 1) {
+    if (func_8023B800(&stepperSoundPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
         D_8002DC40 = 1;
     }
     if (arg0->id == 0x12A && door->state == 3) {
@@ -91,7 +91,7 @@ void func_802548FC(Actor *arg0) {
         switch (door->state) {
         case 0:
             if (arg0->id == 0x31) {
-                if (func_8026E2F4(func_8025A390(D_80074BB0)) != 0) {
+                if (gameFlagIsSet(func_8025A390(D_80074BB0)) != 0) {
                     obj->m7A |= 2;
                 }
             } else {
@@ -116,7 +116,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
         case 1:
             if (obj->m7A == 3) {
                 if (door->open) {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 1:
                     case 7:
                         SOUND(ADEF->m1A);
@@ -134,7 +134,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 3:
                     case 7:
@@ -151,7 +151,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     case 9:
                         if (D_80074BB0 == 8 && D_8005EA0C == 0) {
-                            if (func_8026E2F4(0xA1) != 0) {
+                            if (gameFlagIsSet(0xA1) != 0) {
                                 break;
                             }
                             func_8026E26C(0xA1);
@@ -237,7 +237,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             if (obj->m7A == 3) {
                 if (door->open) {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 1:
                         SOUND(ADEF->m1A);
                         door->open = 0;
@@ -245,7 +245,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         SOUND(ADEF->m1A);
@@ -274,13 +274,13 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
         case 3:
             if (obj->m7A == 3) {
                 if (door->open) {
-                    if (D_8002D4B4 == 1 || D_8002D4B4 == 7 || D_8002D4B4 == 4) {
+                    if (stepperMode == 1 || stepperMode == 7 || stepperMode == 4) {
                         SOUND(ADEF->m1A);
                         door->open = 0;
                         func_8026E9C4(obj, 2);
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         SOUND(ADEF->m1A);
@@ -302,7 +302,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&D_8007558C, obj) > 200.0f && !(near & 0xFF)) {
+                func_802369D8(&stepperSoundPos, obj) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 func_8026E9C4(obj, 0);
             }
@@ -321,7 +321,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 BACK();
                 if (obj->m7A == 3) {
                     if (door->open) {
-                        switch (D_8002D4B4) {
+                        switch (stepperMode) {
                         case 1:
                         case 7:
                             SOUND(ADEF->m1A);
@@ -336,7 +336,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                             break;
                         }
                     } else {
-                        switch (D_8002D4B4) {
+                        switch (stepperMode) {
                         case 2:
                         case 3:
                         case 7:
@@ -416,7 +416,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
         case 1:
             if (obj->m7A == 3) {
                 if (door->open) {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 1:
                     case 7:
                         door->open = 0;
@@ -431,7 +431,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         door->open = 1;
@@ -464,7 +464,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             SOUND(SDEF->m6);
             break;
         case 2:
-            door->t += D_80074BC0 * 0.01f;
+            door->t += gFragVelocityScale * 0.01f;
             if (door->t >= 1.0f) {
                 door->t = 1.0f;
                 door->state = 3;
@@ -475,14 +475,14 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             MOVE();
             if (obj->m7A == 3) {
                 if (door->open) {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 1:
                         door->open = 0;
                         func_8026E82C(&door->pos, 2);
                         break;
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         door->open = 1;
@@ -504,7 +504,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             break;
         case 10:
-            door->t += D_80074BC0 * 0.01f;
+            door->t += gFragVelocityScale * 0.01f;
             MOVE();
             if (door->t >= 1.0f) {
                 door->state = 11;
@@ -519,7 +519,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             break;
         case 12:
-            door->t -= D_80074BC0 * 0.01f;
+            door->t -= gFragVelocityScale * 0.01f;
             MOVE();
             if (door->t <= 0.0f) {
                 door->state = 1;
@@ -530,12 +530,12 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
         case 3:
             if (obj->m7A == 3) {
                 if (door->open) {
-                    if (D_8002D4B4 == 1 || D_8002D4B4 == 7 || D_8002D4B4 == 4) {
+                    if (stepperMode == 1 || stepperMode == 7 || stepperMode == 4) {
                         door->open = 0;
                         func_8026E82C(&door->pos, 2);
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         door->open = 1;
@@ -558,14 +558,14 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&D_8007558C, &door->pos) > 200.0f && !(near & 0xFF)) {
+                func_802369D8(&stepperSoundPos, &door->pos) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 door->t = 1.0f;
                 func_8026E82C(&door->pos, 0);
             }
             break;
         case 4:
-            door->t -= (f32) D_80052770.ticks * 0.01f;
+            door->t -= (f32) gFragTimeSteps.ticks * 0.01f;
             if (door->t <= 0.0f) {
                 door->t = 0.0f;
                 door->state = 1;
@@ -575,7 +575,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             MOVE();
             if (obj->m7A == 3) {
                 if (door->open) {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 1:
                     case 7:
                         door->open = 0;
@@ -588,7 +588,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     }
                 } else {
-                    switch (D_8002D4B4) {
+                    switch (stepperMode) {
                     case 2:
                     case 7:
                         door->open = 1;

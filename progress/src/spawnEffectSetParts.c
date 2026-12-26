@@ -1,0 +1,127 @@
+s32 randomInt();
+s32 func_8024727C();
+s32 func_8025DCDC();
+s32 func_8025DD44();
+s32 func_8026B72C();
+s32 func_8026B75C();
+s32 effectGetHandle();
+
+typedef struct { u8 type; s32 id; s32 frame; u8 opaque; u8 fixed; u8 alpha; u8 bank; u8 spin; } EffectPart;
+typedef struct { u8 count; EffectPart *parts; } EffectEntry;
+typedef struct { s32 unk0; EffectEntry *entries; u8 pad8[0x30]; } EffectSet;
+typedef struct { u8 pad0[0x28]; u8 *color; u8 pad2C[0xE]; u16 count; u16 flags; } Model;
+typedef struct {
+    u8 pad0[0x18];
+    f32 rx, ry, rz;
+    u8 pad24[0xC];
+    f32 scale;
+    u8 pad34[0x30];
+    Model *model;
+    u8 pad68[8];
+    u8 alpha;
+    u8 pad71[0xF];
+    s32 tex;
+} EffectObj;
+typedef struct { u8 pad0[8]; EffectObj *obj; u8 padC[8]; s16 slot; } EffectSpawn;
+typedef struct {
+    u8 pad0[0x30];
+    s32 set[4];
+    f32 entry[3];
+    f32 scale[2];
+    f32 alpha[2];
+    s32 scalePart[2];
+    s32 alphaPart[2];
+} EffectSlots;
+typedef struct { s32 pad[2]; s32 tex; s32 padC; } EffectTexRec;
+extern EffectSet *effectSetTable[];
+extern EffectTexRec effectPartTexTable[];
+extern EffectSlots effectSlots;
+Model *func_802968C0(s32, f32);
+
+/* Creates the display objects for every part of the effect set playing in the slot
+ * of one spawn request, setting each part's texture, model, scale, alpha and spin. */
+void spawnEffectSetParts(EffectSpawn *effect) {
+    s32 slot = effect->slot;
+    EffectSet *set;
+    EffectEntry *entry;
+    EffectPart *part;
+    EffectObj *obj;
+    u32 i;
+    s32 j;
+    u8 *color;
+
+    if (effectSlots.set[slot] == -1) {
+        return;
+    }
+    set = &effectSetTable[effectSlots.set[slot]][func_8026B72C(slot)];
+    if (set == NULL) {
+        return;
+    }
+    entry = &set->entries[(u32) effectSlots.entry[slot]];
+    if (entry == NULL) {
+        return;
+    }
+    for (i = 0; i < entry->count; i++) {
+        part = &entry->parts[i];
+        obj = effect->obj;
+        obj->tex = effectGetHandle(effectPartTexTable[part->id].tex);
+        obj->model = func_802968C0(part->id, part->frame);
+        if (obj->tex == 0 || obj->model == NULL) {
+            return;
+        }
+        if (effectSlots.scalePart[slot] == -1) {
+            obj->scale = effectSlots.scale[slot];
+        } else if (effectSlots.scalePart[slot] >= 0 && i == effectSlots.scalePart[slot]) {
+            obj->scale = effectSlots.scale[slot];
+        } else {
+            obj->scale = 1.0f;
+        }
+        if (effectSlots.alphaPart[slot] == -1) {
+            obj->alpha = (u32) effectSlots.alpha[slot];
+        } else if (effectSlots.alphaPart[slot] >= 0 && i == effectSlots.alphaPart[slot]) {
+            obj->alpha = (u32) effectSlots.alpha[slot];
+        } else {
+            obj->alpha = 0xFF;
+        }
+        if (part->fixed == 1) {
+            obj->alpha = part->alpha;
+        }
+        if (part->opaque == 1) {
+            func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+            func_8025DD44(obj->model);
+            obj->model->flags &= ~8;
+        } else {
+            obj->model->flags |= 8;
+        }
+        if (obj->alpha != 0xFF) {
+            Model *model = obj->model;
+            color = model->color;
+            for (j = 0; j < model->count; j++) {
+                color[7] = obj->alpha;
+            }
+        }
+        if (slot == 1) {
+            obj->rx = 180.0f;
+            obj->ry = 0.0f;
+            obj->rz = 0.0f;
+        } else {
+            obj->rx = 0.0f;
+            obj->ry = 180.0f;
+            obj->rz = 0.0f;
+        }
+        if (part->spin & 1) {
+            obj->rx = randomInt() % 360;
+        }
+        if (part->spin & 2) {
+            obj->ry = randomInt() % 360;
+        }
+        if (part->spin & 4) {
+            obj->rz = randomInt() % 360;
+        }
+        func_8026B75C(slot, obj, i);
+        if (part->type == 3) {
+            obj->tex += part->bank * 0x10;
+        }
+        func_8024727C(obj, effect->slot);
+    }
+}

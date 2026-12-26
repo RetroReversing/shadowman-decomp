@@ -22,11 +22,11 @@ typedef struct { u8 p0[0x3B]; u8 f3B; u8 p3C[4]; u8 f40; u8 p41[0x3F]; f32 f80; 
 typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f38; u8 p3C[0x30]; } Tbl;
 
 extern Tbl D_212078[];
-extern s32 D_80052770[];
+extern s32 gFragTimeSteps[];
 extern u16 D_80052776;
-extern Player *D_8006A4FC;
-extern Player D_80075568;
-extern Glob *D_8007AFF8;
+extern Player *gPlayerMotion;
+extern Player effectAnchor;
+extern Glob *gPlayerActor;
 
 s32 func_8010BCF4(Actor *);
 void func_8010BD70(Actor *, s32);
@@ -53,9 +53,7 @@ s32 func_8010D9EC(Script *s, Actor *a) {
     Vec3 b2;
     Vec3 *pb;
     Player *pl;
-    f32 k0;
-    f32 k1;
-    f32 k2;
+    f32 dist;
     Cmd *next;
     s32 dbg;
     s32 t;
@@ -75,7 +73,7 @@ s32 __repair_phase_t;
     __repair_phase_t = a->tm[0];
     if (__repair_phase_t != 99999999) {
         if (__repair_phase_t > 0) {
-            a->tm[0] = __repair_phase_t - D_80052770[1];
+            a->tm[0] = __repair_phase_t - gFragTimeSteps[1];
         } else if ((s->flags & 1) && s->f0 != 0) {
             a->f67 = 1;
             func_8010D1A0(a);
@@ -86,7 +84,7 @@ s32 __repair_phase_t;
     t = a->tm[1];
     if (t != 99999999) {
         if (t > 0) {
-            a->tm[1] = t - D_80052770[1];
+            a->tm[1] = t - gFragTimeSteps[1];
         } else if ((s->flags & 2) && s->f0 != 0) {
             a->f67 = 1;
             func_8010D1A0(a);
@@ -111,7 +109,7 @@ s32 __repair_phase_t;
             func_8010D1A0(a);
         }
     }
-    if (s->obj->f8 * s->obj->f8 < D_8007AFF8->f80 && (s->flags & 0x10) && s->f0 != 0) {
+    if (s->obj->f8 * s->obj->f8 < gPlayerActor->f80 && (s->flags & 0x10) && s->f0 != 0) {
         a->f67 = 1;
         func_8010D1A0(a);
     }
@@ -124,10 +122,6 @@ s32 __repair_phase_t;
         s->timer += D_80052776;
     }
     func_8010BCF4(a);
-
-    k0 = *(f32 *)0x102048;
-    k1 = *(f32 *)0x10204C;
-    k2 = *(f32 *)0x102050;
 
     for (;;) {
         Cmd *c;
@@ -142,18 +136,18 @@ s32 __repair_phase_t;
             case 0: {
                 f32 r1;
                 f32 r2;
-                b2 = D_8006A4FC->pos;
+                b2 = gPlayerMotion->pos;
                 b1 = b2;
-                b1.x += -a->vx * k0;
-                b1.y += -a->vy * k0 + k1;
-                b1.z += -a->vz * k0;
-                b2.x += a->vx * k0;
-                b2.y += a->vy * k0 + k1;
-                b2.z += a->vz * k0;
-                r1 = func_802403D4(&D_80075568.pos, &b1, k2);
-                r2 = func_802403D4(&D_80075568.pos, &b2, k2);
-                if (r2 == 0.0f) r2 = *(f32 *)0x102044;
-                if (r1 == 0.0f) r1 = *(f32 *)0x102044;
+                b1.x += -a->vx * 2000.0f;
+                b1.y += -a->vy * 2000.0f + 40.0f;
+                b1.z += -a->vz * 2000.0f;
+                b2.x += a->vx * 2000.0f;
+                b2.y += a->vy * 2000.0f + 40.0f;
+                b2.z += a->vz * 2000.0f;
+                r1 = func_802403D4(&effectAnchor.pos, &b1, 10.0f);
+                r2 = func_802403D4(&effectAnchor.pos, &b2, 10.0f);
+                if (r2 == 0.0f) r2 = 3.4028235e38f;
+                if (r1 == 0.0f) r1 = 3.4028235e38f;
                 if (r2 < r1) {
                     a->f24 = (f32)(-s->cur->arg);
                 } else {
@@ -194,7 +188,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D490(&D_8006A4FC->pos, a->f44, a->f48);
+                a->f2C = func_8010D490(&gPlayerMotion->pos, a->f44, a->f48);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
@@ -212,18 +206,19 @@ s32 __repair_phase_t;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
-                f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-                f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-                if (__builtin_fabsf(dx * dx + dz * dz) < n) {
-                    func_80267F78((f32)(D_212078[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
+                f32 dx = effectAnchor.pos.x - gPlayerMotion->pos.x;
+                f32 dz = effectAnchor.pos.z - gPlayerMotion->pos.z;
+                dist = __builtin_fabsf(dx * dx + dz * dz);
+                if (dist < n) {
+                    func_80267F78((f32)(D_212078[gPlayerActor->f40].f24 * 100), &gPlayerMotion->pos, 7, -1);
                     s->flag = 1;
                 }
             }
-            g1 = D_8006A4FC->pos;
-            g1.y += D_212078[D_8007AFF8->f40].f38;
-            g2.x = g1.x + D_8006A4FC->v0 * 10.0f;
-            g2.y = g1.y + D_8006A4FC->v1 * 10.0f;
-            g2.z = g1.z + D_8006A4FC->v2 * 10.0f;
+            g1 = gPlayerMotion->pos;
+            g1.y += D_212078[gPlayerActor->f40].f38;
+            g2.x = g1.x + gPlayerMotion->v0 * 10.0f;
+            g2.y = g1.y + gPlayerMotion->v1 * 10.0f;
+            g2.z = g1.z + gPlayerMotion->v2 * 10.0f;
             if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
             break;
         }
@@ -267,7 +262,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D28C(&D_8006A4FC->pos, a->f3C, a->f40);
+                a->f2C = func_8010D28C(&gPlayerMotion->pos, a->f3C, a->f40);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
@@ -316,38 +311,30 @@ s32 __repair_phase_t;
                 break;
             }
             break;
-        case 23:
-            func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
-            break;
-        case 24:
-            s->flag = 1;
-            next = s->base + s->cur->arg;
-            break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &effectAnchor.pos, D_212078[gPlayerActor->f40].f10)) s->flag = 1;
             break;
         case 26:
             next = s->base + s->cur->arg;
             s->flag = 1;
             break;
         case 27:
-            D_8007AFF8->f3B = 1;
+            gPlayerActor->f3B = 1;
             s->cur->dur = 1;
             break;
         default:
             break;
         }
-        c = s->cur;
-        do { do { do { if (c->type != 0x11 && s->f40 != 0.0f) {
-            f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-            f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-            if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
+        if (s->cur->type != 0x11 && s->f40 != 0.0f) {
+            f32 dx = effectAnchor.pos.x - gPlayerMotion->pos.x;
+            f32 dz = effectAnchor.pos.z - gPlayerMotion->pos.z;
+            dist = __builtin_fabsf(dx * dx + dz * dz);
+            if (dist < s->f40 * s->f40) {
                 s->flag = 1;
                 do { s->f40 = 0.0f; } while (0);
             }
-        } } while (0); } while (0); } while (0);
+        }
         c = s->cur;
         if (s->timer >= s->cur->dur * 10 || s->flag == 1 || s->cur->dur == 0xFE) {
             s->flag = 0;

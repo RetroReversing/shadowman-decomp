@@ -38,7 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
-extern f32 D_80074BC0;
+extern f32 gFragVelocityScale;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -74,4 +74,4 @@ typedef struct S_func_80118D24_arg0 {
     u8 pad_35[1];
     u16 unk_36;
 } S_func_80118D24_arg0;
-void func_80118D24(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+void formatConversion(S_func_80118D24_arg0 *, s32 *, u8, u8 *);

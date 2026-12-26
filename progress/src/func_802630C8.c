@@ -23,16 +23,16 @@ void func_80234CDC(void);
 s32 func_80234CE8(f32 *, f32);
 void func_8023567C(CameraView *, f32);
 s32 func_8023641C(f32 *, f32);
-void func_80236A18(f32 *, f32 *, f32 *);
+void getLookAngles(f32 *, f32 *, f32 *);
 void func_80239A3C(f32);
 extern s32 D_8002D320;
 extern f32 D_8002D390[9];
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputFlags;
+extern s32 gInputPressed;
 extern s32 D_8002D488;
 extern s32 D_8002DC40;
 extern f32 D_80030C6C;
-extern f32 D_80030C70;
+extern f32 cameraLerpDivisor;
 extern s32 D_80030C74;
 extern s32 D_80030C78;
 extern CameraView D_80030CD4;
@@ -48,9 +48,9 @@ extern f32 D_800751A4;
 extern s32 D_800752D0;
 extern s32 D_800753E4;
 extern CameraState *D_80075510;
-extern CameraSubject D_80075518;
-extern CameraObject *D_80075558;
-extern CameraPlayer D_80075568;
+extern CameraSubject effectMatrices;
+extern CameraObject *cameraTargets;
+extern CameraPlayer effectAnchor;
 extern f32 D_80075580;
 extern f32 D_80075584;
 extern s32 D_800755F8;
@@ -77,27 +77,27 @@ void func_802630C8(Camera *arg0) {
     f32 ad;
     f32 r;
 
-    if (D_80075518.flags & 8) {
+    if (effectMatrices.flags & 8) {
         return;
     }
-    if ((D_8002D424 & 0x8000) && !(D_8002D420 & 0x01800020) && !(D_80075518.flags & 0x400) && (D_800458F0 == 0) &&
-        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (D_80075518.id != 0x76) && (D_80075518.id != 0x77) &&
-        (D_80075518.id != 0x78) && (D_80075510->unk16 != 1)) {
+    if ((gInputPressed & 0x8000) && !(gInputFlags & 0x01800020) && !(effectMatrices.flags & 0x400) && (D_800458F0 == 0) &&
+        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (effectMatrices.id != 0x76) && (effectMatrices.id != 0x77) &&
+        (effectMatrices.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
         D_800753E4 = 6;
         D_800752D0 = 1;
-        D_800751A4 = D_80075568.angle;
+        D_800751A4 = effectAnchor.angle;
         func_80239A3C(D_800751A4);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
-        D_80075078.pos.y = D_80075568.pos.y + 50.0f;
-        D_80075078.pos.x = D_80075568.pos.x + sp50.out.x * 30.0f;
-        D_80075078.pos.z = D_80075568.pos.z + sp50.out.z * 30.0f;
+        D_80075078.pos.y = effectAnchor.pos.y + 50.0f;
+        D_80075078.pos.x = effectAnchor.pos.x + sp50.out.x * 30.0f;
+        D_80075078.pos.z = effectAnchor.pos.z + sp50.out.z * 30.0f;
         D_80075078.rot.x = D_80075078.rot.z = 0.0f;
-        D_80075078.rot.y = -D_80075568.angle;
+        D_80075078.rot.y = -effectAnchor.angle;
         D_80075078.target.z = D_80075078.target.y = D_80075078.target.x = 0.0f;
         D_80075078.rot2.x = 0.0f;
-        D_80075078.rot2.y = -D_80075568.angle;
+        D_80075078.rot2.y = -effectAnchor.angle;
         D_80075078.rot2.z = 0.0f;
     }
     if (D_800752D0 == 0) {
@@ -105,25 +105,25 @@ void func_802630C8(Camera *arg0) {
             D_80030E34 = D_80030E38;
         }
         D_80030E38 = D_80030E34;
-        if (D_8002D424 & 0x40000) {
+        if (gInputPressed & 0x40000) {
             D_80030C78++;
             if (D_80030C78 >= 6) {
                 D_80030C78 = 0;
             }
         }
-        if (D_8002D424 & 0x80000) {
+        if (gInputPressed & 0x80000) {
             D_80030C78--;
             if (D_80030C78 < 0) {
                 D_80030C78 = 5;
             }
         }
-        if ((D_8002D424 & 0x10000) && (D_80030E34 > 0)) {
+        if ((gInputPressed & 0x10000) && (D_80030E34 > 0)) {
             D_80030E34--;
         }
-        if ((D_8002D424 & 0x20000) && (D_80030E34 < 2)) {
+        if ((gInputPressed & 0x20000) && (D_80030E34 < 2)) {
             D_80030E34++;
         }
-        if (D_8002D424 & 0x100000) {
+        if (gInputPressed & 0x100000) {
             D_80030C78 = 0;
             D_80030E34 = 1;
         }
@@ -133,13 +133,13 @@ void func_802630C8(Camera *arg0) {
             func_80239A3C(D_80075584);
         }
     }
-    if ((D_80044FB8 != 0) || (D_80075518.flags & 0x200) || (D_80075518.mode == 0x40)) {
-        sp20 = D_80075568.pos;
-        sp20.y = D_80075558->height;
+    if ((D_80044FB8 != 0) || (effectMatrices.flags & 0x200) || (effectMatrices.mode == 0x40)) {
+        sp20 = effectAnchor.pos;
+        sp20.y = cameraTargets->height;
         D_80030D00->unk10 = 10.0f;
     } else {
-        sp20 = D_80075568.pos;
-        sp20.y = D_80075518.object->height;
+        sp20 = effectAnchor.pos;
+        sp20.y = effectMatrices.object->height;
         D_80030D00->unk10 = 24.0f;
     }
     sp40 = D_80030D38[D_80030E34].offset;
@@ -154,15 +154,15 @@ void func_802630C8(Camera *arg0) {
         }
         sp40.z -= r;
     }
-    if ((D_80075518.flags & 0x400) && (D_80030E34 == 2)) {
+    if ((effectMatrices.flags & 0x400) && (D_80030E34 == 2)) {
         sp40.z -= 50.0f;
         sp40.x -= 50.0f;
     }
-    if ((D_80030E34 == 0) && ((D_80075518.id == 0x14) || (D_80075518.id == 0x64))) {
+    if ((D_80030E34 == 0) && ((effectMatrices.id == 0x14) || (effectMatrices.id == 0x64))) {
         sp40.z -= 100.0f;
     }
     func_802630C8_xform(&sp40, sp10);
-    if (D_80075518.flags & 0x400) {
+    if (effectMatrices.flags & 0x400) {
         sp10[1] = 0.0f;
     }
     func_80234CDC();
@@ -186,11 +186,11 @@ void func_802630C8(Camera *arg0) {
     arg0->target.z = D_80030CD4.out.z;
     if (D_80030C74 != 0) {
         posRate = rotRate = 1.0f;
-    } else if (D_80074BC0 != 0.0f) {
-        posRate = D_80030C70 / D_80074BC0;
-        rotRate = D_80030C6C / D_80074BC0;
+    } else if (gFragVelocityScale != 0.0f) {
+        posRate = cameraLerpDivisor / gFragVelocityScale;
+        rotRate = D_80030C6C / gFragVelocityScale;
     } else {
-        posRate = D_80030C70;
+        posRate = cameraLerpDivisor;
         rotRate = D_80030C6C;
     }
     arg0->pos.x += (arg0->target.x - arg0->pos.x) / posRate;
@@ -200,7 +200,7 @@ void func_802630C8(Camera *arg0) {
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
-    func_80236A18(&arg0->pos.x, sp10, &arg0->rot2.x);
+    getLookAngles(&arg0->pos.x, sp10, &arg0->rot2.x);
     arg0->rot2.x = 360.0f - arg0->rot2.x;
     arg0->rot2.y = 360.0f - arg0->rot2.y;
     d = arg0->rot2.x - arg0->rot.x;

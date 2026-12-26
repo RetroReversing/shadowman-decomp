@@ -50,18 +50,18 @@ typedef struct
   s16 t;
   u32 color;
 } TrailVertex;
-extern u8 *D_8002C1B0;
+extern u8 *effectDrawList;
 extern s32 D_8002C844;
 extern f32 D_8002D3C0[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *func_8021E37C(s32);
 extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
-extern f32 func_8022EBE8(f32);
+extern f32 randomFloatRange(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
 extern void func_8025DD7C(TrailRender *, s32, s32, s32);
-extern u8 *func_80296738(s32);
+extern u8 *effectGetHandle(s32);
 extern s32 func_802968C0(s32, s32);
 extern void func_802A5D00(TrailVec *, TrailMatrix *);
 extern f32 func_802A65D0(TrailObject *, f32, f32);
@@ -121,7 +121,7 @@ void func_802B5D68(TrailObject *obj)
   render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
   render.opacity = func_802A65D0(obj, 1.0f, 0.95f);
   func_802A5D00(&obj->direction, &render.basis);
-  render.resource = func_80296738(D_8002C844);
+  render.resource = effectGetHandle(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
   {
     render.renderMode = func_802968C0(0x20, 0);
@@ -131,8 +131,8 @@ void func_802B5D68(TrailObject *obj)
   {
     render.offset.x = render.offset.y = render.offset.z = 0.0f;
   }
-  D_8002C1B0 = func_80296738(12);
-  if (D_8002C1B0 == NULL)
+  effectDrawList = effectGetHandle(12);
+  if (effectDrawList == NULL)
   {
     return;
   }
@@ -220,7 +220,7 @@ loop1:
   do
   {
     color = (alpha & 0xFF) + 0xB40AFF00;
-    texture = D_8002C1B0;
+    texture = effectDrawList;
     SET_ATTR0(0, texture[0x35]);
     SET_ATTR(&v[1], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[4], 0, texture[0x35]);
@@ -229,7 +229,7 @@ loop1:
     fraction += slope;
     next = (u32)accumulator;
     alpha = next;
-    texture = D_8002C1B0;
+    texture = effectDrawList;
     SET_ATTR(&v[2], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[3], 0, texture[0x35]);
     SET_ATTR(&v[6], texture[0x34] << 6, texture[0x35]);
@@ -237,7 +237,7 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  func_80222D10(vertices, count, 4, D_8002C1B0 + 0x30, &obj->start);
+  func_80222D10(vertices, count, 4, effectDrawList + 0x30, &obj->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
@@ -262,10 +262,10 @@ loop1:
     step.z = delta.z * 0.03125f;
     noise = 70.0f;
     sparkBase = obj->end;
-    jitter.x = obj->end.x + func_8022EBE8(noise);
-    jitter.y = obj->end.y + func_8022EBE8(noise);
+    jitter.x = obj->end.x + randomFloatRange(noise);
+    jitter.y = obj->end.y + randomFloatRange(noise);
     i = 0;
-    jitter.z = obj->end.z + func_8022EBE8(noise);
+    jitter.z = obj->end.z + randomFloatRange(noise);
     do {
     left = right = jitter;
     left.x += side[0].x;
@@ -294,9 +294,9 @@ loop3:
       sparkBase.x += step.x;
       sparkBase.y += step.y;
       sparkBase.z += step.z;
-      jitter.x = sparkBase.x + func_8022EBE8(noise);
-      jitter.y = sparkBase.y + func_8022EBE8(noise);
-      jitter.z = sparkBase.z + func_8022EBE8(noise);
+      jitter.x = sparkBase.x + randomFloatRange(noise);
+      jitter.y = sparkBase.y + randomFloatRange(noise);
+      jitter.z = sparkBase.z + randomFloatRange(noise);
       i++;
       count += 4;
       w += 4;
@@ -314,7 +314,7 @@ loop3:
     do
     {
       color4 = (alpha & 0xFF) + 0xB40AFF00;
-      texture4 = D_8002C1B0;
+      texture4 = effectDrawList;
       SET_ATTR0Q(0, texture4[0x45]);
       SET_ATTR(&v[1], texture4[0x44] << 6, texture4[0x45]);
       accumulator += increment;
@@ -326,6 +326,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    func_80222D10(vertices, count, 4, D_8002C1B0 + 0x30, &obj->start);
+    func_80222D10(vertices, count, 4, effectDrawList + 0x30, &obj->start);
   }
 }

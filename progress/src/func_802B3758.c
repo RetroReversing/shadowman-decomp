@@ -55,16 +55,15 @@ void *func_8021E37C(s32);
 void func_80222D10(void *, s32, s32, void *, void *);
 void func_80239A94(f32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 effectGetHandle(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(void *, f32 *);
 f32 func_802A65D0(void *, f32, f32);
 extern Vec D_2169F0;
-extern Tex *D_8002C1B0;
+extern Tex *effectDrawList;
 extern s32 D_8002C844;
 extern f32 D_8002D3C0[9];
 extern Tex D_80036B9C;
-#define PF32(off) (*(const f32 *)(0x210000 + (off)))
 static inline void xform(Vec *out, Vec *in, f32 *m)
 {
   out->x = (in->x * m[0]) + (in->y * m[1]) + (in->z * m[2]);
@@ -119,7 +118,7 @@ void func_802B3758(Arg *arg0)
   l1.f6C = 0;
   l1.f68 = 0;
   d = 32.0f;
-  n = (4);
+  n = 4;
   if (arg0->unk2C == 0.0f)
   {
     l1.f70 = (u32) (arg0->unk30 * 255.0f);
@@ -129,7 +128,7 @@ void func_802B3758(Arg *arg0)
     l1.f70 = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
   }
   l1.f30 = func_802A65D0(arg0, 1.0f, 0.95f);
-  l1.f80 = func_80296738(D_8002C844);
+  l1.f80 = effectGetHandle(D_8002C844);
   if (arg0->unk51 == 0)
   {
     func_802A5D00(&arg0->unk6C, l1.m34);
@@ -190,7 +189,7 @@ void func_802B3758(Arg *arg0)
   F.y = E.y / d;
   F.z = E.z / d;
   angStep = (arg0->unk8C - (arg0->unk8C - (arg0->unk98 * (arg0->unk68 * 3.0f)))) / d;
-  D_8002C1B0 = &D_80036B9C;
+  effectDrawList = &D_80036B9C;
   outer = 0.0f;
   step = (f32) count;
   for (i = 0; i < n; i++)
@@ -258,27 +257,27 @@ void func_802B3758(Arg *arg0)
       verts[nverts].flag = 0;
       verts[nverts].tc[0] = 0;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts].tc[1] = (s32) (uv * D_8002C1B0->w) << 6;
+      verts[nverts].tc[1] = (s32) (uv * effectDrawList->w) << 6;
       verts[nverts].cn = c;
       verts[nverts + 1].flag = 0;
-      verts[nverts + 1].tc[0] = D_8002C1B0->h << 6;
-      verts[nverts + 1].tc[1] = (s32) (uv * D_8002C1B0->w) << 6;
+      verts[nverts + 1].tc[0] = effectDrawList->h << 6;
+      verts[nverts + 1].tc[1] = (s32) (uv * effectDrawList->w) << 6;
       verts[nverts + 1].cn = c;
       verts[nverts + 2].flag = 0;
       uv += uvStep;
-      verts[nverts + 2].tc[0] = D_8002C1B0->h << 6;
+      verts[nverts + 2].tc[0] = effectDrawList->h << 6;
       colorAcc += colorStep;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts + 2].tc[1] = (s32) (uv * D_8002C1B0->w) << 6;
+      verts[nverts + 2].tc[1] = (s32) (uv * effectDrawList->w) << 6;
       verts[nverts + 2].cn = c;
       verts[nverts + 3].flag = 0;
       verts[nverts + 3].tc[0] = 0;
-      verts[nverts + 3].tc[1] = (s32) (uv * D_8002C1B0->w) << 6;
+      verts[nverts + 3].tc[1] = (s32) (uv * effectDrawList->w) << 6;
       verts[nverts + 3].cn = c;
     }
     if (nverts > 0)
     {
-      func_80222D10(verts, nverts, 4, D_8002C1B0, &arg0->unk54);
+      func_80222D10(verts, nverts, 4, effectDrawList, &arg0->unk54);
     }
     outer += step;
   }

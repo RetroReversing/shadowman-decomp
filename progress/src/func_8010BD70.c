@@ -5,9 +5,9 @@ typedef struct { u16 unk0; u16 unk2; } AnimEntry;
 typedef struct { u8 pad0[0x66]; u8 unk66; u8 unk67; u8 pad68[8]; AnimEntry *entries; } Actor10BD70;
 u8 func_8010BE98(Actor10BD70 *, s32);
 s32 func_80109A1C();
-s32 func_8023DF7C(s32, AnimState *, s32, s32, s32, s32);
-extern s32 D_8006A4FC;
-extern Obj8007AFF8 *D_8007AFF8;
+s32 queueEffectRequest(s32, AnimState *, s32, s32, s32, s32);
+extern s32 gPlayerMotion;
+extern Obj8007AFF8 *gPlayerActor;
 
 s32 func_8010BD70(Actor10BD70 *arg0, s32 arg1) {
     s32 anim;
@@ -22,27 +22,27 @@ s32 func_8010BD70(Actor10BD70 *arg0, s32 arg1) {
         arg0->unk67 = 0;
         return func_8010BE98(arg0, arg1);
     }
-    state = D_8007AFF8->anim;
+    state = gPlayerActor->anim;
     anim = state->anim;
     next = arg0->entries[anim].unk2;
     if (state->defs[anim].loop == 1) {
         if (anim != arg1) {
-    if (D_8007AFF8->unk108 != 0) {
-        func_80109A1C(D_8007AFF8->unk108);
-        D_8007AFF8->unk108 = 0;
+    if (gPlayerActor->unk108 != 0) {
+        func_80109A1C(gPlayerActor->unk108);
+        gPlayerActor->unk108 = 0;
     }
-    func_8023DF7C(D_8006A4FC, D_8007AFF8->anim, arg1, 0xA, next, 2);
-    D_8007AFF8->anim->flags &= ~2;
+    queueEffectRequest(gPlayerMotion, gPlayerActor->anim, arg1, 0xA, next, 2);
+    gPlayerActor->anim->flags &= ~2;
     arg0->unk66 = 0;
     return 1;
         }
     } else if (state->flags & 2) {
-    if (D_8007AFF8->unk108 != 0) {
-        func_80109A1C(D_8007AFF8->unk108);
-        D_8007AFF8->unk108 = 0;
+    if (gPlayerActor->unk108 != 0) {
+        func_80109A1C(gPlayerActor->unk108);
+        gPlayerActor->unk108 = 0;
     }
-    func_8023DF7C(D_8006A4FC, D_8007AFF8->anim, arg1, 0xA, next, 2);
-    D_8007AFF8->anim->flags &= ~2;
+    queueEffectRequest(gPlayerMotion, gPlayerActor->anim, arg1, 0xA, next, 2);
+    gPlayerActor->anim->flags &= ~2;
     arg0->unk66 = 0;
     return 1;
     }

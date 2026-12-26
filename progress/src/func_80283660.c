@@ -19,7 +19,7 @@ extern char D_8004EC30[];
 extern s16 D_8004EC26;
 extern s8 D_8004EC83;
 extern char D_8004ED10[];
-extern P_80283660 *D_8007AFF8;
+extern P_80283660 *gPlayerActor;
 extern s8 D_8007B008;
 extern s32 D_8007B018[];
 extern O_80283660 *D_8007B1A0;
@@ -30,7 +30,7 @@ u32 func_801043F8(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
 void func_8026F6BC(s32);
 void func_80270090(s32);
-void func_80234B70();
+void vecNormalize();
 void func_8027006C(void);
 
 void func_80283660(s32 arg0) {
@@ -39,14 +39,14 @@ void func_80283660(s32 arg0) {
 
     func_8027003C();
     D_80045930.unk148 = arg0;
-    D_80045930.unk14C = D_8007AFF8->unk10C;
+    D_80045930.unk14C = gPlayerActor->unk10C;
     D_8007B008 = 0;
     func_8027206C(0, 0);
-    D_8007AFF8->unk44 = (D_8007AFF8->unk44 | 0x200208A) & ~0x10;
+    gPlayerActor->unk44 = (gPlayerActor->unk44 | 0x200208A) & ~0x10;
     r = func_801043F8(0x150, 2, 0);
-    D_8007AFF8->unk94 = r;
-    D_8007AFF8->unk92 = r >> 16;
-    D_8007B1A0 = func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92);
+    gPlayerActor->unk94 = r;
+    gPlayerActor->unk92 = r >> 16;
+    D_8007B1A0 = func_8010B5CC(gPlayerActor->unk94, gPlayerActor->unk92);
     D_8004EC26 = -1;
     D_8004EC83 = 0;
     func_8026F6BC(0x2B);
@@ -64,7 +64,7 @@ void func_80283660(s32 arg0) {
     o->unk58 = 0;
     o->unk65 = 0xD;
     o->unk78 = o->unk7C;
-    D_8007AFF8->unk9E = D_8007AFF8->unk5A;
+    gPlayerActor->unk9E = gPlayerActor->unk5A;
     o->unk68 = D_80033140;
     o->unk6C = D_8007B018[D_212078[0].unk68];
     o->unk70 = D_800337F4;
@@ -76,8 +76,8 @@ void func_80283660(s32 arg0) {
     o->unk4B = 0x1E;
     o->unk134 = 0;
     o->unk4C = 0xC;
-    func_80234B70(D_80033758);
-    func_80234B70(D_80033790);
+    vecNormalize(D_80033758);
+    vecNormalize(D_80033790);
     o->unk124 = D_28334C;
     func_8027006C();
 }
