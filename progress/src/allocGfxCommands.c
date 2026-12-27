@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gGfxBufferRemaining;
-extern s32 gGfxBufferPos;
+extern s32 gfxBufferRemaining;
+extern s32 gfxBufferPos;
 
 /* Bump-allocates count 8-byte Gfx commands from the display-list buffer, keeping two spare, or returns NULL if there is no room. */ s32 allocGfxCommands(s32 count) {
     s32 *__base_D_800569B8;
     s32 remaining;
     s32 block;
 
-    remaining = gGfxBufferRemaining - count;
+    remaining = gfxBufferRemaining - count;
     block = 0;
     if (remaining >= 2) {
-        __base_D_800569B8 = &gGfxBufferPos;
+        __base_D_800569B8 = &gfxBufferPos;
         block = (*__base_D_800569B8);
-        gGfxBufferRemaining = remaining;
+        gfxBufferRemaining = remaining;
         (*__base_D_800569B8) = block + (count * 8);
     }
     return block;

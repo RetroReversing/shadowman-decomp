@@ -33,7 +33,7 @@ extern AnimRow8128 gLevelInfo[];
 extern s32 gInputFlags, gInputPressed, gInputEffectLatched, currentLevel;
 extern AnimInput8128 slotObjects;
 extern AnimState8128 animSlotIndices, levelTarget;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 s32 levelTargetEffectFinished(void);
@@ -42,8 +42,8 @@ f32 sweepLevelTargetHeight(void *);
 f32 probeAimClearance(void *);
 
 void func_802C8128(void) {
-    s32 first = (s32)sweepLevelTargetHeight(stepperSoundPos);
-    s32 second = (s32)probeAimClearance(stepperSoundPos);
+    s32 first = (s32)sweepLevelTargetHeight(stepperSoundOrigin);
+    s32 second = (s32)probeAimClearance(stepperSoundOrigin);
     if (slotObjects.first != 0) {
         first = 0;
     }
@@ -54,11 +54,11 @@ void func_802C8128(void) {
     if ((gInputFlags & 0x80) && gInputEffectLatched == 0) {
         gInputEffectLatched = 1;
         if (animSlotIndices.anim == 0x43) {
-            queueEffectRequest((u8 *)stepperSoundPos - 0x24, &animSlotIndices, 0x5C, 10, 0, 2);
+            queueEffectRequest((u8 *)stepperSoundOrigin - 0x24, &animSlotIndices, 0x5C, 10, 0, 2);
         } else if (animSlotIndices.anim == 0x42) {
-            queueEffectRequest(stepperSoundPos - 0x24, &animSlotIndices, 0x5D, 10, 0, 2);
+            queueEffectRequest(stepperSoundOrigin - 0x24, &animSlotIndices, 0x5D, 10, 0, 2);
         } else {
-            queueEffectRequest(stepperSoundPos - 0x24, &animSlotIndices, 0x5B, 10, 0, 2);
+            queueEffectRequest(stepperSoundOrigin - 0x24, &animSlotIndices, 0x5B, 10, 0, 2);
         }
     }
     if ((u32)((u16)animSlotIndices.anim - 0x42) < 2U) {

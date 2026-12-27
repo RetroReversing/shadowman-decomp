@@ -14,7 +14,7 @@ extern s32 slotObjects[];
 extern Collision gSweepState;
 extern Player animSlotIndices;
 extern char levelTarget[], D_80075598[];
-extern Vec3 stepperSoundPos;
+extern Vec3 stepperSoundOrigin;
 
 void queueEffectRequest(void *, Player *, s32, s32, s32, s32);
 void sweepSegmentAgainstMesh(Vec3 *, Vec3 *, f32);
@@ -34,7 +34,7 @@ void func_802CB1D8(void) {
     Vec3 from, to;
     volatile Vec3 axis;
     Vec3 next;
-    Vec3 *pos = &stepperSoundPos;
+    Vec3 *pos = &stepperSoundOrigin;
     s32 left, right;
     s32 *status;
     s32 flags;
@@ -158,13 +158,13 @@ void func_802CB1D8(void) {
     flags = gInputFlags;
     if (flags & 4) {
         if (right && left) {
-            if (probeLevelTargetSweep(&stepperSoundPos) != 0.0f) {
-                queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &animSlotIndices, 0x1C, 0xA, 0x28, 2);
+            if (probeLevelTargetSweep(&stepperSoundOrigin) != 0.0f) {
+                queueEffectRequest((u8 *)&stepperSoundOrigin - 0x24, &animSlotIndices, 0x1C, 0xA, 0x28, 2);
             }
         }
     } else if ((flags & 8) && right && left) {
-        if (probeTargetGround(&stepperSoundPos) != 0.0f) {
-            queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &animSlotIndices, 0x1D, 0xA, 0x28, 2);
+        if (probeTargetGround(&stepperSoundOrigin) != 0.0f) {
+            queueEffectRequest((u8 *)&stepperSoundOrigin - 0x24, &animSlotIndices, 0x1D, 0xA, 0x28, 2);
         }
     }
 }

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 
 extern int (*D_80030EE0[])();
-void dispatchSlotHandler(s32 arg0, M2C_UNK arg1) {
-    D_80030EE0[arg0](arg1);
+/* Calls the handler registered in slot of the handler table with param. */ void dispatchSlotHandler(s32 slot, M2C_UNK param) {
+    D_80030EE0[slot](param);
 }

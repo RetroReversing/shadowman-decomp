@@ -12,11 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeParticleIfDone();                            /* extern */
+extern s32 entryFillValue;
 
-void func_8029E488(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) == 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-        freeParticleIfDone();
-    }
+/* Packs four byte values into entryFillValue, with byte3 in the top byte and byte0 in the bottom. */ void setEntryFillValue(s32 byte0, s32 byte3, s32 byte2, s32 byte1) {
+    entryFillValue = (byte3 << 0x18) | ((byte2 & 0xFF) << 0x10) | ((byte1 & 0xFF) << 8) | (byte0 & 0xFF);
 }

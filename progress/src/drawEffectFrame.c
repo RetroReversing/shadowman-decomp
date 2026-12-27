@@ -4,7 +4,7 @@ s32 effectGetHandle(s32 arg0);
 s32 effectSampleTexture(s32 arg0, f32 arg1);
 f32 effectRampScale(void *arg0, f32 arg1, f32 arg2);
 s32 makeDirectionMatrix(void *arg0, void *arg1);
-void func_8025DCDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void setEntryFillValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void drawEffectObject(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 typedef struct {
@@ -46,7 +46,7 @@ void drawEffectFrame(void *emitter) {
             sprite.y = *(f32 *)0x216410;
             sprite.scale = effectRampScale(emitter, 1.0f, 0.95f);
             makeDirectionMatrix((u8 *)emitter + 0x6C, sprite.matrix);
-            func_8025DCDC(frame, frame, frame, frame);
+            setEntryFillValue(frame, frame, frame, frame);
             drawEffectObject(&sprite, 6, 0x46, -1);
         }
     }

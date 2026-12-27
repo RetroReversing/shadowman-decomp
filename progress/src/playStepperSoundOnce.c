@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playPositionalSound();
 extern char gStepperSoundSlots[];
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 
 /* Starts the stepper sound for slot index if it is not already playing (slot holds -1); stores the sound handle in the slot. */ void playStepperSoundOnce(s32 arg0) {
     char *slots;
@@ -23,6 +23,6 @@ extern char stepperSoundPos[];
     slots = gStepperSoundSlots;
     slot = (arg0 * 4) + slots;
     if (*slot == -1) {
-        *slot = playPositionalSound(0x1DF, stepperSoundPos, 0);
+        *slot = playPositionalSound(0x1DF, stepperSoundOrigin, 0);
     }
 }

@@ -44,7 +44,7 @@ void func_80260474(void);
 s32 trackedObjectHasStatus(s32);
 void releaseTrackedObject(s32);
 void releaseSlotObjects(void);
-void func_8029E488(Actor472C *);
+void expireParticleIfFaded(Actor472C *);
 void spawnSlotObject(s32, s32);
 void spawnTargetSplash(void);
 void releaseEntityObject(void *);
@@ -104,7 +104,7 @@ void *sceneRunCommand(Command472C *cmd)
     case 4: {
         Actor472C *actor = D_8007C850;
         actor->unk54 = 0;
-        func_8029E488(actor);
+        expireParticleIfFaded(actor);
         return cmd->next;
     }
     case 5:

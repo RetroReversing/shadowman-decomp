@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,10 +11,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playPositionalSound(M2C_UNK, s32, M2C_UNK);       /* extern */
-extern s32 gFragState;
+M2C_UNK freeParticleIfDone();                            /* extern */
 
-void func_8024FF78(void *arg0) {
-    playPositionalSound(-1, M2C_FIELD(arg0, s32 *, 8) + 0x24, 0);
-    gFragState = 1;
+/* Frees the particle once its timer at 0x54 has run out. */
+void freeExpiredParticle(void *particle) {
+    if (M2C_FIELD(particle, f32 *, 0x54) <= 0.0f) {
+        freeParticleIfDone(particle);
+    }
 }

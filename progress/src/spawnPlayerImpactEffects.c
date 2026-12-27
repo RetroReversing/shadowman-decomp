@@ -5,7 +5,7 @@ extern s32 gWeaponTable;
 extern s32 D_80033A00;
 extern s32 D_80033A1C;
 extern s32 gPlayerMotion;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern s32 matrixBank;
 extern u8 *gPlayerActor;
 /* Spawns a spark burst and a surface effect at the player's feet, and charges the player's weapon-linked counter for the effect. */ void spawnPlayerImpactEffects(void)
@@ -18,7 +18,7 @@ extern u8 *gPlayerActor;
   u8 *weaponTableBase;
   burstPointPtr = burstPoint;
   transformPointByMatrix(matrixBank, D_80033A00, &D_80033A1C, burstPointPtr, *((f32 *) 0x214D88), *((f32 *) 0x214D8C), 0);
-  spawnSparkParticleBurst(&stepperSoundPos, burstPointPtr);
+  spawnSparkParticleBurst(&stepperSoundOrigin, burstPointPtr);
   weaponTableBase = (u8 *) (&gWeaponTable);
   weaponEntry = (u8 *) ((gPlayerActor[0x40] * 0x6C) + weaponTableBase);
   effectScale = (f32) (weaponEntry[0x24] * 0x64);

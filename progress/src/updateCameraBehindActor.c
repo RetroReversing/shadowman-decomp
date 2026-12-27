@@ -60,7 +60,7 @@ extern s32 lastImageBankFlags;
 extern s32 gSweepMesh;
 extern Animation animSlotIndices;
 extern Camera levelTarget;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern Vec effectTargetTravel;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
@@ -244,7 +244,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
-      arg = stepperSoundPos;
+      arg = stepperSoundOrigin;
       spawnSurfaceEffect(1000.0f, arg, 3, 0);
       queueEffectRequest(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }

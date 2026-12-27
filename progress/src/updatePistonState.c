@@ -8,7 +8,7 @@ typedef struct { u8 p0[8]; Obj53F08 *obj; } Arg53F08;
 void pushNearbyObjects(Obj53F08 *, f32);
 void mtxMulPoint(f32, f32, f32, Vec53F08 *, void *);
 f32 vecDistance(void *, Vec53F08 *);
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 
 /* Runs a piston-style platform: waits for its trigger, lowers while the player stands near, then rises again once the player moves away. */ void updatePistonState(Arg53F08 *arg) {
     Obj53F08 *obj = arg->obj;
@@ -49,7 +49,7 @@ extern char stepperSoundPos[];
         }
         break;
     case 3:
-        if (vecDistance(stepperSoundPos, &piston->pos) < *(f32 *)0x2033F8) {
+        if (vecDistance(stepperSoundOrigin, &piston->pos) < *(f32 *)0x2033F8) {
             piston->state = 4;
         }
         break;
@@ -61,12 +61,12 @@ extern char stepperSoundPos[];
         }
         break;
     case 5:
-        if (vecDistance(stepperSoundPos, &piston->pos) > *(f32 *)0x2033FC) {
+        if (vecDistance(stepperSoundOrigin, &piston->pos) > *(f32 *)0x2033FC) {
             piston->state = 6;
         }
         break;
     case 6:
-        if (vecDistance(stepperSoundPos, &piston->pos) > *(f32 *)0x203400) {
+        if (vecDistance(stepperSoundOrigin, &piston->pos) > *(f32 *)0x203400) {
             obj->home.y += piston->up * gMotionStep;
             if (piston->b.y <= obj->home.y) {
                 obj->home.y = piston->b.y;

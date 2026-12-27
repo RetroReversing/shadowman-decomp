@@ -41,7 +41,7 @@ typedef struct {
     f32 unk_4;
 } EffectTime;
 void buildRotationMatrix(f32 *, f32 *);
-void func_8025DCDC(u8, u8, u8, u8);
+void setEntryFillValue(u8, u8, u8, u8);
 void drawEffectObject(EffectDraw *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
@@ -112,7 +112,7 @@ void drawEffectPart(EffectObj *effect)
                 }
                 color = t;
             }
-            func_8025DCDC(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
+            setEntryFillValue(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
             drawEffectObject(&draw, 6, 0x46, 0);
         }
     }

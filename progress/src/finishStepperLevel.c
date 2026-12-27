@@ -1,6 +1,6 @@
 extern s32 tickStepperTimer();
 extern void setGameFlag(s32);
-extern void func_802422FC(void);
+extern void initLevelFlags(void);
 extern void visitPointBuckets(s32, void *);
 extern char D_25B474[];
 extern s16 D_8006A9D4;
@@ -12,11 +12,11 @@ extern s32 currentLevel;
         switch (currentLevel) {
         case 0xC:
             setGameFlag(0x63);
-            func_802422FC();
+            initLevelFlags();
             break;
         case 0xE:
             setGameFlag(0x64);
-            func_802422FC();
+            initLevelFlags();
             break;
         }
         visitPointBuckets(0x10000, D_25B474);

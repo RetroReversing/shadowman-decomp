@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK playPositionalSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK dispatchSlotHandler(M2C_UNK, M2C_UNK);            /* extern */
 extern u16 gEffectFlags;
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 
 /* Plays the stepper sound (0xEC) at the stepper sound position and sends slot 5 its 1000-unit handler, unless effect flag 4 is set. */ void playStepperSound(void) {
     if (!(gEffectFlags & 4)) {
-        playPositionalSound(0xEC, &stepperSoundPos, 0);
+        playPositionalSound(0xEC, &stepperSoundOrigin, 0);
         dispatchSlotHandler(5, 0x3E8);
     }
 }

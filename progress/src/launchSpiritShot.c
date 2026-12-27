@@ -19,7 +19,7 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern Hdr668BC animSlotIndices;
 extern char levelTarget[];
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern f32 D_8007559C[3][3];
 extern Vec668BC gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
@@ -74,7 +74,7 @@ static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
         if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &origin, 1.0f);
         } else {
-            sweepSegmentAgainstMesh(stepperSoundPos, &origin, 1.0f);
+            sweepSegmentAgainstMesh(stepperSoundOrigin, &origin, 1.0f);
         }
         if (gSweepState.active != 0) {
             origin.x = gSweepState.x;

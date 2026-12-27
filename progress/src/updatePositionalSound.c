@@ -3,7 +3,7 @@ s32 queueSoundRequest(u8, s16, s32, s32, s32, f32);
 f32 calcSoundFalloff();
 s32 transformStepPoint(void *, s32);
 s32 stopSoundHandle();
-s32 moveNodeToBucket();
+s32 moveNodeToListHead();
 extern char D_8001E5B0[];
 extern s32 gPointListD;
 extern s32 gPointBuckets;
@@ -57,7 +57,7 @@ inline static s32 inline_fn(void *arg0)
         if ((temp_a0 & 0x7F0000) != 0x7F0000)
         {
           var_a1 = *((s32 *) (((2 * (((s32) (temp_a0 << 9)) >> 0x19)) * 2) + gPointBuckets));
-          moveNodeToBucket(arg0, var_a1);
+          moveNodeToListHead(arg0, var_a1);
         }
       }
     }
@@ -74,7 +74,7 @@ inline static s32 inline_fn(void *arg0)
         if ((temp_v0_3 & 0x7F0000) != 0x7F0000)
         {
           var_a1 = gPointListD;
-          moveNodeToBucket(arg0, var_a1);
+          moveNodeToListHead(arg0, var_a1);
         }
       }
     }

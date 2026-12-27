@@ -141,7 +141,7 @@ extern s32 D_800331B8;
 extern s32 D_80033620;
 extern s32 D_800337F4;
 extern s32 D_80033148;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern u32 gFragDecaySteps;
 extern u16 D_80052776;
 extern f32 D_80075590;
@@ -224,7 +224,7 @@ void func_80282AB0(void) {
     gPlayerWeaponState = t;
     if (gPointDoneFlags.m3 == 0) {
         if (D_8004EC26 == -1) {
-            gPlayerMotion->m1C = headingBetween(&gPlayerMotion->m24, &stepperSoundPos);
+            gPlayerMotion->m1C = headingBetween(&gPlayerMotion->m24, &stepperSoundOrigin);
             return;
         }
         t->m128 = 1;

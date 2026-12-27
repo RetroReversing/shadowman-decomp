@@ -24,7 +24,7 @@ extern s32 gPendingLockOnTargets[];
 extern EffectEntries animSlotIndices;
 extern EffectState gSweepState;
 extern CameraInfo levelTarget;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
 extern WeaponInfo gLevelInfo[];
@@ -119,7 +119,7 @@ void func_80264698(s32 mode)
             if (spawnTriggersDisabled != 0) {
                 sweepSegmentAgainstMesh(&levelTarget, &position, 1.0f);
             } else {
-                sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
+                sweepSegmentAgainstMesh(stepperSoundOrigin, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;
@@ -142,7 +142,7 @@ void func_80264698(s32 mode)
             if (spawnTriggersDisabled != 0) {
                 sweepSegmentAgainstMesh(&levelTarget, &position, 1.0f);
             } else {
-                sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
+                sweepSegmentAgainstMesh(stepperSoundOrigin, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;

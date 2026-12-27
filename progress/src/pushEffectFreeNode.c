@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gEffectFreeList;
 
-void func_8023C43C(void *arg0) {
+void pushEffectFreeNode(void *arg0) {
     void *temp_v1;
 
     temp_v1 = gEffectFreeList;

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 vecDistance(M2C_UNK *, s32);                  /* extern */
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 extern s32 D_80075B3C;
 
 /* If the stepper's home point is within the 0x2031A0 range of the stepper sound position, increments D_80075B3C. */ void countStepperNearSound(void *stepperArg) {
-    if (vecDistance(&stepperSoundPos, M2C_FIELD(stepperArg, s32 *, 8) + 0x24) < *(f32 *)0x2031A0) {
+    if (vecDistance(&stepperSoundOrigin, M2C_FIELD(stepperArg, s32 *, 8) + 0x24) < *(f32 *)0x2031A0) {
         D_80075B3C += 1;
     }
 }

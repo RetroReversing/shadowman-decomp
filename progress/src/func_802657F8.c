@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK runSweepProbe(M2C_UNK *, s32);              /* extern */
 extern s32 D_800453D8;
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 
 void func_802657F8(void) {
-    runSweepProbe(&stepperSoundPos, D_800453D8);
+    runSweepProbe(&stepperSoundOrigin, D_800453D8);
 }

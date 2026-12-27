@@ -1,5 +1,5 @@
 void buildRotationMatrixFromAngles(f32 *, f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
@@ -111,7 +111,7 @@ void spawnBeamEffects(void *arg0)
             scale = *(f32 *)0x216A8C;
             f.scale = scale - ((a->elapsed / a->duration) * scale);
             buildRotationMatrixFromAngles(&f.to.x, f.rotMatrix);
-            func_8025DCDC(level, level, level, level);
+            setEntryFillValue(level, level, level, level);
             drawEffectObject(f.displayBuf, 6, 0x46, -1);
             f.to.x = f.to.x + *(f32 *)0x216A90;
             f.to.y = f.to.y + *(f32 *)0x216A90;

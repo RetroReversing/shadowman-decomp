@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x16]; s16 unk16; u8 pad18; s8 unk19; } S75510;
 typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 unk1E8[12]; } SBF58;
 typedef struct { u8 pad[8]; void (*unk8)(s32); u8 padC[8]; } SC440;
 void queueStepperSound(s32, s16, s32, s32);
-s32 func_80108B80(void);
+s32 isMusicChangePending(void);
 void waitPiDmaDone(void);
 void resetLevelStreamSlots(void);
 void releaseCacheSlotsByOwner(s32);
@@ -78,7 +78,7 @@ s32 resetLevelRuntime(void) {
         cameraState = 0;
     }
     flushCacheEntries(1);
-    if (func_80108B80() == 0) {
+    if (isMusicChangePending() == 0) {
         queueStepperSound(0x32, D_8007BF56, 1, 0x7F);
     }
     D_8007BF54 = -1;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,8 +14,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK resetFragChannels();                            /* extern */
 extern s32 gLevelCueCount;
 
-s32 func_802D3DE4(s32 arg0) {
+/* Clears the level cue count to -1, resets the fragment channels, and returns cmdPos advanced by one word. */
+s32 resetLevelCueAndAdvance(s32 cmdPos) {
     gLevelCueCount = -1;
     resetFragChannels();
-    return arg0 + 4;
+    return cmdPos + 4;
 }

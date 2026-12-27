@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK unlinkPointNode(void *);                      /* extern */
-M2C_UNK func_8023C43C(s32);                         /* extern */
+M2C_UNK pushEffectFreeNode(s32);                         /* extern */
 
-void func_8025BF58(void *arg0) {
-    func_8023C43C(M2C_FIELD(arg0, const s32 *, 8));
-    unlinkPointNode(arg0);
+/* Unlinks a fragment node from its list and pushes the sub-node at its +8 field onto the effect free list. */ /* Unlinks a fragment node from its list, pushes it onto the effect free list, and clears its +8 field. */ void releaseFragmentNode(void *node) {
+    pushEffectFreeNode(M2C_FIELD(node, const s32 *, 8));
+    unlinkPointNode(node);
 }

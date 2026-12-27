@@ -17,9 +17,9 @@ extern M2C_UNK D_2363A0;
 extern M2C_UNK sweepNormalY;
 extern s32 D_8005EA58;
 
-s32 runSweepProbe(s32 arg0, s32 arg1) {
-    D_8005EA58 = arg0;
-    M2C_FIELD(&sweepNormalY, s32 *, 4) = arg1;
+/* Stores the sweep probe's position and radius in the sweep globals, then runs the probe over the target points. */ s32 runSweepProbe(s32 probePos, s32 probeRadius) {
+    D_8005EA58 = probePos;
+    M2C_FIELD(&sweepNormalY, s32 *, 4) = probeRadius;
     forEachTargetPoint(&D_2363A0);
     return 1;
 }

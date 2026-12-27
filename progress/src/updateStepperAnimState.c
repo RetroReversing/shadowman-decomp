@@ -6,7 +6,7 @@ typedef struct { u32 state; s32 timer; } State8024B4B0;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; f32 mtx[9]; V3 origin; Def8024B4B0 *def; Part8024B4B0 *part; State8024B4B0 *state; } Obj8024B4B0;
 typedef struct { u8 pad[8]; Obj8024B4B0 *obj; } Arg8024B4B0;
 extern s32 gFragDecaySteps;
-extern V3 stepperSoundPos;
+extern V3 stepperSoundOrigin;
 void playPositionalSound(s16, s32, s32);
 f32 vecDistance(V3 *, V3 *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
@@ -24,7 +24,7 @@ void mtxMulPoint(f32, f32, f32, void *, void *);
     p.x += obj->origin.x;
     p.y += obj->origin.y;
     p.z += obj->origin.z;
-    distToStepper = vecDistance(&stepperSoundPos, &p);
+    distToStepper = vecDistance(&stepperSoundOrigin, &p);
     switch (stepState->state) {
     case 0:
         if (distToStepper < obj->def->range * *(f32 *)0x202E60) {

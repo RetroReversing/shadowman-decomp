@@ -41,7 +41,7 @@ extern S2DBD0 slotObjects[];
 extern S7DB78 pendingLevel;
 extern u8 spiritEmitterActive[];
 extern s32 stepperPointEffect[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern u8 animSlotIndices[];
 extern s32 anchorMatrixIndexA;
 extern s32 anchorMatrixIndexB;
@@ -200,11 +200,11 @@ void func_8026BA68(s32 arg0) {
         }
         if (r == -6 || pendingLevel.unk9 == 1) {
             if (stepperPointEffect[arg0] == 0) {
-                stepperPointEffect[arg0] = queuePointEffect(stepperSoundPos, 0x7F, D_216C56);
+                stepperPointEffect[arg0] = queuePointEffect(stepperSoundOrigin, 0x7F, D_216C56);
             }
             emitEntryEffectPair(arg0);
             if (pendingLevel.unk48[arg0] == 1) {
-                spawnSizedParticle(stepperSoundPos, 2.0f, pendingLevel.e[arg0].f6C * 300.0f, (u32)(pendingLevel.e[arg0].f6C * 250.0f) & 0xFF,
+                spawnSizedParticle(stepperSoundOrigin, 2.0f, pendingLevel.e[arg0].f6C * 300.0f, (u32)(pendingLevel.e[arg0].f6C * 250.0f) & 0xFF,
                               (u32)(pendingLevel.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;

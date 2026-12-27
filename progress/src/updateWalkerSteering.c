@@ -10,7 +10,7 @@ s32 updateWalkerPath(void *, s32);
 s16 findNearestPathNode(Vec3 *, f32);
 extern Node *pathNodeArray;
 extern Actor *gPlayerMotion;
-extern Vec3 stepperSoundPos;
+extern Vec3 stepperSoundOrigin;
 extern s16 lastNearestNode;
 
 /* Walks toward the destination along the path nodes and turns toward it; returns 1 once the goal node is reached. */ s32 updateWalkerSteering(Walker *walker) {
@@ -22,7 +22,7 @@ extern s16 lastNearestNode;
     f32 bias, min, max, dot, turn;
 
     if (walker->goal == -2) {
-        walker->goal = lastNearestNode = findNearestPathNode(&stepperSoundPos, 2000.0f);
+        walker->goal = lastNearestNode = findNearestPathNode(&stepperSoundOrigin, 2000.0f);
     }
     bias = 1.0f;
     if (walker->goal < 0) {

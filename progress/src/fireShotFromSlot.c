@@ -21,7 +21,7 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern Obj_6554C animSlotIndices;
 extern u8 levelTarget[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern Mtx_6554C D_80075598;
 extern Vec3_6554C gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
@@ -84,7 +84,7 @@ void fireShotFromSlot(s32 slot) {
         if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &pos, 1.0f);
         } else {
-            sweepSegmentAgainstMesh(stepperSoundPos, &pos, 1.0f);
+            sweepSegmentAgainstMesh(stepperSoundOrigin, &pos, 1.0f);
         }
         if (gSweepState.active != 0) {
             pos.x = gSweepState.pos.x;

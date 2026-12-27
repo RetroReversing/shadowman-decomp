@@ -29,7 +29,7 @@ extern void requestDmaSync(void *);
 extern void mtxMulPoint(f32, f32, f32, void *, void *);
 extern f32 distanceSquared3d(void *, void *);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-extern void func_8024C030(void *);
+extern void releaseTransitionObject(void *);
 extern void setMenuCursorToObject(s16);
 extern void func_80263020(void *, void *, void *);
 extern void dispatchSlotHandler(s32, s32);
@@ -62,7 +62,7 @@ extern u8 animSlotIndices[];
 extern u8 levelTarget[];
 extern u8 D_80075598[];
 extern u8 gMenuState[];
-extern TransitionVector stepperSoundPos;
+extern TransitionVector stepperSoundOrigin;
 inline static u8 *inline_fn()
 {
   return &D_25EB34;
@@ -89,7 +89,7 @@ inline static u8 *inline_fn()
   }
   if (transition->state == 0)
   {
-    playerPos = &stepperSoundPos;
+    playerPos = &stepperSoundOrigin;
     if (!(distanceSquared3d(playerPos, &data->origin) < (*((f32 *) 0x202EEC))))
     {
       return;
@@ -233,7 +233,7 @@ inline static u8 *inline_fn()
     }
     recordObjImpact(data, 0);
   }
-  func_8024C030(transition);
+  releaseTransitionObject(transition);
   if (transition->type != 0x13)
   {
     setMenuCursorToObject(transition->type);

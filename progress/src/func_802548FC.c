@@ -28,7 +28,7 @@ extern Clock gFragTimeSteps;
 extern s32 activeModelSlot;
 extern s32 currentLevel;
 extern f32 gMotionStep;
-extern Vec3f stepperSoundPos;
+extern Vec3f stepperSoundOrigin;
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
     f32 x = in->x;
@@ -60,7 +60,7 @@ void func_802548FC(Actor *arg0) {
     s32 i;
     SlideDef *d;
 
-    if (distanceSquared3d(&stepperSoundPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
+    if (distanceSquared3d(&stepperSoundOrigin, obj) < 40000.0f && door->open == 0 && door->state != 1) {
         D_8002DC40 = 1;
     }
     if (arg0->id == 0x12A && door->state == 3) {
@@ -302,7 +302,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                vecDistance(&stepperSoundPos, obj) > 200.0f && !(near & 0xFF)) {
+                vecDistance(&stepperSoundOrigin, obj) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 func_8026E9C4(obj, 0);
             }
@@ -558,7 +558,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                vecDistance(&stepperSoundPos, &door->pos) > 200.0f && !(near & 0xFF)) {
+                vecDistance(&stepperSoundOrigin, &door->pos) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 door->t = 1.0f;
                 updateFragmentImpact(&door->pos, 0);

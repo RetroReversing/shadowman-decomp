@@ -14,7 +14,7 @@ typedef struct {
     FragmentObj *obj;
 } FragmentArg;
 
-extern u32 gFragState;
+extern u32 gFragmentSoundActive;
 extern f32 gFragSpinX;
 extern f32 gFragSpinY;
 extern f32 gFragSpinZ;
@@ -29,12 +29,12 @@ void stepFragment(FragmentArg *arg0) {
     FragmentObj *obj = arg0->obj;
 
     if (obj->triggered != 0) {
-        gFragState = 1;
+        gFragmentSoundActive = 1;
     }
-    if (gFragState >= 5) {
+    if (gFragmentSoundActive >= 5) {
         goto end;
     }
-    goto *jtbl_203168[gFragState];
+    goto *jtbl_203168[gFragmentSoundActive];
 case_a:
     {
         f32 launchVelX = *(f32 *)0x20317C;
@@ -49,7 +49,7 @@ case_a:
             recordObjImpact(obj, 1);
         }
         obj->triggered = 0;
-        gFragState++;
+        gFragmentSoundActive++;
         obj->flags &= 0xFFFE;
     }
     goto end;
@@ -64,7 +64,7 @@ case_b:
         obj->velY -= gMotionStep;
         if (obj->posY <= *(f32 *)0x203188) {
             obj->posY = *(f32 *)0x203188;
-            gFragState++;
+            gFragmentSoundActive++;
         }
     }
     goto end;
@@ -77,7 +77,7 @@ case_c:
         obj->spinX = 0.0f;
         obj->spinY = 0.0f;
         obj->spinZ = 0.0f;
-        gFragState = 1;
+        gFragmentSoundActive = 1;
         obj->posX = respawnX;
         obj->posY = respawnY;
         obj->posZ = respawnZ;

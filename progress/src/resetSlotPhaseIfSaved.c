@@ -12,10 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK breakActorIntoFragments(s32);                         /* extern */
-M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
+extern s32 slotPhase;
+extern s32 savedSlotValue;
+extern s32 slotBaseValue;
 
-void func_8024F89C(s32 arg0) {
-    setGameFlag(0xA0);
-    breakActorIntoFragments(arg0);
+void resetSlotPhaseIfSaved(void) {
+    if (savedSlotValue >= 3) {
+        slotPhase = 2;
+        savedSlotValue = slotBaseValue;
+    }
 }

@@ -42,7 +42,7 @@ s32 startNearbyPathNodeTravel(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 currentLevel;
 extern f32 gMotionStep;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -65,7 +65,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
     case 3:
         pos = &obj->pos;
         {
-      f32 dist = vecDistance(stepperSoundPos, pos);
+      f32 dist = vecDistance(stepperSoundOrigin, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < dist)
       {

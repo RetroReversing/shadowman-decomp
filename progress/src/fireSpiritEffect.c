@@ -25,7 +25,7 @@ extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern Hdr65B68 animSlotIndices;
 extern char levelTarget[];
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern f32 D_8007559C[3][3];
 extern Vec65B68 gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
@@ -82,7 +82,7 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
         if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &spawnPos, 1.0f);
         } else {
-            sweepSegmentAgainstMesh(stepperSoundPos, &spawnPos, 1.0f);
+            sweepSegmentAgainstMesh(stepperSoundOrigin, &spawnPos, 1.0f);
         }
         if (gSweepState.active != 0) {
             spawnPos.x = gSweepState.x;
@@ -102,5 +102,5 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     if (musicCueReached() == 0) {
         func_80109DB4(1);
     }
-    playSpiritSound(stepperSoundPos, 0x44);
+    playSpiritSound(stepperSoundOrigin, 0x44);
 }

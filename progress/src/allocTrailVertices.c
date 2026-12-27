@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK allocGfxCommands(s32);                         /* extern */
-extern s32 gGfxBufferPos;
+extern s32 gfxBufferPos;
 
 /* Reserves display-list words for a trail's vertices (two words each), first padding to 16-byte alignment when the global cursor is misaligned. */ void allocTrailVertices(s32 vertexCount) {
-    if (gGfxBufferPos & 0xF) {
+    if (gfxBufferPos & 0xF) {
         allocGfxCommands(1);
     }
     allocGfxCommands(vertexCount * 2);

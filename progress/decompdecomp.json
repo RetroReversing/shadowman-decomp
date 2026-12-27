@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798347025.2040162,
- "revision": 52300,
+ "saved_at": 1798349386.611805,
+ "revision": 52316,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -862,7 +862,7 @@
   },
   "39132:2148568284": {
    "vram": 2148568284,
-   "function": "func_80108CDC",
+   "function": "decrementBlockCacheRefs",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1658,7 +1658,7 @@
   },
   "31767352:2149957464": {
    "vram": 2149957464,
-   "function": "func_8025BF58",
+   "function": "releaseFragmentNode",
    "toolchain": "gcc-2.8.1-pm-sn-as",
    "flags": [
     "-G0",
@@ -2374,7 +2374,7 @@
   },
   "19616:2148548768": {
    "vram": 2148548768,
-   "function": "func_801040A0",
+   "function": "sumSlotListCounts",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3259,7 +3259,7 @@
   },
   "31637532:2149827644": {
    "vram": 2149827644,
-   "function": "func_8023C43C",
+   "function": "pushEffectFreeNode",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -3364,7 +3364,7 @@
   },
   "31718232:2149908344": {
    "vram": 2149908344,
-   "function": "func_8024FF78",
+   "function": "startFragmentSound",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4174,7 +4174,7 @@
   },
   "32039016:2150229128": {
    "vram": 2150229128,
-   "function": "func_8029E488",
+   "function": "expireParticleIfFaded",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4339,7 +4339,7 @@
   },
   "32063648:2150253760": {
    "vram": 2150253760,
-   "function": "func_802A44C0",
+   "function": "freeExpiredParticle",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4354,7 +4354,7 @@
   },
   "32059700:2150249812": {
    "vram": 2150249812,
-   "function": "func_802A3554",
+   "function": "releaseParticleIfExpired",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5044,7 +5044,7 @@
   },
   "32212472:2150402584": {
    "vram": 2150402584,
-   "function": "func_802C8A18",
+   "function": "resetSlotPhaseIfSaved",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -5651,7 +5651,7 @@
   },
   "81344:2148610496": {
    "vram": 2148610496,
-   "function": "func_801131C0",
+   "function": "setParamValue",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -6532,7 +6532,7 @@
     "-mfp64"
    ],
    "timeout": 20,
-   "function": "func_802BA4F8",
+   "function": "shiftCameraAndUpdateSlots",
    "vram": 2150343928
   },
   "93696:2148622848": {
@@ -7171,12 +7171,12 @@
     "-mhard-float",
     "-mfp64"
    ],
-   "function": "func_80103298",
+   "function": "bootIdleLoop",
    "vram": 2148545176
   },
   "32140752:2150330864": {
    "vram": 2150330864,
-   "function": "func_802B71F0",
+   "function": "advancePosition",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -7322,7 +7322,7 @@
     "-mfp64"
    ],
    "timeout": 20,
-   "function": "func_802D3C90",
+   "function": "queuePendingSpawnFromEntry",
    "vram": 2150448272
   },
   "37224:2148566376": {
@@ -11967,10 +11967,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80103298": {
+  "bootIdleLoop": {
    "vram": 2148545176,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_801032CC": {
    "vram": 2148545228,
@@ -12057,10 +12057,10 @@
    "matched_by": "claude-opus-max-1",
    "readable": true
   },
-  "func_801040A0": {
+  "sumSlotListCounts": {
    "vram": 2148548768,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "getMaxSlotListValue": {
    "vram": 2148548820,
@@ -12140,7 +12140,7 @@
   "loadBlobChunk": {
    "vram": 2148551040,
    "matched_by": "claude-haiku-low-1",
-   "readable": false
+   "readable": true
   },
   "func_801049B4": {
    "vram": 2148551092,
@@ -12591,7 +12591,7 @@
   "allocSoundRequest": {
    "vram": 2148567252,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "sendSoundRequest": {
    "vram": 2148567304,
@@ -12613,20 +12613,20 @@
    "matched_by": "codex-gpt-6-luna-low-1",
    "readable": true
   },
-  "func_80108B80": {
+  "isMusicChangePending": {
    "vram": 2148567936,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "cacheAdpcmBlock": {
    "vram": 2148567988,
    "matched_by": "permuter",
    "readable": true
   },
-  "func_80108CDC": {
+  "decrementBlockCacheRefs": {
    "vram": 2148568284,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80108D10": {
    "vram": 2148568336,
@@ -13119,8 +13119,7 @@
   "alHeapInit": {
    "vram": 2148593440,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_00FB20/alHeapInit.c"
+   "readable": true
   },
   "alUnlink": {
    "vram": 2148593504,
@@ -13504,11 +13503,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801131C0": {
+  "setParamValue": {
    "vram": 2148610496,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_013DC0/func_801131C0.c"
+   "readable": true
   },
   "initSynFxSlot": {
    "vram": 2148610560,
@@ -14452,10 +14450,10 @@
    "matched_by": "claude-haiku-low-2",
    "readable": true
   },
-  "func_8021E2EC": {
+  "resetGfxBufferForFrame": {
    "vram": 2149704428,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "allocVertexScratch": {
    "vram": 2149704480,
@@ -14950,10 +14948,10 @@
    "matched_by": "claude-haiku-low-8",
    "readable": true
   },
-  "func_80228400": {
+  "queueDefaultEffectMessage": {
    "vram": 2149745664,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_80228434": {
    "vram": 2149745716,
@@ -16010,7 +16008,7 @@
   "runSweepProbe": {
    "vram": 2149803036,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80236450": {
    "vram": 2149803088,
@@ -16298,10 +16296,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "moveNodeToBucket": {
+  "moveNodeToListHead": {
    "vram": 2149815252,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "allocPointNode": {
    "vram": 2149815304,
@@ -16499,7 +16497,7 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_8023C43C": {
+  "pushEffectFreeNode": {
    "vram": 2149827644,
    "matched_by": "autopilot",
    "readable": false
@@ -16789,11 +16787,10 @@
    "matched_by": "claude-sonnet-5-5-low-1",
    "readable": true
   },
-  "func_802422FC": {
+  "initLevelFlags": {
    "vram": 2149851900,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false,
-   "build": "src/code_8021D4C0_1E31EDC/func_802422FC.c"
+   "readable": true
   },
   "func_80242330": {
    "vram": 2149851952,
@@ -17279,7 +17276,7 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_80247914": {
+  "maybeStartTargetSpin": {
    "vram": 2149873940,
    "matched_by": "codex-gpt-6-luna-low-1",
    "readable": false
@@ -17496,10 +17493,10 @@
    "matched_by": "opencode-hy4-flash-10",
    "readable": true
   },
-  "func_8024C030": {
+  "releaseTransitionObject": {
    "vram": 2149892144,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateVendorActor": {
    "vram": 2149892192,
@@ -17677,10 +17674,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8024F89C": {
+  "breakActorAndSetFlag": {
    "vram": 2149906588,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "breakActorAndSetKindFlag": {
    "vram": 2149906636,
@@ -17702,10 +17699,10 @@
    "matched_by": "opencode-deepseek-v4.1-flash-6",
    "readable": true
   },
-  "func_8024FF78": {
+  "startFragmentSound": {
    "vram": 2149908344,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateFragmentRise": {
    "vram": 2149908396,
@@ -18215,10 +18212,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_8025BF58": {
+  "releaseFragmentNode": {
    "vram": 2149957464,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "loadLevel": {
    "vram": 2149957520,
@@ -18355,10 +18352,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_8025DCDC": {
+  "setEntryFillValue": {
    "vram": 2149965020,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setEffectEntryAlphas": {
    "vram": 2149965068,
@@ -18538,7 +18535,7 @@
   "playStepperArrivalSound": {
    "vram": 2149975820,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "releaseNearbyStepper": {
    "vram": 2149975872,
@@ -18772,11 +18769,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80263DC8": {
+  "setCameraViewPair": {
    "vram": 2149989832,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_80255E40/func_80263DC8.c"
+   "readable": true
   },
   "updateFollowCamera": {
    "vram": 2149989884,
@@ -19094,7 +19090,7 @@
   "dispatchSlotHandler": {
    "vram": 2150010476,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetOverlayFields": {
    "vram": 2150010524,
@@ -21717,10 +21713,10 @@
    "matched_by": "manual-33d54026021c44aa",
    "readable": true
   },
-  "func_8029E488": {
+  "expireParticleIfFaded": {
    "vram": 2150229128,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnDebrisCloud": {
    "vram": 2150229180,
@@ -21948,10 +21944,10 @@
    "matched_by": "manual-b72ba17dffd445f6",
    "readable": false
   },
-  "func_802A3554": {
+  "releaseParticleIfExpired": {
    "vram": 2150249812,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnTrailParticle": {
    "vram": 2150249864,
@@ -21993,10 +21989,10 @@
    "matched_by": "manual-f12f6ed2abff4285",
    "readable": false
   },
-  "func_802A44C0": {
+  "freeExpiredParticle": {
    "vram": 2150253760,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnTargetSplash": {
    "vram": 2150253812,
@@ -22965,11 +22961,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_802B71F0": {
+  "advancePosition": {
    "vram": 2150330864,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_802947B4_1EA6DD0/func_802B71F0.c"
+   "readable": true
   },
   "allocFreeObject": {
    "vram": 2150330916,
@@ -23136,10 +23131,10 @@
    "matched_by": "claude-haiku-low-1",
    "readable": false
   },
-  "func_802BA4F8": {
+  "shiftCameraAndUpdateSlots": {
    "vram": 2150343928,
    "matched_by": "codex-gpt-6-luna-low-4",
-   "readable": false
+   "readable": true
   },
   "func_802BA52C": {
    "vram": 2150343980,
@@ -23874,7 +23869,7 @@
    "readable": false,
    "build": "src/code_802BF468/func_802C8A10.c"
   },
-  "func_802C8A18": {
+  "resetSlotPhaseIfSaved": {
    "vram": 2150402584,
    "matched_by": "autopilot",
    "readable": false
@@ -23897,12 +23892,12 @@
   "markFirstSlotReady": {
    "vram": 2150403396,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "markSecondSlotReady": {
    "vram": 2150403448,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_802C8DAC": {
    "vram": 2150403500,
@@ -24733,10 +24728,10 @@
    "readable": false,
    "build": "src/code_802D0614_1EC3660/func_802D3C88.c"
   },
-  "func_802D3C90": {
+  "queuePendingSpawnFromEntry": {
    "vram": 2150448272,
    "matched_by": "opencode-hy4-flash-free-13",
-   "readable": false
+   "readable": true
   },
   "advanceSpawnSequence": {
    "vram": 2150448324,
@@ -24754,10 +24749,10 @@
    "readable": false,
    "build": "src/code_802D0614_1EC38A4/func_802D3DB8.c"
   },
-  "func_802D3DE4": {
+  "resetLevelCueAndAdvance": {
    "vram": 2150448612,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "processEffectRequest": {
    "vram": 2150448664,
@@ -25505,7 +25500,7 @@
   }
  },
  "function_headers": {
-  "func_80103298": "local_source_30064771076",
+  "bootIdleLoop": "local_source_30064771076",
   "allocZeroed": "local_source_30064771083",
   "reserveHeapRange": "local_source_30064771085",
   "finishSlotTableInit": "local_source_30064771101",
@@ -25575,7 +25570,7 @@
   "drawObjectGlowAt": "local_source_30064773193",
   "initEffectAnchorObject": "local_source_30064773200",
   "enterSplashState": "local_source_30064773213",
-  "func_802B71F0": "local_source_30064773241",
+  "advancePosition": "local_source_30064773241",
   "updateEffectList": "local_source_30064773247",
   "updateSweepHitState": "local_source_30064773264",
   "func_802BA7D8": "local_source_30064773291",
@@ -25626,7 +25621,7 @@
    "gone": true
   },
   {
-   "name": "func_80103298",
+   "name": "bootIdleLoop",
    "vram": 2148545176,
    "size": 52,
    "status": "open"
@@ -25740,7 +25735,7 @@
    "status": "open"
   },
   {
-   "name": "func_801040A0",
+   "name": "sumSlotListCounts",
    "vram": 2148548768,
    "size": 52,
    "status": "open"
@@ -26450,7 +26445,7 @@
    "status": "open"
   },
   {
-   "name": "func_80108B80",
+   "name": "isMusicChangePending",
    "vram": 2148567936,
    "size": 52,
    "status": "open"
@@ -26462,7 +26457,7 @@
    "status": "open"
   },
   {
-   "name": "func_80108CDC",
+   "name": "decrementBlockCacheRefs",
    "vram": 2148568284,
    "size": 52,
    "status": "open"
@@ -27572,7 +27567,7 @@
    "status": "open"
   },
   {
-   "name": "func_801131C0",
+   "name": "setParamValue",
    "vram": 2148610496,
    "size": 52,
    "status": "open"
@@ -28923,7 +28918,7 @@
    "status": "open"
   },
   {
-   "name": "func_8021E2EC",
+   "name": "resetGfxBufferForFrame",
    "vram": 2149704428,
    "size": 52,
    "status": "open"
@@ -29594,7 +29589,7 @@
    "status": "open"
   },
   {
-   "name": "func_80228400",
+   "name": "queueDefaultEffectMessage",
    "vram": 2149745664,
    "size": 52,
    "status": "open"
@@ -31295,7 +31290,7 @@
    "status": "open"
   },
   {
-   "name": "moveNodeToBucket",
+   "name": "moveNodeToListHead",
    "vram": 2149815252,
    "size": 52,
    "status": "open"
@@ -31535,7 +31530,7 @@
    "status": "open"
   },
   {
-   "name": "func_8023C43C",
+   "name": "pushEffectFreeNode",
    "vram": 2149827644,
    "size": 20,
    "status": "open"
@@ -31904,7 +31899,7 @@
    "status": "open"
   },
   {
-   "name": "func_802422FC",
+   "name": "initLevelFlags",
    "vram": 2149851900,
    "size": 52,
    "status": "open"
@@ -32494,7 +32489,7 @@
    "status": "open"
   },
   {
-   "name": "func_80247914",
+   "name": "maybeStartTargetSpin",
    "vram": 2149873940,
    "size": 52,
    "status": "open"
@@ -32752,7 +32747,7 @@
    "status": "open"
   },
   {
-   "name": "func_8024C030",
+   "name": "releaseTransitionObject",
    "vram": 2149892144,
    "size": 48,
    "status": "open"
@@ -32968,7 +32963,7 @@
    "status": "open"
   },
   {
-   "name": "func_8024F89C",
+   "name": "breakActorAndSetFlag",
    "vram": 2149906588,
    "size": 48,
    "status": "open"
@@ -32998,7 +32993,7 @@
    "status": "open"
   },
   {
-   "name": "func_8024FF78",
+   "name": "startFragmentSound",
    "vram": 2149908344,
    "size": 52,
    "status": "open"
@@ -33610,7 +33605,7 @@
    "status": "open"
   },
   {
-   "name": "func_8025BF58",
+   "name": "releaseFragmentNode",
    "vram": 2149957464,
    "size": 52,
    "status": "open"
@@ -33786,7 +33781,7 @@
    "status": "open"
   },
   {
-   "name": "func_8025DCDC",
+   "name": "setEntryFillValue",
    "vram": 2149965020,
    "size": 48,
    "status": "open"
@@ -34284,7 +34279,7 @@
    "status": "open"
   },
   {
-   "name": "func_80263DC8",
+   "name": "setCameraViewPair",
    "vram": 2149989832,
    "size": 52,
    "status": "open"
@@ -37826,7 +37821,7 @@
    "status": "open"
   },
   {
-   "name": "func_8029E488",
+   "name": "expireParticleIfFaded",
    "vram": 2150229128,
    "size": 52,
    "status": "open"
@@ -38102,7 +38097,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A3554",
+   "name": "releaseParticleIfExpired",
    "vram": 2150249812,
    "size": 52,
    "status": "open"
@@ -38156,7 +38151,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A44C0",
+   "name": "freeExpiredParticle",
    "vram": 2150253760,
    "size": 52,
    "status": "open"
@@ -39308,7 +39303,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B71F0",
+   "name": "advancePosition",
    "vram": 2150330864,
    "size": 52,
    "status": "open"
@@ -39506,7 +39501,7 @@
    "status": "open"
   },
   {
-   "name": "func_802BA4F8",
+   "name": "shiftCameraAndUpdateSlots",
    "vram": 2150343928,
    "size": 52,
    "status": "open"
@@ -40382,7 +40377,7 @@
    "status": "open"
   },
   {
-   "name": "func_802C8A18",
+   "name": "resetSlotPhaseIfSaved",
    "vram": 2150402584,
    "size": 48,
    "status": "open"
@@ -41403,7 +41398,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D3C90",
+   "name": "queuePendingSpawnFromEntry",
    "vram": 2150448272,
    "size": 52,
    "status": "open"
@@ -41427,7 +41422,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D3DE4",
+   "name": "resetLevelCueAndAdvance",
    "vram": 2150448612,
    "size": 52,
    "status": "open"
@@ -42342,6 +42337,12 @@
    "kind": "data"
   },
   {
+   "name": "gBootThread",
+   "address": 1061392,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gFxDefaultHandler",
    "address": 1123632,
    "size": 0,
@@ -42990,7 +42991,7 @@
    "kind": "data"
   },
   {
-   "name": "gGfxBufferRemaining",
+   "name": "gfxBufferRemaining",
    "address": 2147664464,
    "size": 4,
    "kind": "data"
@@ -43266,7 +43267,7 @@
    "kind": "data"
   },
   {
-   "name": "gFragState",
+   "name": "gFragmentSoundActive",
    "address": 2147671176,
    "size": 4,
    "kind": "data"
@@ -43364,7 +43365,7 @@
   {
    "name": "slotPhase",
    "address": 2147683444,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -43376,13 +43377,13 @@
   {
    "name": "savedSlotValue",
    "address": 2147683892,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
    "name": "slotBaseValue",
    "address": 2147683900,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -44130,6 +44131,12 @@
    "kind": "data"
   },
   {
+   "name": "gSoundRequestPool",
+   "address": 2147802124,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gLastStepperSound",
    "address": 2147802904,
    "size": 2,
@@ -44412,13 +44419,13 @@
    "kind": "data"
   },
   {
-   "name": "gBufferPair",
+   "name": "gfxBufferPairs",
    "address": 2147838384,
    "size": 4,
    "kind": "data"
   },
   {
-   "name": "gGfxBufferPos",
+   "name": "gfxBufferPos",
    "address": 2147838392,
    "size": 4,
    "kind": "data"
@@ -44577,6 +44584,12 @@
    "name": "menuLayoutBase",
    "address": 2147849800,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "defaultEffectMessage",
+   "address": 2147849808,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -45354,6 +45367,12 @@
    "kind": "data"
   },
   {
+   "name": "cameraViewFrom",
+   "address": 2147963264,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "cameraAimPos",
    "address": 2147963288,
    "size": 0,
@@ -45363,6 +45382,12 @@
    "name": "cameraTierUpFlag",
    "address": 2147963304,
    "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "cameraViewTo",
+   "address": 2147963312,
+   "size": 0,
    "kind": "data"
   },
   {
@@ -45444,7 +45469,7 @@
    "kind": "data"
   },
   {
-   "name": "stepperSoundPos",
+   "name": "stepperSoundOrigin",
    "address": 2147964300,
    "size": 4,
    "kind": "data"
@@ -46248,6 +46273,12 @@
    "kind": "func"
   },
   {
+   "name": "bootIdleLoop",
+   "address": 2148545176,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "formatFloatText",
    "address": 2148545264,
    "size": 388,
@@ -46335,6 +46366,12 @@
    "name": "checkSlotListTails",
    "address": 2148548704,
    "size": 64,
+   "kind": "func"
+  },
+  {
+   "name": "sumSlotListCounts",
+   "address": 2148548768,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -46896,9 +46933,21 @@
    "kind": "func"
   },
   {
+   "name": "isMusicChangePending",
+   "address": 2148567936,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "cacheAdpcmBlock",
    "address": 2148567988,
    "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "decrementBlockCacheRefs",
+   "address": 2148568284,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -47775,6 +47824,12 @@
    "name": "saveFilterProcess",
    "address": 2148610240,
    "size": 256,
+   "kind": "func"
+  },
+  {
+   "name": "setParamValue",
+   "address": 2148610496,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -48667,6 +48722,12 @@
    "kind": "func"
   },
   {
+   "name": "resetGfxBufferForFrame",
+   "address": 2149704428,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "allocVertexScratch",
    "address": 2149704480,
    "size": 36,
@@ -49204,6 +49265,12 @@
    "name": "spawnObjectAtLevelTarget",
    "address": 2149745564,
    "size": 100,
+   "kind": "func"
+  },
+  {
+   "name": "queueDefaultEffectMessage",
+   "address": 2149745664,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -50695,7 +50762,7 @@
    "kind": "func"
   },
   {
-   "name": "moveNodeToBucket",
+   "name": "moveNodeToListHead",
    "address": 2149815252,
    "size": 52,
    "kind": "func"
@@ -50908,6 +50975,12 @@
    "name": "allocEffectObject",
    "address": 2149827552,
    "size": 92,
+   "kind": "func"
+  },
+  {
+   "name": "pushEffectFreeNode",
+   "address": 2149827644,
+   "size": 20,
    "kind": "func"
   },
   {
@@ -51250,6 +51323,12 @@
    "name": "updateFragScroll",
    "address": 2149851556,
    "size": 344,
+   "kind": "func"
+  },
+  {
+   "name": "initLevelFlags",
+   "address": 2149851900,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -51793,6 +51872,12 @@
    "kind": "func"
   },
   {
+   "name": "maybeStartTargetSpin",
+   "address": 2149873940,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "updateTargetSpinObject",
    "address": 2149873992,
    "size": 216,
@@ -52021,6 +52106,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseTransitionObject",
+   "address": 2149892144,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "updateVendorActor",
    "address": 2149892192,
    "size": 992,
@@ -52219,6 +52310,12 @@
    "kind": "func"
   },
   {
+   "name": "breakActorAndSetFlag",
+   "address": 2149906588,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "breakActorAndSetKindFlag",
    "address": 2149906636,
    "size": 84,
@@ -52240,6 +52337,12 @@
    "name": "stepFragment",
    "address": 2149907888,
    "size": 456,
+   "kind": "func"
+  },
+  {
+   "name": "startFragmentSound",
+   "address": 2149908344,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -52783,6 +52886,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseFragmentNode",
+   "address": 2149957464,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "loadLevel",
    "address": 2149957520,
    "size": 800,
@@ -52918,6 +53027,12 @@
    "name": "projectPointToScreen",
    "address": 2149964772,
    "size": 248,
+   "kind": "func"
+  },
+  {
+   "name": "setEntryFillValue",
+   "address": 2149965020,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -53350,6 +53465,12 @@
    "name": "advanceTrackPlayback",
    "address": 2149989704,
    "size": 128,
+   "kind": "func"
+  },
+  {
+   "name": "setCameraViewPair",
+   "address": 2149989832,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -56341,6 +56462,12 @@
    "kind": "func"
   },
   {
+   "name": "expireParticleIfFaded",
+   "address": 2150229128,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "spawnDebrisCloud",
    "address": 2150229180,
    "size": 492,
@@ -56599,6 +56726,12 @@
    "kind": "func"
   },
   {
+   "name": "releaseParticleIfExpired",
+   "address": 2150249812,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "spawnTrailParticle",
    "address": 2150249864,
    "size": 196,
@@ -56632,6 +56765,12 @@
    "name": "spawnPuff",
    "address": 2150251216,
    "size": 524,
+   "kind": "func"
+  },
+  {
+   "name": "freeExpiredParticle",
+   "address": 2150253760,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -57625,6 +57764,12 @@
    "kind": "func"
   },
   {
+   "name": "advancePosition",
+   "address": 2150330864,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "allocFreeObject",
    "address": 2150330916,
    "size": 64,
@@ -57748,6 +57893,12 @@
    "name": "shiftCameraTargetOffset",
    "address": 2150343592,
    "size": 252,
+   "kind": "func"
+  },
+  {
+   "name": "shiftCameraAndUpdateSlots",
+   "address": 2150343928,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -58468,6 +58619,12 @@
    "name": "getSweepObjectHeading",
    "address": 2150402060,
    "size": 516,
+   "kind": "func"
+  },
+  {
+   "name": "resetSlotPhaseIfSaved",
+   "address": 2150402584,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -59239,6 +59396,12 @@
    "kind": "func"
   },
   {
+   "name": "queuePendingSpawnFromEntry",
+   "address": 2150448272,
+   "size": 52,
+   "kind": "func"
+  },
+  {
    "name": "advanceSpawnSequence",
    "address": 2150448324,
    "size": 140,
@@ -59248,6 +59411,12 @@
    "name": "loadCameraSlotRecord",
    "address": 2150448464,
    "size": 104,
+   "kind": "func"
+  },
+  {
+   "name": "resetLevelCueAndAdvance",
+   "address": 2150448612,
+   "size": 52,
    "kind": "func"
   },
   {
@@ -59952,6 +60121,11 @@
    "source": "match"
   },
   {
+   "address": 1061392,
+   "type": "int",
+   "source": "match"
+  },
+  {
    "address": 1123632,
    "type": "u8[]",
    "source": "match"
@@ -60443,12 +60617,12 @@
   },
   {
    "address": 2147664448,
-   "type": "s32",
+   "type": "int",
    "source": "match"
   },
   {
    "address": 2147664464,
-   "type": "s32",
+   "type": "int",
    "source": "match"
   },
   {
@@ -60752,8 +60926,23 @@
    "source": "match"
   },
   {
+   "address": 2147683444,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147683640,
    "type": "LayerVector[]",
+   "source": "match"
+  },
+  {
+   "address": 2147683892,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2147683900,
+   "type": "s32",
    "source": "match"
   },
   {
@@ -61317,6 +61506,11 @@
    "source": "match"
   },
   {
+   "address": 2147802124,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147802904,
    "type": "s16",
    "source": "match"
@@ -61543,12 +61737,12 @@
   },
   {
    "address": 2147838384,
-   "type": "s32",
+   "type": "int[]",
    "source": "match"
   },
   {
    "address": 2147838392,
-   "type": "s32",
+   "type": "int",
    "source": "match"
   },
   {
@@ -63022,6 +63216,7 @@
   "advancePlayerMotion": "objects",
   "advancePlayerSequence": "world/player",
   "advancePlayerTurnAngle": "world/player",
+  "advancePosition": "effects/particles",
   "advanceReverbDelayOffset": "audio",
   "advanceSpawnSequence": "world",
   "advanceSplashSlotEntry": "effects/splash",
@@ -63040,6 +63235,7 @@
   "alEvtqNew": "audio",
   "alEvtqNextEvent": "audio",
   "alEvtqPostEvent": "audio",
+  "alHeapInit": "audio",
   "alLoadNew": "audio",
   "alMainBusNew": "audio",
   "alSaveNew": "audio",
@@ -63065,6 +63261,7 @@
   "allocPointNodePair": "world/points",
   "allocPulseParticle": "effects/particles",
   "allocSndVoice": "audio",
+  "allocSoundRequest": "audio",
   "allocSplashParticle": "effects/particles",
   "allocSpriteRecord": "effects/sprites",
   "allocTlbSlot": "os",
@@ -63126,8 +63323,10 @@
   "blankVideoOutput": "os",
   "blobLoaderThread": "os",
   "bootGameSystems": "os",
+  "bootIdleLoop": "os",
   "boxOverlapsSweep": "effects",
   "breakActorAndNotifyPoints": "effects/fragments",
+  "breakActorAndSetFlag": "effects/fragments",
   "breakActorAndSetKindFlag": "objects",
   "breakActorIfFlagSet": "effects/fragments",
   "buildClearDisplayList": "gfx",
@@ -63250,8 +63449,10 @@
   "decayVectorOverTime": "effects/particles",
   "decodeAdpcmBlock": "audio",
   "decodeRncChunk": "decompress",
+  "decrementBlockCacheRefs": "world/cache",
   "destroyProjectile": "effects/projectiles",
   "dispatchPendingTextWindow": "effects/text",
+  "dispatchSlotHandler": "effects/sprites",
   "dispatchStepperState": "effects/stepper",
   "dispatchSweepEvent": "effects/sweep",
   "dispatchSweepHitEvent": "effects/sweep",
@@ -63350,6 +63551,7 @@
   "expApprox": "math",
   "expDouble": "math",
   "expandPathNodeLinks": "world",
+  "expireParticleIfFaded": "effects/particles",
   "expireStepperSound": "effects/stepper",
   "expireUnusedCacheEntries": "gfx",
   "fftButterflyPasses": "audio",
@@ -63427,6 +63629,7 @@
   "freeEffectNode": "effects",
   "freeEffectParticle": "effects/particles",
   "freeEntryList": "effects/requests",
+  "freeExpiredParticle": "effects/particles",
   "freePVoice": "audio",
   "freeParticleIfDone": "effects/particles",
   "freeProjectileResources": "effects/projectiles",
@@ -63508,6 +63711,7 @@
   "initHeapRegion": "os",
   "initIoThread": "os",
   "initJoybusDeviceTable": "menu",
+  "initLevelFlags": "world",
   "initLevelOverlay": "effects",
   "initLevelSystems": "world",
   "initLevelTarget": "world",
@@ -63556,6 +63760,7 @@
   "isLevelTargetBlocked": "world/player",
   "isLiftFirstUseDue": "world",
   "isLiftOpeningDue": "effects/target",
+  "isMusicChangePending": "audio",
   "isNewEffectTargetSet": "effects/target",
   "isObjectTargetAimed": "world/player",
   "isPathNodeInRange": "world/points",
@@ -63584,6 +63789,7 @@
   "linkPointNode": "world/points",
   "listRemove": "os",
   "loadActiveSkinModel": "effects/fragments",
+  "loadBlobChunk": "world/cache",
   "loadBlobEntryList": "world",
   "loadBlobList": "world",
   "loadBlobResource": "world",
@@ -63627,7 +63833,9 @@
   "makeDirectionMatrix": "math",
   "mapSaveStatus": "save",
   "markBothSlotsReady": "effects/sprites",
+  "markFirstSlotReady": "effects/target",
   "markReadyEffectSlots": "effects/target",
+  "markSecondSlotReady": "effects/target",
   "markSpiritTextLogged": "effects/text",
   "maybeSetPlayerState": "world/player",
   "maybeTurnPlayerToTarget": "world/player",
@@ -63638,6 +63846,7 @@
   "mirrorImageBankRows": "gfx",
   "mirrorImageRows": "gfx",
   "moveNodeToGroup": "world/points",
+  "moveNodeToListHead": "objects",
   "moveNodeToPointBucket": "world/points",
   "movePlayerForward": "world/player",
   "movePointToZoneGroup": "world/points",
@@ -63722,6 +63931,7 @@
   "playSpiritPressEffects": "effects/target",
   "playSpiritSound": "effects",
   "playSplashVelocitySound": "effects/splash",
+  "playStepperArrivalSound": "effects/stepper",
   "playStepperSound": "effects/stepper",
   "playStepperSoundOnce": "effects/stepper",
   "playStepperSounds": "effects",
@@ -63781,6 +63991,7 @@
   "queueCameraInputEffect": "effects/sprites",
   "queueCameraTargetEffect": "effects/sprites",
   "queueComboInputEffects": "effects/target",
+  "queueDefaultEffectMessage": "effects/text",
   "queueDefaultRespawn": "world/player",
   "queueDirectionalEffects": "effects/target",
   "queueDmaPageRequest": "os",
@@ -63815,6 +64026,7 @@
   "queueOverlaySpriteQuad": "effects/sprites",
   "queuePathNodeByDistance": "world",
   "queuePendingLevelEffect": "effects/target",
+  "queuePendingSpawnFromEntry": "world",
   "queuePlayerEffectRequest": "effects/requests",
   "queuePlayerPointEffect": "world/player",
   "queuePlayerRandomMotion": "world/player",
@@ -63924,6 +64136,7 @@
   "releaseEntityObject": "effects/fragments",
   "releaseEntityObjectList": "world",
   "releaseFlaggedSound": "audio",
+  "releaseFragmentNode": "effects/fragments",
   "releaseLoadedEntries": "world",
   "releaseMatchingListEntry": "effects/requests",
   "releaseMenuTrackedObject": "effects/target",
@@ -63931,6 +64144,7 @@
   "releaseNearbyStepper": "effects/stepper",
   "releasePageEntry": "os",
   "releaseParticle": "effects/particles",
+  "releaseParticleIfExpired": "effects/particles",
   "releaseParticleWithoutBlock": "effects/particles",
   "releaseProjectileIfDone": "effects/projectiles",
   "releaseSlotById": "os",
@@ -63945,6 +64159,7 @@
   "releaseTlbSlot": "os",
   "releaseTrackedObject": "world",
   "releaseTrailParticle": "effects/particles",
+  "releaseTransitionObject": "effects/target",
   "releaseUnimpactedFragment": "effects/fragments",
   "relinkMatchingAudioEntries": "audio",
   "reloadPlayerMagazine": "world/player",
@@ -63980,9 +64195,11 @@
   "resetExpiredParticle": "effects/particles",
   "resetFragChannels": "effects/fragments",
   "resetFragmentState": "effects/fragments",
+  "resetGfxBufferForFrame": "gfx",
   "resetGlowSpriteAttrs": "effects/glow",
   "resetHuffTableSlots": "decompress",
   "resetIdentityTransform": "math",
+  "resetLevelCueAndAdvance": "audio",
   "resetLevelLoadState": "world",
   "resetLevelRuntimeState": "world",
   "resetLevelSceneState": "world",
@@ -64055,6 +64272,7 @@
   "runAnimEventSlots": "objects",
   "runControllerPakRequest": "input",
   "runControllerThread": "save",
+  "runFftWithTables": "audio",
   "runGameFrame": "world",
   "runLevelEmitterCommand": "effects/particles",
   "runLevelResetSequence": "world",
@@ -64072,6 +64290,7 @@
   "runStepperStateMachine": "effects/fragments",
   "runStepperStates": "effects/stepper",
   "runSweepHandler": "effects/sweep",
+  "runSweepProbe": "effects/sweep",
   "runTargetFrameEffects": "effects/target",
   "runTextLineAction": "menu",
   "runTextNodeCallbacks": "effects/text",
@@ -64103,10 +64322,12 @@
   "sendTargetValueMessage": "objects",
   "setActiveTeam": "world",
   "setBurstSpokeAngle": "effects/sprites",
+  "setCameraViewPair": "effects/camera",
   "setChildStateWhenFlagSet": "objects",
   "setDefaultPendingSpawn": "world",
   "setEffectEntryAlphas": "effects",
   "setEffectMode": "effects/stepper",
+  "setEntryFillValue": "effects",
   "setEventMesg": "os",
   "setFragmentVariant": "effects/fragments",
   "setGameFlag": "save",
@@ -64124,6 +64345,7 @@
   "setObjectSpeedParams": "objects",
   "setOverlayFlag": "effects/sprites",
   "setOverlaySlotValue": "effects/sprites",
+  "setParamValue": "audio",
   "setPitchMatrixAngle": "effects/camera",
   "setPlayerActorFlags": "world/player",
   "setPlayerAimLine": "world/player",
@@ -64147,6 +64369,7 @@
   "setupJoybusPoll": "os",
   "setupObjectLighting": "objects",
   "setupVideoHeapReserves": "os",
+  "shiftCameraAndUpdateSlots": "effects/sprites",
   "shiftCameraTargetOffset": "effects/sprites",
   "shiftWeaponSlotQueue": "effects/target",
   "shouldFireAtTarget": "effects/target",
@@ -64287,6 +64510,7 @@
   "startBurstEffect": "effects/particles",
   "startEffectFlash": "effects/sweep",
   "startEffectSlot": "effects",
+  "startFragmentSound": "effects/fragments",
   "startLevelTargetEffects": "effects/target",
   "startMessageThread": "os",
   "startNearbyPathNodeTravel": "world",
@@ -64344,6 +64568,7 @@
   "strcmpNoCase": "os",
   "streamRead": "world/cache",
   "submitFrameTask": "gfx",
+  "sumSlotListCounts": "objects/slots",
   "sweepActiveObject": "world",
   "sweepBoundsNode": "world",
   "sweepEventHandler": "effects/sweep",

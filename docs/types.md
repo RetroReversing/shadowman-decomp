@@ -120,7 +120,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_802296C4_arg0` | 9 | 32 bytes | 0 | 6: `func_802296C4`, `func_80229840`, [adjustTextValue](../progress/src/adjustTextValue.c "[[adjustTextValue]]"), [updateTextWindow](../progress/src/updateTextWindow.c "[[updateTextWindow]]"), [drawTextLines](../progress/src/drawTextLines.c "[[drawTextLines]]"), … |
 | `S_D_8002C100` | 9 | 130 bytes | 1 | 6: [func\_8021D5A0](../progress/src/func_8021D5A0.c "[[func_8021D5A0]]"), [beginLevelLoad](../progress/src/beginLevelLoad.c "[[beginLevelLoad]]"), [setVideoMode](../progress/src/setVideoMode.c "[[setVideoMode]]"), [setScissorAndViewport](../progress/src/setScissorAndViewport.c "[[setScissorAndViewport]]"), `func_80236EEC`, … |
 | `S_D_8002DC8C` | 6 | 24 bytes | 0 | 6: [sampleKeyTrack](../progress/src/sampleKeyTrack.c "[[sampleKeyTrack]]"), [updateLookTargetTask](../progress/src/updateLookTargetTask.c "[[updateLookTargetTask]]"), `func_80250394`, `func_80263CB0`, `func_80263D48`, … |
-| `S_D_0021A15C` | 6 | 142 bytes | 0 | 6: [func\_802BFE08](../progress/src/func_802BFE08.c "[[func_802BFE08]]"), `func_802D2EA4`, [updateStatusCode](../progress/src/updateStatusCode.c "[[updateStatusCode]]"), [pickStatusCode](../progress/src/pickStatusCode.c "[[pickStatusCode]]"), [func\_802D3C90](../src/code_802D0614_1EC3870/func_802D3C90.c "[[func_802D3C90]]"), … |
+| `S_D_0021A15C` | 6 | 142 bytes | 0 | 6: [func\_802BFE08](../progress/src/func_802BFE08.c "[[func_802BFE08]]"), `func_802D2EA4`, [updateStatusCode](../progress/src/updateStatusCode.c "[[updateStatusCode]]"), [pickStatusCode](../progress/src/pickStatusCode.c "[[pickStatusCode]]"), `func_802D3C90`, … |
 | `S_func_80105D98_arg0` | 5 | 20 bytes | 0 | 6: `func_80105CAC`, `func_80105D98`, `func_80105E18`, `func_80105EB0`, `func_80105EE8`, … |
 | `S_gTexBytesPerPixel` | 4 | 16 bytes | 0 | 6: [queueSprite](../progress/src/queueSprite.c "[[queueSprite]]"), [queueTexRect](../progress/src/queueTexRect.c "[[queueTexRect]]"), [queueSpriteRecord](../progress/src/queueSpriteRecord.c "[[queueSpriteRecord]]"), [gfxSpriteRows](../progress/src/gfxSpriteRows.c "[[gfxSpriteRows]]"), [gfxScaledSpriteRows](../progress/src/gfxScaledSpriteRows.c "[[gfxScaledSpriteRows]]"), … |
 | `S_gPathNodeHeader` | 4 | 20 bytes | 0 | 6: [runPathSearch](../progress/src/runPathSearch.c "[[runPathSearch]]"), `func_802924F8`, [loadPathNodes](../progress/src/loadPathNodes.c "[[loadPathNodes]]"), `func_80292884`, `func_8029297C`, … |
@@ -163,7 +163,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8029706C_arg1` | 11 | 116 bytes | 0 | 4: `func_8026D780`, `func_8029706C`, `func_8029BF00`, [updateSparkEmitter](../progress/src/updateSparkEmitter.c "[[updateSparkEmitter]]") |
 | `S_D_00214C4C` | 11 | 16 bytes | 1 | 4: [lookupCodeByName](../progress/src/lookupCodeByName.c "[[lookupCodeByName]]"), `func_80229178`, [updateStatusCode](../progress/src/updateStatusCode.c "[[updateStatusCode]]"), [pickStatusCode](../progress/src/pickStatusCode.c "[[pickStatusCode]]") |
 | `S_gKeyframeResult` | 9 | 22 bytes | 0 | 4: `func_8022D538`, `func_8022D5A0`, [interpolateKeyframes](../progress/src/interpolateKeyframes.c "[[interpolateKeyframes]]"), [updateViewFromCamera](../progress/src/updateViewFromCamera.c "[[updateViewFromCamera]]") |
-| `S_func_8023C43C_arg0` | 9 | 140 bytes | 0 | 4: `func_8023C3E0`, [func\_8023C43C](../src/code_8021D4C0_1E2C01C/func_8023C43C.c "[[func_8023C43C]]"), `func_80261B14`, `func_80261C0C` |
+| `S_func_8023C43C_arg0` | 9 | 140 bytes | 0 | 4: `func_8023C3E0`, `func_8023C43C`, `func_80261B14`, `func_80261C0C` |
 | `S_osSetTimer_arg0` | 8 | 32 bytes | 0 | 4: [osSetTimer](../src/code_80103060_017D10/osSetTimer.c "[[osSetTimer]]"), `func_801173B0`, `__osTimerServicesInit`, [\_\_osInsertTimer](../src/code_80103060_0181AC/__osInsertTimer.c "[[__osInsertTimer]]") |
 | `S_effectState` | 8 | 32 bytes | 0 | 4: `func_80296A28`, `func_802A2388`, [updateEffectSpawns](../progress/src/updateEffectSpawns.c "[[updateEffectSpawns]]"), `func_802A28B8` |
 | `S_D_8004DB48` | 7 | 16 bytes | 0 | 4: [sndStartVoiceInSlot](../progress/src/sndStartVoiceInSlot.c "[[sndStartVoiceInSlot]]"), `func_801084D0`, `func_80108568`, [sndMarkSlotsStopping](../progress/src/sndMarkSlotsStopping.c "[[sndMarkSlotsStopping]]") |
@@ -198,7 +198,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8007BF30` | 2 | 8 bytes | 0 | 4: `func_802CF620`, [loadEntityRecord](../progress/src/loadEntityRecord.c "[[loadEntityRecord]]"), [modelSlotRequest](../progress/src/modelSlotRequest.c "[[modelSlotRequest]]"), `func_802D0FFC` |
 | `S_D_800321A8` | 21 | 100 bytes | 0 | 3: [updatePlayerSweptMove](../progress/src/updatePlayerSweptMove.c "[[updatePlayerSweptMove]]"), `func_80273E28`, [func\_80276424](../src/code_8026C95C_1E66004/func_80276424.c "[[func_80276424]]") |
 | `S_func_8023D030_arg2` | 16 | 62 bytes | 0 | 3: `func_8023D030`, `func_8023EE74`, [matrixToQuat](../progress/src/matrixToQuat.c "[[matrixToQuat]]") |
-| `S_func_8029E488_arg0` | 16 | 116 bytes | 0 | 3: `func_8029DEF4`, [func\_8029E488](../src/code_802947B4_1E8DAD4/func_8029E488.c "[[func_8029E488]]"), [sceneRunCommand](../progress/src/sceneRunCommand.c "[[sceneRunCommand]]") |
+| `S_func_8029E488_arg0` | 16 | 116 bytes | 0 | 3: `func_8029DEF4`, `func_8029E488`, [sceneRunCommand](../progress/src/sceneRunCommand.c "[[sceneRunCommand]]") |
 | `S_gSwirlEffect_0` | 15 | 8,220 bytes | 0 | 3: [ensureSwirlEffect](../progress/src/ensureSwirlEffect.c "[[ensureSwirlEffect]]"), [updateSwirlEffect](../progress/src/updateSwirlEffect.c "[[updateSwirlEffect]]"), `func_80295D78` |
 | `S_gSwirlEffectAlt_0` | 15 | 8,220 bytes | 0 | 3: [initSwirlEffect](../progress/src/initSwirlEffect.c "[[initSwirlEffect]]"), [updateSwirlPhases](../progress/src/updateSwirlPhases.c "[[updateSwirlPhases]]"), `func_802965A0` |
 | `S_func_802383C0_arg0` | 14 | 128 bytes | 0 | 3: `func_802383C0`, [collectFragLightsForObject](../progress/src/collectFragLightsForObject.c "[[collectFragLightsForObject]]"), [buildObjectLights](../progress/src/buildObjectLights.c "[[buildObjectLights]]") |
@@ -223,7 +223,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_requestActorSoundNode_arg2` | 6 | 48 bytes | 0 | 3: [func\_802B87E8](../src/code_802947B4_1EA83C8/func_802B87E8.c "[[func_802B87E8]]"), [spawnHitSparkEffects](../progress/src/spawnHitSparkEffects.c "[[spawnHitSparkEffects]]"), [emitBurstSparks](../progress/src/emitBurstSparks.c "[[emitBurstSparks]]") |
 | `S_listAppend_arg1` | 5 | 12 bytes | 0 | 3: [listAppend](../progress/src/listAppend.c "[[listAppend]]"), [func\_80107424](../src/code_80103060_008024/func_80107424.c "[[func_80107424]]"), [mapObjectPages](../progress/src/mapObjectPages.c "[[mapObjectPages]]") |
 | `S_D_8004E130` | 5 | 20 bytes | 0 | 3: [audioManagerInit](../progress/src/audioManagerInit.c "[[audioManagerInit]]"), `func_8010B17C`, `func_8010B354` |
-| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `func_80110784`, [alSaveNew](../src/code_80103060_011ED8/alSaveNew.c "[[alSaveNew]]"), [func\_801131C0](../src/code_80103060_013DC0/func_801131C0.c "[[func_801131C0]]") |
+| `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `func_80110784`, [alSaveNew](../src/code_80103060_011ED8/alSaveNew.c "[[alSaveNew]]"), `func_801131C0` |
 | `S_effectColor` | 4 | 4 bytes | 0 | 3: `func_80292DC0`, [func\_802947B4](../src/code_802947B4/func_802947B4.c "[[func_802947B4]]"), [effectDrawSwirl](../progress/src/effectDrawSwirl.c "[[effectDrawSwirl]]") |
 | `S_gSwirlColor` | 4 | 4 bytes | 0 | 3: `func_80292DC0`, [updateSwirlEffect](../progress/src/updateSwirlEffect.c "[[updateSwirlEffect]]"), [updateSwirlPhases](../progress/src/updateSwirlPhases.c "[[updateSwirlPhases]]") |
 | `S_D_8004CA1C` | 3 | 8 bytes | 0 | 3: [findPageTableEntry](../progress/src/findPageTableEntry.c "[[findPageTableEntry]]"), `func_80106F38`, `func_80107018` |
@@ -307,7 +307,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8004B278` | 5 | 24 bytes | 0 | 2: `func_80106240`, `func_80116C40` |
 | `S_gTextScroll` | 5 | 17 bytes | 0 | 2: [updateTextScroll](../progress/src/updateTextScroll.c "[[updateTextScroll]]"), `func_80228ED0` |
 | `S_D_800597C8` | 4 | 16 bytes | 0 | 2: `func_80103170`, [setVideoMode](../progress/src/setVideoMode.c "[[setVideoMode]]") |
-| `S_D_8004DAD8_0` | 4 | 12 bytes | 0 | 2: `func_80108BB4`, [func\_80108CDC](../src/code_80103060_0098DC/func_80108CDC.c "[[func_80108CDC]]") |
+| `S_D_8004DAD8_0` | 4 | 12 bytes | 0 | 2: `func_80108BB4`, `func_80108CDC` |
 | `S_D_800286B0` | 4 | 16 bytes | 0 | 2: `func_8011AA2C`, [fftFrameToPcm](../progress/src/fftFrameToPcm.c "[[fftFrameToPcm]]") |
 | `S_D_80061A04` | 4 | 4 bytes | 1 | 2: `func_80236820`, `func_802987DC` |
 | `S_func_8023E928_arg0` | 4 | 16 bytes | 0 | 2: `func_8023ECC0`, `func_8023F210` |
@@ -336,7 +336,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80073350` | 3 | 12 bytes | 0 | 2: `func_802477A0`, `func_802478C0` |
 | `S_D_80073318` | 3 | 12 bytes | 0 | 2: `func_802477A0`, `func_802478C0` |
 | `S_gFragVelocities` | 3 | 12 bytes | 0 | 2: [updateShatterFragments](../progress/src/updateShatterFragments.c "[[updateShatterFragments]]"), `func_80248210` |
-| `S_func_8024C030_arg0` | 3 | 24 bytes | 0 | 2: [func\_8024C030](../src/code_8021D4C0_1E3BC10/func_8024C030.c "[[func_8024C030]]"), [updateProximityTransition](../progress/src/updateProximityTransition.c "[[updateProximityTransition]]") |
+| `S_func_8024C030_arg0` | 3 | 24 bytes | 0 | 2: `func_8024C030`, [updateProximityTransition](../progress/src/updateProximityTransition.c "[[updateProximityTransition]]") |
 | `S_D_80073370` | 3 | 12 bytes | 0 | 2: `func_8025008C`, [updateLookTargetTask](../progress/src/updateLookTargetTask.c "[[updateLookTargetTask]]") |
 | `S_D_80073380` | 3 | 12 bytes | 0 | 2: `func_8025008C`, [updateLookTargetTask](../progress/src/updateLookTargetTask.c "[[updateLookTargetTask]]") |
 | `S_D_80075198` | 3 | 12 bytes | 0 | 2: [func\_80263020](../src/code_80255E40/func_80263020.c "[[func_80263020]]"), `func_8026304C` |
@@ -383,7 +383,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_liftSfxTable` | 2 | 8 bytes | 0 | 2: [updateLiftObject](../progress/src/updateLiftObject.c "[[updateLiftObject]]"), [stepLiftPlatform](../progress/src/stepLiftPlatform.c "[[stepLiftPlatform]]") |
 | `S_D_80073348` | 2 | 8 bytes | 0 | 2: [func\_8025349C](../src/code_8021D4C0_1E4307C/func_8025349C.c "[[func_8025349C]]"), [func\_802534B0](../src/code_8021D4C0_1E43090/func_802534B0.c "[[func_802534B0]]") |
 | `S_gSparkEffects` | 2 | 20 bytes | 0 | 2: `func_8025A3D8`, [updateActorBeamEffects](../progress/src/updateActorBeamEffects.c "[[updateActorBeamEffects]]") |
-| `S_func_8025BF58_arg0` | 2 | 12 bytes | 0 | 2: [func\_8025BF58](../src/code_80255E40/func_8025BF58.c "[[func_8025BF58]]"), `func_8025D4C4` |
+| `S_func_8025BF58_arg0` | 2 | 12 bytes | 0 | 2: `func_8025BF58`, `func_8025D4C4` |
 | `S_func_8026DC18_arg1_0` | 2 | 8 bytes | 0 | 2: `func_8026DF44`, `func_8026DFDC` |
 | `S_D_8007B388` | 2 | 8 bytes | 0 | 2: `interpolateKeyTable`, [func\_80293208](../progress/src/func_80293208.c "[[func_80293208]]") |
 | `S_func_802A7D38_ret` | 2 | 32 bytes | 0 | 2: `func_802A7D38`, [func\_802BA180](../src/code_802B9794/func_802BA180.c "[[func_802BA180]]") |

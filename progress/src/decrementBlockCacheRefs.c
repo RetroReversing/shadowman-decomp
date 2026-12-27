@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 extern void *gBlockCacheHead;
 
-void func_80108CDC(void) {
-    u16 temp_v0;
-    void *var_v1;
+/* Walks the block cache list and drops one reference from each block that still has any (count at offset 8). */ void decrementBlockCacheRefs(void) {
+    u16 refCount;
+    void *block;
 
-    var_v1 = gBlockCacheHead;
-    if (var_v1 != NULL) {
+    block = gBlockCacheHead;
+    if (block != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, u16 *, 8);
-            if (temp_v0 != 0) {
-                M2C_FIELD(var_v1, u16 *, 8) = (u16) (temp_v0 - 1);
+            refCount = M2C_FIELD(block, u16 *, 8);
+            if (refCount != 0) {
+                M2C_FIELD(block, u16 *, 8) = (u16) (refCount - 1);
             }
-            var_v1 = M2C_FIELD(var_v1, void **, 0);
-        } while (var_v1 != NULL);
+            block = M2C_FIELD(block, void **, 0);
+        } while (block != NULL);
     }
 }

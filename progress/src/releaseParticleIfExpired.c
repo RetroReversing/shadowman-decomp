@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseEntityObject();                            /* extern */
-M2C_UNK activateTrackedObject(s16);                         /* extern */
+M2C_UNK freeParticleIfDone();                            /* extern */
 
-void func_8024C030(void *arg0) {
-    releaseEntityObject();
-    activateTrackedObject(M2C_FIELD(arg0, s16 *, 0x14));
+/* Releases the particle once its timer at offset 0x54 has run out. */ void releaseParticleIfExpired(void *particle) {
+    if (M2C_FIELD(particle, f32 *, 0x54) <= 0.0f) {
+        freeParticleIfDone();
+    }
 }

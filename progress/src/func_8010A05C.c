@@ -22,10 +22,10 @@ extern s8 D_8001FDF2, levelTargetMode;
 extern u8 D_8007AFBC, D_8007B008;
 extern s32 spawnTriggersDisabled, gEffectsEnabled, gLevelTargetReady;
 extern u32 currentLevel;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 void queueStepperSound(s32, s16, s32, s32);
-s32 func_80108B80(void);
+s32 isMusicChangePending(void);
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
 s32 gameFlagIsSet(s32);
@@ -44,9 +44,9 @@ void func_8010A05C(void)
     if (!D_8004DF42.active) {
         if (gLevelTargetReady) {
             if (!gEffectsEnabled) {
-                D_8004DF42.handle = playPositionalSound(0x149, (s32)stepperSoundPos, 1);
+                D_8004DF42.handle = playPositionalSound(0x149, (s32)stepperSoundOrigin, 1);
             } else {
-                D_8004DF42.handle = playPositionalSound(0x141, (s32)stepperSoundPos, 1);
+                D_8004DF42.handle = playPositionalSound(0x141, (s32)stepperSoundOrigin, 1);
             }
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;
@@ -59,7 +59,7 @@ void func_8010A05C(void)
 
     if (spawnTriggersDisabled) return;
     if (D_8001FDF2) {
-        if (func_80108B80()) return;
+        if (isMusicChangePending()) return;
         queueStepperSound(0x14, D_8007336A, 0, 0x7F);
         D_8001FDF2 = 0;
     }
@@ -69,15 +69,15 @@ void func_8010A05C(void)
     goto Lend;
 L0:
     if (gameFlagIsSet(0x7F)) {
-        if ((s16)gLastStepperSound != 0x14 && func_80108B80()) goto Lend;
+        if ((s16)gLastStepperSound != 0x14 && isMusicChangePending()) goto Lend;
         queueStepperSound(0x14, 0x16, 0, 0x7F);
     } else {
-        if (func_80108B80()) goto Lend;
+        if (isMusicChangePending()) goto Lend;
         queueStepperSound(0x14, 0x14, 0, 0x7F);
     }
     goto Lend;
 L1:
-    if (!func_80108B80()) {
+    if (!isMusicChangePending()) {
         if (++D_8004E058.frames < 11) goto Lend;
         D_8004E058.frames = 0;
         if (levelTargetMode == 3) {
@@ -131,7 +131,7 @@ L1:
     }
     goto Lend;
 L2:
-    if (!func_80108B80()) {
+    if (!isMusicChangePending()) {
         f32 position;
         if (++D_8004E058.frames < 11) goto Lend;
         position = D_8004E05C;
@@ -160,7 +160,7 @@ L2:
     }
     goto Lend;
 L3:
-    if (!gSoundRequestMirror || func_80108B80()) goto Lend;
+    if (!gSoundRequestMirror || isMusicChangePending()) goto Lend;
     switch (gSoundRequestMirror) {
     case 1:
         break;
@@ -174,7 +174,7 @@ L3:
     gSoundRequestMirror = 0;
     goto Lend;
 L4:
-    if (!gSoundRequestMirror || func_80108B80()) goto Lend;
+    if (!gSoundRequestMirror || isMusicChangePending()) goto Lend;
     switch (gSoundRequestMirror) {
     case 1:
         queueStepperSound(0x14, gLevelInfo[currentLevel].music, 0, 0x7F);
@@ -186,12 +186,12 @@ L4:
     gSoundRequestMirror = 0;
     goto Lend;
 L5:
-    if (!gSoundRequestMirror || func_80108B80()) goto Lend;
+    if (!gSoundRequestMirror || isMusicChangePending()) goto Lend;
     queueStepperSound(0x14, gLevelInfo[currentLevel].music, 0, 0x7F);
     gSoundRequestMirror = 0;
     goto Lend;
 L6:
-    if (func_80108B80()) goto Lend;
+    if (isMusicChangePending()) goto Lend;
     if (gSoundRequestMirror) {
         queueStepperSound(0x14, gLevelInfo[currentLevel].music, 0, 0x7F);
         gSoundRequestMirror = 0;
@@ -201,20 +201,20 @@ L6:
     goto Lend;
 L7:
     if (gSoundRequestMirror) {
-        if (func_80108B80()) goto Lend;
+        if (isMusicChangePending()) goto Lend;
         queueStepperSound(0x14, gLevelInfo[currentLevel].music, 0, 0x7F);
         gSoundRequestMirror = 0;
-    } else if (gameFlagIsSet(0xA8) && (s16)gLastStepperSound == 0x1F && !func_80108B80()) {
+    } else if (gameFlagIsSet(0xA8) && (s16)gLastStepperSound == 0x1F && !isMusicChangePending()) {
         queueStepperSound(0x14, gLevelInfo[currentLevel].music, 0, 0x7F);
     }
     goto Lend;
 L8:
-    if (!gSoundRequestMirror || func_80108B80()) goto Lend;
+    if (!gSoundRequestMirror || isMusicChangePending()) goto Lend;
     queueStepperSound(0x14, 0x39, 0, 0x7F);
     gSoundRequestMirror = 0;
     goto Lend;
 L19:
-    if (!gSoundRequestMirror || func_80108B80()) goto Lend;
+    if (!gSoundRequestMirror || isMusicChangePending()) goto Lend;
     queueStepperSound(0x14, 0x27, 0, 0x7F);
     gSoundRequestMirror = 0;
     goto Lend;

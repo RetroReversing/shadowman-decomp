@@ -8,7 +8,7 @@ s32 playPositionalSound(s16, s32, s32);
 u32 randomInt(void);
 f32 vecDistance(V *, V *);
 void spawnSurfaceEffect(f32, void *, s32, s32);
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 /* Advances a stepper's footstep animation: counts down its rest delay, starts at a random frame, and when the player stands close, jumps to the step frame and spawns a surface effect. Plays the step sound on frame 2 and restarts the delay on frame 21. */ void updateStepperAnimation(Arg *a) {
     O *stepper = a->obj;
     D *d = stepper->data;
@@ -24,7 +24,7 @@ extern u8 stepperSoundPos[];
             a->started = 1;
             animState->frame = (s32)randomInt() % (s32)frameTable->count;
         }
-        if (vecDistance((V *)stepperSoundPos, (V *)stepper) < *(f32 *)0x202EBC && (u32)(animState->frame - 4) < 8) {
+        if (vecDistance((V *)stepperSoundOrigin, (V *)stepper) < *(f32 *)0x202EBC && (u32)(animState->frame - 4) < 8) {
             animState->frame = 12;
             spawnSurfaceEffect(*(f32 *)0x202EC0, stepper, 1, 0x16);
         }

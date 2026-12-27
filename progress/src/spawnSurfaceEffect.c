@@ -16,7 +16,7 @@ extern s16 D_8007551C;
 extern u16 gEffectFlags;
 extern S75558 *cameraTargets;
 extern S75568 levelTarget;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern s32 gLevelTargetReady;
 extern u8 D_8007DB7F;
 extern u8 objectUpdatesPaused;
@@ -59,7 +59,7 @@ void playPositionalSound(s32, void *, s32);
             } else {
                 queueRandomSurfaceEffect();
             }
-            playPositionalSound(0xC6, stepperSoundPos, 0);
+            playPositionalSound(0xC6, stepperSoundOrigin, 0);
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
@@ -102,12 +102,12 @@ void playPositionalSound(s32, void *, s32);
                 if (arg2 != 3) {
                     s32 half = getOverlayStateWord(1) * 2;
                     if (getOverlayStateWord(0) < half) {
-                        playPositionalSound(0xC6, stepperSoundPos, 0);
+                        playPositionalSound(0xC6, stepperSoundOrigin, 0);
                     } else {
-                        playPositionalSound(0xCA, stepperSoundPos, 0);
+                        playPositionalSound(0xCA, stepperSoundOrigin, 0);
                     }
                 } else {
-                    playPositionalSound(0xBF, stepperSoundPos, 0);
+                    playPositionalSound(0xBF, stepperSoundOrigin, 0);
                 }
             }
         }

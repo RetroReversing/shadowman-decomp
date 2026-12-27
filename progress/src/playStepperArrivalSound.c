@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playPositionalSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK dispatchSlotHandler(M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 
-void playStepperArrivalSound(void) {
-    playPositionalSound(0xD0, &stepperSoundPos, 0);
+/* Plays the stepper arrival sound at the stepper's origin, then runs slot handler 7 with 0x3E7. */ void playStepperArrivalSound(void) {
+    playPositionalSound(0xD0, &stepperSoundOrigin, 0);
     dispatchSlotHandler(7, 0x3E7);
 }

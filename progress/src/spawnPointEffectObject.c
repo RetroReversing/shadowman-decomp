@@ -1,6 +1,6 @@
 s32 appendToPointList();
 void *allocEffectObject();
-void func_8023C43C();
+void pushEffectFreeNode();
 s32 getPointListTable();
 s32 func_8026E67C();
 s32 modelSlotRequest();
@@ -21,7 +21,7 @@ typedef struct { u8 pad0[0xC]; f32 a, b; u8 pad14[0x10]; f32 x, y, z; u8 pad30[0
     effect->y = record->y;
     effect->z = record->z;
     if (func_8026E67C(effect) != -1) {
-        func_8023C43C(effect);
+        pushEffectFreeNode(effect);
         return 0;
     }
     effect->a = *(s32 *)((u8 *)record + 0x18);

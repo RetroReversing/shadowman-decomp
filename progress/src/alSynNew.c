@@ -4328,7 +4328,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         pv->channelKnob   = (ALFilter *)&pv->envmixer;
     }
 
-    func_801131C0(save, AL_FILTER_SET_SOURCE, drvr->mainBus);
+    setParamValue(save, AL_FILTER_SET_SOURCE, drvr->mainBus);
 
      
 

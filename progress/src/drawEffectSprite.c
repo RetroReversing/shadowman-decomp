@@ -28,7 +28,7 @@ typedef struct {
 s32 effectSampleTexture(s32, f32);
 s32 effectGetHandle(s32);
 void buildRotationMatrixFromAngles(V_CD90 *, f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 f32 effectRampScale(A_CD90 *, f32, f32);
 extern s32 D_8002C644;
@@ -67,7 +67,7 @@ void drawEffectSprite(A_CD90 *arg0) {
         }
         buildRotationMatrixFromAngles(&sprite.rot, sprite.mtx);
         sprite.off.x = sprite.off.y = sprite.off.z = 0.0f;
-        func_8025DCDC(sprite.alpha, 0xFF, 0xFF, 0xFF);
+        setEntryFillValue(sprite.alpha, 0xFF, 0xFF, 0xFF);
         drawEffectObject(&sprite, 6, 6, -1);
     }
 }

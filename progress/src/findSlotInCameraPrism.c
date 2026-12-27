@@ -11,7 +11,7 @@ typedef struct {
 } Table8010EE1C;
 
 extern Table8010EE1C animSlotIndices;
-extern f32 stepperSoundPos;
+extern f32 stepperSoundOrigin;
 void buildPrismPlanes(void *arg0, void *arg1, void *arg2, void *arg3);
 s32 isSphereInPrism(void *arg0, void *arg1, f32 arg2);
 
@@ -25,7 +25,7 @@ s32 findSlotInCameraPrism(void *p0, void *p1, void *p2)
     Record8010EE1C *rec;
 
     buildPrismPlanes(p0, p1, p2, prism);
-    if (isSphereInPrism(prism, &stepperSoundPos, 100.0f) & 0xFF) {
+    if (isSphereInPrism(prism, &stepperSoundOrigin, 100.0f) & 0xFF) {
         i = animSlotIndices.count;
         rec = animSlotIndices.records;
         while (i != 0) {

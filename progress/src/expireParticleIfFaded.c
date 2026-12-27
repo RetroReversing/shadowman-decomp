@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeParticleIfDone();                            /* extern */
 
-void func_802A44C0(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
+/* If the particle's fade value (offset 0x54) is zero, clears its timer (offset 0x50) and frees it. */ void expireParticleIfFaded(void *particle) {
+    if (M2C_FIELD(particle, f32 *, 0x54) == 0.0f) {
+        M2C_FIELD(particle, f32 *, 0x50) = 0.0f;
         freeParticleIfDone();
     }
 }

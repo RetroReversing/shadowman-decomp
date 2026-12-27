@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateEntryAim(M2C_UNK, M2C_UNK, s32, M2C_UNK *, s32, s32, f32); /* extern */
 extern s32 gPlayerMotion;
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 extern void *gPlayerActor;
 extern f32 D_8007B264;
 extern f32 D_8007B268;
@@ -26,7 +26,7 @@ extern f32 D_8007B26C;
 
     playerActorRef = &gPlayerActor;
     playerMotionRef = &gPlayerMotion;
-    updateEntryAim(7, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundPos, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B26C);
-    updateEntryAim(8, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundPos, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B264);
-    updateEntryAim(9, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundPos, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B268);
+    updateEntryAim(7, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundOrigin, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B26C);
+    updateEntryAim(8, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundOrigin, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B264);
+    updateEntryAim(9, 1, M2C_FIELD((*playerActorRef), s32 *, 0x10C), &stepperSoundOrigin, (*(&gPlayerMotion)) + 0x18, (*(&gPlayerMotion)) + 0x24, D_8007B268);
 }

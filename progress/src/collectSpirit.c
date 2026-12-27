@@ -9,7 +9,7 @@ extern LevelSpiritCount D_80030610[];
 extern PendingSpawnStats pendingSpawn;
 extern s32 spiritTierThresholds[];
 extern u8 animSlotIndices[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 void requestDmaSync(void *);
 void sendPulseRequest(void);
 void markSpiritTextLogged(s32);
@@ -53,15 +53,15 @@ s32 collectSpirit(s32 key) {
         }
         setOverlaySlotValue(3, tier * 1000);
         if (oldCount != getOverlayStateWord(3)) {
-            playPositionalSound(0xDA, stepperSoundPos, 0);
+            playPositionalSound(0xDA, stepperSoundOrigin, 0);
             resetSpiritCamera(1);
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0x8F, 10, 0, 2);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0x8F, 10, 0, 2);
             tierUp = 1;
             queueSoundWithPan(0x6F, 0x3F, 0x7FFF);
         } else {
-            playPositionalSound(0xD9, stepperSoundPos, 0);
+            playPositionalSound(0xD9, stepperSoundOrigin, 0);
             resetSpiritCamera(0);
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0x39, 10, 0, 2);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0x39, 10, 0, 2);
             queueSoundWithPan(0x71, 0x3F, 0x7FFF);
         }
         startSpiritCollectEffect(tierUp);

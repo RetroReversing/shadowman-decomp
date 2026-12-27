@@ -1,5 +1,5 @@
 typedef struct N { struct N *next; } N;
-void func_8025BF58(void *);
+void releaseFragmentNode(void *);
 extern s32 gFragTimeSteps[];
 extern N *gFragListActive;
 extern N *gFragListSpare;
@@ -15,7 +15,7 @@ extern N *gFragListSpare;
             for (head = entry; head->next != 0; head = nextEntry) {
                 entry = head;
                 nextEntry = entry->next;
-                func_8025BF58(entry);
+                releaseFragmentNode(entry);
             }
         }
         head = gFragListActive;

@@ -13,7 +13,7 @@ extern G4058 *D_8007C440;
 extern E4058 effectRequestSlots[];
 extern S4058 cameraState;
 extern s32 slotPhase;
-void func_80263DC8(s32, s32, f32, f32, f32, f32);
+void setCameraViewPair(s32, s32, f32, f32, f32, f32);
 
 static __inline__ void rot4058(V4058 *in, M4058 *m, V4058 *out)
 {
@@ -46,7 +46,7 @@ s32 __repair_phase_p;
         offsetY = (f32)cmd[5] * *(f32 *)0x21ABD4;
         offsetX = (f32)cmd[4] * *(f32 *)0x21ABD4;
         toIdx = D_8007C440[D_800458F4].unkC[cmd[3]].unk8;
-        func_80263DC8(fromIdx, toIdx, offsetX, offsetY, (f32)cmd[6], (f32)cmd[7]);
+        setCameraViewPair(fromIdx, toIdx, offsetX, offsetY, (f32)cmd[6], (f32)cmd[7]);
         break;
     case 3:
         __repair_phase_p = cmd[2];

@@ -6,7 +6,7 @@ extern S802BE2D0 sweepContacts;
 extern S802BE2D0Flags gTargetEffectState;
 extern S802BE2D0State pendingLevel;
 extern u8 surfaceMaterialTable[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 void startEffectSlot(s32, s32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 
@@ -25,7 +25,7 @@ void spawnSurfaceEffect(f32, void *, s32, s32);
                     startEffectSlot(2, 0x10);
                     startEffectSlot(2, 0x14);
                 } else if (pendingLevel.unk7 == 0) {
-                    spawnSurfaceEffect(*(f32 *)0x218174, stepperSoundPos, 9, 0x16);
+                    spawnSurfaceEffect(*(f32 *)0x218174, stepperSoundOrigin, 9, 0x16);
                 }
                 break;
             }

@@ -3,7 +3,7 @@ typedef struct { char pad[8]; S *p; } Obj;
 typedef struct { f32 x, y, z; } P;
 typedef struct { char pad0[6]; u8 unk6; char pad7[0x85]; u8 unk8C; } G;
 s32 pointInZoneBox(f32, f32, f32, void *);
-s32 func_80108B80(void);
+s32 isMusicChangePending(void);
 void queueStepperSound(s32, s32, s32, s32);
 void unlinkPointNode(void *);
 extern s32 gUpdateFlags, spawnTriggersDisabled, currentLevel;
@@ -35,7 +35,7 @@ La:
         D_8004DF40 = zone->id;
         goto Lend;
 Lb:
-        if (func_80108B80() && (gLastStepperSound == 1 || gLastStepperSound == 0x33 || gLastStepperSound == 0x45)) {
+        if (isMusicChangePending() && (gLastStepperSound == 1 || gLastStepperSound == 0x33 || gLastStepperSound == 0x45)) {
             goto Lend;
         }
 Ldef:

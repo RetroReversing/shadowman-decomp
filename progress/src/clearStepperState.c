@@ -7,14 +7,14 @@ extern void requestKindEffect(s32, s32, s32);
 extern s32 slotObjects[];
 extern s32 stepperSoundHandles;
 extern s32 stepperSoundA;
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern s16 trackedSlots[];
 
 /* Resets the stepper: stops its sounds, clears its slot, and records trackedId in the tracked slots when slot 1 is occupied. */ void clearStepperState(s16 trackedId) {
     if (stepperSoundA != 0) {
         releaseSoundEntry(stepperSoundA);
         stepperSoundA = 0;
-        playSpiritSound(stepperSoundPos, 0x23);
+        playSpiritSound(stepperSoundOrigin, 0x23);
     }
     if (stepperSoundHandles != 0) {
         releaseSoundEntry(stepperSoundHandles);

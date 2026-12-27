@@ -18,7 +18,7 @@ extern f32 D_800754F0, D_80075590;
 extern u8 animSlotIndices[];
 extern u16 gEffectFlags;
 extern WaterObject levelTarget;
-extern Vec3f stepperSoundPos;
+extern Vec3f stepperSoundOrigin;
 extern s32 gLevelTargetReady;
 
 s32 playPositionalSound(s16, s32, s32);
@@ -71,7 +71,7 @@ void updateWaterSurfaceEffects(void) {
             gLevelTargetReady = 1;
         } else {
             if (gLevelTargetReady != 0) {
-                playPositionalSound(0xBE, (s32)&stepperSoundPos, 0);
+                playPositionalSound(0xBE, (s32)&stepperSoundOrigin, 0);
             }
             gLevelTargetReady = 0;
         }
@@ -85,15 +85,15 @@ void updateWaterSurfaceEffects(void) {
         D_80030ED8 = 0;
         D_800754F0 = (*(const f32 *)0x20DF44);
         if (gLevelTargetReady != 0) {
-            playPositionalSound(0xBE, (s32)&stepperSoundPos, 0);
+            playPositionalSound(0xBE, (s32)&stepperSoundOrigin, 0);
         }
         gLevelTargetReady = 0;
     }
     if (gEffectsEnabled != 0) {
         if (!(lastImageBankFlags & 4)) {
             if (!(gEffectFlags & 4)) {
-                spawnSurfaceEffect((*(const f32 *)0x20DF48), &stepperSoundPos, 9, 0);
-                playPositionalSound(0xC2, (s32)&stepperSoundPos, 0);
+                spawnSurfaceEffect((*(const f32 *)0x20DF48), &stepperSoundOrigin, 9, 0);
+                playPositionalSound(0xC2, (s32)&stepperSoundOrigin, 0);
             }
         } else if (gEffectFlags & 0x100) {
             startEffectSlot(4, 9);

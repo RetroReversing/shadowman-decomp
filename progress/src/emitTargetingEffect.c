@@ -36,7 +36,7 @@ extern s32 gPendingLockOnTargets[];
 extern EffectEntries animSlotIndices;
 extern EffectState gSweepState;
 extern u8 levelTarget[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern u8 D_21780C[];
 extern f32 D_8007559C[3][3];
 extern s32 musicCueReached(void);
@@ -134,7 +134,7 @@ void emitTargetingEffect(s32 mode)
     }
     else
     {
-      sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
+      sweepSegmentAgainstMesh(stepperSoundOrigin, &position, 1.0f);
     }
     if (gSweepState.overridePosition != 0)
     {
@@ -178,7 +178,7 @@ void emitTargetingEffect(s32 mode)
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
     spawnParticleEffect(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
-    playSpiritSound(stepperSoundPos, 0x17);
+    playSpiritSound(stepperSoundOrigin, 0x17);
     i = 0;
     do
     {

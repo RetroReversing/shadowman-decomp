@@ -14,7 +14,7 @@ typedef struct
 } PathNode;
 f32 sweepSegmentFiltered(void *, Vec3 *, f32);
 extern PathNode *pathNodeArray;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 /* Finds the nearest path node in `list` that is within 300 units vertically and has a
    clear line of sight from both `pos` and the stepper sound point. Returns its index,
@@ -57,7 +57,7 @@ s16 findVisiblePathNode(Vec3 *pos, s16 *list, s16 count)
           dst.x = cur.x;
           dst.z = cur.z;
           dst.y = cur.y + (50.0f);
-          if (sweepSegmentFiltered(stepperSoundPos, &dst, radius) != 0.0f)
+          if (sweepSegmentFiltered(stepperSoundOrigin, &dst, radius) != 0.0f)
           {
             if (sweepSegmentFiltered(&src, &dst, radius) != 0.0f)
             {

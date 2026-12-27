@@ -1,7 +1,7 @@
 s32 queuePointEffect(void *, s32, s32);
 s32 playPositionalSound(s32, s32 *, s32, void *);
 s32 releaseSoundEntry(void);
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 
 typedef struct { s32 w0, w1, w2; } Words3;
 
@@ -35,7 +35,7 @@ typedef struct { s32 w0, w1, w2; } Words3;
             *(s32 *)(stepper + 0x1C) = holdFrames;
             *(s32 *)stepper = 2;
             *(s16 *)(actor + 0x7A) = 0;
-            playPositionalSound(-1, &stepperSoundPos, 0, actor);
+            playPositionalSound(-1, &stepperSoundOrigin, 0, actor);
             *(s32 *)(stepper + 0x24) = queuePointEffect(actor + 0x24, 0x7F, 0x1BD);
         }
         return;

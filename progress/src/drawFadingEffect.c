@@ -35,7 +35,7 @@ s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void drawTrailSegment(void *, void *, f32, s32, s32, s32, s32, void *);
 void buildRotationMatrixFromAngles(f32 *, f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 
 /* Draws a fading effect: a trail along the path points for path effects, or a shrinking, fading object for the other kind. */
@@ -82,7 +82,7 @@ void drawFadingEffect(Obj_AE290 *effect)
     drawState.scale = 1.5f - ((effect->unk30 / effect->unk2C) * 1.5f);
     buildRotationMatrixFromAngles(&drawState.rot.x, drawState.mtx);
     fade = ((effect->unk30 / effect->unk2C) * 255.0f);
-    func_8025DCDC(drawState.unk70, (u8)fade, (u8)fade, (u8)fade);
+    setEntryFillValue(drawState.unk70, (u8)fade, (u8)fade, (u8)fade);
     drawEffectObject(&drawState, 6, 0x46, -1);
   }
 }

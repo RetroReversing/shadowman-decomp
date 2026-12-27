@@ -3,7 +3,7 @@ typedef struct { Vec3_3C8 pos; u8 pad[0x41]; s8 unk4D; } S_3C8;
 typedef struct { u8 pad[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } G_3C8;
 typedef struct { u8 pad[0x16]; s16 unk16; } H_3C8;
 typedef struct { void *unk0; } E_3C8;
-extern S_3C8 stepperSoundPos;
+extern S_3C8 stepperSoundOrigin;
 extern Vec3_3C8 effectAnchorPos;
 extern s32 activeTeam;
 extern E_3C8 **gPointBuckets;
@@ -31,12 +31,12 @@ void modelSlotRequest(s32, s32, s32);
 {
     modelSlotRequest(activeModelBank, teamId, 1);
     activeTeam = teamId;
-    playPositionalSound(0x1FB, &stepperSoundPos, 0);
+    playPositionalSound(0x1FB, &stepperSoundOrigin, 0);
     slotPhase = 5;
     D_80075510->unk16 = 2;
-    stepperSoundPos.pos = *startPos;
+    stepperSoundOrigin.pos = *startPos;
     effectAnchorPos = *startPos;
-    stepperSoundPos.unk4D = teamId;
+    stepperSoundOrigin.unk4D = teamId;
     savedSlotValue = slotBaseValue;
     if (activeSkin->unk10 != 0) {
         gFragPool = activeSkin->unk10;

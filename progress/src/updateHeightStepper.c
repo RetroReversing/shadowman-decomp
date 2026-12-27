@@ -49,7 +49,7 @@ extern HeightState *stepHeightState;
 extern s32 heightSoundHandle;
 extern StepperScene *cameraTargets[];
 extern StepperActor levelTarget;
-extern Vec3f stepperSoundPos;
+extern Vec3f stepperSoundOrigin;
 extern Vec3f effectAnchorPos;
 
 s32 playPositionalSound(s16, s32, s32);
@@ -124,13 +124,13 @@ void updateHeightStepper(StepperNode *node)
     case 3:
         state->column = phase;
         state->phase = 2;
-        playPositionalSound(0x15D, (s32)&stepperSoundPos, 0);
+        playPositionalSound(0x15D, (s32)&stepperSoundOrigin, 0);
         break;
 
     case 4:
         state->column = 0;
         state->phase = 2;
-        playPositionalSound(0x15D, (s32)&stepperSoundPos, 0);
+        playPositionalSound(0x15D, (s32)&stepperSoundOrigin, 0);
         break;
 
 }
@@ -170,9 +170,9 @@ void updateHeightStepper(StepperNode *node)
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
                 stopSoundHandle(heightSoundHandle);
-                playPositionalSound(0x163, (s32)&stepperSoundPos, 0);
+                playPositionalSound(0x163, (s32)&stepperSoundOrigin, 0);
             } else if (heightSoundHandle == 0) {
-                heightSoundHandle = playPositionalSound(0x160, (s32)&stepperSoundPos, 1);
+                heightSoundHandle = playPositionalSound(0x160, (s32)&stepperSoundOrigin, 1);
             }
         } else {
             state->phase = 4;
@@ -186,7 +186,7 @@ void updateHeightStepper(StepperNode *node)
         } else {
             actor->event = 0;
             state->phase = 1;
-            playPositionalSound(0x161, (s32)&stepperSoundPos, 0);
+            playPositionalSound(0x161, (s32)&stepperSoundOrigin, 0);
         }
         break;
     }

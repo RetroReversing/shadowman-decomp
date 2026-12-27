@@ -12,7 +12,7 @@ P_3898 *spawnPuff();
 void spawnStepperSpark();
 extern char splashVelocity[];
 extern S_80075518 animSlotIndices;
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 
 /* Starts the stepper effect mode once, then each frame spawns dust puffs and sparks at random points on the emitter's matrices. */
 void emitStepperEffects(A_3898 *emitter) {
@@ -31,7 +31,7 @@ void emitStepperEffects(A_3898 *emitter) {
             vel.x = randomFloatRange(spread);
             vel.y = randomFloatUpTo(*(f32 *)0x2160E8);
             vel.z = randomFloatRange(spread);
-            puff = spawnPuff(stepperSoundPos, emitter->unk72);
+            puff = spawnPuff(stepperSoundOrigin, emitter->unk72);
             if (puff != NULL) {
                 puff->vel = vel;
             }

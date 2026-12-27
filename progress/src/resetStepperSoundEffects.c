@@ -20,7 +20,7 @@ extern s32 gInputFlags;
 extern s32 stepperSoundA;
 extern M2C_UNK animSlotIndices;
 extern M2C_UNK levelTarget;
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 extern u8 stepperSoundActive;
 
 /* When input flag 0x100 is clear, stops the current stepper sound, plays the spirit sound if stepper sounds are active, and queues the stepper effect. */ void resetStepperSoundEffects(void) {
@@ -32,7 +32,7 @@ extern u8 stepperSoundActive;
                 releaseSoundEntry((*soundSlot));
                 (*soundSlot) = 0;
             }
-            playSpiritSound(&stepperSoundPos, 0x23);
+            playSpiritSound(&stepperSoundOrigin, 0x23);
         }
         loadSlotEffectParams(0, 0);
         queueEffectRequest(&levelTarget, &animSlotIndices, 0xEA, 0xA, 0x46, 0);

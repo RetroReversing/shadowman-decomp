@@ -7,7 +7,7 @@ f32 headingBetween(void *, void *);
 s32 gameFlagIsSet(s32);
 extern s32 activeModelSlot;
 extern s32 currentLevel;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern u8 D_8007AFE0;
 
 /* Starts a stepper move when it is idle: records the home angle, picks a sound for the
@@ -45,7 +45,7 @@ void startStepperMove(StepperEvent *arg0) {
             }
             playPositionalSound(sound, obj->pos, 0);
         }
-        diff = headingBetween(&stepperSoundPos, obj->pos) - s->base;
+        diff = headingBetween(&stepperSoundOrigin, obj->pos) - s->base;
         if (diff < 0.0f) {
             diff += *(f32 *)0x2030F4;
         }

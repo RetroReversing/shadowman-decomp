@@ -17,7 +17,7 @@ typedef struct {
     s8 mode;
 } DebugPlayer;
 
-extern u32 func_801040A0(void);
+extern u32 sumSlotListCounts(void);
 extern s32 func_80104130(void);
 extern void initSlotTable(void);
 extern void snapshotDmaStats(DebugStats *);
@@ -32,7 +32,7 @@ extern void initGameSystems(void);
 extern void initFrameDisplayLists(void);
 extern void buildFrameTask(void);
 extern void submitFrameTask(void);
-extern void func_8021E2EC(void);
+extern void resetGfxBufferForFrame(void);
 extern void func_8021F1E0(void);
 extern void drawNodeList(void);
 extern void resetSpriteList(void);
@@ -95,7 +95,7 @@ void func_8021D5A0(void)
         void *identity;
 
         initFrameDisplayLists();
-        func_8021E2EC();
+        resetGfxBufferForFrame();
         resetSpriteList();
         func_8021F1E0();
         updateControllerState();
@@ -140,13 +140,13 @@ void func_8021D5A0(void)
             u32 time;
             s32 rate;
             if (activeCameraMode == 2 || activeCameraMode == 5 || activeCameraMode == 4) {
-                time = func_801040A0() >> 10;
+                time = sumSlotListCounts() >> 10;
                 rate = func_80104130();
                 formatToBuffer(debug.position, D_200000,
                              (s32)stepHeightState->x, (s32)stepHeightState->y, (s32)stepHeightState->z,
                              time, rate, activeTeam, gFragDecaySteps);
             } else {
-                time = func_801040A0() >> 10;
+                time = sumSlotListCounts() >> 10;
                 rate = func_80104130();
                 formatToBuffer(debug.position, D_200000,
                              (s32)levelTarget.pos.x, (s32)levelTarget.pos.y, (s32)levelTarget.pos.z,

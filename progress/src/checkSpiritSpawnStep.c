@@ -2,7 +2,7 @@ typedef struct { u8 pad0[4]; s32 state; u8 pad8[0x24]; f32 unk2C; } Sub802A6650;
 typedef struct { u32 type; s32 unk4; Sub802A6650 *sub; } Obj802A6650;
 s32 dispatchSlotHandler(s32, s32);
 void playSpiritSound(void *, s32);
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern u8 D_8007DB81;
 
 /* Advances a spirit object's spawn state, returning 0 while the spawn is still in progress and 1 once the caller can continue. Plays the spirit sound when the type-1 spirit starts; does nothing while the sound-disable flag is set. */ s32 checkSpiritSpawnStep(Obj802A6650 *obj) {
@@ -12,7 +12,7 @@ extern u8 D_8007DB81;
             switch (obj->type) {
             case 1:
                 if ((f32)dispatchSlotHandler(6, (s32)-obj->sub->unk2C) != -obj->sub->unk2C) {
-                    playSpiritSound(stepperSoundPos, 0x16);
+                    playSpiritSound(stepperSoundOrigin, 0x16);
                     return 0;
                 }
                 break;

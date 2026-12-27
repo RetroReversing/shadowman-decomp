@@ -18,14 +18,14 @@ M2C_UNK dispatchSlotHandler(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK recordObjImpact(s32, M2C_UNK);                /* extern */
 s32 func_8026E67C(s32);                             /* extern */
 extern u16 gEffectFlags;
-extern M2C_UNK stepperSoundPos;
+extern M2C_UNK stepperSoundOrigin;
 
 /* Releases a fragment whose id has no recorded impact, unless effect flag 4 is set. Plays the release sound, frees the object, dispatches slot handler 8 and records an impact with no target. */ void releaseUnimpactedFragment(void *fragment) {
     s32 fragmentId;
 
     fragmentId = M2C_FIELD(fragment, s32 *, 8);
     if (!(gEffectFlags & 4) && (func_8026E67C(fragmentId) == -1)) {
-        playPositionalSound(0xEC, &stepperSoundPos, 0);
+        playPositionalSound(0xEC, &stepperSoundOrigin, 0);
         releaseEntityObject(fragment);
         dispatchSlotHandler(8, 1);
         do { recordObjImpact(fragmentId, 0); } while (0);

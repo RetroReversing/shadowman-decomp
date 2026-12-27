@@ -33,7 +33,7 @@ typedef struct
 } Obj;
 u32 randomInt(void);
 f32 headingBetween(void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 s32 effectGetFrameCount(s32);
@@ -114,7 +114,7 @@ extern f32 D_8007DB88[];
     drawObj.f64[1] = 0;
     drawObj.f30 = obj->f4C;
     drawObj.f70 = 0xFF;
-    func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+    setEntryFillValue(0xFF, 0xFF, 0xFF, 0xFF);
     drawEffectObject(&drawObj, 4, 6, 0);
   }
 }

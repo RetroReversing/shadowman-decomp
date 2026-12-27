@@ -64,7 +64,7 @@ extern char D_80036A88[];
 extern char splashVelocity[];
 extern void *stepHeightState;
 extern char animSlotIndices[];
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern char D_80075598[];
 extern s32 D_8007B2CC;
 extern void *D_8007B2D0;
@@ -317,7 +317,7 @@ void func_80293208(void *arg0) {
             ((S2B0 *)&D_8007B2B0)->b0 = (f32) (temp_v0_2 % 360);
             memsetBytes(&D_8007B930, 0, 0xF0);
             D_8007B2CC = -1;
-            D_8007B2D4 = playPositionalSound(-1, stepperSoundPos, 0);
+            D_8007B2D4 = playPositionalSound(-1, stepperSoundOrigin, 0);
             D_8007B2D8 = -1;
             return;
         }

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeParticleIfDone();                            /* extern */
+M2C_UNK breakActorIntoFragments(s32);                         /* extern */
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 
-void func_802A3554(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
-        freeParticleIfDone();
-    }
+/* Sets game flag 0xA0, then breaks the actor into fragments. */ void breakActorAndSetFlag(s32 actor) {
+    setGameFlag(0xA0);
+    breakActorIntoFragments(actor);
 }

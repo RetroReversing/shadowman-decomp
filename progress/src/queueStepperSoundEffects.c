@@ -3,7 +3,7 @@ extern s32 gInputFlags;
 extern P stepperSoundA;
 extern char animSlotIndices[];
 extern char levelTarget[];
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern u8 D_8007DBC1;
 void releaseSoundEntry(int);
 void queueEffectRequest();
@@ -17,7 +17,7 @@ void playSpiritSound(char *, int);
                 releaseSoundEntry(stepperSoundA.b);
                 stepperSoundA.b = 0;
             }
-            playSpiritSound(stepperSoundPos, 0x23);
+            playSpiritSound(stepperSoundOrigin, 0x23);
         }
         loadSlotEffectParams(1, 0);
         queueEffectRequest(levelTarget, animSlotIndices, 0xED, 0xA, 0x46, 1);

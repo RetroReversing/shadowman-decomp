@@ -60,7 +60,7 @@ extern s32 D_800752D0;
 extern s32 stepperSoundA[];
 extern Model662B4 animSlotIndices;
 extern Object662B4 levelTarget;
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern Matrix662B4 D_80075598;
 extern s32 gLevelTargetReady;
 extern Vec662B4 gProbeHitPos;
@@ -160,7 +160,7 @@ extern u8 pendingLevel[];
     }
     else
     {
-      sweepSegmentAgainstMesh(stepperSoundPos, &pos, 1.0f);
+      sweepSegmentAgainstMesh(stepperSoundOrigin, &pos, 1.0f);
     }
     if (gSweepState.active != 0)
     {
@@ -172,11 +172,11 @@ extern u8 pendingLevel[];
   result = spawnEffectNode(&pos, &vel, D_21798C, 0, 0, 0);
   if (pendingLevel[arg0 + 0x48] == 0)
   {
-    playSpiritSound(stepperSoundPos, 0x21);
+    playSpiritSound(stepperSoundOrigin, 0x21);
   }
   if (result != 0)
   {
- do { if ((stepperSoundA[arg0]) == 0) { stepperSoundA[arg0] = queuePointEffect((s32) stepperSoundPos, 0x7F, D_216C08); } loadSlotEffectParams(arg0, 1); } while (0);
+ do { if ((stepperSoundA[arg0]) == 0) { stepperSoundA[arg0] = queuePointEffect((s32) stepperSoundOrigin, 0x7F, D_216C08); } loadSlotEffectParams(arg0, 1); } while (0);
     setSlotEffectFlag(arg0, -1);
     queueEffectMessage(3, 2.0f, 1.0f, 0.0f);
   }

@@ -8,7 +8,7 @@ s32 gameFlagIsSet(s32);
 f32 vecDistance(void *, void *);
 s32 playPositionalSound(s16, s32, s32);
 void mtxMulPoint(f32, f32, f32, void *, void *);
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 /* Runs a stepper object's state machine: waits for game flag 0x9C, then moves it along its path toward the limit while the player is near, playing a sound on each move. */
 void updateStepperObject(Arg8024FB70 *ctx) {
@@ -32,7 +32,7 @@ void updateStepperObject(Arg8024FB70 *ctx) {
         }
         break;
     case 3:
-        if (vecDistance(stepperSoundPos, &obj->pos) < *(f32 *)0x20315C) {
+        if (vecDistance(stepperSoundOrigin, &obj->pos) < *(f32 *)0x20315C) {
             st->timer = 0;
             st->state = 4;
             playPositionalSound(0x1C4, (s32)&obj->pos, 0);
@@ -52,7 +52,7 @@ void updateStepperObject(Arg8024FB70 *ctx) {
         obj->pos.z += v.z;
         break;
     case 5:
-        if (*(f32 *)0x203164 < vecDistance(stepperSoundPos, &obj->pos)) {
+        if (*(f32 *)0x203164 < vecDistance(stepperSoundOrigin, &obj->pos)) {
             st->timer = 0;
             st->state = 6;
         }

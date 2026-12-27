@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,6 +17,7 @@ extern s32 savedSlotValue;
 extern s32 slotBaseValue;
 extern s32 gLastReadySlot;
 
+/* Marks the first slot ready, clears the last-ready slot, sets the slot phase to 2 and the saved value to the base value. */
 void markFirstSlotReady(void) {
     gFirstSlotReady = 1;
     gLastReadySlot = 0;

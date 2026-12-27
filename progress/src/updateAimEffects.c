@@ -26,7 +26,7 @@ extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
 extern C7ABC_State animSlotIndices;
 extern u8 levelTarget[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern f32 D_8007559C[][3];
 extern s32 gLevelTargetReady;
 
@@ -58,14 +58,14 @@ f32 probeAimClearance(void *);
     f32 y, z;
     f32 pitch, blend;
 
-    horiz = (s32)sweepLevelTargetHeight(stepperSoundPos);
-    vert = (s32)probeAimClearance(stepperSoundPos);
+    horiz = (s32)sweepLevelTargetHeight(stepperSoundOrigin);
+    vert = (s32)probeAimClearance(stepperSoundOrigin);
     inputFlags = slotObjects;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
         vert = 0;
-    playerActor = stepperSoundPos - 0x24;
+    playerActor = stepperSoundOrigin - 0x24;
     if (*(f32 *)(playerActor + 0x10) < 0.0f && gLevelTargetReady != 0)
         queueEffectRequest(playerActor, &animSlotIndices, 0x2B, 0xA, 0x32, 2);
 

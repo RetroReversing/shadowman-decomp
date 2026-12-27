@@ -13,7 +13,7 @@ extern s32 gFragDecaySteps;
 extern s32 gSweepMesh;
 extern s32 gInputFlags;
 extern u8 D_80075598[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 extern u8 levelTarget[];
 extern u8 animSlotIndices[];
 
@@ -95,7 +95,7 @@ f32 probeTargetGround();
             } while (i < gFragDecaySteps);
         }
     }
-    stepperPos = stepperSoundPos;
+    stepperPos = stepperSoundOrigin;
     if (probeTargetGround(stepperPos) == 0.0f) {
         queueEffectRequest(stepperPos - 0x24, animSlotIndices, 0x1A, 0xA, 0x28, 2);
     }

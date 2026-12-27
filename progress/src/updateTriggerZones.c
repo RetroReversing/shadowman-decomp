@@ -22,7 +22,7 @@ extern s32 activeModelSlot;
 extern O80242BDC D_8006A9D8[];
 extern R80242BDC gEventRecordPool[];
 extern P80242BDC levelTarget;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 s32 pointInZoneBox(f32, f32, f32, void *);
 f32 vecDistSqWithin(void *, V3_80242BDC *, s32);
 void func_802457C8(O80242BDC *);
@@ -66,7 +66,7 @@ void updateTriggerZones(void) {
             pos.x = e->pos.x;
             pos.y = e->pos.y;
             pos.z = e->pos.z;
-            inside = vecDistSqWithin(stepperSoundPos, &pos, e->unk34);
+            inside = vecDistSqWithin(stepperSoundOrigin, &pos, e->unk34);
         } else {
             inside = pointInZoneBox(levelTarget.pos.x, levelTarget.pos.y - *(f32 *)0x2027F0, levelTarget.pos.z, e->box);
         }

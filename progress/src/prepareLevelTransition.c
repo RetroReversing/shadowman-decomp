@@ -1,6 +1,6 @@
 typedef s8 s8_t;
 extern void debugPrintf(s32, ...);
-extern void func_802D3C90(s32);
+extern void queuePendingSpawnFromEntry(s32);
 extern void advanceSpawnSequence(void);
 extern void setDefaultPendingSpawn(void);
 extern void resetLevelTransientState(s32);
@@ -46,7 +46,7 @@ void prepareLevelTransition(void) {
         break;
     case 4:
         resetLevelTransientState(0);
-        func_802D3C90(D_800305B8);
+        queuePendingSpawnFromEntry(D_800305B8);
         pendingLevel[0] = pendingSpawn;
         break;
     case 5:

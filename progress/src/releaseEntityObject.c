@@ -1,5 +1,5 @@
 typedef struct { char pad[0x16]; s16 a; s32 b; } S;
-s32 moveNodeToBucket();
+s32 moveNodeToListHead();
 extern s32 D_80074BA0;
 extern s32 gFragListSpare;
 
@@ -11,5 +11,5 @@ extern s32 gFragListSpare;
     } else {
         bucket = gFragListSpare;
     }
-    moveNodeToBucket(node, bucket);
+    moveNodeToListHead(node, bucket);
 }

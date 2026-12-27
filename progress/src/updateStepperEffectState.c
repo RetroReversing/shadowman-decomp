@@ -6,7 +6,7 @@ s32 isSphereInBoxList(s32, f32, s32);
 f32 distanceSquared3d();
 s32 spawnSurfaceEffect(f32, void *, s32, s32);
 s32 spawnSparkParticle(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern char D_8007DB88[];
 inline static float scaleTimeFromOffset(f32 base, f32 offset)
 {
@@ -55,7 +55,7 @@ void updateStepperEffectState(void *arg0)
       {
         spawnSparkParticle(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomInt() % 3), 0xFF, 0xFF, 0xFF, 2);
       }
-      if (distanceSquared3d(stepperSoundPos, arg0) < (*((f32 *) 0x215EE0)))
+      if (distanceSquared3d(stepperSoundOrigin, arg0) < (*((f32 *) 0x215EE0)))
       {
         if ((*((f32 *) (((s8 *) arg0) + 0x10))) <= 0.0f)
         {

@@ -69,7 +69,7 @@ extern s32 gSpiritDisplayId;
 
 void releaseSoundEntry(s8 *);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
-void func_8025DCDC(u8, u8, u8, u8);
+void setEntryFillValue(u8, u8, u8, u8);
 void drawEffectObject(void *, s32, s32, s32);
 u8 collectSpirit(void *);
 u8 *effectGetHandle(s32);
@@ -145,7 +145,7 @@ void playSpiritSound(void *, s32);
         draw.extra0 = draw.extra1 = 0;
         draw.scale = obj->scale * 0.005882353f;
         draw.alpha = 255;
-        func_8025DCDC(alpha, 0xFF, 0xFF, 0xFF);
+        setEntryFillValue(alpha, 0xFF, 0xFF, 0xFF);
         drawEffectObject(&draw, 4, mode, 0);
     }
 }

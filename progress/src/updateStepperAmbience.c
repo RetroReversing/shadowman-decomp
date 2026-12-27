@@ -23,7 +23,7 @@ extern s32 currentLevel;
 extern f32 gMotionStep;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern s32 gLevelTargetReady;
 extern u8 D_8007DB7F;
 
@@ -69,7 +69,7 @@ block_15:
                     }
                 }
                 if ((motionDone == 0) && (D_8007DB7F == 0) && (D_8007551C != 0x66)) {
-                    playStepperEffect(stepperSoundPos, 0xA, -1);
+                    playStepperEffect(stepperSoundOrigin, 0xA, -1);
                 }
             }
         } else {

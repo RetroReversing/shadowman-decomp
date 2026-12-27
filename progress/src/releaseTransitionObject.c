@@ -12,13 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 slotPhase;
-extern s32 savedSlotValue;
-extern s32 slotBaseValue;
+M2C_UNK releaseEntityObject();                            /* extern */
+M2C_UNK activateTrackedObject(s16);                         /* extern */
 
-void func_802C8A18(void) {
-    if (savedSlotValue >= 3) {
-        slotPhase = 2;
-        savedSlotValue = slotBaseValue;
-    }
+/* Releases the current entity object, then activates the tracked object for the transition's type. */ void releaseTransitionObject(void *transition) {
+    releaseEntityObject();
+    activateTrackedObject(M2C_FIELD(transition, s16 *, 0x14));
 }

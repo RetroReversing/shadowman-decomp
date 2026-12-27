@@ -1,5 +1,5 @@
 void updateSoundSlots();
-void func_80108CDC();
+void decrementBlockCacheRefs();
 void audioDmaSweep();
 s32 osVirtualToPhysical(s32);
 void osRecvMesg(void *, s32, s32);
@@ -27,7 +27,7 @@ extern u8 D_8004EB10[];
     osRecvMesg(D_8004EB10, 0, 1);
     audioStartDma(arg1[0], ((s16 *)arg1)[2] * 4);
   }
-  func_80108CDC();
+  decrementBlockCacheRefs();
   audioDmaSweep();
   temp = osVirtualToPhysical(task[0]);
   ((u16 *)task)[2] = D_8004E062;

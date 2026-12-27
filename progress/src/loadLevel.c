@@ -5,7 +5,7 @@ s32 resetStepHeightMesh();
 s32 func_80232DB0();
 s32 updateCameraFrame();
 s32 pushPointNode();
-s32 func_802422FC();
+s32 initLevelFlags();
 s32 initLevelSystems();
 s32 updateEventRefCounts();
 s32 loadLevelEvents();
@@ -120,12 +120,12 @@ extern s32 D_80075510;
     switch (currentLevel) {
     case 0xC:
         if (gameFlagIsSet(0x63)) {
-            func_802422FC();
+            initLevelFlags();
         }
         break;
     case 0xE:
         if (gameFlagIsSet(0x64)) {
-            func_802422FC();
+            initLevelFlags();
         }
         break;
     }

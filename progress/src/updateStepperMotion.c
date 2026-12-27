@@ -7,7 +7,7 @@ typedef struct { u8 p0[0x24]; f32 x; f32 y; f32 z; } G536;
 extern G536 levelTarget;
 extern void *D_8002E0A4;
 extern s32 currentLevel;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern A536 *triggeredStepper;
 void computeActorBounds(A536 *, B536 *);
 void *allocPointNodePair(void);
@@ -50,7 +50,7 @@ void updateStepperMotion(A536 *stepper) {
                     data->pos = obj->pos;
                     data->state = (data->t > obj->pos.y) ? 3 : 4;
                     if (currentLevel == 9) {
-                        playPositionalSound(0xF0, (s32)&stepperSoundPos, 0);
+                        playPositionalSound(0xF0, (s32)&stepperSoundOrigin, 0);
                     }
                 } else {
                     if (data->t > data->pos.y) {

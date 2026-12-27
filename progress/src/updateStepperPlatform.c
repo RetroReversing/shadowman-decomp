@@ -3,7 +3,7 @@ f32 vecDistance(void *, void *);
 void pushNearbyObjects(void *, f32);
 extern s32 gFragTimeSteps[];
 extern s32 currentLevel;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 
 typedef struct { s32 state; f32 target; s32 rising; s32 timer; } Rec8024EE04;
 typedef struct { u8 pad0[0x1C]; f32 y; u8 pad20[4]; u8 pos[0x48]; Rec8024EE04 *rec; u8 pad70[0xA]; s16 unk7A; } Obj8024EE04;
@@ -17,7 +17,7 @@ typedef struct { u8 pad0[8]; Obj8024EE04 *obj; Info8024EE04 *info; u8 pad10[4]; 
   Obj8024EE04 *obj = arg0->obj;
   u8 *pos = obj->pos;
   Rec8024EE04 *rec = obj->rec;
-  f32 dist = vecDistance(&stepperSoundPos, pos);
+  f32 dist = vecDistance(&stepperSoundOrigin, pos);
   Info8024EE04 *info = arg0->info;
 
   switch (rec->state) {

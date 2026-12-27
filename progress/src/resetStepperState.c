@@ -11,7 +11,7 @@ typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; u16 g; u16 h; } P3;
 extern P3 slotObjects;
 typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } P4;
 extern P4 trackedSlots;
-extern char stepperSoundPos;
+extern char stepperSoundOrigin;
 
 /**
  * Resets stepper sound handles and slot tracking state
@@ -20,7 +20,7 @@ void resetStepperState(s16 trackedSlotId) {
     if (stepperSoundA.b != 0) {
         releaseSoundEntry(stepperSoundA.b);
         stepperSoundA.b = 0;
-        playSpiritSound(&stepperSoundPos, 0x23);
+        playSpiritSound(&stepperSoundOrigin, 0x23);
     }
     if (stepperSoundHandles.b != 0) {
         releaseSoundEntry(stepperSoundHandles.b);

@@ -56,7 +56,7 @@ extern Node5724C **gPointBuckets;
 extern Node5724C *D_80075510;
 extern Instance5724C levelTarget;
 extern Positions5724C D_80074F70;
-extern Vec5724C D_800751C8, stepperSoundPos;
+extern Vec5724C D_800751C8, stepperSoundOrigin;
 
 s32 playPositionalSound(s16, s32, s32);
 s32 queuePointEffect(Vec5724C *, s32, s32);
@@ -200,7 +200,7 @@ set_destination:
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
-            func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &stepperSoundPos, &obj->pos);
+            func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &stepperSoundOrigin, &obj->pos);
         } else {
             s16 command;
             command = obj->command;

@@ -53,7 +53,7 @@ extern u8 D_8002DC50, objectUpdatesPaused;
 extern u32 D_8002D4B0;
 extern void *D_8003001C[], *D_80030030[];
 extern s32 D_80072C20;
-extern u8 animSlotIndices[], levelTarget[], stepperSoundPos[];
+extern u8 animSlotIndices[], levelTarget[], stepperSoundOrigin[];
 
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
@@ -180,7 +180,7 @@ modeOne:
         }
         if (gameFlagIsSet(0xA7) == 0) {
             if (D_8002D4B0 - 1 < 2U) {
-                playPositionalSound(0x156, (s32)stepperSoundPos, 0);
+                playPositionalSound(0x156, (s32)stepperSoundOrigin, 0);
             }
             playIdleChirp();
             actor->trigger = 0;
@@ -188,7 +188,7 @@ modeOne:
         }
         switch (D_8002D4B0) {
         case 1:
-            playPositionalSound(0x156, (s32)stepperSoundPos, 0);
+            playPositionalSound(0x156, (s32)stepperSoundOrigin, 0);
             if (state->active == trigger) {
                 startTrack48D18(state, player, 0, D_80030030[0], object);
                 position_1 = ACTOR_POS(actor);
@@ -206,7 +206,7 @@ modeOne:
             break;
 
         case 2:
-            playPositionalSound(0x156, (s32)stepperSoundPos, 0);
+            playPositionalSound(0x156, (s32)stepperSoundOrigin, 0);
             if (state->active == 0) {
                 startTrack48D18(state, player, trigger, D_8003001C[0], object);
                 position_2 = ACTOR_POS(actor);

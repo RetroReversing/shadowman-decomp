@@ -6,7 +6,7 @@ typedef struct { u8 pad0[8]; Obj *obj; Info *info; } Arg;
 extern void pushNearbyObjects(Obj *, f32);
 extern f32 vecDistance(void *, Vec *);
 extern f32 gMotionStep;
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 static __inline__ void rotate(Vec *out, Vec *in, f32 (*m)[3]) {
     out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
@@ -41,7 +41,7 @@ static __inline__ void rotate(Vec *out, Vec *in, f32 (*m)[3]) {
             }
             break;
         case 5:
-            if (*(f32 *)0x2032C8 < vecDistance(stepperSoundPos, &obj->pos)) {
+            if (*(f32 *)0x2032C8 < vecDistance(stepperSoundOrigin, &obj->pos)) {
                 doorState->state = 4;
             }
             break;

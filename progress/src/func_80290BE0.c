@@ -57,7 +57,7 @@ extern S108 gWeaponTable[];
 extern S52 gLevelInfo[];
 extern s32 currentLevel;
 extern f32 D_80075590;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern char D_80036650[];
 extern char D_80036640[];
 extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } levelTarget;
@@ -307,9 +307,9 @@ L27C:
             updatePlayerTurn(0x16);
             if (tryPlayerTargetState(7, gWeaponTable[gPlayerActor->f40].f10) == 1) break;
         }
-        updateEntryAim(7, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
-        updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
-        updateEntryAim(9, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B268);
+        updateEntryAim(7, 1, gPlayerActor->f10C, &stepperSoundOrigin, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B26C);
+        updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundOrigin, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
+        updateEntryAim(9, 1, gPlayerActor->f10C, &stepperSoundOrigin, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B268);
         gPlayerActor->f54 = 0xA;
         requestPlayerState(6);
         return;

@@ -26,7 +26,7 @@ extern s32 sweepFilterFlags;
 extern f32 gMotionStep;
 extern s32 animSlotIndices;
 extern Obj93 levelTarget;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 extern s32 gLevelEffectPending;
 extern s32 effectSide;
 extern void *followActor;
@@ -100,6 +100,6 @@ void updateTargetMarkerEffects(void)
   }
   if ((((u32) (state[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
   {
-    playPositionalSound(0x130, &stepperSoundPos, 0);
+    playPositionalSound(0x130, &stepperSoundOrigin, 0);
   }
 }

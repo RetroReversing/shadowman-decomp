@@ -31,7 +31,7 @@ typedef struct {
 } Draw;
 void *allocTrailVertices(s32);
 s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
@@ -78,7 +78,7 @@ void func_802A9D24(Effect *arg0) {
     makeDirectionMatrix(arg0->rotation, draw.transform);
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
-        func_8025DCDC(alpha, alpha, alpha, alpha);
+        setEntryFillValue(alpha, alpha, alpha, alpha);
         drawEffectObject(&draw, 6, 0x46, -1);
     }
     gGlowEffectHandle = (Texture *)effectGetHandle(0xC);

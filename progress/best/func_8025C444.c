@@ -3,7 +3,7 @@ extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
-extern s32 gFragState;
+extern s32 gFragmentSoundActive;
 extern s32 loadedObjectTotal;
 extern s8 D_80031211;
 extern s32 D_8004AEB4;
@@ -44,7 +44,7 @@ void func_8025C444(void) {
     func_80108D10();
     func_8026ED10();
     D_80072BFC = 0;
-    gFragState = 0;
+    gFragmentSoundActive = 0;
     D_8004E058 = 0;
     gSoundRequestMirror = 0;
     D_8004DF40 = 0;

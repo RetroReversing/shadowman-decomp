@@ -1,5 +1,5 @@
 void sendBlobLoadRequest(s32, s32, s32, s32, s32);
 
-void loadBlobChunk(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    sendBlobLoadRequest(arg2, arg0, arg1, arg3, 1);
+/* Queues a blocking blob load of length bytes from src into dst, replying on replyQueue. */ void loadBlobChunk(s16 length, s32 dst, s32 src, s32 replyQueue) {
+    sendBlobLoadRequest(src, length, dst, replyQueue, 1);
 }

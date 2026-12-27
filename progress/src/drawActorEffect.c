@@ -34,7 +34,7 @@ s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 f32 effectRampScale(void *, f32, f32);
 void makeDirectionMatrix(void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 
 /* Draws one effect object at the actor's position if an effect handle is available: it copies the actor position, samples the texture, sets the effect's fields, and draws it. */ void drawActorEffect(Obj802B0140 *actor) {
@@ -51,7 +51,7 @@ void drawEffectObject(void *, s32, s32, s32);
         effect.unk70 = 0xFF;
         effect.unk30 = effectRampScale(actor, 2.0f, 0.6f);
         makeDirectionMatrix(actor->unk6C, effect.unk34);
-        func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+        setEntryFillValue(0xFF, 0xFF, 0xFF, 0xFF);
         drawEffectObject(&effect, 6, 4, -1);
     }
 }

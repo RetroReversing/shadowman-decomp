@@ -1,7 +1,7 @@
 extern float D_8007DB88[2];
 extern s32 stepHeightState;
 f32 headingBetween(void *, s32);
-s32 func_8025DCDC();
+s32 setEntryFillValue();
 s32 drawEffectObject();
 s32 effectGetHandle();
 s32 effectSampleTexture(s32, f32);
@@ -63,7 +63,7 @@ f32 __repair_phase_v;
       { frame.x70 = 0xFF; }
       frame.x64 = effectSampleTexture(0x10, zero);
       drawHeight = *((f32 *) (actor + 0x58));
-      func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+      setEntryFillValue(0xFF, 0xFF, 0xFF, 0xFF);
       drawEffectObject(&frame, 4, 6, drawHeight);
     }
   }

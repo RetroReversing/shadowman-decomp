@@ -1,19 +1,19 @@
-extern s32 D_8004DC0C;
-s32 *allocSoundRequest(void)
+extern s32 gSoundRequestPool;
+/* Returns the first free entry in the 32-slot sound request pool (free when its +4 word is zero), or NULL if all are busy. */ s32 *allocSoundRequest(void)
 {
-  s32 *var_v1;
-  s32 var_a0;
-  var_v1 = &D_8004DC0C;
-  var_a0 = 0;
+  s32 *request;
+  s32 slotsChecked;
+  request = &gSoundRequestPool;
+  slotsChecked = 0;
   for (;;)
   {
-    var_a0 += 1;
-    if ((*((s32 *) (((char *) var_v1) + 4))) == 0)
+    slotsChecked += 1;
+    if ((*((s32 *) (((char *) request) + 4))) == 0)
     {
-      return var_v1;
+      return request;
     }
-    var_v1 += 5;
-    if (var_a0 >= 0x20)
+    request += 5;
+    if (slotsChecked >= 0x20)
     {
       return NULL;
     }

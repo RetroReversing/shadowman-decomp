@@ -1,7 +1,7 @@
 #define F(e, t, o) (*(t *)((u8 *)(e) + (o)))
 s32 appendToPointList();
 void *allocEffectObject();
-s32 func_8023C43C();
+s32 pushEffectFreeNode();
 s32 getPointListTable();
 s32 func_8026E67C();
 s32 modelSlotRequest();
@@ -21,7 +21,7 @@ extern s32 activeModelBank;
     F(effect, f32, 0x28) = F(record, f32, 8);
     F(effect, f32, 0x2C) = F(record, f32, 0xC);
     if (func_8026E67C(effect) != -1) {
-        func_8023C43C(effect);
+        pushEffectFreeNode(effect);
         return 0;
     } else {
         F(effect, f32, 0xC) = F(record, s32, 0x18);
@@ -29,6 +29,6 @@ extern s32 activeModelBank;
         F(effect, s32, 0x88) = appendToPointList(*(s32 *)((activeModelSlot * 4) + getPointListTable()), effect, arg1, D_24F54C, 0x20000);
         return 1;
     }
-    func_8023C43C(effect);
+    pushEffectFreeNode(effect);
     return 0;
 }

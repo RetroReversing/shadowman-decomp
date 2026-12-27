@@ -34,7 +34,7 @@ extern s32 D_8002C6C4;
 void playStepperSound();
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
-void func_8025DCDC(u8, s32, s32, s32);
+void setEntryFillValue(u8, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 
 /* Moves a falling object toward the level target until it arrives, then lets it drop and fade while drawing its effect. */
@@ -85,7 +85,7 @@ void updateFallingTargetEffect(Obj_8029D2F8 *obj)
             alpha = 0xFF;
             drawMode = 4;
         }
-        func_8025DCDC(alpha, 0xFF, 0xFF, 0xFF);
+        setEntryFillValue(alpha, 0xFF, 0xFF, 0xFF);
         drawEffectObject(&effectRec, 4, drawMode, 0);
     }
 }

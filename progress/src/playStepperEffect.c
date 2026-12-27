@@ -12,7 +12,7 @@ void beginStepperEffect(s32, s32, s32, s32, s32);
 void loadLevelEntry(s32);
 extern s32 slotPhase, currentLevel, D_800752D0, activeCameraMode, D_80075510, gLevelTargetReady;
 extern S75518 animSlotIndices;
-extern s32 levelTarget[], stepperSoundPos[], gMenuState[];
+extern s32 levelTarget[], stepperSoundOrigin[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -34,8 +34,8 @@ extern Shooter *currentOwner;
         return;
     }
     if (gameFlagIsSet(0x8A)) {
-        playPositionalSound(0xC0, stepperSoundPos, 0);
-        queueEffectRequest(stepperSoundPos - 9, effectState, pickRandomStepperEffect(), 0xA, 0x4B, 2);
+        playPositionalSound(0xC0, stepperSoundOrigin, 0);
+        queueEffectRequest(stepperSoundOrigin - 9, effectState, pickRandomStepperEffect(), 0xA, 0x4B, 2);
         loadLevelEntry(0x10);
         return;
     }
@@ -43,8 +43,8 @@ extern Shooter *currentOwner;
     loadSlotEffectParams(0, 0);
     loadSlotEffectParams(1, 0);
     if (gLevelTargetReady) {
-        playPositionalSound(0xC3, stepperSoundPos, 0);
-        queueEffectRequest(stepperSoundPos - 9, effectState, 0x67, 0xA, 0x78, 2);
+        playPositionalSound(0xC3, stepperSoundOrigin, 0);
+        queueEffectRequest(stepperSoundOrigin - 9, effectState, 0x67, 0xA, 0x78, 2);
         if (mode == 3) {
             beginStepperEffect(3, target, variant, 0, 0x6E);
         } else {
@@ -59,21 +59,21 @@ extern Shooter *currentOwner;
         spawnSparkBurst(D_80075510);
         return;
     case 9:
-        playPositionalSound(0xC2, stepperSoundPos, 0);
+        playPositionalSound(0xC2, stepperSoundOrigin, 0);
         beginStepperEffect(9, target, variant, 0, 0x6E);
-        queueEffectRequest(stepperSoundPos - 9, effectState, 0xB2, 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundOrigin - 9, effectState, 0xB2, 0xA, 0x4B, 2);
         return;
     case 3:
-        playPositionalSound(0xC1, stepperSoundPos, 0);
+        playPositionalSound(0xC1, stepperSoundOrigin, 0);
         beginStepperEffect(3, target, variant, 0, 0x6E);
-        queueEffectRequest(stepperSoundPos - 9, effectState, 0xB1, 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundOrigin - 9, effectState, 0xB1, 0xA, 0x4B, 2);
         return;
     case 5:
         switch (currentOwner->owner->rows[currentOwner->row].kind) {
         case 1:
             beginStepperEffect(3, target, variant, 1, 0x6E);
-            playPositionalSound(0xC1, stepperSoundPos, 0);
-            queueEffectRequest(stepperSoundPos - 9, effectState, 0xB1, 0xA, 0x4B, 2);
+            playPositionalSound(0xC1, stepperSoundOrigin, 0);
+            queueEffectRequest(stepperSoundOrigin - 9, effectState, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
             queueEffectRequest(levelTarget, effectState, pickRandomStepperEffect(), 0xA, 0x4B, 2);
@@ -85,9 +85,9 @@ extern Shooter *currentOwner;
             return;
         }
     default:
-        playPositionalSound(0xC0, stepperSoundPos, 0);
+        playPositionalSound(0xC0, stepperSoundOrigin, 0);
         beginStepperEffect(mode, target, variant, 0, 0x6E);
-        queueEffectRequest(stepperSoundPos - 9, &animSlotIndices, pickRandomStepperEffect(), 0xA, 0x4B, 2);
+        queueEffectRequest(stepperSoundOrigin - 9, &animSlotIndices, pickRandomStepperEffect(), 0xA, 0x4B, 2);
         return;
     }
 }

@@ -24,7 +24,7 @@ u8 hasNearbyFlaggedObj(StepperObj *, f32);
 void syncStepperChildFrame(StepperArg *);
 void recordObjImpact(StepperObj *, s32);
 void playPositionalSound(s32, Vec3f *, s32);
-extern char stepperSoundPos[];
+extern char stepperSoundOrigin[];
 extern f32 gMotionStep;
 
 #define RO(addr) (*(f32 *)(addr))
@@ -79,7 +79,7 @@ void updateStepper(StepperArg *arg)
         }
         break;
     case 3:
-        if (vecDistance(stepperSoundPos, &st->pos) < RO(0x203210)) {
+        if (vecDistance(stepperSoundOrigin, &st->pos) < RO(0x203210)) {
             if (arg->unk14 == 0xF1) {
                 playPositionalSound(0x180, &obj->home, 0);
             }
@@ -94,12 +94,12 @@ void updateStepper(StepperArg *arg)
         }
         break;
     case 5:
-        if (RO(0x203214) < vecDistance(stepperSoundPos, &st->pos)) {
+        if (RO(0x203214) < vecDistance(stepperSoundOrigin, &st->pos)) {
             st->state = 6;
         }
         break;
     case 6:
-        if (RO(0x203218) < vecDistance(stepperSoundPos, &st->pos) && !hasNearbyFlaggedObj(obj, 90000.0f)) {
+        if (RO(0x203218) < vecDistance(stepperSoundOrigin, &st->pos) && !hasNearbyFlaggedObj(obj, 90000.0f)) {
             obj->home.y -= st->up * gMotionStep;
             if (obj->home.y <= st->b.y) {
                 if (arg->unk14 == 0xF1) {

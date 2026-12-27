@@ -27,7 +27,7 @@ typedef struct {
 } Obj_802AD8A4;
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void buildRotationMatrixFromAngles(void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
@@ -65,7 +65,7 @@ extern u8 gGlowSpriteAttrs[];
                     draw.unk70 = 0xFF;
                     draw.scale = *(f32 *)0x2166A0 - ((obj->timer / obj->duration) * *(f32 *)0x2166A0);
                     buildRotationMatrixFromAngles(&draw.rot, draw.mtx);
-                    func_8025DCDC(fadeAlpha & 0xFF, fadeAlpha & 0xFF, fadeAlpha & 0xFF, fadeAlpha & 0xFF);
+                    setEntryFillValue(fadeAlpha & 0xFF, fadeAlpha & 0xFF, fadeAlpha & 0xFF, fadeAlpha & 0xFF);
                     drawEffectObject(&draw, 6, 0x46, -1);
                 }
             }

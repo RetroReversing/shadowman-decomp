@@ -7,7 +7,7 @@ s32 gameFlagIsSet(s32);
 extern s32 D_24BC14;
 extern s32 D_8002DC5C;
 extern void *gPointBuckets;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 typedef struct { unsigned char pad_0[28]; float field_1C; unsigned char pad_20[72]; void * field_68; unsigned char pad_6C[14]; short field_7A; } __repair_record_temp_s0;
 
 /* Once the stepper's activation flag is set, plays its start sound and effect the first time, then wraps its phase into the range [phaseMin, phaseMax) and sets the model's output value from the sign of the phase. */
@@ -26,7 +26,7 @@ void updateStepperPhase(void *arg0) {
         __base_D_8002DC5C = &D_8002DC5C;
         if ((*__base_D_8002DC5C) == 0) {
             queueStepperSound(0x1E, 0x1D, 1, 0x7F);
-            playPositionalSound(0xF5, &stepperSoundPos, 0);
+            playPositionalSound(0xF5, &stepperSoundOrigin, 0);
             queuePointEffect(temp_s0 + 0x24, 0x7F, 0x17C);
             (*__base_D_8002DC5C) = 1;
             forEachFlaggedNode(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)gPointBuckets)->unk10->unk0, 2, &D_24BC14);

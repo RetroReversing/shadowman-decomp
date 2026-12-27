@@ -54,7 +54,7 @@ s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
 void buildRotationMatrixFromAngles(Vec_9CD30 *, f32 (*)[3]);
 void mtxMultiply3x3(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void setEntryFillValue(s32, s32, s32, s32);
 void drawEffectObject(Draw_9CD30 *, s32, s32, s32);
 
 /* Ages one effect particle (fade, fall, then shrink-out), and draws it as a sprite or as a scaled quad when shrinking out. */
@@ -127,7 +127,7 @@ void updateEffectPart(Obj_9CD30 *obj)
       m[2][2] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
       mtxMultiply3x3(d.mtx, m, d.mtx);
       d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
-      func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
+      setEntryFillValue(d.alpha, 0xFF, 0xFF, 0xFF);
       drawEffectObject(&d, 6, 6, -1);
     }
   }

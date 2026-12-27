@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gMusicState;
 
-s32 func_80108B80(void) {
+/* Returns 1 when the music state has a track request (offset 0x16 not -1) or its requested track differs from the one at offset 0x18. */ s32 isMusicChangePending(void) {
     M2C_UNK *__base_D_8004DA90;
     __base_D_8004DA90 = &gMusicState;
     if ((M2C_FIELD(__base_D_8004DA90, s16 *, 0x16) != -1) || (M2C_FIELD(__base_D_8004DA90, s16 *, 0x18) != M2C_FIELD(__base_D_8004DA90, s16 *, 0x16))) {

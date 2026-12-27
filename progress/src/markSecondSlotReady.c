@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,6 +17,7 @@ extern s32 savedSlotValue;
 extern s32 slotBaseValue;
 extern s32 gLastReadySlot;
 
+/* Marks the second slot ready and sets the slot phase to 2 and the saved value to the base value. */
 void markSecondSlotReady(void) {
     gSecondSlotReady = 1;
     gLastReadySlot = 1;

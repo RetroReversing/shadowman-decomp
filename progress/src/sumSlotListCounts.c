@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 
 extern void *gSlotListHeads;
 
-s32 func_801040A0(void) {
-    s32 temp_v0;
-    s32 var_a0;
-    void *var_v1;
+/* Adds up the 24-bit count at +0xC of every node in the slot list chain starting at gSlotListHeads. */ s32 sumSlotListCounts(void) {
+    s32 nodeCount;
+    s32 total;
+    void *node;
 
-    var_v1 = gSlotListHeads;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
+    node = gSlotListHeads;
+    total = 0;
+    if (node != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, s32 *, 0xC);
-            var_v1 = M2C_FIELD(var_v1, void **, 0);
-            var_a0 += temp_v0 & 0xFFFFFF;
-        } while (var_v1 != NULL);
+            nodeCount = M2C_FIELD(node, s32 *, 0xC);
+            node = M2C_FIELD(node, void **, 0);
+            total += nodeCount & 0xFFFFFF;
+        } while (node != NULL);
     }
-    return var_a0;
+    return total;
 }

@@ -21,7 +21,7 @@ typedef struct {
 } S3;
 
 extern f32 gMotionStep;
-extern s32 stepperSoundPos;
+extern s32 stepperSoundOrigin;
 
 f32 vecDistance(V3 *, V3 *);
 f32 headingBetween(void *, void *);
@@ -65,7 +65,7 @@ f32 fabsf(f32);
 
     frag = actor->unk8;
     fragState = frag->unk6C;
-    listenerDist = vecDistance((V3 *)&stepperSoundPos, &frag->unk24);
+    listenerDist = vecDistance((V3 *)&stepperSoundOrigin, &frag->unk24);
     actorDesc = (S3 *)actor->unkC;
     state = fragState->state;
     if (state >= 5U) {
@@ -83,7 +83,7 @@ case0:
         goto sw_end;
     }
     sndPos = &frag->unk24;
-    bearing = headingBetween(&stepperSoundPos, sndPos) - fragState->unk4;
+    bearing = headingBetween(&stepperSoundOrigin, sndPos) - fragState->unk4;
     if (bearing < 0.0f) {
         bearing += K_202DB8;
     }

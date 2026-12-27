@@ -1,6 +1,6 @@
 extern s32 gInputPressed;
 extern u8 animSlotIndices[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 void loadSlotEffectParams(s32, s32);
 void func_8026D244(void);
 void playSpiritSound(void *, s32);
@@ -14,11 +14,11 @@ typedef struct { u8 pad[4]; s16 idx; u8 pad2[0x2A]; Ent *ents; } Obj;
     if (gInputPressed & 0x100) {
         loadSlotEffectParams(0, 1);
         func_8026D244();
-        playSpiritSound(stepperSoundPos, 4);
+        playSpiritSound(stepperSoundOrigin, 4);
         if (((Obj *)animSlotIndices)->ents[((Obj *)animSlotIndices)->idx].flags & 4) {
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0xC6, 0xA, 0, 0);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0xC6, 0xA, 0, 0);
         } else {
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0xFD, 0xA, 0, 0);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0xFD, 0xA, 0, 0);
         }
     }
 }

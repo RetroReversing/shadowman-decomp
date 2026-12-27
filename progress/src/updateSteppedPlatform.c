@@ -8,7 +8,7 @@ s32 gameFlagIsSet(s32);
 f32 vecDistance(void *, void *);
 s32 playPositionalSound(s16, s32, s32);
 void mtxMulPoint(f32, f32, f32, void *, void *);
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 
 /* Runs the stepped platform state machine: waits for its trigger flag and for the player to reach it, then slides it out to its limit and back. */ void updateSteppedPlatform(Arg8024F920 *arg0) {
     Obj8024F920 *obj = arg0->obj;
@@ -31,7 +31,7 @@ extern u8 stepperSoundPos[];
         }
         break;
     case 3:
-        if (vecDistance(stepperSoundPos, &obj->pos) < *(f32 *)0x203130) {
+        if (vecDistance(stepperSoundOrigin, &obj->pos) < *(f32 *)0x203130) {
             st->timer = 0;
             st->state = 4;
             playPositionalSound(0x1C4, (s32)&obj->pos, 0);
@@ -51,7 +51,7 @@ extern u8 stepperSoundPos[];
         obj->pos.z += v.z;
         break;
     case 5:
-        if (*(f32 *)0x203138 < vecDistance(stepperSoundPos, &obj->pos)) {
+        if (*(f32 *)0x203138 < vecDistance(stepperSoundOrigin, &obj->pos)) {
             st->timer = 0;
             st->state = 6;
             playPositionalSound(0x1C3, (s32)&obj->pos, 0);

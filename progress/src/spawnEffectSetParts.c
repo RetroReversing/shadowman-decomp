@@ -1,6 +1,6 @@
 s32 randomInt();
 s32 updateSlotObject();
-s32 func_8025DCDC();
+s32 setEntryFillValue();
 s32 fillEffectEntryValues();
 s32 getSlotEffectState();
 s32 updateSlotScroll();
@@ -87,7 +87,7 @@ void spawnEffectSetParts(EffectSpawn *effect) {
             obj->alpha = part->alpha;
         }
         if (part->opaque == 1) {
-            func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+            setEntryFillValue(0xFF, 0xFF, 0xFF, 0xFF);
             fillEffectEntryValues(obj->model);
             obj->model->flags &= ~8;
         } else {

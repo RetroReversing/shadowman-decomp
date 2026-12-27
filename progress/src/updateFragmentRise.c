@@ -1,7 +1,7 @@
 s32 pushNearbyObjects(void *, f32);
-extern s32 gFragState;
+extern s32 gFragmentSoundActive;
 
-/* Rises a fragment's height toward its rest limit while gFragState is set, pushing nearby objects; otherwise records the current height as the rest height. */
+/* Rises a fragment's height toward its rest limit while gFragmentSoundActive is set, pushing nearby objects; otherwise records the current height as the rest height. */
 void updateFragmentRise(void *fragmentRef)
 {
   f32 height;
@@ -9,7 +9,7 @@ void updateFragmentRise(void *fragmentRef)
   void *fragmentData;
   fragment = *((void **) (((char *) fragmentRef) + 8));
   fragmentData = *((void **) (((char *) fragment) + 0x6C));
-  if (gFragState != 0)
+  if (gFragmentSoundActive != 0)
   {
     pushNearbyObjects(fragment, 90000.0f);
     height = *((f32 *) (((char *) fragment) + 0x1C));

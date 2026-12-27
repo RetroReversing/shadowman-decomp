@@ -1,6 +1,6 @@
 extern s32 gInputPressed;
 extern u8 animSlotIndices[];
-extern u8 stepperSoundPos[];
+extern u8 stepperSoundOrigin[];
 void loadSlotEffectParams(s32, s32);
 void func_8026D244(void);
 void playSpiritSound(void *, s32);
@@ -15,11 +15,11 @@ void playSpiritPressEffects(void) {
     if (gInputPressed & 0x200) {
         loadSlotEffectParams(1, 1);
         func_8026D244();
-        playSpiritSound(stepperSoundPos, 4);
+        playSpiritSound(stepperSoundOrigin, 4);
         if (((Obj *)animSlotIndices)->ents[((Obj *)animSlotIndices)->idx].flags & 4) {
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0xC7, 0xA, 0, 1);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0xC7, 0xA, 0, 1);
         } else {
-            queueEffectRequest(stepperSoundPos - 0x24, animSlotIndices, 0xFF, 0xA, 0, 1);
+            queueEffectRequest(stepperSoundOrigin - 0x24, animSlotIndices, 0xFF, 0xA, 0, 1);
         }
     }
 }
