@@ -524,7 +524,7 @@ Every byte of the game file by what it holds, unknown parts included.
 | compressed | 2,482 | 1,619,284 bytes | 0 |
 | repeated bytes | 655 | 1,252,982 bytes | 0 |
 | 3d model | 685 | 933,178 bytes | 0 |
-| code | 2,720 | 866,088 bytes | 2,081: [\_\_osInsertTimer](../src/code_80103060_0181AC/__osInsertTimer.c "[[__osInsertTimer]]"), [\_\_osSetTimerIntr](../src/code_80103060_01814C/__osSetTimerIntr.c "[[__osSetTimerIntr]]"), `__osSiRawStartDma`, [\_collectPVoices](../src/code_80103060_0115BC/_collectPVoices.c "[[_collectPVoices]]"), [\_freePVoice](../src/code_80103060_01157C/_freePVoice.c "[[_freePVoice]]"), … |
+| code | 2,720 | 866,088 bytes | 2,081: [\_\_osInsertTimer](../src/code_80103060_0181AC/__osInsertTimer.c "[[__osInsertTimer]]"), [\_\_osSetTimerIntr](../src/code_80103060_01814C/__osSetTimerIntr.c "[[__osSetTimerIntr]]"), `__osSiRawStartDma`, `_collectPVoices`, [\_freePVoice](../src/code_80103060_01157C/_freePVoice.c "[[_freePVoice]]"), … |
 | strings | 298 | 400,807 bytes | 0 |
 | animation | 53 | 145,010 bytes | 0 |
 | data | 1 | 8 bytes | 0 |

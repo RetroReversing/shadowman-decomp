@@ -155,7 +155,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x80110060` | `alSynFreeVoice` | libultra | Releases a physical voice back to the synthesizer's free pool. | Its name |
 | `0x80110430` | [alSynStopVoice](../src/code_80103060_011030/alSynStopVoice.c "[[alSynStopVoice]]") | libultra | Stops a synthesizer voice. | Its name |
 | `0x8011097C` | [\_freePVoice](../src/code_80103060_01157C/_freePVoice.c "[[_freePVoice]]") | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
-| `0x801109BC` | [\_collectPVoices](../src/code_80103060_0115BC/_collectPVoices.c "[[_collectPVoices]]") | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
+| `0x801109BC` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x801110E4` | [alLoadNew](../src/code_80103060_011CE4/alLoadNew.c "[[alLoadNew]]") | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |
 | `0x80111194` | [alMainBusNew](../src/code_80103060_011D94/alMainBusNew.c "[[alMainBusNew]]") | naudio | Initialises the main bus, which mixes dry voices and effect returns. | Its name |
 | `0x801111F0` | [alAuxBusNew](../src/code_80103060_011DF0/alAuxBusNew.c "[[alAuxBusNew]]") | naudio | Initialises an auxiliary bus that sums voices before the effects. | Its name |
