@@ -527,7 +527,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | --- | --- | --- | --- | --- |
 | `0x80103170` | [func\_80103170](../src/code_80103060_003D70/func_80103170.c "[[func_80103170]]") |  | Calls osViBlack | Matched C |
 | `0x80103210` | [func\_80103210](../src/code_80103060_003E10/func_80103210.c "[[func_80103210]]") |  | Calls osViBlack | Matched C |
-| `0x80105AB0` | [func\_80105AB0](../src/code_80103060_0066B0/func_80105AB0.c "[[func_80105AB0]]") |  | Calls osViSetEvent | Matched C |
+| `0x80105AB0` | `func_80105AB0` |  | Calls osViSetEvent | Matched C |
 | `0x80105D98` | [func\_80105D98](../src/code_80103060_006998/func_80105D98.c "[[func_80105D98]]") |  | Calls osViSwapBuffer | Matched C |
 | `0x80106A90` | `func_80106A90` |  | Calls osViBlack | Not matched yet |
 | `0x8021DDE8` | [initFrameDisplayLists](../progress/src/initFrameDisplayLists.c "[[initFrameDisplayLists]]") | Starts the display lists for the current frame buffer: the main list gets the framebuffer setup, the overlay list gets render-mode setup, and the fill list gets its fill-mode commands. | Its description | Matched C |
