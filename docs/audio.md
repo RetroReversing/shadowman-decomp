@@ -48,7 +48,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8010AB90` | [audioManagerInit](../progress/src/audioManagerInit.c "[[audioManagerInit]]") | Sets up the audio manager: sizes the output buffer from the frame rate, allocates the DMA buffer pool, the ACMD and sample buffers, and the three audio task descriptors, then creates the message queues. | Its name | Matched C |
 | `0x8010B17C` | `func_8010B17C` |  | Calls alLink, alUnlink | Matched C |
 | `0x8010B31C` | [audioNodeListInit](../progress/src/audioNodeListInit.c "[[audioNodeListInit]]") |  | Its name | Matched C |
-| `0x8010B354` | [func\_8010B354](../src/code_80103060_00BF54/func_8010B354.c "[[func_8010B354]]") |  | Calls alLink, alUnlink | Matched C |
+| `0x8010B354` | `func_8010B354` |  | Calls alLink, alUnlink | Matched C |
 | `0x8010CED8` | [updatePlayerSteering](../progress/src/updatePlayerSteering.c "[[updatePlayerSteering]]") | Steers the player motion each frame: mode 3 starts the stepper sound, mode 0 turns toward the command target and moves the motion along its path node. | Its description | Matched C |
 | `0x8010D28C` | [findVisiblePathNode](../progress/src/findVisiblePathNode.c "[[findVisiblePathNode]]") | Finds the nearest path node in \`list\` that is within 300 units vertically and has a clear line of sight from both \`pos\` and the stepper sound point. Returns its index, or -1 when none qualifies. | Its description | Matched C |
 | `0x8010F0E0` | [releaseSndVoice](../progress/src/releaseSndVoice.c "[[releaseSndVoice]]") |  | Its name | Matched C |
