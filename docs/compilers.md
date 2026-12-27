@@ -29,7 +29,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | GCC 2.8.1 + SN ASN64 2.56 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` | 2: [processEnvMixer](../progress/src/processEnvMixer.c "[[processEnvMixer]]"), [func\_802DAE88](../src/code_802D7DD0/func_802DAE88.c "[[func_802DAE88]]") | 2 |
 | GCC 2.8.1 (PM matching) | `-G0 -mips3 -mgp32 -mfp32 -O1` | 2: [randomInt](../progress/src/randomInt.c "[[randomInt]]"), `__osSiRawStartDma` | 1 |
 | SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mgp32 -mfp32 -mno-split-addresses` | 2: [formatConversion](../progress/src/formatConversion.c "[[formatConversion]]"), [formatIntDigits](../progress/src/formatIntDigits.c "[[formatIntDigits]]") | 2 |
-| SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-strength-reduce` | 2: [func\_80241DC0](../src/code_8021D4C0_1E319A0/func_80241DC0.c "[[func_80241DC0]]"), `func_802A1CA4` | 2 |
+| SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-strength-reduce` | 2: `func_80241DC0`, `func_802A1CA4` | 2 |
 | SN64 GCC 2.8.1 | `-G0 -mips3 -O3 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64` | 2: [func\_802430C4](../src/code_8021D4C0_1E32CA4/func_802430C4.c "[[func_802430C4]]"), [func\_80243130](../src/code_8021D4C0_1E32D10/func_80243130.c "[[func_80243130]]") | 2 |
 | SN64 GCC 2.8.1 | `-G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math -fno-expensive-optimizations` | 2: `func_80268FE4`, [func\_802D3CC4](../src/code_802D0614_1EC38A4/func_802D3CC4.c "[[func_802D3CC4]]") | 2 |
 | SN64 GCC 2.8.1 | `-G8 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math` | 1: `func_8010EA80` | 1 |
