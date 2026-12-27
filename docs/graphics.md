@@ -526,7 +526,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
 | `0x80103170` | `func_80103170` |  | Calls osViBlack | Matched C |
-| `0x80103210` | [func\_80103210](../src/code_80103060_003E10/func_80103210.c "[[func_80103210]]") |  | Calls osViBlack | Matched C |
+| `0x80103210` | `func_80103210` |  | Calls osViBlack | Matched C |
 | `0x80105AB0` | `func_80105AB0` |  | Calls osViSetEvent | Matched C |
 | `0x80105D98` | `func_80105D98` |  | Calls osViSwapBuffer | Matched C |
 | `0x80106A90` | `func_80106A90` |  | Calls osViBlack | Not matched yet |

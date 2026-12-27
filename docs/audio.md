@@ -55,7 +55,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8010F130` | [sndVoiceBusy](../progress/src/sndVoiceBusy.c "[[sndVoiceBusy]]") |  | Its name | Matched C |
 | `0x8010F160` | `func_8010F160` |  | Calls alEvtqNew, alEvtqNextEvent, alSynAddPlayer | Matched C |
 | `0x8010F290` | `func_8010F290` |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
-| `0x8010F6CC` | [func\_8010F6CC](../src/code_80103060_00FE90/func_8010F6CC.c "[[func_8010F6CC]]") |  | Calls alEvtqNextEvent | Matched C |
+| `0x8010F6CC` | `func_8010F6CC` |  | Calls alEvtqNextEvent | Matched C |
 | `0x8010F758` | `func_8010F758` |  | Calls alLink, alUnlink | Matched C |
 | `0x8010F9A4` | `func_8010F9A4` |  | Calls alLink, alUnlink | Matched C |
 | `0x8010FD60` | [setCurrentSndVoice](../progress/src/setCurrentSndVoice.c "[[setCurrentSndVoice]]") |  | Its name | Matched C |
