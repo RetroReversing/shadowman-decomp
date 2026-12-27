@@ -1,11 +1,11 @@
 extern char *gPlayerMotion;
-extern int D_8007AFB0;
+extern int gSavedPlayerActor;
 extern int gPlayerActor;
-extern char *D_8007B0AC;
+extern char *gSavedPlayerMotion;
 
-void pushPlayerContext(char *arg0) {
-    D_8007B0AC = gPlayerMotion;
-    gPlayerMotion = arg0;
-    D_8007AFB0 = gPlayerActor;
-    gPlayerActor = ((int *)arg0)[27];
+/* Saves the current player motion and actor, then makes the given motion the active player context. */ void pushPlayerContext(char *motion) {
+    gSavedPlayerMotion = gPlayerMotion;
+    gPlayerMotion = motion;
+    gSavedPlayerActor = gPlayerActor;
+    gPlayerActor = ((int *)motion)[27];
 }

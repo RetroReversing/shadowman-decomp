@@ -5,7 +5,7 @@ s32 flushFrameBufferCache();
 s32 sendPulseRequest();
 s32 requestDmaSync(s32 *);
 s32 relocateBlob(s32 *, s32, s32);
-void setRecordValueById(s32, s32);
+void setTrackedObjectValue(s32, s32);
 s32 updateLevelStateFlags();
 s32 trackedObjectHasStatus(s32);
 s32 activateTrackedObject(s32);
@@ -110,14 +110,14 @@ void resetSceneState(void) {
     } else if (trackedObjectHasStatus(5) & 0xFF) {
         releaseTrackedObject(5);
     }
-    setRecordValueById(5, getOverlayStateWord(8));
-    setRecordValueById(0x1E, getOverlayStateWord(7));
-    setRecordValueById(0x1A, getOverlayStateWord(6));
-    setRecordValueById(0xC, getOverlayStateWord(9));
-    setRecordValueById(0xD, getOverlayStateWord(9));
-    setRecordValueById(0x17, trackedTypeCounts[1]);
-    setRecordValueById(0x14, trackedTypeCounts[0]);
-    setRecordValueById(1, trackedTypeCounts[2]);
+    setTrackedObjectValue(5, getOverlayStateWord(8));
+    setTrackedObjectValue(0x1E, getOverlayStateWord(7));
+    setTrackedObjectValue(0x1A, getOverlayStateWord(6));
+    setTrackedObjectValue(0xC, getOverlayStateWord(9));
+    setTrackedObjectValue(0xD, getOverlayStateWord(9));
+    setTrackedObjectValue(0x17, trackedTypeCounts[1]);
+    setTrackedObjectValue(0x14, trackedTypeCounts[0]);
+    setTrackedObjectValue(1, trackedTypeCounts[2]);
     i = 0;
     rec = (SceneRecord *)gTrackedObjects;
     targets = &slotObjects;

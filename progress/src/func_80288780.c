@@ -83,7 +83,7 @@ void setPlayerStateWithEffect(s32, void *, s32);
 s32 stepPlayerWaypointPath(s32, void *, s32);
 void updatePlayerAimAtTarget(s32, f32);
 void updatePlayerAimLine(s32, f32);
-s32 func_80275244(ActorState *);
+s32 isPlayerInStateThree(ActorState *);
 void tryPlayerAction(s32, s32, s32);
 s32 playerListContainsId(s16);
 void turnPlayerTowardLevelTarget(void);
@@ -166,7 +166,7 @@ Lcase4:
     actor = gPlayerActor;
     { 
  remaining_web = ~0x8000; sep_remaining_web = (actor->unk44) & remaining_web; remaining_web = sep_remaining_web; actor->unk44 = remaining_web; }
-    ready = func_80275244(actor);
+    ready = isPlayerInStateThree(actor);
     do { if (ready == 1) {
         updated = updatePlayerPathStep(4);
         if (updated == ready && (u8)playerListContainsId(gPlayerActor->unk16) == updated) {

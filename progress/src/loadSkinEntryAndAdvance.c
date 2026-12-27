@@ -12,19 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gTrackedObjects;
+M2C_UNK loadActiveSkinModel(s32);                         /* extern */
 
-void setRecordValueById(s32 arg0, s16 arg1) {
-    M2C_UNK *var_v1;
-    s32 var_a2;
-
-    var_a2 = 0;
-    var_v1 = &gTrackedObjects;
-    do {
-        if (M2C_FIELD(var_v1, s16 *, 0) == arg0) {
-            M2C_FIELD(var_v1, s16 *, 6) = arg1;
-        }
-        var_a2 += 1;
-        var_v1 += 8;
-    } while (var_a2 < 0x1E);
+/* Loads the model for this entry's slot, then returns the next 8-byte entry in the list. */ void *loadSkinEntryAndAdvance(const void *entry) {
+    loadActiveSkinModel(M2C_FIELD(entry, const s32 *, 4));
+    return entry + 8;
 }

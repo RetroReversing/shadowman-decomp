@@ -56,7 +56,7 @@ typedef struct
 } amConfigT;
 void alLink(ALLink *, ALLink *);
 void *poolAlloc(s32, s32, void *, s32, s32);
-void func_8010EFB0(void *, ALSynConfigT *);
+void audioSynthInitOnce(void *, ALSynConfigT *);
 s32 aiSetOutputRate(u32);
 void createThread(void *, s32, s32, s32);
 void osSendMesg(void *, s32, s32);
@@ -111,7 +111,7 @@ void audioManagerInit(ALSynConfigT *synth, s32 pri, amConfigT *amConfig)
     {
       D_8004E060 = (D_8004E060 & (~0xF)) + 0x10;
     }
-    func_8010EFB0(D_8004E0CC, synth);
+    audioSynthInitOnce(D_8004E0CC, synth);
     D_8004E130[0].node.prev = 0; D_8004E130[0].node.next = 0;
     for (i = 0; i < 0x3B; i++)
     {

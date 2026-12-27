@@ -14,7 +14,7 @@ void func_802DAF20(void) {
     pendingLevel.c = 2;
 }
 
-u16 func_802DEC54(u8 *p, s32 n) {
+u16 computeByteChecksum16(u8 *p, s32 n) {
     u16 sum = 0;
     s32 i;
     for (i = 0; i < n; i++) {

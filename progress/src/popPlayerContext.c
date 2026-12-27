@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gPlayerMotion;
-extern s32 D_8007AFB0;
+extern s32 gSavedPlayerActor;
 extern s32 gPlayerActor;
-extern s32 D_8007B0AC;
+extern s32 gSavedPlayerMotion;
 
 void popPlayerContext(void) {
-    gPlayerMotion = D_8007B0AC;
-    gPlayerActor = D_8007AFB0;
+    gPlayerMotion = gSavedPlayerMotion;
+    gPlayerActor = gSavedPlayerActor;
 }

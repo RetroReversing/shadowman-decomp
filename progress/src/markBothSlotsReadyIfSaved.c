@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char effectRequestSlots[];
+M2C_UNK markBothSlotsReady();                            /* extern */
+extern s32 savedSlotValue;
 
-void *func_802D5294(void *arg0) {
-    char *__base_D_80045930;
-    __base_D_80045930 = effectRequestSlots;
-    M2C_FIELD(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 4) * 0x14) + __base_D_80045930), void **, 8), u16 *, 0x7A) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-    return arg0 + 0xC;
+void markBothSlotsReadyIfSaved(void) {
+    if (savedSlotValue >= 3) {
+        markBothSlotsReady();
+    }
 }

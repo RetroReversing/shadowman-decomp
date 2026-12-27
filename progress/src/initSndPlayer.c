@@ -39,7 +39,7 @@ void alEvtqNew(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 void alEvtqPostEvent(void *, SndEvent *, s32);
 s32 alEvtqNextEvent(void *, SndEvent *);
-extern void *D_80027410;
+extern void *audioSynthConfig;
 extern void D_10F6CC(void);
 
 /* Sets up an audio player: allocates its sound-state array and event queue from the config heap, registers it with the synth driver, and primes the first queued event. */ void initSndPlayer(SndPlayer *player, SndConfig *config) {
@@ -58,7 +58,7 @@ extern void D_10F6CC(void);
     }
     eventBuf = poolAlloc(0, 0, config->heap, 1, config->maxEvents * 0x1C);
     alEvtqNew(player->evtq, eventBuf, config->maxEvents);
-    player->drvr = D_80027410;
+    player->drvr = audioSynthConfig;
     player->node.next = NULL;
     player->node.handler = D_10F6CC;
     player->node.clientData = player;

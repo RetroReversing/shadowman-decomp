@@ -12,14 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 gMsgBusy;
-extern M2C_UNK gMsgQueue;
+extern M2C_UNK gStagedFloor;
 
-s32 func_8022251C(void) {
-    M2C_UNK *__base_D_800590E0;
-    if (gMsgBusy != 0) {
-        return 1;
-    }
-    __base_D_800590E0 = &gMsgQueue;
-    return M2C_FIELD(__base_D_800590E0, s32 *, 8) >= M2C_FIELD(__base_D_800590E0, s32 *, 0x10);
+void func_8025349C(void) {
+    M2C_FIELD(&gStagedFloor, s32 *, 0) = 0;
+    M2C_FIELD(&gStagedFloor, s32 *, 4) = 0;
 }

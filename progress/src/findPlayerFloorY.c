@@ -10,7 +10,7 @@ extern G_73A60 *gPlayerActor;
 extern E_73A60 gWeaponTable[];
 extern H_73A60 gSweepState;
 extern void sweepSegmentFiltered(V3_73A60 *, V3_73A60 *, f32);
-extern void func_80273868(void);
+extern void copyPlayerMotionPosToActor(void);
 /* Drops a probe from the player's chest down to probePos.y, records the floor surface under the player, and snaps the player's feet to the floor. Returns the floor height. */
 f32 findPlayerFloorY(V3_73A60 probePos) {
     V3_73A60 start;
@@ -30,7 +30,7 @@ f32 findPlayerFloorY(V3_73A60 probePos) {
         floorY = hitY - gWeaponTable[type].f30;
         gPlayerActor->kind = gSweepState.tri->kind;
         gPlayerMotion->pos.y = floorY;
-        func_80273868();
+        copyPlayerMotionPosToActor();
     } else {
         gPlayerActor->surf = 0;
         floorY = *(f32 *)0x21413C;

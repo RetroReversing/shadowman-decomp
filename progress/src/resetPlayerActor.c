@@ -20,7 +20,7 @@ typedef struct {
     s32 xB8;
     s32 xBC;
 } Obj;
-s32 func_80273868(void);
+s32 copyPlayerMotionPosToActor(void);
 s32 updatePlayerFloorFlag(void);
 extern u8 *gPlayerMotion;
 extern Obj *gPlayerActor;
@@ -44,5 +44,5 @@ void resetPlayerActor(void) {
     gPlayerActor->flags = ((((gPlayerActor->flags | setFlagBits) & keepFlagMask & ~0x10) | setFlagBits2 | 0x08000000) & 0xFEFFFFFF) | 4;
     playerSavedPos = *(V3 *)(gPlayerMotion + 0x24);
     updatePlayerFloorFlag();
-    func_80273868();
+    copyPlayerMotionPosToActor();
 }

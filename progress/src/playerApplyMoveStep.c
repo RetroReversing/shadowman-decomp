@@ -7,8 +7,8 @@ typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
 void mtxMulPoint(f32, f32, f32, void *, void *);
 M2C_UNK sweepActiveObject(f32 *, f32 *, f32, M2C_UNK);
-M2C_UNK func_80273868();
-M2C_UNK func_80273898();
+M2C_UNK copyPlayerMotionPosToActor();
+M2C_UNK syncMotionPosFromActor();
 f32 probeSweepGroundHeight(CameraVec, f32, f32);
 M2C_UNK resetPlayerMoveState(void);
 s32 getPlayerWeaponLevel();
@@ -35,7 +35,7 @@ typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; Camera
     M2C_FIELD(gPlayerActor, s8 *, 0x39) = 0;
     M2C_FIELD(gPlayerActor, s32 *, 0x48) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x48) & ~8);
     if ((M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000000) || (arg3 & 0x20)) {
-        func_80273868();
+        copyPlayerMotionPosToActor();
     }
     ((PtrRec_D_8006A4FC *) gPlayerMotion)->pos.x = (f32) (((PtrRec_D_8006A4FC *) gPlayerMotion)->pos.x + arg0);
     ((PtrRec_D_8006A4FC *) gPlayerMotion)->pos.z = (f32) (((PtrRec_D_8006A4FC *) gPlayerMotion)->pos.z + arg2);
@@ -72,7 +72,7 @@ typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; Camera
         }
         if ((fabs((f64) (((PtrRec_D_8006A4FC *) gPlayerMotion)->pos.y - temp_fv1f)) > (f64) D_8007AFE4) || (M2C_FIELD(gPlayerActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
             M2C_FIELD(gPlayerActor, s8 *, 0x39) = 1;
-            func_80273898();
+            syncMotionPosFromActor();
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->fC = 0;
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->f14 = 0;
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = 0;
@@ -110,7 +110,7 @@ block_28: {
         if ((hit == 1) && (M2C_FIELD(gPlayerActor, u8 *, 0x40) != 0x24)) {
             if (M2C_FIELD(gPlayerActor, u8 *, 0x38) != 0xB) {
                 M2C_FIELD(gPlayerActor, s8 *, 0x39) = (s8) hit;
-                func_80273898();
+                syncMotionPosFromActor();
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->fC = zero;
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->f14 = zero;
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = zero;
@@ -130,7 +130,7 @@ block_28: {
         } else {
 block_39:
             if (!(M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000000) && !(arg3 & 0x20) && ((f32) M2C_FIELD(gPlayerActor, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
-                func_80273868();
+                copyPlayerMotionPosToActor();
             }
         }
     }}

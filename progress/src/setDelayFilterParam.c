@@ -2,7 +2,7 @@ typedef struct { s16 fc; s16 fgain; } LowPass;
 typedef struct { u32 input; u32 output; s16 ffcoef; s16 fbcoef; s16 gain; f32 rsinc; f32 rsval; s32 rsdelta; f32 rsgain; LowPass *lp; void *rs; } Delay;
 typedef struct { u8 pad[0x20]; Delay *delay; } Fx;
 typedef struct { u8 pad[0x44]; s32 outputRate; } Synth;
-extern Synth *D_80027410;
+extern Synth *audioSynthConfig;
 void updateLowPassCoefs(LowPass *);
 
 /* Sets one delay-line parameter of a filter (paramId 2 and up: field = (paramId - 2) % 8 and line = (paramId - 2) / 8), converting to the units the delay line uses; always returns 0. */ s32 setDelayFilterParam(void *fx, s32 paramId, void *valuePtr) {
@@ -28,7 +28,7 @@ void updateLowPassCoefs(LowPass *);
         f->delay[line].gain = (s16) value;
         break;
     case 5:
-        f->delay[line].rsinc = ((((f32) value) / 1000) * 2.0f) / D_80027410->outputRate;
+        f->delay[line].rsinc = ((((f32) value) / 1000) * 2.0f) / audioSynthConfig->outputRate;
         break;
     case 6:
         f->delay[line].rsgain = (((f32) value) / 173123.404906676f) * (f->delay[line].output - f->delay[line].input);

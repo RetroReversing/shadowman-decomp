@@ -22,7 +22,7 @@ typedef struct {
 } Synth;
 typedef struct { s32 w0, w1; } Cmd;
 
-extern Synth *D_80027410;
+extern Synth *audioSynthConfig;
 s32 findNextAudioEvent(Synth *, Player **);
 s32 microsecondsToSamples(Synth *, s32);
 void collectPVoices(Synth *);
@@ -37,7 +37,7 @@ void collectPVoices(Synth *);
     Cmd *cmdlEnd;
     Cmd *cmdPtr;
 
-    drvr = D_80027410;
+    drvr = audioSynthConfig;
     cmdlEnd = cmdList;
     lOutBuf = outBuf;
     tmp = 0;

@@ -1,19 +1,18 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Returns the byte sum of a buffer, used as a simple checksum. */
+u32 checksumBytes(u8 *data, u32 length) {
+    u32 index;
+    u32 sum;
+    u8 *ptr;
 
-u32 checksumBytes(u8 *arg0, u32 arg1) {
-    u32 var_v1;
-    u32 var_a2;
-    u8 *var_v0;
-
-    var_v1 = 0;
-    var_a2 = 0;
-    if (arg1 != 0) {
-        var_v0 = arg0;
+    index = 0;
+    sum = 0;
+    if (length != 0) {
+        ptr = data;
         do {
-            var_v0 = arg0 + var_v1;
-            var_v1 += 1;
-            var_a2 += *var_v0;
-        } while (var_v1 < arg1);
+            ptr = data + index;
+            index += 1;
+            sum += *ptr;
+        } while (index < length);
     }
-    return var_a2;
+    return sum;
 }

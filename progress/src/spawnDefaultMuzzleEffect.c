@@ -1,0 +1,1 @@
+/* Spawns the player's muzzle effect using the fixed default gun-tip offsets. */ s32 spawnPlayerMuzzleEffect(f32,f32,float); void spawnDefaultMuzzleEffect(void){spawnPlayerMuzzleEffect(*((f32*)0x214BB4),*((f32*)0x214BB8),65.0f);}

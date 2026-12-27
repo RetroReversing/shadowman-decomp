@@ -17,7 +17,7 @@ void freeEntryList();
 void readControllerInput(s32 *);
 void updateTriggerZones();
 void func_8025349C();
-void func_802534B0();
+void applyStagedFloorHeight();
 void initLevelTarget();
 void refreshTeamPointModels();
 void updatePendingPathGoal(S_D_209890 *);
@@ -72,7 +72,7 @@ extern u8 gTextScrollEnabled;
   D_8007B000 = 0;
   D_800305BC = (D_800305BC + 1) % 10;
   D_80074BC8[D_800305BC] = gInputPressed;
- do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(activeModelBank, activeTeam, 0); updateTriggerZones(); if (((activeCameraMode == 2) || (activeCameraMode == 5)) || (activeCameraMode == 4)) { checkZoneTriggers(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { stepCount = gFragDecaySteps; if (stepCount > 0) { stepDelta.x = (levelTarget.pos.x - effectAnchorPos.x) / (f32)stepCount; stepDelta.y = (levelTarget.pos.y - effectAnchorPos.y) / (f32)stepCount; stepDelta.z = (levelTarget.pos.z - effectAnchorPos.z) / (f32)stepCount; interpPos = effectAnchorPos; for (stepIdx = 0; stepIdx < gFragDecaySteps; stepIdx++) { interpPos.x += stepDelta.x; interpPos.y += stepDelta.y; interpPos.z += stepDelta.z; checkZoneTriggers(interpPos.x, interpPos.y, interpPos.z); } } else { checkZoneTriggers(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z); } } func_802534B0(); if (gLevelInfo[currentLevel].unk18 != 0) { updatePendingPathGoal(gLevelInfo); } func_8010A05C(); func_8025349C(); freeEntryList(D_80074BF0); flags = sweepContacts; if ((*((s32 *) (flags + 0x108))) != 0) { levelTarget.pos.y += *((f32 *) 0x20A198); } refreshTeamPointModels(activeTeam); } while (0);
+ do { readControllerInput(&D_80074BC8[D_800305BC]); modelSlotRequest(activeModelBank, activeTeam, 0); updateTriggerZones(); if (((activeCameraMode == 2) || (activeCameraMode == 5)) || (activeCameraMode == 4)) { checkZoneTriggers(stepHeightState->x, stepHeightState->y, stepHeightState->z); } else { stepCount = gFragDecaySteps; if (stepCount > 0) { stepDelta.x = (levelTarget.pos.x - effectAnchorPos.x) / (f32)stepCount; stepDelta.y = (levelTarget.pos.y - effectAnchorPos.y) / (f32)stepCount; stepDelta.z = (levelTarget.pos.z - effectAnchorPos.z) / (f32)stepCount; interpPos = effectAnchorPos; for (stepIdx = 0; stepIdx < gFragDecaySteps; stepIdx++) { interpPos.x += stepDelta.x; interpPos.y += stepDelta.y; interpPos.z += stepDelta.z; checkZoneTriggers(interpPos.x, interpPos.y, interpPos.z); } } else { checkZoneTriggers(levelTarget.pos.x, levelTarget.pos.y, levelTarget.pos.z); } } applyStagedFloorHeight(); if (gLevelInfo[currentLevel].unk18 != 0) { updatePendingPathGoal(gLevelInfo); } func_8010A05C(); func_8025349C(); freeEntryList(D_80074BF0); flags = sweepContacts; if ((*((s32 *) (flags + 0x108))) != 0) { levelTarget.pos.y += *((f32 *) 0x20A198); } refreshTeamPointModels(activeTeam); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (flags + 0x108))) != 0)
   {

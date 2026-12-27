@@ -12,8 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnPlayerShotEffect(f32, f32);                    /* extern */
+M2C_UNK activateTrackedObject(s32);                         /* extern */
 
-void func_80286684(void) {
-    spawnPlayerShotEffect(*(f32 *)0x214F68, *(f32 *)0x214F6C);
+/* Activates the tracked object whose type is in record +4, then returns the record advanced by 8 bytes for the next entry. */ void *activateTrackedRecord(const void *record) {
+    activateTrackedObject(M2C_FIELD(record, const s32 *, 4));
+    return record + 8;
 }

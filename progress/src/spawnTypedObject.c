@@ -114,7 +114,7 @@ extern void *gPointHandles[];
 extern s32 activeModelSlot;
 extern u8 D_8005EA0F;
 extern s32 currentLevel;
-extern Ai2830 *D_8007AFB0;
+extern Ai2830 *gSavedPlayerActor;
 extern void *D_8007B018[];
 extern u8 D_8007B0A8;
 
@@ -188,20 +188,20 @@ void *spawnTypedObject(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8
     if (gWeaponTable[type].unk54 != NULL) {
         obj->unk68 = createEffectInstance(gWeaponTable[type].unk54);
     }
-    ai = D_8007AFB0 = allocZeroedBlock(sizeof(Ai2830), 2, 0);
-    D_8007AFB0->pos = obj->unk24;
-    D_8007AFB0->unk40 = type;
-    D_8007AFB0->unk3F = D_8007B0A8;
-    D_8007AFB0->unk110 = 0;
-    D_8007AFB0->unk6C = -1.0f;
-    D_8007AFB0->unk3C = 2;
-    D_8007AFB0->unk16 = -1;
-    D_8007AFB0->unk20 = -1;
-    D_8007AFB0->unk22 = -1;
-    D_8007AFB0->unk24 = -2;
-    D_8007AFB0->unk34 = -1;
-    D_8007AFB0->unk5A = gWeaponTable[type].unk4;
-    D_8007AFB0->unk41 = gWeaponTable[type].unk48;
+    ai = gSavedPlayerActor = allocZeroedBlock(sizeof(Ai2830), 2, 0);
+    gSavedPlayerActor->pos = obj->unk24;
+    gSavedPlayerActor->unk40 = type;
+    gSavedPlayerActor->unk3F = D_8007B0A8;
+    gSavedPlayerActor->unk110 = 0;
+    gSavedPlayerActor->unk6C = -1.0f;
+    gSavedPlayerActor->unk3C = 2;
+    gSavedPlayerActor->unk16 = -1;
+    gSavedPlayerActor->unk20 = -1;
+    gSavedPlayerActor->unk22 = -1;
+    gSavedPlayerActor->unk24 = -2;
+    gSavedPlayerActor->unk34 = -1;
+    gSavedPlayerActor->unk5A = gWeaponTable[type].unk4;
+    gSavedPlayerActor->unk41 = gWeaponTable[type].unk48;
     model = gWeaponTable[type].unk58;
     if (model != NULL) {
         if (D_8007B018[gWeaponTable[type].unk68] == NULL) {
@@ -209,7 +209,7 @@ void *spawnTypedObject(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8
             loadEntryList(D_8004ADF8, gWeaponTable[type].unk66, D_8007B018[gWeaponTable[type].unk68], D_212038[type], model);
         }
         refreshCacheEntryList(model);
-        anim = D_8007AFB0->unk10C = allocZeroedBlock(sizeof(Anim2830), 2, 0);
+        anim = gSavedPlayerActor->unk10C = allocZeroedBlock(sizeof(Anim2830), 2, 0);
         anim->unk30 = D_8007B018[gWeaponTable[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
@@ -227,34 +227,34 @@ void *spawnTypedObject(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8
         obj->unk0.y = obj->unk24.y;
         obj->unk0.z = obj->unk24.z;
     }
-    D_8007AFB0->unk3B = 1;
+    gSavedPlayerActor->unk3B = 1;
     if ((s32)flags < 0) {
-        D_8007AFB0->unk48 |= 0x800;
+        gSavedPlayerActor->unk48 |= 0x800;
     }
     if (script == NULL) {
-        D_8007AFB0->unkC = NULL;
-        D_8007AFB0->unk10 = NULL;
+        gSavedPlayerActor->unkC = NULL;
+        gSavedPlayerActor->unk10 = NULL;
     } else {
-        D_8007AFB0->unkC = script;
-        D_8007AFB0->unk10 = script;
-        D_8007AFB0->unk1A = D_8007AFB0->unk18 = D_8007AFB0->unk16 = *D_8007AFB0->unk10++;
-        D_8007AFB0->unk3C = 3;
+        gSavedPlayerActor->unkC = script;
+        gSavedPlayerActor->unk10 = script;
+        gSavedPlayerActor->unk1A = gSavedPlayerActor->unk18 = gSavedPlayerActor->unk16 = *gSavedPlayerActor->unk10++;
+        gSavedPlayerActor->unk3C = 3;
     }
-    D_8007AFB0->unk51 = 3;
-    D_8007AFB0->unk53 = randomInt() % 10;
-    D_8007AFB0->unk40 = type;
-    D_8007AFB0->unk44 |= 0x8000102;
-    D_8007AFB0->unk48 |= 0x40;
+    gSavedPlayerActor->unk51 = 3;
+    gSavedPlayerActor->unk53 = randomInt() % 10;
+    gSavedPlayerActor->unk40 = type;
+    gSavedPlayerActor->unk44 |= 0x8000102;
+    gSavedPlayerActor->unk48 |= 0x40;
     if (flags & 0x80000) {
-        D_8007AFB0->unk48 |= 0x80;
-        D_8007AFB0->unk44 &= ~2;
-        D_8007AFB0->unk44 |= 0x10;
-        D_8007AFB0->unk44 &= ~0x8000000;
+        gSavedPlayerActor->unk48 |= 0x80;
+        gSavedPlayerActor->unk44 &= ~2;
+        gSavedPlayerActor->unk44 |= 0x10;
+        gSavedPlayerActor->unk44 &= ~0x8000000;
     }
-    D_8007AFB0->unk38 = flags;
+    gSavedPlayerActor->unk38 = flags;
     obj->unk18.x = 0;
     obj->unk7E = 0xC;
-    obj->unk6C = D_8007AFB0;
+    obj->unk6C = gSavedPlayerActor;
     obj->unk71 = D_8005EA0F;
     switch (type) {
     case 0x2C:
@@ -288,8 +288,8 @@ void *spawnTypedObject(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8
         gWeaponTable[type].unk5C(obj);
     }
     if (findFragmentImpact(pos) == 0x7F) {
-        D_8007AFB0 = obj->unk6C;
-        resetActorControlFlags(D_8007AFB0);
+        gSavedPlayerActor = obj->unk6C;
+        resetActorControlFlags(gSavedPlayerActor);
     }
     obj->unk78 = -1;
     applyActorScale(obj);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK parseTextEntries(s32);                         /* extern */
 
-void *parseTextEntryHeader(const void *arg0) {
-    parseTextEntries(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+/* Parses the text entries at offset 4 of a record, then returns the data just past its 8-byte header. */ void *parseTextEntryHeader(const void *record) {
+    parseTextEntries(M2C_FIELD(record, const s32 *, 4));
+    return record + 8;
 }

@@ -50,7 +50,7 @@
 <g><title>allocZeroed: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801038CC: {&#x27;matched&#x27;: 1}</title>
+<g><title>tryAllocHeapBlock: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>reserveHeapRange: {&#x27;matched&#x27;: 1}</title>
@@ -134,7 +134,7 @@
 <g><title>loadBlobChunk: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801049B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueBlobLoadEntry: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>checksumBytes: {&#x27;matched&#x27;: 1}</title>
@@ -710,7 +710,7 @@
 <g><title>alLink: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8010EFB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>audioSynthInitOnce: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="180" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPendingFlag: {&#x27;matched&#x27;: 1}</title>
@@ -839,7 +839,7 @@
 <g><title>microsecondsToSamples: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80110C1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>synAddSource: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initFxPreset: {&#x27;matched&#x27;: 1}</title>
@@ -1589,7 +1589,7 @@
 <g><title>startMessageThread: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8022251C: {&#x27;matched&#x27;: 1}</title>
+<g><title>isMsgQueueBlocked: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>postZoneTriggerMesg: {&#x27;matched&#x27;: 1}</title>
@@ -3491,7 +3491,7 @@
 <g><title>func_8025349C: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802534B0: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyStagedFloorHeight: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>computeActorBounds: {&#x27;matched&#x27;: 1}</title>
@@ -3806,7 +3806,7 @@
 <g><title>selectMenuItemForSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>setRecordValueById: {&#x27;matched&#x27;: 1}</title>
+<g><title>setTrackedObjectValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setMenuCursorToObject: {&#x27;matched&#x27;: 1}</title>
@@ -4646,10 +4646,10 @@
 <g><title>getWeaponLevel: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80273868: {&#x27;matched&#x27;: 1}</title>
+<g><title>copyPlayerMotionPosToActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80273898: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncMotionPosFromActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>probeSweepGroundHeight: {&#x27;matched&#x27;: 1}</title>
@@ -4733,7 +4733,7 @@
 <g><title>updatePlayerAimOrFire: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80275244: {&#x27;matched&#x27;: 1}</title>
+<g><title>isPlayerInStateThree: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tryPlayerAction: {&#x27;matched&#x27;: 1}</title>
@@ -5027,13 +5027,13 @@
 <g><title>playPlayerImpactSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80282304: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDefaultPlayerMuzzleEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80282334: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDefaultMuzzleEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80282364: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnPlayerMuzzleEffectAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80282394: {&#x27;aside&#x27;: 1}</title>
@@ -5159,7 +5159,7 @@
 <g><title>func_80286658: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80286684: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDefaultPlayerShotEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnPlayerShotEffect: {&#x27;matched&#x27;: 1}</title>
@@ -6599,7 +6599,7 @@
 <g><title>func_802BA570: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802BA57C: {&#x27;matched&#x27;: 1}</title>
+<g><title>markBothSlotsReadyIfSaved: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>markBothSlotsReady: {&#x27;matched&#x27;: 1}</title>
@@ -7577,7 +7577,7 @@
 <g><title>func_802D43A4: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802D43C4: {&#x27;matched&#x27;: 1}</title>
+<g><title>loadSkinEntryAndAdvance: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802D43F4: {&#x27;matched&#x27;: 1}</title>
@@ -7616,7 +7616,7 @@
 <g><title>func_802D4658: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802D4678: {&#x27;matched&#x27;: 1}</title>
+<g><title>activateTrackedRecord: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawGlowObjectModel: {&#x27;matched&#x27;: 1}</title>
@@ -7661,7 +7661,7 @@
 <g><title>func_802D5268: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802D5294: {&#x27;matched&#x27;: 1}</title>
+<g><title>applyEffectRequestValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802D52C4: {&#x27;matched&#x27;: 1}</title>
@@ -7967,7 +7967,7 @@
 <g><title>pfsSyncIndexTable: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802DEC54: {&#x27;matched&#x27;: 1}</title>
+<g><title>computeByteChecksum16: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pakIdChecksums: {&#x27;matched&#x27;: 1}</title>

@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK streamRead(f32 *, M2C_UNK, M2C_UNK, s32); /* extern */
 
-f32 readStreamF32(s32 arg0) {
-    f32 sp10;
+/* Reads one 4-byte big-endian float from the stream and returns it. */ f32 readStreamF32(s32 stream) {
+    f32 value;
 
-    streamRead(&sp10, 4, 1, arg0);
-    return sp10;
+    streamRead(&value, 4, 1, stream);
+    return value;
 }

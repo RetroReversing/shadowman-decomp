@@ -12,9 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK loadActiveSkinModel(s32);                         /* extern */
+extern u8 gMsgBusy;
+extern M2C_UNK gMsgQueue;
 
-void *func_802D43C4(const void *arg0) {
-    loadActiveSkinModel(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+/* Returns 1 while a message is busy or the queue's read cursor (+8) has reached its write cursor (+0x10); 0 otherwise. */ s32 isMsgQueueBlocked(void) {
+    M2C_UNK *__base_D_800590E0;
+    if (gMsgBusy != 0) {
+        return 1;
+    }
+    __base_D_800590E0 = &gMsgQueue;
+    return M2C_FIELD(__base_D_800590E0, s32 *, 8) >= M2C_FIELD(__base_D_800590E0, s32 *, 0x10);
 }

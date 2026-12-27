@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798351898.683723,
- "revision": 52335,
+ "saved_at": 1798352588.738029,
+ "revision": 52345,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -986,7 +986,7 @@
   },
   "31780108:2149970220": {
    "vram": 2149970220,
-   "function": "setRecordValueById",
+   "function": "setTrackedObjectValue",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1913,7 +1913,7 @@
   },
   "32260004:2150450116": {
    "vram": 2150450116,
-   "function": "func_802D43C4",
+   "function": "loadSkinEntryAndAdvance",
    "toolchain": "gcc-2.8.1-pm-sn-as",
    "flags": [
     "-G0",
@@ -1925,7 +1925,7 @@
   },
   "32260696:2150450808": {
    "vram": 2150450808,
-   "function": "func_802D4678",
+   "function": "activateTrackedRecord",
    "toolchain": "gcc-2.8.1-pm-sn-as",
    "flags": [
     "-G0",
@@ -7655,7 +7655,7 @@
   },
   "71708:2148600860": {
    "vram": 2148600860,
-   "function": "func_80110C1C",
+   "function": "synAddSource",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -8279,7 +8279,7 @@
   },
   "64432:2148593584": {
    "vram": 2148593584,
-   "function": "func_8010EFB0",
+   "function": "audioSynthInitOnce",
    "toolchain": "gcc-2.7.2-kmc",
    "flags": [
     "-G0",
@@ -12002,10 +12002,10 @@
    "matched_by": "",
    "readable": true
   },
-  "func_801038CC": {
+  "tryAllocHeapBlock": {
    "vram": 2148546764,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "reserveHeapRange": {
    "vram": 2148546812,
@@ -12142,15 +12142,15 @@
    "matched_by": "claude-haiku-low-1",
    "readable": true
   },
-  "func_801049B4": {
+  "queueBlobLoadEntry": {
    "vram": 2148551092,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "checksumBytes": {
    "vram": 2148551140,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "readWordAt": {
    "vram": 2148551188,
@@ -13131,10 +13131,10 @@
    "readable": false,
    "build": "src/code_80103060_00FB90/alLink.c"
   },
-  "func_8010EFB0": {
+  "audioSynthInitOnce": {
    "vram": 2148593584,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "clearPendingFlag": {
    "vram": 2148593632,
@@ -13294,14 +13294,12 @@
   "__allocParam": {
    "vram": 2148600120,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_011538/__allocParam.c"
+   "readable": false
   },
   "func_80110964": {
    "vram": 2148600164,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_011564/func_80110964.c"
+   "readable": false
   },
   "freePVoice": {
    "vram": 2148600188,
@@ -13328,11 +13326,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80110C1C": {
+  "synAddSource": {
    "vram": 2148600860,
    "matched_by": "claude-opus-max-12",
-   "readable": false,
-   "build": "src/code_80103060_01181C/func_80110C1C.c"
+   "readable": true
   },
   "func_80110C4C": {
    "vram": 2148600908,
@@ -13443,7 +13440,7 @@
   "mixBusAddSource": {
    "vram": 2148606592,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resampleFilterCmds": {
    "vram": 2148606640,
@@ -14673,10 +14670,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8022251C": {
+  "isMsgQueueBlocked": {
    "vram": 2149721372,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "postZoneTriggerMesg": {
    "vram": 2149721420,
@@ -16031,7 +16028,7 @@
   "readStreamF32": {
    "vram": 2149803332,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_80236570": {
    "vram": 2149803376,
@@ -17875,13 +17872,12 @@
   "func_8025349C": {
    "vram": 2149921948,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_8021D4C0_1E4307C/func_8025349C.c"
+   "readable": false
   },
-  "func_802534B0": {
+  "applyStagedFloorHeight": {
    "vram": 2149921968,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "computeActorBounds": {
    "vram": 2149922016,
@@ -18410,10 +18406,10 @@
    "matched_by": "manual-c7e797dc1f3e4f5c",
    "readable": true
   },
-  "setRecordValueById": {
+  "setTrackedObjectValue": {
    "vram": 2149970220,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "setMenuCursorToObject": {
    "vram": 2149970268,
@@ -19329,7 +19325,7 @@
   "setRippleEntryValues": {
    "vram": 2150026052,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "updateRippleVertices": {
    "vram": 2150026100,
@@ -19583,7 +19579,7 @@
   "pushPlayerContext": {
    "vram": 2150039612,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "popPlayerContext": {
    "vram": 2150039660,
@@ -19852,15 +19848,15 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_80273868": {
+  "copyPlayerMotionPosToActor": {
    "vram": 2150053992,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
-  "func_80273898": {
+  "syncMotionPosFromActor": {
    "vram": 2150054040,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "probeSweepGroundHeight": {
    "vram": 2150054088,
@@ -19999,10 +19995,10 @@
    "matched_by": "codex-gpt-6-luna-low-20",
    "readable": true
   },
-  "func_80275244": {
+  "isPlayerInStateThree": {
    "vram": 2150060612,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false
+   "readable": true
   },
   "tryPlayerAction": {
    "vram": 2150060660,
@@ -20499,20 +20495,20 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80282304": {
+  "spawnDefaultPlayerMuzzleEffect": {
    "vram": 2150114052,
    "matched_by": "claude-haiku-low-9",
-   "readable": false
+   "readable": true
   },
-  "func_80282334": {
+  "spawnDefaultMuzzleEffect": {
    "vram": 2150114100,
    "matched_by": "claude-haiku-low-1",
-   "readable": false
+   "readable": true
   },
-  "func_80282364": {
+  "spawnPlayerMuzzleEffectAlt": {
    "vram": 2150114148,
    "matched_by": "codex-gpt-6-luna-low-17",
-   "readable": false
+   "readable": true
   },
   "func_80282394": {
    "vram": 2150114196,
@@ -20725,7 +20721,7 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_80286684": {
+  "spawnDefaultPlayerShotEffect": {
    "vram": 2150131332,
    "matched_by": "autopilot",
    "readable": false
@@ -23157,7 +23153,7 @@
    "readable": false,
    "build": "src/code_802B9794/func_802BA570.c"
   },
-  "func_802BA57C": {
+  "markBothSlotsReadyIfSaved": {
    "vram": 2150344060,
    "matched_by": "autopilot",
    "readable": false
@@ -24782,7 +24778,7 @@
   "parseTextEntryHeader": {
    "vram": 2150449792,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_802D42B0": {
    "vram": 2150449840,
@@ -24810,10 +24806,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_802D43C4": {
+  "loadSkinEntryAndAdvance": {
    "vram": 2150450116,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_802D43F4": {
    "vram": 2150450164,
@@ -24877,10 +24873,10 @@
    "matched_by": "",
    "readable": false
   },
-  "func_802D4678": {
+  "activateTrackedRecord": {
    "vram": 2150450808,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "drawGlowObjectModel": {
    "vram": 2150450856,
@@ -24954,10 +24950,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_802D5294": {
+  "applyEffectRequestValue": {
    "vram": 2150453908,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_802D52C4": {
    "vram": 2150453956,
@@ -25472,11 +25468,10 @@
    "matched_by": "claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_802DEC54": {
+  "computeByteChecksum16": {
    "vram": 2150493268,
    "matched_by": "api-claude-sonnet-5-5-3",
-   "readable": false,
-   "build": "src/code_802D7DD0/func_802DEC54.c"
+   "readable": true
   },
   "pakIdChecksums": {
    "vram": 2150493316,
@@ -25508,7 +25503,7 @@
   "divideToClampedS32": "local_source_30064771317",
   "queueVoiceVolumeParam": "local_source_30064771339",
   "synthBuildOutputCmds": "local_source_30064771343",
-  "func_80110C1C": "local_source_30064771351",
+  "synAddSource": "local_source_30064771351",
   "initFxPreset": "local_source_42949673256",
   "processEnvMixer": "local_source_30064771361",
   "resampleFilterSetParam": "local_source_42949673276",
@@ -25664,7 +25659,7 @@
    "status": "open"
   },
   {
-   "name": "func_801038CC",
+   "name": "tryAllocHeapBlock",
    "vram": 2148546764,
    "size": 48,
    "status": "open"
@@ -25832,7 +25827,7 @@
    "status": "open"
   },
   {
-   "name": "func_801049B4",
+   "name": "queueBlobLoadEntry",
    "vram": 2148551092,
    "size": 48,
    "status": "open"
@@ -27061,7 +27056,7 @@
    "status": "open"
   },
   {
-   "name": "func_8010EFB0",
+   "name": "audioSynthInitOnce",
    "vram": 2148593584,
    "size": 48,
    "status": "open"
@@ -27354,7 +27349,7 @@
    "status": "open"
   },
   {
-   "name": "func_80110C1C",
+   "name": "synAddSource",
    "vram": 2148600860,
    "size": 48,
    "status": "open"
@@ -29204,7 +29199,7 @@
    "status": "open"
   },
   {
-   "name": "func_8022251C",
+   "name": "isMsgQueueBlocked",
    "vram": 2149721372,
    "size": 48,
    "status": "open"
@@ -33204,7 +33199,7 @@
    "status": "open"
   },
   {
-   "name": "func_802534B0",
+   "name": "applyStagedFloorHeight",
    "vram": 2149921968,
    "size": 48,
    "status": "open"
@@ -33848,7 +33843,7 @@
    "status": "open"
   },
   {
-   "name": "setRecordValueById",
+   "name": "setTrackedObjectValue",
    "vram": 2149970220,
    "size": 48,
    "status": "open"
@@ -35591,13 +35586,13 @@
    "status": "open"
   },
   {
-   "name": "func_80273868",
+   "name": "copyPlayerMotionPosToActor",
    "vram": 2150053992,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_80273898",
+   "name": "syncMotionPosFromActor",
    "vram": 2150054040,
    "size": 48,
    "status": "open"
@@ -35765,7 +35760,7 @@
    "status": "open"
   },
   {
-   "name": "func_80275244",
+   "name": "isPlayerInStateThree",
    "vram": 2150060612,
    "size": 48,
    "status": "open"
@@ -36367,19 +36362,19 @@
    "status": "open"
   },
   {
-   "name": "func_80282304",
+   "name": "spawnDefaultPlayerMuzzleEffect",
    "vram": 2150114052,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_80282334",
+   "name": "spawnDefaultMuzzleEffect",
    "vram": 2150114100,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_80282364",
+   "name": "spawnPlayerMuzzleEffectAlt",
    "vram": 2150114148,
    "size": 48,
    "status": "open"
@@ -36638,7 +36633,7 @@
    "status": "open"
   },
   {
-   "name": "func_80286684",
+   "name": "spawnDefaultPlayerShotEffect",
    "vram": 2150131332,
    "size": 44,
    "status": "open"
@@ -39532,7 +39527,7 @@
    "status": "open"
   },
   {
-   "name": "func_802BA57C",
+   "name": "markBothSlotsReadyIfSaved",
    "vram": 2150344060,
    "size": 44,
    "status": "open"
@@ -41495,7 +41490,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D43C4",
+   "name": "loadSkinEntryAndAdvance",
    "vram": 2150450116,
    "size": 48,
    "status": "open"
@@ -41573,7 +41568,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D4678",
+   "name": "activateTrackedRecord",
    "vram": 2150450808,
    "size": 48,
    "status": "open"
@@ -41663,7 +41658,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D5294",
+   "name": "applyEffectRequestValue",
    "vram": 2150453908,
    "size": 48,
    "status": "open"
@@ -42282,7 +42277,7 @@
    "status": "open"
   },
   {
-   "name": "func_802DEC54",
+   "name": "computeByteChecksum16",
    "vram": 2150493268,
    "size": 48,
    "status": "open"
@@ -42737,6 +42732,12 @@
    "name": "gWeaponSeqLow",
    "address": 2147644424,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "audioSynthConfig",
+   "address": 2147644432,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -45212,6 +45213,12 @@
    "kind": "data"
   },
   {
+   "name": "gStagedFloor",
+   "address": 2147955528,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "gTargetSpinRate",
    "address": 2147955536,
    "size": 0,
@@ -45590,6 +45597,12 @@
    "kind": "data"
   },
   {
+   "name": "gSavedPlayerActor",
+   "address": 2147987376,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "gSweepCharges",
    "address": 2147987380,
    "size": 2,
@@ -45658,6 +45671,12 @@
   {
    "name": "gPlayerSweepFraction",
    "address": 2147987620,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "gSavedPlayerMotion",
+   "address": 2147987628,
    "size": 4,
    "kind": "data"
   },
@@ -46310,6 +46329,12 @@
    "kind": "func"
   },
   {
+   "name": "tryAllocHeapBlock",
+   "address": 2148546764,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "reserveHeapRange",
    "address": 2148546812,
    "size": 368,
@@ -46457,6 +46482,12 @@
    "name": "loadBlobChunk",
    "address": 2148551040,
    "size": 52,
+   "kind": "func"
+  },
+  {
+   "name": "queueBlobLoadEntry",
+   "address": 2148551092,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -47432,6 +47463,12 @@
    "kind": "func"
   },
   {
+   "name": "audioSynthInitOnce",
+   "address": 2148593584,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "clearPendingFlag",
    "address": 2148593632,
    "size": 60,
@@ -47669,6 +47706,12 @@
    "name": "microsecondsToSamples",
    "address": 2148600568,
    "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "synAddSource",
+   "address": 2148600860,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -48984,6 +49027,12 @@
    "name": "startMessageThread",
    "address": 2149721296,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "isMsgQueueBlocked",
+   "address": 2149721372,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -52545,6 +52594,12 @@
    "kind": "func"
   },
   {
+   "name": "applyStagedFloorHeight",
+   "address": 2149921968,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "computeActorBounds",
    "address": 2149922016,
    "size": 428,
@@ -53115,7 +53170,7 @@
    "kind": "func"
   },
   {
-   "name": "setRecordValueById",
+   "name": "setTrackedObjectValue",
    "address": 2149970220,
    "size": 48,
    "kind": "func"
@@ -54519,6 +54574,18 @@
    "kind": "func"
   },
   {
+   "name": "copyPlayerMotionPosToActor",
+   "address": 2150053992,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "syncMotionPosFromActor",
+   "address": 2150054040,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "probeSweepGroundHeight",
    "address": 2150054088,
    "size": 408,
@@ -54666,6 +54733,12 @@
    "name": "updatePlayerAimOrFire",
    "address": 2150060212,
    "size": 400,
+   "kind": "func"
+  },
+  {
+   "name": "isPlayerInStateThree",
+   "address": 2150060612,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -55215,6 +55288,24 @@
    "kind": "func"
   },
   {
+   "name": "spawnDefaultPlayerMuzzleEffect",
+   "address": 2150114052,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "spawnDefaultMuzzleEffect",
+   "address": 2150114100,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "spawnPlayerMuzzleEffectAlt",
+   "address": 2150114148,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "spawnPlayerMuzzleEffect",
    "address": 2150114244,
    "size": 544,
@@ -55434,6 +55525,12 @@
    "name": "spawnCurrentWeaponSurfaceEffect",
    "address": 2150131212,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "spawnDefaultPlayerShotEffect",
+   "address": 2150131332,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -57969,6 +58066,12 @@
    "kind": "func"
   },
   {
+   "name": "markBothSlotsReadyIfSaved",
+   "address": 2150344060,
+   "size": 44,
+   "kind": "func"
+  },
+  {
    "name": "markBothSlotsReady",
    "address": 2150344104,
    "size": 60,
@@ -59583,6 +59686,12 @@
    "kind": "func"
   },
   {
+   "name": "loadSkinEntryAndAdvance",
+   "address": 2150450116,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "loadSlotRecord",
    "address": 2150450204,
    "size": 112,
@@ -59610,6 +59719,12 @@
    "name": "loadLevelCueHeader",
    "address": 2150450668,
    "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "activateTrackedRecord",
+   "address": 2150450808,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -59670,6 +59785,12 @@
    "name": "updateLevelTargetHeading",
    "address": 2150453684,
    "size": 108,
+   "kind": "func"
+  },
+  {
+   "name": "applyEffectRequestValue",
+   "address": 2150453908,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -60201,6 +60322,12 @@
    "kind": "func"
   },
   {
+   "name": "computeByteChecksum16",
+   "address": 2150493268,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "pakIdChecksums",
    "address": 2150493316,
    "size": 72,
@@ -60531,6 +60658,11 @@
    "source": "match"
   },
   {
+   "address": 2147644432,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2147644448,
    "type": "s32[]",
    "source": "match"
@@ -60742,7 +60874,7 @@
   },
   {
    "address": 2147664496,
-   "type": "volatile unsigned char",
+   "type": "u8",
    "source": "match"
   },
   {
@@ -61387,7 +61519,7 @@
   },
   {
    "address": 2147768624,
-   "type": "GlobalStruct",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -62072,7 +62204,7 @@
   },
   {
    "address": 2147870440,
-   "type": "f32",
+   "type": "float",
    "source": "match"
   },
   {
@@ -62282,7 +62414,7 @@
   },
   {
    "address": 2147919100,
-   "type": "s32",
+   "type": "char *",
    "source": "match"
   },
   {
@@ -62726,6 +62858,11 @@
    "source": "match"
   },
   {
+   "address": 2147987376,
+   "type": "int",
+   "source": "match"
+  },
+  {
    "address": 2147987380,
    "type": "u16",
    "source": "match"
@@ -62767,7 +62904,7 @@
   },
   {
    "address": 2147987448,
-   "type": "PlayerActorRange *",
+   "type": "int",
    "source": "match"
   },
   {
@@ -62783,6 +62920,11 @@
   {
    "address": 2147987620,
    "type": "f32",
+   "source": "match"
+  },
+  {
+   "address": 2147987628,
+   "type": "char *",
    "source": "match"
   },
   {
@@ -63294,6 +63436,7 @@
   "acquireCacheEntry": "objects",
   "acquireRefCountedNode": "world",
   "activateTrackedObject": "world",
+  "activateTrackedRecord": "objects",
   "activateTransitionTrackedObjects": "world",
   "activateZoneTrigger": "world/points",
   "addActiveObjectPosToRecord": "objects",
@@ -63397,6 +63540,7 @@
   "applyEffectModeEntry": "effects",
   "applyEffectRequest": "effects/requests",
   "applyEffectRequestRecord": "effects/requests",
+  "applyEffectRequestValue": "effects/requests",
   "applyGlowSwayOffset": "effects/sprites",
   "applyLightInStepBox": "effects/fragments",
   "applyLightToVertices": "gfx",
@@ -63410,6 +63554,7 @@
   "applyPlayerThrustDecay": "objects",
   "applyShieldDelta": "effects/sprites",
   "applySkillTierFlags": "effects/stepper",
+  "applyStagedFloorHeight": "world",
   "applyStepperVelocity": "effects/stepper",
   "approxCos": "math",
   "approxSin": "math",
@@ -63425,12 +63570,14 @@
   "audioInit": "audio",
   "audioNodeListInit": "audio",
   "audioStartDma": "audio",
+  "audioSynthInitOnce": "audio",
   "audioThreadMain": "audio",
   "beginFragRecord": "effects/fragments",
   "beginHeldTextEffect": "effects/text",
   "beginPlayerEffectMode": "effects",
   "beginPlayerEffectRequest": "effects/target",
   "beginPlayerScatter": "objects",
+  "beginPlayerTurnToTarget": "world/player",
   "beginStepperEffect": "effects/stepper",
   "beginStepperForTeam": "world",
   "beginStepperMotion": "effects/stepper",
@@ -63494,6 +63641,7 @@
   "checkWeaponRangeState": "world/player",
   "checkZoneModelTriggers": "world",
   "checkZoneTrigger": "world",
+  "checksumBytes": "save",
   "chooseLevelEntry": "world",
   "chooseOneInSix": "world/surface",
   "clampChildValueForTypes": "effects/sprites",
@@ -63524,6 +63672,7 @@
   "completeTargetPointEvent": "effects/target",
   "computeActorBounds": "objects",
   "computeBoundsCenter": "world",
+  "computeByteChecksum16": "save",
   "computePlaneFromPoints": "math",
   "computeSweepSurfaceFrame": "effects/sweep",
   "computeVertexBounds": "world",
@@ -63536,6 +63685,7 @@
   "copyEntryTableToBuffer": "effects",
   "copyIndexedRecord": "menu",
   "copyMusicRequest": "audio",
+  "copyPlayerMotionPosToActor": "world/player",
   "copyRncChunk": "decompress",
   "copyScaledMotionRecord": "effects/particles",
   "copyTextSkipNewlines": "gfx",
@@ -63757,6 +63907,7 @@
   "getActorDisplayScale": "effects/text",
   "getAimedTargetValue": "effects/target",
   "getBlobData": "effects",
+  "getBlobEntrySize": "world/cache",
   "getHudFadeScale": "effects/sprites",
   "getImageBankHandle": "effects/stream",
   "getLevelSelectName": "menu",
@@ -63881,11 +64032,13 @@
   "isLevelTargetBlocked": "world/player",
   "isLiftFirstUseDue": "world",
   "isLiftOpeningDue": "effects/target",
+  "isMsgQueueBlocked": "effects/messages",
   "isMusicChangePending": "audio",
   "isNewEffectTargetSet": "effects/target",
   "isObjectTargetAimed": "world/player",
   "isPathNodeInRange": "world/points",
   "isPendingEffectReady": "effects/requests",
+  "isPlayerInStateThree": "world/player",
   "isPlayerOutOfWeaponRange": "world/player",
   "isPointInStepHeightBox": "world",
   "isPositionVisibleToTeam": "world",
@@ -63937,6 +64090,7 @@
   "loadRandomEntryList": "world/cache",
   "loadReverbBuffer": "audio",
   "loadScrollTable": "effects/text",
+  "loadSkinEntryAndAdvance": "objects",
   "loadSlotEffectParams": "effects/sprites",
   "loadSlotRecord": "effects/stream",
   "loadSpawnTransform": "objects",
@@ -63971,6 +64125,7 @@
   "microsecondsToSamples": "audio",
   "mirrorImageBankRows": "gfx",
   "mirrorImageRows": "gfx",
+  "mixBusAddSource": "audio",
   "moveNodeToGroup": "world/points",
   "moveNodeToListHead": "objects",
   "moveNodeToPointBucket": "world/points",
@@ -64022,6 +64177,7 @@
   "pakIdChecksums": "save",
   "parseJoybusStatus": "os",
   "parseTextEntries": "save",
+  "parseTextEntryHeader": "effects/text",
   "pathNodeHasLink": "world/points",
   "pfsBuildForeignPageMap": "save",
   "pfsCheckChannelStatus": "save",
@@ -64091,6 +64247,7 @@
   "pushFragChannel": "effects/fragments",
   "pushMatrixStack": "gfx",
   "pushNearbyObjects": "world",
+  "pushPlayerContext": "world/player",
   "pushPointNode": "world/points",
   "pushTargetOrbitVelocity": "objects",
   "quantizeFloatMasked": "math",
@@ -64111,6 +64268,7 @@
   "queueAimTargetEffects": "effects/target",
   "queueAnchorEffects": "effects/target",
   "queueBlobLoad": "os",
+  "queueBlobLoadEntry": "world/cache",
   "queueButtonEffects": "effects",
   "queueButtonInputEffects": "effects",
   "queueButtonPressEffect": "effects/target",
@@ -64487,11 +64645,13 @@
   "setPlayerState": "world/player",
   "setPlayerStateIfInRange": "world/player",
   "setPlayerStateWithEffect": "effects",
+  "setRippleEntryValues": "effects",
   "setSlotPlacement": "world",
   "setSpeechVariable": "audio",
   "setStateIfAngleExceeds": "world/player",
   "setStepperFogRange": "gfx",
   "setTableEntryValue": "world",
+  "setTrackedObjectValue": "world",
   "setViCurrentContext": "os",
   "setWeaponFireDelay": "world/player",
   "setYRotationMatrix": "math",
@@ -64532,6 +64692,8 @@
   "spawnCurrentWeaponSurfaceEffect": "world/player",
   "spawnCurrentWeaponSurfaceEffectAlt": "world/player",
   "spawnDebrisPiece": "effects/particles",
+  "spawnDefaultMuzzleEffect": "effects",
+  "spawnDefaultPlayerMuzzleEffect": "effects",
   "spawnDirectedParticle": "effects/particles",
   "spawnEffect": "effects/particles",
   "spawnEffectBurst": "effects/particles",
@@ -64570,6 +64732,7 @@
   "spawnPlayerBurstVariant": "effects",
   "spawnPlayerImpactEffects": "effects/target",
   "spawnPlayerMotionEffect": "effects",
+  "spawnPlayerMuzzleEffectAlt": "effects",
   "spawnPlayerShotEffect": "effects",
   "spawnPlayerSparkEffect": "effects",
   "spawnPlayerStateSurfaceEffect": "world/player",
@@ -64709,9 +64872,11 @@
   "sweepPlayerToTarget": "effects/sweep",
   "sweepPlayerWeapon": "world",
   "sweepStartHitTriangles": "world",
+  "synAddSource": "audio",
   "syncJoybusTable": "input",
   "syncLevelTargetTransform": "world",
   "syncMenuPulse": "menu",
+  "syncMotionPosFromActor": "world/player",
   "syncPlayerMotionMode": "world/player",
   "syncStepperChildFrame": "effects/stepper",
   "synthBuildOutputCmds": "audio",
@@ -64751,6 +64916,7 @@
   "triggerSurfaceEffect": "effects",
   "trimLastAllocation": "os",
   "tryAddPointZone": "world/points",
+  "tryAllocHeapBlock": "os",
   "tryCompletePlayerTurn": "objects",
   "tryEnterLevelTarget": "world",
   "tryFreeEndedParticle": "effects/particles",

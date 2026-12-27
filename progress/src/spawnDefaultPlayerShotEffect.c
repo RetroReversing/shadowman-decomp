@@ -12,9 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK activateTrackedObject(s32);                         /* extern */
+M2C_UNK spawnPlayerShotEffect(f32, f32);                    /* extern */
 
-void *func_802D4678(const void *arg0) {
-    activateTrackedObject(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+void spawnDefaultPlayerShotEffect(void) {
+    spawnPlayerShotEffect(*(f32 *)0x214F68, *(f32 *)0x214F6C);
 }

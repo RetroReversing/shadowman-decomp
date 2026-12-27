@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetFlagWord(); /* extern */
-extern s32 D_80027410;
+extern s32 audioSynthConfig;
 
-/* If the pending flag at D_80027410 is set, resets the flag word and clears the flag. */
+/* If the pending flag at audioSynthConfig is set, resets the flag word and clears the flag. */
 void clearPendingFlag(void) {
     s32 *pending;
-    pending = &D_80027410;
+    pending = &audioSynthConfig;
     if ((*pending) != 0) {
         resetFlagWord();
         (*pending) = 0;

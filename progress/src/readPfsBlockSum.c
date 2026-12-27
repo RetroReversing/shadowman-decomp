@@ -1,5 +1,5 @@
 s32 contRamRead(s32, s32, u16, s32 *);
-s32 func_802DEC54(s32 *, s32);
+s32 computeByteChecksum16(s32 *, s32);
 s32 pfsSelectBank(void *);
 
 /* Reads the eight pages of a controller pak block and adds their byte sums to *sum; returns 0 on success or the first error. */ s32 readPfsBlockSum(void *pfs, u8 blockIndex, u16 *sum, s8 bankFlag) {
@@ -19,7 +19,7 @@ s32 pfsSelectBank(void *);
             pfsSelectBank(pfs);
             return result;
         }
-        *sum += func_802DEC54(pageBuf, 0x20);
+        *sum += computeByteChecksum16(pageBuf, 0x20);
     }
     *(s8 *)((char *)pfs + 0x65) = 0;
     return pfsSelectBank(pfs);

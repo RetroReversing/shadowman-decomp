@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setRippleEntryValues(void *arg0, s8 arg1) {
-    u16 temp_a2;
-    u32 var_v1;
-    void *temp_v0;
-    void *var_a0;
+/* Writes value into byte 2 of every 0x12-byte entry in the owner's ripple entry list. */ void setRippleEntryValues(void *owner, s8 value) {
+    u16 count;
+    u32 i;
+    void *state;
+    void *entry;
 
-    temp_v0 = M2C_FIELD(arg0, void **, 0x64);
-    temp_a2 = M2C_FIELD(temp_v0, u16 *, 0x30);
-    var_a0 = M2C_FIELD(temp_v0, void **, 0x14);
-    var_v1 = 0;
-    if (temp_a2 != 0) {
+    state = M2C_FIELD(owner, void **, 0x64);
+    count = M2C_FIELD(state, u16 *, 0x30);
+    entry = M2C_FIELD(state, void **, 0x14);
+    i = 0;
+    if (count != 0) {
         do {
-            M2C_FIELD(var_a0, s8 *, 2) = arg1;/*__repair_loop_weight*/do {
-            var_v1 += 1;} while (0);
-            var_a0 += 0x12;
-        } while (var_v1 < temp_a2);
+            M2C_FIELD(entry, s8 *, 2) = value;/*__repair_loop_weight*/do {
+            i += 1;} while (0);
+            entry += 0x12;
+        } while (i < count);
     }
 }
