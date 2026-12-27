@@ -7,7 +7,7 @@ typedef struct { f32 m[12]; } BeamMtx;
 extern BeamEmitter D_8002DC8C;
 extern BeamEmitter D_8002DCA4;
 extern u8 D_8004AEA0[];
-s32 lookupEntryWord(void *, s32);
+s32 lookupEntryWordForKey(void *, s32);
 void advanceTrackPlayback(BeamEmitter *);
 void getLookAngles(BeamEmitter *, BeamEmitter *, BeamVec *);
 void mtxFromAngles(BeamVec *, BeamMtx *);
@@ -25,7 +25,7 @@ void updateAimLaser(BeamTask *task) {
     BeamObject *obj = task->obj;
 
     if (task->state == 0) {
-        s32 handle = lookupEntryWord(D_8004AEA0, 0xF0);
+        s32 handle = lookupEntryWordForKey(D_8004AEA0, 0xF0);
         D_8002DC8C.handle = handle;
         D_8002DCA4.handle = handle;
         D_8002DC8C.unkC = 0.0f;

@@ -58,7 +58,7 @@ extern s32 D_80072CB0;
 extern s32 currentLevel;
 extern s32 D_80074BF0;
 extern char D_80074F70[];
-extern s32 D_80075510;
+extern s32 gSlotState;
 
 /* Loads level levelIndex: sets up its camera, models, effects and per-level tables from the LevelInfo row. */ void loadLevel(s32 levelIndex) {
     currentLevel = levelIndex;
@@ -73,7 +73,7 @@ extern s32 D_80075510;
         D_800305A0 = 1;
         setGlowEffect(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk10, gLevelInfo[levelIndex].unk12);
     }
-    D_80075510 = pushPointNode(D_80074BF0, 0, 0, D_2C0674, 0x20);
+    gSlotState = pushPointNode(D_80074BF0, 0, 0, D_2C0674, 0x20);
     initLevelOverlay(236.0f, 160.0f, 64.0f, gLevelInfo[levelIndex].unk9);
     gFragTimeSteps = 2;
     if (gLevelInfo[levelIndex].unk18 != -1) {

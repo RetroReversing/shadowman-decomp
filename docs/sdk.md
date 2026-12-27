@@ -43,7 +43,7 @@ None recognised.
 | `0x8010FE10` | [alSynAddPlayer](../src/code_80103060_010A10/alSynAddPlayer.c "[[alSynAddPlayer]]") | `alSynAddPlayer` | libultra | Adds a client player (sequence or sound player) to the synthesizer's list of players called each audio frame. | Its name |
 | `0x80110060` | `alSynFreeVoice` | `alSynFreeVoice` | libultra | Releases a physical voice back to the synthesizer's free pool. | Its name |
 | `0x80110430` | [alSynStopVoice](../src/code_80103060_011030/alSynStopVoice.c "[[alSynStopVoice]]") | `alSynStopVoice` | libultra | Stops a synthesizer voice. | Its name |
-| `0x80110938` | [\_\_allocParam](../src/code_80103060_011538/__allocParam.c "[[__allocParam]]") | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
+| `0x80110938` | `__allocParam` | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
 | `0x8011097C` | `_freePVoice` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x801109BC` | `_collectPVoices` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x801110E4` | [alLoadNew](../src/code_80103060_011CE4/alLoadNew.c "[[alLoadNew]]") | `alLoadNew` | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |

@@ -17,7 +17,7 @@ M2C_UNK func_802CC388(M2C_UNK);                     /* extern */
 M2C_UNK queueLevelTargetFallbackEffect();                            /* extern */
 M2C_UNK updateEffectMotionFromInput(f32);                         /* extern */
 extern s32 gInputFlags;
-extern f32 D_800754F0;
+extern f32 gSweepLimit;
 extern M2C_UNK animSlotIndices;
 extern M2C_UNK levelTarget;
 extern s32 gLevelTargetReady;
@@ -26,7 +26,7 @@ extern s32 gLevelTargetReady;
     if (!(gInputFlags & 0x80)) {
         queueEffectRequest(&levelTarget, &animSlotIndices, 0x2A, 0xA, 0x118, 2);
     }
-    if ((gLevelTargetReady == 0) || (D_800754F0 < *(f32 *)0x218750)) {
+    if ((gLevelTargetReady == 0) || (gSweepLimit < *(f32 *)0x218750)) {
         queueLevelTargetFallbackEffect();
     }
     updateEffectMotionFromInput(*(f32 *)0x218754);

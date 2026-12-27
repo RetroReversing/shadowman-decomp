@@ -12,11 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK loadSlotEffectParams(M2C_UNK, M2C_UNK);            /* extern */
-extern u8 D_8007DBC1;
+M2C_UNK spawnSlotObject(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_802CF5F0(void) {
-    if (D_8007DBC1 == 0) {
-        loadSlotEffectParams(1, 1);
-    }
+/* Spawns the default slot objects: placement 0x1D in slot 1 and placement 7 in slot 0. */ void spawnDefaultSlotObjects(void) {
+    spawnSlotObject(0x1D, 1);
+    spawnSlotObject(7, 0);
 }

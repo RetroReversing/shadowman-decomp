@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 isComboWindowOpen();                                /* extern */
-s32 func_802654BC();                                /* extern */
+s32 isEffectValueOverLimit();                                /* extern */
 M2C_UNK updateSurfaceContactState();                            /* extern */
 M2C_UNK updateEffectAnchorMotion(f32);                         /* extern */
 M2C_UNK probeSweepLanding();                            /* extern */
@@ -33,7 +33,7 @@ extern M2C_UNK levelTarget;
     if (isComboWindowOpen() == 0) {
         queueEffectRequest(&levelTarget, &animSlotIndices, 4, 0xA, 0x2D, 2);
     }
-    if (func_802654BC() != 0) {
+    if (isEffectValueOverLimit() != 0) {
         queueEffectRequest(&levelTarget, &animSlotIndices, 0x23, 0xA, 0x2D, 2);
     }
     probeSweepLanding();

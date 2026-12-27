@@ -12,9 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK updateTargetImageBank(M2C_UNK);                     /* extern */
+void *findPageTableEntry(u32);                           /* extern */
 
-s32 func_802D5268(s32 arg0) {
-    updateTargetImageBank(0);
-    return arg0 + 4;
+/* Stores a value in the word at offset 0xC of the page table entry that covers the given address (page size 4 KB). */ void setPageTableEntryValue(u32 addr, s32 value) {
+    M2C_FIELD(findPageTableEntry(addr >> 0xC), s32 *, 0xC) = value;
 }

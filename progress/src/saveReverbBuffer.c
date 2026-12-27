@@ -4333,7 +4333,7 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocFreeParam(void);
 void            __freeParam(ALParam *param);
 void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            collectPVoices(ALSynth *drvr);
@@ -7885,7 +7885,7 @@ extern s32		__osSiRawStartDma(s32, void *);
 
 extern u32 		__osSpGetStatus(void);
 extern void		__osSpSetStatus(u32);
-extern s32		__osSpSetPc(u32);
+extern s32		rspSetPcIfHalted(u32);
 extern s32		__osSpRawWriteIo(u32, u32);
 extern s32		__osSpRawReadIo(u32, u32 *);
 extern s32		__osSpRawStartDma(s32, u32, void *, u32);

@@ -10,7 +10,7 @@ void loadSlotEffectParams(s32, s32);
 s32 gameFlagIsSet(s32);
 void beginStepperEffect(s32, s32, s32, s32, s32);
 void loadLevelEntry(s32);
-extern s32 slotPhase, currentLevel, D_800752D0, activeCameraMode, D_80075510, gLevelTargetReady;
+extern s32 slotPhase, currentLevel, D_800752D0, activeCameraMode, gSlotState, gLevelTargetReady;
 extern S75518 animSlotIndices;
 extern s32 levelTarget[], stepperSoundOrigin[], gMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
@@ -56,7 +56,7 @@ extern Shooter *currentOwner;
     case 8:
         beginStepperEffect(8, target, variant, 0, 0x6E);
         queueEffectRequest(levelTarget, effectState, 0xB0, 0xA, 0x4B, 2);
-        spawnSparkBurst(D_80075510);
+        spawnSparkBurst(gSlotState);
         return;
     case 9:
         playPositionalSound(0xC2, stepperSoundOrigin, 0);

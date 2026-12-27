@@ -1,10 +1,10 @@
 typedef struct N { char pad[0x34]; struct N *next; } N;
 typedef struct H { int pad; N *head; N *tail; } H;
-int menuListCount(H *a) {
-    int n = 1;
-    N *p;
-    for (p = a->head; p != 0 && p != a->tail; p = p->next) {
-        n++;
+/* Counts the items in a menu list, from its head up to but not including its tail. */ int menuListCount(H *list) {
+    int count = 1;
+    N *item;
+    for (item = list->head; item != 0 && item != list->tail; item = item->next) {
+        count++;
     }
-    return n;
+    return count;
 }

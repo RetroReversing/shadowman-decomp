@@ -14,7 +14,7 @@ extern u16 D_80044E98;
 extern s32 D_800458CC;
 extern S80075518 animSlotIndices;
 extern u8 levelTarget[];
-extern u8 D_8007DBC1;
+extern u8 gSlotParamsLocked;
 
 /* Queues charge-button effects: a press fires a release effect or resets the charge; holding the button queues a hold effect; letting go queues a charge-ready effect when the charge is high enough. */ void updateChargeInputEffects(void) {
     if ((D_80044E98 & 0x200) && !(gInputFlags & 0x200)) {
@@ -31,7 +31,7 @@ extern u8 D_8007DBC1;
             queueEffectRequest(levelTarget, &animSlotIndices, 0xD1, 0xA, 0x50, 1);
         }
     } else {
-        if (D_8007DBC1 != 2) {
+        if (gSlotParamsLocked != 2) {
             loadSlotEffectParams(1, 0);
         }
     }

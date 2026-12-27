@@ -4173,7 +4173,7 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocFreeParam(void);
 void            __freeParam(ALParam *param);
 void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            collectPVoices(ALSynth *drvr);

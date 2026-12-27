@@ -9,7 +9,7 @@ extern s32 gPointBuckets;
 extern s32 D_80045678;
 extern s32 D_8004567C;
 extern s32 activeModelSlot;
-extern void *D_80075510;
+extern void *gSlotState;
 extern char levelTarget[];
 extern s32 gLevelTargetReady;
 extern u8 objectUpdatesPaused;
@@ -33,7 +33,7 @@ void queueDpadRightEffect(void) {
         if (D_80045678 != 0) {
             queueEffectRequest(levelTarget, effectState, 0x81, 0xA, 0x28, 2);
             animSlotIndices = -1;
-            *(s16 *)((char *)D_80075510 + 0x16) = 1;
+            *(s16 *)((char *)gSlotState + 0x16) = 1;
             return;
         }
         if (*(u16 *)((char *)(*(s16 *)(effectState + 4) * 0x38 + *(s32 *)(effectState + 0x30)) + 4) & 4) {

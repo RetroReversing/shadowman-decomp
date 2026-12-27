@@ -12,8 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *findPageTableEntry(u32);                           /* extern */
+M2C_UNK createThread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK D_22B5F0;
 
-void func_80106848(u32 arg0, s32 arg1) {
-    M2C_FIELD(findPageTableEntry(arg0 >> 0xC), s32 *, 0xC) = arg1;
+/* Starts the audio thread (id 9, priority 0x77) running audioThreadEntry. */ void startAudioThread(void) {
+    createThread(&D_22B5F0, 0x100, 0x77, 9);
 }

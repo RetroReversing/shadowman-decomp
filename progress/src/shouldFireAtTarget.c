@@ -5,7 +5,7 @@ extern s32 D_8002D488;
 extern s32 spawnTriggersDisabled;
 extern s32 targetDistanceBand;
 extern s32 activeCameraMode;
-extern void *D_80075510;
+extern void *gSlotState;
 extern s32 animSlotIndices;
 extern s32 gLevelTargetReady;
 extern u8 D_8007DB9B;
@@ -33,7 +33,7 @@ s32 shouldFireAtTarget(void)
         if (gLevelTargetReady == 0 && activeCameraMode != 6) {
             effectState = (u16 *)&animSlotIndices;
             if (!(effectState[0xE] & 4) && D_8002D488 == 0 && !(gInputFlags & 0x8000)
-                && *(s16 *)((s8 *)D_80075510 + 0x16) != aimed
+                && *(s16 *)((s8 *)gSlotState + 0x16) != aimed
                 && (gInputPressed & 0x400)
                 && (u32)(effectState[2] - 0x76) >= 3U) {
                 fired = 1;

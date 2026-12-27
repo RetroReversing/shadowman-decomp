@@ -50,7 +50,7 @@ typedef struct {
 
 extern s32 activeCameraMode;
 extern EventActor animSlotIndices, levelTarget;
-extern EventFlag *D_80075510;
+extern EventFlag *gSlotState;
 extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
 extern char D_80036AF8[];
@@ -93,13 +93,13 @@ s32 func_8024423C(EventState *event)
         if (animSlotIndices.flags & 4) {
             D_8002D488 = 0;
             event->state = 0;
-            D_80075510->state = 2;
+            gSlotState->state = 2;
             return 0;
         }
         if (actor->phase != 0) {
             event->state = 4;
             D_8002D488 = 0;
-            D_80075510->state = 2;
+            gSlotState->state = 2;
             break;
         }
         if (tickStepperTimer(event)) {
@@ -119,7 +119,7 @@ s32 func_8024423C(EventState *event)
             D_8002D48C = event->limit;
             D_8006A9CC = playPositionalSound(0xD5, &levelTarget.origin, 1);
             D_8006A9C4 = 255;
-            D_80075510->state = 1;
+            gSlotState->state = 1;
         }
         break;
     case 2:
@@ -193,7 +193,7 @@ s32 func_8024423C(EventState *event)
                     control->mode = 0;
                     event->state = 0;
                     D_8002D488 = 0;
-                    D_80075510->state = 2;
+                    gSlotState->state = 2;
                     flags[1] = 0;
                     stopSoundHandle(D_8006A9C8);
                     stopSoundHandle(D_8006A9CC);
@@ -213,7 +213,7 @@ s32 func_8024423C(EventState *event)
                 func_80293208(event);
                 event->state = 4;
                 D_8002D488 = 0;
-                D_80075510->state = 2;
+                gSlotState->state = 2;
                 break;
             }
         }

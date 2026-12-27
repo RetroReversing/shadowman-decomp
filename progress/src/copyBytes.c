@@ -12,22 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void copyBytes(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 var_v1;
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 temp_v0;
+/* Copies count bytes from src to dst, one byte at a time. */ void copyBytes(u8 *src, u8 *dst, s32 count) {
+    s32 i;
+    u8 *srcPtr;
+    u8 *dstPtr;
+    u8 value;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v1 = 0;
-    if (arg2 > 0) {
+    srcPtr = src;
+    dstPtr = dst;
+    i = 0;
+    if (count > 0) {
         do {
-            temp_v0 = *var_a0;
-            var_a0 += 1;
-            var_v1 += 1;
-            *var_a1 = temp_v0;
-            var_a1 += 1;
-        } while (var_v1 < arg2);
+            value = *srcPtr;
+            srcPtr += 1;
+            i += 1;
+            *dstPtr = value;
+            dstPtr += 1;
+        } while (i < count);
     }
 }

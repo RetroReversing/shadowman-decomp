@@ -47,7 +47,7 @@ extern Camera D_80075078;
 extern f32 D_800751A4;
 extern s32 D_800752D0;
 extern s32 activeCameraMode;
-extern CameraState *D_80075510;
+extern CameraState *gSlotState;
 extern CameraSubject animSlotIndices;
 extern CameraObject *cameraTargets;
 extern CameraPlayer levelTarget;
@@ -82,7 +82,7 @@ void func_802630C8(Camera *arg0) {
     }
     if ((gInputPressed & 0x8000) && !(gInputFlags & 0x01800020) && !(animSlotIndices.flags & 0x400) && (spawnTriggersDisabled == 0) &&
         (gRegionCollapseRadius == -1.0f) && (D_8002D488 == 0) && (animSlotIndices.id != 0x76) && (animSlotIndices.id != 0x77) &&
-        (animSlotIndices.id != 0x78) && (D_80075510->unk16 != 1)) {
+        (animSlotIndices.id != 0x78) && (gSlotState->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
         activeCameraMode = 6;

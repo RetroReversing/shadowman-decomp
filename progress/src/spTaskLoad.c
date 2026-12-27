@@ -2,7 +2,7 @@ extern s8 D_A0000000;
 void *spTaskCopyPhysical();
 s32 __osSpDeviceBusy(s32);
 s32 __osSpRawStartDma(s32, s32, void *, s32);
-s32 __osSpSetPc(s32);
+s32 rspSetPcIfHalted(s32);
 s32 spWriteStatus(s32);
 s32 osWritebackDCache(void *, s32);
 
@@ -20,7 +20,7 @@ s32 osWritebackDCache(void *, s32);
     }
     osWritebackDCache(task, 0x40);
     spWriteStatus(0x2B00);
-    while (__osSpSetPc(0x04001000) == -1) { }
+    while (rspSetPcIfHalted(0x04001000) == -1) { }
     while (__osSpRawStartDma(1, 0x04000FC0, task, 0x40) == -1) { }
     while (((s32 (*)(void))__osSpDeviceBusy)() != 0) { }
     while (__osSpRawStartDma(1, 0x04001000, *(void **)((s8 *)task + 8), *(s32 *)((s8 *)task + 0xC)) == -1) { }

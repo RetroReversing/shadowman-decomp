@@ -1,7 +1,7 @@
 s32 alHeapInit(void *, void *, s32);
 void *allocZeroedBlock(s32, s32, s32);
 void *requestAudioBlock(s32, s32);
-void func_80106848(void *, s32);
+void setPageTableEntryValue(void *, s32);
 void audioManagerInit(void *, s32, void *);
 void initSndPlayer(void *);
 void osCreateMesgQueue(void *, void *, s32);
@@ -66,7 +66,7 @@ extern s32 soundRequestQueue;
     audioManagerInit(&cfg, 0x7A, &outParams);
     gBlockCacheHead = 0;
     audioBlock = requestAudioBlock(D_8004AE30, 0);
-    func_80106848(audioBlock, D_8004AEAC);
+    setPageTableEntryValue(audioBlock, D_8004AEAC);
     bankTable = *(void ***)((u8 *)audioBlock + 4);
     bankOffset = *(s32 *)((u8 *)bankTable[1] + 0xC);
     D_8004DA80 = bankTable;

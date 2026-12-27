@@ -12,8 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnPlayerShotEffect(f32, f32);                    /* extern */
+M2C_UNK resetActorControlFlags(s32);                         /* extern */
+extern void *D_80045AB4;
 
-void func_80286658(void) {
-    spawnPlayerShotEffect(*(f32 *)0x214F60, *(f32 *)0x214F64);
+/* Clears the linked actor's control flags and returns 1 to signal the step is done. */ s32 resetLinkedActorFlagsStep(void) {
+    resetActorControlFlags(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
+    return 1;
 }

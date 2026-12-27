@@ -16,7 +16,7 @@ M2C_UNK breakActorIntoFragments();                            /* extern */
 M2C_UNK visitTeamPointNodes(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_24F0E4;
 
-void func_8024F12C(void) {
+/* Breaks the actor into fragments, then visits the active team's point nodes with flag 2. */ void breakActorAndFlagTeamPoints(void) {
     breakActorIntoFragments();
     visitTeamPointNodes(2, &D_24F0E4);
 }

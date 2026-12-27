@@ -12,8 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 decodeAdpcmBlock();                                /* extern */
+s32 openPackedFile(M2C_UNK *, M2C_UNK);              /* extern */
+extern s32 gPackedFileState;
+extern M2C_UNK gPackedFileRomBase;
 
-u32 func_8011B1EC(void) {
-    return (u32) ~decodeAdpcmBlock() >> 0x1F;
+/* Opens the boot packed file from the ROM directory base and stores its state in gPackedFileState. */ void initPackedFileState(void) {
+    gPackedFileState = openPackedFile(&gPackedFileRomBase, 0);
 }

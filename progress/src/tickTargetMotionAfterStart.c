@@ -12,15 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80236594();
-extern char D_230EEC[];
+M2C_UNK updateTargetMotionEffects();                            /* extern */
+extern s16 gLevelFrameCount;
 
-s32 lookupEntryWord(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = -1;
-    if (arg1 != -1) {
-        var_v0 = M2C_FIELD(func_80236594(arg0, arg1, D_230EEC), s32 *, 8);
+/* Once the level has run past its first 21 frames, updates the target's motion effects. */ void tickTargetMotionAfterStart(void) {
+    if (gLevelFrameCount >= 0x15) {
+        updateTargetMotionEffects();
     }
-    return var_v0;
 }

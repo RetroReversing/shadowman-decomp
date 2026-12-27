@@ -1,4 +1,4 @@
-void *__allocParam(void);
+void *allocFreeParam(void);
 
 /* Queues a type-3 parameter record for the source: its value is the absolute value of the signed byte rawValue, and its offset is the owner's base plus the source's 0xD8 field. */
 void queueAbsParam(char *owner, char *source, s32 rawValue) {
@@ -7,7 +7,7 @@ void queueAbsParam(char *owner, char *source, s32 rawValue) {
     s32 byteValue = rawValue;
 
     if (*(char **)(source + 8) != NULL) {
-        param = __allocParam();
+        param = allocFreeParam();
         if (param != NULL) {
             *(s32 *)(param + 4) = *(s32 *)(owner + 0x1C) + *(s32 *)(*(char **)(source + 8) + 0xD8);
             *(s16 *)(param + 8) = 0x10;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK markBothSlotsReady();                            /* extern */
 extern s32 savedSlotValue;
 
-void markBothSlotsReadyIfSaved(void) {
+/* Marks both slots ready when the saved slot value is at least 3. */ void markBothSlotsReadyIfSaved(void) {
     if (savedSlotValue >= 3) {
         markBothSlotsReady();
     }

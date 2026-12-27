@@ -25,7 +25,7 @@ extern s32 gFragDecaySteps;
 extern f32 effectFloorY;
 extern s32 D_80072BD0;
 extern f32 gMotionStep;
-extern f32 D_800754F0;
+extern f32 gSweepLimit;
 extern u8 animSlotIndices[];
 extern S75568 levelTarget;
 
@@ -52,7 +52,7 @@ extern S75568 levelTarget;
   {
     V3 in;
     V3 out;
-    D_800754F0 = (effectFloorY - levelTarget.unk28) + (*((f32 *) 0x218720));
+    gSweepLimit = (effectFloorY - levelTarget.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
     transformPointByMatrix(animSlotIndices, D_80072BD0, &in, &out);
     if (out.y < (effectFloorY - (*((f32 *) 0x218724))))

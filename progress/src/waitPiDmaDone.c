@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_8001E5A8;
+extern M2C_UNK gPiDmaDoneMsg;
 extern M2C_UNK soundRequestQueue;
 
-void waitPiDmaDone(void) {
-    osSendMesg(&soundRequestQueue, &D_8001E5A8, 1);
+/* Posts the PI DMA done message to the sound request queue; the message buffer is gPiDmaDoneMsg. */ void waitPiDmaDone(void) {
+    osSendMesg(&soundRequestQueue, &gPiDmaDoneMsg, 1);
 }

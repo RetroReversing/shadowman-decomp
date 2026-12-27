@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawnPlayerShotEffect(f32, f32);                    /* extern */
 
-void spawnDefaultPlayerShotEffect(void) {
+/* Fires a player shot effect at the default x and height values stored in ROM. */ /* Spawns a player shot effect at the fixed default position stored in ROM constants. */ void spawnDefaultPlayerShotEffect(void) {
     spawnPlayerShotEffect(*(f32 *)0x214F68, *(f32 *)0x214F6C);
 }

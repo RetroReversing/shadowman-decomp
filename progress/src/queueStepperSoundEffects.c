@@ -4,15 +4,15 @@ extern P stepperSoundA;
 extern char animSlotIndices[];
 extern char levelTarget[];
 extern char stepperSoundOrigin[];
-extern u8 D_8007DBC1;
+extern u8 gSlotParamsLocked;
 void releaseSoundEntry(int);
 void queueEffectRequest();
 void loadSlotEffectParams(int, int);
 void playSpiritSound(char *, int);
 
-/* When input flag 0x200 is clear, plays the spirit sound if D_8007DBC1 is set (releasing the previous stepper sound first), then loads slot effect params and queues the stepper effect request. */ void queueStepperSoundEffects(void) {
+/* When input flag 0x200 is clear, plays the spirit sound if gSlotParamsLocked is set (releasing the previous stepper sound first), then loads slot effect params and queues the stepper effect request. */ void queueStepperSoundEffects(void) {
     if (!(gInputFlags & 0x200)) {
-        if (D_8007DBC1 != 0) {
+        if (gSlotParamsLocked != 0) {
             if (stepperSoundA.b != 0) {
                 releaseSoundEntry(stepperSoundA.b);
                 stepperSoundA.b = 0;

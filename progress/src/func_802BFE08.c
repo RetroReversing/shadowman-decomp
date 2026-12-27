@@ -61,7 +61,7 @@ extern s32 D_80072BC0, D_80072BC4, anchorMatrixIndexA, anchorMatrixIndexB, D_800
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, gStreamBufferIndex, cameraTargetIndex;
 extern s32 currentLevel, D_800752D0;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
-extern Node *D_80075510;
+extern Node *gSlotState;
 extern Anim animSlotIndices;
 extern void *gStreamBuffers;
 extern Instance levelTarget;
@@ -236,6 +236,6 @@ void func_802BFE08(void)
     followActor = 0;
     shotStepOwner = 0;
     levelTarget.m78 = (levelTarget.m78 & 0xFFF8) | 2;
-    D_80075510->m8 = &levelTarget;
+    gSlotState->m8 = &levelTarget;
     if (gLevelInfo[currentLevel].kind == 2) levelTarget.room = -1;
 }

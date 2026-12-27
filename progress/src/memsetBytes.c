@@ -1,15 +1,15 @@
-s8 *memsetBytes(s8 *arg0, s8 arg1, s32 arg2) {
-    s8 *var_a3;
-    s32 var_v1;
+/* Fills count bytes at dst with value and returns dst. */ s8 *memsetBytes(s8 *dst, s8 value, s32 count) {
+    s8 *ptr;
+    s32 remaining;
 
-    var_a3 = arg0;
-    var_v1 = arg2 - 1;
-    if (arg2 != 0) {
+    ptr = dst;
+    remaining = count - 1;
+    if (count != 0) {
         do {
-            *var_a3 = arg1;
-            var_v1 -= 1;
-            var_a3 += 1;
-        } while (var_v1 != -1);
+            *ptr = value;
+            remaining -= 1;
+            ptr += 1;
+        } while (remaining != -1);
     }
-    return arg0;
+    return dst;
 }

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[4]; s32 unk4; s32 state; C43B08 *config; F43B08 *flags;
 typedef struct { u8 pad0[0x16]; s16 unk16; } P43B08;
 extern u8 gMenuState[];
 extern s32 targetDistanceBand;
-extern P43B08 *D_80075510;
+extern P43B08 *gSlotState;
 extern V43B08 D_80070798;
 extern s32 activeCameraMode;
 extern s32 activeModelBank;
@@ -21,7 +21,7 @@ void sendPulseRequest(void);
 s32 tickStepperTimer(A43B08 *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void modelSlotRequest(s32, s32, s32);
-void func_80263020(void *, void *, void *);
+void setCameraAimPos(void *, void *, void *);
 void finishStepperState(A43B08 *);
 
 /* Spawner state machine: when ready, places the team's model ahead of its config point and waits out its timer before finishing. */
@@ -38,7 +38,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
         if (tickStepperTimer(spawner)) {
             if (flags->flags & 0x40) {
                 targetDistanceBand = 0;
-                D_80075510->unk16 = 1;
+                gSlotState->unk16 = 1;
             }
             spawner->unk38 = spawner->unk18;
             mtxMulPoint(0.0f, 0.0f, 1000.0f, &D_80070798, config->unk34);
@@ -48,7 +48,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
             activeCameraMode = 3;
             activeTeam = config->team;
             modelSlotRequest(activeModelBank, activeTeam, 1);
-            func_80263020(D_800751C8, config->unk24, &D_80070798);
+            setCameraAimPos(D_800751C8, config->unk24, &D_80070798);
             spawner->state = 2;
         } else {
             spawner->state = 0;
@@ -60,7 +60,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
         }
         if (spawner->unk38 < 0 || D_8002D488 == 2) {
             activeCameraMode = 0;
-            D_80075510->unk16 = 2;
+            gSlotState->unk16 = 2;
             D_8002D488 = 0;
             {
                 s32 next;
@@ -79,7 +79,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
             }
         }
         finishStepperState(spawner);
-        D_80075510->unk16 = 2;
+        gSlotState->unk16 = 2;
         D_8002D488 = 0;
         if (!(spawner->unk4 & 1)) {
             spawner->state = 4;

@@ -12,10 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 openPackedFile(M2C_UNK *, M2C_UNK);              /* extern */
-extern s32 D_8002D1F8;
-extern M2C_UNK D_8004AE00;
+M2C_UNK updateTargetImageBank(M2C_UNK);                     /* extern */
 
-void func_8022D404(void) {
-    D_8002D1F8 = openPackedFile(&D_8004AE00, 0);
+/* Resets the target image bank to 0 and returns the cursor advanced past one 4-byte entry. */ s32 resetTargetImageBankAndAdvance(s32 cursor) {
+    updateTargetImageBank(0);
+    return cursor + 4;
 }

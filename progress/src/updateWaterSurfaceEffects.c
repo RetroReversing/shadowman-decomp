@@ -14,7 +14,7 @@ typedef struct {
 extern s32 lastImageBankFlags, D_80030ED8, D_80044FB8;
 extern f32 effectFloorY;
 extern s32 gEffectsEnabled, D_8005E9F4, D_80072BD0, gStreamBufferIndex;
-extern f32 D_800754F0, D_80075590;
+extern f32 gSweepLimit, D_80075590;
 extern u8 animSlotIndices[];
 extern u16 gEffectFlags;
 extern WaterObject levelTarget;
@@ -24,7 +24,7 @@ extern s32 gLevelTargetReady;
 s32 playPositionalSound(s16, s32, s32);
 u32 randomInt(void);
 void transformPointByMatrix(void *, s32, void *, void *);
-s32 effectIsBelowLimit(void);
+s32 isEffectValueOverLowLimit(void);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 void *spawnRandomSplash(s32);
 void spawnWaterSurfaceParticle(s32);
@@ -42,9 +42,9 @@ void updateWaterSurfaceEffects(void) {
 
     if (D_8005E9F4 != 0) {
         if (D_80044FB8 == 0) {
-            D_800754F0 = (effectFloorY - D_80075590) + (*(const f32 *)0x20DF30);
+            gSweepLimit = (effectFloorY - D_80075590) + (*(const f32 *)0x20DF30);
         } else {
-            D_800754F0 = (effectFloorY - levelTarget.unk04) + (*(const f32 *)0x20DF34);
+            gSweepLimit = (effectFloorY - levelTarget.unk04) + (*(const f32 *)0x20DF34);
         }
         origin.x = origin.y = origin.z = 0.0f;
         transformPointByMatrix(animSlotIndices, D_80072BD0, &origin, &hit);
@@ -75,7 +75,7 @@ void updateWaterSurfaceEffects(void) {
             }
             gLevelTargetReady = 0;
         }
-        if (effectIsBelowLimit() == 1 && (s32)randomInt() % 20 >= 19 && gLevelTargetReady == 0) {
+        if (isEffectValueOverLowLimit() == 1 && (s32)randomInt() % 20 >= 19 && gLevelTargetReady == 0) {
             pos.x = levelTarget.pos.x + (f32)((s32)randomInt() % 50 - 25);
             pos.y = effectFloorY;
             pos.z = levelTarget.pos.z + (f32)((s32)randomInt() % 50 - 25);
@@ -83,7 +83,7 @@ void updateWaterSurfaceEffects(void) {
         }
     } else {
         D_80030ED8 = 0;
-        D_800754F0 = (*(const f32 *)0x20DF44);
+        gSweepLimit = (*(const f32 *)0x20DF44);
         if (gLevelTargetReady != 0) {
             playPositionalSound(0xBE, (s32)&stepperSoundOrigin, 0);
         }

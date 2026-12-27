@@ -12,9 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setFragmentVariant(s32, s32);                    /* extern */
-extern s32 gFrameCounter;
+s32 randomInt();                                /* extern */
 
-void func_8025B694(void *arg0) {
-    setFragmentVariant(M2C_FIELD(arg0, s32 *, 8), ((s32) gFrameCounter >> 1) & 7);
+/* Returns one of two effect ids at random: 0x153 or 0x13F. */ s32 pickRandomEffectId(void) {
+
+    if (randomInt() & 1) {
+        return 0x153;
+    }
+    return 0x13F;
 }

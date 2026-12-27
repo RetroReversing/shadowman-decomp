@@ -1,4 +1,4 @@
-void *__allocParam();
+void *allocFreeParam();
 
 /* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
  * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
@@ -20,7 +20,7 @@ void queueVoicePanChange(void *synth, void *voice, s32 pan)
   panValue = pan;
   if (handler != NULL)
   {
-    param = __allocParam();
+    param = allocFreeParam();
     if (param != NULL)
     {
       handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));

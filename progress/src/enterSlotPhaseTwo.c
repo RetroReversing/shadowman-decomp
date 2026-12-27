@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 extern s32 slotPhase;
 extern s32 savedSlotValue;
 extern s32 slotBaseValue;
-extern void *D_80075510;
+extern void *gSlotState;
 
-void func_802BA648(void) {
+/* Moves the slot into phase 2, saves the base slot value, and marks the slot state's phase field as 2. */ void enterSlotPhaseTwo(void) {
     slotPhase = 2;
     savedSlotValue = slotBaseValue;
-    M2C_FIELD(D_80075510, s16 *, 0x16) = 2;
+    M2C_FIELD(gSlotState, s16 *, 0x16) = 2;
 }

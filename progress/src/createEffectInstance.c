@@ -1,6 +1,6 @@
 s32 allocZeroedBlock(s32, s32, s32);
 s32 getImageBankHandle(s32, s16);
-s32 lookupEntryWord(s32, s32);
+s32 lookupEntryWordForKey(s32, s32);
 s32 createMarkedChildNode(s32, s16);
 extern s32 gGlowEffectHandle;
 
@@ -65,7 +65,7 @@ Inst *createEffectInstance(Src *def)
         rows2 = def->rows2;
         if (rows2 != NULL) {
             for (i = 0; i < def->count2; i++) {
-                rows2[i].unk10 = lookupEntryWord(rows2[i].unk0, rows2[i].unk4);
+                rows2[i].unk10 = lookupEntryWordForKey(rows2[i].unk0, rows2[i].unk4);
             }
         }
     }

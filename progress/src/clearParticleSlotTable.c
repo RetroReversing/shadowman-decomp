@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK particleSlotTable;
+extern M2C_UNK gParticleSlotTable;
 
-void clearParticleSlotTable(void) {
-    M2C_UNK *var_v1;
-    u32 var_a0;
+/* Zeroes the two words of each of the 20 entries in the particle slot table. */ void clearParticleSlotTable(void) {
+    M2C_UNK *entry;
+    u32 index;
 
-    var_a0 = 0;
-    var_v1 = &particleSlotTable;
+    index = 0;
+    entry = &gParticleSlotTable;
     do {
-        M2C_FIELD(var_v1, s32 *, 4) = 0;
-        M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {
-        var_a0 += 1;} while (0);
-        var_v1 += 2;
-    } while (var_a0 < 0x14U);
+        M2C_FIELD(entry, s32 *, 4) = 0;
+        M2C_FIELD(entry, s32 *, 0) = 0;/*__repair_loop_weight*/do {
+        index += 1;} while (0);
+        entry += 2;
+    } while (index < 0x14U);
 }

@@ -12,12 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 randomInt();                                /* extern */
+s16 decodeAdpcmBlock();                                /* extern */
 
-s32 func_8010AB08(void) {
-
-    if (randomInt() & 1) {
-        return 0x153;
-    }
-    return 0x13F;
+/* Decodes one ADPCM block. Returns 1 on success and 0 if decodeAdpcmBlock reported a malformed stream. */ u32 tryDecodeAdpcmBlock(void) {
+    return (u32) ~decodeAdpcmBlock() >> 0x1F;
 }

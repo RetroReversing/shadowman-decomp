@@ -12,7 +12,7 @@ extern Vec_80250150 gEffectPosOffset;
 extern Vec_80250150 gEffectBaseAngles;
 extern Cam_80250150 levelTarget;
 s32 queuePointEffect(u8 *, s32, s32);
-s32 lookupEntryWord(void *, s32);
+s32 lookupEntryWordForKey(void *, s32);
 void advanceTrackPlayback(Emit_80250150 *);
 void getLookAngles(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
 void setYRotationMatrix(f32);
@@ -22,7 +22,7 @@ void mtxMulPoint(f32, f32, f32, Vec_80250150 *, void *);
     Obj_80250150 *obj = task->obj;
 
     if (task->state == 0) {
-        s32 soundHandle = lookupEntryWord(D_8004AEA0, 0x135);
+        s32 soundHandle = lookupEntryWordForKey(D_8004AEA0, 0x135);
         D_8002DC8C.unk14 = soundHandle;
         D_8002DCA4.unk14 = soundHandle;
         task->state++;

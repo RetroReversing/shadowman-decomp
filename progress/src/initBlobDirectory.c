@@ -9,7 +9,7 @@ extern void *D_8004AE48;
 extern void *D_8004AE98;
 extern void *D_8004AE40;
 extern void *D_8004AE90;
-extern void *D_8004AE00;
+extern void *gPackedFileRomBase;
 extern void *D_8004AE38;
 extern void *D_8004AEA0;
 extern char D_B1A8F6E0[];
@@ -39,7 +39,7 @@ void initBlobDirectory(void) {
     D_8004AE98 = D_B0F8A6A0;
     D_8004AE40 = D_B113E450;
     D_8004AE90 = D_B11438C0;
-    D_8004AE00 = D_B0B9E5F0;
+    gPackedFileRomBase = D_B0B9E5F0;
     D_8004AE38 = D_B08C2010;
     D_8004AEA0 = D_B004C000;
     *(s32 *)((char *)&gBlobDirectory + 4) = 0x91;
@@ -52,5 +52,5 @@ void initBlobDirectory(void) {
     *(s32 *)((char *)&D_8004AE98 + 4) = 0x77;
     *(s32 *)((char *)&D_8004AEA0 + 4) = 0x258;
     *(s32 *)((char *)&D_8004ADF8 + 4) = 0x58;
-    *(s32 *)((char *)&D_8004AE00 + 4) = 1;
+    *(s32 *)((char *)&gPackedFileRomBase + 4) = 1;
 }

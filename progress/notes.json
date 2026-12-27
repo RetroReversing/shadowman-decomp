@@ -4739,15 +4739,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:79df7b7e71fc8473849627e469c8b84d774f62320bb3cb70ca096b60262c63ee"
  },
  {
-  "function": "func_802BA4CC",
-  "text": "Best so far score 100 (revision 33dd7962b1b495964f0e): `void func_802BA4CC(f32 arg0){ func_802BA3A8(arg0, *(f32 *)0x217F38, 32.0f); }`. Target loads f14 from 0x217F38 and passes a0 through, but also has `mtc1 $zero, $f12` first. Next step: the first argument is 0.0f in the target, so try `func_802BA3A8(0.0f, *(f32 *)0x217F38, 32.0f)` with no parameter. That attempt was blocked this session by a claim error.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795494245.4504404,
-  "score_before": 500,
-  "score_after": 100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9099e11c1bcf5037494ffb099a5b8a1e9e0f2afd68b7333c2f316e2700805575"
- },
- {
   "function": "captureLastHitPosition",
   "text": "Best 860 (saved): D_8007BEA8 is a 3-word array (s32 [3]) written at 0x24/0x28/0x2c of the record at arg0->+8; load the three fields into locals first, then store them; the float D_8004543C comes from 0x217F50 and is stored last. The lhu/sltiu range check at the top matches. Remaining diff: the target loads 0x24/0x28/0x2c into $a1/$a2/$a3 and uses $t0 = &D_8007BEA8 for the stores, with the lui $v0 issued after the field loads; ours interleaves the float load. Tried: u16 field for D_8007BEA8 (975/1260 worse), float store before stores (same 860). Next step: force the three loads into argument registers (e.g. pass them to an inline helper) and emit the lui of D_8007BEA8 before the first store.",
   "by": "claude-haiku-low-2",
@@ -143961,5 +143952,14 @@
   "created_at": 1795968055.2729764,
   "score_before": 165,
   "score_after": 165
+ },
+ {
+  "function": "shiftCameraTargetPreset",
+  "text": "Best so far score 100 (revision 33dd7962b1b495964f0e): `void func_802BA4CC(f32 arg0){ func_802BA3A8(arg0, *(f32 *)0x217F38, 32.0f); }`. Target loads f14 from 0x217F38 and passes a0 through, but also has `mtc1 $zero, $f12` first. Next step: the first argument is 0.0f in the target, so try `func_802BA3A8(0.0f, *(f32 *)0x217F38, 32.0f)` with no parameter. That attempt was blocked this session by a claim error.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795494245.4504404,
+  "score_before": 500,
+  "score_after": 100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9099e11c1bcf5037494ffb099a5b8a1e9e0f2afd68b7333c2f316e2700805575"
  }
 ]

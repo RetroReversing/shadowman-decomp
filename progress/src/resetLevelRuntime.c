@@ -27,7 +27,7 @@ extern const s32 activeModelBank;
 extern s32 gEffectCount;
 extern f32 D_80074F70[12];
 extern s32 activeCameraMode;
-extern S75510 *D_80075510;
+extern S75510 *gSlotState;
 extern S75510 D_800755C0;
 extern S75F58 trackedSlots;
 extern PairBF48 D_8007BF48;
@@ -45,7 +45,7 @@ s32 resetLevelRuntime(void) {
     gEffectCount = 0;
     targetDistanceBand = 0;
     gDrainFramesRequested = 1;
-    D_80075510->unk16 = 2;
+    gSlotState->unk16 = 2;
     gSpeechScriptBase = D_8007BF48.unk0;
     activeCameraMode = D_8007BF48.unk4;
     modelSlotRequest(activeModelBank, D_800755C0.unk19, 1);

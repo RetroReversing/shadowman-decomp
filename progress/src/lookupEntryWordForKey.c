@@ -12,9 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK createThread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_22B5F0;
+void *func_80236594();
+extern char D_230EEC[];
 
-void func_8022B80C(void) {
-    createThread(&D_22B5F0, 0x100, 0x77, 9);
+/* Returns the word at +8 of the entry for key in table, or -1 when key is -1. */ s32 lookupEntryWordForKey(s32 table, s32 key) {
+    s32 value;
+
+    value = -1;
+    if (key != -1) {
+        value = M2C_FIELD(func_80236594(table, key, D_230EEC), s32 *, 8);
+    }
+    return value;
 }

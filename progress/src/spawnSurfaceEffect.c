@@ -10,7 +10,7 @@ extern f32 gRegionCollapseRadius;
 extern s32 spawnTriggersDisabled;
 extern s32 D_800752D0;
 extern s32 activeCameraMode;
-extern u8 *D_80075510;
+extern u8 *gSlotState;
 extern S75518 animSlotIndices;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
@@ -36,7 +36,7 @@ void playPositionalSound(s32, void *, s32);
     S75568 *obj = &levelTarget;
 
     pos = obj->unk24;
-    if ((D_800752D0 != 0 || (savedSlotValue < 3 && activeCameraMode == 0 && spawnTriggersDisabled == 0 && D_8007551C != 0x76 && !(gRegionCollapseRadius > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && objectUpdatesPaused == 0))
+    if ((D_800752D0 != 0 || (savedSlotValue < 3 && activeCameraMode == 0 && spawnTriggersDisabled == 0 && D_8007551C != 0x76 && !(gRegionCollapseRadius > 0.0f) && *(s16 *)(gSlotState + 0x16) != 1 && objectUpdatesPaused == 0))
         && (arg2 != 3 || !(lastImageBankFlags & 4)) && !(gEffectFlags & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));

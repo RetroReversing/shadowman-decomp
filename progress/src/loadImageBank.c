@@ -42,7 +42,7 @@ s32 allocCacheBlock(s32);
 extern u32 blobEntryCount;
 extern s32 D_8002D1F0;
 extern s32 D_8002D1F4;
-extern s32 *D_8002D1F8;
+extern s32 *gPackedFileState;
 extern s32 imageReadBuffer;
 extern s32 gImageScratchPixels;
 extern s32 gRotatedImagePixels;
@@ -108,7 +108,7 @@ ImageEntry *loadImageBank(s32 bank, ImageEntry *destination, u8 arena) {
     s8 *flags;
     u32 size;
 
-    stream = D_8002D1F8;
+    stream = gPackedFileState;
     seekStream(stream, 0, 0);
     streamRead(&paletteBase, 4, 1, stream);
     seekStream(stream, (bank + 1) * 10, 0);

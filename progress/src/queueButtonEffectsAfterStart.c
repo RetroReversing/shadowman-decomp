@@ -12,10 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetActorControlFlags(s32);                         /* extern */
-extern void *D_80045AB4;
+M2C_UNK queueButtonEffects();                            /* extern */
+extern s16 gLevelFrameCount;
 
-s32 func_802D390C(void) {
-    resetActorControlFlags(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
-    return 1;
+/* Queues the button effects once the level has run at least 11 frames. */ void queueButtonEffectsAfterStart(void) {
+    if (gLevelFrameCount >= 0xB) {
+        queueButtonEffects();
+    }
 }

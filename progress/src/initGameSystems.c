@@ -16,7 +16,7 @@ M2C_UNK initFrameTaskBuffers();                            /* extern */
 M2C_UNK allocBufferPair();                            /* extern */
 M2C_UNK initControllerThread();                            /* extern */
 M2C_UNK startMessageThread();                            /* extern */
-M2C_UNK func_8022B80C();                            /* extern */
+M2C_UNK startAudioThread();                            /* extern */
 M2C_UNK clearStartupSlotState();                            /* extern */
 M2C_UNK readSpeechTags(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_2D810C;
@@ -27,7 +27,7 @@ extern M2C_UNK *gSpeechScriptBase;
     gSpeechScriptBase = &D_2D810C;
     readSpeechTags(&gSpeechTagBlock, 0xB4);
     initControllerThread();
-    func_8022B80C();
+    startAudioThread();
     startMessageThread();
     initFrameTaskBuffers();
     allocBufferPair();

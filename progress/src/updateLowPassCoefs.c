@@ -1272,7 +1272,7 @@ typedef struct PVoice_s {
     ALEnvMixer		envmixer;
     s32                 offset;
 } PVoice;
-ALParam         *__allocParam(void);
+ALParam         *allocFreeParam(void);
 void            __freeParam(ALParam *param);
 void            freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            collectPVoices(ALSynth *drvr);

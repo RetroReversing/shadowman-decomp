@@ -12,11 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK updateTargetMotionEffects();                            /* extern */
-extern s16 gLevelFrameCount;
+M2C_UNK spawnPlayerShotEffect(f32, f32);                    /* extern */
 
-void func_802C3CE4(void) {
-    if (gLevelFrameCount >= 0x15) {
-        updateTargetMotionEffects();
-    }
+/* Fires a player shot effect at the alternate x and height values stored in ROM. */ void spawnAlternatePlayerShotEffect(void) {
+    spawnPlayerShotEffect(*(f32 *)0x214F60, *(f32 *)0x214F64);
 }

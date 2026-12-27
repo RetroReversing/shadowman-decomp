@@ -8,7 +8,7 @@ extern f32 D_2187C0, D_2187C4, D_2187C8, D_2187CC, D_2187D0, D_2187D4;
 void queueAnchorEffects(void);
 void updateEffectAnchorMotion(f32);
 void updateEffectFloorHeight(void);
-s32 effectIsBelowLimit(void);
+s32 isEffectValueOverLowLimit(void);
 void queueEffectRequest(s32 *, s32 *, s32, s32, s32, s32);
 
 /* Refreshes the effect anchor each frame: picks its height and speed from which
@@ -39,6 +39,6 @@ void updateAnchorEffectRequests(void) {
     updateEffectFloorHeight();
     if ((gInputFlags & 2) == 0)
         queueEffectRequest(&levelTarget, &animSlotIndices, 0x23, 0xA, 0x8C, 2);
-    if (effectIsBelowLimit() == 0)
+    if (isEffectValueOverLowLimit() == 0)
         queueEffectRequest(&levelTarget, &animSlotIndices, 0x31, 0xA, 0x28, 2);
 }

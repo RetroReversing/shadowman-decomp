@@ -1,4 +1,4 @@
-void *__allocParam();
+void *allocFreeParam();
 s32 timeToSampleCount(void *, s32);
 
 typedef struct Filter { char pad[8]; void (*setParam)(void *, s32, void *); } Filter;
@@ -15,7 +15,7 @@ void queueVoiceVolumeParam(Synth *synth, Voice *voice, s16 volume, s32 time)
     s32 voiceOffset;
 
     if (voice->pvoice) {
-        param = __allocParam();
+        param = allocFreeParam();
         if (param != 0) {
             s32 nowSamples = synth->paramSamples;
             voiceOffset = voice->pvoice->offset;

@@ -20,7 +20,7 @@ M2C_UNK audioInit();                            /* extern */
 M2C_UNK func_80115EA0(M2C_UNK);                     /* extern */
 M2C_UNK setViCurrentContext(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
-M2C_UNK func_8022D404();                            /* extern */
+M2C_UNK initPackedFileState();                            /* extern */
 M2C_UNK initAnimCache();                            /* extern */
 M2C_UNK initBlobPool();                            /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
@@ -37,6 +37,6 @@ extern M2C_UNK D_80027940;
     audioInit();
     initAnimCache();
     initBlobPool();
-    func_8022D404();
+    initPackedFileState();
     func_8021D5A0(arg0);
 }

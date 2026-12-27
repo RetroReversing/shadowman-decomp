@@ -7,7 +7,7 @@ extern s32 levelTarget[];
 s32 queueEffectRequest(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
 void queueAnchorEffects(void);
 void updateEffectFloorHeight(void);
-s32 effectIsBelowLimit(void);
+s32 isEffectValueOverLowLimit(void);
 
 typedef struct { s32 v; } S32Field;
 
@@ -25,7 +25,7 @@ void updateInputEffectQueue(void) {
         *(s32 *)((((S32Field *) ((char *)&animSlotIndices + 0x44))->v) + 0x14C) = 0;
         *(s32 *)((((S32Field *) ((char *)&animSlotIndices + 0x44))->v) + 0x20C) = 0;
     }
-    if (effectIsBelowLimit() == 0) {
+    if (isEffectValueOverLowLimit() == 0) {
         queueEffectRequest(levelTarget, &animSlotIndices, 0, 0xA, 0x28, 2);
     }
     if ((gInputFlags & 0x28) != 0x28) {

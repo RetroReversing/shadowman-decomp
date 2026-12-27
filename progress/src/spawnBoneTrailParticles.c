@@ -9,7 +9,7 @@ extern s32 effectFloorY;
 extern s32 sweepMatrixIndex;
 extern s32 D_80072BD8;
 extern s32 gStreamBufferIndex;
-extern f32 D_800754F0;
+extern f32 gSweepLimit;
 extern s32 animSlotIndices;
 extern Player levelTarget;
 
@@ -27,7 +27,7 @@ void spawnBoneTrailParticles(u32 particleCount) {
     for (boneIndex = 0; boneIndex < boneCount; boneIndex++) {
         offset.x = offset.y = offset.z = 0.0f;
         transformPointByMatrix(&animSlotIndices, bones[boneIndex], &offset, &joint);
-        if (D_800754F0 + (levelTarget.pos.y - joint.y) - 93.0f > 0.0f) {
+        if (gSweepLimit + (levelTarget.pos.y - joint.y) - 93.0f > 0.0f) {
             for (particleIndex = 0; particleIndex < particlesPerBone; particleIndex++) {
                 pos.x = joint.x + randomFloatRange(0.64f);
                 pos.y = joint.y + randomFloatRange(0.64f);

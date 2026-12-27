@@ -31,7 +31,7 @@ extern f32 distanceSquared3d(void *, void *);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 extern void releaseTransitionObject(void *);
 extern void setMenuCursorToObject(s16);
-extern void func_80263020(void *, void *, void *);
+extern void setCameraAimPos(void *, void *, void *);
 extern void dispatchSlotHandler(s32, s32);
 extern void setGameFlag(s32);
 extern void recordObjImpact(void *, unsigned short);
@@ -56,7 +56,7 @@ extern s32 sweepHitFlag;
 extern s32 D_80073368;
 extern s32 currentLevel;
 extern s32 activeCameraMode;
-extern Transition *D_80075510;
+extern Transition *gSlotState;
 extern u8 D_800751C8[];
 extern u8 animSlotIndices[];
 extern u8 levelTarget[];
@@ -143,7 +143,7 @@ inline static u8 *inline_fn()
     activeCameraMode = 3;
     position.z += data->offset.z;
     activeTeam = data->field71;
-    func_80263020(D_800751C8, &position, &data->origin);
+    setCameraAimPos(D_800751C8, &position, &data->origin);
     transition->state = 1;
     D_8002DC60 = -0x1CC;
     switch ((s16) (transition->type - 0xC))
@@ -196,7 +196,7 @@ inline static u8 *inline_fn()
 
     queueEffectRequest(levelTarget, animSlotIndices, 0, 0xA, 0, 2);
     targetDistanceBand = 0;
-    D_80075510->state = 1;
+    gSlotState->state = 1;
     gInputPressed.value = 0;
     return;
   }
@@ -207,7 +207,7 @@ inline static u8 *inline_fn()
     activeCameraMode = 0;
     slotPhase = 1;
     activeTeam = fallbackModelSlot;
-    D_80075510->state = 2;
+    gSlotState->state = 2;
     recordObjImpact(data, 0);
     if (D_8007335C != 0)
     {
@@ -225,7 +225,7 @@ inline static u8 *inline_fn()
     slotPhase = 1;
     gInputPressed.value = 0;
     activeTeam = fallbackModelSlot;
-    D_80075510->state = 2;
+    gSlotState->state = 2;
     if (D_8007335C != 0)
     {
       D_8001FDF2 = flagOn;

@@ -31,9 +31,9 @@ s32 queuePointEffect(void *, s32, s32);
 void releaseSoundEntry(s32);
 void buildObjectPoseMatrix(void *, void *, void *);
 extern f32 gMotionStep;
-extern S80075510 *D_80075510;
+extern S80075510 *gSlotState;
 
-/* Per-frame state machine for an object's point sound. In state 1 it starts a sound effect when the object's trigger is set; in state 2 it ramps the offset up to its limit, then releases the sound and returns to state 0. Sets the shared D_80075510 flag while the sound plays. */ void updatePointSoundState(Arg80258994 *ctx) {
+/* Per-frame state machine for an object's point sound. In state 1 it starts a sound effect when the object's trigger is set; in state 2 it ramps the offset up to its limit, then releases the sound and returns to state 0. Sets the shared gSlotState flag while the sound plays. */ void updatePointSoundState(Arg80258994 *ctx) {
     Obj80258994 *obj = ctx->obj;
     Data80258994 *data = obj->data;
 
@@ -51,7 +51,7 @@ extern S80075510 *D_80075510;
             data->offset = 0.0f;
             data->state = 2;
             obj->unk7A = 0;
-            D_80075510->unk16 = 2;
+            gSlotState->unk16 = 2;
             data->sound = queuePointEffect(obj->unk24, 0x7F, 0x17B);
         }
         break;
@@ -62,7 +62,7 @@ extern S80075510 *D_80075510;
             data->state = 0;
             releaseSoundEntry(data->sound);
         }
-        D_80075510->unk16 = 2;
+        gSlotState->unk16 = 2;
         obj->unk18 = data->base + data->offset;
         buildObjectPoseMatrix(&obj->unk18, obj->unk34, obj->unk24);
         break;

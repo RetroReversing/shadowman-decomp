@@ -4,7 +4,7 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 releaseEntityObject(void *);
 s32 spawnEffectParticle(s32, s32, f32 *, f32 *, f32 *, f32 *, f32, f32);
-extern s32 D_80075510;
+extern s32 gSlotState;
 struct Words3
 {
   s32 x;
@@ -77,7 +77,7 @@ void spawnSparkBurst(void *obj)
     }
     while (i < count);
   }
-  if (obj != D_80075510)
+  if (obj != gSlotState)
   {
     releaseEntityObject(obj);
   }

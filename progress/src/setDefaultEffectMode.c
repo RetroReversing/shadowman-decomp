@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setEffectMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
-void setDefaultEffectMode(void) {
+/* Switches to effect mode 1 with the default parameter 30 and zero for the other arguments. */ void setDefaultEffectMode(void) {
     setEffectMode(1, 0x1E, 0, 0, 0);
 }

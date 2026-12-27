@@ -1,6 +1,6 @@
 s32 randomInt();
 
-s32 func_8010AB60(void) {
+s32 pickOptionalSoundId(void) {
     if (randomInt() & 1) {
         return -1;
     }

@@ -40,7 +40,7 @@ extern s32 *D_8001E598;
 s32 readWordAt(s32);
 s32 getBlobEntrySize(s32 *, s32);
 s32 requestStreamBuffer(s32);
-void func_80106848(s32, s32);
+void setPageTableEntryValue(s32, s32);
 void osInvalDCache(s32, s32);
 void setCurrentSndVoice(void *, s16);
 s32 func_8011B5BC(void);
@@ -114,7 +114,7 @@ void musicPlayerUpdate(void)
       offset += D_8004AE90;
       newStream = requestStreamBuffer(gMusicState.stream);
       gMusicState.stream = newStream;
-      func_80106848(newStream, offset + 8);
+      setPageTableEntryValue(newStream, offset + 8);
       osInvalDCache(gMusicState.stream, length);
       gMusicState.state = 4;
       break;

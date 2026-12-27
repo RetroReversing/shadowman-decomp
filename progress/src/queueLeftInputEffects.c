@@ -5,7 +5,7 @@ extern s32 D_8004567C;
 extern s32 activeModelSlot;
 extern struct { s32 a; f32 b; f32 c; } D_80045680;
 extern s16 D_8007551A;
-extern void *D_80075510;
+extern void *gSlotState;
 extern char animSlotIndices[];
 extern char levelTarget[];
 extern char D_2C1034[];
@@ -30,7 +30,7 @@ void queueLeftInputEffects(void) {
         if (D_80045678 != 0) {
             queueEffectRequest(levelTarget, holder, 0x82, 0xA, 0x28, 2);
             *(s16 *)(holder + 2) = -1;
-            *(s16 *)((u8 *)D_80075510 + 0x16) = 1;
+            *(s16 *)((u8 *)gSlotState + 0x16) = 1;
             return;
         }
         if (*(u16 *)(*(u32 *)(holder + 0x30) + (*(s16 *)(holder + 4) * 0x38) + 4) & 4) {

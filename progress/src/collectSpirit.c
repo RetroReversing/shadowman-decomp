@@ -3,7 +3,7 @@ typedef struct { u8 unk0; u8 count; } LevelSpiritCount;
 typedef struct { u8 pad0[0x28]; u16 total; } PendingSpawnStats;
 extern u8 gMenuState[];
 extern u16 gEffectFlags;
-extern SpiritEntry particleSlotTable[];
+extern SpiritEntry gParticleSlotTable[];
 extern s32 currentLevel;
 extern LevelSpiritCount D_80030610[];
 extern PendingSpawnStats pendingSpawn;
@@ -34,8 +34,8 @@ s32 collectSpirit(s32 key) {
     tierUp = 0;
     if (!(gEffectFlags & 4)) {
         for (i = 0; i < 20; i++) {
-            if (particleSlotTable[i].key == key) {
-                markSpiritTextLogged(particleSlotTable[i].text);
+            if (gParticleSlotTable[i].key == key) {
+                markSpiritTextLogged(gParticleSlotTable[i].text);
                 if (currentLevel >= 16) {
                     D_80030610[currentLevel - 16].count++;
                 } else {

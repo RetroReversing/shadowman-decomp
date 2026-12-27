@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 readWordAt();
 s32 getBlobEntrySize();
 s32 requestAudioBlock();
-s32 func_80106848();
+s32 setPageTableEntryValue();
 s32 osInvalDCache();
 
 /* Loads one speech block: looks up its size and data offset in the blob table, requests a buffer of that size, invalidates it and copies the data in. Returns the buffer. */
@@ -28,6 +28,6 @@ s32 loadSpeechBlock(s32 *blob, s16 index) {
     dataAddr = readWordAt(*blob + (index * 0xC)) + *blob;
     buf = requestAudioBlock(size, 0);
     osInvalDCache(buf, size);
-    func_80106848(buf, dataAddr + 8);
+    setPageTableEntryValue(buf, dataAddr + 8);
     return buf;
 }

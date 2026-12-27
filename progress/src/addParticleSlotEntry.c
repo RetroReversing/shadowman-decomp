@@ -11,15 +11,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK particleSlotTable;
+extern M2C_UNK gParticleSlotTable;
 
-/* Stores a particle and its value in the first free entry of particleSlotTable (an entry is free while its particle word is zero). Gives up after 20 entries. */
+/* Stores a particle and its value in the first free entry of gParticleSlotTable (an entry is free while its particle word is zero). Gives up after 20 entries. */
 void addParticleSlotEntry(s32 particle, s32 value) {
     M2C_UNK *slot;
     s32 count;
 
     count = 0;
-    slot = &particleSlotTable;
+    slot = &gParticleSlotTable;
 loop_1:
     count += 1;
     if (M2C_FIELD(slot, s32 *, 4) == 0) {

@@ -40,7 +40,7 @@ extern s32 D_8007DC08;
 
 void restartLevelStream(void);
 Actor472C *spawnSplashParticle(void *, f32, s32);
-void func_80260474(void);
+void spawnDefaultSlotObjects(void);
 s32 trackedObjectHasStatus(s32);
 void releaseTrackedObject(s32);
 void releaseSlotObjects(void);
@@ -91,7 +91,7 @@ void *sceneRunCommand(Command472C *cmd)
         return cmd->next;
     }
     case 2:
-        func_80260474();
+        spawnDefaultSlotObjects();
         return cmd->next;
     case 40:
         if ((u8)trackedObjectHasStatus(0x1d)) {

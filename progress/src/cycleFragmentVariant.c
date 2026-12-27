@@ -12,11 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK queueButtonEffects();                            /* extern */
-extern s16 gLevelFrameCount;
+M2C_UNK setFragmentVariant(s32, s32);                    /* extern */
+extern s32 gFrameCounter;
 
-void func_802C7088(void) {
-    if (gLevelFrameCount >= 0xB) {
-        queueButtonEffects();
-    }
+/* Sets the fragment's entry variant from the global frame counter, cycling through 8 values every 2 frames. */ void cycleFragmentVariant(void *fragment) {
+    setFragmentVariant(M2C_FIELD(fragment, s32 *, 8), ((s32) gFrameCounter >> 1) & 7);
 }

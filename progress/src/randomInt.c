@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_800276D0;
+extern u32 gRandomSeed;
 
-u32 randomInt(void) {
-    u32 *__base_D_800276D0;
-    s32 temp_v1;
-    u32 temp_v0;
+/* Advances the global random seed and returns the new value. */ u32 randomInt(void) {
+    u32 *seedPtr;
+    s32 seedTimes4;
+    u32 nextSeed;
 
-    __base_D_800276D0 = &D_800276D0;
-    temp_v1 = (*__base_D_800276D0) * 4;
-    temp_v0 = (u32) ((temp_v1 + 2) * (temp_v1 + 3)) >> 2;
-    (*__base_D_800276D0) = temp_v0;
-    return temp_v0;
+    seedPtr = &gRandomSeed;
+    seedTimes4 = (*seedPtr) * 4;
+    nextSeed = (u32) ((seedTimes4 + 2) * (seedTimes4 + 3)) >> 2;
+    (*seedPtr) = nextSeed;
+    return nextSeed;
 }

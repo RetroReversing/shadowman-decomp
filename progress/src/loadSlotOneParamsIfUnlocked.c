@@ -12,9 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnSlotObject(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK loadSlotEffectParams(M2C_UNK, M2C_UNK);            /* extern */
+extern u8 gSlotParamsLocked;
 
-void func_80260474(void) {
-    spawnSlotObject(0x1D, 1);
-    spawnSlotObject(7, 0);
+/* Loads slot 1's effect parameters with kind 1, unless gSlotParamsLocked is set. */ void loadSlotOneParamsIfUnlocked(void) {
+    if (gSlotParamsLocked == 0) {
+        loadSlotEffectParams(1, 1);
+    }
 }

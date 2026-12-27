@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x2C]; u8 flags[4]; } S8007DB78;
 extern Rec slotObjects[];
 extern const Info gSlotPlacements[];
 extern u8 D_002473F0[];
-extern void **D_80075510;
+extern void **gSlotState;
 extern u8 stepperSoundOrigin[];
 extern S8007DB78 pendingLevel;
 Obj *func_8026A828();
@@ -22,7 +22,7 @@ void spawnSlotObject(s32 placementId, s32 slot) {
     f32 yaw;
 
     slotObjects[slot].obj = func_8026A828(stepperSoundOrigin, stepperSoundOrigin - 0xC, placementId, 0, slot);
-    moveNodeToListHead(slotObjects[slot].obj, D_80075510);
+    moveNodeToListHead(slotObjects[slot].obj, gSlotState);
     slotObjects[slot].obj->func = D_002473F0;
     slotObjects[slot].obj->id = slot;
     slotObjects[slot].id = placementId;
