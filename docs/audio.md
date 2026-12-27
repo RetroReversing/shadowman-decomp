@@ -57,7 +57,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8010F290` | `func_8010F290` |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
 | `0x8010F6CC` | [func\_8010F6CC](../src/code_80103060_00FE90/func_8010F6CC.c "[[func_8010F6CC]]") |  | Calls alEvtqNextEvent | Matched C |
 | `0x8010F758` | [func\_8010F758](../src/code_80103060_010358/func_8010F758.c "[[func_8010F758]]") |  | Calls alLink, alUnlink | Matched C |
-| `0x8010F9A4` | [func\_8010F9A4](../src/code_80103060_0105A4/func_8010F9A4.c "[[func_8010F9A4]]") |  | Calls alLink, alUnlink | Matched C |
+| `0x8010F9A4` | `func_8010F9A4` |  | Calls alLink, alUnlink | Matched C |
 | `0x8010FD60` | [setCurrentSndVoice](../progress/src/setCurrentSndVoice.c "[[setCurrentSndVoice]]") |  | Its name | Matched C |
 | `0x8010FF90` | `func_8010FF90` |  | Calls alLink, alUnlink | Matched C |
 | `0x801104B0` | [alSynNew](../progress/src/alSynNew.c "[[alSynNew]]") | Initializes a synth from its config: sets up the output, main and aux buses, the physical voice pool with its decoder/resampler/envelope chain, and the parameter update list. | Calls alAuxBusNew, alLink, alLoadNew and 2 more | Matched C |
