@@ -10,15 +10,15 @@ typedef struct {
     s32 texture;
 } Overlay;
 f32 sinRadians(f32);
-f64 func_8011B910(f64);
+f64 approxCos(f64);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
+void drawGlowSprite(f32, f32, f32, f32, s32, s32, Color *);
 s32 effectGetHandle(s32);
-extern s32 glowTexture;
-extern f32 D_8002D200;
-extern f32 D_8002D204;
-extern s32 D_8005276C;
+extern s32 gGlowEffectHandle;
+extern f32 gSpriteScaleX;
+extern f32 spriteScrollScale;
+extern s32 gFrameCounter;
 extern Color gSpiritColor[4];
 extern f32 D_8007DB88[2];
 
@@ -32,10 +32,10 @@ extern f32 D_8007DB88[2];
     if (o->time <= 0.0f) {
         o->time = 0.0f;
     }
-    glowTexture = effectGetHandle(o->texture);
-    if (glowTexture) {
-        w = D_8002D200 * 160.0f;
-        h = D_8002D204 * 160.0f;
+    gGlowEffectHandle = effectGetHandle(o->texture);
+    if (gGlowEffectHandle) {
+        w = gSpriteScaleX * 160.0f;
+        h = spriteScrollScale * 160.0f;
         if (o->time < 100.0f) {
             alpha = o->time * 0.79999995f;
         } else if (o->duration - o->time < 100.0f) {
@@ -46,14 +46,14 @@ extern f32 D_8007DB88[2];
         radius = o->time / o->duration * 16.0f;
         gSpiritColor[0].a = gSpiritColor[1].a = gSpiritColor[2].a = gSpiritColor[3].a = alpha;
         { f32 x; f64 y2;
-        a = D_8005276C * 4;
+        a = gFrameCounter * 4;
         a *= 0.017453294f;
         x = o->x - sinRadians(a) * radius;
         y2 = o->y;
-        a = D_8005276C * 4;
+        a = gFrameCounter * 4;
         a *= 0.017453294f;
-        y2 = y2 + func_8011B910(a) * radius;
-        func_8022EF10(x, y2, w, h, 0, 0x86, gSpiritColor); }
+        y2 = y2 + approxCos(a) * radius;
+        drawGlowSprite(x, y2, w, h, 0, 0x86, gSpiritColor); }
         gSpiritColor[0].a = gSpiritColor[1].a = gSpiritColor[2].a = gSpiritColor[3].a = 20;
         if (o->time < o->duration) {
             dx = randomFloatUpTo(20.0f);
@@ -62,13 +62,13 @@ extern f32 D_8007DB88[2];
             dx = dy = 0.0f;
         }
         { f32 x; f64 y2;
-        a = D_8005276C * 4;
+        a = gFrameCounter * 4;
         a *= 0.017453294f;
         x = o->x + sinRadians(a) * radius;
         y2 = o->y;
-        a = D_8005276C * 4;
+        a = gFrameCounter * 4;
         a *= 0.017453294f;
-        y2 = y2 - func_8011B910(a) * radius;
-        func_8022EF10(x, y2, w + dx, h + dy, 0, 6, gSpiritColor); }
+        y2 = y2 - approxCos(a) * radius;
+        drawGlowSprite(x, y2, w + dx, h + dy, 0, 6, gSpiritColor); }
     }
 }

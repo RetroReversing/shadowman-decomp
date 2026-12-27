@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A381C(void *);                      /* extern */
-extern void *D_8007BAE4;
+M2C_UNK finishSpiritCollectParticle(void *);                      /* extern */
+extern void *spiritCollectParticle;
 extern s8 objectUpdatesPaused;
 
 void func_802A3868(void) {
-    if (D_8007BAE4 != NULL) {
+    if (spiritCollectParticle != NULL) {
         objectUpdatesPaused = 0;
-        M2C_FIELD(D_8007BAE4, s32 *, 0x54) = 0;
-        func_802A381C(D_8007BAE4);
+        M2C_FIELD(spiritCollectParticle, s32 *, 0x54) = 0;
+        finishSpiritCollectParticle(spiritCollectParticle);
     }
 }

@@ -1,5 +1,5 @@
 typedef struct { u8 r, g, b, a; } Color221A50;
-s16 func_80221990(s32, u8 *, u8 *, s16 *);
+s16 copyWordAndMeasure(s32, u8 *, u8 *, s16 *);
 u8 *func_8011BFB0(u8 *, u8 *);
 void drawTextString(u8 *, u8 *, s16, s16, u16, Color221A50, f32, f32);
 
@@ -47,7 +47,7 @@ void drawWrappedText(u8 *font, u8 *text, s16 x, s16 y, u16 flags, Color221A50 co
             text++;
             break;
         default:
-            wordWidth = func_80221990((s32)font, text, wordBuf, &wordBytes);
+            wordWidth = copyWordAndMeasure((s32)font, text, wordBuf, &wordBytes);
             if (maxWidth < lineWidth + wordWidth) {
                 drawTextString(font, lineBuf, x, y, flags, color, sx, sy);
                 lineEnd = lineBuf;

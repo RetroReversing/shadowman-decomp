@@ -5,7 +5,7 @@ void *spawnEffectInstance(f32, s32, s32, s32);
 void playTableSound(void *, s32);
 void runSweepHandler(void *, void *);
 void updateSweepHitState(s32, void *, void *);
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern s32 D_8007BD38;
 extern s32 D_8007BD3C;
 typedef f32 (*Atan2Fn)(f32, f32);
@@ -55,12 +55,12 @@ typedef struct
       pos[0] = sweep->x;
       pos[1] = sweep->y;
       pos[2] = sweep->z;
-      spawnEffect(0x29, pos, &effectSourcePoints, 8.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
+      spawnEffect(0x29, pos, &splashVelocity, 8.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
       for (i = 0; i < 6; i++) {
         pos[0] = sweep->x + randomFloatRange(75.0f);
         pos[1] = sweep->y + randomFloatRange(75.0f);
         pos[2] = sweep->z + randomFloatRange(75.0f);
-        spawnEffect(0x29, pos, &effectSourcePoints, randomFloatUpTo(4.0f) + 2.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
+        spawnEffect(0x29, pos, &splashVelocity, randomFloatUpTo(4.0f) + 2.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
       }
       spawnEffectInstance(40.0f, D_8007BD38, D_8007BD3C, 1);
       sweep->unk_30 = sweep->unk_2C = 0.0f;
@@ -75,7 +75,7 @@ typedef struct
         pos[0] = sweep->x + randomFloatRange(50.0f);
         pos[1] = sweep->y + randomFloatRange(50.0f);
         pos[2] = sweep->z + randomFloatRange(50.0f);
-        spawnEffect(0x29, pos, &effectSourcePoints, randomFloatUpTo(3.0f) + 1.5f, randomFloatUpTo(0.45f) + 0.15f, 1);
+        spawnEffect(0x29, pos, &splashVelocity, randomFloatUpTo(3.0f) + 1.5f, randomFloatUpTo(0.45f) + 0.15f, 1);
       }
     }
   }

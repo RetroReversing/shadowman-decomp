@@ -1,4 +1,4 @@
-s32 func_802213DC(s32 *, s32, s16, s16, s32, s32, s32, s32);
+s32 drawTextLabel(s32 *, s32, s16, s16, s32, s32, s32, s32);
 extern s32 D_1007A0;
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
@@ -15,52 +15,54 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   return arg0 * arg1;
 }
 
-void drawWorldLabel(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
+/* Projects a world point through the camera matrix and draws the label text at its screen position when the point is in front of the camera and on screen. */
+void drawWorldLabel(f32 worldX, f32 worldY, s32 worldZBits, s32 text)
 {
   union 
   {
     s32 i;
     f32 f;
-  } bits;
-  f32 z;
-  f32 w;
-  f32 t2;
-  f32 t1;
-  f32 nx;
-  f32 ny;
-  f32 x;
-  f32 y;
-  s32 ix;
-  s32 iy;
-  bits.i = arg2;
-  w = bits.f;
+  } zBits;
+  f32 minDepth;
+  f32 worldZ;
+  f32 viewZ;
+  f32 viewW;
+  f32 clipX;
+  f32 clipY;
+  f32 screenX;
+  f32 screenY;
+  s32 pixelX;
+  s32 pixelY;
+  zBits.i = worldZBits;
+  worldZ = zBits.f;
   {
-    f32 *cam = stepHeightState;
-    if (arg3 != 0)
+    f32 *camera = stepHeightState;
+    if (text != 0)
     {
-      t2 = (D_80058E20[2] * arg0) + (D_80058E20[6] * arg1) + (D_80058E20[10] * w) + D_80058E20[14];
-      z = *((f32 *) 0x20012C);
-      if (!(t2 <= z))
+      viewZ = (D_80058E20[2] * worldX) + (D_80058E20[6] * worldY) + (D_80058E20[10] * worldZ) + D_80058E20[14];
+      minDepth = *((f32 *) 0x20012C);
+      if (!(viewZ <= minDepth))
       {
-        t1 = (D_80058E20[3] * arg0) + (D_80058E20[7] * arg1) + (D_80058E20[11] * w) + D_80058E20[15];
-        if (t1 != 0.0f)
+        viewW = (D_80058E20[3] * worldX) + (D_80058E20[7] * worldY) + (D_80058E20[11] * worldZ) + D_80058E20[15];
+        if (viewW != 0.0f)
         {
-          nx = inline_fn2(D_80058E20[0], arg0);
-          nx += inline_fn2(D_80058E20[4], arg1);
-          nx += inline_fn2(D_80058E20[8], w);
-          nx += D_80058E20[12];
-          ny = inline_fn2(D_80058E20[1], arg0);
-          ny += inline_fn2(D_80058E20[5], arg1);
-          ny += inline_fn2(D_80058E20[9], w);
-          ny += D_80058E20[13];
-          x = inline_fn2(nx / t1, cam[0xCC / 4]) + cam[0xE0 / 4];
-          y = inline_fn2(ny / t1, cam[0xD4 / 4]) + cam[0xE4 / 4];
+          clipX = inline_fn2(D_80058E20[0], worldX);
+          clipX += inline_fn2(D_80058E20[4], worldY);
+          clipX += inline_fn2(D_80058E20[8], worldZ);
+          clipX += D_80058E20[12];
+          clipY = inline_fn2(D_80058E20[1], worldX);
+          clipY += inline_fn2(D_80058E20[5], worldY);
+          clipY += inline_fn2(D_80058E20[9], worldZ);
+          clipY += D_80058E20[13];
+          screenX = inline_fn2(clipX / viewW, camera[0xCC / 4]) + camera[0xE0 / 4];
+          screenY = inline_fn2(clipY / viewW, camera[0xD4 / 4]) + camera[0xE4 / 4];
           {
-            f32 ratio = t2 / t1;
-            ix = (s32) x; iy = (s32) y;
-            if (((((s16) ix) < gfxClipWidth) && (((s16) iy) < gfxClipHeight)) && (!((*((f32 *) 0x200130)) < fabsf(ratio))))
+            f32 depthRatio = viewZ / viewW;
+            pixelX = (s32) screenX;
+            pixelY = (s32) screenY;
+            if (((((s16) pixelX) < gfxClipWidth) && (((s16) pixelY) < gfxClipHeight)) && (!((*((f32 *) 0x200130)) < fabsf(depthRatio))))
             {
-              func_802213DC(&D_1007A0, arg3, (s16) ix, (s16) iy, 255, 255, 255, 255);
+              drawTextLabel(&D_1007A0, text, (s16) pixelX, (s16) pixelY, 255, 255, 255, 255);
             }
           }
         }

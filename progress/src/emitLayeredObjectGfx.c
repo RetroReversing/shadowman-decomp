@@ -9,21 +9,21 @@ typedef struct {
 } Obj_802245B8;
 extern s32 stepHeightState;
 extern s32 activeLightCount;
-extern u32 glowTexture;
-extern Gfx_802245B8 *D_8005387C;
-extern Gfx_802245B8 *D_80056998;
-extern Gfx_802245B8 *D_800569A4;
-s32 func_802228F0(s32, f32 *);
+extern u32 gGlowEffectHandle;
+extern Gfx_802245B8 *gfxDlMain;
+extern Gfx_802245B8 *gfxDlOverlay;
+extern Gfx_802245B8 *gfxDlPrimary;
+s32 fillStepHeightProbe(s32, f32 *);
 void *func_8021D4C0(void);
-void func_8011365C(f32 *, void *);
-Gfx_802245B8 *allocGfxWords(s32);
+void mtxFloatToFixed(f32 *, void *);
+Gfx_802245B8 *allocGfxCommands(s32);
 Gfx_802245B8 *emitLightsGfx(Gfx_802245B8 *, f32 *);
-void func_802255D4(u16);
-void func_80225660(u16);
-void func_802256EC(u16);
-void func_80225910(u16);
-void func_802259B0(u16);
-void func_80225A50(u16);
+void queueGeometryClear(u16);
+void queueGeometryClearDl(u16);
+void queueSecondaryGeometryClear(u16);
+void emitPendingGeometryClear(u16);
+void flushPendingGeometryClear(u16);
+void emitGeometryClearCommand(u16);
 
 #define CMD(pkt, a, b) { Gfx_802245B8 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
@@ -36,23 +36,23 @@ void emitLayeredObjectGfx(void *unused, Obj_802245B8 *obj) {
     Gfx_802245B8 *listStart;
     Gfx_802245B8 *cursor;
 
-    if (func_802228F0(stepHeightState + 0x3C, worldMtx) == 0) {
+    if (fillStepHeightProbe(stepHeightState + 0x3C, worldMtx) == 0) {
         return;
     }
     mtxPtr = func_8021D4C0();
     if (mtxPtr == 0) {
         return;
     }
-    func_8011365C(worldMtx, mtxPtr);
+    mtxFloatToFixed(worldMtx, mtxPtr);
     if ((obj->flags.half & 8) && activeLightCount != 0) {
-        listStart = allocGfxWords(activeLightCount + 6);
+        listStart = allocGfxCommands(activeLightCount + 6);
         if (listStart == 0) {
             return;
         }
         cursor = emitLightsGfx(listStart, worldMtx);
         maskA = 0x38;
     } else {
-        listStart = allocGfxWords(4);
+        listStart = allocGfxCommands(4);
         if (listStart == 0) {
             return;
         }
@@ -66,28 +66,28 @@ void emitLayeredObjectGfx(void *unused, Obj_802245B8 *obj) {
     }
     CMD(cursor++, 0xDB060004, obj->seg4C);
     if (obj->flags.word & 0x80) {
-        CMD(cursor++, 0xDB060008, glowTexture);
+        CMD(cursor++, 0xDB060008, gGlowEffectHandle);
     }
     CMD(cursor++, 0xDA380000, mtxPtr);
     CMD(cursor++, 0xDF000000, 0);
     if ((obj->flags.word & 0x7F) == 1) {
         if (obj->dl40 != 0) {
-            func_802255D4(maskA);
-            func_80225910(maskB);
-            CMD(D_8005387C++, 0xDE000000, listStart);
-            CMD(D_8005387C++, 0xDE000000, obj->dl40);
+            queueGeometryClear(maskA);
+            emitPendingGeometryClear(maskB);
+            CMD(gfxDlMain++, 0xDE000000, listStart);
+            CMD(gfxDlMain++, 0xDE000000, obj->dl40);
         }
         if (obj->dl44 != 0) {
-            func_80225660(maskA);
-            func_802259B0(maskB);
-            CMD(D_80056998++, 0xDE000000, listStart);
-            CMD(D_80056998++, 0xDE000000, obj->dl44);
+            queueGeometryClearDl(maskA);
+            flushPendingGeometryClear(maskB);
+            CMD(gfxDlOverlay++, 0xDE000000, listStart);
+            CMD(gfxDlOverlay++, 0xDE000000, obj->dl44);
         }
         if (obj->dl48 != 0) {
-            func_802256EC(maskA);
-            func_80225A50(maskB);
-            CMD(D_800569A4++, 0xDE000000, listStart);
-            CMD(D_800569A4++, 0xDE000000, obj->dl48);
+            queueSecondaryGeometryClear(maskA);
+            emitGeometryClearCommand(maskB);
+            CMD(gfxDlPrimary++, 0xDE000000, listStart);
+            CMD(gfxDlPrimary++, 0xDE000000, obj->dl48);
         }
     }
 }

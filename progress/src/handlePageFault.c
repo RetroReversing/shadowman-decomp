@@ -15,17 +15,17 @@ typedef struct {
 typedef struct { u8 pad0[0x12]; u16 flags; u8 pad14[3]; u8 id; u8 pad18[0x108]; u32 cause; u32 badvaddr; } FaultThread;
 
 extern PageState gDmaManager;
-extern u8 D_8004C680[];
+extern u8 gDmaRequestQueue[];
 FaultThread *func_80116870(void);
 PageEntry *findPageTableEntry(u32);
 void listRemove(void *, void *);
 void mapObjectPages(s16, void *, u8, u8 *);
 void listAppend(void *, void *);
-void func_801171A0(void *);
+void __osDispatchThread(void *);
 void osRecvMesg(void *, void *, s32);
-void *func_80107454();
-void func_80116EB0(void *, void *, s32);
-void func_80106B30(void *);
+void *releasePageEntry();
+void osSendMesg(void *, void *, s32);
+void pollFaultThread(void *);
 
 /* Handles a TLB load or store miss on a paged address. A page already in memory is only
    remapped. Otherwise a load request for the page is queued: a compressed page is read
@@ -59,7 +59,7 @@ void handlePageFault(void) {
                     listAppend(gDmaManager.pageList, slot);
                 }
                 t->flags = 2;
-                func_801171A0(t);
+                __osDispatchThread(t);
             } else {
                 osRecvMesg(gDmaManager.queue, &msg, 1);
                 if (compressed) {
@@ -78,14 +78,14 @@ void handlePageFault(void) {
                     msg->size = 0x1000;
                     msg->type = 0;
                 }
-                msg->slot = func_80107454();
+                msg->slot = releasePageEntry();
                 msg->page = page;
                 msg->entry = p;
                 msg->thread = t;
-                func_80116EB0(D_8004C680, msg, 1);
+                osSendMesg(gDmaRequestQueue, msg, 1);
             }
             return;
         }
     }
-    func_80106B30(t);
+    pollFaultThread(t);
 }

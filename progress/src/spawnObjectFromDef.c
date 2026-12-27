@@ -27,27 +27,27 @@ typedef struct {
     Task *task;
 } Object;
 
-Object *func_8023C3E0(void);
+Object *allocEffectObject(void);
 s32 func_8026E67C(Object *);
-void freeBlock(Object *);
-u8 entryHasStatus(s32);
-s32 func_8021DD0C(s32, s32);
-Shape *func_8023A1D0(s32, s32);
+void freeSlotById(Object *);
+u8 trackedObjectHasStatus(s32);
+s32 getImageBankHandle(s32, s32);
+Shape *createMarkedChildNode(s32, s32);
 void *allocZeroedBlock(s32, s32, s32);
-void *func_8023B104(Model *);
+void *createEffectInstance(Model *);
 void computeModelBounds(Shape *, SVec *);
 void buildObjectPoseMatrix(Vec *, Matrix *, Vec *);
-Task *func_80239398(s32, Object *, s32, void *, s32);
-s32 *func_80261408(void);
+Task *appendToPointList(s32, Object *, s32, void *, s32);
+s32 *getPointListTable(void);
 void queuePointEffect(Vec *, s32, s32);
-void func_8026199C(Object *);
+void resetEntryLowBits(Object *);
 extern u16 D_80030C52;
 extern u8 D_8007DB7D;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern s32 gPointListD;
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern char D_25B6C0[];
-extern struct { char pad[0x58]; void *object; s32 flag; } D_80045930;
+extern struct { char pad[0x58]; void *object; s32 flag; } effectRequestSlots;
 
 static inline void transform(Vec *out, SVec *in, f32 *m) {
     f32 x = in->x, y = in->y, z = in->z;
@@ -88,7 +88,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
             }
         }
     }
-    obj = func_8023C3E0();
+    obj = allocEffectObject();
     obj->m84 = 0;
     obj->pos.x = pos->x;
     obj->pos.y = pos->y;
@@ -101,7 +101,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
             if (slotId == 0) {
                 owner = 0;
                 if (D_8007DB7D != 0) {
-                    freeBlock(obj);
+                    freeSlotById(obj);
                     return NULL;
                 }
                 isLocal = 1;
@@ -114,7 +114,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     obj->rot.y = rot->y;
     obj->rot.z = rot->z;
     if (type == 0x15) {
-        if (entryHasStatus(0x15)) {
+        if (trackedObjectHasStatus(0x15)) {
             owner = slotId;
             isLocal = 1;
         }
@@ -128,8 +128,8 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     obj->mC = 0;
     obj->m10 = 0;
     obj->m14 = 0;
-    glowTexture = obj->m80 = func_8021DD0C(def->m0, def->m6);
-    obj->shape = func_8023A1D0(def->m0, def->m4);
+    gGlowEffectHandle = obj->m80 = getImageBankHandle(def->m0, def->m6);
+    obj->shape = createMarkedChildNode(def->m0, def->m4);
     if (!(def->flags & 0xC)) {
         obj->shape->flags &= 0xFFF7;
     }
@@ -139,12 +139,12 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
         obj->m6C = allocZeroedBlock(def->m1A, 2, 0);
     }
     obj->m30 = 1.0f;
-    obj->m71 = D_8005EA0C;
+    obj->m71 = activeModelSlot;
     obj->m7E = def->flags;
     obj->m7A = owner;
     obj->m7C = time;
     if (def->model != NULL) {
-        obj->m68 = func_8023B104(def->model);
+        obj->m68 = createEffectInstance(def->model);
         if (def->model->flags & 4) {
             Extra *extra = def->model->extra;
             Timer *timer = allocZeroedBlock(0x34, 2, 0);
@@ -156,24 +156,24 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
         }
     }
     computeModelBounds(obj->shape, &obj->shape->centre);
-    obj->m71 = D_8005EA0C;
+    obj->m71 = activeModelSlot;
     buildObjectPoseMatrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
-        obj->task = func_80239398(gPointListD, obj, type, D_25B6C0, 2);
+        obj->task = appendToPointList(gPointListD, obj, type, D_25B6C0, 2);
     } else {
-        obj->task = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+        obj->task = appendToPointList(getPointListTable()[activeModelSlot], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
         queuePointEffect(&obj->pos, 0x7F, def->sound);
     }
     if (type == 0x3D) {
-        D_80045930.object = obj;
-        D_80045930.flag = 0;
+        effectRequestSlots.object = obj;
+        effectRequestSlots.flag = 0;
     }
     obj->task->def = def;
     if (def->flags & 2) {
-        func_8026199C(obj);
+        resetEntryLowBits(obj);
     }
     if (def->flags & 0x80) {
         if (def->init != NULL) {

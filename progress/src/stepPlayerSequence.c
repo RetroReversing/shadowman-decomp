@@ -21,7 +21,7 @@ typedef struct {
 
 extern PlayerActor *gPlayerActor;
 extern u16 playerSequence[][3];
-extern PathNode *pathNodes;
+extern PathNode *pathNodeArray;
 extern MotionObj *gPlayerMotion;
 extern u16 farPathCol;
 extern u8 currentPathRow;
@@ -29,7 +29,7 @@ extern u16 nearPathCol;
 extern s32 randomInt(void);
 extern void updatePathTargets(void);
 extern s32 playerWithinRange(f32);
-extern s32 func_80271F88(s32, s32);
+extern s32 requestPlayerTargetChangeDefault(s32, s32);
 
 /* Advances the player's path sequence by one step: loads the step code and its
    two parameters, resolves the target path node, and runs the action for that code. */
@@ -69,9 +69,9 @@ void stepPlayerSequence(void) {
             }
         }
 {s16 *p = gPlayerActor->pathList; gPlayerActor->lastCol = gPlayerActor->targetSlot; p += gPlayerActor->targetSlot; p += gPlayerActor->pathRow * 4; n = *p;}
-        gPlayerActor->pos.x = pathNodes[n].pos.x;
-        gPlayerActor->pos.y = pathNodes[n].pos.y;
-        gPlayerActor->pos.z = pathNodes[n].pos.z;
+        gPlayerActor->pos.x = pathNodeArray[n].pos.x;
+        gPlayerActor->pos.y = pathNodeArray[n].pos.y;
+        gPlayerActor->pos.z = pathNodeArray[n].pos.z;
         if (gPlayerActor->targetSlot != farPathCol) {
             break;
         }
@@ -109,7 +109,7 @@ void stepPlayerSequence(void) {
 {gPlayerActor->pathRow = gPlayerActor->targetSlot; s16 *p = gPlayerActor->pathList; p += gPlayerActor->lastCol; p += gPlayerActor->pathRow * 4; n = *p;}
         gPlayerActor->pos.x = gPlayerMotion->pos.x;
         gPlayerActor->pos.z = gPlayerMotion->pos.z;
-        gPlayerActor->pos.y = pathNodes[n].pos.y;
+        gPlayerActor->pos.y = pathNodeArray[n].pos.y;
         {
             u8 selected = currentPathRow;
             if (gPlayerActor->targetSlot == selected &&
@@ -117,7 +117,7 @@ void stepPlayerSequence(void) {
                 (u8)playerWithinRange(500.0f) == 1) {
                 gPlayerActor->sequenceCode = -1;
             } else {
-                func_80271F88(5, 100);
+                requestPlayerTargetChangeDefault(5, 100);
             }
         }
         break;

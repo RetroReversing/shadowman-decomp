@@ -43,20 +43,20 @@ s32 queuePointEffect(Vec3 *, s32, s32);
 void releaseSoundEntry(s32);
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-f32 func_8011BA50(f32, f32);
-void func_8022B114(s32, f32, f32, f32);
+f32 powFloat(f32, f32);
+void queueEffectMessage(s32, f32, f32, f32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void mtxFromAngles(Vec3 *, f32 *);
-void func_80297254(Part *);
+void freeParticleIfDone(Part *);
 void spawnEffect(s32, Vec3 *, s32 *, f32, f32, s32);
-void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
-void releaseProjectile(Obj *);
+void allocSplashParticle(Vec3 *, f32 *, f32, Vec3 *);
+void releaseProjectileIfDone(Obj *);
 void playSweepSlotSound(Obj *, s32);
 void playTableSound(Obj *, s32);
-void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
-void func_802AFD70(Part *, Obj *);
-extern s32 effectSourcePoints;
+void spawnTimedEffect(Vec3 *, s32 *, f32, s32, s32, s32, s32);
+void spawnSparkleAtAnchor(Part *, Obj *);
+extern s32 splashVelocity;
 extern s16 D_00216BC6;
 extern f32 pendingLevel[];
 
@@ -75,7 +75,7 @@ void func_802AF0B8(Obj *arg0) {
     list = arg0->list;
     vt = arg0->vt;
     if (list == NULL) {
-        releaseProjectile(arg0);
+        releaseProjectileIfDone(arg0);
         return;
     }
     arg0->timer -= pendingLevel[5];
@@ -96,7 +96,7 @@ void func_802AF0B8(Obj *arg0) {
                 p->rot.y += pendingLevel[5] * 0.008f;
                 p->rot.z += pendingLevel[5] * 0.008f;
                 if (arg0->timer >= 260.0f) {
-                    f32 f = func_8011BA50(1.1f, pendingLevel[5]);
+                    f32 f = powFloat(1.1f, pendingLevel[5]);
                     sp50.x *= f;
                     sp50.y *= f;
                     sp50.z *= f;
@@ -108,7 +108,7 @@ void func_802AF0B8(Obj *arg0) {
                 p->pos.x = x * sp60[0] + y * sp60[1] + z * sp60[2];
                 p->pos.y = x * sp60[3] + y * sp60[4] + z * sp60[5];
                 p->pos.z = x * sp60[6] + y * sp60[7] + z * sp60[8];
-                func_802AFD70(p, arg0);
+                spawnSparkleAtAnchor(p, arg0);
             }
         }
         if (arg0->timer <= 1.0f) {
@@ -127,11 +127,11 @@ void func_802AF0B8(Obj *arg0) {
                 f32 f;
                 p = list->parts[i];
                 p->prev = p->pos;
-                f = func_8011BA50(0.925f, pendingLevel[5]);
+                f = powFloat(0.925f, pendingLevel[5]);
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;
-                func_802AFD70(p, arg0);
+                spawnSparkleAtAnchor(p, arg0);
             }
         }
         if (arg0->timer <= 1.0f) {
@@ -152,22 +152,22 @@ void func_802AF0B8(Obj *arg0) {
                 sp20[1] = 20.0f;
                 sp20[0] = (sp30.x - arg0->pos.x) * 0.52f;
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.52f;
-                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+                allocSplashParticle(&sp30, sp20, 48.0f, &arg0->pos);
                 sp20[1] = 30.0f;
                 sp20[0] = (sp30.x - arg0->pos.x) * 0.15f;
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.15f;
-                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+                allocSplashParticle(&sp30, sp20, 48.0f, &arg0->pos);
             }
-            func_8022B114(1, 90.0f, 15.0f, 20.0f);
-            spawnEffect(0x29, &arg0->pos, &effectSourcePoints, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
+            queueEffectMessage(1, 90.0f, 15.0f, 20.0f);
+            spawnEffect(0x29, &arg0->pos, &splashVelocity, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
                 sp30.x += randomFloatRange(75.0f);
                 sp30.y += randomFloatRange(75.0f);
                 sp30.z += randomFloatRange(75.0f);
-                spawnEffect(0x29, &sp30, &effectSourcePoints, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
+                spawnEffect(0x29, &sp30, &splashVelocity, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
             }
-            func_802A7E94(&arg0->pos, &effectSourcePoints, 500.0f, 500, 40, 10, 0);
+            spawnTimedEffect(&arg0->pos, &splashVelocity, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:
@@ -177,13 +177,13 @@ void func_802AF0B8(Obj *arg0) {
                 sp30.x += randomFloatRange(240.0f);
                 sp30.y += randomFloatRange(240.0f);
                 sp30.z += randomFloatUpTo(140.0f);
-                spawnEffect(0x29, &sp30, &effectSourcePoints, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
+                spawnEffect(0x29, &sp30, &splashVelocity, 16.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
                 for (i = 0; i < 6; i++) {
                     sp40 = sp30;
                     sp40.x += randomFloatRange(75.0f);
                     sp40.y += randomFloatRange(75.0f);
                     sp40.z += randomFloatRange(75.0f);
-                    spawnEffect(0x29, &sp40, &effectSourcePoints, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
+                    spawnEffect(0x29, &sp40, &splashVelocity, randomFloatUpTo(4.0f) + 8.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
                 }
             }
         }
@@ -194,7 +194,7 @@ void func_802AF0B8(Obj *arg0) {
     if (arg0->timer <= 0.0f) {
         for (i = 0; i < 10; i++) {
             if (list->parts[i] != NULL) {
-                func_80297254(list->parts[i]);
+                freeParticleIfDone(list->parts[i]);
             }
         }
         if (vt->fn != NULL) {

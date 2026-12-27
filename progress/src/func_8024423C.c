@@ -48,8 +48,8 @@ typedef struct {
     s16 state;
 } EventFlag;
 
-extern s32 D_800753E4;
-extern EventActor effectMatrices, levelTarget;
+extern s32 activeCameraMode;
+extern EventActor animSlotIndices, levelTarget;
 extern EventFlag *D_80075510;
 extern s16 gfxClipWidth, gfxClipHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
@@ -58,7 +58,7 @@ extern s32 gFragDecaySteps;
 extern u32 D_8006A9C0;
 extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
-void func_80108AAC(s16, s32, s32);
+void queueSoundWithPan(s16, s32, s32);
 s32 playPositionalSound(s16, EventVec *, s32);
 void stopSoundHandle(s32);
 u32 randomInt(void);
@@ -68,16 +68,16 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void mtxMulPoint(f32, f32, f32, EventVec *, f32 (*)[3]);
 void queueEffectRequest(EventActor *, EventActor *, s32, s32, s32, s32);
-s32 func_80245684(EventState *);
+s32 tickStepperTimer(EventState *);
 void vec3Normalize(EventVec *);
-s32 func_80268AF8(s32);
-void func_80268E6C(s32, s32);
+s32 getOverlayStateWord(s32);
+void dispatchSlotHandler(s32, s32);
 void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
-void func_8026E4CC(EventActor *, s32);
+void recordObjImpact(EventActor *, s32);
 void func_80293208(EventState *);
 void *spawnEffectParticle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
-void func_802C0C1C(s32);
+void resetStepperSystem(s32);
 
 s32 func_8024423C(EventState *event)
 {
@@ -87,10 +87,10 @@ s32 func_8024423C(EventState *event)
     EventTiming *timing = control->timing;
     switch (event->state) {
     case 1:
-        if (D_800753E4 == 0) {
+        if (activeCameraMode == 0) {
             return 0;
         }
-        if (effectMatrices.flags & 4) {
+        if (animSlotIndices.flags & 4) {
             D_8002D488 = 0;
             event->state = 0;
             D_80075510->state = 2;
@@ -102,14 +102,14 @@ s32 func_8024423C(EventState *event)
             D_80075510->state = 2;
             break;
         }
-        if (func_80245684(event)) {
+        if (tickStepperTimer(event)) {
             D_8006A9C8 = playPositionalSound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
             func_80293208(event);
             D_8002D488 = 1;
-            func_80268E6C(4, -10100);
-            func_802C0C1C(1);
-            queueEffectRequest(&levelTarget, &effectMatrices, 0x76, 10, 70, 2);
+            dispatchSlotHandler(4, -10100);
+            resetStepperSystem(1);
+            queueEffectRequest(&levelTarget, &animSlotIndices, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
@@ -140,8 +140,8 @@ s32 func_8024423C(EventState *event)
                 }
                 control->channel = D_8002D554[D_8006A9C0];
             }
-            if (control->channel == 0 && (func_80268AF8(4) >= event->limit || func_80268AF8(4) >= func_80268AF8(3))) {
-                if (func_80268AF8(3) >= event->limit) {
+            if (control->channel == 0 && (getOverlayStateWord(4) >= event->limit || getOverlayStateWord(4) >= getOverlayStateWord(3))) {
+                if (getOverlayStateWord(3) >= event->limit) {
                     EventVec position;
                     EventVec direction;
                     EventVec particle;
@@ -153,11 +153,11 @@ s32 func_8024423C(EventState *event)
                     if (gameFlagIsSet(8) == 0) {
                         setGameFlag(8);
                     }
-                    func_8026E4CC(actor, 0);
+                    recordObjImpact(actor, 0);
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
-                    func_80108AAC(0x70, 0x3F, 0x7FFF);
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x78, 10, 30, 2);
+                    queueSoundWithPan(0x70, 0x3F, 0x7FFF);
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
@@ -188,7 +188,7 @@ s32 func_8024423C(EventState *event)
                         spawnEffectParticle(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                 } else {
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x77, 10, 30, 2);
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x77, 10, 30, 2);
                     playPositionalSound(0xCE, &levelTarget.origin, 0);
                     control->mode = 0;
                     event->state = 0;
@@ -198,9 +198,9 @@ s32 func_8024423C(EventState *event)
                     stopSoundHandle(D_8006A9C8);
                     stopSoundHandle(D_8006A9CC);
                 }
-                func_80268E6C(4, -10000);
+                dispatchSlotHandler(4, -10000);
             } else {
-                func_80268E6C(4, 50);
+                dispatchSlotHandler(4, 50);
             }
         } else {
             if (D_8006A9C4 != 0) {

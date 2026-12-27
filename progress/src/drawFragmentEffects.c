@@ -24,9 +24,9 @@ typedef struct {
     s32 unk384;
 } State802D5668;
 
-void func_8022117C(u8 *, u32, s32, s16, s32, s32, s32, s32);
-u32 func_802D5620(s32);
-void func_802D5864(FragNode *, s32);
+void drawCenteredTextLines(u8 *, u32, s32, s16, s32, s32, s32, s32);
+u32 measureLine(s32);
+void pushFragChannel(FragNode *, s32);
 extern FragChannel fragChannels[];
 extern s32 fragRotation;
 extern s32 fragActiveChannel;
@@ -49,9 +49,9 @@ void drawFragmentEffects(void) {
 #define ACTIVE_FRAG fragChannels[fragActiveChannel]
             ACTIVE_FRAG.progress = ACTIVE_FRAG.startPos;
             if (ACTIVE_FRAG.progress >= ACTIVE_FRAG.startPos) {
-                if (ACTIVE_FRAG.progress < func_802D5620(ACTIVE_FRAG.length)) {
+                if (ACTIVE_FRAG.progress < measureLine(ACTIVE_FRAG.length)) {
                     ACTIVE_FRAG.progress = ACTIVE_FRAG.startPos;
-                    func_802D5864(ACTIVE_FRAG.node, ACTIVE_FRAG.length + ACTIVE_FRAG.startPos);
+                    pushFragChannel(ACTIVE_FRAG.node, ACTIVE_FRAG.length + ACTIVE_FRAG.startPos);
                 } else {
                     cameraState.unk384 = -1;
                 }
@@ -64,7 +64,7 @@ void drawFragmentEffects(void) {
             info = e->node->info;
             D_8007C8FC = info->kind;
             if (pendingLevel[2] == 0) {
-                func_8022117C(D_100F80, e->progress, e->length,
+                drawCenteredTextLines(D_100F80, e->progress, e->length,
                               (s16)((((D_100F80[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
                               info->colorR, info->colorG, info->colorB, 0xFF);
             }

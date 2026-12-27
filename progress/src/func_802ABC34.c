@@ -7,21 +7,21 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 effectGetFrameCount(s32);
 void spawnEffect(s32, void *, void *, f32, f32, s32);
-void func_80299FB0(s32, f32 *, f32 *, f32);
-void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
+void spawnSplashEffectParticle(s32, f32 *, f32 *, f32);
+void emitParticle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void playTableSound(void *, s32);
 void runSweepHandler(void *, void *);
-s32 func_802B6E08(void);
-s32 func_802BA118(u8, s32);
+s32 isSpawnSuppressedOnLevel8(void);
+s32 lookupKeyedValue(u8, s32);
 void updateSweepHitState(void *, void *, void *);
-extern s32 effectSourcePoints;
-extern s32 D_800458F0;
+extern s32 splashVelocity;
+extern s32 spawnTriggersDisabled;
 extern s16 D_00216BFE;
 typedef struct { f32 x, y, z; } Vec3f;
 extern Vec3f *stepHeightState;
 typedef struct { u8 pad[0x80]; Vec3f position; void *mesh; void *selection; } PositionSource;
-extern PositionSource sweepState;
-extern Vec3f D_8007BD50;
+extern PositionSource gSweepState;
+extern Vec3f lastContactPos;
 
 typedef struct { void *a; void *b; s8 c; } Link;
 typedef struct {
@@ -67,27 +67,27 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             s5 = ((void **)arg2)[2];
             s4 = *(void **)((u8 *)s5 + 0x6C);
             updateSweepHitState(s4, s5, obj);
-            if (!(func_802B6E08() & 0xFF)) {
+            if (!(isSpawnSuppressedOnLevel8() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
-                    pt.x = D_8007BD50.x + randomFloatRange(30.0f);
-                    pt.y = D_8007BD50.y + randomFloatRange(30.0f);
-                    pt.z = D_8007BD50.z + randomFloatRange(30.0f);
-                    spawnEffect(0x24, &D_8007BD50, &effectSourcePoints, 4.0f, randomFloatUpTo(0.1f) + 0.15f, 3);
+                    pt.x = lastContactPos.x + randomFloatRange(30.0f);
+                    pt.y = lastContactPos.y + randomFloatRange(30.0f);
+                    pt.z = lastContactPos.z + randomFloatRange(30.0f);
+                    spawnEffect(0x24, &lastContactPos, &splashVelocity, 4.0f, randomFloatUpTo(0.1f) + 0.15f, 3);
                 }
-                pt = D_8007BD50;
+                pt = lastContactPos;
                 for (i = 0; i < 0x10; i++) {
                     dir[0] = randomFloatRange(10.0f);
                     dir[1] = randomFloatRange(10.0f);
                     dir[2] = randomFloatRange(10.0f);
                     r = randomFloatUpTo(20.0f) + 30.0f;
-                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomFloatUpTo(effectGetFrameCount(0x23) - 1), 3);
+                    emitParticle(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomFloatUpTo(effectGetFrameCount(0x23) - 1), 3);
                 }
             }
             if ((randomInt() % 10) >= 7) {
                 flag = 1;
             }
             if ((*((u8 *)s4 + 0x3B) == 0xE && *(s16 *)((u8 *)s4 + 0x5A) == 1) || *((u8 *)s4 + 0x40) == 0x19 || flag) {
-                switch (func_802BA118(*((u8 *)s4 + 0x40), 2)) {
+                switch (lookupKeyedValue(*((u8 *)s4 + 0x40), 2)) {
                 case 4:
                 case 5:
                 case 6:
@@ -105,7 +105,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                         if (obj->sound != NULL) {
                             releaseSoundEntry(obj->sound);
                         }
-                        if (D_800458F0 == 0) {
+                        if (spawnTriggersDisabled == 0) {
                             obj->sound = queuePointEffect(obj->f54, 0x7F, D_00216BFE);
                         }
                     } else {
@@ -163,16 +163,16 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 obj->f30 = obj->f2C = 80.0f;
             }
             obj->flags |= 4;
-            if (!(func_802B6E08() & 0xFF)) {
-                spawnEffect(0, obj->f54, &effectSourcePoints, 4.0f, 0.3f, 3);
+            if (!(isSpawnSuppressedOnLevel8() & 0xFF)) {
+                spawnEffect(0, obj->f54, &splashVelocity, 4.0f, 0.3f, 3);
             }
         }
     } else if (!(obj->flags & 4)) {
         if (arg1 == 2) {
             s3 = arg2[2];
             runSweepHandler(obj, arg2);
-            if (!(func_802B6E08() & 0xFF)) {
-                vtx = (f32 *)(*(u8 **)((u8 *)sweepState.mesh + 0x1C) + *(u16 *)((u8 *)sweepState.selection + 8) * 0x10);
+            if (!(isSpawnSuppressedOnLevel8() & 0xFF)) {
+                vtx = (f32 *)(*(u8 **)((u8 *)gSweepState.mesh + 0x1C) + *(u16 *)((u8 *)gSweepState.selection + 8) * 0x10);
                 m = (f32 *)((u8 *)s3 + 0x34);
                 x = vtx[0];
                 y = vtx[1];
@@ -183,27 +183,27 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 rot[0] = func_8011B7E0(sqrtf(v[0] * v[0] + v[2] * v[2]), -v[1]);
                 rot[1] = func_8011B7E0(-v[0], -v[2]);
                 rot[2] = 0.0f;
-                at[0] = sweepState.position.x;
-                at[1] = sweepState.position.y;
-                at[2] = sweepState.position.z;
-                func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
-                if (D_800458F0 == 0) {
+                at[0] = gSweepState.position.x;
+                at[1] = gSweepState.position.y;
+                at[2] = gSweepState.position.z;
+                spawnSplashEffectParticle(0, at, rot, obj->f28 * 8.0f + 64.0f);
+                if (spawnTriggersDisabled == 0) {
                     playTableSound(obj, 0x1C);
                 }
             }
         }
         obj->f30 = 0.0f;
     }
-    if (!(obj->flags & 4) && arg1 == 0 && !(func_802B6E08() & 0xFF)) {
+    if (!(obj->flags & 4) && arg1 == 0 && !(isSpawnSuppressedOnLevel8() & 0xFF)) {
         vtx = (f32 *)(*(u8 **)((u8 *)arg2[0] + 0x1C) + *(u16 *)((u8 *)arg2[1] + 8) * 0x10);
         rot[0] = func_8011B7E0(sqrtf(vtx[0] * vtx[0] + vtx[2] * vtx[2]), -vtx[1]);
         rot[1] = func_8011B7E0(-vtx[0], -vtx[2]);
         rot[2] = 0.0f;
-        at[0] = sweepState.position.x;
-        at[1] = sweepState.position.y;
-        at[2] = sweepState.position.z;
-        func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
-        if (D_800458F0 == 0) {
+        at[0] = gSweepState.position.x;
+        at[1] = gSweepState.position.y;
+        at[2] = gSweepState.position.z;
+        spawnSplashEffectParticle(0, at, rot, obj->f28 * 8.0f + 64.0f);
+        if (spawnTriggersDisabled == 0) {
             playTableSound(obj, 0x1C);
         }
     }

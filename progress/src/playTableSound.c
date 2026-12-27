@@ -1,3 +1,8 @@
 s32 playPositionalSound(s16,s32,s32);
-extern const s16 D_216BC4[];
-void playTableSound(s32 arg0,s32 arg1){s16 x=D_216BC4[arg1];if(x!=-1)playPositionalSound(x,arg0+0x54,0);}
+extern const s16 spiritSoundIds[];
+
+/* Plays the sound at index in spiritSoundIds at obj's sound position (obj+0x54), unless the table entry is -1. */
+void playTableSound(s32 obj, s32 index) {
+    s16 soundId = spiritSoundIds[index];
+    if (soundId != -1) playPositionalSound(soundId, obj + 0x54, 0);
+}

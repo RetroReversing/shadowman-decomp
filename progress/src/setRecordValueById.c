@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80030630;
+extern M2C_UNK gTrackedObjects;
 
 void setRecordValueById(s32 arg0, s16 arg1) {
     M2C_UNK *var_v1;
     s32 var_a2;
 
     var_a2 = 0;
-    var_v1 = &D_80030630;
+    var_v1 = &gTrackedObjects;
     do {
         if (M2C_FIELD(var_v1, s16 *, 0) == arg0) {
             M2C_FIELD(var_v1, s16 *, 6) = arg1;

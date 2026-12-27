@@ -42,7 +42,7 @@ typedef struct {
 
 extern s32 sweepStartOnlyMode;
 extern SweepMesh *gSweepMesh;
-extern SweepState sweepState;
+extern SweepState gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 sweepStopOnHit;
 
@@ -65,7 +65,7 @@ static inline void vecMA(f32 *out, f32 *a, f32 *b, f32 t) {
     out[2] = a[2] + b[2] * t;
 }
 
-/* Sweeps the moving sphere in sweepState against triangles first..first+count-1 of
+/* Sweeps the moving sphere in gSweepState against triangles first..first+count-1 of
  * gSweepMesh. Records the nearest hit, or only sets the hit flag when sweepStopOnHit is set. */
 void sweepMeshTriangles(s32 firstTri, s32 triCount) {
     f32 pos[3];
@@ -90,7 +90,7 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
         want = 0x22;
     }
     tri = &gSweepMesh->tris[firstTri];
-    radius = sweepState.radius;
+    radius = gSweepState.radius;
     for (triCount--; triCount != -1; triCount--) {
         if (want != 0 && !((tri->flags & 0x7F) & want)) {
             tri++;
@@ -101,12 +101,12 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
             continue;
         }
         plane = &gSweepMesh->planes[tri->plane];
-        planeDist[0] = PLANE_DIST(plane, sweepState.start);
+        planeDist[0] = PLANE_DIST(plane, gSweepState.start);
         if (planeDist[0] > 0.0f) {
             tri++;
             continue;
         }
-        planeDist[1] = PLANE_DIST(plane, sweepState.end);
+        planeDist[1] = PLANE_DIST(plane, gSweepState.end);
         if (planeDist[1] < planeDist[0]) {
             tri++;
             continue;
@@ -125,41 +125,41 @@ void sweepMeshTriangles(s32 firstTri, s32 triCount) {
                 } else {
                     planeDist[2] = ((planeDist[0] - planeDist[1]) - (radius - planeDist[1])) / (planeDist[0] - planeDist[1]);
                 }
-                dist = sweepState.length * planeDist[2];
-                if (dist < sweepState.dist) {
-                    vecMA(pos, sweepState.start, sweepState.dir, planeDist[2]);
+                dist = gSweepState.length * planeDist[2];
+                if (dist < gSweepState.dist) {
+                    vecMA(pos, gSweepState.start, gSweepState.dir, planeDist[2]);
                     r = (f32)tri->radius + radius;
                     r = r * r;
                     vecSub(&d, tri->center, pos);
                     planeDist[3] = d.x * d.x + d.y * d.y + d.z * d.z;
-                    if (planeDist[3] < r && sphereOverlapsTriangle(tri, pos, sweepState.radius)) {
-                        sweepState.hit = 1;
+                    if (planeDist[3] < r && sphereOverlapsTriangle(tri, pos, gSweepState.radius)) {
+                        gSweepState.hit = 1;
                         if (sweepStopOnHit != 0) return;
-                        sweepState.ny = plane->n.y;
-                        sweepState.dist = dist;
-                        sweepState.tri = tri;
-                        sweepState.pos[0] = pos[0];
-                        sweepState.pos[1] = pos[1];
-                        sweepState.pos[2] = pos[2];
-                        sweepState.mesh = gSweepMesh;
-                        sweepState.t = planeDist[2];
+                        gSweepState.ny = plane->n.y;
+                        gSweepState.dist = dist;
+                        gSweepState.tri = tri;
+                        gSweepState.pos[0] = pos[0];
+                        gSweepState.pos[1] = pos[1];
+                        gSweepState.pos[2] = pos[2];
+                        gSweepState.mesh = gSweepMesh;
+                        gSweepState.t = planeDist[2];
                     }
                 }
             } else {
                 r = (f32)tri->radius + radius;
                 r = r * r;
-                vecSub(&d, tri->center, sweepState.start);
+                vecSub(&d, tri->center, gSweepState.start);
                 planeDist[3] = d.x * d.x + d.y * d.y + d.z * d.z;
-                if (planeDist[3] < r && sphereOverlapsTriangle(tri, sweepState.start, radius)) {
-                    sweepState.hit = 1;
+                if (planeDist[3] < r && sphereOverlapsTriangle(tri, gSweepState.start, radius)) {
+                    gSweepState.hit = 1;
                     if (sweepStopOnHit == 0) {
-                        sweepState.ny = plane->n.y;
-                        sweepState.dist = 0.0f;
-                        sweepState.tri = tri;
-                        sweepState.pos[0] = sweepState.start[0];
-                        sweepState.pos[1] = sweepState.start[1];
-                        sweepState.pos[2] = sweepState.start[2];
-                        sweepState.mesh = gSweepMesh;
+                        gSweepState.ny = plane->n.y;
+                        gSweepState.dist = 0.0f;
+                        gSweepState.tri = tri;
+                        gSweepState.pos[0] = gSweepState.start[0];
+                        gSweepState.pos[1] = gSweepState.start[1];
+                        gSweepState.pos[2] = gSweepState.start[2];
+                        gSweepState.mesh = gSweepMesh;
                     }
                     return;
                 }

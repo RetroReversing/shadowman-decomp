@@ -10,35 +10,60 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+typedef struct {
+    u8 pad00[8];
+    s32 entriesBase;
+} SweepTarget;
+
+typedef struct {
+    u8 pad00[8];
+    SweepTarget *target;
+    u8 pad0C[0x1C];
+    f32 hitCount;
+    u8 pad2C[0x18];
+    s32 entryIndex;
+    u8 pad48[0xA];
+    s16 kind;
+} SweepHit;
+
+typedef struct {
+    u8 pad00[0x1C];
+    u16 score;
+    u8 pad1E[0x37];
+    u8 flag;
+    s8 lookup;
+} SweepState;
+
 s8 func_802BA180();
-extern f32 D_216B9C[];
+extern f32 gSweepHitScores[];
 
-void updateSweepHitState(void *arg0, s32 arg1, void *arg2) {
-    s32 sp10;
-    void *temp_a1;
-    f32 var_fv0;
-    s32 temp_a0;
-    s32 temp_fv0f;
+/* Adds the score for one sweep hit to the sweep state: a fixed table entry for consecutive hits of kind 2, otherwise the target's own entry. Copies the hit's low kind byte as a flag and a lookup byte for the target. */
+void updateSweepHitState(SweepState *state, s32 arg1, SweepHit *hit) {
+    s32 scoreInt;
+    SweepTarget *target;
+    f32 score;
+    s32 tableIndex;
+    s32 hitCountInt;
 
-    temp_a1 = *(void **)((u8 *)arg2 + 8);
-    if (temp_a1 != NULL) {
-        if (*(s16 *)((u8 *)arg2 + 0x52) == 2) {
-            temp_fv0f = (s32) *(f32 *)((u8 *)arg2 + 0x28);
-            temp_a0 = temp_fv0f - 1;
-            if (temp_a0 >= 0xA) {
-                var_fv0 = 0.0f;
-            } else if (temp_fv0f > 0) {
-                var_fv0 = D_216B9C[temp_a0];
+    target = hit->target;
+    if (target != NULL) {
+        if (hit->kind == 2) {
+            hitCountInt = (s32) hit->hitCount;
+            tableIndex = hitCountInt - 1;
+            if (tableIndex >= 0xA) {
+                score = 0.0f;
+            } else if (hitCountInt > 0) {
+                score = gSweepHitScores[tableIndex];
             } else {
                 goto block_6;
             }
         } else {
 block_6:
-            var_fv0 = *(f32 *)(*(s32 *)((u8 *)temp_a1 + 8) + *(s32 *)((u8 *)arg2 + 0x44) * 0x50 + 0x10);
+            score = *(f32 *)(target->entriesBase + hit->entryIndex * 0x50 + 0x10);
         }
-        sp10 = (s32) var_fv0;
-        *(u16 *)((u8 *)arg0 + 0x1C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1C) + ((u16 *)&sp10)[1]);
-        *(u8 *)((u8 *)arg0 + 0x55) = *(u8 *)((u8 *)arg2 + 0x53);
-        *(s8 *)((u8 *)arg0 + 0x56) = func_802BA180(*(s16 *)((u8 *)arg2 + 0x52), temp_a1);
+        scoreInt = (s32) score;
+        state->score = (u16)(state->score + ((u16 *)&scoreInt)[1]);
+        state->flag = ((u8 *)hit)[0x53];
+        state->lookup = func_802BA180(hit->kind, target);
     }
 }

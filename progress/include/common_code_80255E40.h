@@ -38,7 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -122,11 +122,11 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
-f32 func_8023F2B0(f32, f32);
+f32 slerpWeightApprox(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 
-/* Screen transition state at D_80059848. */
+/* Screen transition state at gEffectMode. */
 typedef struct {
     u8 mode, requestedMode;
     u8 red, green, blue;
@@ -148,3 +148,22 @@ typedef struct {
     u8 pad14[0x10];
     S_D_80075568_Position pos;
 } S_D_80075568_Layout;
+
+/* Fragment sink/bob state at obj->state (obj+0x6c). sinkFrames: frames left to sink; bobPhase: -15..16. */
+typedef struct {
+    s32 sinkFrames;
+    s32 bobPhase;
+    u8 pad08[4];
+    f32 sinkDepth;
+} FragmentSinkState;
+
+typedef struct {
+    u8 pad00[0x18];
+    f32 bobX;
+    u8 pad1C[4];
+    f32 bobZ;
+    S_D_80075568_Position pos;
+} FragmentSinkObj;
+
+/* Squared distance between two x/y/z points. */
+f32 distanceSquared3(void *a, void *b);

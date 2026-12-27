@@ -1,0 +1,1 @@
+void romAssertHook(void) {}

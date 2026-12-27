@@ -19,7 +19,7 @@ extern PalCycle paletteCycles[8];
 extern u8 paletteIndexMap[];
 extern s32 gFragDecaySteps;
 extern D_8006A710_t fragScroll;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 /* Steps the 8 palette cycles once per decay step, rewriting paletteIndexMap for each cycle's range, then scrolls the fragment offsets. */
 void updatePaletteCycles(void) {
@@ -56,6 +56,6 @@ void updatePaletteCycles(void) {
     }
     fragScroll.a -= gFragDecaySteps * 8;
     if (fragScroll.a < 0) fragScroll.a += 0x1000;
-    fragScroll.b += gFragVelocityScale * *(f32 *)0x2027B0;
-    fragScroll.c += gFragVelocityScale * *(f32 *)0x2027B4;
+    fragScroll.b += gMotionStep * *(f32 *)0x2027B0;
+    fragScroll.c += gMotionStep * *(f32 *)0x2027B4;
 }

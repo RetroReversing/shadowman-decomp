@@ -1,7 +1,7 @@
-s32 func_80104BF0(s32 *, s32);
-void func_80107D8C(s32, s16, s32, s32);
+s32 allocAndLoadBlobEntry(s32 *, s32);
+void queueStepperSound(s32, s16, s32, s32);
 void waitPiDmaDone(void);
-s32 func_80221E98(s32);
+s32 loadScrollTable(s32);
 void flushFrameBufferCache(void);
 void initTextWindow(s32);
 typedef struct 
@@ -52,13 +52,13 @@ Obj *loadRelocatedBlob(s32 *, s32, s32 *);
 s32 func_8022D430();
 s32 setVideoMode(u16);
 void setEffectMode(s32, s32, s32, s32, s32);
-void func_8022E66C(void);
-void func_80236750(void);
+void resetLevelLoadState(void);
+void resetRenderState(void);
 void setupScreenLayers(void);
-void func_80268E9C(void);
-void func_80296640(void);
-void func_802DA500(void);
-void func_802DB660(void);
+void resetOverlayFields(void);
+void resetSplashStates(void);
+void handlePendingSaveScreen(void);
+void initRandomRowTables(void);
 typedef struct 
 {
   s32 v[5];
@@ -67,25 +67,25 @@ extern Ent D_21A15C[];
 extern Vec5 D_2D6D80;
 extern s32 D_2D7DD0;
 extern s32 D_2D8010;
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern u16 D_80000320;
 extern u16 D_80000322;
 extern s8 D_8001E400;
-extern s8 D_8002C1BC;
-extern s32 D_8002D18C;
+extern s8 gDrainFramesRequested;
+extern s32 gTextScrollHandle;
 extern s32 D_800305B8;
 extern f32 D_800460D8;
 extern s32 D_8004ADF8;
 extern s32 D_8004AE08;
 extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
-extern u16 D_8004DF18;
-extern s32 *D_80052778;
+extern u16 gLastStepperSound;
+extern s32 *gSpeechScriptBase;
 extern u8 D_80059084;
 extern s32 currentVideoMode;
 extern u8 *stepHeightState;
 extern u8 D_800752D8[];
-extern s32 D_80075F50;
+extern s32 gLastQuantizedValue;
 extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
 extern State pendingLevel;
@@ -96,25 +96,25 @@ extern s8 D_8007DB82;
   s32 i;
   sp18 = D_2D6D80;
   waitPiDmaDone();
-  D_8002D18C = func_80221E98(0x35);
+  gTextScrollHandle = loadScrollTable(0x35);
   flushFrameBufferCache();
-  func_802DB660();
+  initRandomRowTables();
   D_8007DB68.ptr = loadRelocatedBlob(&D_8004ADF8, 0, sp18.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
   (&D_80000322)[-1] = 0;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
-  func_8022E66C();
+  resetLevelLoadState();
   if (pendingLevel.f90 != 3)
   {
-    func_80268E9C();
+    resetOverlayFields();
   }
   pendingLevel.f4 = 1;
   pendingLevel.f8C = 3;
   pendingLevel.f8D = 0;
   D_800305B8 = 0;
-  if (D_80000318 > 0x400000U)
+  if (osMemSize > 0x400000U)
   {
     D_800460D8 = *((f32 *) 0x2D6D94);
   }
@@ -127,16 +127,16 @@ extern s8 D_8007DB82;
     D_8007DAC0[i] = D_21A15C[i].c;
   }
 
-  func_80236750();
+  resetRenderState();
   setupScreenLayers();
   stepHeightState = D_800752D8;
   *((f32 *) (D_800752D8 + 0x104)) = *((f32 *) 0x2D6D98);
-  func_80296640();
-  D_8007DB68.unk8 = func_80104BF0(&D_8004AE08, 0x36);
+  resetSplashStates();
+  D_8007DB68.unk8 = allocAndLoadBlobEntry(&D_8004AE08, 0x36);
   switch ((u32) pendingLevel.f90)
   {
     case 0:
-      func_80107D8C(0, 0x4B, 0, 0x7F);
+      queueStepperSound(0, 0x4B, 0, 0x7F);
       setEffectMode(1, 0x1E, 0, 0, 0);
       D_80000322 = 0;
       pendingLevel.f90 = 1;
@@ -158,8 +158,8 @@ extern s8 D_8007DB82;
     {
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8;
     }
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gDrainFramesRequested = 1;
+      gSpeechScriptBase = &D_2D7DD0;
       D_8007DB82 = 1;
       break;
 
@@ -169,28 +169,28 @@ extern s8 D_8007DB82;
       pendingLevel.fA = 1;
       D_8007DB68.unkC.b8 = 2;
       setEffectMode(4, 0x3C, 0, 0, 0);
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gDrainFramesRequested = 1;
+      gSpeechScriptBase = &D_2D7DD0;
       break;
 
     case 2:
-      if ((s16)*(volatile u16 *)&D_8004DF18 != 0x4B)
+      if ((s16)*(volatile u16 *)&gLastStepperSound != 0x4B)
     {
-      func_80107D8C(0, 0x4B, 0, 0x7F);
+      queueStepperSound(0, 0x4B, 0, 0x7F);
     }
       setEffectMode(1, 0x1E, 0, 0, 0);
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gDrainFramesRequested = 1;
+      gSpeechScriptBase = &D_2D7DD0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x28;
       break;
 
     case 3:
       pendingLevel.f8C = 1;
       pendingLevel.f8D = 1;
-      D_80075F50 = 0;
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D8010;
-      func_80107D8C(0, -1, 0, 0x7F);
+      gLastQuantizedValue = 0;
+      gDrainFramesRequested = 1;
+      gSpeechScriptBase = &D_2D8010;
+      queueStepperSound(0, -1, 0, 0x7F);
       break;
 
   }
@@ -200,7 +200,7 @@ extern s8 D_8007DB82;
     setVideoMode(D_80000322);
   }
   initTextWindow(D_8007DB68.ptr->unk4);
-  func_802DA500();
+  handlePendingSaveScreen();
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;
 }

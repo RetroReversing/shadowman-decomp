@@ -31,39 +31,39 @@ extern float D_8007B2B0;
 extern float D_8007B3C0;
 #define D_8007B3C4 (((f32 *)&D_8007B3C0)[1])
 #define D_8007B3C8 (((f32 *)&D_8007B3C0)[2])
-#define D_8007B352 (((u8 *)&D_8007B350)[2])
-#define D_8007B353 (((u8 *)&D_8007B350)[3])
-extern unsigned char D_8007B350;
-#define D_8007B351 (((u8 *)&D_8007B350)[1])
+#define D_8007B352 (((u8 *)&gEffectTint)[2])
+#define D_8007B353 (((u8 *)&gEffectTint)[3])
+extern unsigned char gEffectTint;
+#define D_8007B351 (((u8 *)&gEffectTint)[1])
 extern unsigned char D_8007B37F;
 extern unsigned char D_8007B37B;
 extern unsigned char D_8007B377;
-#define D_8007B373 (((u8 *)&D_8007B370)[3])
-#define D_8007B372 (((u8 *)&D_8007B370)[2])
-extern unsigned char D_8007B370;
-#define D_8007B371 (((u8 *)&D_8007B370)[1])
+#define D_8007B373 (((u8 *)&gEffectGlowColors)[3])
+#define D_8007B372 (((u8 *)&gEffectGlowColors)[2])
+extern unsigned char gEffectGlowColors;
+#define D_8007B371 (((u8 *)&gEffectGlowColors)[1])
 s32 playPositionalSound();
 s32 stopSoundHandle();
 s32 randomInt();
 f32 sinRadians(f32);                             /* extern */
 s32 memsetBytes();
 s16 *allocTrailVertices();
-s32 func_8021E81C();
+s32 allocEffectSlot();
 s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
 s32 mtxFromAngles();
-s32 func_80239F50();
+s32 transformVec3ByMatrix();
 s32 transformPointByMatrix();
-s32 func_80268AF8();
-s32 func_80293068();
+s32 getOverlayStateWord();
+s32 evalBSplineCurve();
 void *effectGetHandle();
-extern void *glowTexture;
+extern void *gGlowEffectHandle;
 extern s32 gPointBuckets;
 extern f32 D_80036968;
 extern f32 D_80036980;
 extern char D_80036A88[];
-extern char effectSourcePoints[];
+extern char splashVelocity[];
 extern void *stepHeightState;
-extern char effectMatrices[];
+extern char animSlotIndices[];
 extern char stepperSoundPos[];
 extern char D_80075598[];
 extern s32 D_8007B2CC;
@@ -251,7 +251,7 @@ void func_80293208(void *arg0) {
         if (D_8007B2D0 != NULL) {
             temp_s0 = D_80075598 + 4;
             M2C_FIELD(M2C_FIELD(D_8007B2D0, void **, 0x64), u16 *, 0x3C) = 0xFFF7;
-            func_80239F50(&D_80036968, &spF8, temp_s0);
+            transformVec3ByMatrix(&D_80036968, &spF8, temp_s0);
             var_s4 = 0;
             var_s1 = D_8007BA28;
             temp_s0_2 = temp_s0 - 0x34;
@@ -261,7 +261,7 @@ void func_80293208(void *arg0) {
             D_8007B2C8 = M2C_FIELD(temp_s0_2, f32 *, 0x2C) + sp100;
             do {
                 ((Vec93208 *)D_8007BA28)[var_s4] = *(Vec93208 *)((char *)temp_s3+0x24);
-                func_80239F50(&((Vec93208 *)&D_80036980)[var_s4], (Vec93208 *)&spF8, temp_s3 + 0x34);
+                transformVec3ByMatrix(&((Vec93208 *)&D_80036980)[var_s4], (Vec93208 *)&spF8, temp_s3 + 0x34);
                 ((Vec93208 *)D_8007BA28)[var_s4].x += ((Vec93208 *)&spF8)->x;
                 ((Vec93208 *)D_8007BA28)[var_s4].y += ((Vec93208 *)&spF8)->y;
                 ((Vec93208 *)D_8007BA28)[var_s4].z += ((Vec93208 *)&spF8)->z;
@@ -323,7 +323,7 @@ void func_80293208(void *arg0) {
         }
         return;
     case 0x2:
-        var_s7 = func_80268AF8(4);
+        var_s7 = getOverlayStateWord(4);
         if (var_s7 == 0) {
             return;
         }
@@ -343,10 +343,10 @@ void func_80293208(void *arg0) {
             ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
         }
         mtxFromAngles(&D_8007B2B0, D_8007B2E0);
-        glowTexture = effectGetHandle(0x14);
-        if (glowTexture != NULL) {
+        gGlowEffectHandle = effectGetHandle(0x14);
+        if (gGlowEffectHandle != NULL) {
             for (var_s6 = 0; var_s6 < var_s7; var_s6++) {
-                if (glowTexture == NULL) {
+                if (gGlowEffectHandle == NULL) {
                     return;
                 }
                 temp_s1 = &((Rec660 *)D_8007B660)[var_s6];
@@ -372,7 +372,7 @@ void func_80293208(void *arg0) {
                 }
                 temp_fs0_2 = 64.0f;
                 ((Rec660 *)temp_s1)->a = (((Rec660 *)temp_s1)->a - ((Rec660 *)temp_s1)->d) & 0x3F;
-                func_80293068(pts, 8, &D_8007B388, 4, (Vec93208 *)&D_8007B3C0, 0xC);
+                evalBSplineCurve(pts, 8, &D_8007B388, 4, (Vec93208 *)&D_8007B3C0, 0xC);
                 var_s4_3 = 0;
                 var_s2 = (Vec93208 *)D_8007B3CC;
                     do {
@@ -403,11 +403,11 @@ void func_80293208(void *arg0) {
                             ((Vtx16 *)temp_v0_4)[7].y = (s16) (s32) ((var_s2[var_s4_3].y - temp_fs0_2) - ((Vec93208 *)stepHeightState)->y);
                             ((Vtx16 *)temp_v0_4)[7].z = (s16) (s32) (var_s2[var_s4_3].z - ((Vec93208 *)stepHeightState)->z);
                             ((Vtx16 *)temp_v0_4)[0].f = 0;
-                            ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
                             ((Vtx16 *)temp_v0_4)[0].t = 0;
                             ((Vtx16 *)temp_v0_4)[0].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[4].f = 0;
-                            ((Vtx16 *)temp_v0_4)[4].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[4].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
                             ((Vtx16 *)temp_v0_4)[4].t = 0;
                             ((Vtx16 *)temp_v0_4)[4].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[1].f = 0;
@@ -420,24 +420,24 @@ void func_80293208(void *arg0) {
                             ((Vtx16 *)temp_v0_4)[5].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[2].f = 0;
                             ((Vtx16 *)temp_v0_4)[2].s = 0;
-                            ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                             ((Vtx16 *)temp_v0_4)[2].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[6].f = 0;
                             ((Vtx16 *)temp_v0_4)[6].s = 0;
-                            ((Vtx16 *)temp_v0_4)[6].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[6].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                             ((Vtx16 *)temp_v0_4)[6].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[3].f = 0;
-                            ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
-                            ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                             ((Vtx16 *)temp_v0_4)[3].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[7].f = 0;
-                            ((Vtx16 *)temp_v0_4)[7].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
-                            ((Vtx16 *)temp_v0_4)[7].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[7].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[7].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                             ((Vtx16 *)temp_v0_4)[7].c = -0xE0;
-                            if (glowTexture != NULL) {
-                                func_8021E81C(temp_v0_4, 0, 0, 4, 0, glowTexture + 0x10);
-                                if (glowTexture != NULL) {
-                                    func_8021E81C((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, glowTexture + 0x10);
+                            if (gGlowEffectHandle != NULL) {
+                                allocEffectSlot(temp_v0_4, 0, 0, 4, 0, gGlowEffectHandle + 0x10);
+                                if (gGlowEffectHandle != NULL) {
+                                    allocEffectSlot((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, gGlowEffectHandle + 0x10);
                                 }
                             }
                         }
@@ -454,7 +454,7 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v0, &tri[0], D_8007B2E0);
+                    transformVec3ByMatrix(&temp_s1->v0, &tri[0], D_8007B2E0);
                     tri[0].x += temp_s1->v0.x + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].x;
                     tri[0].y += temp_s1->v0.y + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].y;
                     tri[0].z += temp_s1->v0.z + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].z;
@@ -467,7 +467,7 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v1, &tri[1], D_8007B2E0);
+                    transformVec3ByMatrix(&temp_s1->v1, &tri[1], D_8007B2E0);
                     tri[1].x += temp_s1->v1.x + ((Vec93208 *)&D_8007B3C0)[var_s0_5].x;
                     tri[1].y += temp_s1->v1.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[1].z += temp_s1->v1.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
@@ -480,26 +480,26 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v2, &tri[2], D_8007B2E0);
+                    transformVec3ByMatrix(&temp_s1->v2, &tri[2], D_8007B2E0);
                     tri[2].x += temp_s1->v2.x + ((Vec93208 *)&D_8007B3C0)[var_s0_5].x;
                     tri[2].y += temp_s1->v2.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[2].z += temp_s1->v2.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
-                    if (glowTexture != NULL) {
+                    if (gGlowEffectHandle != NULL) {
                         temp_fs0_3 = 8.0f;
                         temp_fs0f_3 = 1.0f;
-                        spriteAddBillboard(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], glowTexture);
-                        if (glowTexture != NULL) {
-                            spriteAddBillboard(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], glowTexture);
-                            if (glowTexture != NULL) {
-                                spriteAddBillboard(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], glowTexture);
+                        spriteAddBillboard(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gEffectTint)[0], (&gEffectTint)[1], (&gEffectTint)[2], (&gEffectTint)[3], gGlowEffectHandle);
+                        if (gGlowEffectHandle != NULL) {
+                            spriteAddBillboard(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gEffectTint)[0], (&gEffectTint)[1], (&gEffectTint)[2], (&gEffectTint)[3], gGlowEffectHandle);
+                            if (gGlowEffectHandle != NULL) {
+                                spriteAddBillboard(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gEffectTint)[0], (&gEffectTint)[1], (&gEffectTint)[2], (&gEffectTint)[3], gGlowEffectHandle);
                             }
                         }
                     }
                     if (temp_s1->flag != 0) {
                         temp_a3 = temp_s1->cnt << 5;
-                        if (glowTexture != NULL) {
+                        if (gGlowEffectHandle != NULL) {
                             temp_fv0_5 = temp_a3;
-                            spriteAddBillboard(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)glowTexture + temp_s1->cnt * 0x10);
+                            spriteAddBillboard(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&gEffectTint)[0], (&gEffectTint)[1], (&gEffectTint)[2], (&gEffectTint)[3], (char *)gGlowEffectHandle + temp_s1->cnt * 0x10);
                         }
                         temp_s1->cnt++;
                         if (temp_s1->cnt == 8) {
@@ -508,24 +508,24 @@ void func_80293208(void *arg0) {
                     }
             }
         }
-        glowTexture = effectGetHandle(2);
-        if (glowTexture != NULL) {
+        gGlowEffectHandle = effectGetHandle(2);
+        if (gGlowEffectHandle != NULL) {
             vC8.y = vC8.x = 0.0f;
             for (var_s4_3 = 5; var_s4_3 >= 0; var_s4_3--) {
-                if (glowTexture == NULL) {
+                if (gGlowEffectHandle == NULL) {
                     return;
                 }
                 temp_v0_4 = allocTrailVertices(0xC);
                 if (temp_v0_4 != NULL) {
                     temp_fs0_4 = 32.0f;
-                    transformPointByMatrix(effectMatrices, **(s32 **)((s32 **)D_80036A88 + var_s4_3), effectSourcePoints, &vE8);
+                    transformPointByMatrix(animSlotIndices, **(s32 **)((s32 **)D_80036A88 + var_s4_3), splashVelocity, &vE8);
                     for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
                     vC8.z = randomInt() % 360;
                     mtxFromAngles(&vC8, D_8007B310);
                     tri[0].x = randomInt() % 32 - 16;
                     tri[0].y = randomInt() % 32 - 32;
                     tri[0].z = randomInt() % 32 - 32;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transformVec3ByMatrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -534,7 +534,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[0].z = vD8.z - ((Vec93208 *)stepHeightState)->z;
                     tri[0].y += temp_fs0_4;
                     tri[0].z -= 16.0f;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transformVec3ByMatrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -542,7 +542,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[1].y = vD8.y - ((Vec93208 *)stepHeightState)->y;
                     ((Vtx16 *)temp_v0_4)[1].z = vD8.z - ((Vec93208 *)stepHeightState)->z;
                     tri[0].z += temp_fs0_4;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transformVec3ByMatrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -550,7 +550,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[2].y = vD8.y - ((Vec93208 *)stepHeightState)->y;
                     ((Vtx16 *)temp_v0_4)[2].z = vD8.z - ((Vec93208 *)stepHeightState)->z;
                     tri[0].y -= temp_fs0_4;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transformVec3ByMatrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -558,7 +558,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[3].y = vD8.y - ((Vec93208 *)stepHeightState)->y;
                     ((Vtx16 *)temp_v0_4)[3].z = vD8.z - ((Vec93208 *)stepHeightState)->z;
                     ((Vtx16 *)temp_v0_4)[0].f = 0;
-                    ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
                     ((Vtx16 *)temp_v0_4)[0].t = 0;
                     ((Vtx16 *)temp_v0_4)[0].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[1].f = 0;
@@ -567,28 +567,28 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[1].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[2].f = 0;
                     ((Vtx16 *)temp_v0_4)[2].s = 0;
-                    ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                     ((Vtx16 *)temp_v0_4)[2].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[3].f = 0;
-                    ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)glowTexture)->w << 6);
-                    ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)glowTexture)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)gGlowEffectHandle)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)gGlowEffectHandle)->h << 6);
                     ((Vtx16 *)temp_v0_4)[3].c = -0x80;
-                    if (glowTexture != NULL) {
-                        func_8021E81C(temp_v0_4, 0, 0, 4, 0, (char *)glowTexture + 0x10);
+                    if (gGlowEffectHandle != NULL) {
+                        allocEffectSlot(temp_v0_4, 0, 0, 4, 0, (char *)gGlowEffectHandle + 0x10);
                     }
                     }
                 }
             }
         }
-        glowTexture = effectGetHandle(0x1C);
-        if (glowTexture != NULL) {
+        gGlowEffectHandle = effectGetHandle(0x1C);
+        if (gGlowEffectHandle != NULL) {
             var_s4_3 = 12;
             var_s1_4 = (Part93208 *)&D_8007B930;
             tbl93 = (s32 **)D_80036A88;
             for (; var_s4_3 > 0; var_s4_3--, var_s1_4++) {
-                var_v1 = (char *)&D_8007B370;
+                var_v1 = (char *)&gEffectGlowColors;
                 if (var_s1_4->life == 0) {
-                    transformPointByMatrix(effectMatrices, *tbl93[var_s4_3 & 7], effectSourcePoints, &var_s1_4->pos);
+                    transformPointByMatrix(animSlotIndices, *tbl93[var_s4_3 & 7], splashVelocity, &var_s1_4->pos);
                     var_s1_4->life = randomInt() % 64 + 1;
                     var_s1_4->speed = 4 / var_s1_4->life;
                     var_s1_4->pos.x += randomInt() % 64 - 32;
@@ -602,8 +602,8 @@ void func_80293208(void *arg0) {
                 ((u8 *)var_v1)[3] = temp_v0_12;
                 var_s1_4->pos.y += var_s1_4->speed;
                 var_s1_4->life--;
-                if (glowTexture != NULL) {
-                    spriteAddBillboard(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], glowTexture);
+                if (gGlowEffectHandle != NULL) {
+                    spriteAddBillboard(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&gEffectGlowColors)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gGlowEffectHandle);
                 }
             }
         }

@@ -70,7 +70,7 @@ typedef struct {
     void *tlut;
     void *image;
 } TextureA208;
-extern TextureA208 *glowTexture;
+extern TextureA208 *gGlowEffectHandle;
 
 PackageA208 *allocZeroedBlock(s32, s32, s32);
 void closeFile(s32);
@@ -140,7 +140,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     while (count--) {
         streamRead(&patch, 4, 1, handle);
 patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
-        tex = &glowTexture[patch.index];
+        tex = &gGlowEffectHandle[patch.index];
         switch (patch.kind) {
         case 10:
             gDPSetTile(gfx++, 0, 3, 0, 0, 7, 0, 0, tex->maskt, 0, 0, (*(u32 *)&tex->width >> 8), 0);

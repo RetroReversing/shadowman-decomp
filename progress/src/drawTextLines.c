@@ -26,18 +26,18 @@ typedef struct TextLine {
 
 extern u8 *D_8002D180[];
 extern u8 pendingLevel[];
-extern u8 D_8005E6C0;
+extern u8 slotActiveFlags;
 extern u16 gfxClipWidth;
 extern char D_201E28[];
 extern char D_201E30[];
 
-char *func_801032F0(f32, s16);
-s32 func_801186D0(char *, const char *, ...);
+char *formatFloatText(f32, s16);
+s32 formatToBuffer(char *, const char *, ...);
 s32 getTextWidth(u8 *, u8 *);
 void drawTextString(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
-f32 func_802296C4(TextValue *);
-f32 func_8022A308(void *, s16);
-void func_8022A358(void *, s16, f32 *, f32 *);
+f32 readTypedValue(TextValue *);
+f32 getHudFadeScale(void *, s16);
+void getActorDisplayScale(void *, s16, f32 *, f32 *);
 
 /* Draws a linked list of text lines, filling each line's value into its format string, aligning it, and stacking lines by font height. */ void drawTextLines(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected, s32 timer) {
     char buffer[256];
@@ -47,8 +47,8 @@ void func_8022A358(void *, s16, f32 *, f32 *);
     u16 fade = timer;
     f32 alphaScale;
 
-    func_8022A358(arg0, (s16)timer, &scaleX, &scaleY);
-    alphaScale = func_8022A308(arg0, (s16)timer);
+    getActorDisplayScale(arg0, (s16)timer, &scaleX, &scaleY);
+    alphaScale = getHudFadeScale(arg0, (s16)timer);
     if (line != NULL) {
         f32 limit = *(f32 *)0x201E38;
         do {
@@ -91,7 +91,7 @@ void func_8022A358(void *, s16, f32 *, f32 *);
             }
             value = line->value;
             if (value != NULL) {
-                f32 number = func_802296C4(value);
+                f32 number = readTypedValue(value);
                 if (value->flags & 4) {
                     f32 low = value->low;
                     number -= low;
@@ -107,23 +107,23 @@ void func_8022A358(void *, s16, f32 *, f32 *);
                     if (value->flags & 0x20) {
                         const char *format = D_201E28;
                         u8 lang = pendingLevel[0x8E];
-                        func_801186D0(buffer, format, line->format[lang],
+                        formatToBuffer(buffer, format, line->format[lang],
                                       value->choices[(s32)number * 6 + lang]);
                     } else {
                         char *choice = value->choices[(s32)number];
-                        func_801186D0(buffer, D_201E28, line->format[pendingLevel[0x8E]], choice);
+                        formatToBuffer(buffer, D_201E28, line->format[pendingLevel[0x8E]], choice);
                     }
                 } else if (value->digits != 0) {
-                    char *formatted = func_801032F0(number, value->digits);
-                    func_801186D0(buffer, D_201E28, line->format[pendingLevel[0x8E]], formatted);
+                    char *formatted = formatFloatText(number, value->digits);
+                    formatToBuffer(buffer, D_201E28, line->format[pendingLevel[0x8E]], formatted);
                 } else {
-                    func_801186D0(buffer, D_201E30, line->format[pendingLevel[0x8E]], (s32)number);
+                    formatToBuffer(buffer, D_201E30, line->format[pendingLevel[0x8E]], (s32)number);
                 }
                 text = (u8 *)buffer;
             } else {
                 text = (u8 *)line->format[pendingLevel[0x8E]];
             }
-            if (!(line->flags & 0x100) || D_8005E6C0 != 0) {
+            if (!(line->flags & 0x100) || slotActiveFlags != 0) {
                 u16 align = line->align;
                 if (align & 4) {
                     if (align & 1) {

@@ -26,24 +26,24 @@ typedef struct
 } EffectState;
 extern Vec3f D_80030E74;
 extern Vec3f D_80030E80;
-extern Vec3f D_8007BB10;
+extern Vec3f gProbeHitPos;
 extern Vec3f D_20DE50;
 extern Vec3f *stepHeightState;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
 extern s32 gPendingLockOnTargets[];
-extern EffectEntries effectMatrices;
-extern EffectState sweepState;
+extern EffectEntries animSlotIndices;
+extern EffectState gSweepState;
 extern u8 levelTarget[];
 extern u8 stepperSoundPos[];
 extern u8 D_21780C[];
 extern f32 D_8007559C[3][3];
-extern s32 func_80108B30(void);
+extern s32 musicCueReached(void);
 extern void func_80109DB4(s32);
 extern s32 randomInt(void);
 extern s8 *memsetBytes(s8 *, s8, s32);
-extern void func_8022B114(s32, f32, f32, f32);
+extern void queueEffectMessage(s32, f32, f32, f32);
 extern f32 randomFloatRange(f32);
 extern f32 randomFloatUpTo(f32);
 extern void transformPointByMatrix(EffectEntries *, s32, Vec3f *, Vec3f *);
@@ -51,7 +51,7 @@ extern void sweepSegmentAgainstMesh(void *, Vec3f *, f32);
 extern void aimSlotAtLockOnTarget(s32, Vec3f *, Vec3f *);
 extern void addSlotMuzzleOffset(Vec3f *, s32);
 extern void *spawnSparkParticle(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
+extern void *spawnParticleEffect(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 spawnEffectNode(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void playSpiritSound(void *, s32);
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
@@ -90,12 +90,12 @@ void emitTargetingEffect(s32 mode)
   {
     case 0:
       localDirection = left;
-      transformPointByMatrix(&effectMatrices, 9, &localDirection, &position);
+      transformPointByMatrix(&animSlotIndices, 9, &localDirection, &position);
       break;
 
     case 1:
       localDirection = right;
-      transformPointByMatrix(&effectMatrices, 13, &localDirection, &position);
+      transformPointByMatrix(&animSlotIndices, 13, &localDirection, &position);
       break;
 
   }
@@ -108,9 +108,9 @@ void emitTargetingEffect(s32 mode)
   {
     position = *stepHeightState;
     addSlotMuzzleOffset(&position, mode);
-    direction.x = D_8007BB10.x - position.x;
-    direction.y = D_8007BB10.y - position.y;
-    direction.z = D_8007BB10.z - position.z;
+    direction.x = gProbeHitPos.x - position.x;
+    direction.y = gProbeHitPos.y - position.y;
+    direction.z = gProbeHitPos.z - position.z;
   }
   else
     if (gPendingLockOnTargets[mode] != 0)
@@ -125,10 +125,10 @@ void emitTargetingEffect(s32 mode)
     f32 (*matrix)[3] = D_8007559C;
     transform_effect_direction(&direction, &localDirection, matrix);
   }
-  if (!(effectMatrices.entries[effectMatrices.entryIndex].flags & 0x20))
+  if (!(animSlotIndices.entries[animSlotIndices.entryIndex].flags & 0x20))
   {
     sweepFilterFlags = 3;
-    if (D_800458F0 != 0)
+    if (spawnTriggersDisabled != 0)
     {
       sweepSegmentAgainstMesh(levelTarget, &position, 1.0f);
     }
@@ -136,16 +136,16 @@ void emitTargetingEffect(s32 mode)
     {
       sweepSegmentAgainstMesh(stepperSoundPos, &position, 1.0f);
     }
-    if (sweepState.overridePosition != 0)
+    if (gSweepState.overridePosition != 0)
     {
-      position.x = sweepState.position.x;
-      position.y = sweepState.position.y;
-      position.z = sweepState.position.z;
+      position.x = gSweepState.position.x;
+      position.y = gSweepState.position.y;
+      position.z = gSweepState.position.z;
     }
   }
   if (spawnEffectNode(&position, &direction, D_21780C, 0, 0, 0) == 0)
   {
-    if (func_80108B30() == 0)
+    if (musicCueReached() == 0)
     {
       func_80109DB4(1);
     }
@@ -177,7 +177,7 @@ void emitTargetingEffect(s32 mode)
     spread = *((f32 *) 0x20DE68);
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
-    func_802A1A98(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
+    spawnParticleEffect(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
     playSpiritSound(stepperSoundPos, 0x17);
     i = 0;
     do
@@ -215,6 +215,6 @@ void emitTargetingEffect(s32 mode)
       spawnSparkParticle(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomInt() % 3), color, color, color, 0);
     }
     while (i < 0x14U);
-    func_8022B114(3, bias, bias, 0.0f);
+    queueEffectMessage(3, bias, bias, 0.0f);
   }
 }

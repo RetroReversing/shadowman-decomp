@@ -7,29 +7,29 @@ typedef struct
   s32 f10;
 } Ctx;
 extern Ctx gPathNodeHeader;
-extern s32 D_8003693C;
-extern s32 D_80036940;
-extern s32 D_80036948;
-extern s32 D_8003694C;
-extern s32 D_80036950;
+extern s32 pathSearchStartNode;
+extern s32 pathBinSizes;
+extern s32 pathBinHead;
+extern s32 pathNodeCosts;
+extern s32 pathQueuedTotal;
 s32 memsetBytes(s32, s32, s32);
-s32 func_80292884(void);
-s32 func_80292CDC(s32);
-void runPathSearch(s16 a, s16 b)
+s32 drainPathBin(void);
+s32 expandPathNodeLinks(s32);
+/* Breadth-first search over path nodes from startNode, in bins, for at most maxSteps bin drains; resets the queued-node table first. */ void runPathSearch(s16 startNode, s16 maxSteps)
 {
-  if ((a < 0) || (((u32) a) >= ((u32) gPathNodeHeader.f8)))
+  if ((startNode < 0) || (((u32) startNode) >= ((u32) gPathNodeHeader.f8)))
   {
     return;
   }
-  memsetBytes(D_8003694C, -1, gPathNodeHeader.f8 * 4);
-  memsetBytes(D_80036940, 0, gPathNodeHeader.fC * 4);
-  D_80036948 = 0;
-  D_8003693C = a;
-  ((s32 *) D_8003694C)[a] = 0;
-  func_80292CDC(a);
-  while (D_80036950 && --b > 0)
+  memsetBytes(pathNodeCosts, -1, gPathNodeHeader.f8 * 4);
+  memsetBytes(pathBinSizes, 0, gPathNodeHeader.fC * 4);
+  pathBinHead = 0;
+  pathSearchStartNode = startNode;
+  ((s32 *) pathNodeCosts)[startNode] = 0;
+  expandPathNodeLinks(startNode);
+  while (pathQueuedTotal && --maxSteps > 0)
   {
-    D_80036948++;
-    func_80292884();
+    pathBinHead++;
+    drainPathBin();
   }
 }

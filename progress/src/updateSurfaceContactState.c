@@ -45,8 +45,8 @@ typedef struct {
 
 void queueEffectRequest(Actor802C3274 *, Anim802C3274 *, s32, s32, s32, s32);
 s32 sweepSegmentFiltered(Vec802C3274 *, Vec802C3274 *, f32);
-s32 func_802BAAF8(Vec802C3274 *, Vec802C3274 *, f32);
-extern Contact802C3274 D_80044EB0;
+s32 sweepLevelTargetPath(Vec802C3274 *, Vec802C3274 *, f32);
+extern Contact802C3274 sweepContacts;
 extern u16 D_8004541C;
 extern s32 D_800458B0;
 extern s32 D_800458B4;
@@ -54,7 +54,7 @@ extern s32 D_800458B8;
 extern s32 gFragTimeSteps[];
 extern Model802C3274 *gSweepMesh;
 extern s32 sweepHitFlag;
-extern Anim802C3274 effectMatrices;
+extern Anim802C3274 animSlotIndices;
 extern State802C3274 *D_80075548;
 extern Actor802C3274 levelTarget;
 extern Vec802C3274 D_8007BE68;
@@ -89,7 +89,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
             D_800458B0 = 0;
         }
     }
-    if (D_80044EB0.count == 0) {
+    if (sweepContacts.count == 0) {
         D_800458B4 = 0;
         if (D_8004541C == 0) {
             if (levelTarget.velocity <= -3.0f) {
@@ -98,9 +98,9 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                 rayEnd.y -= 120.00001f;
                 sweepSegmentFiltered(&rayStart, &rayEnd, 1.0f);
                 if (sweepHitFlag == 0) {
-                    effectMatrices.state->unk410 = 0;
-                    effectMatrices.state->unk40C = 0;
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                    animSlotIndices.state->unk410 = 0;
+                    animSlotIndices.state->unk40C = 0;
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
                 }
             }
         } else if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 4.5f) {
@@ -108,13 +108,13 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                 rayStart = levelTarget.position;
                 rayEnd = levelTarget.position;
                 rayEnd.y -= 120.00001f;
-                func_802BAAF8(&rayStart, &rayEnd, 1.0f);
+                sweepLevelTargetPath(&rayStart, &rayEnd, 1.0f);
                 if (sweepHitFlag == 0) {
                     if (++D_800458B8 > 6) {
                         D_80075548->unk410 = 0;
                     }
-                    effectMatrices.state->unk40C = 0;
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                    animSlotIndices.state->unk40C = 0;
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
                 }
             }
         } else {
@@ -124,16 +124,16 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
         D_800458B8 = 0;
         if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 100.0f) {
             for (i = 0; i < 5; i++) {
-                if (D_80044EB0.hits[i].model == (Model802C3274 *)-1) {
+                if (sweepContacts.hits[i].model == (Model802C3274 *)-1) {
                     break;
                 }
-                face = D_80044EB0.hits[i].face;
+                face = sweepContacts.hits[i].face;
                 if (face == NULL) {
                     break;
                 }
-                if (D_80044EB0.hits[i].object != NULL) {
-                    if (D_80044EB0.hits[i].object->unk88 == 0) {
-                        gSweepMesh = D_80044EB0.hits[i].model;
+                if (sweepContacts.hits[i].object != NULL) {
+                    if (sweepContacts.hits[i].object->unk88 == 0) {
+                        gSweepMesh = sweepContacts.hits[i].model;
                         plane = &gSweepMesh->planes[face->plane];
                         if (gSweepMesh->planes != NULL) {
                             if (plane->y < -0.8f) {
@@ -143,20 +143,20 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
                             }
                         }
                     } else {
-                        gSweepMesh = D_80044EB0.hits[i].model;
+                        gSweepMesh = sweepContacts.hits[i].model;
                         plane = &gSweepMesh->planes[face->plane];
                         if (plane != NULL) {
-                            rotate802C3274(&surfaceNormal, (Vec802C3274 *)plane, &D_80044EB0.hits[i].object->mtx);
+                            rotate802C3274(&surfaceNormal, (Vec802C3274 *)plane, &sweepContacts.hits[i].object->mtx);
                             if (surfaceNormal.y < -0.8f) {
                                 D_800458B4 = 0;
                                 D_800458B0 = 0;
                                 return;
                             }
                         } else {
-                            gSweepMesh = D_80044EB0.hits[i].model;
+                            gSweepMesh = sweepContacts.hits[i].model;
                             plane = &gSweepMesh->planes[face->plane];
                             if (plane != NULL) {
-                                rotate802C3274(&surfaceNormal, (Vec802C3274 *)plane, &D_80044EB0.hits[i].object->mtx);
+                                rotate802C3274(&surfaceNormal, (Vec802C3274 *)plane, &sweepContacts.hits[i].object->mtx);
                                 if (surfaceNormal.y < -0.8f) {
                                     D_800458B0 = 0;
                                     D_800458B4 = 0;
@@ -169,7 +169,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
             }
             D_800458B4 += gFragTimeSteps[1];
             if (D_800458B4 >= 16 && D_800458B0 < 2) {
-                queueEffectRequest(&levelTarget, &effectMatrices, 0x6B, 0xA, 0x4B, 2);
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0x6B, 0xA, 0x4B, 2);
                 D_800458B4 = 0;
             }
         }

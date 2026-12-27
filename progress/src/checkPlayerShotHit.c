@@ -66,7 +66,7 @@ extern S2 *gPlayerActor;
 extern Ent collisionEntries[];
 extern void *D_8007BD38;
 extern s32 D_8007BD3C;
-extern Vec3f D_8007BD50;
+extern Vec3f lastContactPos;
 extern Ply *currentOwner;
 extern f32 effectAmountRate;
 s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
@@ -107,7 +107,7 @@ s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
     }
     hitList = playerActor->m10C;
     if (hitList == NULL) {
-        D_8007BD50 = shooter->pos;
+        lastContactPos = shooter->pos;
         D_8007BD38 = NULL;
         if (shotDef->m1C != NULL) {
             shotDef->m1C(shot, 1, hitKind);
@@ -129,7 +129,7 @@ s32 segmentHitsSphere(Vec3f *, Vec3f *, s32, Vec3f *, f32);
         tmp.y = entry->pos.y;
         tmp.z = entry->pos.z;
         if (segmentHitsSphere(&start, &end, shot->m24, &tmp, hitRadius) != 0) {
-            D_8007BD50 = tmp;
+            lastContactPos = tmp;
             D_8007BD3C = index & 0xFFFF;
             if (collisionEntryCount < 10) {
                 collisionEntries[collisionEntryCount].used = 2;

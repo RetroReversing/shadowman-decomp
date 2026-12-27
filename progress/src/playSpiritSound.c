@@ -1,3 +1,3 @@
 s32 playPositionalSound(s16,s32,s32);
-extern const s16 D_216BC4[];
-void playSpiritSound(s32 arg0,s32 arg1){s16 x=D_216BC4[arg1];if(x!=-1)playPositionalSound(x,arg0,0);}
+extern const s16 spiritSoundIds[];
+/* Plays the sound mapped to a spirit kind at the given origin, skipping kinds with no sound (-1). */ void playSpiritSound(s32 origin,s32 spiritKind){s16 x=spiritSoundIds[spiritKind];if(x!=-1)playPositionalSound(x,origin,0);}

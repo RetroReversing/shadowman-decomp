@@ -40,10 +40,10 @@ typedef struct
 } SweepCamera;
 extern f32 sqrtf(f32, f32);
 extern void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-extern SweepTable D_80044EB0;
+extern SweepTable sweepContacts;
 extern s32 D_800458B0;
 extern void *gSweepMesh;
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 extern SweepCamera levelTarget;
 
 /* Scans the sweep entries for one whose point lies inside the hit band and
@@ -74,22 +74,22 @@ s32 findSweepHitSound(void)
   sector2 = *((f32 *) 0x2186B8);
   for (i = 0; i < 5; i++)
   {
-    if (D_80044EB0.e[i].mdl == ((SweepMesh *) (-1)))
+    if (sweepContacts.e[i].mdl == ((SweepMesh *) (-1)))
     {
       break;
     }
-    if (D_80044EB0.e[i].node == NULL)
+    if (sweepContacts.e[i].node == NULL)
     {
       continue;
     }
-    if (D_80044EB0.e[i].obj == NULL)
+    if (sweepContacts.e[i].obj == NULL)
     {
       continue;
     }
-    if (D_80044EB0.e[i].obj->m88 == 0)
+    if (sweepContacts.e[i].obj->m88 == 0)
     {
-      pt = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      gSweepMesh = D_80044EB0.e[i].mdl;
+      pt = &sweepContacts.e[i].mdl->pts[sweepContacts.e[i].node->idx];
+      gSweepMesh = sweepContacts.e[i].mdl;
       if (pt->y < bandLow)
       {
         return 0;
@@ -127,13 +127,13 @@ s32 findSweepHitSound(void)
     }
     else
     {
-      pt = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      gSweepMesh = D_80044EB0.e[i].mdl;
+      pt = &sweepContacts.e[i].mdl->pts[sweepContacts.e[i].node->idx];
+      gSweepMesh = sweepContacts.e[i].mdl;
       if (pt == NULL)
       {
         continue;
       }
-      height = pt->y * D_80044EB0.e[i].obj->scale;
+      height = pt->y * sweepContacts.e[i].obj->scale;
       if (height < bandLow)
       {
         return 0;
@@ -149,7 +149,7 @@ s32 findSweepHitSound(void)
   {
     if (D_800458B0 == 0)
     {
-      queueEffectRequest(&levelTarget, effectMatrices, soundId, 10, 50, 2);
+      queueEffectRequest(&levelTarget, animSlotIndices, soundId, 10, 50, 2);
       D_800458B0 = 1;
     }
     return 1;

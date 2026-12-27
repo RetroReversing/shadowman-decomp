@@ -14,10 +14,10 @@ typedef struct {
 typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Bone;
 typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
-f64 func_8011B910(f64);
+f64 approxCos(f64);
 void vecNormalize(Vec3 *);
 void transformPointByMatrix(Model *, s32, Vec3 *, Vec3 *);
-void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
+void spawnParticleEffect(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
 void spawnEffectNode(Vec3 *, Vec3 *, void *, s32, s32, s32);
 extern u8 D_2177EC[][0x20];
 extern Player *gPlayerActor;
@@ -44,7 +44,7 @@ void emitBoneEffect(Emitter *emitter, Vec3 *target) {
     toTarget.z = target->z - pos.z;
     axis.x = xTerm + dirY * m01 + dirZ * m02;
     vecNormalize(&toTarget);
-    if ((f32)func_8011B910(emitter->angle * 0.017453294f) <= fabs(toTarget.x * axis.x + toTarget.y * axis.y + toTarget.z * axis.z)) {
+    if ((f32)approxCos(emitter->angle * 0.017453294f) <= fabs(toTarget.x * axis.x + toTarget.y * axis.y + toTarget.z * axis.z)) {
         spawnEffectNode(&pos, &toTarget, D_2177EC[emitter->type], 0, 1, gPlayerActor->unk40);
     } else {
         spawnEffectNode(&pos, &axis, D_2177EC[emitter->type], 0, 1, gPlayerActor->unk40);
@@ -53,6 +53,6 @@ void emitBoneEffect(Emitter *emitter, Vec3 *target) {
     vel.y = emitter->len;
     vel.z = 0.0f;
     if (emitter->fx != -1) {
-        func_802A1A98(&pos, &axis, &vel, emitter->fx, emitter->a, emitter->b, (u32)emitter->life);
+        spawnParticleEffect(&pos, &axis, &vel, emitter->fx, emitter->a, emitter->b, (u32)emitter->life);
     }
 }

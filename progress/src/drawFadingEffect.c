@@ -28,13 +28,13 @@ typedef struct {
   u8 pad60[0x24];
   Vec3_AE290 rot;
 } Obj_AE290;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern s32 D_8002C754;
-extern u8 D_800619F0[];
+extern u8 gGlowSpriteAttrs[];
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void drawTrailSegment(void *, void *, f32, s32, s32, s32, s32, void *);
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void buildRotationMatrixFromAngles(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 
@@ -49,8 +49,8 @@ void drawFadingEffect(Obj_AE290 *effect)
   u8 fade;
 
   path = effect->path;
-  glowTexture = effectGetHandle(0x26);
-  if (glowTexture == 0) {
+  gGlowEffectHandle = effectGetHandle(0x26);
+  if (gGlowEffectHandle == 0) {
     return;
   }
   if (effect->unk51 != 2) {
@@ -66,7 +66,7 @@ void drawFadingEffect(Obj_AE290 *effect)
         segType = 3;
       }
       fade = effect->unk30 / effect->unk2C;
-      drawTrailSegment(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), segType, 0xFF, 0x46, 0, D_800619F0);
+      drawTrailSegment(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), segType, 0xFF, 0x46, 0, gGlowSpriteAttrs);
     }
   } else {
     drawState.unk80 = effectGetHandle(D_8002C754);
@@ -80,7 +80,7 @@ void drawFadingEffect(Obj_AE290 *effect)
     drawState.unk68 = 0;
     drawState.unk70 = 0xFF;
     drawState.scale = 1.5f - ((effect->unk30 / effect->unk2C) * 1.5f);
-    func_8025DAB8(&drawState.rot.x, drawState.mtx);
+    buildRotationMatrixFromAngles(&drawState.rot.x, drawState.mtx);
     fade = ((effect->unk30 / effect->unk2C) * 255.0f);
     func_8025DCDC(drawState.unk70, (u8)fade, (u8)fade, (u8)fade);
     drawEffectObject(&drawState, 6, 0x46, -1);

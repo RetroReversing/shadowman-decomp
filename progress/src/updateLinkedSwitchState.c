@@ -21,7 +21,7 @@ extern s32 activeTeam;
 extern s32 gPointBuckets;
 extern char gFragTimeSteps[];
 extern void *activeSkin;
-extern s32 D_80069738;
+extern s32 gLightStamp;
 extern void *gFragPool;
 
 /* Per-object link state machine: picks the nearest partner from the link list, waits on game flags, and spawns a fragment slot from gFragPool. */ void updateLinkedSwitchState(void *obj) {
@@ -176,7 +176,7 @@ state3:
             }
         }
         if (fragSlot != NULL) {
-            M2C_FIELD(fragSlot, s32 *, 0x30) = (s32) (D_80069738 + 1);
+            M2C_FIELD(fragSlot, s32 *, 0x30) = (s32) (gLightStamp + 1);
             if (M2C_FIELD(state, s32 *, 0) == 2) {
                 timer = M2C_FIELD(state, s32 *, 8) + gFragDecaySteps;
                 M2C_FIELD(state, s32 *, 8) = timer;

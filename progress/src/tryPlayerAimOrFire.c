@@ -36,8 +36,8 @@ typedef struct {
     u8 pad34[0x38];
 } Weapon802757B4;
 
-extern void func_802776D8();
-extern void func_802753F0(void);
+extern void turnPlayerToTarget();
+extern void resetPlayerAttackState(void);
 extern void setPlayerAimLine(Vec802757B4, Vec802757B4, f32);
 extern Weapon802757B4 gWeaponTable[];
 extern Camera802757B4 *gPlayerMotion;
@@ -57,8 +57,8 @@ extern f32 gPlayerSweepFraction;
                 gPlayerActor->unk70.y = levelTarget[3].y;
                 gPlayerActor->unk70.z = levelTarget[3].z;
                 gPlayerActor->unk44 |= 0x40;
-                func_802776D8(slot & 0xFF);
-                func_802753F0();
+                turnPlayerToTarget(slot & 0xFF);
+                resetPlayerAttackState();
                 return 1;
             }
             gPlayerSweepFraction = gPlayerActor->unk6C;

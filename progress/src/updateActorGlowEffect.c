@@ -1,14 +1,14 @@
-s32 func_802244AC();
-s32 func_802383C0();
-s32 func_802397D0();
-s32 func_8023981C();
-s32 func_802398C8();
+s32 drawObjectModel();
+s32 setupObjectLighting();
+s32 pushMatrixStack();
+s32 popMatrixStack();
+s32 concatTransforms();
 s32 applyActorScale();
 s32 func_8026CB44();
 s32 effectGetHandle();
 void *effectSampleTexture(s32, f32);
-s32 func_802AFE30();
-extern s32 glowTexture;
+s32 drawEffectGlowBillboard();
+extern s32 gGlowEffectHandle;
 extern s32 stepHeightState;
 
 typedef struct { s32 x, y, z; } Vec3i;
@@ -109,27 +109,27 @@ void updateActorGlowEffect(s8 *arg0) {
         if (fx.sp90 == 0) {
             return;
         }
-        func_802397D0(stepHeightState + 0x3C);
+        pushMatrixStack(stepHeightState + 0x3C);
         applyActorScale(fx.sp10);
-        func_802398C8(fx.sp44, fx.spA0, fx.spD0);
-        func_802398C8(stepHeightState + 0x3C, fx.spD0, stepHeightState + 0x3C);
-        func_802383C0(fx.sp10);
-        glowTexture = fx.sp90;
-        func_802244AC(fx.sp10, 1);
-        func_8023981C(stepHeightState + 0x3C);
+        concatTransforms(fx.sp44, fx.spA0, fx.spD0);
+        concatTransforms(stepHeightState + 0x3C, fx.spD0, stepHeightState + 0x3C);
+        setupObjectLighting(fx.sp10);
+        gGlowEffectHandle = fx.sp90;
+        drawObjectModel(fx.sp10, 1);
+        popMatrixStack(stepHeightState + 0x3C);
         fx.sp28.m2C = -*(f32 *)(arg0 + 0x88) * *(f32 *)0x216828;
         scaleB = *(f32 *)0x21682C;
         fx.spA0[0] = *(f32 *)(arg0 + 0x20) * scaleB;
         fx.spA0[4] = *(f32 *)(arg0 + 0x20) * scaleB;
         fx.spA0[8] = *(f32 *)(arg0 + 0x20) * scaleB;
-        func_802397D0(stepHeightState + 0x3C);
+        pushMatrixStack(stepHeightState + 0x3C);
         applyActorScale(fx.sp10);
-        func_802398C8(fx.sp44, fx.spA0, fx.spD0);
-        func_802398C8(stepHeightState + 0x3C, fx.spD0, stepHeightState + 0x3C);
-        func_802383C0(fx.sp10);
-        glowTexture = fx.sp90;
-        func_802244AC(fx.sp10, 1);
-        func_8023981C(stepHeightState + 0x3C);
+        concatTransforms(fx.sp44, fx.spA0, fx.spD0);
+        concatTransforms(stepHeightState + 0x3C, fx.spD0, stepHeightState + 0x3C);
+        setupObjectLighting(fx.sp10);
+        gGlowEffectHandle = fx.sp90;
+        drawObjectModel(fx.sp10, 1);
+        popMatrixStack(stepHeightState + 0x3C);
     }
     list = *(s32 **)(arg0 + 0xC);
     if (list != NULL) {
@@ -137,7 +137,7 @@ void updateActorGlowEffect(s8 *arg0) {
         listCur = list;
         do {
             if (listCur[0xC] != 0) {
-                func_802AFE30(listCur[0xC], arg0);
+                drawEffectGlowBillboard(listCur[0xC], arg0);
             }
             j++;
             listCur++;

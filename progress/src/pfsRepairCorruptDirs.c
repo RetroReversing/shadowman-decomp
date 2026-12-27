@@ -16,7 +16,7 @@ s32 pfsRepairCorruptDirs(OSPfs* pfs) {
     s32 cl;
     int offset;
 
-    ret = func_802DECCC(pfs);
+    ret = pfsVerifyRamBlock(pfs);
 
     if (ret == PFS_ERR_NEW_PACK) {
         ret = mountPakFs(pfs);

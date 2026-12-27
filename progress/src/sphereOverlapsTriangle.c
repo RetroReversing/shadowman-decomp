@@ -5,10 +5,10 @@ typedef struct { u8 pad0[0x18]; Vert_80241120 *verts; Plane_80241120 *planes; Id
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 plane; } Face_80241120;
 extern Data_80241120 *gSweepMesh;
 
-s32 sphereOverlapsTriangle(Face_80241120 *face, f32 *point, f32 radius) {
-    Idx_80241120 *cur = &gSweepMesh->indices[face->first];
-    s32 n = face->count;
-    Idx_80241120 *prev = &cur[n - 1];
+/* Returns 0 if the point lies outside any edge of the mesh face's polygon by more than the radius, so the sphere misses the face; 1 otherwise. */ s32 sphereOverlapsTriangle(Face_80241120 *face, f32 *point, f32 radius) {
+    Idx_80241120 *edge = &gSweepMesh->indices[face->first];
+    s32 remaining = face->count;
+    Idx_80241120 *prevEdge = &edge[remaining - 1];
     Vert_80241120 *verts = gSweepMesh->verts;
     Plane_80241120 *plane = (Plane_80241120 *)(face->plane * 16 + (s32)gSweepMesh->planes);
     f32 nx = plane->x;
@@ -16,9 +16,9 @@ s32 sphereOverlapsTriangle(Face_80241120 *face, f32 *point, f32 radius) {
     f32 nz = plane->z;
     f32 radius2 = radius * radius;
 
-    for (n--; n != -1; n--) {
-        Vert_80241120 *v0 = &verts[prev->a];
-        Vert_80241120 *v1 = &verts[cur->a];
+    for (remaining--; remaining != -1; remaining--) {
+        Vert_80241120 *v0 = &verts[prevEdge->a];
+        Vert_80241120 *v1 = &verts[edge->a];
         f32 ex = v1->x - v0->x;
         f32 ey = v1->y - v0->y;
         f32 ez = v1->z - v0->z;
@@ -28,15 +28,15 @@ s32 sphereOverlapsTriangle(Face_80241120 *face, f32 *point, f32 radius) {
         f32 cx = ey * nz - ez * ny;
         f32 cy = ez * nx - ex * nz;
         f32 cz = ex * ny - ey * nx;
-        f32 dot = px * cx + py * cy + pz * cz;
+        f32 side = px * cx + py * cy + pz * cz;
 
-        if (dot > 0.0f) {
-            if (radius2 * (cx * cx + cy * cy + cz * cz) < dot * dot) {
+        if (side > 0.0f) {
+            if (radius2 * (cx * cx + cy * cy + cz * cz) < side * side) {
                 return 0;
             }
         }
-        prev = cur;
-        cur++;
+        prevEdge = edge;
+        edge++;
     }
     return 1;
 }

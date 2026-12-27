@@ -35,14 +35,14 @@ typedef struct {
     s16 f14;
 } Arg0;
 
-s32 func_8024659C(s32, s16);
+s32 openVerifiedStream(s32, s16);
 s16 readStreamS16(s32);
-void func_80246168(Scratch *, s32);
+void readSceneRecord(Scratch *, s32);
 void memsetBytes(void *, s32, s32);
 s32 findNearbyTargetPoint(Scratch *, Owner **);
-void func_802749F8(s32);
-Node *func_802457D0(Scratch *);
-void func_80245DE0(Record *);
+void refreshActorControlFlags(s32);
+Node *findEventRecord(Scratch *);
+void registerActorPoint(Record *);
 void closeFile(s32);
 void func_80245D04(void *);
 extern s32 D_8002D484;
@@ -58,21 +58,21 @@ extern Record D_8006A9D8[];
     s32 kind;
 
     loader->recs = 0;
-    stream = func_8024659C(loader->f10, loader->f14);
+    stream = openVerifiedStream(loader->f10, loader->f14);
     if (stream != 0) {
         idx = D_8002D484;
         D_8002D484 += readStreamS16(stream);
         for (; idx < D_8002D484; idx++) {
-            func_80246168(&sp, stream);
+            readSceneRecord(&sp, stream);
             memsetBytes(&D_8006A9D8[idx], 0, 0x50);
             D_8006A9D8[idx].flags = sp.flags;
             D_8006A9D8[idx].f8 = 0;
             kind = findNearbyTargetPoint(&sp, &D_8006A9D8[idx].owner);
             D_8006A9D8[idx].kind = kind;
             if (D_8006A9D8[idx].owner != NULL && kind == 2) {
-                func_802749F8(D_8006A9D8[idx].owner->f6C);
+                refreshActorControlFlags(D_8006A9D8[idx].owner->f6C);
             }
-            D_8006A9D8[idx].node = func_802457D0(&sp);
+            D_8006A9D8[idx].node = findEventRecord(&sp);
             D_8006A9D8[idx].type = D_8002D4CC[sp.type];
             D_8006A9D8[idx].f18 = sp.v[0];
             D_8006A9D8[idx].f1c = sp.v[1];
@@ -101,7 +101,7 @@ extern Record D_8006A9D8[];
                     break;
                 default:
                     if (D_8006A9D8[idx].owner != NULL) {
-                        func_80245DE0(&D_8006A9D8[idx]);
+                        registerActorPoint(&D_8006A9D8[idx]);
                         if (D_8006A9D8[idx].type == D_8002D4CC[13]) {
                             D_8006A9D8[idx].node->f0 |= 0x40;
                             D_8006A9D8[idx].flags |= 2;

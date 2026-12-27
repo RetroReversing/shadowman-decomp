@@ -4,10 +4,10 @@ typedef struct { u8 pad0[4]; u8 w; u8 h; } Tex29EEBC;
 typedef struct { u8 pad0[0xD8]; f32 y; V29EEBC *dir; } Obj29EEBC;
 f32 func_8011B7E0(f32, f32);
 Vtx29EEBC *allocTrailVertices(s32);
-void func_8021E81C(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
-void func_8025DAB8(V29EEBC *, f32 (*)[3]);
+void allocEffectSlot(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
+void buildRotationMatrixFromAngles(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *effectGetHandle(s32);
-extern Tex29EEBC *glowTexture;
+extern Tex29EEBC *gGlowEffectHandle;
 extern V29EEBC *stepHeightState;
 extern V29EEBC *gPlayerMotion;
 
@@ -30,12 +30,12 @@ extern V29EEBC *gPlayerMotion;
             v = allocTrailVertices(4);
             if (v != NULL) {
                 pos.y = arg0->y;
-                glowTexture = effectGetHandle(0x1A);
-                if (glowTexture != NULL) {
+                gGlowEffectHandle = effectGetHandle(0x1A);
+                if (gGlowEffectHandle != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);
                     ang.z = 0.0f;
-                    func_8025DAB8(&ang, m);
+                    buildRotationMatrixFromAngles(&ang, m);
                     size = *(f32 *)0x215DE8;
                     c[0].x = -size;
                     c[0].z = -size;
@@ -61,19 +61,19 @@ extern V29EEBC *gPlayerMotion;
                     v[0].s = 0;
                     v[0].color = -0x80;
                     v[1].flag = 0;
-                    v[1].s = glowTexture->w << 6;
+                    v[1].s = gGlowEffectHandle->w << 6;
                     v[1].t = 0;
                     v[1].color = -0x80;
                     v[2].flag = 0;
-                    v[2].s = glowTexture->w << 6;
-                    v[2].t = glowTexture->h << 6;
+                    v[2].s = gGlowEffectHandle->w << 6;
+                    v[2].t = gGlowEffectHandle->h << 6;
                     v[2].color = -0x80;
                     v[3].flag = 0;
                     v[3].s = 0;
-                    v[3].t = glowTexture->h << 6;
+                    v[3].t = gGlowEffectHandle->h << 6;
                     v[3].color = -0x80;
-                    if (glowTexture != NULL) {
-                        func_8021E81C(v, 0, 0, 4, 0, glowTexture);
+                    if (gGlowEffectHandle != NULL) {
+                        allocEffectSlot(v, 0, 0, 4, 0, gGlowEffectHandle);
                     }
                 }
             }

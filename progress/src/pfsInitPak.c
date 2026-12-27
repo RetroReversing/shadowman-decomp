@@ -27,7 +27,7 @@ typedef struct {
 } PackId802DD030;
 
 s32 contRamRead(void *, s32, s32, void *);
-void func_80115764(void);
+void waitContLock(void);
 void releasePadReadLock(void);
 s32 pfsCheckChannelStatus(void *, s32);
 s32 pfsRepairCorruptDirs(Pfs802DD030 *);
@@ -46,7 +46,7 @@ s32 pfsInitPak(void *queue, Pfs802DD030 *pfs, s32 channel) {
     u16 isum;
     PackId802DD030 *id;
 
-    func_80115764();
+    waitContLock();
     ret = pfsCheckChannelStatus(queue, channel);
     releasePadReadLock();
     if (ret != 0) {

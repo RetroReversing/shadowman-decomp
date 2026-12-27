@@ -16,44 +16,45 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3Normalize(void *arg0) {
-    f32 sp0[3];
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0f;
-    f32 var_fv0;
-    f32 var_fv0f;
-    f32 var_fv1;
+/* Normalizes the 3-float vector in place and returns its original length. A zero-length vector is set to zero. */
+f32 vec3Normalize(void *vec) {
+    f32 v[3];
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 lenSq;
+    f32 safeLenSq;
+    f32 len;
+    f32 safeLen;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
-    sp0[0] = temp_fv0;
-    temp_fv0_2 = M2C_FIELD(arg0, f32 *, 4);
-    sp0[1] = temp_fv0_2;
-    temp_fv0_3 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fv0f = (temp_fv0 * temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
-    var_fv1 = 1.0f;
-    sp0[2] = temp_fv0_3;
-    if (temp_fv0f != 0.0f) {
-        var_fv1 = temp_fv0f;
+    x = M2C_FIELD(vec, f32 *, 0);
+    v[0] = x;
+    y = M2C_FIELD(vec, f32 *, 4);
+    v[1] = y;
+    z = M2C_FIELD(vec, f32 *, 8);
+    lenSq = (x * x) + (y * y) + (z * z);
+    safeLenSq = 1.0f;
+    v[2] = z;
+    if (lenSq != 0.0f) {
+        safeLenSq = lenSq;
     }
-    if (sqrtf(var_fv1) != 0.0f) {
-        var_fv0 = 1.0f;
-        if (temp_fv0f != 0.0f) {
-            var_fv0 = temp_fv0f;
+    if (sqrtf(safeLenSq) != 0.0f) {
+        safeLen = 1.0f;
+        if (lenSq != 0.0f) {
+            safeLen = lenSq;
         }
-        var_fv0f = sqrtf(var_fv0);
+        len = sqrtf(safeLen);
     } else {
-        var_fv0f = 1.0f;
+        len = 1.0f;
     }
-    if (var_fv0f != 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (sp0[0] / var_fv0f);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (sp0[1] / var_fv0f);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (sp0[2] / var_fv0f);
+    if (len != 0.0f) {
+        M2C_FIELD(vec, f32 *, 0) = (f32) (v[0] / len);
+        M2C_FIELD(vec, f32 *, 4) = (f32) (v[1] / len);
+        M2C_FIELD(vec, f32 *, 8) = (f32) (v[2] / len);
     } else {
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 4) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0) = 0.0f;
+        M2C_FIELD(vec, f32 *, 8) = 0.0f;
+        M2C_FIELD(vec, f32 *, 4) = 0.0f;
+        M2C_FIELD(vec, f32 *, 0) = 0.0f;
     }
-    return var_fv0f;
+    return len;
 }

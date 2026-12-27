@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setPlayerState(s32);
 f32 playerTurnDelta(void);
-s32 func_80273800();
-M2C_UNK func_80273FB8();
-M2C_UNK func_802776D8(s32);
+s32 getWeaponLevel();
+M2C_UNK resetPlayerMoveState();
+M2C_UNK turnPlayerToTarget(s32);
 extern M2C_UNK levelTarget;
 extern void *gPlayerActor;
 extern M2C_UNK D_8007B008;
@@ -50,14 +50,14 @@ block_9:
                 M2C_FIELD(gPlayerActor, s8 *, 0x3C) = 4;
             }
             M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x40);
-            func_802776D8(5);
+            turnPlayerToTarget(5);
             return 0;
         }
         turnDelta2 = playerTurnDelta();
         if ((M2C_FIELD(&D_8007B008, f32 *, 4) < turnDelta2) && (turnDelta2 < D_8007B010)) {
             if (M2C_FIELD(gPlayerActor, f32 *, 0x80) < (range * range)) {
-                if (!(func_80273800() & 0xFFFF)) {
-                    func_80273FB8();
+                if (!(getWeaponLevel() & 0xFFFF)) {
+                    resetPlayerMoveState();
                     return 0;
                 }
                 M2C_FIELD(gPlayerActor, s32 *, 0x10) = 0;
@@ -70,7 +70,7 @@ block_9:
                 if (!(M2C_FIELD(gPlayerActor, s32 *, 0x48) & 0x1000)) {
                     M2C_FIELD(gPlayerActor, s8 *, 0x3C) = 4;
                 }
-                do { do { func_802776D8(state & 0xFF); } while (0); } while (0);
+                do { do { turnPlayerToTarget(state & 0xFF); } while (0); } while (0);
                 return 1;
             }
             return 0;

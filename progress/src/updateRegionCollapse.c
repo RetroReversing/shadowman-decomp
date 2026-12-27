@@ -15,20 +15,20 @@ typedef struct {
 typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 
 extern const TransitionTable D_2180B8;
-extern f32 D_8004543C, D_80045440;
-extern s32 D_8005E9CC;
+extern f32 gLastHitDistance, gRegionCollapseRadius;
+extern s32 pendingLevelId;
 extern TransitionCamera *stepHeightState;
-extern TransitionPoint *regionClipFlags;
+extern TransitionPoint *gVertClipFlags;
 extern s32 currentLevel;
-extern s16 effectMatrices[];
+extern s16 animSlotIndices[];
 extern s32 levelTarget;
-extern TransitionMesh *D_800755CC;
-extern u8 D_80075F21;
+extern TransitionMesh *gStreamRowTable;
+extern u8 levelTargetMode;
 extern s32 D_8007BE00;
 typedef struct { f32 x, y, z; } Vec3;
-extern Vec3 D_8007BEA8;
+extern Vec3 gLastHitPosition;
 extern s32 gMenuState[];
-void func_8022B090(void);
+void sendPulseRequest(void);
 s32 requestDmaSync(s32);
 void setEffectMode(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
@@ -49,26 +49,26 @@ void updateRegionCollapse(void) {
     TransitionPoint *point;
     s32 i, outsideCount, collapsedCount, count, index;
 
-    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * gFragVelocityScale;
-    count = D_800755CC->count;
-    transform(&center, &D_8007BEA8, (f32 *)&stepHeightState->matrix, &stepHeightState->scale);
+    gRegionCollapseRadius += gLastHitDistance * __builtin_sqrtf(gRegionCollapseRadius) * gMotionStep;
+    count = gStreamRowTable->count;
+    transform(&center, &gLastHitPosition, (f32 *)&stepHeightState->matrix, &stepHeightState->scale);
     collapsedCount = 0;
     outsideCount = 0;
-    point = regionClipFlags;
+    point = gVertClipFlags;
     for (i = 0; i < count; i++, point++) {
         f32 distance, factor;
         delta.x = (point->x - center.x) * 0.25f;
         delta.y = (point->y - center.y) * 0.25f;
         delta.z = (point->z - center.z) * 0.25f;
         distance = delta.x * delta.x + delta.z * delta.z;
-        if (distance < D_80045440) {
-            if (distance < D_80045440 - 10000.0f) {
+        if (distance < gRegionCollapseRadius) {
+            if (distance < gRegionCollapseRadius - 10000.0f) {
                 point->x = center.x;
                 point->y = center.y;
                 point->z = center.z;
                 collapsedCount++;
             } else {
-                factor = (1.0f - (D_80045440 - distance) * 0.0001f) * 4.0f;
+                factor = (1.0f - (gRegionCollapseRadius - distance) * 0.0001f) * 4.0f;
                 point->x = center.x + factor * delta.x;
                 point->y = center.y + factor * delta.y;
                 point->z = center.z + factor * delta.z;
@@ -78,9 +78,9 @@ void updateRegionCollapse(void) {
         }
     }
 
-    if ((D_80045440 > 300000.0f || collapsedCount == count) &&
-        D_8004543C == 1.0f) {
-        s16 *state = effectMatrices;
+    if ((gRegionCollapseRadius > 300000.0f || collapsedCount == count) &&
+        gLastHitDistance == 1.0f) {
+        s16 *state = animSlotIndices;
         if (state[2] == 0x3A) {
             setEffectMode(4, 0x32, 0, 0, 0);
         }
@@ -96,17 +96,17 @@ void updateRegionCollapse(void) {
             if (currentLevel == 1 || currentLevel == 0x11) {
                 index = 6;
             }
-            D_8005E9CC = table.entries[index].value;
-            D_80075F21 = table.entries[index].id;
+            pendingLevelId = table.entries[index].value;
+            levelTargetMode = table.entries[index].id;
             requestDmaSync((s32)gMenuState);
-            func_8022B090();
+            sendPulseRequest();
         }
     }
-    if (D_80045440 <= 1.0f || outsideCount == count) {
-        if (D_8004543C == -1.0f) {
-            D_8004543C = 1.0f;
-            D_80045440 = -1.0f;
-            queueEffectRequest(&levelTarget, effectMatrices, 0, 0xA, 0, 2);
+    if (gRegionCollapseRadius <= 1.0f || outsideCount == count) {
+        if (gLastHitDistance == -1.0f) {
+            gLastHitDistance = 1.0f;
+            gRegionCollapseRadius = -1.0f;
+            queueEffectRequest(&levelTarget, animSlotIndices, 0, 0xA, 0, 2);
         }
     }
 }

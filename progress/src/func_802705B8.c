@@ -33,37 +33,37 @@ typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 extern Brain *gPlayerActor;
 extern Actor *gPlayerMotion;
 extern Actor levelTarget;
-extern Node *pathNodes;
-extern s32 *D_8003694C;
+extern Node *pathNodeArray;
+extern s32 *pathNodeCosts;
 extern s32 pathGoalNode;
 extern s32 currentLevel;
 extern KindInfo gWeaponTable[];
-extern WeaponInfo D_209890[];
+extern WeaponInfo gLevelInfo[];
 extern s16 lastNearestNode;
 extern f32 gPlayerSweepFraction;
 extern f32 D_8007B00C;
 extern f32 D_8007B010;
 
 s32 randomInt(void);
-void func_80273FB8(void);
+void resetPlayerMoveState(void);
 void setPlayerState(u8);
 s16 requestPathNextNode(s16, s16);
-s16 func_80292344(s16);
+s16 pickNextPathNode(s16);
 s32 getPathSearchDepth(void);
-void func_802776D8(s32);
-void func_8026F800(u8);
+void turnPlayerToTarget(s32);
+void followStoredPath(u8);
 void setPlayerAimLine(Vec, Vec, f32);
-u16 func_80276148(void);
+u16 getPlayerWeaponLevel(void);
 f32 playerTurnDelta(void);
-f32 func_80272214(f32);
-s32 func_8026EFD4(void);
+f32 pickPlayerRangeOrDefault(f32);
+s32 maybeTurnPlayerToTarget(void);
 
 static inline void setDest(s16 node) {
     s32 index = node;
     getPathSearchDepth();
-    gPlayerActor->dest.x = pathNodes[index].pos.x;
-    gPlayerActor->dest.y = pathNodes[index].pos.y;
-    gPlayerActor->dest.z = pathNodes[index].pos.z;
+    gPlayerActor->dest.x = pathNodeArray[index].pos.x;
+    gPlayerActor->dest.y = pathNodeArray[index].pos.y;
+    gPlayerActor->dest.z = pathNodeArray[index].pos.z;
 }
 
 void func_802705B8(s32 arg0) {
@@ -95,12 +95,12 @@ void func_802705B8(s32 arg0) {
         }
         node = gPlayerActor->node;
         if (gPlayerActor->unk18 == lastNearestNode && pathGoalNode == gPlayerActor->unk18) {
-            link = D_8003694C[node];
+            link = pathNodeCosts[node];
             if (link == -1) {
                 if (gPlayerActor->kind == 0x24 && randomInt() % 100 < 50 && (gPlayerActor->unk48 & 0x1000)) {
                     gPlayerActor->unk3C = 2;
                     gPlayerActor->unk22 = link;
-                    func_80273FB8();
+                    resetPlayerMoveState();
                     return;
                 }
                 gPlayerActor->unk44 &= ~0x8000;
@@ -115,7 +115,7 @@ void func_802705B8(s32 arg0) {
         if (next == -1) return;
         if (next == node && gPlayerActor->unkC == 0 && gPlayerActor->unk4F == 0) {
             gPlayerActor->unk22 = -1;
-            func_80273FB8();
+            resetPlayerMoveState();
             return;
         }
         if (gPlayerActor->unk4F != 0) {
@@ -128,7 +128,7 @@ void func_802705B8(s32 arg0) {
         setDest(node);
         gPlayerActor->unk3C = 3;
         gPlayerActor->unk44 |= 0x40;
-        func_802776D8(5);
+        turnPlayerToTarget(5);
         return;
     }
     gPlayerActor->unk22 = -1;
@@ -138,7 +138,7 @@ void func_802705B8(s32 arg0) {
             gPlayerActor->unk10 = gPlayerActor->unkC;
         }
         gPlayerActor->unk44 |= 0x40;
-        func_8026F800(gPlayerActor->unk3B);
+        followStoredPath(gPlayerActor->unk3B);
         return;
     }
     gPlayerActor->dest.x = levelTarget.pos.x;
@@ -166,8 +166,8 @@ void func_802705B8(s32 arg0) {
     if (gPlayerSweepFraction == 0.0f) {
         gPlayerActor->unk44 |= 0x40000000;
     }
-    if (func_80276148() == 0) {
-        func_80273FB8();
+    if (getPlayerWeaponLevel() == 0) {
+        resetPlayerMoveState();
         return;
     }
     if (gPlayerActor->unk44 & 0x1000000) {
@@ -176,35 +176,35 @@ void func_802705B8(s32 arg0) {
             setPlayerState(0xB);
             return;
         }
-        near = func_80292344(gPlayerActor->node);
+        near = pickNextPathNode(gPlayerActor->node);
         setDest(near);
         gPlayerActor->unk18 = gPlayerActor->unk1A = near;
         gPlayerActor->unk3C = 3;
         gPlayerActor->unk44 |= 0x40;
-        func_802776D8(5);
+        turnPlayerToTarget(5);
         return;
     }
-    if (D_209890[currentLevel].unk18 == 0) {
+    if (gLevelInfo[currentLevel].unk18 == 0) {
         if (gPlayerSweepFraction > 0.0f) {
             gPlayerActor->unk44 &= ~0x40000000;
-            func_80273FB8();
+            resetPlayerMoveState();
             return;
         }
         gPlayerSweepFraction = 0.0f;
     }
     if (gPlayerSweepFraction > 0.0f) {
         gPlayerActor->unk44 &= ~0x40000000;
-        if (func_80276148() != 9 && func_80276148() >= 7 && !(gPlayerActor->unk48 & 0x800) && gPlayerActor->unk4F == 0 &&
+        if (getPlayerWeaponLevel() != 9 && getPlayerWeaponLevel() >= 7 && !(gPlayerActor->unk48 & 0x800) && gPlayerActor->unk4F == 0 &&
             (randomInt() & 0x7F) > 60) {
             gPlayerActor->unk4F = (randomInt() & 3) + 2;
             gPlayerActor->unk18 = gPlayerActor->unk22 = lastNearestNode;
         }
-        if (func_80276148() != 9) {
+        if (getPlayerWeaponLevel() != 9) {
             if (gPlayerActor->unkC != 0) {
                 gPlayerActor->unk10 = gPlayerActor->unkC;
                 return;
             }
-            func_80273FB8();
+            resetPlayerMoveState();
             return;
         }
         gPlayerActor->unk18 = gPlayerActor->unk22 = lastNearestNode;
@@ -212,33 +212,33 @@ void func_802705B8(s32 arg0) {
     }
     gPlayerActor->unk44 &= ~0x40;
     gPlayerActor->unk3C = 4;
-    if (func_80276148() == 1) {
+    if (getPlayerWeaponLevel() == 1) {
         angle = playerTurnDelta();
-        if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
-            func_80273FB8();
+        if (pickPlayerRangeOrDefault(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
+            resetPlayerMoveState();
             return;
         }
     }
-    if (func_80276148() == 2) {
+    if (getPlayerWeaponLevel() == 2) {
         angle = playerTurnDelta();
-        if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
-            func_80273FB8();
+        if (pickPlayerRangeOrDefault(1500.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
+            resetPlayerMoveState();
             return;
         }
     }
-    if (func_80276148() == 3) {
-        if (func_80272214(1500.0f) == -1.0f) {
-            func_80273FB8();
+    if (getPlayerWeaponLevel() == 3) {
+        if (pickPlayerRangeOrDefault(1500.0f) == -1.0f) {
+            resetPlayerMoveState();
             return;
         }
     }
-    if (func_80276148() == 4) {
-        if (func_80272214(3000.0f) == -1.0f) {
-            func_80273FB8();
+    if (getPlayerWeaponLevel() == 4) {
+        if (pickPlayerRangeOrDefault(3000.0f) == -1.0f) {
+            resetPlayerMoveState();
             return;
         }
     }
     gPlayerActor->unk4F = 0;
-    func_802776D8((u8)arg0);
-    func_8026EFD4();
+    turnPlayerToTarget((u8)arg0);
+    maybeTurnPlayerToTarget();
 }

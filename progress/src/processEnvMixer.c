@@ -29,8 +29,8 @@ typedef struct {
 extern s16 panGainTable[];
 extern char D_1021E0[];
 extern char D_1021E4[];
-void func_80116750(char *, char *, s32);
-u32 func_801176C0(void *);
+void romAssertHook(char *, char *, s32);
+u32 osVirtualToPhysical(void *);
 s16 computeFadeStepGain(f64, f64, s32, u16 *);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -47,7 +47,7 @@ s16 computeFadeStepGain(f64, f64, s32, u16 *);
         return cmd;
     }
     if (source == NULL) {
-        func_80116750(D_1021E0, D_1021E4, 0x16E);
+        romAssertHook(D_1021E0, D_1021E4, 0x16E);
     }
     cmd = (*source->handler)(source, inBuf, outCount, sampleOffset, cmdList);
 
@@ -65,9 +65,9 @@ s16 computeFadeStepGain(f64, f64, s32, u16 *);
         aSetVolume(cmd++, 2, mixer->ltgt, mixer->lratm, mixer->lratl);
         aSetVolume(cmd++, 0, mixer->rtgt, mixer->rratm, mixer->rratl);
         aSetVolume(cmd++, 8, mixer->dryamt, 0, mixer->wetamt);
-        aEnvMixer(cmd++, 9, func_801176C0(mixer->state));
+        aEnvMixer(cmd++, 9, osVirtualToPhysical(mixer->state));
     } else {
-        aEnvMixer(cmd++, 8, func_801176C0(mixer->state));
+        aEnvMixer(cmd++, 8, osVirtualToPhysical(mixer->state));
     }
     *inBuf += outCount << 1;
     mixer->delta += outCount;

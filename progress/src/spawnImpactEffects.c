@@ -7,16 +7,16 @@ s32 runSweepHandler(void *, void *);
 s32 playSweepHitSound(void *);
 s32 findSweepTableValue(u8);
 s32 updateSweepHitState(void *, void *, void *);
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern s32 D_80036DE4;
-extern s32 sweepState;
+extern s32 gSweepState;
 typedef struct 
 {
   f32 x;
   f32 y;
   f32 z;
 } ParticlePosition;
-extern ParticlePosition D_8007BD50;
+extern ParticlePosition lastContactPos;
 inline static char *inline_fn(void *arg0)
 {
   return (char *) arg0;
@@ -69,26 +69,26 @@ inline static char *inline_fn(void *arg0)
         while (0);
       }
       while (0);
-      sp28 = D_8007BD50;
+      sp28 = lastContactPos;
       sp28.x += randomFloatRange(temp_fs0);
       sp28.y += randomFloatRange(temp_fs0);
       sp28.z += randomFloatRange(temp_fs0);
       temp_fs0f = randomFloatUpTo(*((f32 *) 0x21686C)) + (*((f32 *) 0x216870));
       temp_fs0_2 = *((f32 *) 0x216874);
-      spawnParticleAt(&sp28, &effectSourcePoints, temp_fs0f, randomFloatUpTo(temp_fs0_2) + temp_fs0_2);
+      spawnParticleAt(&sp28, &splashVelocity, temp_fs0f, randomFloatUpTo(temp_fs0_2) + temp_fs0_2);
     }
     else
     {
       do
       {
-        temp_fs0_3 = *((f32 *) 0x216878); sp28 = D_8007BD50;
+        temp_fs0_3 = *((f32 *) 0x216878); sp28 = lastContactPos;
       }
       while (0);
       sp28.x += randomFloatRange(temp_fs0_3);
       sp28.y += randomFloatRange(temp_fs0_3);
       sp28.z += randomFloatRange(temp_fs0_3);
       temp_fs0_4 = randomFloatUpTo(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
-      spawnEffect(0x2D, &sp28, &effectSourcePoints, temp_fs0_4, randomFloatUpTo(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
+      spawnEffect(0x2D, &sp28, &splashVelocity, temp_fs0_4, randomFloatUpTo(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
     }
     playSweepSlotSound(arg0, 5);
     *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
@@ -99,9 +99,9 @@ inline static char *inline_fn(void *arg0)
     temp_fs0_5 = *((f32 *) 0x21688C);
     runSweepHandler(arg0, arg2);
     temp_fs0f = randomFloatRange(temp_fs0_5);
-    sp18[0] = (*((f32 *) (inline_fn(&sweepState) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&sweepState) + 0x84))) + randomFloatRange(temp_fs0_5);
-    sp18[2] = (*((f32 *) (inline_fn(&sweepState) + 0x88))) + randomFloatRange(temp_fs0_5);
+    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
+    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomFloatRange(temp_fs0_5);
+    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomFloatRange(temp_fs0_5);
     temp_fs2 = *((f32 *) 0x216890);
     temp_fs0_6 = randomFloatUpTo(temp_fs2) + (temp_fs1f = *((f32 *) 0x216898));
     temp_fs1 = *((f32 *) 0x216894);
@@ -117,9 +117,9 @@ inline static char *inline_fn(void *arg0)
   {
     temp_fs0_8 = *((f32 *) 0x2168A0);
     temp_fs0f = randomFloatRange(temp_fs0_8);
-    sp18[0] = (*((f32 *) (inline_fn(&sweepState) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&sweepState) + 0x84))) + randomFloatRange(temp_fs0_8);
-    sp18[2] = (*((f32 *) (inline_fn(&sweepState) + 0x88))) + randomFloatRange(temp_fs0_8);
+    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
+    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomFloatRange(temp_fs0_8);
+    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomFloatRange(temp_fs0_8);
     temp_fs2_2 = *((f32 *) 0x2168A4);
     temp_fs0_9 = randomFloatUpTo(temp_fs2_2) + (temp_fs1f_2 = *((f32 *) 0x2168AC));
     temp_fs1_2 = *((f32 *) 0x2168A8);

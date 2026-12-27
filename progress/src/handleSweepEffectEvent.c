@@ -7,7 +7,7 @@ typedef struct {
 typedef struct { u8 pad0[0x1C]; E_802B6C20 *unk1C; } B_802B6C20;
 typedef struct { u8 pad0[8]; u16 unk8; } C_802B6C20;
 typedef struct { B_802B6C20 *unk0; C_802B6C20 *unk4; } A_802B6C20;
-extern V_802B6C20 effectSourcePoints;
+extern V_802B6C20 splashVelocity;
 extern s16 D_00216C40;
 s32 queuePointEffect(void *, s32, s16);
 void playSweepSlotSound(void *, s32);
@@ -21,7 +21,7 @@ void handleSweepEffectEvent(O_802B6C20 *effect, s32 eventType, A_802B6C20 *sweep
         f32 value = *(f32 *)0x216B44;
         effect->unk51 = state + 1;
         effect->unk30 = effect->unk2C = value;
-        effect->unk84 = effectSourcePoints;
+        effect->unk84 = splashVelocity;
         if (!(effect->unk50 & 4)) {
             playTableSound(effect, 0x3F);
             effect->unk50 |= 4;
@@ -35,14 +35,14 @@ void handleSweepEffectEvent(O_802B6C20 *effect, s32 eventType, A_802B6C20 *sweep
             effect->unk30 = effect->unk2C = value;
         }
         playSweepSlotSound(effect, 2);
-        effect->unk84 = effectSourcePoints;
+        effect->unk84 = splashVelocity;
     } else if (eventType == 0) {
         E_802B6C20 *e = &sweep->unk0->unk1C[sweep->unk4->unk8];
         effect->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(e->x * e->x + e->z * e->z), -e->y);
         effect->unk84.y = ((f32 (*)(f32, f32))sqrtf)(-e->x, -e->z);
         effect->unk84.z = 0.0f;
         effect->unk50 |= 4;
-        effect->unk6C = effectSourcePoints;
+        effect->unk6C = splashVelocity;
         playSweepSlotSound(effect, 2);
         {
             u8 state = effect->unk51;

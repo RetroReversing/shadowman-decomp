@@ -1,0 +1,7 @@
+s32 queueEffectRequest(s32*,s32*,s32,s16,s32,s32); s32 queueStanceEffects(void); s32 updateLevelTargetScale(void); s32 updateSurfaceContactState(void); s32 queueComboInputEffects(void); s32 updateEffectAnchorMotion(f32); s32 probeSweepLanding(void); s32 queueLevelTargetEffect(void); s32 queueScaledLevelEffect(void); extern f32 gEffectTime; extern s32 gInputFlags; extern s32 animSlotIndices,levelTarget;
+
+/* Queues the level target effects for this frame from input flags and the effect matrices, then runs the other per-frame effect updates. */
+void queueLevelEffects(void){s32 kind,kind2;
+  u8 *temp; if(gInputFlags&0x01800020){if(gInputFlags&0x800004){kind=0x62;queueEffectRequest(&levelTarget,&animSlotIndices,kind,0xA,0x4B,2);
+goto skip1;}if(gInputFlags&0x01000008){kind=0x63;queueEffectRequest(&levelTarget,&animSlotIndices,kind,0xA,0x4B,2);
+goto skip1;}goto skip1; l1:queueEffectRequest(&levelTarget,&animSlotIndices,kind,0xA,0x4B,2); skip1:} temp = (u8*)&animSlotIndices; if(*(s16*)(temp+4)==4){if(gEffectTime<*(f32*)0x21844C){kind2=8;queueEffectRequest(&levelTarget,&animSlotIndices,kind2,*(s16*)((u8*)&animSlotIndices+0x16),0,2);}}else if(*(s16*)((u8*)&animSlotIndices+4)==8&&gEffectTime>*(f32*)0x218450){kind2=4;queueEffectRequest(&levelTarget,&animSlotIndices,kind2,*(s16*)((u8*)&animSlotIndices+0x16),0,2);} queueLevelTargetEffect();updateLevelTargetScale();updateEffectAnchorMotion(*(f32*)0x218454);updateSurfaceContactState();queueScaledLevelEffect();queueComboInputEffects();probeSweepLanding();queueStanceEffects();}

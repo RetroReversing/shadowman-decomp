@@ -4,36 +4,36 @@ typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xA]; s16 unk16; } Obj296C;
 typedef struct { u8 pad0[0x88]; Obj296C *unk88; } Ent296C;
 typedef struct { Ent296C *a; Ent296C *b; Ent296C *cur; } Sel296C;
 typedef struct { s32 unk0; s32 unk4; } BE70_296C;
-extern G296C effectMatrices;
+extern G296C animSlotIndices;
 extern Sel296C gPendingLockOnTargets;
 extern BE70_296C D_8007BE70;
 extern s32 D_002C1E7C;
-extern s32 D_80030E34;
+extern s32 savedSlotValue;
 extern f32 D_80044E9C;
 extern s32 D_8004588C;
-extern s32 D_800458F0;
-extern s32 D_800753E4;
+extern s32 spawnTriggersDisabled;
+extern s32 activeCameraMode;
 extern s32 D_8007BDF0;
 extern f32 D_8007BEB4;
 extern u8 D_8007DB9B;
-void func_8023959C(s32 *);
-void func_80239480(s32 *);
+void forEachTargetPoint(s32 *);
+void forEachTeamPoint(s32 *);
 void considerLockOnTarget(Obj296C *, s32);
 
 /* Re-picks the lock-on target from the pending candidates unless lock-on is blocked, then considers the chosen target and resets the lock-on search state. */ void refreshLockOnSelection(void) {
-    G296C *lock = &effectMatrices;
+    G296C *lock = &animSlotIndices;
     Ent296C *target;
     Obj296C *targetObj;
 
-    if ((lock->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&lock->flags & 0x400) || D_8007DB9B != 0 || (lock->items[lock->unk4].flags4 & 0x10) || D_800753E4 != 0 || D_80030E34 >= 3) {
+    if ((lock->flags & 0x01040000) || spawnTriggersDisabled != 0 || (*(u16 *)&lock->flags & 0x400) || D_8007DB9B != 0 || (lock->items[lock->unk4].flags4 & 0x10) || activeCameraMode != 0 || savedSlotValue >= 3) {
         D_8007BDF0 = 0;
         return;
     }
-    if (effectMatrices.unk0 != -1 && (effectMatrices.items[effectMatrices.unk0].flags4 & 2)) {
+    if (animSlotIndices.unk0 != -1 && (animSlotIndices.items[animSlotIndices.unk0].flags4 & 2)) {
         gPendingLockOnTargets.cur = gPendingLockOnTargets.a;
         return;
     }
-    if (effectMatrices.unk2 != -1 && (effectMatrices.items[effectMatrices.unk2].flags4 & 2)) {
+    if (animSlotIndices.unk2 != -1 && (animSlotIndices.items[animSlotIndices.unk2].flags4 & 2)) {
         gPendingLockOnTargets.cur = gPendingLockOnTargets.b;
         return;
     }
@@ -60,8 +60,8 @@ void considerLockOnTarget(Obj296C *, s32);
             considerLockOnTarget(targetObj, targetObj->unk8);
         }
     }
-    func_8023959C(&D_002C1E7C);
-    func_80239480(&D_002C1E7C);
+    forEachTargetPoint(&D_002C1E7C);
+    forEachTeamPoint(&D_002C1E7C);
 }
 
 

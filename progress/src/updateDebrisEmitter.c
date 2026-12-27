@@ -27,7 +27,7 @@ f32 randomFloatUpTo(f32);
 Puff *spawnPuff(void *, s32);
 Debris *spawnEffectNode(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern Vec3A4D64 *effectOrigin;
 extern FrameTime D_8007DB88;
 
@@ -57,7 +57,7 @@ void updateDebrisEmitter(Emitter *arg0) {
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
-                debris = spawnEffectNode(arg0, &effectSourcePoints, &D_21782C, 0, 1, 0);
+                debris = spawnEffectNode(arg0, &splashVelocity, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
                         debris->vel.x = randomFloatRange(4.0f);

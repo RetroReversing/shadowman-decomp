@@ -1,11 +1,11 @@
 extern s32 playPositionalSound(s32, void *, s32);
-extern f64 func_8011BDB0(f64);
+extern f64 approxSin(f64);
 extern s32 buildRotationMatrix(void *, void *);
 extern s32 buildObjectPoseMatrix(void *, void *, void *);
 extern s32 drawGroundShadow(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
-extern s32 D_80052768;
+extern s32 musicTime;
 extern s32 currentLevel;
 extern s32 gUpdateFlags;
 
@@ -50,9 +50,9 @@ typedef struct { u8 pad[8]; Obj *obj; } Arg;
             st->init = 1;
         }
         if ((currentLevel == 9 && o->b71 == 0xC) || (currentLevel == 0xC && o->b71 == 0x14)) {
-            r = (D_80052768 + o->h7A) % D_8002DC58;
+            r = (musicTime + o->h7A) % D_8002DC58;
             b_1 = st->base.x;
-            b_1 += func_8011BDB0(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];
+            b_1 += approxSin(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];
             v = b_1;
             if (o->p18.x < v) {
                 if (st->dir == -1) {
@@ -70,9 +70,9 @@ typedef struct { u8 pad[8]; Obj *obj; } Arg;
             o->p18.x = v;
             buildObjectPoseMatrix(&o->p18, &o->p34, &o->p24);
         } else {
-            r = (D_80052768 + o->h7A) % D_8002DC58;
+            r = (musicTime + o->h7A) % D_8002DC58;
             b_2 = st->base.z;
-            b_2 += func_8011BDB0(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF8) * D_8002DC50[1];
+            b_2 += approxSin(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF8) * D_8002DC50[1];
             v = b_2;
             if (o->p18.z < v) {
                 if (st->dir == -1) {

@@ -49,11 +49,11 @@ typedef struct { u8 pad0[8]; Obj8024EE04 *obj; Info8024EE04 *info; u8 pad10[4]; 
     rec->timer -= gFragTimeSteps[1];
     if (rec->rising != 0) {
       if (obj->y - rec->target < KF(0x2030CC)) {
-        obj->y += gFragVelocityScale * KF(0x2030D0);
+        obj->y += gMotionStep * KF(0x2030D0);
       }
     } else {
       if (KF(0x2030D4) < obj->y - rec->target) {
-        obj->y -= gFragVelocityScale * KF(0x2030D8);
+        obj->y -= gMotionStep * KF(0x2030D8);
       }
     }
     break;
@@ -62,7 +62,7 @@ typedef struct { u8 pad0[8]; Obj8024EE04 *obj; Info8024EE04 *info; u8 pad10[4]; 
       rec->state = 2;
     }
     if (obj->y > rec->target) {
-      obj->y -= gFragVelocityScale * KF(0x2030DC);
+      obj->y -= gMotionStep * KF(0x2030DC);
       if (obj->y <= rec->target) {
         obj->y = rec->target;
         rec->state = 0;
@@ -76,7 +76,7 @@ typedef struct { u8 pad0[8]; Obj8024EE04 *obj; Info8024EE04 *info; u8 pad10[4]; 
         }
       }
     } else if (obj->y <= rec->target) {
-      obj->y += gFragVelocityScale * KF(0x2030E0);
+      obj->y += gMotionStep * KF(0x2030E0);
       if (rec->target <= obj->y) {
         obj->y = rec->target;
         rec->state = 0;

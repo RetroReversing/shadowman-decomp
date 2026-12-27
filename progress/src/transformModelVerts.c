@@ -4,12 +4,12 @@ typedef struct { u8 pad0[0x3C]; f32 m[3][3]; f32 t[3]; u8 pad6C[0x60]; f32 sx; u
 typedef struct { u8 pad0[0x18]; SVtx *verts; } XModel;
 extern XView *stepHeightState;
 extern SVtx *screenVerts;
-extern XVtx *regionClipFlags;
+extern XVtx *gVertClipFlags;
 
 /* Transforms a run of model vertices into view space, optionally projecting them to screen coordinates; returns 0 when fully clipped, 1 when fully inside, 2 when partly clipped. */
 s32 transformModelVerts(XModel *model, u16 first, u16 count, u8 project)
 {
-    XVtx *out = regionClipFlags;
+    XVtx *out = gVertClipFlags;
     XView *view = stepHeightState;
     SVtx *v = &model->verts[first];
     f32 aspect = view->aspect;

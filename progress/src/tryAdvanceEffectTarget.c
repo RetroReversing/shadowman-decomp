@@ -8,7 +8,7 @@ typedef struct {
     Vec3f end;
 } Sweep;
 void resetSweepContacts(void);
-void func_80234CE8(Vec3f *, f32);
+void querySweepContacts(Vec3f *, f32);
 void runSweepMove(Sweep *, f32);
 void setYRotationMatrix(f32);
 void func_802657F8(void);
@@ -56,7 +56,7 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     resetSweepContacts();
-    func_80234CE8(&levelTarget.pos, D_800453D8.radius);
+    querySweepContacts(&levelTarget.pos, D_800453D8.radius);
     func_802657F8();
     runSweepMove(&D_800453D8, 0.0f);
     levelTarget.pos.x = D_800453D8.end.x;
@@ -72,7 +72,7 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     resetSweepContacts();
-    func_80234CE8(&levelTarget.pos, D_800453D8.radius);
+    querySweepContacts(&levelTarget.pos, D_800453D8.radius);
     func_802657F8();
     runSweepMove(&D_800453D8, 0.0f);
     levelTarget.pos.x = D_800453D8.end.x;

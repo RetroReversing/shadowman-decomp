@@ -36,8 +36,8 @@ void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
-extern Texture *glowTexture;
+f32 effectRampScale(void *, f32, f32);
+extern Texture *gGlowEffectHandle;
 extern s32 D_8002C7A4;
 
 void func_802A9D24(Effect *arg0) {
@@ -74,15 +74,15 @@ void func_802A9D24(Effect *arg0) {
     draw.zero6C = 0;
     draw.zero68 = 0;
     draw.alpha = 0xFF;
-    draw.scale = func_802A65D0(arg0, 1.0f, 0.95f);
+    draw.scale = effectRampScale(arg0, 1.0f, 0.95f);
     makeDirectionMatrix(arg0->rotation, draw.transform);
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
         func_8025DCDC(alpha, alpha, alpha, alpha);
         drawEffectObject(&draw, 6, 0x46, -1);
     }
-    glowTexture = (Texture *)effectGetHandle(0xC);
-    if (glowTexture == NULL) {
+    gGlowEffectHandle = (Texture *)effectGetHandle(0xC);
+    if (gGlowEffectHandle == NULL) {
         return;
     }
     trail = arg0->trail;
@@ -141,14 +141,14 @@ void func_802A9D24(Effect *arg0) {
         }
         verts[i].flag = 0;
         verts[i].s = 0;
-        verts[i].t = (s32)(t * glowTexture->height) << 6;
+        verts[i].t = (s32)(t * gGlowEffectHandle->height) << 6;
         verts[i].r = 0;
         verts[i].g = r0;
         verts[i].b = g0;
         verts[i].a = b1;
         verts[i + 1].flag = 0;
-        verts[i + 1].s = glowTexture->width << 6;
-        verts[i + 1].t = (s32)(t * glowTexture->height) << 6;
+        verts[i + 1].s = gGlowEffectHandle->width << 6;
+        verts[i + 1].t = (s32)(t * gGlowEffectHandle->height) << 6;
         verts[i + 1].r = 0;
         verts[i + 1].g = r0;
         verts[i + 1].b = g0;
@@ -160,15 +160,15 @@ void func_802A9D24(Effect *arg0) {
             b1 = 0;
         }
         verts[i + 2].flag = 0;
-        verts[i + 2].s = glowTexture->width << 6;
-        verts[i + 2].t = (s32)(t * glowTexture->height) << 6;
+        verts[i + 2].s = gGlowEffectHandle->width << 6;
+        verts[i + 2].t = (s32)(t * gGlowEffectHandle->height) << 6;
         verts[i + 2].r = 0;
         verts[i + 2].g = r1;
         verts[i + 2].b = g1;
         verts[i + 2].a = b1;
         verts[i + 3].flag = 0;
         verts[i + 3].s = 0;
-        verts[i + 3].t = (s32)(t * glowTexture->height) << 6;
+        verts[i + 3].t = (s32)(t * gGlowEffectHandle->height) << 6;
         verts[i + 3].r = 0;
         verts[i + 3].g = r1;
         verts[i + 3].b = g1;
@@ -177,5 +177,5 @@ void func_802A9D24(Effect *arg0) {
         g -= dg;
         b -= db;
     }
-    drawTexturedPolyStrip(verts, count, 4, &glowTexture->image, &arg0->origin);
+    drawTexturedPolyStrip(verts, count, 4, &gGlowEffectHandle->image, &arg0->origin);
 }

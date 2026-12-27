@@ -1,7 +1,7 @@
 void *allocZeroed(s32, s32, s32);
 void *allocZeroedBlock(s32, s32, s32);
-void freeBlock(void *);
-void *func_80104C50(s32, s16);
+void freeSlotById(void *);
+void *initRncDecoder(s32, s16);
 void closeFile(void *);
 void streamRead(void *, s32, s32, void *);
 u16 readStreamS16(void *);
@@ -49,7 +49,7 @@ typedef struct {
     } else {
         model = allocZeroedBlock(sizeof(Model_8023CA64), 2, 0);
     }
-    stream = func_80104C50(owner->unk10, owner->unk14);
+    stream = initRncDecoder(owner->unk10, owner->unk14);
     readStreamU32(stream);
     model->numVerts = readStreamS16(stream);
     model->numParts = readStreamS16(stream);
@@ -85,7 +85,7 @@ typedef struct {
     for (i = 0; i < D_8002D440; i++) {
         model->tris[i] = rawTris[model->ids[i]];
     }
-    freeBlock(rawTris);
+    freeSlotById(rawTris);
     closeFile(stream);
     owner->model = model;
 }

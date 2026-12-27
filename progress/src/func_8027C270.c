@@ -51,26 +51,26 @@ typedef struct {
 
 extern Actor *gPlayerActor;
 extern Cam *gPlayerMotion;
-extern f32 D_8005E9E0;
+extern f32 zoneFloorY;
 extern S_D_80075568_Layout levelTarget;
 extern Rec212 gWeaponTable[];
 
 s32 randomInt(void);
-s32 func_8026F760(f32);
-s32 func_8026FD80(f32, s32);
+s32 spawnPlayerSurfaceEffect(f32);
+s32 updatePlayerStateInRadius(f32, s32);
 void setPlayerState(u8);
-void func_80270E0C(f32);
-s32 func_80271F88(s32, s32);
-void func_80272314(s16, s32);
-u16 func_80273800(void);
-void func_8023204C(f32, f32, f32);
-u8 func_8026F8FC(void);
+void addPlayerHeading(f32);
+s32 requestPlayerTargetChangeDefault(s32, s32);
+void maybeSetPlayerState(s16, s32);
+u16 getWeaponLevel(void);
+void findZoneAtPoint(f32, f32, f32);
+u8 tryPlayerSweepShot(void);
 void updatePlayerDamage(void);
-void func_80273E28(void);
-void func_8027CBC8(void);
+void integratePlayerMotion(void);
+void updatePlayerAimTimer(void);
 void selectPlayerState(s32, s32, s32, s32);
 void func_802705B8(s32);
-void func_80277400(s32);
+void tryCompletePlayerTurn(s32);
 f64 fabs(f64);
 
 void func_8027C270(void) {
@@ -81,11 +81,11 @@ void func_8027C270(void) {
 
     if (gPlayerActor->mAE-- <= 0) {
         gPlayerActor->mAE = 20;
-        func_8023204C(gPlayerMotion->m24, gPlayerMotion->m28, gPlayerMotion->m2C);
-        gPlayerActor->mB4 = D_8005E9E0 - *(f32 *)0x214630;
+        findZoneAtPoint(gPlayerMotion->m24, gPlayerMotion->m28, gPlayerMotion->m2C);
+        gPlayerActor->mB4 = zoneFloorY - *(f32 *)0x214630;
         return;
     }
-    if (func_8026F8FC() == 0) {
+    if (tryPlayerSweepShot() == 0) {
         return;
     }
     if (gPlayerMotion->m28 > gPlayerActor->mB4) {
@@ -97,10 +97,10 @@ void func_8027C270(void) {
         selectPlayerState(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(gWeaponTable[gPlayerActor->m40].m2C, 2);
+        updatePlayerStateInRadius(gWeaponTable[gPlayerActor->m40].m2C, 2);
         return;
     case 2:
-        func_80271F88(0, 0);
+        requestPlayerTargetChangeDefault(0, 0);
         if (gPlayerActor->m3C == 4) {
             c = gPlayerMotion;
             b = &levelTarget;
@@ -145,10 +145,10 @@ void func_8027C270(void) {
         gPlayerActor->m54 = 10;
         break;
     case 5:
-        func_80277400(2);
+        tryCompletePlayerTurn(2);
         break;
     case 3:
-        func_80270E0C((f32)(randomInt() & 7));
+        addPlayerHeading((f32)(randomInt() & 7));
         gPlayerActor->m54 = 10;
         setPlayerState(2);
         break;
@@ -162,7 +162,7 @@ void func_8027C270(void) {
             }
             gPlayerActor->mA0 = randomInt() % 3 + 15;
         } else if (--gPlayerActor->mA0 > 0) {
-            func_80270E0C(gPlayerActor->m9E);
+            addPlayerHeading(gPlayerActor->m9E);
         } else {
             gPlayerActor->m92 = 0;
             setPlayerState(2);
@@ -214,15 +214,15 @@ void func_8027C270(void) {
     case 25:
         gPlayerActor->m9E = (randomInt() & 0x18) - 12;
         gPlayerActor->mA0 = (randomInt() & 0xA) + 10;
-        func_80272314(0x7F, 0x17);
+        maybeSetPlayerState(0x7F, 0x17);
         break;
     }
     if (gPlayerActor->mAA != 0) {
         gPlayerActor->mAA--;
     } else {
-        kind = func_80273800();
+        kind = getWeaponLevel();
         if (kind != 0 && fabs(gPlayerMotion->m28 - levelTarget.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(gWeaponTable[gPlayerActor->m40].m10) == 1) {
+            if ((u8)spawnPlayerSurfaceEffect(gWeaponTable[gPlayerActor->m40].m10) == 1) {
                 if (kind == 1) {
                     gPlayerActor->mAA = 60;
                 }
@@ -261,8 +261,8 @@ void func_8027C270(void) {
         gPlayerActor->m9C = 50;
     }
     gPlayerActor->m10C[0xE] |= 0x60;
-    func_80273E28();
-    func_8027CBC8();
+    integratePlayerMotion();
+    updatePlayerAimTimer();
     if (gPlayerActor->m39 != 0) {
         setPlayerState(0xF);
     }

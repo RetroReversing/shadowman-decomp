@@ -9,9 +9,9 @@ typedef struct {
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 Vert *allocTrailVertices(s32);
-void func_8022E6D0(Vert *, s32, s32, Particle *);
+void drawParticleQuad(Vert *, s32, s32, Particle *);
 Frame *effectGetHandle(s32);
-extern Frame *glowTexture;
+extern Frame *gGlowEffectHandle;
 extern Timer pendingLevel;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
@@ -33,8 +33,8 @@ extern Timer pendingLevel;
         particle->frame = (s32) (particle->maxLife - 1.0f);
         particle->life = 0.0f;
     }
-    glowTexture = effectGetHandle(0x2D);
-    if (glowTexture != NULL) {
+    gGlowEffectHandle = effectGetHandle(0x2D);
+    if (gGlowEffectHandle != NULL) {
         verts = allocTrailVertices(4);
         if (verts != NULL) {
             frame = particle->frame;
@@ -60,22 +60,22 @@ extern Timer pendingLevel;
                 color = PACK(a, a, a, a);
             }
             verts[0].flag = 0;
-            verts[0].s = glowTexture[frame].w << 6;
+            verts[0].s = gGlowEffectHandle[frame].w << 6;
             verts[0].t = 0;
             verts[0].color = color;
             verts[1].flag = 0;
-            verts[1].s = glowTexture[frame].w << 6;
-            verts[1].t = glowTexture[frame].h << 6;
+            verts[1].s = gGlowEffectHandle[frame].w << 6;
+            verts[1].t = gGlowEffectHandle[frame].h << 6;
             verts[1].color = color;
             verts[2].flag = 0;
             verts[2].s = 0;
-            verts[2].t = glowTexture[frame].h << 6;
+            verts[2].t = gGlowEffectHandle[frame].h << 6;
             verts[2].color = color;
             verts[3].flag = 0;
             verts[3].t = 0;
             verts[3].s = 0;
             verts[3].color = color;
-            func_8022E6D0(verts, frame, (particle->flags & 2) ? 6 : 0x46, particle);
+            drawParticleQuad(verts, frame, (particle->flags & 2) ? 6 : 0x46, particle);
         }
     }
 }

@@ -1,4 +1,4 @@
-f32 func_8011BA50(f32, f32);
+f32 powFloat(f32, f32);
 extern u16 D_80000324;
 extern u8 gIntensityTable[];
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
@@ -10,7 +10,7 @@ extern u8 gIntensityTable[];
         if (index < 5) {
             gIntensityTable[index] = (u32) MIN(slope * (index * 0.003921569f) * 255.0f, 255.0f);
         } else {
-            gIntensityTable[index] = (u32) MIN((func_8011BA50(index * 0.003921569f, slope * 0.1f) * 1.099f - 0.099f) * 255.0f, 255.0f);
+            gIntensityTable[index] = (u32) MIN((powFloat(index * 0.003921569f, slope * 0.1f) * 1.099f - 0.099f) * 255.0f, 255.0f);
         }
     }
 }

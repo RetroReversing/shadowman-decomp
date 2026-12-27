@@ -1,7 +1,7 @@
 /* current candidate baseline */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
-M2C_UNK func_8022F9D8(s32);
+M2C_UNK updateCacheEntry(s32);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 #define sp18 (*(f32 *)(sp + 0x0))
 #define sp1C (*(f32 *)(sp + 0x4))
@@ -59,12 +59,12 @@ block_11:
         M2C_FIELD(temp_a0_2, s16 *, 0x2A) = 0;
         if (temp_v1_3 != -1) {
             M2C_FIELD(temp_a0_2, u16 *, 0x18) = (u16) M2C_FIELD(((temp_v1_3 * 0x38) + M2C_FIELD(holder, s32 *, 0x30)), u16 *, 0x30);
-            func_8022F9D8(M2C_FIELD(holder, s32 *, 0x34) + (M2C_FIELD(((M2C_FIELD(temp_a0_2, s16 *, 0) * 0x38) + M2C_FIELD(holder, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
+            updateCacheEntry(M2C_FIELD(holder, s32 *, 0x34) + (M2C_FIELD(((M2C_FIELD(temp_a0_2, s16 *, 0) * 0x38) + M2C_FIELD(holder, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
             var_v0_2 = slot * 2;
             if (slot == 2) {
                 temp_v1_4 = M2C_FIELD(holder, s16 *, 0x22);
                 if (temp_v1_4 != -1) {
-                    func_8022F9D8(M2C_FIELD(holder, s32 *, 0x34) + (M2C_FIELD(((temp_v1_4 * 0x38) + M2C_FIELD(holder, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
+                    updateCacheEntry(M2C_FIELD(holder, s32 *, 0x34) + (M2C_FIELD(((temp_v1_4 * 0x38) + M2C_FIELD(holder, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
                     temp_a1 = M2C_FIELD(holder, s32 *, 0x30);
                     temp_a1_2 = M2C_FIELD(holder, s32 *, 0x34);
                     temp_v0_4 = M2C_FIELD(((M2C_FIELD(((M2C_FIELD(holder, s16 *, 0x22) * 0x38) + temp_a1), s16 *, 0x2C) * 0xC) + temp_a1_2), void **, 8);

@@ -24,7 +24,7 @@ extern struct {
 } D_80075598;
 extern s32 gFragDecaySteps;
 extern f32 cameraLerpDivisor;
-extern s32 cameraTargetIndex, cameraFrame, cameraMode;
+extern s32 cameraTargetIndex, cameraFrame, cameraTierUpFlag;
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 void getLookAngles(f32 *, f32 *, f32 *);
@@ -36,7 +36,7 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
 }
 
 static inline Player64180 *player64180(void) { return &levelTarget; }
-/* Per-frame camera update: picks the desired eye position and look target for cameraMode, eases the camera toward it, and writes look angles to camera->output. */ void updateCameraOrbit(Camera64180 *camera) {
+/* Per-frame camera update: picks the desired eye position and look target for cameraTierUpFlag, eases the camera toward it, and writes look angles to camera->output. */ void updateCameraOrbit(Camera64180 *camera) {
     Vec64180 desired;
     Vec64180 target;
     Vec64180 weights;
@@ -45,7 +45,7 @@ static inline Player64180 *player64180(void) { return &levelTarget; }
     f32 y;
     s32 i;
 
-    switch (cameraMode) {
+    switch (cameraTierUpFlag) {
     case 0:
         amplitude = cosRadians((f32)(cameraFrame + 30) * 0.008726647f) * 75.0f + 125.0f;
         desired.x = player64180()->target.x + amplitude * sinRadians((f32)(cameraFrame + 180) * 0.017453294f);

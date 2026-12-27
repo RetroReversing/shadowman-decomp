@@ -40,7 +40,7 @@ typedef struct { u8 pad0[8]; O8024B914 *obj; } A8024B914;
         }
         break;
     case 2:
-        obj->f1C += gFragVelocityScale;
+        obj->f1C += gMotionStep;
         if (data->fC + *(f32 *)0x202E78 <= obj->f1C) {
             data->state = 1;
             obj->f1C = data->fC + *(f32 *)0x202E78;

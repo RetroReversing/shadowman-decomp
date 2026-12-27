@@ -55,7 +55,7 @@ extern Vec3f effectAnchorPos;
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
 void applyActorScale(void *);
-void func_8025D79C(s32);
+void loadActiveSkinModel(s32);
 
 /* Drives a height platform through its phases: idle until event 3 starts a
  * step, then it moves to the next height, plays its sounds, and returns. */
@@ -158,7 +158,7 @@ void updateHeightStepper(StepperNode *node)
         state->timer = 0x15E;
         anchor->surface = surfaces.surface[state->row][state->column];
         actor->surface = surfaces.surface[state->row][state->column];
-        func_8025D79C(surfaces.surface[state->row][state->column]);
+        loadActiveSkinModel(surfaces.surface[state->row][state->column]);
         playPositionalSound(0x162, (s32)&anchor->pos, 0);
         heightSoundHandle = playPositionalSound(0x160, (s32)&anchor->pos, 1);
         break;

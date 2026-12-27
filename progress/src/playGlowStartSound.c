@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playPositionalSound();
-s32 func_80268E6C();
+s32 dispatchSlotHandler();
 extern u16 gEffectFlags;
 extern char stepperSoundPos[];
 
-void playGlowStartSound(s32 arg0, f32 arg1) {
+/* Plays the glow ignition sound at the stepper position, then sends the volume (0-100) to dispatch slot 1; skipped when effect flag 4 is set. */ void playGlowStartSound(s32 glow, f32 volume) {
     if (!(gEffectFlags & 4)) {
         playPositionalSound(0xE6, stepperSoundPos, 0);
-        func_80268E6C(1, (s32) (arg1 * *(f32 *)0x20B438));
+        dispatchSlotHandler(1, (s32) (volume * *(f32 *)0x20B438));
     }
 }

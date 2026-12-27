@@ -13,14 +13,14 @@ typedef struct
   s32 ids[4];
 } Ent_925D8;
 extern Hdr_925D8 gPathNodeHeader;
-extern Ent_925D8 *pathNodes;
+extern Ent_925D8 *pathNodeArray;
 extern u8 gPathNodeMagic[];
-s32 func_80104C50(s32 *, s32);
+s32 initRncDecoder(s32 *, s32);
 u32 streamRead(void *, s32, u32, s32);
 s32 func_8011C020(void *, void *, s32);
 s32 closeFile(s32);
 s32 allocZeroedBlock(s32, s32, s32);
-s32 freeBlock(s32);
+s32 freeSlotById(s32);
 void pathNodeHasLink(s32, u32);
 /* Loads the path node table from an archive entry: checks the header, reads the nodes, moves unused (-1) link slots to the end, and links each neighbour back to its node. */ s32 loadPathNodes(s32 *archive, s16 entryIndex)
 {
@@ -30,7 +30,7 @@ void pathNodeHasLink(s32, u32);
   s32 swapped;
   s32 tmpId;
   Ent_925D8 *node;
-  file = func_80104C50(archive, entryIndex);
+  file = initRncDecoder(archive, entryIndex);
   if (file == 0)
   {
     return 0;
@@ -43,16 +43,16 @@ void pathNodeHasLink(s32, u32);
       return 0;
     }
     gPathNodeHeader.unk10 = gPathNodeHeader.count;
-    pathNodes = (Ent_925D8 *) allocZeroedBlock(gPathNodeHeader.count * 0x34, 2, 0);
-    if (streamRead(pathNodes, 0x34, gPathNodeHeader.count, file) != gPathNodeHeader.count)
+    pathNodeArray = (Ent_925D8 *) allocZeroedBlock(gPathNodeHeader.count * 0x34, 2, 0);
+    if (streamRead(pathNodeArray, 0x34, gPathNodeHeader.count, file) != gPathNodeHeader.count)
     {
       do
       {
         closeFile(file);
       }
       while (0);
-      freeBlock((s32) pathNodes);
-      pathNodes = NULL;
+      freeSlotById((s32) pathNodeArray);
+      pathNodeArray = NULL;
       return 0;
     }
     closeFile(file);
@@ -60,7 +60,7 @@ void pathNodeHasLink(s32, u32);
         u32 sortNodeIndex;
         for (sortNodeIndex = 0; sortNodeIndex < gPathNodeHeader.count; sortNodeIndex++)
         {
-          node = &pathNodes[sortNodeIndex];
+          node = &pathNodeArray[sortNodeIndex];
           do
           {
             swapped = 0;
@@ -94,9 +94,9 @@ void pathNodeHasLink(s32, u32);
     {
       for (linkSlot = 0; linkSlot < 4; linkSlot++)
       {
-        if (pathNodes[nodeIndex].ids[linkSlot] != (-1))
+        if (pathNodeArray[nodeIndex].ids[linkSlot] != (-1))
         {
-          pathNodeHasLink(pathNodes[nodeIndex].ids[linkSlot], nodeIndex);
+          pathNodeHasLink(pathNodeArray[nodeIndex].ids[linkSlot], nodeIndex);
         }
       }
 

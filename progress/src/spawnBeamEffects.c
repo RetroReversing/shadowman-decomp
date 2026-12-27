@@ -1,10 +1,10 @@
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void buildRotationMatrixFromAngles(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
 s32 makeDirectionMatrix(void *, f32 (*)[3]);
-f32 func_802A65D0(void *, f32, f32);
+f32 effectRampScale(void *, f32, f32);
 extern s32 D_8002C874;
 extern s32 D_8002C884;
 typedef struct { f32 x, y, z; } F32x3;
@@ -62,7 +62,7 @@ void spawnBeamEffects(void *arg0)
         f.unk78 = 0;
         f.alpha = 0xFF;
         f.effectHandle = effectGetHandle(D_8002C884);
-        f.scale = func_802A65D0(a, 1.0f, 0.95f);
+        f.scale = effectRampScale(a, 1.0f, 0.95f);
         makeDirectionMatrix(&a->startDir, f.rotMatrix);
         if (f.effectHandle != 0) {
             drawEffectObject(f.displayBuf, 2, 6, -1);
@@ -110,13 +110,13 @@ void spawnBeamEffects(void *arg0)
             f.effectHandle = effectGetHandle(D_8002C874);
             scale = *(f32 *)0x216A8C;
             f.scale = scale - ((a->elapsed / a->duration) * scale);
-            func_8025DAB8(&f.to.x, f.rotMatrix);
+            buildRotationMatrixFromAngles(&f.to.x, f.rotMatrix);
             func_8025DCDC(level, level, level, level);
             drawEffectObject(f.displayBuf, 6, 0x46, -1);
             f.to.x = f.to.x + *(f32 *)0x216A90;
             f.to.y = f.to.y + *(f32 *)0x216A90;
             f.to.z = f.to.z + *(f32 *)0x216A90;
-            func_8025DAB8(&f.to.x, f.rotMatrix);
+            buildRotationMatrixFromAngles(&f.to.x, f.rotMatrix);
             drawEffectObject(f.displayBuf, 6, 0x46, -1);
         }
     }

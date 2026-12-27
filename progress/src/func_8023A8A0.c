@@ -47,17 +47,17 @@ typedef struct {
 void *allocZeroed();
 void *allocZeroedBlock();
 void func_80104458();
-s32 func_80104C50();
+s32 initRncDecoder();
 void closeFile();
 s32 func_80104EB0();
 void streamRead();
 void computeModelBounds();
-void func_80232DD0();
-void func_80232E84();
-void func_8023301C();
-void func_80233094();
-void func_802330F0();
-void func_8023317C();
+void readDeltaVertices();
+void readEntityRecords();
+void readStreamShortVectors();
+void readStreamS16Pairs();
+void readEntityRecordTable();
+void readScaledStreamRows();
 s8 readStreamU8();
 s16 readStreamS16();
 s32 readStreamU32();
@@ -65,7 +65,7 @@ void func_8023A208();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
 extern s32 entityStream;
-extern s32 D_800619D0;
+extern s32 vertexCount;
 extern u8 D_8007DB7D;
 
 void func_8023A8A0(Holder *arg0, u8 arg1) {
@@ -101,7 +101,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         return;
     }
     func_80104458(arg0->m10, arg0->m14);
-    r = func_80104C50(arg0->m10, arg0->m14);
+    r = initRncDecoder(arg0->m10, arg0->m14);
     tag = readStreamU32(r);
     if (tag == 0x454D7063) {
         func_8023A208(arg0, r);
@@ -129,8 +129,8 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     d = readStreamS16(r);
     e = readStreamS16(r);
     f = readStreamS16(r);
-    if (D_800619D0 < b && D_8007DB7D == 0) {
-        D_800619D0 = b;
+    if (vertexCount < b && D_8007DB7D == 0) {
+        vertexCount = b;
     }
     switch (flag) {
     case 0:
@@ -186,14 +186,14 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     saved = entityStream;
     entityStream = r;
-    func_80232E84(obj->m14, obj->m30);
-    func_8023301C(obj->m20, obj->m36);
-    func_8023317C(obj->m1C, obj->m34);
-    func_802330F0(obj->m28, obj->m3A);
-    func_80233094(obj->m24, obj->m38);
+    readEntityRecords(obj->m14, obj->m30);
+    readStreamShortVectors(obj->m20, obj->m36);
+    readScaledStreamRows(obj->m1C, obj->m34);
+    readEntityRecordTable(obj->m28, obj->m3A);
+    readStreamS16Pairs(obj->m24, obj->m38);
     if (flag == 0) {
         obj->parts = NULL;
-        func_80232DD0(obj->m18, obj->m32);
+        readDeltaVertices(obj->m18, obj->m32);
     } else {
         readStreamU32(r);
         if (arg1) {
@@ -219,7 +219,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts[i].count = obj->parts->count;
             if (obj->parts[i].flags & 1) {
                 obj->parts[i].p8 = ptr;
-                func_80232DD0(obj->parts[i].p8, obj->m32);
+                readDeltaVertices(obj->parts[i].p8, obj->m32);
                 ptr += obj->m32 * 6;
             }
         }

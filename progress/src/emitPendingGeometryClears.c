@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8005387C;
-extern void *D_80056998;
-extern void *D_800569A4;
-extern s32 gPendingGeometryFlags;
+extern void *gfxDlMain;
+extern void *gfxDlOverlay;
+extern void *gfxDlPrimary;
+extern s32 gPendingGeometryClear;
 
 /* Queues G_GEOMETRYMODE clear commands for pending geometry flags into the display lists selected by the bits of flags. */
 void emitPendingGeometryClears(s32 flags) {
@@ -31,16 +31,16 @@ void emitPendingGeometryClears(s32 flags) {
 
     if (flags & 9) {
         clearBits = 0;
-        if ((flags & 1) && (gPendingGeometryFlags & 1)) {
+        if ((flags & 1) && (gPendingGeometryClear & 1)) {
             clearBits = 0x400;
-            gPendingGeometryFlags &= ~1;
+            gPendingGeometryClear &= ~1;
         }
-        if ((flags & 8) && (gPendingGeometryFlags & 8)) {
+        if ((flags & 8) && (gPendingGeometryClear & 8)) {
             clearBits |= 0x20000;
-            gPendingGeometryFlags &= ~8;
+            gPendingGeometryClear &= ~8;
         }
         if (clearBits != 0) {
-            __base_D_8005387C = &D_8005387C;
+            __base_D_8005387C = &gfxDlMain;
             packet = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_8005387C)++;
             M2C_FIELD(packet, s32 *, 0) = (s32) ((~clearBits & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(packet, s32 *, 4) = 0;
@@ -48,16 +48,16 @@ void emitPendingGeometryClears(s32 flags) {
     }
     if (flags & 0x12) {
         clearBits2 = 0;
-        if ((flags & 2) && (gPendingGeometryFlags & 2)) {
+        if ((flags & 2) && (gPendingGeometryClear & 2)) {
             clearBits2 = 0x400;
-            gPendingGeometryFlags &= ~2;
+            gPendingGeometryClear &= ~2;
         }
-        if ((flags & 0x10) && (gPendingGeometryFlags & 0x10)) {
+        if ((flags & 0x10) && (gPendingGeometryClear & 0x10)) {
             clearBits2 |= 0x20000;
-            gPendingGeometryFlags &= ~0x10;
+            gPendingGeometryClear &= ~0x10;
         }
         if (clearBits2 != 0) {
-            __base_D_80056998 = &D_80056998;
+            __base_D_80056998 = &gfxDlOverlay;
             packet2 = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_80056998)++;
             M2C_FIELD(packet2, s32 *, 0) = (s32) ((~clearBits2 & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(packet2, s32 *, 4) = 0;
@@ -65,16 +65,16 @@ void emitPendingGeometryClears(s32 flags) {
     }
     if (flags & 0x24) {
         clearBits3 = 0;
-        if ((flags & 4) && (gPendingGeometryFlags & 4)) {
+        if ((flags & 4) && (gPendingGeometryClear & 4)) {
             clearBits3 = 0x400;
-            gPendingGeometryFlags &= ~4;
+            gPendingGeometryClear &= ~4;
         }
-        if ((flags & 0x20) && (gPendingGeometryFlags & 0x20)) {
+        if ((flags & 0x20) && (gPendingGeometryClear & 0x20)) {
             clearBits3 |= 0x20000;
-            gPendingGeometryFlags &= ~0x20;
+            gPendingGeometryClear &= ~0x20;
         }
         if (clearBits3 != 0) {
-            __base_D_800569A4 = &D_800569A4;
+            __base_D_800569A4 = &gfxDlPrimary;
             packet3 = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_800569A4)++;
             M2C_FIELD(packet3, s32 *, 0) = (s32) ((~clearBits3 & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(packet3, s32 *, 4) = 0;

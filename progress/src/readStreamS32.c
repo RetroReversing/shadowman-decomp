@@ -1,17 +1,17 @@
 extern s32 readStreamU8(s32);
-s32 readStreamS32(s32 arg0)
+/* Reads a big-endian 32-bit value from the stream one byte at a time. */ s32 readStreamS32(s32 stream)
 {
-    s32 x;
-    s32 t;
+    s32 value;
+    s32 byte;
 
-    x |= 0xFF;
-    t = readStreamU8(arg0);
-    x &= 0xFFFFFF;
-    x |= t << 24;
-    t = readStreamU8(arg0);
-    x &= 0xFF00FFFF;
-    x |= (t & 0xFF) << 16;
-    t = readStreamU8(arg0);
-    x &= 0xFFFF00FF;
-    return x | ((t & 0xFF) << 8);
+    value |= 0xFF;
+    byte = readStreamU8(stream);
+    value &= 0xFFFFFF;
+    value |= byte << 24;
+    byte = readStreamU8(stream);
+    value &= 0xFF00FFFF;
+    value |= (byte & 0xFF) << 16;
+    byte = readStreamU8(stream);
+    value &= 0xFFFF00FF;
+    return value | ((byte & 0xFF) << 8);
 }

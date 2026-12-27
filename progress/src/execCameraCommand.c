@@ -7,12 +7,12 @@ typedef struct { s32 unk0; s32 unk4; s32 unk8; P4058 *unkC; s32 unk10; } G4058;
 typedef struct { u8 pad0[0x1F4]; V4058 unk1F4; u8 pad200[0x17C]; s32 unk37C; } S4058;
 extern u32 viewMode;
 extern s32 D_8007C2D4;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 extern s32 D_800458F4;
 extern G4058 *D_8007C440;
-extern E4058 D_80045930[];
+extern E4058 effectRequestSlots[];
 extern S4058 cameraState;
-extern s32 D_80030C74;
+extern s32 slotPhase;
 void func_80263DC8(s32, s32, f32, f32, f32, f32);
 
 static __inline__ void rot4058(V4058 *in, M4058 *m, V4058 *out)
@@ -36,7 +36,7 @@ s32 __repair_phase_p;
     s32 toIdx;
 
     do { viewMode = cmd[1]; } while (0);
-    D_800753E4 = 4;
+    activeCameraMode = 4;
     switch ((u32)cmd[1]) {
     case 1:
         D_8007C2D4 = cmd[2];
@@ -50,7 +50,7 @@ s32 __repair_phase_p;
         break;
     case 3:
         __repair_phase_p = cmd[2];
-        table = D_80045930;
+        table = effectRequestSlots;
         entry = table + __repair_phase_p;
         cameraState.unk37C = __repair_phase_p;
         offset.x = cmd[3];
@@ -63,7 +63,7 @@ s32 __repair_phase_p;
         cameraState.unk1F4.x = offset.x + rotated.x;
         cameraState.unk1F4.y = offset.y + rotated.y;
         cameraState.unk1F4.z = offset.z + rotated.z;
-        D_80030C74 = 2;
+        slotPhase = 2;
         break;
     case 0:
     case 4:

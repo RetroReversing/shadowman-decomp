@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playPositionalSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK pushNearbyObjects(void *, f32);             /* extern */
-M2C_UNK func_8026E4CC(void *, M2C_UNK);             /* extern */
-extern f32 gFragVelocityScale;
+M2C_UNK recordObjImpact(void *, M2C_UNK);             /* extern */
+extern f32 gMotionStep;
 
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { s32 f0; s32 f4; u8 pad_8[0x4]; s32 fC; s32 f10; u8 pad_14[0x4]; s32 f18; s32 f1C; } PtrRec_temp_s1;
@@ -56,13 +56,13 @@ state0:
 state1:
     M2C_FIELD(mover, __repair_words3 *, 0x24) = *(__repair_words3 *) ((s8 *) state + 0x10);
     if (M2C_FIELD(mover, s16 *, 0x7A) == stateId) {
-        func_8026E4CC(mover, 0x7F);
+        recordObjImpact(mover, 0x7F);
         ((PtrRec_temp_s1 *) state)->f0 = 2;
         playPositionalSound(-1, mover + 0x24, 0);
     }
     return;
 state2:
-    __repair_temp_fv1_1 = M2C_FIELD(mover, f32 *, 0x28) + ((f32) ((PtrRec_temp_s1 *) state)->f1C * gFragVelocityScale);
+    __repair_temp_fv1_1 = M2C_FIELD(mover, f32 *, 0x28) + ((f32) ((PtrRec_temp_s1 *) state)->f1C * gMotionStep);
     M2C_FIELD(mover, f32 *, 0x28) = __repair_temp_fv1_1;
     temp_fv0 = M2C_FIELD(state, f32 *, 8);
     if (temp_fv0 <= __repair_temp_fv1_1) {

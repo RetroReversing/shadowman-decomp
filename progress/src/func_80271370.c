@@ -4,8 +4,8 @@ void buildObjectPoseMatrixAlt(void *, void *, void *);      /* extern */
 s32 sweepSegmentFiltered(f32 *, f32 *, f32);           /* extern */
 void setPlayerState(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
-f32 func_802738C8(Vec3f71370, f32, f32);
-void func_802776D8(s32);
+f32 probeSweepGroundHeight(Vec3f71370, f32, f32);
+void turnPlayerToTarget(s32);
 typedef struct {
     u8 pad0[0xD];
     u8 unk0D;
@@ -213,7 +213,7 @@ void func_80271370(void) {
     sweepStartOnlyMode = 0;
     if (!(gPlayerActor->unk10C->unk1C & 0x20)) {
         temp_f22 = 1.0f;
-        temp_f0_5 = func_802738C8(*(Vec3f71370 *)&gPlayerMotion->unk24, 0.0f, temp_f22);
+        temp_f0_5 = probeSweepGroundHeight(*(Vec3f71370 *)&gPlayerMotion->unk24, 0.0f, temp_f22);
         temp_v1_4 = gPlayerMotion;
         temp_v1_4->unk24 = gPlayerActor->unk70;
         temp_v1_4->unk28 = gPlayerActor->unk74;
@@ -267,7 +267,7 @@ void func_80271370(void) {
             }
             gPlayerActor->unk3E = 0;
             gPlayerActor->unk3D = 0x28;
-            func_802776D8(0xF);
+            turnPlayerToTarget(0xF);
             gPlayerActor->unk54 = (u8) gWeaponTable[gPlayerActor->unk40].unk45;
             gPlayerActor->unk14 = 0x32;
             if (gPlayerActor->unk48 & 8) {
@@ -279,7 +279,7 @@ void func_80271370(void) {
             }
             return;
         }
-        func_802776D8(5);
+        turnPlayerToTarget(5);
         gPlayerActor->unk54 = (u8) gWeaponTable[gPlayerActor->unk40].unk45;
         if ((gPlayerActor->unk48 & 8) && (gPlayerActor->unk4C > 0)) {
             gPlayerActor->unk54 = 0x14U;

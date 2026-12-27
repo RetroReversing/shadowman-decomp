@@ -3,9 +3,9 @@ typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent65F64;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65F64 *table; } Hdr65F64;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65F64;
 void memsetBytes(void *, s32, s32);
-s32 func_80108B30(void);
+s32 musicCueReached(void);
 s32 func_80109DB4(s32);
-s32 func_8022B114(s32, f32, f32, s32);
+s32 queueEffectMessage(s32, f32, f32, s32);
 void transformPointByMatrix(void *, s32, void *, void *);
 void sweepSegmentAgainstMesh(void *, void *, f32);
 void aimSlotAtLockOnTarget(s32, void *, void *);
@@ -15,19 +15,19 @@ void setSlotEffectFlag(s32, s32);
 s32 spawnEffectNode(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
 void playSpiritSound(void *, s32);
 extern char D_2179AC[];
-extern s8 D_80030E59;
-extern char D_80030EC0[];
+extern s8 gTrailSpawnPending;
+extern char gTrailSourcePos[];
 extern char D_80030ECC[];
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec65F64 *stepHeightState;
-extern Cam65F64 sweepState;
+extern Cam65F64 gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern Hdr65F64 effectMatrices;
+extern Hdr65F64 animSlotIndices;
 extern char levelTarget[];
 extern char stepperSoundPos[];
 extern f32 D_8007559C[3][3];
-extern Vec65F64 D_8007BB10;
+extern Vec65F64 gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 
 static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
@@ -52,11 +52,11 @@ static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
     switch (slot) {
     case 0:
         aimDir = first;
-        transformPointByMatrix(&effectMatrices, 9, D_80030EC0, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 9, gTrailSourcePos, &spawnPos);
         break;
     case 1:
         aimDir = second;
-        transformPointByMatrix(&effectMatrices, 0xD, D_80030ECC, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 0xD, D_80030ECC, &spawnPos);
         break;
     }
     aimSpeed = *(f32 *)0x20DEDC;
@@ -66,9 +66,9 @@ static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
     if (D_800752D0 != 0) {
         spawnPos = *stepHeightState;
         addSlotMuzzleOffset(&spawnPos.x, slot);
-        spawnVel.x = D_8007BB10.x - spawnPos.x;
-        spawnVel.y = D_8007BB10.y - spawnPos.y;
-        spawnVel.z = D_8007BB10.z - spawnPos.z;
+        spawnVel.x = gProbeHitPos.x - spawnPos.x;
+        spawnVel.y = gProbeHitPos.y - spawnPos.y;
+        spawnVel.z = gProbeHitPos.z - spawnPos.z;
     } else if (gPendingLockOnTargets[slot] != 0) {
         aimSlotAtLockOnTarget(slot, &spawnVel, &spawnPos);
         spawnVel.x *= aimSpeed;
@@ -77,17 +77,17 @@ static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
     } else {
         rot65F64(&spawnVel, D_8007559C, &aimDir);
     }
-    if (!(effectMatrices.table[effectMatrices.idx].flags & 0x20)) {
+    if (!(animSlotIndices.table[animSlotIndices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
-        if (D_800458F0 != 0) {
+        if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &spawnPos, 1.0f);
         } else {
             sweepSegmentAgainstMesh(stepperSoundPos, &spawnPos, 1.0f);
         }
-        if (sweepState.active != 0) {
-            spawnPos.x = sweepState.x;
-            spawnPos.y = sweepState.y;
-            spawnPos.z = sweepState.z;
+        if (gSweepState.active != 0) {
+            spawnPos.x = gSweepState.x;
+            spawnPos.y = gSweepState.y;
+            spawnPos.z = gSweepState.z;
         }
     }
     if (spawnEffectNode(&spawnPos, &spawnVel, D_2179AC, 0, 0, 0) != 0) {
@@ -95,11 +95,11 @@ static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
         loadSlotEffectParams(slot, 1);
         setSlotEffectFlag(slot, 0);
         temp = *(f32 *)0x20DEE0;
-        D_80030E59 = 1;
-        func_8022B114(3, temp, temp, 0);
+        gTrailSpawnPending = 1;
+        queueEffectMessage(3, temp, temp, 0);
         return;
     }
-    if (func_80108B30() == 0) {
+    if (musicCueReached() == 0) {
         func_80109DB4(1);
     }
     playSpiritSound(stepperSoundPos, 0x47);

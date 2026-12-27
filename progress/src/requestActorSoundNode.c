@@ -26,14 +26,14 @@ typedef struct SndNode {
 } SndNode;
 
 void *allocZeroed(s32, s32, s32);
-SndNode *func_802B7354();
+SndNode *allocEffectNode();
 void freeEffectNode(SndNode *, s32);
-s32 func_802BA118(u8, s32);
+s32 lookupKeyedValue(u8, s32);
 s32 func_802BA180(s8);
 extern s32 D_8007AFAC;
 extern s32 gEffectPool;
 extern SndNode *gEffectListHead;
-extern s32 D_8007BD8C;
+extern s32 gEffectNodeCount;
 
 /* Adds a sound node for an actor, or updates the existing node for it, for a request type; returns 1 when the request was accepted. */ s32 requestActorSoundNode(u32 requestType, Actor *soundActor, s32 requestArg) {
     SndNode *cursor;
@@ -68,7 +68,7 @@ extern s32 D_8007BD8C;
             if (gEffectPool == 0) {
                 return 0;
             }
-            node = func_802B7354();
+            node = allocEffectNode();
             radius = 200.0f;
             node->unk16 = 0;
             node->unk18 = 0;
@@ -83,7 +83,7 @@ extern s32 D_8007BD8C;
             node->unk04 = slotIdx;
             slotIdx = func_802BA180(soundActor->unk55);
             if (slotIdx != -1) {
-                slotIdx = func_802BA118(soundActor->unk40, slotIdx);
+                slotIdx = lookupKeyedValue(soundActor->unk40, slotIdx);
                 if (slotIdx != -1) {
                     node->unk0C = slotIdx;
                 }
@@ -92,7 +92,7 @@ extern s32 D_8007BD8C;
             if (gEffectListHead != NULL) {
                 gEffectListHead->prev = node;
             }
-node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
+node->prev = NULL; gEffectListHead = node; gEffectNodeCount++; result = 1;
             break;
         case 6:
         case 7:
@@ -100,7 +100,7 @@ node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
             if (gEffectPool == 0) {
                 return 0;
             }
-            node = func_802B7354();
+            node = allocEffectNode();
             node->unk17 = 1;
             node->owner = soundActor;
             node->unk08 = requestArg;
@@ -131,7 +131,7 @@ node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
             if (gEffectListHead != NULL) {
                 gEffectListHead->prev = node;
             }
-node->prev = NULL; gEffectListHead = node; D_8007BD8C++; result = 1;
+node->prev = NULL; gEffectListHead = node; gEffectNodeCount++; result = 1;
             break;
         default:
             result = 0;
@@ -151,7 +151,7 @@ check:
             node->unk1C = 200.0f;
             slotIdx = func_802BA180(soundActor->unk55);
             if (slotIdx != -1) {
-                slotIdx = func_802BA118(soundActor->unk40, slotIdx);
+                slotIdx = lookupKeyedValue(soundActor->unk40, slotIdx);
                 if (slotIdx != -1) {
                     node->unk0C = slotIdx;
                 }

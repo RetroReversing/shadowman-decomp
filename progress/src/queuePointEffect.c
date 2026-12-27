@@ -9,30 +9,30 @@ typedef struct {
     u8 hdr[8];
     Data9918 data;
 } Node9918;
-Node9918 *func_80239398(s32, s32, s32, u8 *, s32);
-s32 *func_80261408(void);
+Node9918 *appendToPointList(s32, s32, s32, u8 *, s32);
+s32 *getPointListTable(void);
 extern u8 D_1096B0[];
 extern s32 gPointListD;
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern u8 D_8005EA0F;
 
-Node9918 *queuePointEffect(s32 arg0, s32 arg1, u16 arg2) {
+/* Queues a point effect for an object in the active model's point list; effect ids of 0x1FF or above, or a null object, are rejected. */ Node9918 *queuePointEffect(s32 objRef, s32 arg1, u16 effectId) {
     Node9918 *node;
     Data9918 *data;
 
-    if (arg2 >= 0x1FF || arg0 == 0) {
+    if (effectId >= 0x1FF || objRef == 0) {
         return NULL;
     }
-    if (D_8005EA0C == -1) {
-        node = func_80239398(gPointListD, 0, 0, D_1096B0, 0x10);
+    if (activeModelSlot == -1) {
+        node = appendToPointList(gPointListD, 0, 0, D_1096B0, 0x10);
     } else {
-        node = func_80239398(func_80261408()[D_8005EA0C], 0, 0, D_1096B0, 0x10);
+        node = appendToPointList(getPointListTable()[activeModelSlot], 0, 0, D_1096B0, 0x10);
     }
     data = &node->data;
-    data->obj = arg0;
+    data->obj = objRef;
     data->a = 0;
     data->b = 0;
-    data->id = arg2;
+    data->id = effectId;
     data->c = D_8005EA0F;
     return node;
 }

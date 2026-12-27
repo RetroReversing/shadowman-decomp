@@ -21,7 +21,7 @@ typedef struct
 } Rec_func_802AEB60;
 void drawTrailSegment(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
 s32 effectGetHandle(s32);
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 /* Draws a glowing trail through the list's points, one segment at a time, with the segment color faded by the trail's age ratio. Does nothing if the glow texture or points are missing. */
 void drawGlowTrail(Rec_func_802AEB60 *trail)
 {
@@ -38,8 +38,8 @@ void drawGlowTrail(Rec_func_802AEB60 *trail)
     if (list == NULL) {
         return;
     }
-    glowTexture = effectGetHandle(0x26);
-    if (glowTexture == 0 || list->count == 0) {
+    gGlowEffectHandle = effectGetHandle(0x26);
+    if (gGlowEffectHandle == 0 || list->count == 0) {
         return;
     }
     lifetime = trail->unk2C;

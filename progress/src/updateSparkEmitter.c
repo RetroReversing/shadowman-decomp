@@ -23,10 +23,10 @@ typedef union {
     u16 half[2];
 } SavedStateBF94;
 
-extern SavedStateBF94 D_8005EA0C;
+extern SavedStateBF94 activeModelSlot;
 extern EmitterStateBF94 pendingLevel;
 extern u8 D_80036AF0;
-extern void *D_80036B10[];
+extern void *stepperSoundHandles[];
 extern s32 D_800752D0;
 extern s16 D_216BDC[];
 
@@ -35,10 +35,10 @@ void releaseSoundEntry(void *);
 s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-s32 func_80268E6C(s32, s32);
-void func_8029706C(s32, f32 *);
+s32 dispatchSlotHandler(s32, s32);
+void transformEffectPoint(s32, f32 *);
 void spawnSparkle(f32 *, f32 *, f32, f32, s32);
-void *func_8029FB2C(EmitterBF94 *, f32, f32, u8, u8, u8);
+void *spawnSizedParticle(EmitterBF94 *, f32, f32, u8, u8, u8);
 
 /* Runs one frame of a spark emitter: mode 0 spawns sparks while active, mode 1 fades out and stops. */
 void updateSparkEmitter(EmitterBF94 *emitter) {
@@ -53,10 +53,10 @@ void updateSparkEmitter(EmitterBF94 *emitter) {
     f32 timer;
     s32 mode;
     u32 i;
-    u16 saved = D_8005EA0C.half[1];
+    u16 saved = activeModelSlot.half[1];
 
-    D_8005EA0C.word = -1;
-    func_8029706C(emitter->index, emitter->pos);
+    activeModelSlot.word = -1;
+    transformEffectPoint(emitter->index, emitter->pos);
     mode = emitter->mode;
     if (mode == 0)
         goto modeZero;
@@ -72,16 +72,16 @@ modeZero:
     timer = emitter->timer;
     resetTime = *(f32 *)0x215BE4;
     if (timer <= resetTime) {
-        if (func_80268E6C(5, -100) == -100 || state->active == 1) {
+        if (dispatchSlotHandler(5, -100) == -100 || state->active == 1) {
             D_80036AF0 = 1;
-            sounds = D_80036B10;
+            sounds = stepperSoundHandles;
             if (sounds[emitter->index] == NULL) {
                 sounds[emitter->index] = queuePointEffect(emitter, 127, D_216BDC[0]);
             }
             emitter->timer = *(f32 *)0x215BE8;
         } else {
             D_80036AF0 = 0;
-            sounds = D_80036B10;
+            sounds = stepperSoundHandles;
             sound = sounds[emitter->index];
             if (sound != NULL) {
                 releaseSoundEntry(sound);
@@ -122,7 +122,7 @@ modeZero:
             }
         }
     }
-    func_8029FB2C(emitter, 2.0f, emitter->strength * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
+    spawnSizedParticle(emitter, 2.0f, emitter->strength * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
     goto restore;
 
 modeOne:
@@ -132,7 +132,7 @@ modeOne:
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
-    sounds = D_80036B10;
+    sounds = stepperSoundHandles;
     sound = sounds[emitter->index];
     if (sound != NULL) {
         releaseSoundEntry(sound);
@@ -147,5 +147,5 @@ modeOne:
     }
 
 restore:
-    D_8005EA0C.word = (s16)saved;
+    activeModelSlot.word = (s16)saved;
 }

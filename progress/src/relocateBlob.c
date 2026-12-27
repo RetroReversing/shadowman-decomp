@@ -1,19 +1,21 @@
 s32 loadBlobChunk();
-s32 func_80104BF0();
-extern char D_8004AE18[];
-u32 *relocateBlob(s32 arg0, s16 arg1, u32 *arg2) {
-  u32 *s0;
+s32 allocAndLoadBlobEntry();
+extern char gBlobSource[];
+
+/* Loads a blob chunk into dst (or into a new buffer when dst is NULL), then rebases it: each word, which is an offset from the start of the blob, gets the buffer address added. Returns the buffer. */
+u32 *relocateBlob(s32 blobTable, s16 blobIndex, u32 *dst) {
+  u32 *buf;
   s32 i;
-  s32 n;
-  if (arg2 == NULL) {
-    s0 = (u32 *)func_80104BF0(arg0, arg1);
+  s32 wordCount;
+  if (dst == NULL) {
+    buf = (u32 *)allocAndLoadBlobEntry(blobTable, blobIndex);
   } else {
-    s0 = arg2;
-    loadBlobChunk(arg1, s0, arg0, D_8004AE18);
+    buf = dst;
+    loadBlobChunk(blobIndex, buf, blobTable, gBlobSource);
   }
-  n = s0[0] >> 2;
-  for (i = 0; i < n; i++) {
-    s0[i] += (u32)s0;
+  wordCount = buf[0] >> 2;
+  for (i = 0; i < wordCount; i++) {
+    buf[i] += (u32)buf;
   }
-  return s0;
+  return buf;
 }

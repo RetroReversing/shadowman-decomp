@@ -5,13 +5,13 @@ s32 allocZeroedBlock();
 void func_8022F60C(void);
 extern s16 D_2021A0[];
 extern s16 D_2021F4[];
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern E4F4 D_8003A4F4[];
 extern u8 D_8004AE48[];
 extern E70 *cacheEntries;
-extern E74 *cacheSlots;
+extern E74 *gCacheSlots;
 extern u8 *D_80059878;
-extern u16 cacheSlotCount;
+extern u16 gCacheSlotCount;
 
 /* Sets up the animation cache: a slot table with 256-byte data slots and an entry table, then preloads the level's animation list into the entries, skipping any already cached. */
 void initAnimCache(void) {
@@ -20,25 +20,25 @@ void initAnimCache(void) {
     s32 j;
 
     func_8022F60C();
-    if (D_80000318 > 0x400000) {
-        cacheSlotCount = 0x600;
+    if (osMemSize > 0x400000) {
+        gCacheSlotCount = 0x600;
     } else {
-        cacheSlotCount = 0x300;
+        gCacheSlotCount = 0x300;
     }
-    cacheSlots = (E74 *)allocZeroedBlock(cacheSlotCount * 8, 3, 0);
-    D_80059878 = (u8 *)allocZeroedBlock(cacheSlotCount << 8, 3, 0);
+    gCacheSlots = (E74 *)allocZeroedBlock(gCacheSlotCount * 8, 3, 0);
+    D_80059878 = (u8 *)allocZeroedBlock(gCacheSlotCount << 8, 3, 0);
     cacheEntries = (E70 *)allocZeroedBlock(0xED80, 3, 0);
     {
     u8 *slotData;
     slotData = D_80059878;
-    for (i = 0; i < cacheSlotCount; i++) {
-        cacheSlots[i].data = slotData;
+    for (i = 0; i < gCacheSlotCount; i++) {
+        gCacheSlots[i].data = slotData;
         slotData += 0x100;
-        cacheSlots[i].unk0 = 0xFFFF;
-        cacheSlots[i].unk2 = 0;
+        gCacheSlots[i].unk0 = 0xFFFF;
+        gCacheSlots[i].unk2 = 0;
     }
     }
-    list = (D_80000318 > 0x400000) ? D_2021A0 : D_2021F4;
+    list = (osMemSize > 0x400000) ? D_2021A0 : D_2021F4;
     if (*list != -1) {
         j = 0;
         do {

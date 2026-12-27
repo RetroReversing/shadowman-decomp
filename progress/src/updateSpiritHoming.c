@@ -64,7 +64,7 @@ extern SpiritTime pendingLevel;
 extern SpiritColor gSpiritColor[4];
 extern SpiritMeshes *gSpiritMeshes;
 extern u16 gEffectFlags[];
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 extern s32 gSpiritDisplayId;
 
 void releaseSoundEntry(s8 *);
@@ -74,7 +74,7 @@ void drawEffectObject(void *, s32, s32, s32);
 u8 collectSpirit(void *);
 u8 *effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
-s32 func_80296A04(s32);
+s32 getParticleTypeValue(s32);
 void drawSpiritTrail(void *);
 void playSpiritSound(void *, s32);
 
@@ -115,7 +115,7 @@ void playSpiritSound(void *, s32);
         }
     }
     obj->frame += pendingLevel.dt;
-    if (func_80296A04(0xC) < (s32)obj->frame) {
+    if (getParticleTypeValue(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
     if (pendingLevel.disabled != 0 && obj->active == 0) {
@@ -129,12 +129,12 @@ void playSpiritSound(void *, s32);
         mode = 4;
         alpha = 255;
     }
-    glowTexture = effectGetHandle(0x16);
-    if (glowTexture != NULL) {
+    gGlowEffectHandle = effectGetHandle(0x16);
+    if (gGlowEffectHandle != NULL) {
         gSpiritColor[0].a = gSpiritColor[1].a = gSpiritColor[2].a = gSpiritColor[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
-        if (glowTexture != NULL) {
+        if (gGlowEffectHandle != NULL) {
             spriteAddBillboard(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
-                          gSpiritColor[0].r, gSpiritColor[0].g, gSpiritColor[0].b, gSpiritColor[0].a, glowTexture);
+                          gSpiritColor[0].r, gSpiritColor[0].g, gSpiritColor[0].b, gSpiritColor[0].a, gGlowEffectHandle);
         }
     }
     draw.display = effectGetHandle(gSpiritDisplayId);

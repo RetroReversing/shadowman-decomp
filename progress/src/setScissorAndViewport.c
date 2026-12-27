@@ -1,9 +1,9 @@
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
-extern GfxCmd *D_8005387C;
-extern GfxCmd *D_80056998;
-extern GfxCmd *D_800569A4;
-extern f32 D_8002D204;
+extern GfxCmd *gfxDlMain;
+extern GfxCmd *gfxDlOverlay;
+extern GfxCmd *gfxDlPrimary;
+extern f32 spriteScrollScale;
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
 extern s32 frameBufferIndex;
@@ -22,14 +22,14 @@ extern ViewportData D_80059820[];
     s32 width, height;
     ViewportData *vpTable;
 
-    x = offsetX * D_8002D204; y = offsetY * D_8002D204; width = gfxClipWidth; height = gfxClipHeight; top = x - y; bottom = height - (x + y);
-    gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
-    gDPSetScissor(D_80056998++, 0, 0, top, width, bottom);
-    gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);
+    x = offsetX * spriteScrollScale; y = offsetY * spriteScrollScale; width = gfxClipWidth; height = gfxClipHeight; top = x - y; bottom = height - (x + y);
+    gDPSetScissor(gfxDlMain++, 0, 0, top, width, bottom);
+    gDPSetScissor(gfxDlOverlay++, 0, 0, top, width, bottom);
+    gDPSetScissor(gfxDlPrimary++, 0, 0, top, width, bottom);
     if (x == 0) {
-        gSPViewport(D_8005387C++, &D_8002C100);
-        gSPViewport(D_80056998++, &D_8002C100);
-        gSPViewport(D_800569A4++, &D_8002C100);
+        gSPViewport(gfxDlMain++, &D_8002C100);
+        gSPViewport(gfxDlOverlay++, &D_8002C100);
+        gSPViewport(gfxDlPrimary++, &D_8002C100);
     } else {
         vpTable = D_80059820; vpEntry = &vpTable[frameBufferIndex];
         vpEntry->vscale[2] = 0x3FF;
@@ -40,8 +40,8 @@ extern ViewportData D_80059820[];
         vpEntry->vtrans[0] = width * 2;
         vpEntry->vscale[1] = height * 2;
         vpEntry->vtrans[1] = height * 2 + y * -2;
-        gSPViewport(D_8005387C++, vpEntry);
-        gSPViewport(D_80056998++, vpEntry);
-        gSPViewport(D_800569A4++, vpEntry);
+        gSPViewport(gfxDlMain++, vpEntry);
+        gSPViewport(gfxDlOverlay++, vpEntry);
+        gSPViewport(gfxDlPrimary++, vpEntry);
     }
 }

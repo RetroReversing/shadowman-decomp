@@ -32,8 +32,8 @@ typedef struct
   s16 *input;
 } Fx_80112AB0;
 Cmd_80112AB0 *loadReverbBuffer(Fx_80112AB0 *, s16 *, s32, s32, Cmd_80112AB0 *);
-f32 func_80113040(Delay_80112AB0 *, s32);
-u32 func_801176C0(void *);
+f32 advanceReverbDelayOffset(Delay_80112AB0 *, s32);
+u32 osVirtualToPhysical(void *);
 inline static s32 inline_fn(f32 arg0)
 {
   return (s32) arg0;
@@ -54,7 +54,7 @@ Cmd_80112AB0 *buildReverbDelayCmds(Fx_80112AB0 *fx, Delay_80112AB0 *delay, s32 o
   if (delay->rs)
   {
     delayLength = delay->output - delay->input;
-    resampleDelta = func_80113040(delay, inCount);
+    resampleDelta = advanceReverbDelayOffset(delay, inCount);
     unity = *((f32 *) 0x1023AC);
     resampleDelta /= delayLength;
     resampleDelta = (s32) (resampleDelta * unity);
@@ -74,7 +74,7 @@ Cmd_80112AB0 *buildReverbDelayCmds(Fx_80112AB0 *fx, Delay_80112AB0 *delay, s32 o
     {
       Cmd_80112AB0 *entry = cmd++;
       entry->w0 = (0x05000000 | ((delay->rs->first & 0xFF) << 16)) | (inline_fn(pitchRatio * unity) & 0xFFFF);
-      entry->w1 = func_801176C0(delay->rs->state);
+      entry->w1 = osVirtualToPhysical(delay->rs->state);
     }
     delay->rs->first = 0;
     delay->rsdelta += sampleCount - inCount; } while (0);

@@ -1,7 +1,8 @@
-extern s32 D_80075F30[];
+extern s32 gGameFlags[];
 
-s32 gameFlagIsSet(s32 arg0) {
-    s32 t = arg0 / 32;
-    s32 *p = &D_80075F30[t];
-    return *p & (1 << (arg0 - t * 32));
+/* Returns the flag's bit in gGameFlags (nonzero if set). Each s32 word holds 32 flags. */
+s32 gameFlagIsSet(s32 flagId) {
+    s32 wordIndex = flagId / 32;
+    s32 *word = &gGameFlags[wordIndex];
+    return *word & (1 << (flagId - wordIndex * 32));
 }

@@ -46,15 +46,15 @@ typedef struct S52 { u8 pad[8]; s16 f8; u8 pad0A[0x2A]; } S52;
 
 extern Obj *gPlayerActor;
 extern Pl *gPlayerMotion;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern s8 D_8007AFBC;
 extern f32 D_8007B264, D_8007B268, D_8007B26C;
 extern s32 gFragTimeSteps[];
-extern s32 gSlotObjects[];
+extern s32 slotObjects[];
 extern s32 D_8004EC88[];
 extern s32 gInputFlags;
 extern S108 gWeaponTable[];
-extern S52 D_209890[];
+extern S52 gLevelInfo[];
 extern s32 currentLevel;
 extern f32 D_80075590;
 extern s32 stepperSoundPos;
@@ -62,43 +62,43 @@ extern char D_80036650[];
 extern char D_80036640[];
 extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } levelTarget;
 
-s32 func_80268AF8(s32);
+s32 getOverlayStateWord(s32);
 s32 gameFlagIsSet(s32);
-u8 func_8026F8FC(void);
+u8 tryPlayerSweepShot(void);
 void setPlayerState(u8);
 void updatePlayerDamage(void);
 void playerTurnDelta(void);
-void func_80273BCC(void);
-void func_80273E28(void);
-s32 func_80275C80(s32);
+void updatePlayerFloorFlag(void);
+void integratePlayerMotion(void);
+s32 findZoneIdAtPlayer(s32);
 void updateAimWeaponState(s32, s32);
-void func_80276050(void);
-void func_802D2180(void *);
-void func_802D2B40(s32);
+void updatePlayerGroundProbe(void);
+void updateFragmentVariant(void *);
+void loadLevelEntry(s32);
 void selectPlayerState(s32, s32, s32, s32);
-void func_802916D8(void);
-void func_802917BC(void);
+void decayPlayerAimEntries(void);
+void updatePlayerAimEntries(void);
 void selectBestPathNode(void);
 void func_80291AC8(s32);
 u8 tryPlayerTargetState(s32, s32);
 u8 tryMoveToLevelTarget(s32);
-void func_80271F88(s32, s32);
-void func_80270430(s32);
-void func_802776D8(s32);
-void func_802747B0(void *, s32);
+void requestPlayerTargetChangeDefault(s32, s32);
+void updatePlayerPathStep(s32);
+void turnPlayerToTarget(s32);
+void startPlayerStrike(void *, s32);
 u8 updatePlayerTurn(s32);
-u8 func_80272100(s32);
+u8 requestPlayerState(s32);
 void func_802705B8(s32);
-void func_80277528(s32);
-void func_80274A90(s32, void *, s32);
-void func_80275B40(s32, s32, s32, s32);
-void func_80277400(s32);
+void snapPlayerToPathNode(s32);
+void setPlayerStateWithEffect(s32, void *, s32);
+void requestPlayerTargetUnlessCurrent(s32, s32, s32, s32);
+void tryCompletePlayerTurn(s32);
 void func_80271370(void);
-void func_80271F04(s32, s32, s32);
+void requestPlayerStateOrFallback(s32, s32, s32);
 s32 randomInt(void);
-void func_80108AAC(s32, s32, s32);
-void func_80274204(s32);
-void func_8027206C(s32, s32);
+void queueSoundWithPan(s32, s32, s32);
+void enterWeaponState(s32);
+void stopPlayerEffect(s32, s32);
 u8 tryPlayerAimOrFire(s32, f32);
 void applyActorScale(void *);
 void updateEntryAim(s32, s32, void *, void *, void *, void *, f32);
@@ -113,22 +113,22 @@ void func_80290BE0(void) {
     u32 t;
 
     D_8007AFBC = 0;
-    if (D_800458F0 == 1) {
-        func_80276050();
-        func_802D2180(gPlayerMotion);
+    if (spawnTriggersDisabled == 1) {
+        updatePlayerGroundProbe();
+        updateFragmentVariant(gPlayerMotion);
         return;
     }
     if (!(gPlayerActor->f44 & 0x10000000) && gameFlagIsSet(0x8B) == 0) {
         Obj *p8007AFF8_a1;
-        func_802D2B40(9);
+        loadLevelEntry(9);
         do {
             p8007AFF8_a1 = gPlayerActor;
             p8007AFF8_a1->f44 &= ~0x10;
         } while (0);
         return;
     }
-    func_80273BCC();
-    if (!func_8026F8FC()) return;
+    updatePlayerFloorFlag();
+    if (!tryPlayerSweepShot()) return;
     updatePlayerDamage();
     playerTurnDelta();
     f = -90.0f;
@@ -147,7 +147,7 @@ void func_80290BE0(void) {
             case 14:
                 break;
             default: {
-                s = func_80275C80(1);
+                s = findZoneIdAtPlayer(1);
                 if ((s & 0xFFFF) != 0xFFFF) {
                     Obj *q = gPlayerActor;
                     q->f94 = 1;
@@ -163,10 +163,10 @@ void func_80290BE0(void) {
         }
     }
     x = 0;
-    if (func_80268AF8(5)) {
-        if (gSlotObjects[1] == 10) x = gSlotObjects[3] != 0;
-        if (gSlotObjects[5] == 10) {
-            if (gSlotObjects[7] != 0) x = 1;
+    if (getOverlayStateWord(5)) {
+        if (slotObjects[1] == 10) x = slotObjects[3] != 0;
+        if (slotObjects[5] == 10) {
+            if (slotObjects[7] != 0) x = 1;
         }
     }
     updateAimWeaponState(0x30, 0x3D);
@@ -180,7 +180,7 @@ void func_80290BE0(void) {
         gPlayerActor->f4F = 5;
         return;
     case 2:
-        func_802916D8();
+        decayPlayerAimEntries();
         p8007AFF8 = gPlayerActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
@@ -196,8 +196,8 @@ void func_80290BE0(void) {
             }
             gPlayerActor->f20 = s;
         }
-        func_80271F88(0x18, 0x7D);
-        func_80270430(4);
+        requestPlayerTargetChangeDefault(0x18, 0x7D);
+        updatePlayerPathStep(4);
         {
             Obj *p = gPlayerActor;
             if (p->f94 == 0) break;
@@ -206,19 +206,19 @@ void func_80290BE0(void) {
             p->f74 = levelTarget.f28;
             p->f78 = levelTarget.f2C;
             p->f44 |= 0x40;
-            func_802776D8(0x18);
+            turnPlayerToTarget(0x18);
         }
         break;
     case 7:
-        func_802916D8();
-        func_802747B0(D_80036650, 4);
+        decayPlayerAimEntries();
+        startPlayerStrike(D_80036650, 4);
         break;
     case 9:
         if (updatePlayerTurn(4) == 1) {
             setPlayerState(2);
             return;
         }
-        func_80272100(7);
+        requestPlayerState(7);
         break;
     case 4:
         func_802705B8(5);
@@ -229,15 +229,15 @@ void func_80290BE0(void) {
         }
         break;
     case 11:
-        func_802916D8();
-        func_80277528(5);
+        decayPlayerAimEntries();
+        snapPlayerToPathNode(5);
         return;
     case 12:
-        func_80274A90(2, D_80036640, 4);
+        setPlayerStateWithEffect(2, D_80036640, 4);
         break;
     case 5:
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(2);
+        requestPlayerTargetUnlessCurrent(0x18, 0x18, 0x18, 0x4B);
+        tryCompletePlayerTurn(2);
         if (gPlayerActor->f3C == 3) return;
         break;
     case 16:
@@ -247,40 +247,40 @@ void func_80290BE0(void) {
         func_80271370();
         return;
     case 15:
-        func_80271F88(0x1F, 0x64);
-        func_80277400(2);
+        requestPlayerTargetChangeDefault(0x1F, 0x64);
+        tryCompletePlayerTurn(2);
         return;
     case 14:
         if (gPlayerActor->f10C[2] == 0x19) {
             gPlayerActor->f5A = 1;
             gPlayerActor->f44 &= ~0x2000;
         }
-        func_80271F04(0x11, 0x19, 0xA);
-        if (func_80272100(0xD) == 1) {
-            if (D_209890[currentLevel].f8 == 0) {
-                func_80108AAC((randomInt() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+        requestPlayerStateOrFallback(0x11, 0x19, 0xA);
+        if (requestPlayerState(0xD) == 1) {
+            if (gLevelInfo[currentLevel].f8 == 0) {
+                queueSoundWithPan((randomInt() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
         break;
     case 13:
-        func_80271F88(0x14, 0x4B);
-        func_80274204(2);
+        requestPlayerTargetChangeDefault(0x14, 0x4B);
+        enterWeaponState(2);
         break;
     case 6:
-        func_802916D8();
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(0xA);
+        decayPlayerAimEntries();
+        requestPlayerTargetUnlessCurrent(0x18, 0x18, 0x18, 0x4B);
+        tryCompletePlayerTurn(0xA);
         if (gPlayerActor->f3B != 0xA) return;
         {
             s32 v = randomInt();
             s32 a;
             if (v % 100 < 50 || !(__builtin_fabs(gPlayerMotion->f28 - D_80075590) < 200.0)) a = 0xD;
             else a = 8;
-            func_8027206C(a, 0x64);
+            stopPlayerEffect(a, 0x64);
         }
         return;
     case 10:
-        func_802917BC();
+        updatePlayerAimEntries();
         if (x == 1) {
 L27C:
             setPlayerState(0x16);
@@ -311,10 +311,10 @@ L27C:
         updateEntryAim(8, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B264);
         updateEntryAim(9, 1, gPlayerActor->f10C, &stepperSoundPos, (char *)gPlayerMotion + 0x18, (char *)gPlayerMotion + 0x24, D_8007B268);
         gPlayerActor->f54 = 0xA;
-        func_80272100(6);
+        requestPlayerState(6);
         return;
     case 22:
-        func_802916D8();
+        decayPlayerAimEntries();
         selectBestPathNode();
         {
             Obj *p = gPlayerActor;
@@ -325,14 +325,14 @@ L27C:
         }
         break;
     case 24:
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(0x17);
+        requestPlayerTargetUnlessCurrent(0x18, 0x18, 0x18, 0x4B);
+        tryCompletePlayerTurn(0x17);
         if (gPlayerActor->f3B != 0x17) return;
-        func_8027206C(0x20, 0x64);
+        stopPlayerEffect(0x20, 0x64);
         gPlayerActor->fC4 = (f32)((randomInt() & 0x1FF) + 0x1FF);
         return;
     case 23:
-        func_802917BC();
+        updatePlayerAimEntries();
         gPlayerActor->f94 = 0;
         if (tryPlayerAimOrFire(6, sv) == 1) func_80291AC8(-1);
         {
@@ -343,16 +343,16 @@ L27C:
                 setPlayerState(0xB);
                 break;
             }
-            if (func_80272100(p->f3B) == 1) {
+            if (requestPlayerState(p->f3B) == 1) {
                 func_80291AC8(-1);
                 r = randomInt() % 100;
-                if (r < 0x64) func_8027206C(0xF, 0x64);
-                if (r < 0x46) func_8027206C(0x20, 0x64);
-                if (r < 0x32) func_8027206C(9, 0x64);
-                if (r < 0x19) func_8027206C(7, 0x64);
+                if (r < 0x64) stopPlayerEffect(0xF, 0x64);
+                if (r < 0x46) stopPlayerEffect(0x20, 0x64);
+                if (r < 0x32) stopPlayerEffect(9, 0x64);
+                if (r < 0x19) stopPlayerEffect(7, 0x64);
             }
         }
         break;
     }
-    func_80273E28();
+    integratePlayerMotion();
 }

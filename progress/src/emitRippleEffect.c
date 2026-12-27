@@ -32,13 +32,13 @@ s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void updateRippleVertices(Handle *, u8, s32, s32, f32);
 void func_8026CB44(Handle *, u16);
-void func_802397D0(void *);
+void pushMatrixStack(void *);
 void mtxFromAngles(Work *, Mtx34 *);
-void func_802398C8(void *, void *, void *);
-void func_802383C0(Handle *);
-void func_802244AC(Handle *, s32);
-void func_8023981C(void *);
-extern s32 glowTexture;
+void concatTransforms(void *, void *, void *);
+void setupObjectLighting(Handle *);
+void drawObjectModel(Handle *, s32);
+void popMatrixStack(void *);
+extern s32 gGlowEffectHandle;
 extern u8 *stepHeightState;
 extern u8 *cameraTargets;
 /* Builds a ripple effect at origin: samples the effect texture, sets up the ripple vertices, and composes the transform matrix before drawing. */ void emitRippleEffect(s32 effectId, u32 sampleTime, s32 handleSlot, s32 flags, s32 targetIndex, Vec3 *origin, f32 *scaleXYZ, unsigned char alpha, s32 arg8, volatile s32 arg9, volatile s32 arg10, volatile f32 arg11)
@@ -78,19 +78,19 @@ extern u8 *cameraTargets;
   scale.m[0][0] = scaleXYZ[0];
   scale.m[1][1] = scaleXYZ[1];
   scale.m[2][2] = scaleXYZ[2];
-  func_802397D0(stepHeightState + 0x3C);
+  pushMatrixStack(stepHeightState + 0x3C);
   mtxFromAngles(&work, &work.mtx);
   work.mtx.t.x = work.rot.x;
   work.mtx.t.y = work.rot.y;
   work.mtx.t.z = work.rot.z;
-  func_802398C8(cameraTargets + (targetIndex << 6), &work.mtx, &tmp);
-  func_802398C8(&tmp, &scale, &tmp);
+  concatTransforms(cameraTargets + (targetIndex << 6), &work.mtx, &tmp);
+  concatTransforms(&tmp, &scale, &tmp);
   p = stepHeightState + 0x3C;
-  func_802398C8(p, &tmp, p);
-  func_802383C0(&handle);
-  glowTexture = work.prev;
-  func_802244AC(&handle, 1);
-  func_8023981C(stepHeightState + 0x3C);
+  concatTransforms(p, &tmp, p);
+  setupObjectLighting(&handle);
+  gGlowEffectHandle = work.prev;
+  drawObjectModel(&handle, 1);
+  popMatrixStack(stepHeightState + 0x3C);
 }
 
 

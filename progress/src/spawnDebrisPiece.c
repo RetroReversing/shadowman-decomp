@@ -1,61 +1,62 @@
 f32 randomFloatRange(f32);
 void *allocParticle(s32, s32, s32 *);
 extern s32 D_80036BE0;
-typedef struct 
+typedef struct
 {
   s32 w[3];
 } __repair_words3;
-typedef struct 
+typedef struct
 {
   u8 pad_0[0x24];
-  f32 f24;
-  f32 f28;
-  f32 f2C;
-  f32 f30;
-  f32 f34;
-  f32 f38;
+  f32 angleX;
+  f32 angleY;
+  f32 angleZ;
+  f32 spinX;
+  f32 spinY;
+  f32 spinZ;
   u8 pad_3C[0x10];
-  f32 f4C;
-  f32 f50;
-  f32 f54;
+  f32 lifetime;
+  f32 remaining;
+  f32 unk_54;
   u8 pad_58[0x1B];
-  s8 f73;
-} PtrRec_temp_v0;
+  s8 state;
+} DebrisParticle;
 inline static f32 inline_fn()
 {
   return *((f32 *) 0x215A0C);
 }
 
-void *spawnDebrisPiece(s32 arg0)
+/* Allocates one debris particle at origin with random angles and spin, sets its lifetime, and returns it (NULL if none is free). */
+void *spawnDebrisPiece(s32 origin)
 {
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fv0f;
-  void *temp_v0;
-  f32 temp;
-  temp_v0 = allocParticle(arg0, 0, &D_80036BE0);
-  if (temp_v0 != NULL)
+  DebrisParticle *particle;
+  f32 angleRangeSrc;
+  f32 angleRange;
+  f32 spinRange;
+  f32 lifetime;
+
+  particle = allocParticle(origin, 0, &D_80036BE0);
+  if (particle != NULL)
   {
-    temp = *((f32 *) 0x215A08);
+    angleRangeSrc = *((f32 *) 0x215A08);
     if (1)
     {
-      temp_fs0 = temp;
-      temp_fv0f = inline_fn();
-      ((PtrRec_temp_v0 *) temp_v0)->f73 = 0;
-      ((PtrRec_temp_v0 *) temp_v0)->f4C = temp_fv0f;
-      ((PtrRec_temp_v0 *) temp_v0)->f24 = randomFloatRange(temp_fs0);
-      ((PtrRec_temp_v0 *) temp_v0)->f28 = randomFloatRange(temp_fs0);
-      temp_fs0_2 = *((f32 *) 0x215A10);
-      ((PtrRec_temp_v0 *) temp_v0)->f2C = randomFloatRange(temp_fs0);
-      ((PtrRec_temp_v0 *) temp_v0)->f30 = randomFloatRange(temp_fs0_2);
-      ((PtrRec_temp_v0 *) temp_v0)->f34 = randomFloatRange(temp_fs0_2);
-      ((PtrRec_temp_v0 *) temp_v0)->f38 = randomFloatRange(temp_fs0_2);
-      *((__repair_words3 *) (((char *) temp_v0) + 0xC)) = *((__repair_words3 *) (((s8 *) temp_v0) + 0x0));
-      temp_fv0f = *((f32 *) 0x215A14);
-      ((PtrRec_temp_v0 *) temp_v0)->f54 = temp_fv0f;
+      angleRange = angleRangeSrc;
+      lifetime = inline_fn();
+      particle->state = 0;
+      particle->lifetime = lifetime;
+      particle->angleX = randomFloatRange(angleRange);
+      particle->angleY = randomFloatRange(angleRange);
+      spinRange = *((f32 *) 0x215A10);
+      particle->angleZ = randomFloatRange(angleRange);
+      particle->spinX = randomFloatRange(spinRange);
+      particle->spinY = randomFloatRange(spinRange);
+      particle->spinZ = randomFloatRange(spinRange);
+      *((__repair_words3 *) (((char *) particle) + 0xC)) = *((__repair_words3 *) (((s8 *) particle) + 0x0));
+      lifetime = *((f32 *) 0x215A14);
+      particle->unk_54 = lifetime;
     }
-    ((PtrRec_temp_v0 *) temp_v0)->f50 = temp_fv0f;
+    particle->remaining = lifetime;
   }
-  return temp_v0;
+  return particle;
 }
-

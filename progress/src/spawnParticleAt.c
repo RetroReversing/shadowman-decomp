@@ -1,21 +1,21 @@
-extern char D_80036C18[];
+extern char gSplashParticleDesc[];
 s32 randomInt(void);
 void *allocParticle(s32, s32, void *);
 
-void *spawnParticleAt(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 ret;
-    void *p;
+/* Spawns one splash particle at a position with a velocity, scale range and a random variant; returns it, or NULL if the pool is empty. */ void *spawnParticleAt(s32 spawnPos, s32 spawnVel, f32 startScale, f32 endScale) {
+    s32 variant;
+    void *particle;
 
-    p = allocParticle(arg0, arg1, D_80036C18);
-    if (p != NULL) {
-        *(u8 *)((u8 *)p + 0x73) = 0;
-        *(f32 *)((u8 *)p + 0x50) = arg3;
-        *(f32 *)((u8 *)p + 0x54) = arg3;
-        *(f32 *)((u8 *)p + 0xC) = arg2;
-        *(f32 *)((u8 *)p + 0x4C) = arg2;
-        ret = randomInt();
-        *(s32 *)((u8 *)p + 0x6C) = 0x1C;
-        *(f32 *)((u8 *)p + 0x58) = (f32)(ret % 3);
+    particle = allocParticle(spawnPos, spawnVel, gSplashParticleDesc);
+    if (particle != NULL) {
+        *(u8 *)((u8 *)particle + 0x73) = 0;
+        *(f32 *)((u8 *)particle + 0x50) = endScale;
+        *(f32 *)((u8 *)particle + 0x54) = endScale;
+        *(f32 *)((u8 *)particle + 0xC) = startScale;
+        *(f32 *)((u8 *)particle + 0x4C) = startScale;
+        variant = randomInt();
+        *(s32 *)((u8 *)particle + 0x6C) = 0x1C;
+        *(f32 *)((u8 *)particle + 0x58) = (f32)(variant % 3);
     }
-    return p;
+    return particle;
 }

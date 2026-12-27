@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0x24]; Vec pos; } Motion;
 typedef struct { u8 pad0[0x30]; f32 aimHeight; u8 pad34[0x38]; } ActorKind;
 
 extern f32 playerTurnDelta(void);
-extern void func_802776D8(s32);
+extern void turnPlayerToTarget(s32);
 extern void setPlayerAimLine(Vec, Vec, f32);
 extern ActorKind gWeaponTable[];
 extern Motion *gPlayerMotion;
@@ -47,7 +47,7 @@ s32 updatePlayerTurn(s8 arg0) {
             Actor *a;
             Actor *a_b1;
             gPlayerActor->flags &= 0x7FFFFFFF;
-            func_802776D8(arg0 & 0xFF);
+            turnPlayerToTarget(arg0 & 0xFF);
             a = gPlayerActor;
             a->state = 2;
             {

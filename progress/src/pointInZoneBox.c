@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 pointInZoneBox(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
-    s32 var_v0;
+/* Returns 1 when the point (x, y, z) lies strictly inside the six-float box (minX, maxX, minY, maxY, minZ, maxZ), otherwise 0. */ s32 pointInZoneBox(f32 x, f32 y, f32 z, void *box) {
+    s32 inside;
 
-    var_v0 = 0;
-    if ((M2C_FIELD(arg3, f32 *, 0) < arg0) && (arg0 < M2C_FIELD(arg3, f32 *, 4)) && (M2C_FIELD(arg3, f32 *, 8) < arg1) && (arg1 < M2C_FIELD(arg3, f32 *, 0xC)) && (M2C_FIELD(arg3, f32 *, 0x10) < arg2) && (arg2 < M2C_FIELD(arg3, f32 *, 0x14))) {
-        var_v0 = 1;
+    inside = 0;
+    if ((M2C_FIELD(box, f32 *, 0) < x) && (x < M2C_FIELD(box, f32 *, 4)) && (M2C_FIELD(box, f32 *, 8) < y) && (y < M2C_FIELD(box, f32 *, 0xC)) && (M2C_FIELD(box, f32 *, 0x10) < z) && (z < M2C_FIELD(box, f32 *, 0x14))) {
+        inside = 1;
     }
-    return var_v0;
+    return inside;
 }

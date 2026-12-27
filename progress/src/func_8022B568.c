@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK pulseState;
+extern M2C_UNK gPulseMsgQueue;
 
 s32 func_8022B568(void) {
     M2C_UNK *__base_D_80059738;
     s32 temp_v0;
 
-    __base_D_80059738 = &pulseState;
+    __base_D_80059738 = &gPulseMsgQueue;
     temp_v0 = (M2C_FIELD(__base_D_80059738, u16 *, 0x30) << 0x10) < 1;
     M2C_FIELD(__base_D_80059738, u16 *, 0x30) = (u16) (M2C_FIELD(__base_D_80059738, u16 *, 0x30) - 1);
     return temp_v0;

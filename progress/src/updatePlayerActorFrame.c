@@ -45,13 +45,13 @@ s32 gameFlagIsSet(s32);
 void updatePlayerDamage(void);
 void stepPlayerSequence(void);
 void setPlayerState(s32);
-void func_8028C79C(void);
-void func_80274A90(s32, void *, s32);
-void func_80271F88(s32, s32);
-u8 func_80272100(u8);
-void func_802D2B40(s32);
+void updatePlayerStateAnim(void);
+void setPlayerStateWithEffect(s32, void *, s32);
+void requestPlayerTargetChangeDefault(s32, s32);
+u8 requestPlayerState(u8);
+void loadLevelEntry(s32);
 extern Rec212078_8028C4B0 gWeaponTable[];
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern s32 gFragDecaySteps;
 extern G8028C4B0 *gPlayerMotion;
 extern E8028C4B0 *gPlayerActor;
@@ -68,7 +68,7 @@ extern u8 D_8003632C[];
     if (player->m44 & 0x10000000) {
         return;
     }
-    if (D_800458F0 != 0 || pendingCount == 0) {
+    if (spawnTriggersDisabled != 0 || pendingCount == 0) {
         if (gPlayerActor->m3B != 0) {
             return;
         }
@@ -104,15 +104,15 @@ extern u8 D_8003632C[];
         setPlayerState(2);
         break;
     case 2:
-        func_8028C79C();
+        updatePlayerStateAnim();
         break;
     case 12:
-        func_80274A90(2, D_8003632C, 1);
+        setPlayerStateWithEffect(2, D_8003632C, 1);
         break;
     case 0:
-        func_80271F88(0, 100);
-        if (func_80272100(gPlayerActor->m3B) == 1) {
-            func_802D2B40(15);
+        requestPlayerTargetChangeDefault(0, 100);
+        if (requestPlayerState(gPlayerActor->m3B) == 1) {
+            loadLevelEntry(15);
         }
         break;
     case 14:

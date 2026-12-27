@@ -10,10 +10,10 @@ typedef struct {
     f32 unk_58;
 } Obj_8029C5E4;
 extern Timer_8029C5E4 pendingLevel;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern u8 D_8007BAB4[];
 s32 effectGetHandle(s32);
-void func_80297174(void *, f32);
+void decayVectorOverTime(void *, f32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 /* Moves one glow sprite under gravity, fades its alpha over its life, and draws it as a billboard. */
@@ -24,12 +24,12 @@ void updateGlowSprite(Obj_8029C5E4 *obj) {
     obj->y += obj->vy * pendingLevel.dt;
     obj->z += obj->vz * pendingLevel.dt;
     obj->vy -= pendingLevel.dt * *(f32 *)0x215C34;
-    func_80297174(obj, 0.89f);
+    decayVectorOverTime(obj, 0.89f);
     obj->unk_54 -= pendingLevel.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }
-    glowTexture = effectGetHandle(7);
+    gGlowEffectHandle = effectGetHandle(7);
     {
         f32 fadeRatio = obj->unk_54 / obj->unk_50 * *(f32 *)0x215C38;
         f32 limit = *(f32 *)0x215C3C;
@@ -42,11 +42,11 @@ void updateGlowSprite(Obj_8029C5E4 *obj) {
         alpha = alphaBits;
     }
     D_8007BAB4[3] = ((u8 *)&alpha)[3];
-    if (glowTexture != 0) {
+    if (gGlowEffectHandle != 0) {
         spriteAddBillboard(obj->x, obj->y, obj->z, obj->unk_4C * *(f32 *)0x215C4C,
                       obj->unk_4C * *(f32 *)0x215C48, *(f32 *)0x215C40,
                       D_8007BAB4[0], D_8007BAB4[1], D_8007BAB4[2], D_8007BAB4[3],
-                      glowTexture + ({
+                      gGlowEffectHandle + ({
                           f32 scaleRatio = obj->unk_58;
                           f32 limit = *(f32 *)0x215C44;
                           u32 scaleBits;

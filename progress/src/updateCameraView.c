@@ -19,17 +19,17 @@ extern s32 viewMode;
 extern f32 shakeAmp;
 extern f32 shakePhase;
 extern SBF58 cameraState;
-extern T45930 D_80045930[];
+extern T45930 effectRequestSlots[];
 extern char D_8007C140[];
 extern char D_800753E8[];
-extern void func_802D2688(void);
-extern void func_802D27D0(void);
+extern void updateCameraKick(void);
+extern void easeCameraTowardTarget(void);
 extern void smoothCameraAngles(void);
-extern void func_802D25C0(void);
+extern void updateCameraMotion(void);
 extern void updateCameraFrame(void *);
-extern void func_80263CB0(void *);
+extern void updateCameraPose(void *);
 extern void getLookAngles(f32 *, f32 *, f32 *);
-extern f64 func_8011BDB0(f64);
+extern f64 approxSin(f64);
 
 /* Per-frame camera update: runs the current view mode's setup, then decays the camera shake. */
 void updateCameraView(void)
@@ -44,17 +44,17 @@ void updateCameraView(void)
 
     switch (viewMode) {
     case 0:
-        func_802D2688();
-        func_802D27D0();
+        updateCameraKick();
+        easeCameraTowardTarget();
         smoothCameraAngles();
         updateCameraFrame(D_8007C140);
         break;
     case 1:
-        func_802D2688();
+        updateCameraKick();
         camA = &cameraState;
-        func_802D27D0();
+        easeCameraTowardTarget();
         a = camA->v1E8;
-        b = *D_80045930[camA->idx].v;
+        b = *effectRequestSlots[camA->idx].v;
         getLookAngles(&a.x, &b.x, &camA->v20C.x);
         camA->v20C.x = -camA->v20C.x;
         camA->v20C.y = -camA->v20C.y;
@@ -64,15 +64,15 @@ void updateCameraView(void)
         break;
     case 2:
         fixedView = (SBF58 *)D_800753E8;
-        func_80263CB0(fixedView);
+        updateCameraPose(fixedView);
         updateCameraFrame(fixedView);
         break;
     case 3:
-        func_802D2688();
+        updateCameraKick();
         camB = &cameraState;
-        func_802D27D0();
+        easeCameraTowardTarget();
         a = camB->v1E8;
-        b = *D_80045930[camB->idx].v;
+        b = *effectRequestSlots[camB->idx].v;
         getLookAngles(&a.x, &b.x, &camB->v20C.x);
         camB->v20C.x = -camB->v20C.x;
         camB->v20C.y = -camB->v20C.y;
@@ -81,7 +81,7 @@ void updateCameraView(void)
         updateCameraFrame(camB);
         break;
     case 4:
-        func_802D25C0();
+        updateCameraMotion();
         camC = &cameraState;
         a = camC->p0;
         b = camC->q0;
@@ -97,7 +97,7 @@ void updateCameraView(void)
         f64 d;
         SBF58 *t = &cameraState;
         d = t->f24C;
-        t->f24C = d + func_8011BDB0(shakePhase) * shakeAmp;
+        t->f24C = d + approxSin(shakePhase) * shakeAmp;
         shakeAmp *= *(f32 *)0x218C94;
         shakePhase += *(f32 *)0x218C98;
         if (shakeAmp < *(f32 *)0x218C9C) {
@@ -108,7 +108,7 @@ void updateCameraView(void)
         f64 d;
         SBF58 *t = &cameraState;
         d = t->f24C;
-        t->f24C = d + func_8011BDB0(shakePhase) * shakeAmp;
+        t->f24C = d + approxSin(shakePhase) * shakeAmp;
         shakeAmp *= *(f32 *)0x218CA0;
         shakePhase += *(f32 *)0x218CA4;
         if (shakeAmp < *(f32 *)0x218CA8) {

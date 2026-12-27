@@ -56,7 +56,7 @@ typedef struct {
 
 extern Obj *gPlayerActor;
 extern Cam *gPlayerMotion;
-extern Node *pathNodes;
+extern Node *pathNodeArray;
 extern S_D_80075568_Layout levelTarget;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
@@ -65,26 +65,26 @@ extern f32 gRotationMatrix;
 extern f32 D_80031C6C;
 
 s32 randomInt(void);
-void func_802397D0(f32 *);
-void func_8023981C(f32 *);
+void pushMatrixStack(f32 *);
+void popMatrixStack(f32 *);
 void setYRotationMatrix(f32);
-void func_80239A94(f32);
+void setBurstSpokeAngle(f32);
 void mtxMulPoint(f32, f32, f32, f32 *, void *);
 void setPlayerState(u8);
-void func_80270E0C(f32);
-f32 func_802712B0(f32, f32);
-f32 func_80272214(f32);
+void addPlayerHeading(f32);
+f32 angleDistance(f32, f32);
+f32 pickPlayerRangeOrDefault(f32);
 f32 playerTurnDelta(void);
-void func_80274468(void);
-void func_802744E8(void);
+void syncPlayerMotionMode(void);
+void onPlayerDecayEnd(void);
 void playPositionalSound(s32, void *, s32);
 void releaseSoundEntry(s32, void *);
-u8 func_8026F8FC(void);
+u8 tryPlayerSweepShot(void);
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
-void func_8027A428(void);
+void pickFarthestWaypoint(void);
 void updatePlayerTimedState(s32, void *);
-void func_8027AAB0(f32, f32, f32, f32);
+void applyPlayerThrustDecay(f32, f32, f32, f32);
 void spawnAimSparkBurst(f32, f32, f32);
 extern f32 fabsf(f32);
 extern f64 fabs(f64);
@@ -123,7 +123,7 @@ void func_80279A60(void) {
             gPlayerActor->mBC = *(f32 *)0x2143FC;
         }
     }
-    if (!func_8026F8FC()) {
+    if (!tryPlayerSweepShot()) {
         return;
     }
     if (gPlayerActor->m90 == 0) {
@@ -137,13 +137,13 @@ void func_80279A60(void) {
         pos.y += gPlayerMotion->y28 - *(f32 *)0x214400;
         pos.z += gPlayerMotion->z2C;
         setYRotationMatrix(gPlayerMotion->f1C + *(f32 *)0x214404);
-        func_80239A94(gPlayerMotion->f20 + *(f32 *)0x214408);
-        func_802397D0(&gRotationMatrix);
-        func_8023981C(&D_80031C6C);
+        setBurstSpokeAngle(gPlayerMotion->f20 + *(f32 *)0x214408);
+        pushMatrixStack(&gRotationMatrix);
+        popMatrixStack(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;
     }
     if (gPlayerActor->state != 0) {
-        D_8007B0F0 = func_80272214(*(f32 *)0x21440C);
+        D_8007B0F0 = pickPlayerRangeOrDefault(*(f32 *)0x21440C);
         if (gPlayerActor->mA6 < 0x33) {
             if (gPlayerActor->mA4 != 0) {
                 gPlayerActor->mA4 = 0;
@@ -190,7 +190,7 @@ void func_80279A60(void) {
                 gPlayerActor->mAC = gPlayerActor->mAC * *(f32 *)0x214434;
                 gPlayerActor->mAE = gPlayerActor->mAE * *(f32 *)0x214434;
             }
-            func_80270E0C(gPlayerActor->mAC);
+            addPlayerHeading(gPlayerActor->mAC);
         } else if (gPlayerActor->mAC != 0) {
             save[0] = gPlayerActor->x70;
             save[1] = gPlayerActor->y74;
@@ -198,28 +198,28 @@ void func_80279A60(void) {
             a = gPlayerMotion->f1C;
             gPlayerActor->vD0 = *(f32 *)0x214438;
             d = fabs(gPlayerActor->mAC);
-            if (d < func_802712B0(a, gPlayerActor->m2C)) {
-                func_80270E0C(gPlayerActor->mAC);
+            if (d < angleDistance(a, gPlayerActor->m2C)) {
+                addPlayerHeading(gPlayerActor->mAC);
                 return;
             }
         }
     }
-    func_8027AAB0(gPlayerActor->vC8, gPlayerActor->vCC, gPlayerActor->vD0, 0.93f);
+    applyPlayerThrustDecay(gPlayerActor->vC8, gPlayerActor->vCC, gPlayerActor->vD0, 0.93f);
     p = gPlayerActor;
     switch (p->state) {
     case 0:
         if (p->m9A == 0) {
             p->m9A = 1;
-            node[0] = pathNodes[p->node].x;
-            node[1] = pathNodes[p->node].y;
-            node[2] = pathNodes[p->node].z;
+            node[0] = pathNodeArray[p->node].x;
+            node[1] = pathNodeArray[p->node].y;
+            node[2] = pathNodeArray[p->node].z;
             p->vC8 = (node[0] - gPlayerMotion->x24) * *(f32 *)0x21443C;
             p->vCC = (node[1] - gPlayerMotion->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gPlayerMotion->z2C) * *(f32 *)0x21443C;
             releaseSoundEntry(p->m108, p);
-            func_80274468();
+            syncPlayerMotionMode();
         }
-        func_80270E0C((randomInt() & 0xF) + 0xF);
+        addPlayerHeading((randomInt() & 0xF) + 0xF);
         if (gPlayerMotion->f18 < *(f32 *)0x214440) {
             gPlayerMotion->f18 = gPlayerMotion->f18 + *(f32 *)0x214444;
         }
@@ -227,14 +227,14 @@ void func_80279A60(void) {
         c->x24 += gPlayerActor->vC8;
         c->y28 += gPlayerActor->vCC;
         c->z2C += gPlayerActor->vD0;
-        t = pathNodes;
+        t = pathNodeArray;
         n = (Node *)(gPlayerActor->node * sizeof(Node) + (s32)t);
         dx = n->x - c->x24;
         dy = n->y - c->y28;
         dz = n->z - c->z2C;
         if (fabsf(dx) + fabsf(dz) + fabsf(dy) < *(f32 *)0x214448 || c->y28 < n->y) {
             playPositionalSound(0x52, &c->x24, 0);
-            func_802744E8();
+            onPlayerDecayEnd();
             setPlayerState(1);
         }
         break;
@@ -244,7 +244,7 @@ void func_80279A60(void) {
     case 0x14:
         gPlayerActor->mA0 = 6;
         gPlayerActor->mC4 = *(f32 *)0x21444C;
-        func_8027A428();
+        pickFarthestWaypoint();
         gPlayerActor->m94 = 0;
         gPlayerActor->vD0 = *(f32 *)0x214450;
         if (gPlayerActor->m96 != 0) {

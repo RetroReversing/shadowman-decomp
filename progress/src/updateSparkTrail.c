@@ -26,8 +26,8 @@ typedef struct
   f32 dt;
 } G17;
 extern G17 pendingLevel;
-extern s32 glowTexture;
-extern char D_800619F0[];
+extern s32 gGlowEffectHandle;
+extern char gGlowSpriteAttrs[];
 s32 randomInt();
 s32 effectGetHandle();
 void spawnSparkle(O17 *, V17 *, f32, f32, s32);
@@ -53,11 +53,11 @@ void drawTrailSegment(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
     if ((t->head--) == 0)
     {
       t->head = 11;
- } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((glowTexture = effectGetHandle(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
+ } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((gGlowEffectHandle = effectGetHandle(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
 if (i < (t->count - 1)) {
 do { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (randomInt() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
         }
-        drawTrailSegment(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, D_800619F0);
+        drawTrailSegment(p, &t->pts[idx], (f32) d, type, 0xFF, 0x46, 0, gGlowSpriteAttrs);
 i++;
 } while (i < (t->count - 1));
 }

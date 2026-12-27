@@ -3,7 +3,7 @@
 #define H(p, off) (*(s16 *)((u8 *)(p) + (off)))
 
 s32 playPositionalSound(s32, void *, s32);
-s32 func_80109450(s16, s32, void *);
+s32 playOrUpdatePositionalSound(s16, s32, void *);
 void stopSoundHandle(s32);
 void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
@@ -35,7 +35,7 @@ s32 gameFlagIsSet(s32);
         }
         return;
     case 2:
-        W(state, 0xC) = func_80109450(H(state, 0xE), 0x177, obj + 0x24);
+        W(state, 0xC) = playOrUpdatePositionalSound(H(state, 0xE), 0x177, obj + 0x24);
         d = (F(state, 4) - F(obj, 0x1C)) * *(f32 *)0x20335C;
         if (d < 0.0f) {
             if (d < *(f32 *)0x203360) {

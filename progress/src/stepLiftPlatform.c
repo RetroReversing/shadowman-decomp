@@ -6,7 +6,7 @@ typedef struct { s16 a, b, c, d; } S252;
 extern O252 levelTarget;
 extern S252 liftSfxTable[];
 extern s32 liftHeightLevel9, liftHeightDefault, D_80072C38, currentLevel;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 s32 playPositionalSound(s16 arg0, s32 arg1, s32 arg2);
 void stopSoundHandle(s32 arg0);
 
@@ -44,7 +44,7 @@ void stepLiftPlatform(A252 *arg0) {
             }
             break;
         case 2:
-            step = gFragVelocityScale * *(f32 *)0x203338;
+            step = gMotionStep * *(f32 *)0x203338;
             obj->pos.y += step;
             levelTarget.pos.y += step;
             if (obj->pos.y > data->t) {
@@ -55,7 +55,7 @@ void stepLiftPlatform(A252 *arg0) {
             }
             break;
         case 4:
-            obj->pos.y -= gFragVelocityScale * *(f32 *)0x20333C;
+            obj->pos.y -= gMotionStep * *(f32 *)0x20333C;
             if (obj->pos.y < data->t) {
                 obj->pos.y = data->t;
                 data->state = 3;

@@ -14,11 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playPositionalSound(s16, void *, M2C_UNK);        /* extern */
 
-void playSweepSlotSound(void *arg0, s32 arg1) {
-    void *temp_a0;
+/* Plays the sweep entry's sound at its position, unless the entry has no sound (sound id -1). */
+void playSweepSlotSound(void *sweep, s32 index) {
+    void *entry;
 
-    temp_a0 = (M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8) + (arg1 * 4);
-    if (M2C_FIELD(temp_a0, s32 *, 0x34) != -1) {
-        playPositionalSound(M2C_FIELD(temp_a0, s16 *, 0x36), arg0 + 0x54, 0);
+    entry = (M2C_FIELD(sweep, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(sweep, void **, 8), s32 *, 8) + (index * 4);
+    if (M2C_FIELD(entry, s32 *, 0x34) != -1) {
+        playPositionalSound(M2C_FIELD(entry, s16 *, 0x36), sweep + 0x54, 0);
     }
 }

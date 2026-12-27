@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80248210(s32);                         /* extern */
+M2C_UNK breakActorIntoFragments(s32);                         /* extern */
 M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 
 void func_8024F89C(s32 arg0) {
     setGameFlag(0xA0);
-    func_80248210(arg0);
+    breakActorIntoFragments(arg0);
 }

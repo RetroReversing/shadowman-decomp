@@ -6,7 +6,7 @@ extern PifRam D_8004EF60[4];
 extern PifRam D_8004EE40[4];
 extern u8 D_8004EF40[32];
 extern u8 D_8004F060[32];
-u8 func_801154E0(u16);
+u8 contAddrCrc(u16);
 s32 contRamWrite(void *, s32, u16, u8 *, s32);
 s32 contRamRead(void *, s32, u16, u8 *);
 
@@ -23,7 +23,7 @@ static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRa
     ramreadformat.txsize = 35;
     ramreadformat.rxsize = 1;
     ramreadformat.cmd = 3;
-    ramreadformat.address = (address << 5) | func_801154E0(address);
+    ramreadformat.address = (address << 5) | contAddrCrc(address);
     ramreadformat.datacrc = 0xFF;
     for (i = 0; i < 32; i++) {
         ramreadformat.data[i] = *buffer++;

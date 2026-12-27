@@ -19,7 +19,7 @@ typedef struct { u8 pad0[0x14]; f32 dt; } Time_E6A8;
 typedef struct { u8 pad0[0x24]; Vec_E6A8 pos; } Actor_E6A8;
 extern Time_E6A8 pendingLevel;
 extern Actor_E6A8 levelTarget;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 s32 spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void playGlowStartSound(Obj_E6A8 *, s32);
 s32 effectGetHandle(s32);
@@ -69,8 +69,8 @@ void updateGlowEffect(Obj_E6A8 *obj)
             }
         }
     }
-    glowTexture = effectGetHandle(0x17);
-    if (glowTexture != 0) {
+    gGlowEffectHandle = effectGetHandle(0x17);
+    if (gGlowEffectHandle != 0) {
         if (obj->state == 0) {
             alpha = (u32) (obj->time / obj->life * 255.0f);
             size = obj->size * 60.0f;
@@ -86,8 +86,8 @@ void updateGlowEffect(Obj_E6A8 *obj)
             }
             colors[i].a = alpha;
         }
-        if (glowTexture != 0) {
-            spriteAddBillboard(obj->pos.x, obj->pos.y, obj->pos.z, size, size, 1.0f, colors[0].r, colors[0].g, colors[0].b, colors[0].a, glowTexture);
+        if (gGlowEffectHandle != 0) {
+            spriteAddBillboard(obj->pos.x, obj->pos.y, obj->pos.z, size, size, 1.0f, colors[0].r, colors[0].g, colors[0].b, colors[0].a, gGlowEffectHandle);
         }
     }
 }

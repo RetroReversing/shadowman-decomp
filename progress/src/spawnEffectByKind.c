@@ -31,22 +31,22 @@ typedef struct
 typedef f32 Matrix[4][3];
 extern s32 activeModelBank;
 extern Vec3 D_80036974;
-extern u32 D_80074CF0;
-extern EffectColor D_80074E18[];
+extern u32 gStreamRecordIndex;
+extern EffectColor gStreamRecords[];
 extern const Vec3 D_20DCB8;
 void modelSlotRequest(s32, s16, s32);
 s8 *memsetBytes(s8 *, s8, s32);
 f32 randomFloatUpTo(f32);
 void buildRotationMatrix(Vec3 *, Matrix);
-s32 func_8026E230(s32);
-Effect *func_8029EB04(Vec3 *, f32);
-Effect *func_8029D29C(Vec3 *);
-Effect *func_802A0AA8(Vec3 *, Vec3 *);
-Effect *func_8029F644(Vec3 *, f32, u8, u8, u8, s32);
-Effect *func_802A0548(Vec3 *);
-Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
-Effect *func_8029DEF4(Vec3 *, f32, s32);
-Effect *func_802A51A8(Vec3 *, Vec3 *);
+s32 isSpiritTextLogged(s32);
+Effect *spawnPointParticle(Vec3 *, f32);
+Effect *spawnFragmentParticle(Vec3 *);
+Effect *spawnPulseParticle(Vec3 *, Vec3 *);
+Effect *allocColoredParticle(Vec3 *, f32, u8, u8, u8, s32);
+Effect *spawnRandomPhaseParticle(Vec3 *);
+Effect *spawnScaledParticle(Vec3 *, Vec3 *, f32, f32);
+Effect *spawnSplashParticle(Vec3 *, f32, s32);
+Effect *spawnSparkParticleDefault(Vec3 *, Vec3 *);
 inline static void transform(Vec3 *out, const Vec3 *in, Matrix matrix)
 {
   out->x = ((in->x * matrix[0][0]) + (in->y * matrix[0][1])) + (in->z * matrix[0][2]);
@@ -80,19 +80,19 @@ inline static void scale(Vec3 *v, f32 amount)
   switch (kind)
   {
     case 12:
-      effect = func_8029EB04(&pos, 0.9f);
+      effect = spawnPointParticle(&pos, 0.9f);
       break;
 
     case 0:
-      effect = func_8029EB04(&pos, 1.0f);
+      effect = spawnPointParticle(&pos, 1.0f);
       break;
 
     case 13:
-      effect = func_8029EB04(&pos, 2.5f);
+      effect = spawnPointParticle(&pos, 2.5f);
       break;
 
     case 1:
-      effect = func_8029D29C(&pos);
+      effect = spawnFragmentParticle(&pos);
       break;
 
     case 4:
@@ -100,13 +100,13 @@ inline static void scale(Vec3 *v, f32 amount)
       Vec3 v;
       v.x = (v.z = 0.0f);
       v.y = 12.0f;
-      effect = func_802A0AA8(&pos, &v);
+      effect = spawnPulseParticle(&pos, &v);
       break;
     }
 
     case 5:
     {
-{ Effect *e2; index = input->color % 10; if (index >= D_80074CF0) { e2 = func_8029F644(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = D_80074E18; color = tab1 + index; e2 = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
+{ Effect *e2; index = input->color % 10; if (index >= gStreamRecordIndex) { e2 = allocColoredParticle(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = gStreamRecords; color = tab1 + index; e2 = allocColoredParticle(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
       break;
     }
 
@@ -115,7 +115,7 @@ inline static void scale(Vec3 *v, f32 amount)
       goto __shared_return_1;
 
     case 7:
-      effect = func_802A0548(&pos);
+      effect = spawnRandomPhaseParticle(&pos);
       break;
 
     case 8:
@@ -123,7 +123,7 @@ inline static void scale(Vec3 *v, f32 amount)
       Vec3 v;
       memsetBytes((s8 *) (&v), 0, sizeof(v));
       v.y = randomFloatUpTo(6.0f) + (4.0f);
-      effect = func_802A07D0(&pos, &v, 7.0f, 60.0f);
+      effect = spawnScaledParticle(&pos, &v, 7.0f, 60.0f);
       break;
     }
 
@@ -136,7 +136,7 @@ inline static void scale(Vec3 *v, f32 amount)
       buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
-      effect = func_802A07D0(&pos, &out, 7.0f, 60.0f);
+      effect = spawnScaledParticle(&pos, &out, 7.0f, 60.0f);
       break;
     }
 
@@ -154,16 +154,16 @@ inline static void scale(Vec3 *v, f32 amount)
         v.y = ((x * matrix[1][0]) + (y * matrix[1][1])) + (z * matrix[1][2]);
         v.z = ((x * matrix[2][0]) + (y * matrix[2][1])) + (z * matrix[2][2]);
       }
-      effect = func_802A07D0(&pos, &v, 16.0f, 5.0f);
+      effect = spawnScaledParticle(&pos, &v, 16.0f, 5.0f);
       break;
     }
 
     case 3:
-      if (func_8026E230(input->unk1C) != 0)
+      if (isSpiritTextLogged(input->unk1C) != 0)
     {
       goto __shared_return_1;
     }
-      effect = func_8029DEF4(&pos, 100.0f, input->unk1C);
+      effect = spawnSplashParticle(&pos, 100.0f, input->unk1C);
       break;
 
     case 11:
@@ -175,7 +175,7 @@ inline static void scale(Vec3 *v, f32 amount)
       buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
-      effect = func_802A51A8(&pos, &out);
+      effect = spawnSparkParticleDefault(&pos, &out);
       break;
     }
 

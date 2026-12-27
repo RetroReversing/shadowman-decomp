@@ -22,13 +22,13 @@ typedef struct {
     Sub_64 *unk64;
 } Obj_8006A4FC;
 
-s32 func_80108AAC(s32, s32, s32);
-s32 func_80108B30(void);
+s32 queueSoundWithPan(s32, s32, s32);
+s32 musicCueReached(void);
 s32 randomInt(void);
 s32 queueEffectRequest(void *, s32, s32, s32, s32, s32);
-s32 func_802D3708(void);
+s32 isNewEffectTargetSet(void);
 extern s32 D_80032700;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern u16 D_80052776;
 extern Obj_8006A4FC *gPlayerMotion;
 extern S_D_80075568_Position levelTarget;
@@ -43,7 +43,7 @@ extern Ent_8007AFF8 *gPlayerActor;
     dz = levelTarget.z - gPlayerMotion->z;
     dist = dx * dx + dy * dy + dz * dz;
 
-    if (D_800458F0 == 0) {
+    if (spawnTriggersDisabled == 0) {
         if (D_80032700 != 0) {
             gPlayerMotion->unk64->unkC = 0;
             gPlayerMotion->unk64->unkE = 0;
@@ -51,28 +51,28 @@ extern Ent_8007AFF8 *gPlayerActor;
             gPlayerMotion->unk64->unk10 = 0;
         }
         if (gPlayerActor->unk9C > 0) {
-            if (func_80108B30() == 0) {
+            if (musicCueReached() == 0) {
                 gPlayerActor->unk9C -= D_80052776;
             }
         } else if (dist < 2250000.0f && (gPlayerActor->unk48 & 2)) {
-            if (func_802D3708() == 1 && func_80108B30() == 0) {
+            if (isNewEffectTargetSet() == 1 && musicCueReached() == 0) {
                 gPlayerActor->unk9C = 500;
                 queueEffectRequest(gPlayerMotion, gPlayerActor->unk10C, 1, 0, 0, 2);
                 switch (randomInt() % 6) {
                 case 1:
-                    func_80108AAC(0x36, 0x3F, 0x7FFF);
+                    queueSoundWithPan(0x36, 0x3F, 0x7FFF);
                     break;
                 case 2:
-                    func_80108AAC(0x37, 0x3F, 0x7FFF);
+                    queueSoundWithPan(0x37, 0x3F, 0x7FFF);
                     break;
                 case 3:
-                    func_80108AAC(0x3A, 0x3F, 0x7FFF);
+                    queueSoundWithPan(0x3A, 0x3F, 0x7FFF);
                     break;
                 case 4:
-                    func_80108AAC(0x39, 0x3F, 0x7FFF);
+                    queueSoundWithPan(0x39, 0x3F, 0x7FFF);
                     break;
                 case 5:
-                    func_80108AAC(0x38, 0x3F, 0x7FFF);
+                    queueSoundWithPan(0x38, 0x3F, 0x7FFF);
                     break;
                 case 0:
                     break;
@@ -84,7 +84,7 @@ extern Ent_8007AFF8 *gPlayerActor;
 
         if (gPlayerActor->unk1C != 0) {
             gPlayerActor->unk1C = 0;
-            if (func_80108B30() == 0) {
+            if (musicCueReached() == 0) {
                 queueEffectRequest(gPlayerMotion, gPlayerActor->unk10C, 3, 0, 0, 2);
                 switch (randomInt() % 4) {
                 case 0:
@@ -100,7 +100,7 @@ extern Ent_8007AFF8 *gPlayerActor;
                     snd = 0x3E;
                     break;
                 }
-                func_80108AAC(snd, 0x3F, 0x7FFF);
+                queueSoundWithPan(snd, 0x3F, 0x7FFF);
             }
         }
     } else {

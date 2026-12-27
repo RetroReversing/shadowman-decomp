@@ -1,5 +1,5 @@
 f32 randomFloatUpTo(f32);
-s32 func_8025DAB8(void *, void *);
+s32 buildRotationMatrixFromAngles(void *, void *);
 s32 drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
@@ -112,7 +112,7 @@ void updateSpiritParticle(S8029AD6C *spirit) {
             loc.f78 = 0;
             loc.f40 = spirit->unk4C;
             loc.f80 = 0xFF;
-            func_8025DAB8(&loc.vel, &loc.field44);
+            buildRotationMatrixFromAngles(&loc.vel, &loc.field44);
             var_a2 = 4;
             if (spirit->unk73 == 1) {
                 t = (spirit->unk54 / spirit->unk50) * *(f32 *)0x215B48;

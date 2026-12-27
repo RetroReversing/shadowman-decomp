@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023641C(M2C_UNK *, s32);              /* extern */
+M2C_UNK runSweepProbe(M2C_UNK *, s32);              /* extern */
 extern s32 D_800453D8;
 extern M2C_UNK stepperSoundPos;
 
 void func_802657F8(void) {
-    func_8023641C(&stepperSoundPos, D_800453D8);
+    runSweepProbe(&stepperSoundPos, D_800453D8);
 }

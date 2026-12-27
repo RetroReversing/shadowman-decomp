@@ -3,8 +3,8 @@ typedef union { Awords19C48 words; long long int force; } Acmd19C48;
 typedef struct { u8 pad_0[0x28]; s32 *unk_28; u8 pad_2C[0xC]; s32 unk_38; } S19C48;
 extern u32 D_800286A0;
 #define CUR D_800286A0
-u32 func_8011B51C(void);
-void func_80118630(u32, s32);
+u32 nextStreamPcmBuffer(void);
+void osWritebackDCache(u32, s32);
 
 #define SHL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define aClear(pkt, d, c) { Acmd19C48 *_a = (Acmd19C48 *)pkt; _a->words.w0 = SHL(2, 24, 8) | SHL(d, 0, 24); _a->words.w1 = (u32)(c); }
@@ -31,12 +31,12 @@ void func_80118630(u32, s32);
         streamPosPtr = &D_800286A0;
         n = remainingBytes;
         { { { if (stream->unk_38 == 0) {
-            CUR = func_8011B51C();
+            CUR = nextStreamPcmBuffer();
             if (CUR == 0) {
                 aClear(cmd++, dmemAddr, remainingBytes << 1);
                 return cmd;
             }
-            func_80118630(CUR, 0x200);
+            osWritebackDCache(CUR, 0x200);
             stream->unk_38 = 0x100;
         } } } }
         if (stream->unk_38 < n) {

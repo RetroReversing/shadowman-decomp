@@ -7,13 +7,13 @@ u32 randomInt(void);
 s8 *memsetBytes(s8 *, s8, s32);
 void *findModelBankObject(s32, s32);
 Obj61DB8 *spawnObjectFromDef(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
-s32 func_8026D7D0(char *);
+s32 hashResourceName(char *);
 s32 gameFlagIsSet(s32);
 void modelSlotRequest(s32, s32, s32);
-void func_802D20C0(s32, Obj61DB8 *);
+void bindEffectRequestSlot(s32, Obj61DB8 *);
 extern Info61DB8 D_203A10[];
 extern Info61DB8 D_203A3C[];
-extern Row61DB8 D_209890[];
+extern Row61DB8 gLevelInfo[];
 extern char D_20DC7C[];
 extern char D_20DC88[];
 extern void *gActiveObject;
@@ -58,15 +58,15 @@ static inline void unused61DB8(void) {
     obj = spawnObjectFromDef(pos, vel, objType, record->unk18, record->unk1C, &D_203A10[objType]);
     if (obj != 0) {
         if (obj->unk16 != 0x10) {
-            func_802D20C0(objType, obj);
+            bindEffectRequestSlot(objType, obj);
             if (objType == 0x19B) {
                 memsetBytes(D_80073330, 0, 0x18);
                 D_80072CB0 = obj;
             }
-            if (func_8026D7D0(D_20DC7C) == record->unk20) {
+            if (hashResourceName(D_20DC7C) == record->unk20) {
                 effectBase = obj->unk8;
                 queuePointEffect(effectBase + 0x24, 0x7F, 0x169);
-            } else if (func_8026D7D0(D_20DC88) == record->unk20) {
+            } else if (hashResourceName(D_20DC88) == record->unk20) {
                 effectBase = obj->unk8;
                 if (randomInt() & 0x100) {
                     queuePointEffect(effectBase + 0x24, 0x7F, 0x104);
@@ -81,7 +81,7 @@ static inline void unused61DB8(void) {
         companion = 0;
         if (objType == 0x25) {
             companion = spawn61DB8(record, pos, vel, 0x25);
-        } else if (objType == 0x1F7 && D_209890[currentLevel].unk8 == 1) {
+        } else if (objType == 0x1F7 && gLevelInfo[currentLevel].unk8 == 1) {
             companion = spawn61DB8(record, pos, vel, 0x1F7);
         }
         if (companion != 0) {

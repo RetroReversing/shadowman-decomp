@@ -11,7 +11,7 @@ typedef struct {
     u8 pad59;
     s16 aimDist;
 } S75D50;
-extern const E209890 D_209890[];
+extern const E209890 gLevelInfo[];
 extern E212078 gWeaponTable[];
 extern s32 currentLevel;
 extern S75D50 *gPlayerActor;
@@ -24,7 +24,7 @@ static inline s32 clear75D50(s32 flags) {
 
 /* Per-frame aim state: swaps weapon slots when the aim leaves range and runs the pulse timer. */
 void updateAimWeaponState(u8 onSlot, u8 offSlot) {
-    if (D_209890[currentLevel].unk8 == 1) {
+    if (gLevelInfo[currentLevel].unk8 == 1) {
         if (gPlayerActor->aimDist < gWeaponTable[gPlayerActor->weaponIndex].unk6) {
             gPlayerActor->stateFlags |= 0x28000;
             loadWeaponSlot(onSlot);

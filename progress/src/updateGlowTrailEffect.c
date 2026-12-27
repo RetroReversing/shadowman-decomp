@@ -31,10 +31,10 @@ typedef struct {
 } GlowQuad;
 
 TrailVtx *allocTrailVertices(s32);
-s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
+s32 allocEffectSlot(void *, s32, s32, s32, s32, void *);
 s32 setYRotationMatrix(f32);
 u8 *effectGetHandle(s32);
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 extern f32 gRotationMatrix[3][3];
 extern Vec3F *stepHeightState;
 extern f32 D_8007DB88[];
@@ -69,8 +69,8 @@ void updateGlowTrailEffect(GlowTrailObj *trail) {
     if (vtx == NULL) {
         return;
     }
-    glowTexture = effectGetHandle(0x15);
-    if (glowTexture == NULL) {
+    gGlowEffectHandle = effectGetHandle(0x15);
+    if (gGlowEffectHandle == NULL) {
         return;
     }
     setYRotationMatrix(trail->angle);
@@ -99,7 +99,7 @@ void updateGlowTrailEffect(GlowTrailObj *trail) {
         vtx[i].z = (tmp.z + trail->pos.z) - stepHeightState->z;
     }
 
-    tex = glowTexture;
+    tex = gGlowEffectHandle;
     vtx[0].f6 = 0;
     vtx[0].t = 0;
     vtx[0].s = 0;
@@ -117,6 +117,6 @@ void updateGlowTrailEffect(GlowTrailObj *trail) {
     vtx[3].t = tex[5] << 6;
     vtx[3].c = alpha;
     if (tex != NULL) {
-        func_8021E81C(vtx, 0, 0, 4, 0, tex);
+        allocEffectSlot(vtx, 0, 0, 4, 0, tex);
     }
 }

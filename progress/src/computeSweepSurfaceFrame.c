@@ -5,7 +5,9 @@ extern f32 D_8005EA4C;
 extern f32 sweepNormalY;
 extern void *gSweepMesh;
 
-void computeSweepSurfaceFrame(void *arg0) {
+/* Looks up the mesh point at the sweep's current index (16-byte entries) and stores its
+   horizontal surface frame: the normal (nx, nz), the negated length and the height. */
+void computeSweepSurfaceFrame(void *sweep) {
     f32 *p;
     f32 x;
     f32 y;
@@ -14,7 +16,7 @@ void computeSweepSurfaceFrame(void *arg0) {
     f32 nx;
     f32 nz;
 
-    p = (f32 *)((*(u16 *)((u8 *)arg0 + 8) * 0x10) + *(s32 *)((u8 *)gSweepMesh + 0x1C));
+    p = (f32 *)((*(u16 *)((u8 *)sweep + 8) * 0x10) + *(s32 *)((u8 *)gSweepMesh + 0x1C));
     x = -p[0];
     y = -p[1];
     z = -p[2];

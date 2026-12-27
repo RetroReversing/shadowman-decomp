@@ -4,7 +4,7 @@ extern E200E6C *effectSetTable[];
 extern S8007DB78 pendingLevel;
 void loadSlotEffectParams(s32, s32);
 void setSlotEffectFlag(s32, s32);
-s32 func_8026B72C(s32);
+s32 getSlotEffectState(s32);
 s32 func_8026B744(s32);
 
 /* Advances one slot's effect: integrates its timers and levels, applies the clamps, and when the frame passes the entry's threshold, reloads the slot's effect parameters. */
@@ -49,7 +49,7 @@ frame = frame | 0x80000000;
         if ((u8)frame >= entry->unk0) {
             if (entry->unk30 != 1 && entry->unk31 != 1) {
                 if (func_8026B744(slot) == -1) {
-                    loadSlotEffectParams(slot, func_8026B72C(slot));
+                    loadSlotEffectParams(slot, getSlotEffectState(slot));
                 } else {
                     loadSlotEffectParams(slot, pendingLevel.unk4A[slot]);
                 }

@@ -1,8 +1,8 @@
 s32 playPositionalSound(s32, void *, s32);
-s32 func_80232BD8(void *, s32, s32);
-f32 func_8023B800(void *, s32 *);
+s32 isSphereInBoxList(void *, s32, s32);
+f32 distanceSquared3d(void *, s32 *);
 s32 spawnSurfaceEffect(f32, void *, s32, s32);
-s32 func_802A0D54(void *);
+s32 allocPulseParticle(void *);
 extern u8 stepperSoundPos[];
 extern u8 D_8007DB88[];
 struct Vec3
@@ -42,16 +42,16 @@ void updatePulseEmitter(u8 *emitter)
   }
   else
   {
-    if (func_80232BD8(emitter, 0x42C80000, 0) != 0)
+    if (isSphereInBoxList(emitter, 0x42C80000, 0) != 0)
     {
-      func_802A0D54(emitter);
+      allocPulseParticle(emitter);
     }
     if ((*((f32 *) (emitter + 0x14))) <= 0.0f)
     {
       pos = *((struct Vec3 *) emitter);
       pos.y += *((f32 *) 0x215F04);
       nearby = 0;
-      if ((func_8023B800(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F08))) || ((pos.y += *((f32 *) 0x215F0C), func_8023B800(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F10)))))
+      if ((distanceSquared3d(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F08))) || ((pos.y += *((f32 *) 0x215F0C), distanceSquared3d(stepperSoundPos, (s32 *) (&pos)) < (*((f32 *) 0x215F10)))))
       {
         nearby = 1;
       }

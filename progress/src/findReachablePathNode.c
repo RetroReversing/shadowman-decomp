@@ -2,10 +2,10 @@ typedef struct { f32 x, y, z; } Vec761;
 typedef struct { s32 unk0; Vec761 pos; u8 pad10[0x24]; } Rec761;
 typedef struct { f32 key; s16 val; } Item761;
 typedef struct { char pad[0x78]; s32 unk78; } State761;
-extern Rec761 *pathNodes;
-extern State761 sweepState;
-s32 func_80240418(Vec761 *, Vec761 *, f32, s32);
-void func_80270238(u32, Item761 *);
+extern Rec761 *pathNodeArray;
+extern State761 gSweepState;
+s32 sweepActiveObject(Vec761 *, Vec761 *, f32, s32);
+void heapSortByKey(u32, Item761 *);
 s32 getPathSearchDepth(void);
 
 /* Collects path nodes near the position within range, sorts them by distance, and returns the first reachable one, or -1. */
@@ -21,14 +21,14 @@ s32 findReachablePathNode(Vec761 *arg0, f32 arg1) {
     u16 count;
     f32 dx, dy, dz, dist;
 
-    if (pathNodes != 0) {
+    if (pathNodeArray != 0) {
         arg1 *= arg1;
         p = &candidates[1];
         first = p;
         last = &candidates[75];
         n = getPathSearchDepth();
         i = n;
-        rec = &pathNodes[n - 1];
+        rec = &pathNodeArray[n - 1];
         if (i != 0) {
             f32 k1 = 100.0f;
             f32 k2 = -150.0f;
@@ -58,17 +58,17 @@ s32 findReachablePathNode(Vec761 *arg0, f32 arg1) {
         }
         count = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
         if (count != 0) {
-            func_80270238(count - 1, candidates);
+            heapSortByKey(count - 1, candidates);
             {
                 p = first;
                 do {
-                    rec = &pathNodes[p->val];
+                    rec = &pathNodeArray[p->val];
                     target.x = rec->pos.x;
                     target.y = rec->pos.y + 100.0f;
                     target.z = rec->pos.z;
-                    func_80240418(arg0, &target, 10.0f, 3);
+                    sweepActiveObject(arg0, &target, 10.0f, 3);
                     count--;
-                    if (sweepState.unk78 == 0) {
+                    if (gSweepState.unk78 == 0) {
                         if (p->val > n) return -1;
                         return p->val;
                     }

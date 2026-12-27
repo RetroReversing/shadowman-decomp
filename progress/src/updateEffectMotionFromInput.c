@@ -15,18 +15,18 @@ typedef struct {
   f32 unk28;
 } S75568;
 void transformPointByMatrix(void *, s32, V3 *, V3 *);
-extern f32 D_8002D410;
+extern f32 gLevelTargetMoveScale;
 extern f32 D_8002D414;
-extern f32 D_8002D418;
+extern f32 gEffectTime;
 extern f32 D_8002D41C;
 extern s32 gInputFlags;
-extern f32 D_80044E94;
+extern f32 levelTargetRotation;
 extern s32 gFragDecaySteps;
-extern f32 effectParticleIds;
+extern f32 effectFloorY;
 extern s32 D_80072BD0;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern f32 D_800754F0;
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 extern S75568 levelTarget;
 
 /* Per-frame motion update for the effect, scaled by arg0 (frame step). Input flags 4 and 8
@@ -39,27 +39,27 @@ extern S75568 levelTarget;
   if (gInputFlags & 4)
   {
     speed = sqrtf(((levelTarget.unkC * levelTarget.unkC) + (levelTarget.unk10 * levelTarget.unk10)) + (levelTarget.unk14 * levelTarget.unk14));
-    levelTarget.unk1C -= (gFragVelocityScale * (frameStep * (*((f32 *) 0x218718)))) * D_8002D410;
-    D_80044E94 += ((speed * gFragVelocityScale) * frameStep) * D_8002D414;
+    levelTarget.unk1C -= (gMotionStep * (frameStep * (*((f32 *) 0x218718)))) * gLevelTargetMoveScale;
+    levelTargetRotation += ((speed * gMotionStep) * frameStep) * D_8002D414;
   }
   if (gInputFlags & 8)
   {
     speed = sqrtf(((levelTarget.unkC * levelTarget.unkC) + (levelTarget.unk10 * levelTarget.unk10)) + (levelTarget.unk14 * levelTarget.unk14));
-    levelTarget.unk1C += (gFragVelocityScale * (frameStep * (*((f32 *) 0x21871C)))) * D_8002D414;
-    D_80044E94 -= ((speed * gFragVelocityScale) * frameStep) * D_8002D414;
+    levelTarget.unk1C += (gMotionStep * (frameStep * (*((f32 *) 0x21871C)))) * D_8002D414;
+    levelTargetRotation -= ((speed * gMotionStep) * frameStep) * D_8002D414;
   }
   if (gInputFlags & 1)
   {
     V3 in;
     V3 out;
-    D_800754F0 = (effectParticleIds - levelTarget.unk28) + (*((f32 *) 0x218720));
+    D_800754F0 = (effectFloorY - levelTarget.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
-    transformPointByMatrix(effectMatrices, D_80072BD0, &in, &out);
-    if (out.y < (effectParticleIds - (*((f32 *) 0x218724))))
+    transformPointByMatrix(animSlotIndices, D_80072BD0, &in, &out);
+    if (out.y < (effectFloorY - (*((f32 *) 0x218724))))
     {
       if (levelTarget.unk18 < (*((f32 *) 0x218728)))
       {
-        levelTarget.unk18 += (gFragVelocityScale * (frameStep * (*((f32 *) 0x21872C)))) * D_8002D418;
+        levelTarget.unk18 += (gMotionStep * (frameStep * (*((f32 *) 0x21872C)))) * gEffectTime;
       }
     }
   }
@@ -67,12 +67,12 @@ extern S75568 levelTarget;
   {
     if (levelTarget.unk18 > (*((f32 *) 0x218730)))
     {
-      levelTarget.unk18 -= (gFragVelocityScale * (frameStep * (*((f32 *) 0x218734)))) * D_8002D41C;
+      levelTarget.unk18 -= (gMotionStep * (frameStep * (*((f32 *) 0x218734)))) * D_8002D41C;
     }
   }
   for (i = 0; i < gFragDecaySteps; i++)
   {
-    D_80044E94 -= D_80044E94 * (*((f32 *) 0x218738));
+    levelTargetRotation -= levelTargetRotation * (*((f32 *) 0x218738));
   }
 
 }

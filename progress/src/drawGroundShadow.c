@@ -74,18 +74,18 @@ typedef struct {
     ProjectVec tail;
 } ProjectScratch;
 
-extern ProjectTexture *glowTexture;
+extern ProjectTexture *gGlowEffectHandle;
 extern s32 activeModelBank, sweepFilterFlags;
 extern ProjectCamera *stepHeightState;
-extern ProjectResult sweepState;
-extern s8 D_800755D9;
+extern ProjectResult gSweepState;
+extern s8 fallbackModelSlot;
 
 f32 func_8011B7E0(f32, f32);
 ProjectVertex *allocTrailVertices(s32);
-void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
-void func_80239974(f32 *, f32 *, f32 *);
+void allocEffectSlot(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
+void mtxMultiply3x3(f32 *, f32 *, f32 *);
 f32 sweepSegmentFiltered(ProjectVec *, ProjectVec *, f32);
-void func_8025DAB8(ProjectVec *, f32 *);
+void buildRotationMatrixFromAngles(ProjectVec *, f32 *);
 ProjectTexture *effectGetHandle(s32);
 s32 modelSlotRequest(s32, s8, s32);
 
@@ -138,14 +138,14 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     work.end = *point;
     work.start = work.end;
     work.end.y -= distance;
-    if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
+    if (!modelSlotRequest(activeModelBank, fallbackModelSlot, 0)) return;
 
     sweepFilterFlags = arg4;
     hit = sweepSegmentFiltered(&work.start, &work.end, 1.0f);
-    glowTexture = effectGetHandle(0x1A);
-    if (!glowTexture) return;
+    gGlowEffectHandle = effectGetHandle(0x1A);
+    if (!gGlowEffectHandle) return;
 
-    result = &sweepState;
+    result = &gSweepState;
     if (result->type != 1) return;
     normal = result->collision->normals + result->hit->normal;
     if (!normal) return;
@@ -160,9 +160,9 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     work.angles.x = func_8011B7E0(__builtin_sqrtf((normal->direction.x) * (normal->direction.x) + (normal->direction.z) * (normal->direction.z)), (-normal->direction.y));
     work.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
     work.angles.z = 0;
-    func_8025DAB8(&work.angles, work.rotation);
+    buildRotationMatrixFromAngles(&work.angles, work.rotation);
     if (result->link && (result->link->flags & 2)) {
-        func_80239974(work.rotation, result->link->frame->matrix, work.rotation);
+        mtxMultiply3x3(work.rotation, result->link->frame->matrix, work.rotation);
     }
 
     { w = halfWidth * scale; }
@@ -193,7 +193,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
 
     {
         s32 texCoord;
-        shadowTex = glowTexture;
+        shadowTex = gGlowEffectHandle;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;
@@ -215,7 +215,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
         vertices[3].t = texCoord << 6;
     }
     if (shadowTex) {
-        func_8021E81C(vertices, 0, 0, 4, 0, shadowTex);
+        allocEffectSlot(vertices, 0, 0, 4, 0, shadowTex);
     }
 }
 

@@ -12,7 +12,7 @@ extern s32 gFxPreset3[];
 extern s32 gFxPreset4[];
 extern s32 gFxPreset5[];
 extern s32 gFxPresetDefault[];
-void func_80112120(void *, void *, void *, s32);
+void mixFilterInit(void *, void *, void *, s32);
 void *poolAlloc(void *, s32, void *, s32, s32);
 
 static __inline__ void initLowPassFilter(LowPass *filter) {
@@ -42,7 +42,7 @@ void initFxPreset(Fx *fx, SynConfig *config, void *pool) {
     s32 *preset = 0;
     Delay *section;
 
-    func_80112120(fx, 0, gFxInitData, 5);
+    mixFilterInit(fx, 0, gFxInitData, 5);
     fx->handler = gFxDefaultHandler;
     fx->paramHdl = gFxDefaultParamHandle;
     switch (config->fxType) {

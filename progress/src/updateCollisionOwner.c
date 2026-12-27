@@ -69,26 +69,26 @@ typedef struct
   u8 pad00[0x14];
   f32 step;
 } CollisionClock;
-void func_80239480(void *);
-void func_8023959C(void *);
-f32 func_8025DA38(f32, f32, f32);
+void forEachTeamPoint(void *);
+void forEachTargetPoint(void *);
+f32 vectorLengthOrOne(f32, f32, f32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 void *spawnEffectInstance(f32, s32, s32, s32);
 void playSweepSlotSound(void *, s32);
 void sweepShotAgainstTargets(void *);
 void sweepOwnerMotion(void *);
 void bounceEffectOnSweepHit(void *, CollisionEntry *);
-void func_802A7A58(void *);
-u8 func_802A7C3C(void *);
+void addNearbyCollisionEntry(void *);
+u8 tryStartSlotTimer(void *);
 extern u8 D_2A706C;
 extern u8 D_2A793C;
 extern u8 D_2A7B60;
-extern u8 effectMatrices;
+extern u8 animSlotIndices;
 extern u32 collisionEntryCount;
 extern CollisionEntry collisionEntries[];
 extern s32 D_8007BD3C;
-extern CollisionOwner *D_8007BD48;
-extern CollisionVec D_8007BD50;
+extern CollisionOwner *gImpactState;
+extern CollisionVec lastContactPos;
 extern u8 D_8007BD5C;
 extern CollisionOwner *currentOwner;
 extern CollisionClass *currentOwnerType;
@@ -115,14 +115,14 @@ extern CollisionClock pendingLevel;
   best = NULL;
   if (type->mode == 4)
   {
-    func_802A7A58(owner);
+    addNearbyCollisionEntry(owner);
     if ((currentOwnerType->states[owner->state].flags & 1) && (owner->id != 0x21))
     {
-      func_80239480(&D_2A793C);
+      forEachTeamPoint(&D_2A793C);
     }
     if (currentOwnerType->states[owner->state].flags & 4)
     {
-      func_8023959C(&D_2A7B60);
+      forEachTargetPoint(&D_2A7B60);
     }
     if (collisionEntryCount != 0)
     {
@@ -132,7 +132,7 @@ extern CollisionClock pendingLevel;
         switch (best->kind)
         {
           case 3:
-            if (!func_802A7C3C(owner))
+            if (!tryStartSlotTimer(owner))
           {
             scale = 2 * (owner->scale * 50);
             converted = (f64) scale;
@@ -163,7 +163,7 @@ extern CollisionClock pendingLevel;
             itemCallback = item->type->callback;
             if ((item->state != 0x10) && (itemCallback != NULL))
           {
-            D_8007BD48 = owner;
+            gImpactState = owner;
             itemCallback(best->item);
           }
             break;
@@ -187,7 +187,7 @@ extern CollisionClock pendingLevel;
     sweepShotAgainstTargets(owner);
     if (currentOwnerType->states[owner->state].flags & 1)
     {
-      func_80239480(&D_2A706C);
+      forEachTeamPoint(&D_2A706C);
     }
     sweepOwnerMotion(owner);
     if (collisionEntryCount != 0)
@@ -195,7 +195,7 @@ extern CollisionClock pendingLevel;
       for (index = 0; index < collisionEntryCount; index++)
       {
         entry = &collisionEntries[index];
-        distance = func_8025DA38(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
+        distance = vectorLengthOrOne(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
         if (distance < range)
         {
           range = distance;
@@ -226,7 +226,7 @@ extern CollisionClock pendingLevel;
             break;
 
           case 3:
-            if (!func_802A7C3C(owner))
+            if (!tryStartSlotTimer(owner))
           {
             if (currentOwnerType->mode == 5)
             {
@@ -237,7 +237,7 @@ extern CollisionClock pendingLevel;
                 converted += *((f64 *) 0x2162D8);
               }
               spawnSurfaceEffect((f32) converted, &owner->pos, 3, best->id + 0x16);
-              spawnEffectInstance(*((f32 *) 0x2162E0), (s32) (&effectMatrices), best->id, 0);
+              spawnEffectInstance(*((f32 *) 0x2162E0), (s32) (&animSlotIndices), best->id, 0);
             }
             else
             {
@@ -264,7 +264,7 @@ extern CollisionClock pendingLevel;
             CollisionCallback notify;
             do
             {
-              D_8007BD50 = best->pos;
+              lastContactPos = best->pos;
             }
             while (0);
             notify = currentOwnerType->callback;

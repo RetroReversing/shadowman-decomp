@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D2180(s32);                         /* extern */
-extern s32 D_800458F0;
+M2C_UNK updateFragmentVariant(s32);                         /* extern */
+extern s32 spawnTriggersDisabled;
 extern s32 gPlayerMotion;
 
 void func_80287410(void) {
-    if (D_800458F0 != 0) {
-        func_802D2180(gPlayerMotion);
+    if (spawnTriggersDisabled != 0) {
+        updateFragmentVariant(gPlayerMotion);
     }
 }

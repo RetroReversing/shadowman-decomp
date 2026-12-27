@@ -21,11 +21,11 @@ void mtxMulPoint(f32, f32, f32, Vec3f *, void *);
 f32 vecDistance(void *, Vec3f *);
 void pushNearbyObjects(StepperObj *, f32);
 u8 hasNearbyFlaggedObj(StepperObj *, f32);
-void func_8025A340(StepperArg *);
-void func_8026E4CC(StepperObj *, s32);
+void syncStepperChildFrame(StepperArg *);
+void recordObjImpact(StepperObj *, s32);
 void playPositionalSound(s32, Vec3f *, s32);
 extern char stepperSoundPos[];
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 #define RO(addr) (*(f32 *)(addr))
 
@@ -48,7 +48,7 @@ void updateStepper(StepperArg *arg)
     }
     switch (st->state) {
     case 0:
-        func_8025A340(arg);
+        syncStepperChildFrame(arg);
         mtxMulPoint(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &st->pos, obj->unk34);
         st->pos.x += obj->vel.x;
         st->pos.y += obj->vel.y;
@@ -65,7 +65,7 @@ void updateStepper(StepperArg *arg)
         break;
     case 1:
         if (obj->unk7A == 1) {
-            func_8026E4CC(obj, 0x7F);
+            recordObjImpact(obj, 0x7F);
             st->state = 2;
         }
         break;
@@ -87,7 +87,7 @@ void updateStepper(StepperArg *arg)
         }
         break;
     case 4:
-        obj->home.y += st->down * gFragVelocityScale;
+        obj->home.y += st->down * gMotionStep;
         if (st->a.y <= obj->home.y) {
             obj->home.y = st->a.y;
             st->state = 5;
@@ -100,7 +100,7 @@ void updateStepper(StepperArg *arg)
         break;
     case 6:
         if (RO(0x203218) < vecDistance(stepperSoundPos, &st->pos) && !hasNearbyFlaggedObj(obj, 90000.0f)) {
-            obj->home.y -= st->up * gFragVelocityScale;
+            obj->home.y -= st->up * gMotionStep;
             if (obj->home.y <= st->b.y) {
                 if (arg->unk14 == 0xF1) {
                     playPositionalSound(0x17F, &obj->home, 0);

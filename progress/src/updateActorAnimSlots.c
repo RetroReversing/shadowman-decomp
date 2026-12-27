@@ -15,13 +15,13 @@ typedef struct {
 } Obj;
 extern s32 gFragDecaySteps;
 extern s32 gPlayerMotion;
-extern s32 D_8006A504;
+extern s32 gEffectCount;
 extern u8 levelTarget[];
-void func_8022F9D8(Seq *);
+void updateCacheEntry(Seq *);
 void mtxFromAngles(f32 *, f32 *);
 void applyActorScale(void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80246720(Obj *, u8 *);
+void runAnimEventSlots(Obj *, u8 *);
 
 /* Advances the three animation slots of an actor: runs slot callbacks, ticks the sequence timers, and queues the linked effect when a sequence ends. */ void updateActorAnimSlots(u8 *arg0, Obj *obj) {
     s32 i;
@@ -38,7 +38,7 @@ void func_80246720(Obj *, u8 *);
                 a->fn();
             }
             obj->flags[i] &= ~2;
-            func_8022F9D8(&obj->seqs[obj->anims[obj->ids[i]].seq]);
+            updateCacheEntry(&obj->seqs[obj->anims[obj->ids[i]].seq]);
             obj->elapsed[i] += gFragDecaySteps;
             if (obj->ids[i] >= 0) {
                 if (obj->delay[i] == 0) {
@@ -46,16 +46,16 @@ void func_80246720(Obj *, u8 *);
                     if (seq >= 0) {
                         s16 *len = obj->seqs[seq].len;
                         Link *link = a->link;
-                        obj->times[i] += gFragDecaySteps * (D_8006A504 + 5);
+                        obj->times[i] += gFragDecaySteps * (gEffectCount + 5);
                         if (*len < obj->times[i]) {
                             switch (a->mode) {
                             case 1:
                                 obj->times[i] = obj->times[i] - *len + 10;
-                                func_80246720(obj, arg0);
+                                runAnimEventSlots(obj, arg0);
                                 obj->next[i] = 0;
                                 break;
                             case 0:
-                                func_80246720(obj, arg0);
+                                runAnimEventSlots(obj, arg0);
                                 obj->flags[i] |= 2;
                                 obj->times[i] = *len;
                                 if (link != 0 && link->anim >= 0) {
@@ -66,7 +66,7 @@ void func_80246720(Obj *, u8 *);
                         }
                     }
                 } else {
-                    obj->delay[i] -= gFragDecaySteps * (D_8006A504 + 5);
+                    obj->delay[i] -= gFragDecaySteps * (gEffectCount + 5);
                     if (obj->delay[i] < 0) {
                         obj->delay[i] = 0;
                     }

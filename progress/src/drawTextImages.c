@@ -22,48 +22,48 @@ typedef struct SprNode
   SprImg *img;
   struct SprNode *next;
 } SprNode;
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 gSpriteScaleX;
+extern f32 spriteScrollScale;
 void queueTexRect(s16, s16, s16, s16, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32);
-void drawTextImages(s32 arg0, SprNode *node, short fade)
+/* Draws each text image in the sprite list, centering those flagged 1, scaling to screen space, and dimming alpha by fadeAmount. */ void drawTextImages(s32 arg0, SprNode *sprite, short fadeAmount)
 {
   SprImg *img;
   s16 x;
   s16 y;
-  u8 alpha;
-  if (node != NULL)
+  u8 alphaOut;
+  if (sprite != NULL)
   {
     do
     {
-      img = node->img;
+      img = sprite->img;
       if (img->data != NULL)
       {
-        if (node->flags & 1)
+        if (sprite->flags & 1)
         {
           x = ((u32) (0x140 - img->w)) >> 1;
         }
         else
         {
-          x = node->x;
+          x = sprite->x;
         }
-        alpha = node->a;
-        y = node->y;
-        if (((s16) fade) != 0)
+        alphaOut = sprite->a;
+        y = sprite->y;
+        if (((s16) fadeAmount) != 0)
         {
-          if (((s16) fade) < alpha)
+          if (((s16) fadeAmount) < alphaOut)
           {
-            alpha -= fade;
+            alphaOut -= fadeAmount;
           }
           else
           {
-            alpha = 0;
+            alphaOut = 0;
           }
         }
-        queueTexRect((s16) (x * D_8002D200), (s16) (y * D_8002D204), (s16) (img->w * D_8002D200), (s16) (img->h * D_8002D204), img->w, img->h, img->data, (img->flags & 1) ? (img->pal) : (NULL), img->sw, img->sh, node->r, node->g, node->b, alpha);
+        queueTexRect((s16) (x * gSpriteScaleX), (s16) (y * spriteScrollScale), (s16) (img->w * gSpriteScaleX), (s16) (img->h * spriteScrollScale), img->w, img->h, img->data, (img->flags & 1) ? (img->pal) : (NULL), img->sw, img->sh, sprite->r, sprite->g, sprite->b, alphaOut);
       }
-      node = node->next;
+      sprite = sprite->next;
     }
-    while (node != NULL);
+    while (sprite != NULL);
   }
 }
 

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK allocGfxWords(s32);                         /* extern */
+M2C_UNK allocGfxCommands(s32);                         /* extern */
 
 void allocVertexScratch(s32 arg0) {
-    allocGfxWords(((u32) (arg0 + 0xF) >> 4) * 2);
+    allocGfxCommands(((u32) (arg0 + 0xF) >> 4) * 2);
 }

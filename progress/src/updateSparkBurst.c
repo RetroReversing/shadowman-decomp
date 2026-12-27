@@ -19,9 +19,9 @@ s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void spawnSparkParticle(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-void releaseProjectile(void *);
+void releaseProjectileIfDone(void *);
 void updateCollisionOwner(void *);
-extern u8 effectSourcePoints[];
+extern u8 splashVelocity[];
 extern G34CC pendingLevel;
 extern G34CC D_8007DB88;
 
@@ -66,7 +66,7 @@ extern G34CC D_8007DB88;
             }
             x = randomFloatUpTo(k) + k;
             y = randomFloatRange(*(f32 *)0x216A20) + *(f32 *)0x216A24;
-            spawnSparkParticle(&sparkPos, effectSourcePoints, 0.95f, x, y, 0x1C, (f32)(randomInt() % 3), a, b, 0xFF, 1);
+            spawnSparkParticle(&sparkPos, splashVelocity, 0.95f, x, y, 0x1C, (f32)(randomInt() % 3), a, b, 0xFF, 1);
             sparkPos.x += drift.x;
             sparkPos.y += drift.y;
             sparkPos.z += drift.z;
@@ -75,6 +75,6 @@ extern G34CC D_8007DB88;
     burst->unk8C += burst->unk98 * pendingLevel.unk14;
     burst->unk68 += 2.0f * pendingLevel.unk14;
     if (burst->unk30 <= 0.0f) {
-        releaseProjectile(burst);
+        releaseProjectileIfDone(burst);
     }
 }

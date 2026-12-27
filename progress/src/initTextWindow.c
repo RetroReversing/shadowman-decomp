@@ -16,21 +16,21 @@ extern f32 m2c_fbits;
 #endif
 typedef struct { u8 pad[0x3A]; } Obj;
 typedef struct { u8 pad[8]; s32 field8; } Arg;
-void func_80229B5C();
-s32 func_80229E74();
+void resetTextNode();
+s32 findActiveTextLine();
 extern Obj gTextWindow;
-void initTextWindow(Arg *arg0) {
-    s32 v = arg0->field8;
-    Obj *obj;
-    if (v == 0) {
-        arg0->field8 = func_80229E74(arg0);
+/* Starts the shared text window on textLine, picking the active line when none is set yet, and resets its scroll and timing state. */ void initTextWindow(Arg *textLine) {
+    s32 lineIndex = textLine->field8;
+    Obj *window;
+    if (lineIndex == 0) {
+        textLine->field8 = findActiveTextLine(textLine);
     }
-    obj = &gTextWindow;
-    *(s16 *)((u8 *)obj + 0x34) = 0;
-    *(void **)((u8 *)obj + 0x30) = arg0;
-    *(s32 *)((u8 *)obj + 0x28) = 0;
-    *(s32 *)((u8 *)obj + 0x2C) = 0;
-    *(s16 *)((u8 *)obj + 0x36) = 0x1A0;
-    *(s16 *)((u8 *)obj + 0x38) = 0;
-    func_80229B5C((s32)obj, arg0);
+    window = &gTextWindow;
+    *(s16 *)((u8 *)window + 0x34) = 0;
+    *(void **)((u8 *)window + 0x30) = textLine;
+    *(s32 *)((u8 *)window + 0x28) = 0;
+    *(s32 *)((u8 *)window + 0x2C) = 0;
+    *(s16 *)((u8 *)window + 0x36) = 0x1A0;
+    *(s16 *)((u8 *)window + 0x38) = 0;
+    resetTextNode((s32)window, textLine);
 }

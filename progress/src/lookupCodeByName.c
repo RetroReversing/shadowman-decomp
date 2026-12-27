@@ -1,25 +1,26 @@
 struct Entry { s32 key; s16 value; s16 pad; };
-extern s32 func_8026D7D0(void *);
+extern s32 hashResourceName(void *);
 extern void func_8011BFE0(void);
 
-s16 lookupCodeByName(char *name, struct Entry *table)
+/* Looks up the code for a resource name in a table of name hashes. A leading "data\" path prefix is skipped first. Returns -1 when the name is not in the table. */
+s16 lookupCodeByName(char *resourceName, struct Entry *codeTable)
 {
-    s32 key;
-    u16 i = 0;
+    s32 nameHash;
+    u16 index = 0;
 
     func_8011BFE0();
-    if (name[0] == 'd') {
-        char ch = name[1];
-        if (ch == 'a' && name[2] == 't' && name[3] == ch && name[4] == '\\') {
-            name += 5;
+    if (resourceName[0] == 'd') {
+        char second = resourceName[1];
+        if (second == 'a' && resourceName[2] == 't' && resourceName[3] == second && resourceName[4] == '\\') {
+            resourceName += 5;
         }
     }
-    key = func_8026D7D0(name);
-    while (table[i].value != -1) {
-        if (key == table[i].key) {
-            return table[i].value;
+    nameHash = hashResourceName(resourceName);
+    while (codeTable[index].value != -1) {
+        if (nameHash == codeTable[index].key) {
+            return codeTable[index].value;
         }
-        i++;
+        index++;
     }
     return -1;
 }

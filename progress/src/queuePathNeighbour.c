@@ -16,24 +16,24 @@ typedef struct
   s32 linked[4];
 } Entry;
 extern Ctx gPathNodeHeader;
-extern s32 *D_80036934;
-extern s32 *D_80036940;
-extern Entry *pathNodes;
-extern s32 D_80036948;
-extern s32 D_80036950;
+extern s32 *pathBinItems;
+extern s32 *pathBinSizes;
+extern Entry *pathNodeArray;
+extern s32 pathBinHead;
+extern s32 pathQueuedTotal;
 
 static inline s32 isOpen(s32 to, s32 from)
 {
   u32 i;
   s32 id;
   s32 t;
-  for (i = 0; (id = pathNodes[from].linked[i]) != -1; i++)
+  for (i = 0; (id = pathNodeArray[from].linked[i]) != -1; i++)
   {
     if (i >= 4)
       return 0;
     if (id == to)
     {
-      t = pathNodes[from].flags & (1 << i);
+      t = pathNodeArray[from].flags & (1 << i);
       return t == 0;
     }
   }
@@ -59,9 +59,9 @@ s32 queuePathNeighbour(s32 toNode, s32 fromNode)
   s32 count;
   if (isOpen(toNode, fromNode) == 1)
   {
-    dx = pathNodes[toNode].x - pathNodes[fromNode].x;
-    dy = pathNodes[toNode].y - pathNodes[fromNode].y;
-    dz = pathNodes[toNode].z - pathNodes[fromNode].z;
+    dx = pathNodeArray[toNode].x - pathNodeArray[fromNode].x;
+    dy = pathNodeArray[toNode].y - pathNodeArray[fromNode].y;
+    dz = pathNodeArray[toNode].z - pathNodeArray[fromNode].z;
     distSq = (dx * dx + dy * dy + dz * dz) * *(f32 *)0x2157FC;
     limit = *(f32 *)0x215800;
     if (!(limit <= distSq))
@@ -78,13 +78,13 @@ s32 queuePathNeighbour(s32 toNode, s32 fromNode)
       bucket = 1;
     else if (bucket >= gPathNodeHeader.fC)
       bucket = gPathNodeHeader.fC - 1;
-    slot = (D_80036948 + bucket) % gPathNodeHeader.fC;
-    countPtr = (s32 *) (slot * 4 + (s32) D_80036940);
+    slot = (pathBinHead + bucket) % gPathNodeHeader.fC;
+    countPtr = (s32 *) (slot * 4 + (s32) pathBinSizes);
     count = *countPtr;
     count = *countPtr;
     *countPtr = count + 1;
-    D_80036950 += 1;
-    D_80036934[slot * gPathNodeHeader.f10 + count] = fromNode;
+    pathQueuedTotal += 1;
+    pathBinItems[slot * gPathNodeHeader.f10 + count] = fromNode;
     return 1;
   }
   return 0;

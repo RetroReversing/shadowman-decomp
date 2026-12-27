@@ -22,10 +22,10 @@ typedef struct
 } ParticleOrigin9617C;
 extern ParticleState9617C *gSwirlEffectAlt;
 extern ParticleOrigin9617C levelTarget;
-extern u8 gSwirlColor[4];
+extern u8 gSwirlColors[4];
 extern u8 D_80036A28[];
 extern s32 gFragTimeSteps[];
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 void *queuePointEffect(s32, s32, u16);
 void releaseSoundEntry(void *);
 u32 randomInt(void);
@@ -48,7 +48,7 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
   s32 i;
   Vec9617C point;
   f32 m[12];
-  glowTexture = effectGetHandle(0x17);
+  gGlowEffectHandle = effectGetHandle(0x17);
   if (gSwirlEffectAlt == NULL)
   {
     return;
@@ -94,10 +94,10 @@ static inline void mul(Vec9617C *out, Vec9617C *in, f32 *m) {
                 point.x += levelTarget.origin.x;
                 point.y += levelTarget.origin.y + 48.0f;
                 point.z += levelTarget.origin.z;
-                if (glowTexture != 0) {
+                if (gGlowEffectHandle != 0) {
                     spriteAddBillboard(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
-                                  gSwirlColor[0], gSwirlColor[1], gSwirlColor[2], gSwirlColor[3],
-                                  glowTexture);
+                                  gSwirlColors[0], gSwirlColors[1], gSwirlColors[2], gSwirlColors[3],
+                                  gGlowEffectHandle);
                 }
                 i++;
             } while (i < 0x100);

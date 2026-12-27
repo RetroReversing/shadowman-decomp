@@ -9,54 +9,55 @@ extern u32 D_8005E9E8;
 extern TreeSet *activeSkin;
 extern u32 D_8005EA00;
 extern s32 D_8005EA04;
-extern s32 D_800619D0;
+extern s32 vertexCount;
 extern Model *gSweepMesh;
 extern u8 D_8007DB7D;
 
-void computeSkinNodeBounds(s32 arg0)
+/* Recursively walks a skin's BSP tree. At each leaf (negative ref) it records the vertex range and triangle count of the leaf's mesh entries, then widens the global sweep bounds. */
+void computeSkinNodeBounds(s32 nodeRef)
 {
     s16 total = 0;
-    if (arg0 < 0) {
-        Node28 *node = &activeSkin->nodes[~arg0];
-        Ent12 *e;
-        u32 min, max;
-        s32 i, j;
+    if (nodeRef < 0) {
+        Node28 *skinNode = &activeSkin->nodes[~nodeRef];
+        Ent12 *ent;
+        u32 minVert, maxVert;
+        s32 entIdx, vertIdx;
         if (D_8005EA04 == -1) {
-            D_8005EA04 = node->first;
+            D_8005EA04 = skinNode->first;
         }
-        min = 100000;
-        i = 0;
-        max = 0;
-        D_8005E9D0 += node->count;
-        e = &gSweepMesh->ents[node->first];
-        for (; i < node->count; e++, i++) {
-            Ent6 *v = &gSweepMesh->verts[e->idx];
-            for (j = 0; j < e->n; j++, v++) {
-                if (v->v < min) {
-                    min = v->v;
+        minVert = 100000;
+        entIdx = 0;
+        maxVert = 0;
+        D_8005E9D0 += skinNode->count;
+        ent = &gSweepMesh->ents[skinNode->first];
+        for (; entIdx < skinNode->count; ent++, entIdx++) {
+            Ent6 *vert = &gSweepMesh->verts[ent->idx];
+            for (vertIdx = 0; vertIdx < ent->n; vertIdx++, vert++) {
+                if (vert->v < minVert) {
+                    minVert = vert->v;
                 }
-                if (max < v->v) {
-                    max = v->v;
+                if (maxVert < vert->v) {
+                    maxVert = vert->v;
                 }
             }
-            total += e->n;
+            total += ent->n;
         }
-        node->min = min;
-        node->range = max - min + 1;
-        node->total = total;
-        if (min < D_8005EA00) {
-            D_8005EA00 = min;
+        skinNode->min = minVert;
+        skinNode->range = maxVert - minVert + 1;
+        skinNode->total = total;
+        if (minVert < D_8005EA00) {
+            D_8005EA00 = minVert;
         }
-        if (D_8005E9E8 < max) {
-            D_8005E9E8 = max;
+        if (D_8005E9E8 < maxVert) {
+            D_8005E9E8 = maxVert;
         }
-        if (D_800619D0 < node->range) {
+        if (vertexCount < skinNode->range) {
             if (D_8007DB7D == 0) {
-                D_800619D0 = node->range;
+                vertexCount = skinNode->range;
             }
         }
     } else {
-        computeSkinNodeBounds(activeSkin->trees[arg0].left);
-        computeSkinNodeBounds(activeSkin->trees[arg0].right);
+        computeSkinNodeBounds(activeSkin->trees[nodeRef].left);
+        computeSkinNodeBounds(activeSkin->trees[nodeRef].right);
     }
 }

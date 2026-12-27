@@ -15,8 +15,8 @@ typedef struct
   Vec_ADA4C pos;
 } Obj_ADA4C;
 s32 randomInt(void);
-void func_8022B114(s32, f32, f32, f32);
-void func_80239480(void *);
+void queueEffectMessage(s32, f32, f32, f32);
+void forEachTeamPoint(void *);
 void setYRotationMatrix(f32);
 void spawnEffectNode(Vec_ADA4C *, Vec_ADA4C *, void *, s32, s32, s32);
 void playTableSound(Obj_ADA4C *, s32);
@@ -26,7 +26,7 @@ extern u8 D_2ADCB4[];
 extern f32 gRotationMatrix[9];
 extern Vec_ADA4C D_80036DD8;
 extern Obj_ADA4C *effectOwner;
-extern s32 D_8007BD68;
+extern s32 ringEffectCount;
 inline static void mul_ADA4C(Vec_ADA4C *out, Vec_ADA4C *in, f32 *m)
 {
   f32 x = ((in->x * m[0]) + (in->y * m[1])) + (in->z * m[2]);
@@ -48,9 +48,9 @@ inline static void mul_ADA4C(Vec_ADA4C *out, Vec_ADA4C *in, f32 *m)
     i = 0;
     ringAngle = randomInt() % 360;
     effectOwner = obj;
-    D_8007BD68 = 0;
-    func_80239480(D_2ADCB4);
-    for (; i < (5 - D_8007BD68); i++)
+    ringEffectCount = 0;
+    forEachTeamPoint(D_2ADCB4);
+    for (; i < (5 - ringEffectCount); i++)
     {
       setYRotationMatrix(ringAngle);
       baseDir = &D_80036DD8;
@@ -65,7 +65,7 @@ inline static void mul_ADA4C(Vec_ADA4C *out, Vec_ADA4C *in, f32 *m)
     obj->unk2C = (obj->unk30 = 20.0f);
     obj->unk51++;
     playTableSound(obj, 5);
-    func_8022B114(1, 40.0f, 5.0f, 10.0f);
+    queueEffectMessage(1, 40.0f, 5.0f, 10.0f);
     if (eventType == 2)
     {
       runSweepHandler(obj, msg);

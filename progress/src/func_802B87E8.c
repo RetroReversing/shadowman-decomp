@@ -57,7 +57,7 @@ typedef struct {
 } KindInfo;
 
 extern KindInfo D_00212078[];
-extern s32 *glowTexture;
+extern s32 *gGlowEffectHandle;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *gPlayerActor;
@@ -67,16 +67,16 @@ extern u8 objectUpdatesPaused;
 s32 randomInt(void);
 void memsetBytes(void *, s32, s32);
 s32 allocTrailVertices(s32);
-void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
-void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
+void allocEffectSlot(s32, s32, s32, s32, s32, s32 *);
+void fillSpriteRecord(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void mtxFromAngles(Vec3f *, f32 *);
 void transformPointByMatrix(Model *, u32, Vec3f *, Vec3f *);
-void func_80298710(Vec3f *, Vec3f *);
+void spawnGlowParticle(Vec3f *, Vec3f *);
 void spawnEffectParticle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void spawnParticleAt(Vec3f *, Vec3f *, f32, f32);
-void func_8029DEF4(Vec3f *, f32, s32);
+void spawnSplashParticle(Vec3f *, f32, s32);
 void spawnDebrisCloud(Vec3f *, f32);
 void playSpiritSound(Vec3f *, s32);
 void freeEffectNode(RingObj *, s32);
@@ -279,7 +279,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         switch (arg0->unkC)
         {
           case 5:
-          func_8029DEF4(&ring->pos, 100.0f, arg1->unk3F);
+          spawnSplashParticle(&ring->pos, 100.0f, arg1->unk3F);
           break;
           case 6:
           spawnDebrisCloud(&ring->pos, arg1->unk41);
@@ -293,7 +293,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (ring->count != 0 && objectUpdatesPaused == 0)
     {
-      glowTexture = D_80036B9C;
+      gGlowEffectHandle = D_80036B9C;
       spA0[1].x = 0.0f;
       spA0[3].x = 0.0f;
       cc = 5.0f;
@@ -383,11 +383,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], glowTexture);
+            fillSpriteRecord(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], gGlowEffectHandle);
           }
-          if (glowTexture != NULL)
+          if (gGlowEffectHandle != NULL)
           {
-            func_8021E81C(dl, 0, 0, 5, 0, glowTexture);
+            allocEffectSlot(dl, 0, 0, 5, 0, gGlowEffectHandle);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {
@@ -406,7 +406,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         sp188.x = randomFloatRange(a);
         sp188.y = randomFloatRange(a);
         sp188.z = randomFloatRange(a);
-        func_80298710(&sp120, &sp188);
+        spawnGlowParticle(&sp120, &sp188);
       }
     }
     if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->timer <= 0.0f)

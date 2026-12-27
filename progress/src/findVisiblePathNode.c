@@ -13,7 +13,7 @@ typedef struct
   u8 pad[0x24];
 } PathNode;
 f32 sweepSegmentFiltered(void *, Vec3 *, f32);
-extern PathNode *pathNodes;
+extern PathNode *pathNodeArray;
 extern u8 stepperSoundPos[];
 
 /* Finds the nearest path node in `list` that is within 300 units vertically and has a
@@ -44,9 +44,9 @@ s16 findVisiblePathNode(Vec3 *pos, s16 *list, s16 count)
     {
       i--;
       p = (s16 *) ((i * 2) + ((s32) list));
-      cur.x = pathNodes[*p].x;
-      cur.y = pathNodes[*p].y;
-      cur.z = pathNodes[*p].z;
+      cur.x = pathNodeArray[*p].x;
+      cur.y = pathNodeArray[*p].y;
+      cur.z = pathNodeArray[*p].z;
       if (__builtin_fabs(src.y - cur.y) < (300.0))
       {
         dx = src.x - cur.x;

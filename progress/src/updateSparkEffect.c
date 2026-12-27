@@ -4,7 +4,7 @@ s32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 s32 spawnSparkle(s32, s32, f32, f32, s32);
-void releaseProjectile(void *);
+void releaseProjectileIfDone(void *);
 s32 playTableSound(void *, s32);
 s32 updateCollisionOwner(void);
 typedef struct {
@@ -80,6 +80,6 @@ typedef struct {
             releaseSoundEntry(temp_a0);
         }
         playTableSound(effect, 0xD);
-        releaseProjectile(effect);
+        releaseProjectileIfDone(effect);
     }
 }

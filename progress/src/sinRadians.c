@@ -1,36 +1,38 @@
 extern f64 D_1024B0[];
 extern f32 D_1024F0;
-f32 sinRadians(f32 arg0)
+/* Sine of an angle in radians. Angles are reduced by multiples of pi, then a polynomial is used. */
+f32 sinRadians(f32 angle)
 {
-  f32 x, xx, t, r, p;
-  f64 *P;
-  s32 n;
-  n = *(s32 *)&arg0 >> 22;
-  n &= 0x1FF;
-  x = arg0;
-  if (n < 0xFF) {
-    if (n >= 0xE6) {
-      xx = x * x;
-      P = D_1024B0;
-      p = ((((P[4] * xx) + P[3]) * xx + P[2]) * xx + P[1]);
-      return x + (x * xx) * p;
+  f32 x, xSq, scaled, result, poly;
+  f64 *coeffs;
+  s32 rangeIndex;
+
+  rangeIndex = *(s32 *)&angle >> 22;
+  rangeIndex &= 0x1FF;
+  x = angle;
+  if (rangeIndex < 0xFF) {
+    if (rangeIndex >= 0xE6) {
+      xSq = x * x;
+      coeffs = D_1024B0;
+      poly = ((((coeffs[4] * xSq) + coeffs[3]) * xSq + coeffs[2]) * xSq + coeffs[1]);
+      return x + (x * xSq) * poly;
     }
     return x;
   }
-  if (n < 0x136) {
-    t = x * 0.31830988618379067;
-    n = (t >= 0.0f) ? t + 0.5f : t - 0.5f;
-    t = n;
-    x = x - t * 3.1415926218032837;
-    x = x - t * 3.178650954705639e-08;
-    xx = x * x;
-    P = D_1024B0;
-    t = x * xx;
-    p = ((((P[4] * xx) + P[3]) * xx + P[2]) * xx + P[1]);
-    t = t * p;
-    r = x + t;
-    if (n & 1) return -r;
-    return r;
+  if (rangeIndex < 0x136) {
+    scaled = x * 0.31830988618379067;
+    rangeIndex = (scaled >= 0.0f) ? scaled + 0.5f : scaled - 0.5f;
+    scaled = rangeIndex;
+    x = x - scaled * 3.1415926218032837;
+    x = x - scaled * 3.178650954705639e-08;
+    xSq = x * x;
+    coeffs = D_1024B0;
+    scaled = x * xSq;
+    poly = ((((coeffs[4] * xSq) + coeffs[3]) * xSq + coeffs[2]) * xSq + coeffs[1]);
+    scaled = scaled * poly;
+    result = x + scaled;
+    if (rangeIndex & 1) return -result;
+    return result;
   }
   return D_1024F0;
 }

@@ -24,16 +24,16 @@ extern s32 gPlayerRespawnTimer;
 extern s32 randomInt(void);
 extern void mtxMulPoint(f32, f32, f32, void *, void *);
 extern void buildObjectPoseMatrixAlt(void *, void *, void *);
-extern void func_8027003C(void);
-extern void func_8027006C(void);
-extern void func_8027206C(s32, s32);
+extern void pushPlayerContext(void);
+extern void popPlayerContext(void);
+extern void stopPlayerEffect(s32, s32);
 
 /* Respawns the player near the motion origin with a random heading, scattered offset and launch speed, then starts the respawn timer. */ void respawnPlayerScattered(void) {
     f32 poseMatrix[12];
     f32 scatterPos[4];
 
     gPlayerRespawnTimer = 0x4B0;
-    func_8027003C();
+    pushPlayerContext();
     gPlayerActor->unk114 = D_800321A8;
     gPlayerActor->unk44 |= 4;
     gPlayerActor->unkB0.x = gPlayerMotion->unk24.x;
@@ -58,7 +58,7 @@ extern void func_8027206C(s32, s32);
     gPlayerActor->unkA2 = (randomInt() & 0x3F) + 0x3F;
     gPlayerMotion->unk18.y = randomInt() % 360;
     gPlayerActor->unk90 = 0;
-    func_8027206C(0, 0);
+    stopPlayerEffect(0, 0);
     gPlayerActor->unk44 = (gPlayerActor->unk44 & ~2) | 0x100000;
-    func_8027006C();
+    popPlayerContext();
 }

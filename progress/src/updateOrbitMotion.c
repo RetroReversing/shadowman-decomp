@@ -61,9 +61,9 @@ f32 sinRadians(f32);
         }
         goto orbit;
     case 3:
-        a->pos.x += gFragVelocityScale * m->vel.x;
-        a->pos.y += gFragVelocityScale * m->vel.y;
-        a->pos.z += gFragVelocityScale * m->vel.z;
+        a->pos.x += gMotionStep * m->vel.x;
+        a->pos.y += gMotionStep * m->vel.y;
+        a->pos.z += gMotionStep * m->vel.z;
         if (a->trigger == 1) {
             m->phase = 4;
             m->ramp = 300;

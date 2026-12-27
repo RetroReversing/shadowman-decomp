@@ -6,12 +6,12 @@ typedef struct HeapBlock {
     u32 size : 24;
 } HeapBlock;
 typedef struct { HeapBlock *free; HeapBlock *used; } HeapLists;
-extern HeapLists D_8004AD78;
+extern HeapLists gSlotListHeads;
 extern HeapBlock *D_8004AD84;
 extern HeapBlock *D_8004AD88;
 void coalesceFreeBlocks(void);
-HeapBlock *func_80103E10(void);
-void func_80103FA8(HeapBlock *);
+HeapBlock *findFreeHeapBlock(void);
+void heapUnlinkBlock(HeapBlock *);
 void memBlockAppend(HeapBlock *, HeapBlock *);
 
 /* Allocates `size` bytes aligned to 1 << alignShift from the heap. Flag 8 carves the
@@ -26,7 +26,7 @@ u32 heapAlloc(u32 size, s32 alignShift, s32 reserved, s32 flags) {
     u32 addr;
 
     if (flags & 8) {
-        for (block = D_8004AD78.free; block != NULL; block = block->next) {
+        for (block = gSlotListHeads.free; block != NULL; block = block->next) {
             if (block->size >= size) {
                 addr = block->addr; aligned = (addr + (align - 1)) & -align;
                 need = size + (aligned - addr);
@@ -41,17 +41,17 @@ u32 heapAlloc(u32 size, s32 alignShift, s32 reserved, s32 flags) {
             }
         }
     } else {
-        block = D_8004AD78.free;
-        node = func_80103E10();
+        block = gSlotListHeads.free;
+        node = findFreeHeapBlock();
         for (; block != NULL; block = block->next) {
             if (block->size >= size) {
                 addr = block->addr; aligned = (addr + (align - 1)) & -align;
                 need = size + (aligned - addr);
                 if (block->size >= need) {
-                    if (D_8004AD78.used != NULL) {
-                        memBlockAppend(node, D_8004AD78.used);
+                    if (gSlotListHeads.used != NULL) {
+                        memBlockAppend(node, gSlotListHeads.used);
                     } else {
-                        D_8004AD78.used = node;
+                        gSlotListHeads.used = node;
                     }
                     node->addr = aligned;
                     node->size = size;
@@ -65,7 +65,7 @@ u32 heapAlloc(u32 size, s32 alignShift, s32 reserved, s32 flags) {
                 }
             }
         }
-        func_80103FA8(node);
+        heapUnlinkBlock(node);
     }
     return 0;
 }

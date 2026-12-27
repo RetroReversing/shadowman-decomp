@@ -16,7 +16,7 @@ typedef struct
   u8 pad00[8];
   ActorA550 *actor;
 } ObjectA550;
-extern void *glowTexture;
+extern void *gGlowEffectHandle;
 extern u8 D_80036B9C[];
 extern VecA550 gSparkOffsets[];
 extern void *gSparkEffects[];
@@ -54,7 +54,7 @@ void spawnSparkParticle(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32,
       u8 colors[8];
       upper = actor->pos;
       upper.y += 400.0f;
-      glowTexture = D_80036B9C;
+      gGlowEffectHandle = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -85,7 +85,7 @@ void spawnSparkParticle(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32,
       }
       upper = actor->pos;
       upper.y += 400.0f;
-      glowTexture = D_80036B9C;
+      gGlowEffectHandle = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -122,7 +122,7 @@ void spawnSparkParticle(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32,
           gSparkPositions[i] = point;
           gSparkEffects[i] = queuePointEffect((s32) &gSparkPositions[i], 0x7F, 0xE8);
         }
-        glowTexture = D_80036B9C;
+        gGlowEffectHandle = D_80036B9C;
         drawTrailSegment(&actor->pos, &point, randomFloatRange(1.5f) + 6.0f, 0, 60, 2, 0, colors);
         velocity.x = randomFloatRange(1.0f);
         velocity.y = randomFloatUpTo(0.2f);

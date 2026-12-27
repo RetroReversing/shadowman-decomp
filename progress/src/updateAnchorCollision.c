@@ -90,18 +90,18 @@ typedef struct
   Vec3 pos;
 } ViewState;
 extern GroupState *D_80045404;
-extern S_D_80044EB0 D_80044EB0;
+extern S_D_80044EB0 sweepContacts;
 extern S_D_80044EB0 D_80045068;
-extern SceneState effectMatrices;
+extern SceneState animSlotIndices;
 extern ViewState levelTarget;
 extern Vec3 D_8007BDA8;
 extern Vec3 effectTargetTravel;
 extern Mesh *gSweepMesh;
 extern f32 gSweepOffset[];
-extern s16 D_80075546;
+extern s16 gLevelFrameCount;
 extern u32 gInputFlags;
 void vecNormalize(Vec3 *);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 sweepLevelTargetPath(Vec3 *, Vec3 *, f32);
 void tryAdvanceEffectTarget(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
 {
@@ -129,7 +129,7 @@ inline static f32 inline_fn(f32 arg0)
   f32 movement;
   f32 direction;
   f32 limit;
-  if ((((state->loaded == 0) || (state->active == 0)) || (!(effectMatrices.scenes[effectMatrices.index].flags & 1))) || ((state->otherLoaded != 0) && (state->otherActive != 0)))
+  if ((((state->loaded == 0) || (state->active == 0)) || (!(animSlotIndices.scenes[animSlotIndices.index].flags & 1))) || ((state->otherLoaded != 0) && (state->otherActive != 0)))
   {
     return;
     if (1)
@@ -139,7 +139,7 @@ inline static f32 inline_fn(f32 arg0)
   group = 0;
   do
   {
-    S_D_80044EB0 *owner = (group) ? (&D_80044EB0) : (&D_80045068);
+    S_D_80044EB0 *owner = (group) ? (&sweepContacts) : (&D_80045068);
     s32 i = 0;
     u8 *cursor = (u8 *) owner;
     do
@@ -267,7 +267,7 @@ inline static f32 inline_fn(f32 arg0)
     return;
   }
   limit = F32_AT(0x217F88);
-  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((effectTargetTravel.x * effectTargetTravel.x) + (effectTargetTravel.y * effectTargetTravel.y)) + ((&effectTargetTravel)->z * effectTargetTravel.z))))
+  if ((((movement < limit) && (gLevelFrameCount < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((effectTargetTravel.x * effectTargetTravel.x) + (effectTargetTravel.y * effectTargetTravel.y)) + ((&effectTargetTravel)->z * effectTargetTravel.z))))
   {
     return;
   }
@@ -286,7 +286,7 @@ inline static f32 inline_fn(f32 arg0)
     end.x += pos.x;
     end.y += pos.y;
     end.z += pos.z;
-    if (func_802BAAF8(&pos, &end, distance) != 0.0f)
+    if (sweepLevelTargetPath(&pos, &end, distance) != 0.0f)
     {
       return;
     }

@@ -1,30 +1,36 @@
-f64 func_8011C4D0(f64);
-f64 func_8011C5E0(f64);
-f64 powDouble(f64 x, f64 y)
-{
-  f64 z;
-  s32 n;
+f64 expDouble(f64);
+f64 logDouble(f64);
 
-  n = (s32) y;
-  if (x != 0.0 && y == 0.0) {
-    return 1.0;
-  }
-  if (x == 0.0) {
-    return 0.0;
-  }
-  if (x < 0.0 && y != n) {
-    return 0.0;
-  }
-  if (y != n) {
-    x = func_8011C4D0(y * func_8011C5E0(x));
-  } else if (y > 0.0) {
-    z = x;
- y--;
- while (y-- != 0.0) { x *= z; }
-  } else {
-    z = 1.0;
- while (y++ != 0.0) { z /= x; }
-    x = z;
-  }
-  return x;
+/* Returns base raised to exponent. Whole-number exponents use repeated multiplication (or division for negative ones); other exponents use exp(exponent * log(base)). */
+f64 powDouble(f64 base, f64 exponent)
+{
+    f64 factor;
+    s32 wholePart;
+
+    wholePart = (s32) exponent;
+    if (base != 0.0 && exponent == 0.0) {
+        return 1.0;
+    }
+    if (base == 0.0) {
+        return 0.0;
+    }
+    if (base < 0.0 && exponent != wholePart) {
+        return 0.0;
+    }
+    if (exponent != wholePart) {
+        base = expDouble(exponent * logDouble(base));
+    } else if (exponent > 0.0) {
+        factor = base;
+        exponent--;
+        while (exponent-- != 0.0) {
+            base *= factor;
+        }
+    } else {
+        factor = 1.0;
+        while (exponent++ != 0.0) {
+            factor /= base;
+        }
+        base = factor;
+    }
+    return base;
 }

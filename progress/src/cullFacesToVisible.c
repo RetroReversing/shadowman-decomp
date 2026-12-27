@@ -22,7 +22,7 @@ typedef struct {
 typedef struct { f32 x; f32 y; f32 z; s32 flags; } ClipVtx;
 typedef struct { u8 pad00[0x30]; Vec3f pos; } FaceCam;
 extern FaceCam *stepHeightState;
-extern ClipVtx *regionClipFlags;
+extern ClipVtx *gVertClipFlags;
 void worldToLocalPoint(void *, Vec3f *, void *);
 inline static s32 facing(FacePlane *p, Vec3f *v)
 {
@@ -74,7 +74,7 @@ s32 cullFacesToVisible(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 fla
           ref = &mesh->refs[rec->vtxStart];
           for (i = 0; i < rec->h.b.count; ref++)
           {
-            clipMask &= regionClipFlags[ref->vtx].flags;
+            clipMask &= gVertClipFlags[ref->vtx].flags;
             i++;
           }
 
@@ -126,7 +126,7 @@ s32 cullFacesToVisible(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 fla
       ref = &mesh->refs[rec->vtxStart];
       for (i = 0; i < rec->h.b.count; ref++)
       {
-        clipMask &= regionClipFlags[ref->vtx].flags;
+        clipMask &= gVertClipFlags[ref->vtx].flags;
         i++;
       }
 

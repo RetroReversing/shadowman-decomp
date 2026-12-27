@@ -12,22 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8004CA1C;
+extern M2C_UNK dmaPageList;
 
-M2C_UNK *findPageTableEntry(u32 arg0) {
-    M2C_UNK *var_v1;
-    u16 temp_a1;
+/* Walks the DMA page list and returns the entry whose address range contains address, or NULL. */ M2C_UNK *findPageTableEntry(u32 address) {
+    M2C_UNK *entry;
+    u16 entryStart;
 
-    var_v1 = &D_8004CA1C;
-    if (&D_8004CA1C != NULL) {
+    entry = &dmaPageList;
+    if (&dmaPageList != NULL) {
 loop_1:
-        temp_a1 = M2C_FIELD(var_v1, u16 *, 4);
-        if ((arg0 < temp_a1) || (arg0 >= (u32) (temp_a1 + M2C_FIELD(var_v1, u16 *, 6)))) {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            if (var_v1 != NULL) {
+        entryStart = M2C_FIELD(entry, u16 *, 4);
+        if ((address < entryStart) || (address >= (u32) (entryStart + M2C_FIELD(entry, u16 *, 6)))) {
+            entry = M2C_FIELD(entry, M2C_UNK **, 0);
+            if (entry != NULL) {
                 goto loop_1;
             }
         }
     }
-    return var_v1;
+    return entry;
 }

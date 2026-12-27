@@ -128,14 +128,14 @@ typedef struct {
 } Pair;
 
 extern Game *activeSkin;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Obj *gPlayerMotion;
 extern Player *gPlayerActor;
 extern Ent *gPlayerWeaponState;
 extern s16 D_8004EC26;
-extern u16 D_800273F0;
+extern u16 packedWordCountKind3;
 extern u16 D_800273F4;
-extern Flags D_8004EC80;
+extern Flags gPointDoneFlags;
 extern Pair D_8004EC88;
 extern s32 D_800331B8;
 extern s32 D_80033620;
@@ -152,42 +152,42 @@ extern char D_00214C30[];
 extern char D_00214C4C[];
 
 void memsetBytes(void *, s32, s32);
-void func_8010B5DC(void);
-void func_80276050(void);
-void func_802D2180(Obj *);
+void checkPlayerLanding(void);
+void updatePlayerGroundProbe(void);
+void updateFragmentVariant(Obj *);
 s32 gameFlagIsSet(s32);
 void updatePlayerDamage(void);
-void func_802D2B40(s32);
+void loadLevelEntry(s32);
 void applyActorScale(Obj *);
-s32 func_8010B5CC(s32, s32);
-f32 func_80236880(Vec3 *, void *);
-void func_8010D13C(Ent *, void *, void *);
+s32 packPointerHalves(s32, s32);
+f32 headingBetween(Vec3 *, void *);
+void pushActorMotionNode(Ent *, void *, void *);
 s16 findNearestPathNode(Vec3 *, f32);
 void setPlayerState(s32);
-void func_80283994(void);
-u8 func_8026F8FC(void);
+void advanceWeaponSlots(void);
+u8 tryPlayerSweepShot(void);
 void playerTurnDelta(void);
-void func_8010C0E8(Ent *);
-void func_8010BF6C(Ent *);
-void func_8010B800(Ent *);
-s16 func_8010BABC(u16);
+void updatePlayerMotionProbePoints(Ent *);
+void updateTargetSweepOffset(Ent *);
+void updateWeaponSequence(Ent *);
+s16 findZoneIdForPlayer(u16);
 u32 randomInt(void);
 void func_8010D1A0(Ent *);
 void selectPlayerState(s32, s32, s32, s32);
-void func_80271F88(s32, s32);
-u8 func_80272100(s32);
-void func_80229178(s32, char *, s32, s32);
-void func_80274204(s32);
+void requestPlayerTargetChangeDefault(s32, s32);
+u8 requestPlayerState(s32);
+void loadTrackByName(s32, char *, s32, s32);
+void enterWeaponState(s32);
 void func_8010D9EC(Link *, Ent *);
-void func_80274A90(s32, void *, s32);
-void func_8010BD70(Ent *, u16);
+void setPlayerStateWithEffect(s32, void *, s32);
+void tryStartPlayerAnim(Ent *, u16);
 u8 updateWalkerSteering(Ent *);
-s16 func_8010D490(Vec3 *, s32, s16);
-void func_8010BCF4(Ent *);
-void func_8010BE98(Ent *, s32);
-u8 func_8010D988(void);
-void func_8010E7D8(Ent *, void *);
-void func_8010CDA8(Player *, Ent *);
+s16 findClosestSweepableNode(Vec3 *, s32, s16);
+void updatePathNodeProgress(Ent *);
+void startPlayerAnimIfAllowed(Ent *, s32);
+u8 checkPlayerLinkReady(void);
+void steerPlayerTurnLimited(Ent *, void *);
+void stepPlayerMotion(Player *, Ent *);
 
 void func_80282AB0(void) {
     Vec3 buf;
@@ -200,16 +200,16 @@ void func_80282AB0(void) {
     if (activeSkin->m14->m3E != 2) {
         return;
     }
-    func_8010B5DC();
-    if (D_800458F0 == 1) {
-        func_80276050();
-        func_802D2180(gPlayerMotion);
+    checkPlayerLanding();
+    if (spawnTriggersDisabled == 1) {
+        updatePlayerGroundProbe();
+        updateFragmentVariant(gPlayerMotion);
         return;
     }
     if (gameFlagIsSet(0x71) == 0) {
         updatePlayerDamage();
         if (gPlayerActor->m48 & 0x10000) {
-            func_802D2B40(8);
+            loadLevelEntry(8);
             D_8004EC26 = 1;
         }
     }
@@ -217,37 +217,37 @@ void func_80282AB0(void) {
     gPlayerMotion->m64->mE = 0;
     gPlayerMotion->m64->m10 = 0;
     applyActorScale(gPlayerMotion);
-    t = (Ent *) func_8010B5CC(gPlayerActor->m94, gPlayerActor->m92);
-    t->m40 = D_800273F0;
+    t = (Ent *) packPointerHalves(gPlayerActor->m94, gPlayerActor->m92);
+    t->m40 = packedWordCountKind3;
     t->m48 = D_800273F4;
     t->m20 = *(f32 *) 0x214C68;
     gPlayerWeaponState = t;
-    if (D_8004EC80.m3 == 0) {
+    if (gPointDoneFlags.m3 == 0) {
         if (D_8004EC26 == -1) {
-            gPlayerMotion->m1C = func_80236880(&gPlayerMotion->m24, &stepperSoundPos);
+            gPlayerMotion->m1C = headingBetween(&gPlayerMotion->m24, &stepperSoundPos);
             return;
         }
         t->m128 = 1;
         gPlayerWeaponState->m12C = 1200;
-        D_8004EC80.m3 = 1;
-        func_8010D13C(gPlayerWeaponState, (char *) gPlayerWeaponState + 0x74, &D_800331B8);
+        gPointDoneFlags.m3 = 1;
+        pushActorMotionNode(gPlayerWeaponState, (char *) gPlayerWeaponState + 0x74, &D_800331B8);
         gPlayerWeaponState->m28 = findNearestPathNode(&gPlayerMotion->m24, 2000.0f);
         gPlayerActor->m44 &= ~0x40000;
         setPlayerState(2);
-        func_80283994();
+        advanceWeaponSlots();
     }
-    if (func_8026F8FC() == 0) {
+    if (tryPlayerSweepShot() == 0) {
         return;
     }
     playerTurnDelta();
     if (gPlayerActor->m3B != 1) {
-        func_8010C0E8(gPlayerWeaponState);
-        func_8010BF6C(gPlayerWeaponState);
+        updatePlayerMotionProbePoints(gPlayerWeaponState);
+        updateTargetSweepOffset(gPlayerWeaponState);
     }
-    func_8010B800(gPlayerWeaponState);
+    updateWeaponSequence(gPlayerWeaponState);
     v = gPlayerActor->m3B;
     if (v != 0 && v != 0xE && v != 0xD) {
-        s = func_8010BABC(3);
+        s = findZoneIdForPlayer(3);
         if ((u16) s != 0xFFFF && gPlayerActor->m3B != 0x14) {
             gPlayerWeaponState->m2C = s;
             gPlayerWeaponState->m13D = 0;
@@ -270,7 +270,7 @@ void func_80282AB0(void) {
             Link *l = gPlayerWeaponState->m104;
             if (l->mC != &D_80033620 && l != (Link *) ((char *) gPlayerWeaponState + 0x74)) {
                 func_8010D1A0(gPlayerWeaponState);
-                func_8010D13C(gPlayerWeaponState, (char *) gPlayerWeaponState + 0xBC, &D_80033620);
+                pushActorMotionNode(gPlayerWeaponState, (char *) gPlayerWeaponState + 0xBC, &D_80033620);
             }
         }
         if (gPlayerWeaponState->m128 == 0) {
@@ -309,31 +309,31 @@ void func_80282AB0(void) {
                 gPlayerActor->mA0 += D_80052776;
                 gPlayerActor->m44 &= ~0x2000;
                 if (gPlayerActor->mA0 >= 0x79) {
-                    func_80271F88(0x12, 0xA);
+                    requestPlayerTargetChangeDefault(0x12, 0xA);
                 }
             }
         } else if (q->m4 == 0x12) {
-            if (func_80272100(0xD) != 0) {
+            if (requestPlayerState(0xD) != 0) {
                 s32 x = D_00209890[currentLevel].m8;
                 gPlayerActor->mA0 = 0;
                 if (x == 0) {
                     if (randomInt() & 0x10) {
-                        func_80229178(0x14, D_00214C30, 1, 0x7F);
+                        loadTrackByName(0x14, D_00214C30, 1, 0x7F);
                     } else {
-                        func_80229178(0x14, D_00214C4C, 1, 0x7F);
+                        loadTrackByName(0x14, D_00214C4C, 1, 0x7F);
                     }
                 }
             }
         } else {
-            func_80271F88(0x11, 0xA);
+            requestPlayerTargetChangeDefault(0x11, 0xA);
         }
         break;
     case 13:
-        func_80271F88(0x10, 0x4B);
-        func_80274204(2);
+        requestPlayerTargetChangeDefault(0x10, 0x4B);
+        enterWeaponState(2);
         break;
     case 1:
-        func_80271F88(0xC, 0x64);
+        requestPlayerTargetChangeDefault(0xC, 0x64);
         return;
     case 2:
         gPlayerActor->m44 &= ~0x8000;
@@ -345,7 +345,7 @@ void func_80282AB0(void) {
             gPlayerWeaponState->m4E = 0;
             gPlayerWeaponState->m52 = 0;
         }
-        func_80274A90(2, &D_80033148, 4);
+        setPlayerStateWithEffect(2, &D_80033148, 4);
         gPlayerWeaponState->m5D = 1;
         break;
     case 20:
@@ -354,7 +354,7 @@ void func_80282AB0(void) {
             gPlayerWeaponState->m28 = -3;
             gPlayerWeaponState->m13D++;
         case 1:
-            func_8010BD70(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
+            tryStartPlayerAnim(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
             if (updateWalkerSteering(gPlayerWeaponState) != 0) {
                 setPlayerState(2);
             }
@@ -362,11 +362,11 @@ void func_80282AB0(void) {
         }
         break;
     case 21:
-        func_8010BD70(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
+        tryStartPlayerAnim(gPlayerWeaponState, gPlayerWeaponState->m68->m2);
         switch (gPlayerWeaponState->m13C) {
         case 0:
             gPlayerWeaponState->m28 = -3;
-            if ((gPlayerWeaponState->m2C = func_8010D490(&gPlayerMotion->m24, gPlayerWeaponState->m44, gPlayerWeaponState->m48)) == -1) {
+            if ((gPlayerWeaponState->m2C = findClosestSweepableNode(&gPlayerMotion->m24, gPlayerWeaponState->m44, gPlayerWeaponState->m48)) == -1) {
                 setPlayerState(2);
             }
             gPlayerWeaponState->m13C++;
@@ -379,20 +379,20 @@ void func_80282AB0(void) {
         }
         break;
     case 22:
-        func_8010BCF4(gPlayerWeaponState);
+        updatePathNodeProgress(gPlayerWeaponState);
         switch (gPlayerWeaponState->m13C) {
         case 0:
-            func_8010BE98(gPlayerWeaponState, 9);
+            startPlayerAnimIfAllowed(gPlayerWeaponState, 9);
             gPlayerWeaponState->m13C++;
             break;
         case 1:
-            if (func_8010D988() != 0) {
-                func_8010BD70(gPlayerWeaponState, 8);
+            if (checkPlayerLinkReady() != 0) {
+                tryStartPlayerAnim(gPlayerWeaponState, 8);
                 gPlayerWeaponState->m13C++;
             }
             break;
         case 2:
-            if (func_8010D988() != 0) {
+            if (checkPlayerLinkReady() != 0) {
                 setPlayerState(2);
             }
             break;
@@ -402,8 +402,8 @@ void func_80282AB0(void) {
         setPlayerState(2);
         break;
     }
-    func_8010E7D8(gPlayerWeaponState, &D_800337F4);
-    func_8010CDA8(gPlayerActor, gPlayerWeaponState);
+    steerPlayerTurnLimited(gPlayerWeaponState, &D_800337F4);
+    stepPlayerMotion(gPlayerActor, gPlayerWeaponState);
     D_8004EC88.m0 = 0;
     D_8004EC88.m4 = 0;
 }

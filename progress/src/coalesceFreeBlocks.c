@@ -5,10 +5,10 @@ typedef struct Block {
     u32 tag : 8;
     u32 size : 24;
 } Block;
-extern Block *D_8004AD78;
-void func_80103FA8(Block *);
+extern Block *gSlotListHeads;
+void heapUnlinkBlock(Block *);
 s32 func_80104130(void);
-Block **func_80104154(s32);
+Block **findFittingSlotBlock(s32);
 
 /* Merges adjacent free blocks in the heap: drops empty blocks, sorts the free list by address, then joins each block that ends where the next one starts. */
 void coalesceFreeBlocks(void) {
@@ -22,17 +22,17 @@ void coalesceFreeBlocks(void) {
     s16 k;
     u8 didSwap;
 
-    if (D_8004AD78 != NULL) {
-        for (cur = D_8004AD78; cur != NULL; cur = nxt) {
+    if (gSlotListHeads != NULL) {
+        for (cur = gSlotListHeads; cur != NULL; cur = nxt) {
             nxt = cur->next;
             if (cur->size == 0) {
-                func_80103FA8(cur);
+                heapUnlinkBlock(cur);
             }
         }
-        sorted = func_80104154((s16)func_80104130() * 4);
+        sorted = findFittingSlotBlock((s16)func_80104130() * 4);
         if (sorted != NULL) {
             count = 0;
-            for (cur = D_8004AD78; cur != NULL; cur = cur->next) {
+            for (cur = gSlotListHeads; cur != NULL; cur = cur->next) {
                 sorted[count++] = cur;
             }
             do {
@@ -52,7 +52,7 @@ void coalesceFreeBlocks(void) {
                 nxt = sorted[idx + 1];
                 if (cur->addr + cur->size == nxt->addr) {
                     cur->size += nxt->size;
-                    func_80103FA8(nxt);
+                    heapUnlinkBlock(nxt);
                     for (k = idx + 1; k < count - 1; k++) {
                         sorted[k] = sorted[k + 1];
                     }

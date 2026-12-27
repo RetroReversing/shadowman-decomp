@@ -12,17 +12,17 @@ typedef struct {
 
 void queueEffectRequest(Obj_C3E58 *, void *, s32, s32, s32, s32);
 void startEffectSlot(s32, s32);
-f32 func_802BAAF8(V3_C3E58 *, V3_C3E58 *, f32);
-void func_802C0C1C(s32);
-s32 func_802C3E08(void);
+f32 sweepLevelTargetPath(V3_C3E58 *, V3_C3E58 *, f32);
+void resetStepperSystem(s32);
+s32 isCurrentLevelGateOpen(void);
 f32 getSweepObjectHeading(void *);
 extern V3_C3E58 D_218414;
 extern s32 gInputFlags;
-extern s32 D_80030E54;
+extern s32 lastImageBankFlags;
 extern u8 *D_80045404;
 typedef struct { u8 pad[0x90]; u8 *unk_90; } G_C3E58;
-extern G_C3E58 sweepState;
-extern u8 effectMatrices[];
+extern G_C3E58 gSweepState;
+extern u8 animSlotIndices[];
 extern f32 D_80075598[];
 extern V3_C3E58 D_8007BE68;
 
@@ -51,7 +51,7 @@ static inline void rot_C3E58(V3_C3E58 *out, V3_C3E58 *in, f32 (*m)[3]) {
     f32 h;
     f32 d;
 
-    if ((D_80030E54 & 8) && (gInputFlags & 1) &&
+    if ((lastImageBankFlags & 8) && (gInputFlags & 1) &&
         ((*(s16 *)(D_80045404 + 0x176) != 0 && *(s32 *)(D_80045404 + 0x160) != 0) ||
          (*(s16 *)(D_80045404 + 0x1CE) != 0 && *(s32 *)(D_80045404 + 0x1B8) != 0))) {
         __repair_rows: { V3_C3E58 *pdir = &dir;
@@ -66,19 +66,19 @@ static inline void rot_C3E58(V3_C3E58 *out, V3_C3E58 *in, f32 (*m)[3]) {
         end.z += obj->pos.z;
         {
         f32 old = dir.x;
-        f32 hit = func_802BAAF8(&obj->pos, &end, 1.0f);
-        if (sweepState.unk_90 != NULL && hit != old &&
-            (sweepState.unk_90[1] & 8) && func_802C3E08() != 0) {
-            h = getSweepObjectHeading(sweepState.unk_90);
+        f32 hit = sweepLevelTargetPath(&obj->pos, &end, 1.0f);
+        if (gSweepState.unk_90 != NULL && hit != old &&
+            (gSweepState.unk_90[1] & 8) && isCurrentLevelGateOpen() != 0) {
+            h = getSweepObjectHeading(gSweepState.unk_90);
             d = __builtin_fabsf(obj->unk_1C - h);
             if (*(f32 *)0x218424 < d) {
                 d = *(f32 *)0x218428 - d;
             }
             if (d < *(f32 *)0x21842C) {
                 v = D_218414;
-                func_802C0C1C(1);
+                resetStepperSystem(1);
                 obj->unk_1C = h;
-                queueEffectRequest(obj, effectMatrices, 0x8E, 0xA, 0x1E, 2);
+                queueEffectRequest(obj, animSlotIndices, 0x8E, 0xA, 0x1E, 2);
                 obj->unk_10 = old;
                 rot_C3E58(&D_8007BE68, &v, m);
                 startEffectSlot(8, 9);

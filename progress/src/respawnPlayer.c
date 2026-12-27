@@ -4,12 +4,12 @@ typedef struct { u8 pad0[0x38]; u8 unk38; u8 pad39[0xB]; s32 flags; u8 pad48[0x5
 extern Actor802847D0 *gPlayerMotion;
 extern State802847D0 *gPlayerActor;
 u32 randomInt(void);
-void func_8027003C(void);
-void func_8027006C(void);
-void func_80284A00(void);
+void pushPlayerContext(void);
+void popPlayerContext(void);
+void scatterPlayerNearBase(void);
 void buildObjectPoseMatrixAlt(void *, void *, void *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
-void func_80272830(void *, void *, s32, s32, s32, s32);
+void spawnTypedObject(void *, void *, s32, s32, s32, s32);
 
 /* Respawns the player at its current position with a random heading and a short random launch offset; if it has debris pending, scatters that many pieces around it. */
 void respawnPlayer(void) {
@@ -19,7 +19,7 @@ void respawnPlayer(void) {
     Actor802847D0 *savedMotion;
     u32 pieceIdx;
 
-    func_8027003C();
+    pushPlayerContext();
     gPlayerActor->flags |= 4;
     gPlayerActor->unkB0.x = gPlayerMotion->pos.x;
     gPlayerActor->unkB0.y = gPlayerMotion->pos.y;
@@ -39,18 +39,18 @@ void respawnPlayer(void) {
     gPlayerMotion->rot.y = (s32)randomInt() % 360;
     gPlayerActor->flags &= ~2;
     gPlayerActor->unkA2 = (randomInt() & 0x1F) + 0x1F;
-    func_80284A00();
+    scatterPlayerNearBase();
     if (gPlayerActor->unk38 != 0) {
         savedPlayer = gPlayerActor;
         do { savedMotion = gPlayerMotion;
         pieceIdx = 0;
         do {
-            func_80272830(&gPlayerMotion->pos, &gPlayerMotion->rot, 0x1C, 0, 0, 0);
+            spawnTypedObject(&gPlayerMotion->pos, &gPlayerMotion->rot, 0x1C, 0, 0, 0);
             pieceIdx++;
         } while (gPlayerActor->unk38 >= pieceIdx); } while (0);
         gPlayerActor->unk38 = 1;
         gPlayerMotion = savedMotion;
         gPlayerActor = savedPlayer;
     }
-    func_8027006C();
+    popPlayerContext();
 }

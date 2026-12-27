@@ -1,8 +1,8 @@
 s32 loadBlobChunk(s16, s32, s32, s32 *);
-s32 getBlobEntryWord(s32, s16);
+s32 getBlobEntrySize(s32, s16);
 s32 allocCacheBlock(s32);
-extern s32 D_8004AE18;
-extern s32 D_800596A0;
+extern s32 gBlobSource;
+extern s32 gTextNodeHook;
 extern s32 D_800596A4;
 extern s32 D_800596A8;
 inline static int inline_fn(s32 arg0, int arg1, s32 arg2)
@@ -36,8 +36,8 @@ inline static int inline_fn2(s32 arg0, s32 arg1)
   {
     return NULL;
   }
-  base = (s8 *) allocCacheBlock(getBlobEntryWord(arg0, arg1));
-  loadBlobChunk(arg1, (s32) base, arg0, &D_8004AE18);
+  base = (s8 *) allocCacheBlock(getBlobEntrySize(arg0, arg1));
+  loadBlobChunk(arg1, (s32) base, arg0, &gBlobSource);
   hdr = base;
   e = hdr + 0xC;
   var_a4 = F(arg2, 0xC);
@@ -46,7 +46,7 @@ inline static int inline_fn2(s32 arg0, s32 arg1)
   F(hdr, 8) = (s32) e;
   D_800596A4 = var_a4;
   n = F(hdr, 4);
-  D_800596A0 = var_a5;
+  gTextNodeHook = var_a5;
   D_800596A8 = var_a6;
   if (n != 0)
   {

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 cacheEntries;
-extern s32 cacheSlots;
+extern s32 gCacheSlots;
 extern s32 D_80059878;
-extern s32 D_8005987C;
+extern s32 cacheFailedSize;
 
 void func_8022F60C(void) {
-    cacheSlots = 0;
+    gCacheSlots = 0;
     D_80059878 = 0;
     cacheEntries = 0;
-    D_8005987C = 0;
+    cacheFailedSize = 0;
 }

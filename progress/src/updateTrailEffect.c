@@ -1,10 +1,10 @@
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 void *allocTrailVertices(s32);
-void func_8022E6D0(void *, s32, s32, void *);
+void drawParticleQuad(void *, s32, s32, void *);
 s32 effectGetFrameCount(s32);
 s32 effectGetHandle(s32);
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 typedef struct { u8 pad00[0x14]; f32 unk14; } S_D_8007DB78;
 extern S_D_8007DB78 pendingLevel;
 /* Advances a trail effect: moves and spins it, ages it, and when it is visible builds a four-vertex quad for its trail. */ void updateTrailEffect(void *trail)
@@ -44,7 +44,7 @@ extern S_D_8007DB78 pendingLevel;
     *((f32 *) (((s8 *) trail) + 0x58)) = (f32) (((s32) frame) % frameCount);
   }
   handle = effectGetHandle(*((s32 *) (((s8 *) trail) + 0x6C)));
-  glowTexture = (u8 *)handle;
+  gGlowEffectHandle = (u8 *)handle;
   if (handle != 0)
   {
     ratio = (((*((f32 *) (((s8 *) trail) + 0x54))) / (*((f32 *) (((s8 *) trail) + 0x50))))) * (*((f32 *) 0x2159AC));
@@ -93,7 +93,7 @@ extern S_D_8007DB78 pendingLevel;
         *((s16 *) (((s8 *) verts) + 0x22)) = (s16) temp_fv1f_4;
         *((s16 *) (((s8 *) verts) + 0x30)) = (s16) temp_fv1f_4;
         temp_fv1f_5 = (s32) (*((f32 *) (((s8 *) trail) + 0x58)));
-        frameRec = (void *)((temp_fv1f_5 * 0x10)); frameRec = (void *)((char *)frameRec + (s32)(glowTexture));
+        frameRec = (void *)((temp_fv1f_5 * 0x10)); frameRec = (void *)((char *)frameRec + (s32)(gGlowEffectHandle));
         *((s16 *) (((s8 *) verts) + 6)) = 0;
         *((s16 *) (((s8 *) verts) + 8)) = (s16) ((*((u8 *) (((s8 *) frameRec) + 4))) << 6);
         *((s16 *) (((s8 *) verts) + 0xA)) = 0;
@@ -110,7 +110,7 @@ extern S_D_8007DB78 pendingLevel;
         *((s16 *) (((s8 *) verts) + 0x3A)) = 0;
         *((s16 *) (((s8 *) verts) + 0x38)) = 0;
         *((s32 *) (((s8 *) verts) + 0x3C)) = ((u32)alpha << 24) + ((u32)alpha << 16) + ((u32)alpha << 8) + (u32)alpha;
-        func_8022E6D0(verts, temp_fv1f_5, 0x46, trail);
+        drawParticleQuad(verts, temp_fv1f_5, 0x46, trail);
       }
     }
   }

@@ -16,7 +16,7 @@ void *spawnEffect(s32, Vec_A95CC *, void *, f32, f32, s32);
 void playTableSound(Obj_A95CC *, s32);
 void runSweepHandler(Obj_A95CC *, Msg_A95CC *);
 void updateSweepHitState(s32, Sub_A95CC *, Obj_A95CC *);
-extern u8 effectSourcePoints[];
+extern u8 splashVelocity[];
 extern u8 D_8007BD5C;
 
 /* Sweep-hit callback: applies the hit's state change, spawns impact particles (a burst plus scattered puffs when not blocked), and plays the impact sound once per object. */ void sweepHitCallback(Obj_A95CC *hitObj, s32 hitType, Msg_A95CC *hitInfo) {
@@ -46,13 +46,13 @@ extern u8 D_8007BD5C;
         f32 lifetime = randomFloatUpTo(3.0f);
         f32 scaleBase = 0.25f;
         lifetime += 2.0f;
-        spawnEffect(0x40, &hitObj->pos, effectSourcePoints, lifetime, randomFloatUpTo(scaleBase) + scaleBase, 1);
+        spawnEffect(0x40, &hitObj->pos, splashVelocity, lifetime, randomFloatUpTo(scaleBase) + scaleBase, 1);
     } else {
         f32 scatterRange = 75.0f;
         f32 scale = 0.15f;
         f32 scatterSize = 2.0f;
         f32 baseScale;
-        spawnEffect(0x40, &hitObj->pos, effectSourcePoints, 8.0f, randomFloatUpTo(scale) + scale, 1);
+        spawnEffect(0x40, &hitObj->pos, splashVelocity, 8.0f, randomFloatUpTo(scale) + scale, 1);
         baseScale = scale;
         for (scatterIndex = 0; scatterIndex < 6; scatterIndex++) {
             scatterPos = hitObj->pos;
@@ -60,7 +60,7 @@ extern u8 D_8007BD5C;
             scatterPos.y += randomFloatRange(scatterRange);
             scatterPos.z += randomFloatRange(scatterRange);
             scale = randomFloatUpTo(4.0f) + scatterSize;
-            spawnEffect(0x40, &scatterPos, effectSourcePoints, scale, randomFloatUpTo(0.45f) + baseScale, 1);
+            spawnEffect(0x40, &scatterPos, splashVelocity, scale, randomFloatUpTo(0.45f) + baseScale, 1);
         }
     }
     if (!(hitObj->flags & 4)) {

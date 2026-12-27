@@ -22,7 +22,7 @@ extern u8 D_80030610[][2];
 extern u8 D_80030BD0;
 extern u8 *D_80030C34[];
 extern u8 D_8004AE08[];
-extern u8 D_8004AE18[];
+extern u8 gBlobSource[];
 extern u8 D_80074C30;
 extern u8 D_80074C31;
 extern u8 levelSelectCol;
@@ -30,14 +30,14 @@ extern u8 levelSelectRow;
 extern u8 levelSelectIndex;
 extern u8 D_8007DC06;
 extern u16 D_80075F48;
-extern s32 D_8002C11C;
+extern s32 gSharedBlobBuffer;
 extern s32 *D_80074C24;
 extern s32 D_80074C28;
 extern s32 D_80074C2C;
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 gSpriteScaleX;
+extern f32 spriteScrollScale;
 void loadBlobChunk(s32, s32, s32, s32);
-s32 func_801186D0(u8 *, u8 *, ...);
+s32 formatToBuffer(u8 *, u8 *, ...);
 void drawTextString(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
@@ -49,19 +49,19 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
   s32 row;
   s32 col;
   s32 iconIndex;
-  queueSprite(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
+  queueSprite(0.0f, 0.0f, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 320, 240, gSharedBlobBuffer + 0x200, gSharedBlobBuffer, 0, 1, 255, 255, 255, 255);
   if (levelSelectIndex < 17) {
     if (levelSelectEntries[levelSelectIndex].enabled) {
       drawTextString(D_100F80, levelSelectEntries[levelSelectIndex].labels[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][1]);
+      formatToBuffer(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][1]);
       drawTextString(D_100F80, text, 207, 188, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][0]);
+      formatToBuffer(text, D_20B32C, D_80030610[levelSelectEntries[levelSelectIndex].statsIndex][0]);
       drawTextString(D_100F80, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
   } else if (levelSelectIndex == 19) {
     drawTextString(D_100F80, D_80030C34[D_8007DC06], 160, 194, 2, textColor, 1.0f, 1.0f);
   }
-  func_801186D0(text, D_20B3BC, D_80075F48);
+  formatToBuffer(text, D_20B3BC, D_80075F48);
   drawTextString(D_100F80, text, 233, 188, 0, textColor, 1.0f, 1.0f);
   drawTextString(D_100F80, D_20B3C4, 246, 210, 0, textColor, 1.0f, 1.0f);
   itemIndex = 0;
@@ -77,14 +77,14 @@ void queueSprite(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8,
             if (D_80074C31) D_80074C28 -= D_80074C2C;
             else D_80074C28 += D_80074C2C;
             D_80074C31 ^= 1;
-            loadBlobChunk(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) D_8004AE18);
+            loadBlobChunk(D_80074C30 + 0x4d, D_80074C28, (s32) D_8004AE08, (s32) gBlobSource);
           }
-          queueSprite(184.0f, 108.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, 255, 255, 255, 255);
+          queueSprite(184.0f, 108.0f, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 104, 70, D_80074C28 + 0x200, D_80074C28, 0, 1, 255, 255, 255, 255);
         }
-        queueSprite(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, D_8002D200, D_8002D204, 24, 18, D_80074C24[iconIndex] + 0x200, D_80074C24[iconIndex], 0, 1, 255, 255, 255, 255);
+        queueSprite(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 24, 18, D_80074C24[iconIndex] + 0x200, D_80074C24[iconIndex], 0, 1, 255, 255, 255, 255);
       }
     }
   }
 draw_cursor:
-  queueSprite(levelSelectCol * 28 + 179, levelSelectRow * 17 + 17, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
+  queueSprite(levelSelectCol * 28 + 179, levelSelectRow * 17 + 17, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 32, 20, D_80074C24[18] + 0x20, D_80074C24[18], 0, 0, 255, 255, 255, 255);
 }

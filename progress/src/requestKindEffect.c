@@ -11,11 +11,11 @@ typedef struct {
 } TransitionRequest;
 
 extern s32 D_80044FB8;
-extern TransitionRequest effectMatrices;
+extern TransitionRequest animSlotIndices;
 extern u8 levelTarget;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
-#define REQUEST(id, channel) queueEffectRequest(&levelTarget, &effectMatrices, (id), 10, duration, (channel))
+#define REQUEST(id, channel) queueEffectRequest(&levelTarget, &animSlotIndices, (id), 10, duration, (channel))
 
 /* Queues the effect request for an action kind on one channel. The kind selects the
  * effect ID pair; the channel picks the first or second entry. */
@@ -25,10 +25,10 @@ void requestKindEffect(s32 kind, s32 channel, s32 duration)
     case 7: case 25:
         if (D_80044FB8 != 0) {
             if (channel == 0) {
-                effectMatrices.state->pendingFirst = 0;
+                animSlotIndices.state->pendingFirst = 0;
                 REQUEST(0xD4, 0);
             } else {
-                effectMatrices.state->pendingSecond = 0;
+                animSlotIndices.state->pendingSecond = 0;
                 REQUEST(0xC8, 1);
             }
         } else if (channel == 0) {
@@ -124,9 +124,9 @@ void requestKindEffect(s32 kind, s32 channel, s32 duration)
     case -1:
     default:
         if (channel != 0) {
-            effectMatrices.state->pendingSecond = 0;
+            animSlotIndices.state->pendingSecond = 0;
         } else {
-            effectMatrices.state->pendingFirst = 0;
+            animSlotIndices.state->pendingFirst = 0;
         }
         REQUEST(-1, channel);
         break;

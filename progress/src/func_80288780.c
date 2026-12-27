@@ -62,36 +62,36 @@ extern void *jtbl_2150D0[];
 void releaseSoundEntry(s8 *);
 u32 randomInt(void);
 s32 updatePlayerTurn(s32);
-s32 func_8026F8FC(void);
+s32 tryPlayerSweepShot(void);
 s32 playerTryTargetAction(f32, s32);
 void setPlayerState(u8);
-s32 func_80270430(s32);
+s32 updatePlayerPathStep(s32);
 void func_802705B8(s32);
 void updatePlayerDamage(void);
 void func_80271370(void);
-u8 func_80271F04(s32, s32, s32);
-s32 func_80271F88(s32, s32);
+u8 requestPlayerStateOrFallback(s32, s32, s32);
+s32 requestPlayerTargetChangeDefault(s32, s32);
 s32 tryPlayerTargetState(s32, f32);
-void func_80273BCC(void);
-void func_80273E28(void);
-s32 func_80274000(f32, f32, s32);
-void func_80274124(f32, s32);
-void func_80274204(s32);
+void updatePlayerFloorFlag(void);
+void integratePlayerMotion(void);
+s32 tryTurnPlayerToTarget(f32, f32, s32);
+void tickPlayerRandomAction(f32, s32);
+void enterWeaponState(s32);
 void selectPlayerState(s32, s32, s32, s32);
-void func_802747B0(void *, s32);
-void func_80274A90(s32, void *, s32);
-s32 func_80274BA4(s32, void *, s32);
-void func_80274D6C(s32, f32);
-void func_80274F0C(s32, f32);
+void startPlayerStrike(void *, s32);
+void setPlayerStateWithEffect(s32, void *, s32);
+s32 stepPlayerWaypointPath(s32, void *, s32);
+void updatePlayerAimAtTarget(s32, f32);
+void updatePlayerAimLine(s32, f32);
 s32 func_80275244(ActorState *);
-void func_80275274(s32, s32, s32);
-s32 func_80275468(s16);
-void func_802754B0(void);
-void func_80275B40(s32, s32, s32, s32);
-void func_80275B84(s32, f32);
-void func_80277400(s32);
-void func_80277528(s32);
-s32 func_80272100(s32);
+void tryPlayerAction(s32, s32, s32);
+s32 playerListContainsId(s16);
+void turnPlayerTowardLevelTarget(void);
+void requestPlayerTargetUnlessCurrent(s32, s32, s32, s32);
+void playPlayerSlotSoundOnce(s32, f32);
+void tryCompletePlayerTurn(s32);
+void snapPlayerToPathNode(s32);
+s32 requestPlayerState(s32);
 f32 playerTurnDelta(void);
 
 void func_80288780(void) {
@@ -109,7 +109,7 @@ void func_80288780(void) {
     static void *const keepAlive[] = { &&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7, &&Lcase8, &&Lcase9, &&Lcase10, &&Lcase11, &&Lcase12, &&Lcase13, &&Lcase14, &&Lcase15, &&Lcase16, &&Lcase17, &&Lcase21 };
 
     (void)keepAlive;
-    func_80273BCC();
+    updatePlayerFloorFlag();
     actor = gPlayerActor;
     if (actor->unk90 == 0) {
         updatePlayerDamage();
@@ -127,13 +127,13 @@ void func_80288780(void) {
         }
         gPlayerActor->unk1C = 0;
     }
-    if (!(u8)func_8026F8FC()) {
+    if (!(u8)tryPlayerSweepShot()) {
         return;
     }
 
     speed = gPlayerActor->unk6C;
     playerTurnDelta();
-    func_80275B84(0xF, speed);
+    playPlayerSlotSoundOnce(0xF, speed);
 
     state = gPlayerActor->unk3B;
     if (state >= 0x16) {
@@ -149,18 +149,18 @@ Lcase0:
     selectPlayerState(0x1B, 6, 5, 0x4B);
     return;
 Lcase1:
-    func_80271F88(0x19, 0x4B);
+    requestPlayerTargetChangeDefault(0x19, 0x4B);
     playerTryTargetAction(D_00212078[gPlayerActor->unk40].unk2C, 0x12);
     return;
 Lcase2:
-    if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {
-        func_80271F88(0x10, 0x4B);
+    if ((u8)stepPlayerWaypointPath(4, D_80035288, 3) == 1) {
+        requestPlayerTargetChangeDefault(0x10, 0x4B);
         setPlayerState(4);
     }
-    func_80274D6C(0x12, speed);
+    updatePlayerAimAtTarget(0x12, speed);
     goto Ldone;
 Lcase3:
-    func_80275274(0xF, 0x4B, 2);
+    tryPlayerAction(0xF, 0x4B, 2);
     goto Ldone;
 Lcase4:
     actor = gPlayerActor;
@@ -168,46 +168,46 @@ Lcase4:
  remaining_web = ~0x8000; sep_remaining_web = (actor->unk44) & remaining_web; remaining_web = sep_remaining_web; actor->unk44 = remaining_web; }
     ready = func_80275244(actor);
     do { if (ready == 1) {
-        updated = func_80270430(4);
-        if (updated == ready && (u8)func_80275468(gPlayerActor->unk16) == updated) {
+        updated = updatePlayerPathStep(4);
+        if (updated == ready && (u8)playerListContainsId(gPlayerActor->unk16) == updated) {
             setPlayerState(0x15);
         }
     } else {
-        func_80270430(4);
+        updatePlayerPathStep(4);
     } } while (0);
     actor = gPlayerActor;
     if (actor->unk3C == 3) {
         if (actor->unk10 == 0) {
             if (actor->unk90 == 1) {
-                func_80271F88(4, 0x4B);
+                requestPlayerTargetChangeDefault(4, 0x4B);
             } else {
-                func_80271F88(0x16, 0x4B);
+                requestPlayerTargetChangeDefault(0x16, 0x4B);
             }
-            func_80274F0C(4, speed);
+            updatePlayerAimLine(4, speed);
         } else {
             if (actor->unk90 == 1) {
-                func_80271F88(0x10, 0x4B);
+                requestPlayerTargetChangeDefault(0x10, 0x4B);
             } else {
-                func_80271F88(0x18, 0x4B);
+                requestPlayerTargetChangeDefault(0x18, 0x4B);
             }
-            func_80274F0C(0x12, speed);
+            updatePlayerAimLine(0x12, speed);
         }
     } else {
         if (actor->unk90 == 1) {
-            func_80271F88(0x10, 0x4B);
+            requestPlayerTargetChangeDefault(0x10, 0x4B);
         } else {
-            func_80271F88(0x18, 0x4B);
+            requestPlayerTargetChangeDefault(0x18, 0x4B);
         }
         tab1 = D_00212078;
         tuning = tab1 + (gPlayerActor->unk40);
-        if ((u8)func_80274000(tuning->unk1C, tuning->unk20, 6) == 1) {
+        if ((u8)tryTurnPlayerToTarget(tuning->unk1C, tuning->unk20, 6) == 1) {
             goto Ldone;
         }
     }
     if ((u8)tryPlayerTargetState(7, D_00212078[gPlayerActor->unk40].unk10) == 1) {
         goto Ldone;
     }
-    func_80274124(D_00212078[gPlayerActor->unk40].unk40, 0x7F);
+    tickPlayerRandomAction(D_00212078[gPlayerActor->unk40].unk40, 0x7F);
     gPlayerActor->unk9C = (randomInt() & 4) * 10;
     goto Ldone;
 Lcase5:
@@ -217,42 +217,42 @@ Lcase5:
         goto Ldone;
     }
     tryPlayerTargetState(7, D_00212078[gPlayerActor->unk40].unk10);
-    func_80271F88(gPlayerActor->unk90 == 1 ? 4 : 0x16, 0x4B);
-    func_802754B0();
+    requestPlayerTargetChangeDefault(gPlayerActor->unk90 == 1 ? 4 : 0x16, 0x4B);
+    turnPlayerTowardLevelTarget();
     goto Ldone;
 Lcase6:
     func_802705B8(5);
     goto Ldone;
 Lcase7:
-    func_80277528(5);
+    snapPlayerToPathNode(5);
     return;
 Lcase8:
-    func_80274A90(2, D_80035280, 2);
+    setPlayerStateWithEffect(2, D_80035280, 2);
     goto Ldone;
 Lcase9:
     if (gPlayerActor->unk90 == 1) {
-        func_80275B40(0x10, 4, 4, 0x4B);
+        requestPlayerTargetUnlessCurrent(0x10, 4, 4, 0x4B);
     } else {
-        func_80275B40(0x18, 0x16, 0x16, 0x4B);
+        requestPlayerTargetUnlessCurrent(0x18, 0x16, 0x16, 0x4B);
     }
-    func_80277400(2);
+    tryCompletePlayerTurn(2);
     if (gPlayerActor->unk3C == 3) {
         return;
     }
     goto Ldone;
 Lcase10:
     if (gPlayerActor->unk90 == 1) {
-        func_802747B0(D_80035278, 2);
+        startPlayerStrike(D_80035278, 2);
     } else {
-        func_802747B0(D_80035270, 2);
+        startPlayerStrike(D_80035270, 2);
     }
     goto Ldone;
 Lcase11:
-    func_80272100(7);
+    requestPlayerState(7);
     goto Ldone;
 Lcase12:
     if (gPlayerActor->unk3C == 3) {
-        func_80274D6C(4, speed);
+        updatePlayerAimAtTarget(4, speed);
         setPlayerState(4);
     } else {
         setPlayerState(2);
@@ -263,11 +263,11 @@ Lcase13:
     return;
 Lcase14:
     if (gPlayerActor->unk90 == 1) {
-        func_80271F88(0, 0x64);
+        requestPlayerTargetChangeDefault(0, 0x64);
     } else {
-        func_80271F88(0x15, 0x64);
+        requestPlayerTargetChangeDefault(0x15, 0x64);
     }
-    func_80277400(2);
+    tryCompletePlayerTurn(2);
     return;
 Lcase15:
     actor = gPlayerActor;
@@ -275,22 +275,22 @@ Lcase15:
         actor->unk5A = 1;
         actor->unk44 &= ~0x2000;
     }
-    func_80271F04(8, 0x11, 0x50);
-    func_80272100(0xD);
+    requestPlayerStateOrFallback(8, 0x11, 0x50);
+    requestPlayerState(0xD);
     goto Ldone;
 Lcase16:
-    func_80271F88(0xD, 0x4B);
-    func_80274204(2);
+    requestPlayerTargetChangeDefault(0xD, 0x4B);
+    enterWeaponState(2);
     goto Ldone;
 Lcase17:
     gPlayerActor->unk54 = 0xA;
-    func_80271F88(0xB, 0x32);
-    func_80272100(2);
+    requestPlayerTargetChangeDefault(0xB, 0x32);
+    requestPlayerState(2);
     goto Ldone;
 Lcase21:
-    func_80277400(0x13);
+    tryCompletePlayerTurn(0x13);
     goto Ldone;
 Ldone:
-    func_80273E28();
+    integratePlayerMotion();
 }
 

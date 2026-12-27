@@ -1,10 +1,10 @@
 extern void **gPointListC;
-extern void **gPointListA;
+extern void **gPointZoneList;
 extern void **gPointListB;
 extern void *gPointListD;
 extern void ***gPointBuckets;
 extern s32 gPointGroupTable;
-extern volatile s32 gPointBucketLast;
+extern volatile s32 gPointBucketLastIndex;
 
 /* Finds the point nearest to query in the point lists and buckets; writes the owner to *outOwner and returns which list matched (0 if none). */ s32 findNearbyTargetPoint(void *query, void **outOwner) {
     void **bucket;
@@ -31,8 +31,8 @@ extern volatile s32 gPointBucketLast;
     void *node;
 
     bestDistSq = 0.0f;
-    if (gPointListA != NULL) {
-        node = *gPointListA;
+    if (gPointZoneList != NULL) {
+        node = *gPointZoneList;
         if (node != NULL) {
             radiusA = *(f32 *)0x202948;
 loop_3:
@@ -71,7 +71,7 @@ do {
         }
     }
     var_t1 = (s32)bestPoint;
-    if (gPointBucketLast >= 0) {
+    if (gPointBucketLastIndex >= 0) {
         boxRadius = *(f64 *)0x202950;
         bucket = (void **)gPointBuckets;
         do {
@@ -92,7 +92,7 @@ do {
                     }
                 }
             } while (1);
-            if (gPointBucketLast < ++var_t1)
+            if (gPointBucketLastIndex < ++var_t1)
                 break;
             bucket += 1;
         } while (1);

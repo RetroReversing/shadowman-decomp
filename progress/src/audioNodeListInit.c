@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_10B17C;
-extern M2C_UNK D_8004E120;
+extern M2C_UNK gAudioDmaState;
 extern M2C_UNK D_8004E130;
 
-M2C_UNK *audioNodeListInit(M2C_UNK **arg0) {
-    if (M2C_FIELD(&D_8004E120, u8 *, 0) == 0) {
-        M2C_FIELD(&D_8004E120, M2C_UNK **, 8) = &D_8004E130;
-        M2C_FIELD(&D_8004E120, s32 *, 4) = 0;
-        M2C_FIELD(&D_8004E120, u8 *, 0) = 1U;
+/* Initializes the audio DMA node state on first use, returns the static node-list head, and stores the state pointer in outState. */ M2C_UNK *audioNodeListInit(M2C_UNK **outState) {
+    if (M2C_FIELD(&gAudioDmaState, u8 *, 0) == 0) {
+        M2C_FIELD(&gAudioDmaState, M2C_UNK **, 8) = &D_8004E130;
+        M2C_FIELD(&gAudioDmaState, s32 *, 4) = 0;
+        M2C_FIELD(&gAudioDmaState, u8 *, 0) = 1U;
     }
-    *arg0 = &D_8004E120;
+    *outState = &gAudioDmaState;
     return &D_10B17C;
 }

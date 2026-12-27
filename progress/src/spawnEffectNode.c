@@ -64,8 +64,8 @@ struct SpawnNode
   SpawnVec dir;
   u8 pad78[0x24];
 };
-extern SpawnVec effectSourcePoints;
-extern s32 D_800458F0[];
+extern SpawnVec splashVelocity;
+extern s32 spawnTriggersDisabled[];
 typedef struct 
 {
   u16 value;
@@ -73,8 +73,8 @@ typedef struct
 extern GlobalU16 D_8005EA0E;
 typedef struct { SpawnVec rot; u8 pad0C[0x1C]; f32 m[3][3]; } View;
 extern View D_80075574;
-extern SpawnNode *D_8007BD60;
-extern SpawnNode *D_8007BD64;
+extern SpawnNode *gFreeObjectHead;
+extern SpawnNode *gObjectList;
 s32 playPositionalSound(s16, s32, s32);
 void *queuePointEffect(s32, s32, s16);
 s8 *memsetBytes(s8 *, s8, s32);
@@ -83,10 +83,10 @@ void mtxRotateVec(void *, void *, void *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void vec3Normalize(void *);
 void playSweepSlotSound(void *, s32);
-s32 func_802A6650(SpawnDef *);
+s32 checkSpiritSpawnStep(SpawnDef *);
 static inline SpawnNode *popNode(void) {
-    SpawnNode *n = D_8007BD60;
-    D_8007BD60 = n->next;
+    SpawnNode *n = gFreeObjectHead;
+    gFreeObjectHead = n->next;
     memsetBytes((s8 *) n, 0, 0x9C);
     return n;
 }
@@ -98,13 +98,13 @@ static inline SpawnNode *popNode(void) {
     SpawnVec localDir;
     SpawnVec camOffset;
 
-    if (D_8007BD60 == NULL) {
+    if (gFreeObjectHead == NULL) {
         return NULL;
     }
     if (spawnDef == NULL) {
         return NULL;
     }
-    if (!(u8) func_802A6650(spawnDef)) {
+    if (!(u8) checkSpiritSpawnStep(spawnDef)) {
         if (spawnDef->entries[0].sound4C.word != -1) {
             playPositionalSound(spawnDef->entries[0].sound4C.half.low, (s32) pos, 0);
         }
@@ -126,12 +126,12 @@ static inline SpawnNode *popNode(void) {
     if (pos != NULL) {
         node->pos = *pos;
     } else {
-        node->pos = effectSourcePoints;
+        node->pos = splashVelocity;
     }
     if (dir != NULL) {
         node->dir = *dir;
     } else {
-        node->dir = effectSourcePoints;
+        node->dir = splashVelocity;
     }
     node->flags = flags;
     node->def = def;
@@ -159,17 +159,17 @@ static inline SpawnNode *popNode(void) {
     node->unk3C = spawnDef->entries[node->index].unk10;
     node->unk24 = spawnDef->entries[node->index].unk08;
     node->subtype = spawnDef->subtype;
-    if (D_800458F0[0] == 0 || (s16) node->subtype != 2) {
+    if (spawnTriggersDisabled[0] == 0 || (s16) node->subtype != 2) {
         playSweepSlotSound(node, 0);
         if (node->def->entries[node->index].sound38.word != -1) {
             node->sound = queuePointEffect((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }
     }
-    node->next = D_8007BD64;
-    if (D_8007BD64 != NULL) {
-        D_8007BD64->prev = node;
+    node->next = gObjectList;
+    if (gObjectList != NULL) {
+        gObjectList->prev = node;
     }
     node->prev = NULL;
-    D_8007BD64 = node;
+    gObjectList = node;
     return node;
 }

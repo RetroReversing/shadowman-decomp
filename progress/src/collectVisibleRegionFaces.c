@@ -39,37 +39,37 @@ typedef struct {
     f32 x, y, z;
 } View80225;
 
-extern Material80225 *glowTexture;
+extern Material80225 *gGlowEffectHandle;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
-extern u16 D_80059200[];
+extern u16 gStepHeightTable[];
 extern u16 D_80059400, D_80059402, D_80059404;
 extern u16 drawFaceTotal;
 extern View80225 *stepHeightState;
-extern Clip80225 *regionClipFlags;
+extern Clip80225 *gVertClipFlags;
 extern Model80225 *gSweepMesh;
-s32 func_80224820(Model80225 *, u16, u16);
+s32 classifyModelClip(Model80225 *, u16, u16);
 
 /* Adds a face to the draw list for its material, the first time that material is seen. */
 static inline void updateFace80225(Face80225 *face, s32 index)
 {
-    face->previous = D_80059200[face->material];
+    face->previous = gStepHeightTable[face->material];
     if ((s16)face->previous == -1) {
-        switch (glowTexture[face->material].type) {
+        switch (gGlowEffectHandle[face->material].type) {
         case 0:
-            glowTexture[face->material].previous = D_80059400;
+            gGlowEffectHandle[face->material].previous = D_80059400;
             D_80059400 = face->material; D_800591F0 += 13;
             break;
         case 1:
-            glowTexture[face->material].previous = D_80059402;
+            gGlowEffectHandle[face->material].previous = D_80059402;
             D_80059402 = face->material; D_800591F2 += 7;
             break;
         case 2:
-            glowTexture[face->material].previous = D_80059404;
+            gGlowEffectHandle[face->material].previous = D_80059404;
             D_80059404 = face->material; D_800591F4 += 13;
             break;
         }
     }
-    D_80059200[face->material] = index;
+    gStepHeightTable[face->material] = index;
 }
 
 /* Walks the faces of one region of gSweepMesh and adds the ones facing the view point to
@@ -100,7 +100,7 @@ void collectVisibleRegionFaces(Region80225 *region, u8 checkClip)
     y = viewPos->y;
     z = viewPos->z;
     if (checkClip) {
-        clipResult = func_80224820(model, region->vertexStart, region->vertexCount);
+        clipResult = classifyModelClip(model, region->vertexStart, region->vertexCount);
         if (clipResult == 0) {
             return;
         }
@@ -122,7 +122,7 @@ void collectVisibleRegionFaces(Region80225 *region, u8 checkClip)
                         mask = 0xFF;
                         entry = &model->indices[face->indexStart];
                         for (count = face->count; count != 0; count--, entry++) {
-                            mask &= regionClipFlags[entry->vertex - region->vertexStart].flags;
+                            mask &= gVertClipFlags[entry->vertex - region->vertexStart].flags;
                         }
                         if (mask == 0) {
                             total += face->count;

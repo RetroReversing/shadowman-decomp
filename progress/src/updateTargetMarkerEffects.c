@@ -16,18 +16,18 @@ s32 randomInt();
 s32 setYRotationMatrix(f32);
 s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
 f32 sweepSegmentFiltered(Vec3 *, Vec3 *, f32);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 sweepLevelTargetPath(Vec3 *, Vec3 *, f32);
 extern f32 gRotationMatrix[3][3];
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern s32 gSlotObjects[];
+extern s32 slotObjects[];
 extern s32 gFragTimeSteps[];
 extern s32 sweepFilterFlags;
-extern f32 gFragVelocityScale;
-extern s32 effectMatrices;
+extern f32 gMotionStep;
+extern s32 animSlotIndices;
 extern Obj93 levelTarget;
 extern s32 stepperSoundPos;
-extern s32 D_8007BD90;
+extern s32 gLevelEffectPending;
 extern s32 effectSide;
 extern void *followActor;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
@@ -56,9 +56,9 @@ void updateTargetMarkerEffects(void)
   worldPos.x += levelTarget.pos.x;
   worldPos.y += levelTarget.pos.y;
   worldPos.z += levelTarget.pos.z;
-  if (func_802BAAF8(&levelTarget.pos, &worldPos, radius) != 0.0f)
+  if (sweepLevelTargetPath(&levelTarget.pos, &worldPos, radius) != 0.0f)
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
   }
   localOffset = levelTarget.pos;
   sweepFilterFlags = 3;
@@ -67,36 +67,36 @@ void updateTargetMarkerEffects(void)
   localOffset.x += radius;
   if (sweepSegmentFiltered(&levelTarget.pos, &localOffset, 5.0f) == 0.0f)
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
   }
   {
     f32 bobValue;
     if (effectSide == -1)
     {
-      bobValue = *(f32 *)((s8 *)&D_8007BD90 + 4) + gFragVelocityScale * *(f32 *)0x2185B8;
-      *(f32 *)((s8 *)&D_8007BD90 + 4) = bobValue;
+      bobValue = *(f32 *)((s8 *)&gLevelEffectPending + 4) + gMotionStep * *(f32 *)0x2185B8;
+      *(f32 *)((s8 *)&gLevelEffectPending + 4) = bobValue;
     }
     else
     {
-      bobValue = *(f32 *)((s8 *)&D_8007BD90 + 4) - gFragVelocityScale * *(f32 *)0x2185BC;
-      *(f32 *)((s8 *)&D_8007BD90 + 4) = bobValue;
+      bobValue = *(f32 *)((s8 *)&gLevelEffectPending + 4) - gMotionStep * *(f32 *)0x2185BC;
+      *(f32 *)((s8 *)&gLevelEffectPending + 4) = bobValue;
     }
   }
   if (gInputPressed & 0x80)
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
   }
   if (!(gInputFlags & 2))
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x37, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x37, 0xA, 0x28, 2);
   }
-  if (gSlotObjects[6] != 0)
+  if (slotObjects[6] != 0)
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x56, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x56, 0xA, 0x28, 2);
   }
-  if (gSlotObjects[2] != 0)
+  if (slotObjects[2] != 0)
   {
-    queueEffectRequest(&levelTarget, &effectMatrices, 0x57, 0xA, 0x28, 2);
+    queueEffectRequest(&levelTarget, &animSlotIndices, 0x57, 0xA, 0x28, 2);
   }
   if ((((u32) (state[0x28] - 2)) >= 2) && ((randomInt() & 0x1F) <= gFragTimeSteps[1]))
   {

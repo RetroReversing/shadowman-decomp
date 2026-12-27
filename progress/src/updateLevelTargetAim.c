@@ -14,14 +14,14 @@ typedef struct {
     u8 pad7C[0x14];
     Target587C *target;
 } State587C;
-extern State587C sweepState;
+extern State587C gSweepState;
 extern s32 gInputFlags;
 extern Obj587C levelTarget;
-extern u8 effectMatrices[];
-s32 func_802C4308(void);
+extern u8 animSlotIndices[];
+s32 levelTargetEffectFinished(void);
 void launchLevelTarget(void);
-void func_802C651C(void);
-void func_802BAAF8(Vec587C *, Vec587C *, f32);
+void startLevelTargetEffects(void);
+void sweepLevelTargetPath(Vec587C *, Vec587C *, f32);
 f32 getSweepObjectHeading(Target587C *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
@@ -32,8 +32,8 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
 }
 
 /* Aims the level target: if the target can't be aimed (or the sweep has no valid target), queues the idle effect; otherwise swings its angle toward the sweep target when within 10 degrees. */ void updateLevelTargetAim(void) {
-    if (func_802C4308() != 0 && !(gInputFlags & 8)) {
-        queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+    if (levelTargetEffectFinished() != 0 && !(gInputFlags & 8)) {
+        queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
@@ -42,7 +42,7 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
         Vec587C segEnd;
 
         launchLevelTarget();
-        func_802C651C();
+        startLevelTargetEffects();
         localOffset.x = 64.0f;
         localOffset.y = 0.0f;
         localOffset.z = 0.0f;
@@ -57,13 +57,13 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
         segEnd.x += levelTarget.pos.x;
         segEnd.y += levelTarget.pos.y;
         segEnd.z += levelTarget.pos.z;
-        func_802BAAF8(&segStart, &segEnd, 1.0f);
-        if (sweepState.target == 0 || sweepState.unk78 == 0 || !(sweepState.target->flags & 8)) {
-    queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+        sweepLevelTargetPath(&segStart, &segEnd, 1.0f);
+        if (gSweepState.target == 0 || gSweepState.unk78 == 0 || !(gSweepState.target->flags & 8)) {
+    queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
-            f32 angle = getSweepObjectHeading(sweepState.target);
+            f32 angle = getSweepObjectHeading(gSweepState.target);
             f32 diff = fabsf(angle - levelTarget.angle);
 
             if (diff > 360.0f) {
@@ -75,5 +75,5 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
             }
         }
     }
-    queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+    queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
 }

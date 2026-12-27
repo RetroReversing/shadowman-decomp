@@ -17,9 +17,9 @@ typedef struct
   f32 scaleY;
 } Cam_8022E848;
 u8 *allocTrailVertices(s32);
-void func_8021E81C(u8 *, s32, u8 *, u8, u8, u8 *);
-void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
-extern u8 *glowTexture;
+void allocEffectSlot(u8 *, s32, u8 *, u8, u8, u8 *);
+void initGlowVertex(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
+extern u8 *gGlowEffectHandle;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *stepHeightState;
 
@@ -63,9 +63,9 @@ s32 drawTrailSegment(Vec_8022E848 *from, Vec_8022E848 *to, f32 halfWidth, s32 te
     y *= inv;
     x *= halfWidth;
     y *= halfWidth;
-    func_80222C6C(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
-    func_80222C6C(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
-    func_80222C6C(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
-    func_80222C6C(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, color[0], color[1], color[2], alpha, glowTexture + texIndex * 0x10);
-    func_8021E81C(verts, 0, D_80058E68, 4, 2, glowTexture + texIndex * 0x10);
+    initGlowVertex(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, color[0], color[1], color[2], alpha, gGlowEffectHandle + texIndex * 0x10);
+    initGlowVertex(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, color[0], color[1], color[2], alpha, gGlowEffectHandle + texIndex * 0x10);
+    initGlowVertex(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, color[0], color[1], color[2], alpha, gGlowEffectHandle + texIndex * 0x10);
+    initGlowVertex(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, color[0], color[1], color[2], alpha, gGlowEffectHandle + texIndex * 0x10);
+    allocEffectSlot(verts, 0, D_80058E68, 4, 2, gGlowEffectHandle + texIndex * 0x10);
 }

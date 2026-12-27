@@ -6,7 +6,7 @@ void onTargetHit(ProbeObj *, f32);
 extern Vec3 D_20308C;
 extern u8 D_24E640[];
 extern s32 gInputPressed;
-extern f32 D_80045440;
+extern f32 gRegionCollapseRadius;
 extern s32 D_800752D0;
 extern Camera levelTarget;
 extern s32 D_8007BE00;
@@ -30,7 +30,7 @@ void checkTargetHit(ProbeObj *arg0) {
             Vec3 v = D_20308C;
             Vec3 r;
 
-            if (D_80045440 == *(f32 *)0x203098) {
+            if (gRegionCollapseRadius == *(f32 *)0x203098) {
                 Transform *xf = arg0->xf;
                 f32 dx = xf->world.x - levelTarget.pos.x;
                 f32 dy = xf->world.y - levelTarget.pos.y;

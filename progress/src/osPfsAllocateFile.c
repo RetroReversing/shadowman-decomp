@@ -2,9 +2,9 @@ typedef union { struct { u8 bank; u8 page; } inode_t; u16 ipage; } __OSInodeUnit
 typedef struct { __OSInodeUnit inode_page[128]; } __OSInode;
 typedef struct { u32 game_code; u16 company_code; __OSInodeUnit start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } __OSDir;
 typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; s32 version; s32 dir_size; s32 inode_table; s32 minode_table; s32 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } OSPfs;
-s32 func_802DECCC(OSPfs *);
-s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
-s32 func_802DCD30(OSPfs *, s32 *);
+s32 pfsVerifyRamBlock(OSPfs *);
+s32 findPfsFile(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
+s32 countPfsBlocks(OSPfs *, s32 *);
 s32 pfsSyncIndexTable(OSPfs *, __OSInode *, u8, u8);
 s32 pfsDeclearPage(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
 s32 contRamWrite(void *, s32, u16, u8 *, s32);
@@ -36,24 +36,24 @@ s32 osPfsAllocateFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name
     if (!(pfs->status & 1)) {
         goto invalid;
     }
-    if (func_802DECCC(pfs) == 2) {
+    if (pfsVerifyRamBlock(pfs) == 2) {
         return 2;
     }
-    ret = func_802DE1B0(pfs, company_code, game_code, game_name, ext_name, file_no);
+    ret = findPfsFile(pfs, company_code, game_code, game_name, ext_name, file_no);
     if (ret != 0 && ret != 5) {
         return ret;
     }
     if (*file_no != -1) {
         return 9;
     }
-    func_802DCD30(pfs, &freeBytes);
+    countPfsBlocks(pfs, &freeBytes);
     if (file_size_in_bytes > freeBytes) {
         return 7;
     }
     if (file_size_in_pages == 0) {
         goto invalid;
     }
-    ret = func_802DE1B0(pfs, 0, 0, NULL, NULL, file_no);
+    ret = findPfsFile(pfs, 0, 0, NULL, NULL, file_no);
     if (ret != 0 && ret != 5) {
         return ret;
     }

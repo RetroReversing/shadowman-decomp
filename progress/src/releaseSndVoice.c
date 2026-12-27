@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void releaseSndVoice(void *arg0, s16 arg1) {
-    void *temp_v1;
+/* Releases a sound voice once it is no longer busy: clears its +0x1C field and, if it was the current voice, marks the current voice as none (-1). */ void releaseSndVoice(void *sndState, s16 voiceIndex) {
+    void *voice;
 
-    temp_v1 = (arg1 * 0x30) + M2C_FIELD(arg0, s32 *, 0x40);
-    if (M2C_FIELD(temp_v1, s32 *, 0x28) == 0) {
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x3C) == arg1) {
-            M2C_FIELD(arg0, s32 *, 0x3C) = -1;
+    voice = (voiceIndex * 0x30) + M2C_FIELD(sndState, s32 *, 0x40);
+    if (M2C_FIELD(voice, s32 *, 0x28) == 0) {
+        M2C_FIELD(voice, s32 *, 0x1C) = 0;
+        if (M2C_FIELD(sndState, s32 *, 0x3C) == voiceIndex) {
+            M2C_FIELD(sndState, s32 *, 0x3C) = -1;
         }
     }
 }

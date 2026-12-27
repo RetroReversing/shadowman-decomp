@@ -25,12 +25,12 @@ typedef struct
 } SpriteCam;
 extern SpriteCam *stepHeightState;
 extern f32 D_80058E20[4][4];
-extern s32 D_80058E08;
+extern s32 effectPoolCount;
 extern s32 D_80058E0C;
 extern s16 D_800569F0;
 extern s16 D_800569F2;
-extern SpriteEntry D_80056A00[];
-void func_8021E744(u32 *);
+extern SpriteEntry effectSlotTable[];
+void linkEffectNode(u32 *);
 
 /* Projects a billboard sprite at world position (x, y, z) into screen space and appends it to the sprite list. Culls it when it is behind the camera, off screen, too small, or disabled by attr11. */
 void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 attrE, u8 attrF, u8 attr10, u8 attr11, u32 *arg10)
@@ -53,7 +53,7 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
   {
     return;
   }
-  if (D_80058E08 >= 0x180)
+  if (effectPoolCount >= 0x180)
   {
     return;
   }
@@ -106,8 +106,8 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
     return;
   }
   depth = depthNorm * (32720.0f);
-  func_8021E744(arg10);
-  entry = &D_80056A00[D_80058E08];
+  linkEffectNode(arg10);
+  entry = &effectSlotTable[effectPoolCount];
   *arg10 = ((*arg10) & 0xFF80FFFF) | (((((*arg10) >> 16) & 0x7F) | 2) << 16);
   entry->type = 0;
   entry->x = left;
@@ -120,5 +120,5 @@ void spriteAddBillboard(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8
   entry->unk10 = attr10;
   entry->unk11 = attr11;
   D_80058E0C += 6;
-  D_80058E08++;
+  effectPoolCount++;
 }

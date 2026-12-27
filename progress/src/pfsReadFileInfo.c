@@ -3,7 +3,7 @@ typedef struct { PageCAF0 page[128]; } InodeCAF0;
 typedef struct { u32 game_code; u16 company_code; PageCAF0 start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } DirCAF0;
 typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x44]; s32 dir_size; u8 pad54[0xA]; u16 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } PfsCAF0;
 typedef struct { u32 file_size; u32 game_code; u16 company_code; u8 ext_name[4]; u8 game_name[16]; } StateCAF0;
-s32 func_802DECCC(PfsCAF0 *);
+s32 pfsVerifyRamBlock(PfsCAF0 *);
 s32 pfsSelectBank(PfsCAF0 *);
 s32 contRamRead(s32, s32, u16, u8 *);
 s32 pfsSyncIndexTable(PfsCAF0 *, InodeCAF0 *, u8, u8);
@@ -26,7 +26,7 @@ s32 pfsReadFileInfo(PfsCAF0 *pfs, s32 fileNo, StateCAF0 *info)
     if (!(pfs->status & 1)) {
         return 5;
     }
-    if (func_802DECCC(pfs) == 2) {
+    if (pfsVerifyRamBlock(pfs) == 2) {
         return 2;
     }
     if (pfs->activebank != 0) {

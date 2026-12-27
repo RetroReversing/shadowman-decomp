@@ -33,9 +33,9 @@ typedef struct {
 } Effect;
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 
-extern Vec effectSourcePoints;
+extern Vec splashVelocity;
 extern Vec *stepHeightState;
-extern Texture *glowTexture;
+extern Texture *gGlowEffectHandle;
 extern Texture *D_8005E90C;
 Vertex *allocTrailVertices(s32);
 void drawTexturedPolyStrip(Vertex *, u32, s32, Texture *, s32);
@@ -43,8 +43,8 @@ void drawEffectObject(void *, s32, s32, s32);
 Texture *effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
-u8 func_802B6E08(void);
+f32 effectRampScale(void *, f32, f32);
+u8 isSpawnSuppressedOnLevel8(void);
 
 static inline u32 divide(f32 a, f32 b) {
     if (b != 0.0f) {
@@ -65,9 +65,9 @@ void func_802AB484(Effect *effect) {
     f32 intensity, step;
     u32 alpha0, alpha1;
 
-    if (!func_802B6E08()) {
-        glowTexture = D_8005E90C;
-        if (glowTexture != 0) {
+    if (!isSpawnSuppressedOnLevel8()) {
+        gGlowEffectHandle = D_8005E90C;
+        if (gGlowEffectHandle != 0) {
             switch ((u32)effect->frame) {
             case 0:
                 render.image = effectSampleTexture(2, 0.0f);
@@ -92,10 +92,10 @@ void func_802AB484(Effect *effect) {
             render.texture = effectGetHandle(6);
             if (render.texture != 0) {
                 render.pos = effect->pos;
-                render.axis = effectSourcePoints;
+                render.axis = splashVelocity;
                 render.unk6C = 0;
                 render.unk68 = 0;
-                render.scale = func_802A65D0(effect, effect->frame * 0.125f + 0.5f, 0.4f);
+                render.scale = effectRampScale(effect, effect->frame * 0.125f + 0.5f, 0.4f);
                 if (effect->flags & 4) {
                     render.alpha = divide(effect->elapsed * 254.0f, effect->length);
                 } else if (effect->elapsed < effect->length * 0.4f) {
@@ -109,9 +109,9 @@ void func_802AB484(Effect *effect) {
         }
     }
     if (trails == 0) return;
-    glowTexture = effectGetHandle(0x18);
-    if (glowTexture == 0) return;
-    if (func_802B6E08() == 1) {
+    gGlowEffectHandle = effectGetHandle(0x18);
+    if (gGlowEffectHandle == 0) return;
+    if (isSpawnSuppressedOnLevel8() == 1) {
         red = 0x4A;
         green = 0xF;
         blue = 0x80;
@@ -169,22 +169,22 @@ void func_802AB484(Effect *effect) {
             verts[j].b = blue;
             verts[j].a = alpha0;
             verts[j + 1].flag = 0;
-            verts[j + 1].s = glowTexture->w << 6;
+            verts[j + 1].s = gGlowEffectHandle->w << 6;
             verts[j + 1].t = 0;
             verts[j + 1].r = red;
             verts[j + 1].g = green;
             verts[j + 1].b = blue;
             verts[j + 1].a = alpha0;
             verts[j + 2].flag = 0;
-            verts[j + 2].s = glowTexture->w << 6;
-            verts[j + 2].t = glowTexture->h << 6;
+            verts[j + 2].s = gGlowEffectHandle->w << 6;
+            verts[j + 2].t = gGlowEffectHandle->h << 6;
             verts[j + 2].r = red;
             verts[j + 2].g = green;
             verts[j + 2].b = blue;
             verts[j + 2].a = alpha1;
             verts[j + 3].flag = 0;
             verts[j + 3].s = 0;
-            verts[j + 3].t = glowTexture->h << 6;
+            verts[j + 3].t = gGlowEffectHandle->h << 6;
             verts[j + 3].r = red;
             verts[j + 3].g = green;
             verts[j + 3].b = blue;
@@ -193,6 +193,6 @@ void func_802AB484(Effect *effect) {
             intensity -= step;
             alpha1 = (u32)intensity;
         }
-        drawTexturedPolyStrip(verts, n, 4, glowTexture, 0);
+        drawTexturedPolyStrip(verts, n, 4, gGlowEffectHandle, 0);
     }
 }

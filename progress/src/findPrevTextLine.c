@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,32 +11,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8005E6C0;
+extern u8 slotActiveFlags;
 
-void *findPrevTextLine(void *arg0, void *arg1) {
-    void *var_a1;
+/* Walks back from line to the nearest line with flag 0x20, wrapping from the list head to its tail; a line with flag 0x100 is only accepted when slotActiveFlags is set. */
+void *findPrevTextLine(void *window, void *line) {
+    void *node;
 
-    var_a1 = arg1;
+    node = line;
     for (;;) {
-        if (M2C_FIELD(var_a1, u16 *, 0x1E) & 0x20) {
-            return var_a1;
+        if (M2C_FIELD(node, u16 *, 0x1E) & 0x20) {
+            return node;
         }
-        if (!(M2C_FIELD(var_a1, u16 *, 0x1E) & 0x20)) {
-            var_a1 = M2C_FIELD(var_a1, void **, 0x38);
-            if (var_a1 == NULL) {
-                var_a1 = M2C_FIELD(arg0, void **, 4);
-                if (M2C_FIELD(var_a1, s32 *, 0x34) != 0) {
+        if (!(M2C_FIELD(node, u16 *, 0x1E) & 0x20)) {
+            node = M2C_FIELD(node, void **, 0x38);
+            if (node == NULL) {
+                node = M2C_FIELD(window, void **, 4);
+                if (M2C_FIELD(node, s32 *, 0x34) != 0) {
                     do {
-                        var_a1 = M2C_FIELD(var_a1, void **, 0x34);
-                    } while (M2C_FIELD(var_a1, s32 *, 0x34) != 0);
+                        node = M2C_FIELD(node, void **, 0x34);
+                    } while (M2C_FIELD(node, s32 *, 0x34) != 0);
                 }
             }
-            if (!(M2C_FIELD(var_a1, u16 *, 0x1E) & 0x100) || (D_8005E6C0 != 0)) {
-                return var_a1;
+            if (!(M2C_FIELD(node, u16 *, 0x1E) & 0x100) || (slotActiveFlags != 0)) {
+                return node;
             }
             continue;
         }
         break;
     }
-    return var_a1;
+    return node;
 }

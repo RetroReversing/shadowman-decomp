@@ -1,12 +1,12 @@
-void quatClampW(f32 *p, f32 arg1) {
-    f32 s;
-    if (p[0] < arg1) {
-        s = (*(f32 *)0x2026B4 - arg1 * arg1) / (p[1] * p[1] + p[2] * p[2] + p[3] * p[3]);
-        s = __builtin_sqrtf(s);
-        p[0] = arg1;
-        p[1] = p[1] * s;
-        p[2] = p[2] * s;
-        p[3] = p[3] * s;
+/* Raises a quaternion's w (quat[0]) to minW when it is below it, rescaling x, y and z so the quaternion stays unit length. */ void quatClampW(f32 *quat, f32 minW) {
+    f32 scale;
+    if (quat[0] < minW) {
+        scale = (*(f32 *)0x2026B4 - minW * minW) / (quat[1] * quat[1] + quat[2] * quat[2] + quat[3] * quat[3]);
+        scale = __builtin_sqrtf(scale);
+        quat[0] = minW;
+        quat[1] = quat[1] * scale;
+        quat[2] = quat[2] * scale;
+        quat[3] = quat[3] * scale;
     }
 }
 

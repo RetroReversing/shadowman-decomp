@@ -3,29 +3,29 @@ typedef struct { char pad0[0xA]; s16 unkA; char padC[0x16]; s16 unk22; char pad2
 typedef struct { char pad0[8]; f32 unk8; char padC[0x4C]; } S44EB0;
 typedef struct { char pad0[0x24]; V3f unk24; char pad30[0x10]; } S75558;
 typedef struct { char pad0[0x24]; V3f unk24; } S75568;
-extern s32 D_80030E34;
-extern s32 D_80030E54;
-extern S44EB0 D_80044EB0[];
-extern f32 D_80045440;
-extern s32 D_800458F0;
+extern s32 savedSlotValue;
+extern s32 lastImageBankFlags;
+extern S44EB0 sweepContacts[];
+extern f32 gRegionCollapseRadius;
+extern s32 spawnTriggersDisabled;
 extern s32 D_800752D0;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 extern u8 *D_80075510;
-extern S75518 effectMatrices;
+extern S75518 animSlotIndices;
 extern s16 D_8007551C;
 extern u16 gEffectFlags;
 extern S75558 *cameraTargets;
 extern S75568 levelTarget;
 extern u8 stepperSoundPos[];
-extern s32 D_800755F8;
+extern s32 gLevelTargetReady;
 extern u8 D_8007DB7F;
 extern u8 objectUpdatesPaused;
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80267A40(void);
+void queueRandomSurfaceEffect(void);
 void playStepperEffect(void *, s32, s32);
 void func_80268390(u32);
-int func_80268AF8(int);
-s32 func_80108B30(void);
+int getOverlayStateWord(int);
+s32 musicCueReached(void);
 u32 randomInt(void);
 void playPositionalSound(s32, void *, s32);
 
@@ -36,54 +36,54 @@ void playPositionalSound(s32, void *, s32);
     S75568 *obj = &levelTarget;
 
     pos = obj->unk24;
-    if ((D_800752D0 != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && objectUpdatesPaused == 0))
-        && (arg2 != 3 || !(D_80030E54 & 4)) && !(gEffectFlags & 4)) {
+    if ((D_800752D0 != 0 || (savedSlotValue < 3 && activeCameraMode == 0 && spawnTriggersDisabled == 0 && D_8007551C != 0x76 && !(gRegionCollapseRadius > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && objectUpdatesPaused == 0))
+        && (arg2 != 3 || !(lastImageBankFlags & 4)) && !(gEffectFlags & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
         }
-        if (func_80268AF8(1) <= 0) {
+        if (getOverlayStateWord(1) <= 0) {
             playStepperEffect(arg1, arg2, arg3);
             return;
         }
-        if (D_800755F8 != 0) {
-            if (effectMatrices.unkA != 0 || effectMatrices.unk2E < 0x19) {
-                if (effectMatrices.unk22 == 0x2D) {
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2D, 0, 0x14, 2);
-                } else if (effectMatrices.unk22 == 0x2E) {
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2E, 0, 0x14, 2);
-                } else if (effectMatrices.unk22 == 0x2F) {
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x2F, 0, 0x14, 2);
+        if (gLevelTargetReady != 0) {
+            if (animSlotIndices.unkA != 0 || animSlotIndices.unk2E < 0x19) {
+                if (animSlotIndices.unk22 == 0x2D) {
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x2D, 0, 0x14, 2);
+                } else if (animSlotIndices.unk22 == 0x2E) {
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x2E, 0, 0x14, 2);
+                } else if (animSlotIndices.unk22 == 0x2F) {
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x2F, 0, 0x14, 2);
                 } else {
-                    func_80267A40();
+                    queueRandomSurfaceEffect();
                 }
             } else {
-                func_80267A40();
+                queueRandomSurfaceEffect();
             }
             playPositionalSound(0xC6, stepperSoundPos, 0);
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
-                queueEffectRequest(&levelTarget, &effectMatrices, 0xB4, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0xB4, 0, 0x14, 2);
                 break;
             case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
-                queueEffectRequest(&levelTarget, &effectMatrices, 0xB3, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0xB3, 0, 0x14, 2);
                 break;
             case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
-                queueEffectRequest(&levelTarget, &effectMatrices, 0xB7, 0, 0x14, 2);
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0xB7, 0, 0x14, 2);
                 break;
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)randomInt() % 3) {
                 case 0:
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x6A, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x6A, 0, 0, 2);
                     break;
                 case 1:
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x68, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x68, 0, 0, 2);
                     break;
                 case 2:
                 default:
-                    queueEffectRequest(&levelTarget, &effectMatrices, 0x69, 0, 0, 2);
+                    queueEffectRequest(&levelTarget, &animSlotIndices, 0x69, 0, 0, 2);
                     break;
                 }
                 break;
@@ -91,17 +91,17 @@ void playPositionalSound(s32, void *, s32);
             if (arg3 >= 0x16) {
                 arg3 -= 0x16;
                 if (arg3 < 0x10) {
-                    pos.y += D_80044EB0[arg3].unk8;
+                    pos.y += sweepContacts[arg3].unk8;
                 }
             } else if (arg3 >= 0) {
                 pos.x = cameraTargets[arg3].unk24.x;
                 pos.y = cameraTargets[arg3].unk24.y;
                 pos.z = cameraTargets[arg3].unk24.z;
             }
-            if (func_80108B30() == 0) {
+            if (musicCueReached() == 0) {
                 if (arg2 != 3) {
-                    s32 half = func_80268AF8(1) * 2;
-                    if (func_80268AF8(0) < half) {
+                    s32 half = getOverlayStateWord(1) * 2;
+                    if (getOverlayStateWord(0) < half) {
                         playPositionalSound(0xC6, stepperSoundPos, 0);
                     } else {
                         playPositionalSound(0xCA, stepperSoundPos, 0);

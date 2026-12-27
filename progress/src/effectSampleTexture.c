@@ -1,38 +1,38 @@
-s32 func_802308A4(s16, s32);
-extern char D_00200468[];
+s32 getBlobData(s16, s32);
+extern char effectPartIndexTables[];
 extern char effectPartTexTable[];
-s32 effectSampleTexture(s32 arg0, f32 arg1) {
-    f32 threshold;
-    s32 tmp;
-    s32 idx;
-    s32 off;
-    s32 *base;
-    s32 *rec;
-    s32 *ptr;
-    s16 flags;
-    threshold = *(f32 *)0x2158C0;
-    if (!(threshold <= arg1)) {
-        tmp = (s32)arg1;
+/* Converts a sample to a texture index for an effect part, points the part's object at that texture slot with its draw flags, and returns the texture for the index. */ s32 effectSampleTexture(s32 partIndex, f32 sample) {
+    f32 limit;
+    s32 sampleBits;
+    s32 texIndex;
+    s32 texOffset;
+    s32 *partTable;
+    s32 *partRecord;
+    s32 *partObject;
+    s16 partFlags;
+    limit = *(f32 *)0x2158C0;
+    if (!(limit <= sample)) {
+        sampleBits = (s32)sample;
     } else {
-        tmp = (s32)(arg1 - threshold);
-        tmp |= 0x80000000;
+        sampleBits = (s32)(sample - limit);
+        sampleBits |= 0x80000000;
     }
-    base = (s32 *)effectPartTexTable;
-    rec = (s32 *)((char *)base + (arg0 << 4));
-    if (rec[1] > 0) {
-        s32 value = tmp;
-        s16 *tbl = *(s16 **)((char *)D_00200468 + arg0 * 12);
-        idx = value & 0xFFFF;
-        off = idx * (s32)sizeof(s16);
-        func_802308A4(tbl[idx], rec[0] + (idx << 2));
-        ptr = (s32 *)*(s32 *)(off * 2 + rec[0]);
-        if (ptr != NULL) {
-            flags = 7;
-            if (idx == 1) flags = 6;
-            if (((u8 *)base)[idx * 16 + 0xC] == 1) flags |= 8;
-            *(s16 *)((char *)ptr + 0x3C) = flags;
+    partTable = (s32 *)effectPartTexTable;
+    partRecord = (s32 *)((char *)partTable + (partIndex << 4));
+    if (partRecord[1] > 0) {
+        s32 copiedBits = sampleBits;
+        s16 *texTable = *(s16 **)((char *)effectPartIndexTables + partIndex * 12);
+        texIndex = copiedBits & 0xFFFF;
+        texOffset = texIndex * (s32)sizeof(s16);
+        getBlobData(texTable[texIndex], partRecord[0] + (texIndex << 2));
+        partObject = (s32 *)*(s32 *)(texOffset * 2 + partRecord[0]);
+        if (partObject != NULL) {
+            partFlags = 7;
+            if (texIndex == 1) partFlags = 6;
+            if (((u8 *)partTable)[texIndex * 16 + 0xC] == 1) partFlags |= 8;
+            *(s16 *)((char *)partObject + 0x3C) = partFlags;
         }
-        return ((s32 *)*(s32 *)((char *)effectPartTexTable + arg0 * 16))[value & 0xFFFF];
+        return ((s32 *)*(s32 *)((char *)effectPartTexTable + partIndex * 16))[copiedBits & 0xFFFF];
     }
     return 0;
 }

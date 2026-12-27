@@ -5,7 +5,7 @@ f32 randomFloatUpTo(f32);
 void *spawnPuff(s32 *, s32);
 void *spawnEffectNode(s32 *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern s32 levelTarget;
 extern s32 D_8007DB88;
 typedef struct
@@ -88,7 +88,7 @@ void updateBurstEmitter(void *arg0)
         ((Puff *)puff)->m1C = randomFloatUpTo(20.0f);
         ((Puff *)puff)->m20 = randomFloatRange(speedA);
       }
-      node = spawnEffectNode(&levelTarget, &effectSourcePoints, &D_21782C, 0, 1, 0);
+      node = spawnEffectNode(&levelTarget, &splashVelocity, &D_21782C, 0, 1, 0);
       if (node != 0)
       {
         if (((u32)count) >= 5U)

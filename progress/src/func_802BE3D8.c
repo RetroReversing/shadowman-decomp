@@ -17,87 +17,87 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playPositionalSound(s16, s32, s32);    /* extern */
-void func_8022EF10(f32, f32, f32, f32, u8, s32, void *); /* extern */
+void drawGlowSprite(f32, f32, f32, f32, u8, s32, void *); /* extern */
 M2C_UNK runSweepMove(M2C_UNK *, f32);          /* extern */
-M2C_UNK func_802397D0(f32 *);                       /* extern */
-M2C_UNK func_8023981C(void *);                      /* extern */
-M2C_UNK func_802398C8(void *, M2C_UNK *, void *);   /* extern */
+M2C_UNK pushMatrixStack(f32 *);                       /* extern */
+M2C_UNK popMatrixStack(void *);                      /* extern */
+M2C_UNK concatTransforms(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK setYRotationMatrix(f32);                         /* extern */
 M2C_UNK updateObjectMotion(M2C_UNK *);                   /* extern */
 M2C_UNK applyActorScale(M2C_UNK *);                   /* extern */
-M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK updateSkeletonPose(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK updateActorAnimSlots(M2C_UNK *, s32);              /* extern */
 M2C_UNK queueEffectRequest(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK drawObjectIfVisible(f32 *, M2C_UNK *);            /* extern */
-M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
-M2C_UNK func_80246720(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_802477A0();                   /* extern */
-s32 func_80265490();                                /* extern */
-M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK updateModelBoundsCenter(M2C_UNK *, f32 *);            /* extern */
+M2C_UNK runAnimEventSlots(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK updateTargetSpin();                   /* extern */
+s32 isSweepBelowLimit();                                /* extern */
+M2C_UNK visitTeamPointNodes(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK updateObjectVelocity(M2C_UNK *);                   /* extern */
 M2C_UNK updateFragmentVelocity(M2C_UNK *);                   /* extern */
 M2C_UNK updateWaterSurfaceEffects();                            /* extern */
-M2C_UNK func_802683B0();                            /* extern */
+M2C_UNK queueTargetingEffects();                            /* extern */
 s32 effectGetHandle(M2C_UNK);                         /* extern */
 void drawGroundShadow(void *, f32, f32, f32, s32); /* extern */
-M2C_UNK func_802A2A78();                            /* extern */
-M2C_UNK func_802BAB68();                            /* extern */
+M2C_UNK updateStepHeightProbe();                            /* extern */
+M2C_UNK syncLevelTargetTransform();                            /* extern */
 M2C_UNK updateAnchorCollision();                            /* extern */
 M2C_UNK updateSweepFromTarget();                            /* extern */
 M2C_UNK func_802BBAE4();                            /* extern */
 M2C_UNK updateTargetSweepAim();                            /* extern */
 M2C_UNK updateFlaggedSlotActors();                            /* extern */
-M2C_UNK func_802BC2F4();                            /* extern */
-M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
-M2C_UNK func_802BCA28();                            /* extern */
+M2C_UNK updateFragmentFade();                            /* extern */
+M2C_UNK updateLockOnAim(M2C_UNK);                     /* extern */
+M2C_UNK decayFragmentSlot();                            /* extern */
 M2C_UNK updateEffectTargetAim();                            /* extern */
-M2C_UNK func_802BD2B0();                            /* extern */
-M2C_UNK func_802BD554();                            /* extern */
+M2C_UNK drawSweepContactItems();                            /* extern */
+M2C_UNK updateTargetLightLevel();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
-M2C_UNK func_802BDD60();                   /* extern */
-M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
+M2C_UNK checkPendingSpawnTriggers();                   /* extern */
+M2C_UNK checkZoneModelTriggers(f32, f32, f32);               /* extern */
 M2C_UNK updateLevelTargetZones(f32, f32, f32);               /* extern */
-M2C_UNK func_802BE2D0();                            /* extern */
-M2C_UNK func_802C1DA0();                            /* extern */
+M2C_UNK playSweepSurfaceEffect();                            /* extern */
+M2C_UNK markReadyEffectSlots();                            /* extern */
 M2C_UNK updateLockOnTargets();                            /* extern */
 M2C_UNK refreshLockOnSelection();                            /* extern */
 M2C_UNK updateLevelTargetFollow();                            /* extern */
-M2C_UNK func_802CC1F0();                            /* extern */
+M2C_UNK updateStepperAmbience();                            /* extern */
 M2C_UNK modelSlotRequest(s32, s8, M2C_UNK);            /* extern */
-M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
+M2C_UNK updateFragmentVariant(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern M2C_UNK gRotationMatrix;
 extern s32 gInputFlags;
 extern u16 D_8002D422;
 extern s32 gInputPressed;
 extern u16 D_8002D426;
-extern M2C_UNK gSlotObjects;
-extern s32 D_80030E34;
-extern M2C_UNK D_80030E40;
+extern M2C_UNK slotObjects;
+extern s32 savedSlotValue;
+extern M2C_UNK gTargetEffectState;
 extern M2C_UNK D_8003A4F4;
 extern s32 D_80044E8C;
-extern f32 D_80044E94;
+extern f32 levelTargetRotation;
 extern u16 D_80044E98;
 extern u16 D_80044E9A;
-extern M2C_UNK D_80044EB0;
+extern M2C_UNK sweepContacts;
 extern M2C_UNK D_800453D8;
 extern M2C_UNK D_80045438;
-extern f32 D_80045440;
-extern s32 D_800458AC;
+extern f32 gRegionCollapseRadius;
+extern s32 gInputEffectLatched;
 extern M2C_UNK gFragTimeSteps;
-extern M2C_UNK D_8005E9E4;
+extern M2C_UNK gTargetLightColor;
 extern s32 activeModelBank;
 extern void *stepHeightState;
 extern M2C_UNK D_8006A4F0;
-extern s32 D_8006A504;
-extern M2C_UNK sweepState;
+extern s32 gEffectCount;
+extern M2C_UNK gSweepState;
 extern s32 D_8006A5B8;
-extern s32 D_80072C18;
+extern s32 gStreamBufferIndex;
 extern s32 gUpdateFlags;
 extern M2C_UNK D_80075078;
 extern s32 D_800752D0;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 typedef struct {
     u8 pad0[0x1C];
     f32 f1C;
@@ -118,7 +118,7 @@ typedef struct {
     u8 pad30[0x14];
     FrameDamping *damping;
 } FrameObject;
-extern FrameObject effectMatrices;
+extern FrameObject animSlotIndices;
 extern f32 fabsf(f32);
 extern u16 gEffectFlags;
 extern s32 cameraTargets;
@@ -135,25 +135,25 @@ typedef struct {
 } FrameActor;
 extern FrameActor levelTarget;
 extern M2C_UNK D_80075598;
-extern s32 D_800755F8;
-extern s32 D_80075F50;
+extern s32 gLevelTargetReady;
+extern s32 gLastQuantizedValue;
 extern FrameVec D_8007BDA8;
 extern FrameVec effectAnchorPos;
 extern FrameVec D_8007BDC8;
 extern s32 triggeredStepper;
 extern void *gPendingLockOnTargets;
 extern void *D_8007BDEC;
-extern s32 D_8007BDF4;
+extern s32 shotStepOwner;
 extern s32 D_8007BDFC;
 extern M2C_UNK effectTargetTravel;
 extern s32 D_8007BE18;
 extern s32 D_8007BE44;
 extern M2C_UNK D_8007BE50;
-extern s32 D_8007BE5C;
-extern M2C_UNK D_8007BE64;
+extern s32 sweepDrawGroup;
+extern M2C_UNK gTargetBaseColor;
 extern void *followActor;
 extern s32 D_8007BE80;
-extern M2C_UNK D_8007BEA8;
+extern M2C_UNK gLastHitPosition;
 extern u8 objectUpdatesPaused;
 extern u8 D_8007DB9B;
 
@@ -362,32 +362,32 @@ void func_802BE3D8(void) {
                 p[0x2CF] = 0;
             }
             if (D_80044E8C != 0) {
-                func_80266D74(2, &D_2BAB1C);
+                visitTeamPointNodes(2, &D_2BAB1C);
                 temp_f0_6 = M2C_FIELD(&D_80045438, f32 *, 4);
                 temp_f20 = *(f32 *)0x218178;
                 if (temp_f0_6 == temp_f20) {
-                    temp_f17 = M2C_FIELD(&D_8007BEA8, f32 *, 0) - levelTarget.position.x;
-                    temp_f0 = M2C_FIELD(&D_8007BEA8, f32 *, 8) - levelTarget.position.z;
-                    D_80045440 = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
+                    temp_f17 = M2C_FIELD(&gLastHitPosition, f32 *, 0) - levelTarget.position.x;
+                    temp_f0 = M2C_FIELD(&gLastHitPosition, f32 *, 8) - levelTarget.position.z;
+                    gRegionCollapseRadius = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
                     playPositionalSound(-1, (s32)((u8 *)&levelTarget + 0x24), 0);
                 }
                 M2C_FIELD(&D_80045438, f32 *, 4) = temp_f20;
                 D_80044E8C = 0;
             }
-            func_802D2180((M2C_UNK *)&levelTarget);
+            updateFragmentVariant((M2C_UNK *)&levelTarget);
             modelSlotRequest(activeModelBank, levelTarget.slot, 0);
             D_8006A5B8 = 0;
             {
-                s32 *p = (s32 *)&gSlotObjects;
+                s32 *p = (s32 *)&slotObjects;
                 p[3] = 0;
                 p[7] = 0;
             }
             temp_a1_q = (s32 *)&D_8006A4F0;
-            temp_a1_q[0] = temp_a1_q[1] = temp_a1_q[2] = D_8006A504 + 5;
+            temp_a1_q[0] = temp_a1_q[1] = temp_a1_q[2] = gEffectCount + 5;
             temp_s6 = ((struct { s32 a; } *)&gInputFlags)->a;
             temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
-            func_802BDD60();
-            if (D_80045440 != *(f32 *)0x218180) {
+            checkPendingSpawnTriggers();
+            if (gRegionCollapseRadius != *(f32 *)0x218180) {
                 D_80044E98 = 0;
                 D_80044E9A = 0;
                 gInputFlags = 0;
@@ -401,8 +401,8 @@ void func_802BE3D8(void) {
                 gInputFlags &= 0xFE7FFFF0;
                 gInputPressed &= 0xFE7FFFF0;
             }
-            if (((D_800753E4 == 0) || (D_800753E4 == 6) || (D_800753E4 == 2)) && (D_8007DB9B == 0)) {
-                if (D_80030E34 >= 3) {
+            if (((activeCameraMode == 0) || (activeCameraMode == 6) || (activeCameraMode == 2)) && (D_8007DB9B == 0)) {
+                if (savedSlotValue >= 3) {
                     goto block_19;
                 }
             } else {
@@ -416,19 +416,19 @@ block_19:
             effectAnchorPos = levelTarget.position;
             D_8007BDC8 = levelTarget.rotation;
             if (M2C_FIELD(&gFragTimeSteps, s32 *, 4) != 0) {
-                temp_v1 = D_8007BDF4;
-                D_8007BDF4 = 0;
+                temp_v1 = shotStepOwner;
+                shotStepOwner = 0;
                 D_8007BE44 = 0;
                 D_8007BE80 = temp_v1;
             }
             applyActorScale((M2C_UNK *)&levelTarget);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                setYRotationMatrix(D_80044E94);
+            if ((gLevelTargetReady != 0) && (levelTargetRotation != 0.0f)) {
+                setYRotationMatrix(levelTargetRotation);
                 temp_a0 = (u8 *)&levelTarget + 0x34;
-                func_802398C8(temp_a0, &gRotationMatrix, temp_a0);
+                concatTransforms(temp_a0, &gRotationMatrix, temp_a0);
 
             } else {
-                D_80044E94 = 0.0f;
+                levelTargetRotation = 0.0f;
 
             }
             if (!(gEffectFlags & 0x100)) {
@@ -449,32 +449,32 @@ block_19:
                     sp40.x += sp30.step.x;
                     sp40.y += sp30.step.y;
                     sp40.z += sp30.step.z;
-                    func_802BDFA8(sp40.x, sp40.y, sp40.z);
+                    checkZoneModelTriggers(sp40.x, sp40.y, sp40.z);
                 }
             } else {
-                func_802BDFA8(levelTarget.position.x, levelTarget.position.y, levelTarget.position.z);
+                checkZoneModelTriggers(levelTarget.position.x, levelTarget.position.y, levelTarget.position.z);
             }
             updateSweepFromTarget();
             temp_f20 = 0.0f;
             runSweepMove(&D_800453D8, temp_f20);
-            func_802BAB68();
+            syncLevelTargetTransform();
             updateLevelTargetZones(levelTarget.position.x, levelTarget.position.y, levelTarget.position.z);
             if (D_8007DB9B == 0) {
                 updateWaterSurfaceEffects();
-                func_802CC1F0();
+                updateStepperAmbience();
             }
-            func_802BD2B0();
+            drawSweepContactItems();
             updateTargetSweepAim();
             updateFlaggedSlotActors();
-            func_802BE2D0();
-            zp = (f32 *)&D_80030E40;
+            playSweepSurfaceEffect();
+            zp = (f32 *)&gTargetEffectState;
             zp[1] = temp_f20;
             zp[2] = temp_f20;
             zp[3] = temp_f20;
             M2C_FIELD(&effectTargetTravel, f32 *, 0) = (f32) (M2C_FIELD(&effectTargetTravel, f32 *, 0) - (M2C_FIELD(&effectTargetTravel, f32 *, 0) * *(f32 *)0x218184));
             M2C_FIELD(&effectTargetTravel, f32 *, 4) = (f32) (M2C_FIELD(&effectTargetTravel, f32 *, 4) - (M2C_FIELD(&effectTargetTravel, f32 *, 4) * *(f32 *)0x218184));
             M2C_FIELD(&effectTargetTravel, f32 *, 8) = (f32) (M2C_FIELD(&effectTargetTravel, f32 *, 8) - (M2C_FIELD(&effectTargetTravel, f32 *, 8) * *(f32 *)0x218184));
-            func_802477A0();
+            updateTargetSpin();
             updateAnchorCollision();
             func_802BD70C();
             if (gEffectFlags & 0x400) {
@@ -482,38 +482,38 @@ block_19:
                     temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) followActor)->m88);
                     if (temp_v0_2 != NULL) {
                         temp_a1 = M2C_FIELD((((Rec_func_802BE3D8_temp_v0_2 *) temp_v0_2)->mC), M2C_UNK (**)(void *, M2C_UNK), 0x24);
-                        D_8007BE5C = 3;
+                        sweepDrawGroup = 3;
                         if (temp_a1 != NULL) {
                             ((void (*)(void *))temp_a1)((((Rec_func_802BE3D8_D_8007BE7C *) followActor)->m88));
                         }
                     }
                 }
                 updateLevelTargetFollow();
-                if (effectMatrices.active != 0) {
+                if (animSlotIndices.active != 0) {
                     for (var_s1 = 0; var_s1 < 0xF; var_s1++) {
-                        if ((((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m16 != 0)) {
-                            queueEffectRequest((M2C_UNK *)&levelTarget, (M2C_UNK *)&effectMatrices, 0x58, 0xA, 0x28, 2);
+                        if ((((Rec_func_802BE3D8_var_s0_2 *)&sweepContacts)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&sweepContacts)[var_s1].m16 != 0)) {
+                            queueEffectRequest((M2C_UNK *)&levelTarget, (M2C_UNK *)&animSlotIndices, 0x58, 0xA, 0x28, 2);
                         }
                     }
                 }
             }
-            func_802C1DA0();
+            markReadyEffectSlots();
             func_802BBAE4();
             D_8007BE18 = 0;
             D_8007BDFC = 0;
             updateLockOnTargets();
             refreshLockOnSelection();
             updateEffectTargetAim();
-            func_802BCA28();
-            func_802BC2F4();
-            func_802BC8F0(0);
-            func_802BC8F0(1);
+            decayFragmentSlot();
+            updateFragmentFade();
+            updateLockOnAim(0);
+            updateLockOnAim(1);
             if (gInputFlags & 0x80) {
                 M2C_FIELD(&effectTargetTravel, f32 *, 0) = 0.0f;
                 M2C_FIELD(&effectTargetTravel, f32 *, 4) = 0.0f;
                 M2C_FIELD(&effectTargetTravel, f32 *, 8) = 0.0f;
             } else {
-                D_800458AC = 0;
+                gInputEffectLatched = 0;
             }
             while (levelTarget.rotation.y > *(f32 *)0x218188) {
                 levelTarget.rotation.y -= *(f32 *)0x21818C;
@@ -523,43 +523,43 @@ block_19:
             }
             gInputFlags = temp_s6;
             gInputPressed = temp_s7;
-            func_80246720((M2C_UNK *)&effectMatrices, (M2C_UNK *)&levelTarget);
+            runAnimEventSlots((M2C_UNK *)&animSlotIndices, (M2C_UNK *)&levelTarget);
             var_v1 = 0;
             if (M2C_FIELD(&gFragTimeSteps, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;
                 temp_f2 = *(f32 *)0x21819C;
                 do {
-                    if (effectMatrices.type != 4) {
-                        temp_f17_5 = effectMatrices.damping->f108;
-                        effectMatrices.damping->f108 = (f32) (temp_f17_5 + (-temp_f17_5 * temp_f3_2));
-                        if (fabsf(effectMatrices.damping->f108) < temp_f2) {
-                            effectMatrices.damping->f108 = 0.0f;
+                    if (animSlotIndices.type != 4) {
+                        temp_f17_5 = animSlotIndices.damping->f108;
+                        animSlotIndices.damping->f108 = (f32) (temp_f17_5 + (-temp_f17_5 * temp_f3_2));
+                        if (fabsf(animSlotIndices.damping->f108) < temp_f2) {
+                            animSlotIndices.damping->f108 = 0.0f;
                         }
-                        temp_f17_6 = effectMatrices.damping->f1C;
-                        effectMatrices.damping->f1C = (f32) (temp_f17_6 + (-temp_f17_6 * temp_f3_2));
-                        if (fabsf(effectMatrices.damping->f1C) < temp_f2) {
-                            effectMatrices.damping->f1C = 0.0f;
+                        temp_f17_6 = animSlotIndices.damping->f1C;
+                        animSlotIndices.damping->f1C = (f32) (temp_f17_6 + (-temp_f17_6 * temp_f3_2));
+                        if (fabsf(animSlotIndices.damping->f1C) < temp_f2) {
+                            animSlotIndices.damping->f1C = 0.0f;
                         }
-                        temp_f17_7 = effectMatrices.damping->fA8;
-                        effectMatrices.damping->fA8 = (f32) (temp_f17_7 + (-temp_f17_7 * temp_f3_2));
-                        if (fabsf(effectMatrices.damping->fA8) < temp_f2) {
-                            effectMatrices.damping->fA8 = 0.0f;
+                        temp_f17_7 = animSlotIndices.damping->fA8;
+                        animSlotIndices.damping->fA8 = (f32) (temp_f17_7 + (-temp_f17_7 * temp_f3_2));
+                        if (fabsf(animSlotIndices.damping->fA8) < temp_f2) {
+                            animSlotIndices.damping->fA8 = 0.0f;
                         }
-                        temp_f17_8 = effectMatrices.damping->f78;
-                        effectMatrices.damping->f78 = (f32) (temp_f17_8 + (-temp_f17_8 * temp_f3_2));
-                        if (fabsf(effectMatrices.damping->f78) < temp_f2) {
-                            effectMatrices.damping->f78 = 0.0f;
+                        temp_f17_8 = animSlotIndices.damping->f78;
+                        animSlotIndices.damping->f78 = (f32) (temp_f17_8 + (-temp_f17_8 * temp_f3_2));
+                        if (fabsf(animSlotIndices.damping->f78) < temp_f2) {
+                            animSlotIndices.damping->f78 = 0.0f;
                         }
-                        temp_f17_9 = effectMatrices.damping->f48;
-                        effectMatrices.damping->f48 = (f32) (temp_f17_9 + (-temp_f17_9 * temp_f3_2));
-                        if (fabsf(effectMatrices.damping->f48) < temp_f2) {
-                            effectMatrices.damping->f48 = 0.0f;
+                        temp_f17_9 = animSlotIndices.damping->f48;
+                        animSlotIndices.damping->f48 = (f32) (temp_f17_9 + (-temp_f17_9 * temp_f3_2));
+                        if (fabsf(animSlotIndices.damping->f48) < temp_f2) {
+                            animSlotIndices.damping->f48 = 0.0f;
                         }
                     }
                     var_v1 += 1;
                 } while (var_v1 < M2C_FIELD(&gFragTimeSteps, s32 *, 4));
             }
-            func_802683B0();
+            queueTargetingEffects();
             triggeredStepper = 0;
             D_80044E98 = D_8002D422;
             D_80044E9A = D_8002D426;
@@ -571,16 +571,16 @@ block_19:
             levelTarget.position.z = (f32) (levelTarget.position.z - M2C_FIELD(&effectTargetTravel, f32 *, 8));
             updateObjectMotion((M2C_UNK *)&levelTarget);
             applyActorScale((M2C_UNK *)&levelTarget);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                setYRotationMatrix(D_80044E94);
+            if ((gLevelTargetReady != 0) && (levelTargetRotation != 0.0f)) {
+                setYRotationMatrix(levelTargetRotation);
                 temp_a0_2 = (u8 *)&levelTarget + 0x34;
-                func_802398C8(temp_a0_2, &gRotationMatrix, temp_a0_2);
+                concatTransforms(temp_a0_2, &gRotationMatrix, temp_a0_2);
             } else {
-                D_80044E94 = 0.0f;
+                levelTargetRotation = 0.0f;
             }
             if (gInputFlags & 0x01800020) {
                 if (!(gInputFlags & 0x8000)) {
-                    glowTexture = effectGetHandle(0x35);
+                    gGlowEffectHandle = effectGetHandle(0x35);
                     if (gPendingLockOnTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gPendingLockOnTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {
@@ -602,7 +602,7 @@ block_19:
                             if (temp_f3_4 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A0 / temp_f3_4;
                                 temp_f2_3 = *(f32 *)0x2181A4;
-                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE4); drawGlowSprite((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
                             }
                         }
                     }
@@ -627,29 +627,29 @@ block_19:
                             if (temp_f3_6 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A8 / temp_f3_6;
                                 temp_f2_5 = *(f32 *)0x2181AC;
-                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) stepHeightState)->mE4); drawGlowSprite((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
                             }
                         }
                     }
                 }
             }
-            func_8023CEE0((M2C_UNK *)&levelTarget, (M2C_UNK *)&effectMatrices);
+            updateSkeletonPose((M2C_UNK *)&levelTarget, (M2C_UNK *)&animSlotIndices);
             if (D_800752D0 != 0) {
-                func_802A2A78();
+                updateStepHeightProbe();
             }
             applyActorScale((M2C_UNK *)&levelTarget);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                setYRotationMatrix(D_80044E94);
+            if ((gLevelTargetReady != 0) && (levelTargetRotation != 0.0f)) {
+                setYRotationMatrix(levelTargetRotation);
                 temp_a0_3 = (u8 *)&levelTarget + 0x34;
-                func_802398C8(temp_a0_3, &gRotationMatrix, temp_a0_3);
+                concatTransforms(temp_a0_3, &gRotationMatrix, temp_a0_3);
             } else {
-                D_80044E94 = 0.0f;
+                levelTargetRotation = 0.0f;
             }
             var_s1_2 = (u8 *)&D_80075598 + 4;
             var_s0_3 = var_s1_2;
-            func_802397D0((f32 *)var_s0_3);
+            pushMatrixStack((f32 *)var_s0_3);
             temp_s2 = (f32 *)(var_s0_3 - 0x34);
-            func_8023E7C4((M2C_UNK *)&effectMatrices, temp_s2);
+            updateModelBoundsCenter((M2C_UNK *)&animSlotIndices, temp_s2);
             temp_v0_5 = (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m64);
             temp_f2_6 = (f32) (((Rec_func_802BE3D8_temp_v0_5 *) temp_v0_5)->mC);
             temp_v0_6 = temp_v0_5 + 0xC;
@@ -658,31 +658,31 @@ block_19:
             M2C_FIELD(var_s0_3, f32 *, -0x34) = (f32) ((temp_f2_6 * *(f32 *)var_s1_2) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 4)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 8)) + M2C_FIELD(var_s0_3, f32 *, 0x24));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m4) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0xC)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x10)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x14)) + M2C_FIELD(var_s0_3, f32 *, 0x28));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m8) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0x18)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x1C)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x20)) + M2C_FIELD(var_s0_3, f32 *, 0x2C));
-            func_802BD554();
+            updateTargetLightLevel();
             if ((D_800752D0 == 0) && (stepHeightState != &D_80075078)) {
-                if (effectMatrices.type != 0xB0) {
-                    if (!(D_80075F50 & 8)) {
-                        drawObjectIfVisible(temp_s2, (M2C_UNK *)&effectMatrices);
+                if (animSlotIndices.type != 0xB0) {
+                    if (!(gLastQuantizedValue & 8)) {
+                        drawObjectIfVisible(temp_s2, (M2C_UNK *)&animSlotIndices);
                     }
                 }
-                if (D_80045440 > 0.0f) {
-                    { s32 b = cameraTargets; temp_v0_7 = (D_80072C18 << 6) + b; }
-                    temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&D_8007BEA8, f32 *, 0);
-                    temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&D_8007BEA8, f32 *, 4);
-                    temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&D_8007BEA8, f32 *, 8);
-                    if (D_80045440 < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
+                if (gRegionCollapseRadius > 0.0f) {
+                    { s32 b = cameraTargets; temp_v0_7 = (gStreamBufferIndex << 6) + b; }
+                    temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&gLastHitPosition, f32 *, 0);
+                    temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&gLastHitPosition, f32 *, 4);
+                    temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&gLastHitPosition, f32 *, 8);
+                    if (gRegionCollapseRadius < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
                         if (objectUpdatesPaused == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;
                             drawGroundShadow((M2C_UNK *)&levelTarget, 400.0f, temp_f0_6, temp_f0_6, 3);
                         }
                     }
-                } else if (func_80265490() == 0) {
+                } else if (isSweepBelowLimit() == 0) {
                     if (objectUpdatesPaused == 0) {
                         temp_f0_7 = *(f32 *)0x2181B4;
                         drawGroundShadow((M2C_UNK *)&levelTarget, 400.0f, temp_f0_7, temp_f0_7, 3);
                     }
                     {
-                        u8 *q = (u8 *)&sweepState;
+                        u8 *q = (u8 *)&gSweepState;
                         if (M2C_FIELD(q, s32 *, 0x78) != 0) {
                             M2C_FIELD(&D_8007BE50, f32 *, 0) = M2C_FIELD(q, f32 *, 0x80);
                             M2C_FIELD(&D_8007BE50, f32 *, 4) = M2C_FIELD(q, f32 *, 0x84);
@@ -692,10 +692,10 @@ block_19:
                 }
             }
             var_s0_4 = (u8 *)&D_80075598 + 4;
-            func_8023981C(var_s0_4);
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->r = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->r;
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;
+            popMatrixStack(var_s0_4);
+            ((struct { u8 r; u8 g; u8 b; } *)&gTargetLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&gTargetBaseColor)->r;
+            ((struct { u8 r; u8 g; u8 b; } *)&gTargetLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&gTargetBaseColor)->g;
+            ((struct { u8 r; u8 g; u8 b; } *)&gTargetLightColor)->b = ((struct { u8 r; u8 g; u8 b; } *)&gTargetBaseColor)->b;
             temp_s0 = var_s0_4 - 0x34;
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) + M2C_FIELD(&effectTargetTravel, f32 *, 0));
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) + M2C_FIELD(&effectTargetTravel, f32 *, 4));

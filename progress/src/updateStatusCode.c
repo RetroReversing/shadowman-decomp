@@ -13,11 +13,11 @@ typedef struct {
   u8 pad[2];
 } CueEntry;
 s16 lookupCodeByName(u8 *, s8 *);
-s32 entryHasStatus(s32);
+s32 trackedObjectHasStatus(s32);
 void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
 s32 allGameFlagsMatch(s32);
-extern CueEntry D_218F8C[];
+extern CueEntry variantFlagTable[];
 extern s8 D_219F50[];
 extern StatusText D_21A030;
 extern CodeRow D_21A15C[];
@@ -87,9 +87,9 @@ s32 updateStatusCode(void)
     {
       setGameFlag(0xC);
     }
-    __repair_phase_a = entryHasStatus(0x10);
-    __repair_result_a = entryHasStatus(0x11);
-    activeCount = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (entryHasStatus(0x1C) & 0xFF);
+    __repair_phase_a = trackedObjectHasStatus(0x10);
+    __repair_result_a = trackedObjectHasStatus(0x11);
+    activeCount = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (trackedObjectHasStatus(0x1C) & 0xFF);
     if (activeCount > 0)
     {
       setGameFlag(0x13);
@@ -103,9 +103,9 @@ s32 updateStatusCode(void)
       setGameFlag(0x15);
     }
     i = entryIdx;
-    while (D_218F8C[i].list != 0)
+    while (variantFlagTable[i].list != 0)
     {
-      entry = &D_218F8C[i];
+      entry = &variantFlagTable[i];
       if (allGameFlagsMatch(entry->list) != 0)
       {
         if (entry->code != 0)

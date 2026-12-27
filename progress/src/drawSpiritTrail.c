@@ -17,7 +17,7 @@ typedef struct {
     s8 trailIndex;
 } TrailObj;
 extern TrailSet *gSpiritMeshes;
-extern s32 *glowTexture;
+extern s32 *gGlowEffectHandle;
 extern s32 D_80036B9C;
 void *allocTrailVertices(s32);
 s32 drawTexturedPolyStrip(void *, u32, s32, s32 *, void *);
@@ -67,7 +67,7 @@ void drawSpiritTrail(TrailObj *obj)
     } else {
         alpha = 200.0f;
     }
-    glowTexture = &D_80036B9C;
+    gGlowEffectHandle = &D_80036B9C;
     alphaInt = alpha;
     alphaWord = alphaInt;
     fadeColor = ((u8 *) &alphaWord)[3] + 0x6415DA00;
@@ -119,6 +119,6 @@ void drawSpiritTrail(TrailObj *obj)
  quadIndex++; vertCount += 4;
  } while (quadIndex < segCopy);
  }
-        drawTexturedPolyStrip(verts, vertCount, 4, glowTexture, obj);
+        drawTexturedPolyStrip(verts, vertCount, 4, gGlowEffectHandle, obj);
     }
 }

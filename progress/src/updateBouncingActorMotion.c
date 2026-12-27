@@ -34,7 +34,7 @@ extern f32 gRotationMatrix[3][3];
 extern s32 gFragDecaySteps;
 extern void setYRotationMatrix(f32);
 extern f32 sweepSegmentFiltered(Vec594A4 *, Vec594A4 *, f32);
-extern void func_8026E4CC(Actor594A4 *, s32);
+extern void recordObjImpact(Actor594A4 *, s32);
 extern void releaseSoundEntry(s8 *);
 extern s8 *queuePointEffect(Vec594A4 *, s32, u16);
 extern s32 playPositionalSound(s16, Vec594A4 *, s32);
@@ -101,16 +101,16 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
       {
         if (motion->direction == (-1))
         {
-          func_8026E4CC(actor, 1);
+          recordObjImpact(actor, 1);
         }
         else
         {
-          func_8026E4CC(actor, 2);
+          recordObjImpact(actor, 2);
         }
         motion->effect = queuePointEffect(&actor->pos, 0x7F, 0xED);
         motion->state = 3;
       }
-      motion->travel += gFragVelocityScale + gFragVelocityScale;
+      motion->travel += gMotionStep + gMotionStep;
       if ((*((f32 *) 0x2038CC)) < motion->travel)
       {
         motion->state = 1;
@@ -127,7 +127,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
     }
     else
     {
-      motion->travel += gFragVelocityScale;
+      motion->travel += gMotionStep;
     }
       break;
 

@@ -9,13 +9,13 @@ typedef struct {
     u8 datacrc;
     u8 end;
 } ControllerRamBlock;
-extern u8 D_8004EE30;
-extern u32 D_8007E680[];
-void func_80115764(void);
-void func_80114F90(s32, u16);
+extern u8 joybusTableInitialized;
+extern u32 pifRam[];
+void waitContLock(void);
+void buildContRamRead(s32, u16);
 s32 __osSiRawStartDma(s32, void *);
 s32 osRecvMesg(void *, void *, s32);
-u8 func_80115528(u8 *);
+u8 controllerPakCrc(u8 *);
 s32 pfsCheckChannelStatus(void *, s32);
 void releasePadReadLock(void);
 
@@ -27,17 +27,17 @@ s32 contRamRead(void *mesgQueue, s32 channel, u16 address, u8 *buffer) {
     ControllerRamBlock resp;
     s32 retriesLeft;
 
-    slot = (u8 *)D_8007E680;
+    slot = (u8 *)pifRam;
     retriesLeft = 2;
-    func_80115764();
-    D_8004EE30 = 2;
-    func_80114F90(channel, address);
+    waitContLock();
+    joybusTableInitialized = 2;
+    buildContRamRead(channel, address);
     __osSiRawStartDma(1, slot);
     osRecvMesg(mesgQueue, NULL, 1);
     do {
-        __osSiRawStartDma(0, D_8007E680);
+        __osSiRawStartDma(0, pifRam);
         osRecvMesg(mesgQueue, NULL, 1);
-        slot = (u8 *)D_8007E680;
+        slot = (u8 *)pifRam;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 slot++;
@@ -46,7 +46,7 @@ s32 contRamRead(void *mesgQueue, s32 channel, u16 address, u8 *buffer) {
         resp = *(ControllerRamBlock *)slot;
         status = (resp.rxsize & 0xC0) >> 4;
         if (status == 0) {
-            if (func_80115528(resp.data) != resp.datacrc) {
+            if (controllerPakCrc(resp.data) != resp.datacrc) {
                 status = pfsCheckChannelStatus(mesgQueue, channel);
                 if (status != 0) {
                     break;

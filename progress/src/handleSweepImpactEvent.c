@@ -1,7 +1,7 @@
 f32 sqrtf(f32, f32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void buildRotationMatrixFromAngles(f32 *, f32 (*)[3]);
 s32 spawnEffect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawnParticleAt(f32 *, f32 *, f32, f32);
 s32 runSweepHandler(void *, void *);
@@ -9,12 +9,12 @@ s32 playSweepHitSound(void *);
 s32 findSweepTableValue(u8);
 s32 updateSweepHitState(void *, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
-extern Vec3 D_8007BD50;
+extern Vec3 lastContactPos;
 typedef struct { f32 a, b, c; } Vec3b;
 extern Vec3b gSweepOffset;
 typedef struct { u8 pad00[0x80]; f32 x, y, z; } D6A510_t;
-extern D6A510_t sweepState;
-extern f32 effectSourcePoints;
+extern D6A510_t gSweepState;
+extern f32 splashVelocity;
 typedef struct { f32 f[4]; } Vec4;
 
 /* Spawns sweep impact effects for an event type (0, 1 or 2), using the actor's sweep hit point and the effect's pending flag. */ void handleSweepImpactEvent(void *effect, s32 eventType, void *hitInfo)
@@ -57,7 +57,7 @@ typedef struct { f32 f[4]; } Vec4;
     owner = *(void **)((char *)hitInfo + 8);
     ownerTarget = *(void **)((char *)owner + 0x6C);
     updateSweepHitState(ownerTarget, owner, effect);
-    spreadPos = D_8007BD50;
+    spreadPos = lastContactPos;
     if (findSweepTableValue(*(u8 *)((char *)ownerTarget + 0x40)) != 2)
     {
       spreadA = *(f32 *)0x216354;
@@ -66,7 +66,7 @@ typedef struct { f32 f[4]; } Vec4;
       spreadPos.z += randomFloatRange(spreadA);
       lifeA = randomFloatUpTo(*(f32 *)0x216358) + *(f32 *)0x21635C;
       spreadB = *(f32 *)0x216360;
-      spawnParticleAt(&spreadPos.x, &effectSourcePoints, lifeA, randomFloatUpTo(spreadB) + spreadB);
+      spawnParticleAt(&spreadPos.x, &splashVelocity, lifeA, randomFloatUpTo(spreadB) + spreadB);
       *(s32 *)((char *)effect + 0x30) = 0;
       return;
     }
@@ -75,7 +75,7 @@ typedef struct { f32 f[4]; } Vec4;
     spreadPos.y += randomFloatRange(spreadC);
     spreadPos.z += randomFloatRange(spreadC);
     spreadC = randomFloatUpTo(*(f32 *)0x216368) + *(f32 *)0x21636C;
-    spawnEffect(0x2D, &spreadPos.x, &effectSourcePoints, spreadC, randomFloatUpTo(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
+    spawnEffect(0x2D, &spreadPos.x, &splashVelocity, spreadC, randomFloatUpTo(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
     *(s32 *)((char *)effect + 0x30) = 0;
     return;
   }
@@ -92,10 +92,10 @@ typedef struct { f32 f[4]; } Vec4;
     surfaceNormal.x = sqrtf(__builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)entry + 4));
     surfaceNormal.y = sqrtf(-*(f32 *)((char *)entry + 0), -*(f32 *)((char *)entry + 8));
     surfaceNormal.z = 0;
-    func_8025DAB8(&surfaceNormal.x, (f32 (*)[3])sp68);
-    d0 = sweepState.x;
-    d1 = sweepState.y;
-    d2 = sweepState.z;
+    buildRotationMatrixFromAngles(&surfaceNormal.x, (f32 (*)[3])sp68);
+    d0 = gSweepState.x;
+    d1 = gSweepState.y;
+    d2 = gSweepState.z;
     e0 = gSweepOffset.a;
     e1 = gSweepOffset.b;
     e2 = gSweepOffset.c;

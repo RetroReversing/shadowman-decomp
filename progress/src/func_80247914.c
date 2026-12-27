@@ -1,0 +1,1 @@
+extern int startTargetSpin(s32,void*);extern s32 sweepDrawGroup;void func_80247914(void*arg0){char*a1=*(char**)((char*)arg0+8);s32 a0; a0=*(s32*)(a1+0x6c); if(sweepDrawGroup==0)startTargetSpin(a0+4,a1+0x24);}

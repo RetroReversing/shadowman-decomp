@@ -32,7 +32,7 @@ typedef struct
   s8 f73;
 } Obj;
 u32 randomInt(void);
-f32 func_80236880(void *, void *);
+f32 headingBetween(void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void drawEffectObject(void *, s32, s32, s32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
@@ -42,7 +42,7 @@ s32 effectSampleTexture(s32, s32);
 void spawnEffectInstance(f32, void *, s32, s32);
 extern s32 D_2158DC[];
 extern void *stepHeightState;
-extern char effectMatrices[];
+extern char animSlotIndices[];
 extern f32 levelTarget[];
 extern f32 D_8007DB88[];
 /* Per-frame update for a step spark object: advances its frame and cooldown, spawns surface sparks when the step anchor is close, then draws its glow part. */ void updateStepSparkObject(Obj *obj)
@@ -57,7 +57,7 @@ extern f32 D_8007DB88[];
   s32 *sparkTypes;
   if (obj->f73 == 0)
   {
-    obj->rot.y = func_80236880(obj, stepHeightState);
+    obj->rot.y = headingBetween(obj, stepHeightState);
     frameCount = effectGetFrameCount(0x1D) - 1;
     obj->f58 += obj->f5C * D_8007DB88[1];
     if ((frameCount != 0) && (((f32) frameCount) < obj->f58))
@@ -95,7 +95,7 @@ extern f32 D_8007DB88[];
           spawnSurfaceEffect(strengthF, obj, 3, 0x16);
         }
         sparkTypes = D_2158DC;
-        spawnEffectInstance(*((f32 *) 0x215DE0), effectMatrices, sparkTypes[((s32) randomInt()) % 4], 0);
+        spawnEffectInstance(*((f32 *) 0x215DE0), animSlotIndices, sparkTypes[((s32) randomInt()) % 4], 0);
         obj->fC = *((f32 *) 0x215DE4);
       }
     }

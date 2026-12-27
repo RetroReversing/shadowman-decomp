@@ -35,10 +35,10 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void spawnEffect(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *spawnSparkle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
-void releaseProjectile(O2AC6AC *);
+void releaseProjectileIfDone(O2AC6AC *);
 void playTableSound(O2AC6AC *, s32);
 void updateCollisionOwner(O2AC6AC *);
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern T2AC6AC D_8007DB88;
 /* Ticks a projectile: trails sparkles, and when it passes through a surface it bursts into sparks and sound, then releases once its timer runs out. */ void updateProjectile(O2AC6AC *proj)
 {
@@ -78,7 +78,7 @@ extern T2AC6AC D_8007DB88;
       {
         f32 factor = 0.15f;
         f32 random = randomFloatUpTo(factor);
-        spawnEffect(0x29, &v, &effectSourcePoints, 8.0f, random + factor, 1);
+        spawnEffect(0x29, &v, &splashVelocity, 8.0f, random + factor, 1);
         c = factor;
       }
       point = &p;
@@ -89,7 +89,7 @@ extern T2AC6AC D_8007DB88;
         p.y += randomFloatRange(a);
         p.z += randomFloatRange(a);
         s = randomFloatUpTo(4.0f) + b;
-        spawnEffect(0x29, point, &effectSourcePoints, s, randomFloatUpTo(0.45f) + c, 1);
+        spawnEffect(0x29, point, &splashVelocity, s, randomFloatUpTo(0.45f) + c, 1);
       }
 
       if (!(proj->flags & 4))
@@ -102,7 +102,7 @@ extern T2AC6AC D_8007DB88;
   }
   if (proj->timer <= 0.0f)
   {
-    releaseProjectile(proj);
+    releaseProjectileIfDone(proj);
   }
 }
 

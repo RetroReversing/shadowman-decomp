@@ -10,25 +10,25 @@ typedef struct {
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
 extern s32 gInputFlags, D_800458C8, gFragDecaySteps, gSweepMesh, sweepHitFlag, sweepFilterFlags;
-extern s32 gSlotObjects[];
-extern Collision sweepState;
-extern Player effectMatrices;
+extern s32 slotObjects[];
+extern Collision gSweepState;
+extern Player animSlotIndices;
 extern char levelTarget[], D_80075598[];
 extern Vec3 stepperSoundPos;
 
 void queueEffectRequest(void *, Player *, s32, s32, s32, s32);
 void sweepSegmentAgainstMesh(Vec3 *, Vec3 *, f32);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 sweepLevelTargetPath(Vec3 *, Vec3 *, f32);
 void updateLevelTargetSweep(void);
-s32 func_802C7A50(void);
-s32 func_802C7FF4(void);
+s32 isBlockingContactClear(void);
+s32 isAimPathClear(void);
 f32 getSweepObjectHeading(void *);
 s32 checkStepperEffectClearance(void);
 f32 sweepLevelTargetHeight(Vec3 *);
 f32 probeAimClearance(Vec3 *);
 f32 probeLevelTargetSweep(Vec3 *);
 f32 probeTargetGround(Vec3 *);
-f32 func_802CB0EC(void);
+f32 sweepOwnerTargetPath(void);
 
 void func_802CB1D8(void) {
     Vec3 from, to;
@@ -66,30 +66,30 @@ void func_802CB1D8(void) {
         from = *pos;
         from.y += dy;
         D_800458C8 = 0;
-        hit = func_802BAAF8(&from, &to, 1.0f);
-        gSweepMesh = sweepState.hit;
-        object = sweepState.object;
+        hit = sweepLevelTargetPath(&from, &to, 1.0f);
+        gSweepMesh = gSweepState.hit;
+        object = gSweepState.object;
         if (object && hit != zero) {
             *(f32 *)((u8 *)model + 0x1C) = getSweepObjectHeading(object);
         }
     }
 
-    status = gSlotObjects;
+    status = slotObjects;
     if (status[2]) left = 0;
     if (status[6]) right = 0;
-    player = &effectMatrices;
+    player = &animSlotIndices;
     if (player->state == 0x1A) {
         if (!left) queueEffectRequest(levelTarget, player, 0x3F, 0xA, 0x46, 2);
         if (!right) queueEffectRequest(levelTarget, player, 0x3E, 0xA, 0x46, 2);
     } else if (player->state == 0x3E) {
         if (right && left) queueEffectRequest(levelTarget, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
-            if (func_802CB0EC() != 0.0f) {
-                effectMatrices.anim->speed = *(f32 *)0x21868C;
-                queueEffectRequest(levelTarget, &effectMatrices, 0x40, 0xA, 0x14, 2);
+            if (sweepOwnerTargetPath() != 0.0f) {
+                animSlotIndices.anim->speed = *(f32 *)0x21868C;
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x40, 0xA, 0x14, 2);
             } else {
-                effectMatrices.anim->speed = *(f32 *)0x218694;
-                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                animSlotIndices.anim->speed = *(f32 *)0x218694;
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
             }
         }
     } else if (player->state == 0x3F) {
@@ -99,25 +99,25 @@ void func_802CB1D8(void) {
                 queueEffectRequest(levelTarget, player, 0xA5, 0xA, 0x14, 2);
             }
         } else {
-            effectMatrices.anim->speed = *(f32 *)0x218694;
-            queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            animSlotIndices.anim->speed = *(f32 *)0x218694;
+            queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
         }
     }
 
     updateLevelTargetSweep();
     if ((!left && !right) || !checkStepperEffectClearance()) {
-        effectMatrices.anim->speed = *(f32 *)0x218698;
-        queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        animSlotIndices.anim->speed = *(f32 *)0x218698;
+        queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
     }
 
     if (gInputFlags & 2) {
         typeof(player->anim) anim;
         f32 speed;
-        player = &effectMatrices;
+        player = &animSlotIndices;
         anim = player->anim;
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
-        if (func_802CB0EC() != 0.0f) {
+        if (sweepOwnerTargetPath() != 0.0f) {
             if (player->state == 0x3E) queueEffectRequest(levelTarget, player, 0x40, 0xA, 0, 2);
             else if (player->state == 0x3F) queueEffectRequest(levelTarget, player, 0x4A, 0xA, 0, 2);
             else queueEffectRequest(levelTarget, player, 0x49, 0xA, 0, 2);
@@ -145,13 +145,13 @@ void func_802CB1D8(void) {
         sweepFilterFlags = 3;
         sweepSegmentAgainstMesh(start, &next, 1.0f);
         if (!sweepHitFlag) {
-            if (func_802C7FF4() && func_802C7A50()) {
-                queueEffectRequest(model, &effectMatrices, 0x21, 0xA, 0x1E, 2);
+            if (isAimPathClear() && isBlockingContactClear()) {
+                queueEffectRequest(model, &animSlotIndices, 0x21, 0xA, 0x1E, 2);
             }
-        } else if (func_802C7A50()) {
-            if (effectMatrices.state == 0x3E) queueEffectRequest(model, &effectMatrices, 0x4B, 0xA, 0x1E, 2);
-            else if (effectMatrices.state == 0x3F) queueEffectRequest(model, &effectMatrices, 0x4C, 0xA, 0x1E, 2);
-            else queueEffectRequest(model, &effectMatrices, 0x1B, 0xA, 0x1E, 2);
+        } else if (isBlockingContactClear()) {
+            if (animSlotIndices.state == 0x3E) queueEffectRequest(model, &animSlotIndices, 0x4B, 0xA, 0x1E, 2);
+            else if (animSlotIndices.state == 0x3F) queueEffectRequest(model, &animSlotIndices, 0x4C, 0xA, 0x1E, 2);
+            else queueEffectRequest(model, &animSlotIndices, 0x1B, 0xA, 0x1E, 2);
         }
     }
 
@@ -159,12 +159,12 @@ void func_802CB1D8(void) {
     if (flags & 4) {
         if (right && left) {
             if (probeLevelTargetSweep(&stepperSoundPos) != 0.0f) {
-                queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &effectMatrices, 0x1C, 0xA, 0x28, 2);
+                queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &animSlotIndices, 0x1C, 0xA, 0x28, 2);
             }
         }
     } else if ((flags & 8) && right && left) {
         if (probeTargetGround(&stepperSoundPos) != 0.0f) {
-            queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &effectMatrices, 0x1D, 0xA, 0x28, 2);
+            queueEffectRequest((u8 *)&stepperSoundPos - 0x24, &animSlotIndices, 0x1D, 0xA, 0x28, 2);
         }
     }
 }

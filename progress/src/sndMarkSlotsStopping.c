@@ -13,23 +13,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK gMusicState;
-extern s32 D_8004DB48;
+extern s32 soundSlotTable;
 
-void sndMarkSlotsStopping(void) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 var_a0;
+/* Marks playing or queued sound slots as stopping, then moves the music state from 1 to 3 once its 0x14 field is clear. */ void sndMarkSlotsStopping(void) {
+    s32 *slot;
+    s32 state;
+    s32 index;
 
-    var_v1 = &D_8004DB48;
-    var_a0 = 0;
+    slot = &soundSlotTable;
+    index = 0;
     do {
-        temp_v0 = *var_v1;
-        if ((temp_v0 == 1) || (temp_v0 == 6)) {
-            *var_v1 = 4;
+        state = *slot;
+        if ((state == 1) || (state == 6)) {
+            *slot = 4;
         }
-        var_a0 += 1;
-        var_v1 += 3;
-    } while (var_a0 < 0x10);
+        index += 1;
+        slot += 3;
+    } while (index < 0x10);
     if ((M2C_FIELD(&gMusicState, s32 *, 0) == 1) && (M2C_FIELD(&gMusicState, s16 *, 0x14) == 0)) {
         M2C_FIELD(&gMusicState, s32 *, 0) = 3;
     }

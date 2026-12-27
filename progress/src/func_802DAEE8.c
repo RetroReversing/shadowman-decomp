@@ -1,7 +1,7 @@
 extern struct { u8 pad[0x8C]; u8 a; u8 b; s32 c; } pendingLevel;
-extern s32 D_8007E078;
-void func_802295E8(void);
-void func_80229588(void);
+extern s32 gPendingTextWindow;
+void setTextWindowRequest(void);
+void holdTextWindowIfBusy(void);
 
 void func_802DAEE8(void) {
     pendingLevel.a = 0;
@@ -23,10 +23,10 @@ u16 func_802DEC54(u8 *p, s32 n) {
     return sum;
 }
 
-void func_802D9620(void) {
-    if (D_8007E078 != 0) {
-        func_802295E8();
+void dispatchPendingTextWindow(void) {
+    if (gPendingTextWindow != 0) {
+        setTextWindowRequest();
     } else {
-        func_80229588();
+        holdTextWindowIfBusy();
     }
 }

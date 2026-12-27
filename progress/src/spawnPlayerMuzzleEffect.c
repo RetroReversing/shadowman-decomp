@@ -1,7 +1,7 @@
 u32 randomInt(void);
 void mtxMulPoint(f32, f32, f32, void *, void *);
-f32 func_802759C4(f32);
-s32 func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
+f32 clampToRange400(f32);
+s32 spawnParticleEffect(void *, void *, void *, s32, f32, f32, s32);
 s32 spawnEffectNode(void *, void *, void *, s32, s32, s32);
 typedef struct { f32 x, y, z; } V823;
 typedef struct { u8 pad0[0x1C]; f32 height; u8 pad20[4]; V823 pos; u8 pad30[4]; f32 mtx[9]; } O823;
@@ -25,7 +25,7 @@ void spawnPlayerMuzzleEffect(f32 arg0, f32 arg1, f32 arg2) {
     pos.z += gPlayerMotion->pos.z;
     vel.x = zero; vel.y = zero; vel.z = zero;
     rad = *(f32 *)0x214BD0;
-    func_802A1A98(&pos, &vel, &off, 0x14, rad, rad, 0);
+    spawnParticleEffect(&pos, &vel, &off, 0x14, rad, rad, 0);
     if (zero < arg0 && arg0 < *(f32 *)0x214BD4) {
         f32 jitterX; s32 jitterY; f32 halfRange;
         jitterX = (f32)(rnd823(60) + 1);
@@ -38,6 +38,6 @@ void spawnPlayerMuzzleEffect(f32 arg0, f32 arg1, f32 arg2) {
     } else {
         mtxMulPoint(arg0, 0.0f, arg2, &dir, gPlayerMotion->mtx);
     }
-    dir.y = func_802759C4(dir.y);
+    dir.y = clampToRange400(dir.y);
     spawnEffectNode(&pos, &dir, &D_217B6C, 0, 1, gPlayerActor[0x40]);
 }

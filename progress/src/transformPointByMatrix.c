@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transformPointByMatrix(void *arg0, s32 arg1, void *arg2, void *arg3) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
-    void *temp_a1;
+/* Transforms the point src by the matrix at index in matrices (64-byte entries) and writes the result to dst. */ void transformPointByMatrix(void *matrices, s32 index, void *src, void *dst) {
+    f32 z;
+    f32 y;
+    f32 x;
+    void *matrix;
 
-    temp_fv1f = M2C_FIELD(arg2, f32 *, 0);
-    temp_a1 = (arg1 << 6) + M2C_FIELD(arg0, s32 *, 0x40);
-    temp_ft0f = M2C_FIELD(arg2, f32 *, 4);
-    temp_ft0 = M2C_FIELD(arg2, f32 *, 8);
-    M2C_FIELD(arg3, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 8)) + M2C_FIELD(temp_a1, f32 *, 0x24));
-    M2C_FIELD(arg3, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0xC)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 0x14)) + M2C_FIELD(temp_a1, f32 *, 0x28));
-    M2C_FIELD(arg3, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0x18)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 0x20)) + M2C_FIELD(temp_a1, f32 *, 0x2C));
+    x = M2C_FIELD(src, f32 *, 0);
+    matrix = (index << 6) + M2C_FIELD(matrices, s32 *, 0x40);
+    y = M2C_FIELD(src, f32 *, 4);
+    z = M2C_FIELD(src, f32 *, 8);
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((x * M2C_FIELD(matrix, f32 *, 0)) + (y * M2C_FIELD(matrix, f32 *, 4)) + (z * M2C_FIELD(matrix, f32 *, 8)) + M2C_FIELD(matrix, f32 *, 0x24));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((x * M2C_FIELD(matrix, f32 *, 0xC)) + (y * M2C_FIELD(matrix, f32 *, 0x10)) + (z * M2C_FIELD(matrix, f32 *, 0x14)) + M2C_FIELD(matrix, f32 *, 0x28));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((x * M2C_FIELD(matrix, f32 *, 0x18)) + (y * M2C_FIELD(matrix, f32 *, 0x1C)) + (z * M2C_FIELD(matrix, f32 *, 0x20)) + M2C_FIELD(matrix, f32 *, 0x2C));
 }

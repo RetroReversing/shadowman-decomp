@@ -14,22 +14,22 @@ typedef struct Node_8021F4D0
   struct Node_8021F4D0 *next;
   s32 unk0C;
 } Node_8021F4D0;
-void func_8011365C(s32 *, s32);
+void mtxFloatToFixed(s32 *, s32);
 s32 func_8021D4C0(void);
-GfxF1FC *allocGfxWords(s32);
+GfxF1FC *allocGfxCommands(s32);
 GfxF1FC *gfxLoadTexTile(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *emitNodeDisplayList(GfxF1FC *, Node_8021F4D0 *);
-GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
-extern GfxF1FC *D_80056998;
+GfxF1FC *emitNodeSlotRects(GfxF1FC *, Node_8021F4D0 *);
+extern GfxF1FC *gfxDlOverlay;
 extern Node_8021F4D0 *D_80058E04;
-extern s32 D_80058E08;
+extern s32 effectPoolCount;
 extern s32 D_80058E0C;
-extern s32 D_80058E10;
+extern s32 gEffectWordCursor;
 extern s32 D_80058E60;
 extern s32 D_80058EA8;
 inline static int inline_fn(int arg0)
 {
-  return D_80058E0C + (D_80058E10 + arg0);
+  return D_80058E0C + (gEffectWordCursor + arg0);
 }
 
 /* Draws the node list at D_80058E04 into the display list: sets up the matrix and render mode, then emits each node's texture tile and its pass (flagged nodes use the two drawing helpers, switching render mode as needed). */ void drawNodeList(void)
@@ -38,7 +38,7 @@ inline static int inline_fn(int arg0)
   s32 renderMode;
   GfxF1FC *dl;
   Node_8021F4D0 *node;
-  if (D_80058E08 == 0)
+  if (effectPoolCount == 0)
   {
     return;
   }
@@ -47,14 +47,14 @@ inline static int inline_fn(int arg0)
   {
     return;
   }
-  dl = allocGfxWords(inline_fn(4));
+  dl = allocGfxCommands(inline_fn(4));
   if (dl == NULL)
   {
     return;
   }
-  GCMD(D_80056998++, 0xDE000000, (u32) dl);
+  GCMD(gfxDlOverlay++, 0xDE000000, (u32) dl);
   GCMD(dl++, 0xE200001C, 0x504A50);
-  func_8011365C(&D_80058EA8, mtxAddr);
+  mtxFloatToFixed(&D_80058EA8, mtxAddr);
   renderMode = 2;
   GCMD(dl++, 0xDA380000, mtxAddr);
   D_80058E60 = 0;
@@ -65,7 +65,7 @@ inline static int inline_fn(int arg0)
     {
       if (node->flags & 2)
       {
-        dl = func_8021F43C(dl, node);
+        dl = emitNodeSlotRects(dl, node);
       }
       if (node->flags & 1)
       {
@@ -90,7 +90,7 @@ inline static int inline_fn(int arg0)
         GCMD(dl++, 0xE3000C00, 0);
         GCMD(dl++, 0xE2001D00, 4);
         renderMode = 2;
-        dl = func_8021F43C(dl, node);
+        dl = emitNodeSlotRects(dl, node);
       }
     }
   }

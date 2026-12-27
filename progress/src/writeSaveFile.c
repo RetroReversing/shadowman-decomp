@@ -1,31 +1,31 @@
-extern u8 D_8000031C[];
+extern u8 resetRecord[];
 extern u8 D_80000325;
 extern u8 D_80075B13;
 extern u8 D_80074BB3;
 extern u8 pendingLevel[];
-extern u8 D_80030630[];
+extern u8 gTrackedObjects[];
 extern u8 D_80030610[];
 extern u8 pendingSpawn[];
 extern u8 D_80075B14[];
-extern u8 D_80075F80[];
-extern u8 D_80075F68[];
-extern u8 D_80075F58[];
-extern u8 D_8004EC20[];
-extern u8 D_80074C48[];
-extern u8 D_8004E050[];
-extern u8 D_8005901C[];
-extern u8 D_80046380[];
+extern u8 gFragmentImpacts[];
+extern u8 spiritTextLogBits[];
+extern u8 trackedSlots[];
+extern u8 gPointResults[];
+extern u8 trackedTypeCounts[];
+extern u8 gSoundRequestMirror[];
+extern u8 saveSendQueue[];
+extern u8 saveRequestMsg[];
 extern u8 gMenuState[];
 extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E064;
 extern f32 D_8004DF10[2];
 extern u8 *allocVertexScratch(s32);
-extern u32 func_801049E4(u8 *, u32);
-extern s32 func_80116EB0(void *, void *, s32);
+extern u32 checksumBytes(u8 *, u32);
+extern s32 osSendMesg(void *, void *, s32);
 extern s32 osRecvMesg(void *, s32 *, s32);
 extern u32 mapSaveStatus(s32);
-extern s32 func_802295C0(s32, s32);
+extern s32 setStatusMessage(s32, s32);
 extern void *memcpy(void *, const void *, unsigned int);
 typedef struct 
 {
@@ -77,11 +77,11 @@ extern s32 D_8007E060;
   header.bits.enabledB = settingsSrc[0xD] != 0;
   header.bytes[3] = D_8004DF10[0] * 100.0f;
   header.bytes[4] = D_8004DF10[1] * 100.0f;
-  header.bytes[5] = D_8000031C[7];
-  header.bytes[6] = D_8000031C[0xA];
+  header.bytes[5] = resetRecord[7];
+  header.bytes[6] = resetRecord[0xA];
   memcpy(cursor, header.bytes, 7);
   cursor += 7;
-  flagsSrc = D_80030630;
+  flagsSrc = gTrackedObjects;
   i = 0;
   do
   {
@@ -97,9 +97,9 @@ extern s32 D_8007E060;
   }
   while (i < 0x1E);
   cursor += 4;
-  memcpy(cursor, D_8004EC20, 12);
+  memcpy(cursor, gPointResults, 12);
   cursor += 12;
-  memcpy(cursor, D_80074C48, 3);
+  memcpy(cursor, trackedTypeCounts, 3);
   cursor += 3;
   slotSrc = D_80030610;
   idx = 0;
@@ -117,23 +117,23 @@ extern s32 D_8007E060;
   i = 0;
   do
   {
-    memcpy(cursor, ((char *) (D_80075F80) + i * 10), 9);
+    memcpy(cursor, ((char *) (gFragmentImpacts) + i * 10), 9);
     cursor = cursor + 9;
     i++;
   }
   while (i < 0x800);
-  memcpy(cursor, D_80075F68, 0x11);
+  memcpy(cursor, spiritTextLogBits, 0x11);
   cursor += 0x11;
-  memcpy(cursor, D_80075F58, 0x10);
-  memcpy(cursor + 0x10, D_8004E050, 8);
-  checksum = func_801049E4(saveImage, 0x48D3);
+  memcpy(cursor, trackedSlots, 0x10);
+  memcpy(cursor + 0x10, gSoundRequestMirror, 8);
+  checksum = checksumBytes(saveImage, 0x48D3);
   memcpy(saveImage + 0x48D3, &checksum, 4);
   saveRequest.command = 6;
   saveRequest.flag = 1;
   saveRequest.offset = 0;
   saveRequest.size = 0x4900;
   saveRequest.buffer = saveImage;
-  func_80116EB0(D_8005901C, D_80046380, 1);
+  osSendMesg(saveSendQueue, saveRequestMsg, 1);
   osRecvMesg(gMenuState, &status, 1);
   switch (mapSaveStatus(status))
   {
@@ -155,5 +155,5 @@ extern s32 D_8007E060;
 
   }
 
-  func_802295C0(owner, idx);
+  setStatusMessage(owner, idx);
 }

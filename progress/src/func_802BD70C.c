@@ -27,17 +27,17 @@ void mtxRotateVec(Vec3f *, Vec3f *, f32 *);
 void mtxMulPoint(f32, f32, f32, Vec3f *, f32 *);
 s32 testPointInSweepPoly(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
-extern Sphere D_80044EB0[];
+extern Sphere sweepContacts[];
 extern ColliderSet D_800453D8;
 extern Vec3f gSweepOffset;
 extern f32 sweepNormalY;
 extern Candidate gSweepContacts[];
 extern s32 gSweepContactCount;
 extern Model *gSweepMesh;
-extern World effectMatrices;
+extern World animSlotIndices;
 extern Body levelTarget;
-extern s32 D_8007BE5C;
-extern Plane *D_8007BE60;
+extern s32 sweepDrawGroup;
+extern Plane *sweepDrawAddr;
 extern Vec3f D_8007BE68;
 
 #define DOT(out, v, p) (*(out) = (v).x * (p)->x + (v).y * (p)->y + (v).z * (p)->z + (p)->d)
@@ -60,7 +60,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            mtxMulPoint(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], levelTarget.rot);
+            mtxMulPoint(sweepContacts[i].pos.x, sweepContacts[i].pos.y, sweepContacts[i].pos.z, &pos[i], levelTarget.rot);
             pos[i].x += levelTarget.pos.x;
             pos[i].y += levelTarget.pos.y;
             pos[i].z += levelTarget.pos.z;
@@ -108,7 +108,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
             }
-            if ((effectMatrices.surfaces[effectMatrices.index].flags & 0x40) && i != 0 && i != 5) {
+            if ((animSlotIndices.surfaces[animSlotIndices.index].flags & 0x40) && i != 0 && i != 5) {
                 continue;
             }
             if ((flags[i] & 0x10) && !(gSweepContacts[n].face->type & 0x22)) {
@@ -116,7 +116,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             }
             dist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
             dist = __builtin_fabsf(dist);
-            if (dist + 2.0f < D_80044EB0[i].radius) {
+            if (dist + 2.0f < sweepContacts[i].radius) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
@@ -125,7 +125,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {
                             D_800453D8.entries[i].touched = 1;
-                            dist = (D_80044EB0[i].radius - dist) * 0.1f;
+                            dist = (sweepContacts[i].radius - dist) * 0.1f;
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
                             push.z = -plane->z * dist;
@@ -134,14 +134,14 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             D_8007BE68.z += 2.0f * push.z;
                         } else {
                             cls = obj->actor->cls;
-                            D_8007BE60 = plane;
-                            D_8007BE5C = i;
+                            sweepDrawAddr = plane;
+                            sweepDrawGroup = i;
                             touch = cls->touch;
                             D_800453D8.entries[i].touched = 1;
                             if (touch != NULL) {
                                 touch(obj->actor, 0);
                             }
-                            dist = (D_80044EB0[i].radius - dist) * 0.1f;
+                            dist = (sweepContacts[i].radius - dist) * 0.1f;
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
                             push.z = -plane->z * dist;

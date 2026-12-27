@@ -17,34 +17,34 @@ f32 sinRadians(f32);                             /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c, 0x38, 0x3c], gap at: 0x1c. */
-void buildObjectPoseMatrixAlt(void *arg0, void *arg1, void *arg2) {
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fs0f;
-    f32 temp_fs1;
-    f32 temp_fs1f;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
+/* Builds a 3x4 object pose matrix from two rotation angles (X and Y, scaled by a constant) and copies the position into its last column. */ /* Builds a 3x4 object pose matrix from two rotation angles (X and Y, scaled by a constant) and copies the position into its last column. */ void buildObjectPoseMatrixAlt(void *angles, void *matrix, void *position) {
+    f32 angleX;
+    f32 sinY;
+    f32 angleY;
+    f32 sinX;
+    f32 cosX;
+    f32 scale;
+    f32 cosY;
+    f32 sinXCosY;
 
-    temp_fv0 = *(f32 *)0x2024D0;
-    temp_fs0 = M2C_FIELD(arg0, f32 *, 0) * (*(f32 *)0x2024D0);
-    temp_fs0f = M2C_FIELD(arg0, f32 *, 4) * (*(f32 *)0x2024D0);
-    temp_fs1 = sinRadians(temp_fs0);
-    temp_fs1f = cosRadians(temp_fs0);
-    temp_fs0_2 = sinRadians(temp_fs0f);
-    temp_fv0_2 = cosRadians(temp_fs0f);
-    M2C_FIELD(arg1, f32 *, 0x10) = temp_fs1f;
-    M2C_FIELD(arg1, f32 *, 0) = temp_fv0_2;
-    M2C_FIELD(arg1, s32 *, 0xC) = 0;
-    M2C_FIELD(arg1, f32 *, 0x14) = (f32) -temp_fs1;
-    M2C_FIELD(arg1, f32 *, 0x18) = (f32) -temp_fs0_2;
-    M2C_FIELD(arg1, f32 *, 4) = (f32) (temp_fs1 * temp_fs0_2);
-    M2C_FIELD(arg1, f32 *, 8) = (f32) (temp_fs1f * temp_fs0_2);
-    temp_fv0f = temp_fs1 * temp_fv0_2;
-    M2C_FIELD(arg1, f32 *, 0x1C) = temp_fv0f;
-    M2C_FIELD(arg1, f32 *, 0x20) = (f32) (temp_fs1f * temp_fv0_2);
-    M2C_FIELD(arg1, f32 *, 0x24) = (f32) M2C_FIELD(arg2, f32 *, 0);
-    M2C_FIELD(arg1, f32 *, 0x28) = (f32) M2C_FIELD(arg2, f32 *, 4);
-    M2C_FIELD(arg1, f32 *, 0x2C) = (f32) M2C_FIELD(arg2, f32 *, 8);
+    scale = *(f32 *)0x2024D0;
+    angleX = M2C_FIELD(angles, f32 *, 0) * (*(f32 *)0x2024D0);
+    angleY = M2C_FIELD(angles, f32 *, 4) * (*(f32 *)0x2024D0);
+    sinX = sinRadians(angleX);
+    cosX = cosRadians(angleX);
+    sinY = sinRadians(angleY);
+    cosY = cosRadians(angleY);
+    M2C_FIELD(matrix, f32 *, 0x10) = cosX;
+    M2C_FIELD(matrix, f32 *, 0) = cosY;
+    M2C_FIELD(matrix, s32 *, 0xC) = 0;
+    M2C_FIELD(matrix, f32 *, 0x14) = (f32) -sinX;
+    M2C_FIELD(matrix, f32 *, 0x18) = (f32) -sinY;
+    M2C_FIELD(matrix, f32 *, 4) = (f32) (sinX * sinY);
+    M2C_FIELD(matrix, f32 *, 8) = (f32) (cosX * sinY);
+    sinXCosY = sinX * cosY;
+    M2C_FIELD(matrix, f32 *, 0x1C) = sinXCosY;
+    M2C_FIELD(matrix, f32 *, 0x20) = (f32) (cosX * cosY);
+    M2C_FIELD(matrix, f32 *, 0x24) = (f32) M2C_FIELD(position, f32 *, 0);
+    M2C_FIELD(matrix, f32 *, 0x28) = (f32) M2C_FIELD(position, f32 *, 4);
+    M2C_FIELD(matrix, f32 *, 0x2C) = (f32) M2C_FIELD(position, f32 *, 8);
 }

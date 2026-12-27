@@ -38,10 +38,10 @@ s32 playPositionalSound(s32, Vec *, s32);
 s32 queuePointEffect(Vec *, s32, s32);
 s32 releaseSoundEntry(s32);
 f32 vecDistance(void *, Vec *);
-s32 func_80254770(Obj *, f32);
+s32 startNearbyPathNodeTravel(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 currentLevel;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern u8 stepperSoundPos[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
 {
@@ -59,7 +59,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
   Vec offset;
   Vec out;
   f32 prevT;
-  func_80254770(obj, 40000.0f);
+  startNearbyPathNodeTravel(obj, 40000.0f);
   switch (slideState->state)
   {
     case 3:
@@ -89,7 +89,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
     case 2:
         prevT = slideState->t;
         D_8002DC40 = 1;
-        slideState->t -= gFragVelocityScale * (*((f32 *) 0x202E34));
+        slideState->t -= gMotionStep * (*((f32 *) 0x202E34));
         if (slideState->t <= 0.0f)
     {
       slideState->t = 0.0f;
@@ -120,7 +120,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
         break;
 
     case 1:
-        slideState->t += gFragVelocityScale * (*((f32 *) 0x202E3C));
+        slideState->t += gMotionStep * (*((f32 *) 0x202E3C));
         D_8002DC40 = 1;
         if ((*((f32 *) 0x202E40)) <= slideState->t)
     {

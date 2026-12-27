@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3_CA6E0;
 typedef struct { u8 pad[0x1C]; f32 unk1C; } S_80075568_CA6E0;
 typedef struct { u8 pad[0x78]; s32 unk78; } S_8006A510_CA6E0;
 extern S_80075568_CA6E0 levelTarget;
-extern S_8006A510_CA6E0 sweepState;
+extern S_8006A510_CA6E0 gSweepState;
 extern f32 gRotationMatrix[3][3];
 extern s32 sweepFilterFlags;
 void setYRotationMatrix(f32);
@@ -37,7 +37,7 @@ static inline void xform_CA6E0(V3_CA6E0 *out, V3_CA6E0 *in) {
     low.z = pos.z;
     sweepFilterFlags = 3;
     sweepSegmentAgainstMesh(&pos, &low, 5.0f);
-    if (sweepState.unk78 == 0) {
+    if (gSweepState.unk78 == 0) {
         setYRotationMatrix(levelTarget.unk1C);
         off.x = *(f32 *)0x218640;
         off.y = y;
@@ -50,7 +50,7 @@ static inline void xform_CA6E0(V3_CA6E0 *out, V3_CA6E0 *in) {
         low.y = pos.y - h;
         low.z = pos.z;
         result = sweepSegmentAgainstMesh(&pos, &low, 15.0f);
-        if (sweepState.unk78 == 0) {
+        if (gSweepState.unk78 == 0) {
             return result;
         }
     }

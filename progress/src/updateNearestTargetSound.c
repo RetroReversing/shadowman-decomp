@@ -23,7 +23,7 @@ typedef struct Node {
 typedef struct { u8 pad0[8]; Obj *obj; } Arg;
 s32 playPositionalSound(s32, Vec *, s32);
 void stopSoundHandle(s32);
-f32 func_8023B800(Vec *, Vec *);
+f32 distanceSquared3d(Vec *, Vec *);
 extern Node ***gPointBuckets;
 
 /* Sound state machine: finds the nearest matching target in the object's bucket, plays its sound on the trigger, and stops it once the target reaches state 6. */
@@ -40,7 +40,7 @@ void updateNearestTargetSound(Arg *taskArg) {
             if (node->type == 2 && node->id == 0x151) {
                 f32 dist;
                 nearest = node->obj;
-                dist = func_8023B800(&obj->pos, &nearest->pos);
+                dist = distanceSquared3d(&obj->pos, &nearest->pos);
                 if (data->target == NULL || dist < bestDist) {
                     data->target = nearest;
                     bestDist = dist;

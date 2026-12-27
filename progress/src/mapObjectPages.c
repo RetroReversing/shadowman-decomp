@@ -26,7 +26,7 @@ typedef struct {
 } TexObject;
 
 extern TlbManager gDmaManager;
-extern u8 D_80080000[];
+extern u8 gDmaPoolBase[];
 s16 allocTlbSlot();
 void listRemove();
 void listAppend();
@@ -88,5 +88,5 @@ void mapObjectPages(s32 flagsIn, TexObject *obj, s32 unusedArg, u8 *pageIds)
   obj->flags = flags;
   obj->slotIdx = idx;
   *pageIds = obj->pageTag;
-  tlbSetEntry(idx, 0, gDmaManager.slot[idx].vpage << 12, (gDmaManager.slot[idx].phys0 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys0 << 12)) : (-1), (gDmaManager.slot[idx].phys1 != 0xFF) ? ((((u32) D_80080000) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys1 << 12)) : (-1), 7);
+  tlbSetEntry(idx, 0, gDmaManager.slot[idx].vpage << 12, (gDmaManager.slot[idx].phys0 != 0xFF) ? ((((u32) gDmaPoolBase) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys0 << 12)) : (-1), (gDmaManager.slot[idx].phys1 != 0xFF) ? ((((u32) gDmaPoolBase) & 0x3FFFFFF) + (gDmaManager.slot[idx].phys1 << 12)) : (-1), 7);
 }

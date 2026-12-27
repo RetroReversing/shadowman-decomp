@@ -4,7 +4,7 @@ typedef struct {
 
 s32 randomInt(void);
 void mtxFromAngles(Vec_func_802A8F34 *, f32 (*)[3]);
-void func_8029B4A0(s32, Vec_func_802A8F34 *, f32, s32);
+void spawnSprayParticle(s32, Vec_func_802A8F34 *, f32, s32);
 extern Vec_func_802A8F34 D_80036DB4;
 
 static inline void rotate_func_802A8F34(Vec_func_802A8F34 *v, f32 m[][3], Vec_func_802A8F34 *out) {
@@ -30,6 +30,6 @@ static inline void rotate_func_802A8F34(Vec_func_802A8F34 *v, f32 m[][3], Vec_fu
         out.x *= speedScale;
         out.y *= speedScale;
         out.z *= speedScale;
-        func_8029B4A0(arg0 + 0x54, &out, 0.95f, 2);
+        spawnSprayParticle(arg0 + 0x54, &out, 0.95f, 2);
     }
 }

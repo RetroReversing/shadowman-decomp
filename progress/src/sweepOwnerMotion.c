@@ -10,7 +10,7 @@ extern f32 D_8007DB88[];
 extern s32 activeModelBank;
 extern s32 activeTeam;
 extern s32 sweepFilterFlags;
-extern H73 sweepState;
+extern H73 gSweepState;
 extern u32 collisionEntryCount;
 extern E73 collisionEntries[];
 s32 modelSlotRequest();
@@ -42,7 +42,7 @@ static inline s32 nz73(s32 v) { return v != 0; }
             sweepFilterFlags = flags;
             sweepSegmentAgainstMesh(&start, &end, currentOwnerType->items[arg0->id].unk8);
             {
-                H73 *h = &sweepState;
+                H73 *h = &gSweepState;
                 s32 type = h->type;
                 if (type == 1 && collisionEntryCount < 10) {
                     E73 *e;

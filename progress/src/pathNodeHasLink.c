@@ -12,29 +12,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 pathNodes;
+extern s32 pathNodeArray;
 
-s32 pathNodeHasLink(s32 arg0, s32 arg1) {
+/* Returns 1 when path node nodeIndex links to target through any of its four link slots (at 0x24), else 0. */ s32 pathNodeHasLink(s32 nodeIndex, s32 target) {
 s32 __repair_operand;
 
-    s32 var_a2;
-    s32 var_a3;
-    void *var_v1;
+    s32 linkCount;
+    s32 found;
+    void *link;
 
-    var_a3 = 0;
-    var_a2 = 0;
-    __repair_operand = pathNodes;
-    var_v1 = (arg0 * 0x34) + __repair_operand;
+    found = 0;
+    linkCount = 0;
+    __repair_operand = pathNodeArray;
+    link = (nodeIndex * 0x34) + __repair_operand;
 loop_1:
-    if (M2C_FIELD(var_v1, s32 *, 0x24) == arg1) {
-        var_a3 = 1;
+    if (M2C_FIELD(link, s32 *, 0x24) == target) {
+        found = 1;
     }
-    var_a2 += 1;
-    var_v1 += 4;
-    if ((var_a2 < 4)) {
-        if ((var_a3 == 0)) {
+    linkCount += 1;
+    link += 4;
+    if ((linkCount < 4)) {
+        if ((found == 0)) {
             goto loop_1;
         }
     }
-    return var_a3;
+    return found;
 }

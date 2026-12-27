@@ -1,7 +1,7 @@
 extern s32 gLockOnCycleIndex;
 extern s32 D_80045890;
 extern s32 D_800752D0;
-extern s16 effectMatrices;
+extern s16 animSlotIndices;
 extern s16 D_8007551A;
 extern s32 D_8004588C;
 extern s32 D_8007BE74;
@@ -15,10 +15,10 @@ extern void *gPendingLockOnTargets[];
 extern void *D_8007BE9C;
 extern void *D_8007BDEC;
 extern char D_2C1E7C[];
-f32 func_802C24F0();
+f32 getLockOnRange();
 void considerLockOnTarget();
-void func_8023959C();
-void func_80239480();
+void forEachTargetPoint();
+void forEachTeamPoint();
 
 /* Refreshes the two lock-on target slots: cycles the slot index, drops targets that are gone, re-checks each slot's distance, and updates the target flags. */
 void updateLockOnTargets(void) {
@@ -53,25 +53,25 @@ void updateLockOnTargets(void) {
     gPendingLockOnTargets[0] = NULL;
     gPendingLockOnTargets[1] = NULL;
     if (D_800752D0 == 0) {
-        if ((effectMatrices != -1) && (D_8004588C = 0, D_8007BE74 = 0, distance = func_802C24F0(D_8002DBD4), distanceSq = distance * distance, D_8007BEB4 = distanceSq, (distanceSq > 0.0f))) {
+        if ((animSlotIndices != -1) && (D_8004588C = 0, D_8007BE74 = 0, distance = getLockOnRange(D_8002DBD4), distanceSq = distance * distance, D_8007BEB4 = distanceSq, (distanceSq > 0.0f))) {
             D_80044E9C = *(f32 *)0x218378;
             if (gLockOnTargets[0] != NULL) {
                 targetActor = ((void **)gLockOnTargets[0])[0x88 / 4];
                 considerLockOnTarget(targetActor, ((s32 *)targetActor)[2]);
             }
             if (!(gInputFlags & 0x01800020) || (gPendingLockOnTargets[0] == NULL)) {
-                func_8023959C(D_2C1E7C);
-                func_80239480(D_2C1E7C);
+                forEachTargetPoint(D_2C1E7C);
+                forEachTeamPoint(D_2C1E7C);
             }
         }
-        if ((D_8007551A != -1) && (D_8004588C = 1, D_8007BE74 = 0, distanceB = func_802C24F0(D_8002DBE4), distanceSqB = distanceB * distanceB, D_80044E9C = *(f32 *)0x21837C, D_8007BEB4 = distanceSqB, (distanceSqB > 0.0f))) {
+        if ((D_8007551A != -1) && (D_8004588C = 1, D_8007BE74 = 0, distanceB = getLockOnRange(D_8002DBE4), distanceSqB = distanceB * distanceB, D_80044E9C = *(f32 *)0x21837C, D_8007BEB4 = distanceSqB, (distanceSqB > 0.0f))) {
             if (D_8007BE9C != NULL) {
                 targetActorB = ((void **)D_8007BE9C)[0x88 / 4];
                 considerLockOnTarget(targetActorB, ((s32 *)targetActorB)[2]);
             }
             if (!(gInputFlags & 0x01800020) || (gPendingLockOnTargets[1] == NULL) || (gPendingLockOnTargets[0] == gPendingLockOnTargets[1])) {
-                func_8023959C(D_2C1E7C);
-                func_80239480(D_2C1E7C);
+                forEachTargetPoint(D_2C1E7C);
+                forEachTeamPoint(D_2C1E7C);
             }
         }
     }

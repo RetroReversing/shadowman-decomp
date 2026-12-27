@@ -1,31 +1,33 @@
 extern void *allocParticle(void *, s32, void *);
 extern s32 transformPointByMatrix(s32, s32, void *, void *);
-extern u8 effectSourcePoints[];
+extern u8 splashVelocity[];
 extern u8 D_80036D68[];
-void *spawnEffectInstance(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
+
+/* Spawns a splash particle on a model bone. Lifetime goes to 0x50 and 0x54, scaleRaw (read as unsigned) to 0xC, the model to 0x44 and the bone index to 0x6C; the position is the splash velocity transformed by the bone matrix. Returns NULL when there is no model or no free particle. */
+void *spawnEffectInstance(f32 lifetime, s32 model, s32 boneIndex, s32 scaleRaw)
 {
-  f64 d;
-  u8 *temp_v0;
-  void *var_v0;
- do { var_v0 = NULL; } while (0);
-  if (arg1 != 0)
+  f64 scale;
+  u8 *particle;
+  void *result;
+  do { result = NULL; } while (0);
+  if (model != 0)
   {
-    temp_v0 = allocParticle(effectSourcePoints, 0, D_80036D68);
-    if (temp_v0 != NULL)
+    particle = allocParticle(splashVelocity, 0, D_80036D68);
+    if (particle != NULL)
     {
-      d = (f64) arg3;
-      *((s32 *) (temp_v0 + 0x6C)) = arg2;
-      *((f32 *) (temp_v0 + 0x50)) = arg0;
-      *((f32 *) (temp_v0 + 0x54)) = arg0;
-      *((s32 *) (temp_v0 + 0x44)) = arg1;
-      if (arg3 < 0)
+      scale = (f64) scaleRaw;
+      *((s32 *) (particle + 0x6C)) = boneIndex;
+      *((f32 *) (particle + 0x50)) = lifetime;
+      *((f32 *) (particle + 0x54)) = lifetime;
+      *((s32 *) (particle + 0x44)) = model;
+      if (scaleRaw < 0)
       {
-        d = d + (*((f64 *) 0x215FC0));
+        scale = scale + (*((f64 *) 0x215FC0));
       }
-      *((f32 *) (temp_v0 + 0xC)) = (f32) d;
-      transformPointByMatrix(arg1, arg2, effectSourcePoints, temp_v0);
+      *((f32 *) (particle + 0xC)) = (f32) scale;
+      transformPointByMatrix(model, boneIndex, splashVelocity, particle);
     }
-    var_v0 = temp_v0;
+    result = particle;
   }
-  return var_v0;
+  return result;
 }

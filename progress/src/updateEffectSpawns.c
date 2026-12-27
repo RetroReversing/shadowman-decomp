@@ -8,10 +8,10 @@ void transformPointByMatrix(void *, u32, void *, Vec3f *);
 void spawnEffect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 Particle *spawnParticle(Vec3f *, Vec3f *, s32);
 void spawnSparkle(Vec3f *, Vec3f *, f32, f32, s32);
-extern u8 effectSourcePoints[];
+extern u8 splashVelocity[];
 extern u32 effectBoneIndices[];
-extern s32 effectParticleIds[];
-extern u8 effectMatrices[];
+extern s32 effectFloorY[];
+extern u8 animSlotIndices[];
 extern s16 effectCount;
 extern EffectState effectState;
 extern s32 effectMode;
@@ -37,7 +37,7 @@ void updateEffectSpawns(void)
       count = effectDensity * 0.22f;
       for (index = 0; index < count; index++)
       {
-        transformPointByMatrix(effectMatrices, effectBoneIndices[index], effectSourcePoints, &origin);
+        transformPointByMatrix(animSlotIndices, effectBoneIndices[index], splashVelocity, &origin);
         offset = origin;
         offset.x += randomFloatRange(15.0f);
         offset.y += randomFloatRange(15.0f);
@@ -76,14 +76,14 @@ void updateEffectSpawns(void)
       {
         if (randomFloatUpTo(10.0f) > 9.0f)
         {
-          transformPointByMatrix(effectMatrices, index, effectSourcePoints, &origin);
+          transformPointByMatrix(animSlotIndices, index, splashVelocity, &origin);
           offset = origin;
           offset.x += randomFloatRange(15.0f);
           offset.y += randomFloatRange(15.0f);
           offset.z += randomFloatRange(15.0f);
           velocity.x = velocity.z = 0.0f;
           velocity.y = randomFloatUpTo(2.0f) + 0.5f;
-          particle = spawnParticle(&origin, &velocity, effectParticleIds[0]);
+          particle = spawnParticle(&origin, &velocity, effectFloorY[0]);
           if (particle != NULL)
           {
             particle->unk58 = 0.0f;

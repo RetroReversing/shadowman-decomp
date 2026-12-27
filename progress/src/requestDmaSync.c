@@ -1,16 +1,16 @@
 extern s32 osRecvMesg(s32, s32 *, s32);
-extern s32 func_80116EB0(s32 *, s32 *, s32);
+extern s32 osSendMesg(s32 *, s32 *, s32);
 extern s32 D_8002D1A8[];
-extern s32 D_8005901C;
+extern s32 saveSendQueue;
 
-s32 requestDmaSync(s32 arg0) {
-    s32 sp10;
-    s32 *p;
+/* Sends a DMA request carrying the reply queue and waits for the reply; returns 1 when the reply is 0 (success). */ s32 requestDmaSync(s32 replyQueue) {
+    s32 reply;
+    s32 *request;
 
-    p = D_8002D1A8;
-    p[1] = arg0;
-    func_80116EB0(&D_8005901C, D_8002D1A8, 1);
-    osRecvMesg(arg0, &sp10, 1);
-    p[1] = 0;
-    return sp10 == 0;
+    request = D_8002D1A8;
+    request[1] = replyQueue;
+    osSendMesg(&saveSendQueue, D_8002D1A8, 1);
+    osRecvMesg(replyQueue, &reply, 1);
+    request[1] = 0;
+    return reply == 0;
 }

@@ -4,7 +4,7 @@ f32 randomFloatUpTo(f32);
 void transformPointByMatrix(void *, s32, void *, void *);
 s32 spawnEffect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawnSparkle(f32 *, f32 *, s32, f32, s32);
-extern char effectSourcePoints[];
+extern char splashVelocity[];
 extern f32 D_8007DB88[];
 
 /* Emits one round of sparkles and effect pieces from an effect emitter, then lets its cooldown (+0x54) run down. */
@@ -20,7 +20,7 @@ void emitEffectParticles(void *emitter)
     s32 roll;
 
     base = *(f32 *)0x215FC8;
-    transformPointByMatrix(*(s32 *)((char *)emitter + 0x44), *(s32 *)((char *)emitter + 0x6C), effectSourcePoints, emitter);
+    transformPointByMatrix(*(s32 *)((char *)emitter + 0x44), *(s32 *)((char *)emitter + 0x6C), splashVelocity, emitter);
     origin[0] = *(f32 *)((char *)emitter + 0) + randomFloatRange(base);
     origin[1] = *(f32 *)((char *)emitter + 4) + randomFloatRange(base);
     origin[2] = *(f32 *)((char *)emitter + 8) + randomFloatRange(base);

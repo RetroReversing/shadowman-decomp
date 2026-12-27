@@ -23,9 +23,9 @@ f32 sinRadians(f32);
 void *allocTrailVertices(s32);
 s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void *effectGetHandle(s32);
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 extern State pendingLevel;
-#define TEX ((Tex *) glowTexture)
+#define TEX ((Tex *) gGlowEffectHandle)
 
 void func_802A3CDC(Obj *arg0)
 {
@@ -63,8 +63,8 @@ void func_802A3CDC(Obj *arg0)
     }
     arg0->prev.y += pendingLevel.unk14 * 12.0f;
     arg0->unk4C += pendingLevel.unk14 * 4.0f;
-    glowTexture = effectGetHandle(0xC);
-    if (glowTexture != NULL && trail != NULL) {
+    gGlowEffectHandle = effectGetHandle(0xC);
+    if (gGlowEffectHandle != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;
         }
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    drawTexturedPolyStrip(verts, nv, 4, glowTexture + 0x30, arg0);
+                    drawTexturedPolyStrip(verts, nv, 4, gGlowEffectHandle + 0x30, arg0);
                 }
             }
         }

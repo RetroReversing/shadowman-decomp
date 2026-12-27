@@ -12,16 +12,16 @@ void playSpiritSound(Vec668BC *, s32);
 extern char D_21794C[];
 extern Vec668BC D_20DEF0;
 extern Vec668BC D_20DEFC;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec668BC *stepHeightState;
-extern Cam668BC sweepState;
+extern Cam668BC gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern Hdr668BC effectMatrices;
+extern Hdr668BC animSlotIndices;
 extern char levelTarget[];
 extern char stepperSoundPos[];
 extern f32 D_8007559C[3][3];
-extern Vec668BC D_8007BB10;
+extern Vec668BC gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 
 static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
@@ -44,11 +44,11 @@ static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
     switch (slot) {
     case 0:
         aim = slot0Offset;
-        transformPointByMatrix(&effectMatrices, 9, &aim, &origin);
+        transformPointByMatrix(&animSlotIndices, 9, &aim, &origin);
         break;
     case 1:
         aim = D_20DEFC;
-        transformPointByMatrix(&effectMatrices, 0xD, &aim, &origin);
+        transformPointByMatrix(&animSlotIndices, 0xD, &aim, &origin);
         break;
     }
     shotSpeed = *(f32 *)0x20DF08;
@@ -58,9 +58,9 @@ static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
     if (D_800752D0 != 0) {
         origin = *stepHeightState;
         addSlotMuzzleOffset(&origin.x, slot);
-        velocity.x = D_8007BB10.x - origin.x;
-        velocity.y = D_8007BB10.y - origin.y;
-        velocity.z = D_8007BB10.z - origin.z;
+        velocity.x = gProbeHitPos.x - origin.x;
+        velocity.y = gProbeHitPos.y - origin.y;
+        velocity.z = gProbeHitPos.z - origin.z;
     } else if (gPendingLockOnTargets[slot] != 0) {
         aimSlotAtLockOnTarget(slot, &velocity, &origin);
         velocity.x *= shotSpeed;
@@ -69,17 +69,17 @@ static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
     } else {
         rot668BC(&velocity, D_8007559C, &aim);
     }
-    if (!(effectMatrices.table[effectMatrices.idx].flags & 0x20)) {
+    if (!(animSlotIndices.table[animSlotIndices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
-        if (D_800458F0 != 0) {
+        if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &origin, 1.0f);
         } else {
             sweepSegmentAgainstMesh(stepperSoundPos, &origin, 1.0f);
         }
-        if (sweepState.active != 0) {
-            origin.x = sweepState.x;
-            origin.y = sweepState.y;
-            origin.z = sweepState.z;
+        if (gSweepState.active != 0) {
+            origin.x = gSweepState.x;
+            origin.y = gSweepState.y;
+            origin.z = gSweepState.z;
         }
     }
     if (spawnEffectNode(&origin, &velocity, D_21794C, 0, 0, 0) == 0) {

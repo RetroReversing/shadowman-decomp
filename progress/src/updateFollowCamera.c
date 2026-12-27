@@ -17,13 +17,13 @@ void setYRotationMatrix(f32);
 void transformPointByMatrix(AnimObj *, s32, Vec3f *, Vec3f *);
 extern f32 gRotationMatrix[3][3];
 extern s32 gInputPressed;
-extern s32 D_80030C74;
+extern s32 slotPhase;
 extern s8 stickY;
 extern s8 stickX;
 extern f32 D_800751A4;
 extern s32 D_800752D0;
-extern s32 D_800753E4;
-extern AnimObj effectMatrices;
+extern s32 activeCameraMode;
+extern AnimObj animSlotIndices;
 extern PlayerObj levelTarget;
 extern u8 D_8007DB85[];
 #define D_20DDCC (*(f32 *)0x20DDCC)
@@ -68,7 +68,7 @@ void updateFollowCamera(CamState *cam) {
     } else {
         cam->unk24 += stickXDelta;
     }
-    transformPointByMatrix(&effectMatrices, 5, &offset, &pivot);
+    transformPointByMatrix(&animSlotIndices, 5, &offset, &pivot);
     pivot.y -= D_20DDD4;
     setYRotationMatrix(levelTarget.unk1C);
     offset.y = 0.0f;
@@ -108,13 +108,13 @@ void updateFollowCamera(CamState *cam) {
         }
     }
     if (gInputPressed & 0x8000) {
-        if (!(effectMatrices.entries[effectMatrices.cur].flags & 4)) {
+        if (!(animSlotIndices.entries[animSlotIndices.cur].flags & 4)) {
             levelTarget.unk1C = D_800751A4;
         } else {
             levelTarget.unk1C = -cam->unk1C;
         }
-        D_80030C74 = 3;
+        slotPhase = 3;
         D_800752D0 = 0;
-        D_800753E4 = 0;
+        activeCameraMode = 0;
     }
 }

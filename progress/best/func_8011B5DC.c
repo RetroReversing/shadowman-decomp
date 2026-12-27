@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 /* a branch below leaves the function (its target is before or after what the project filed as this function): it is drafted as a return, so check where this function really starts and ends */
-M2C_UNK func_8011B670(void);                         /* extern */
+M2C_UNK atan2Double(void);                         /* extern */
 
 void func_8011B5DC(f64 arg0, s32 arg4) {
     s32 unset_t4;
@@ -38,7 +38,7 @@ void func_8011B5DC(f64 arg0, s32 arg4) {
 
             }
         } else {
-            func_8011B670();
+            atan2Double();
         }
     }
 }

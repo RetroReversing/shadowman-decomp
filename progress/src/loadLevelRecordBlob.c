@@ -1,15 +1,15 @@
 s16 *allocZeroedBlock(s32, s32, s32);
 s32 loadBlobChunk(s32, void *, s32, s32 *);
-s32 getBlobEntryWord(s32, s32);
-s32 func_8022FE7C(void *);
-s32 func_8023033C(void);
+s32 getBlobEntrySize(s32, s32);
+s32 releaseCacheSlotsByOwner(void *);
+s32 releaseStaleCacheEntries(void);
 s32 flushCacheEntries(s32);
 void *allocCacheBlock(s32);
-s32 func_80261428(s32, void *);
+s32 initLoadedObjects(s32, void *);
 s32 loadPointStateFile(s32, s32, s32);
-void func_802D0850(s32 *, s32, s32);
+void debugPrintf(s32 *, s32, s32);
 extern s32 D_20DC40;
-extern s32 D_8004AE18;
+extern s32 gBlobSource;
 /* Loads a level's record blob from the cache: checks its "Ersc01" header, builds each 0x24-byte record's optional index list, then loads the point-state file. Returns 1 on success, 0 otherwise. */ /* Loads a level's record blob from the cache: checks its "Escs01" header, builds each 0x24-byte record's optional index list, then loads the point-state file. Returns 1 on success, 0 otherwise. */ s32 loadLevelRecordBlob(s32 blobIndex, s32 entryId)
 {
   int recordCount;
@@ -21,10 +21,10 @@ extern s32 D_8004AE18;
   void *blobStart;
   if (entryId == (-1)) goto fail;
   if (blobIndex == 0) return 0;
-  func_8023033C();
+  releaseStaleCacheEntries();
   flushCacheEntries(0);
-  cursor = allocCacheBlock(getBlobEntryWord(blobIndex, entryId));
-  loadBlobChunk(entryId, cursor, blobIndex, &D_8004AE18);
+  cursor = allocCacheBlock(getBlobEntrySize(blobIndex, entryId));
+  loadBlobChunk(entryId, cursor, blobIndex, &gBlobSource);
   blobStart = cursor;
   if ((s16)cursor[0] != 0x4572) goto fail;
   if ((s16)cursor[1] != 0x7363) return 0;
@@ -40,7 +40,7 @@ valid:
   for (i = 0; i < recordCount; i++)
   {
     if ((i & 4) != 0)
-      func_802D0850(&D_20DC40, i, recordCount);
+      debugPrintf(&D_20DC40, i, recordCount);
     rec = (u8 *)cursor - 4;
     cursor = (u16 *)((u8 *)cursor + 0x24);
     if (*(s16 *)(rec + 0x26) != 0)
@@ -57,9 +57,9 @@ valid:
     {
       *(u16 **)rec = 0;
     }
-    func_80261428(1, rec);
+    initLoadedObjects(1, rec);
   }
-  func_8022FE7C(blobStart);
+  releaseCacheSlotsByOwner(blobStart);
   loadPointStateFile(blobIndex, entryId, (u8 *)cursor - (u8 *)blobStart);
   flushCacheEntries(1);
   return 1;

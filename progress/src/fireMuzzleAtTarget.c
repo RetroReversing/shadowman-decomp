@@ -6,10 +6,10 @@ typedef struct { u8 pad0[0xC]; Vec dir; u8 pad18[0xC]; Vec pos; } Player;
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x20]; } Weapon;
 
-f64 func_8011B910(f64);
+f64 approxCos(f64);
 void vecNormalize(Vec *);
 void transformPointByMatrix(Skeleton *, s32, Muzzle *, Vec *);
-void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
+void spawnParticleEffect(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void spawnEffectNode(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
 extern Camera *gPlayerMotion;
@@ -37,12 +37,12 @@ void fireMuzzleAtTarget(Muzzle *muzzle, Vec *target) {
     aimDelta.y = target->y - muzzlePos.y;
     aimDelta.z = target->z - muzzlePos.z;
     vecNormalize(&aimDelta);
-    coneCos = func_8011B910(muzzle->angle * 0.017453294f);
+    coneCos = approxCos(muzzle->angle * 0.017453294f);
     spinVel.x = 0.0f;
     spinVel.y = muzzle->speed;
     spinVel.z = 0.0f;
     if (muzzle->effect != -1) {
-        func_802A1A98(&muzzlePos, &muzzleDir, &spinVel, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
+        spawnParticleEffect(&muzzlePos, &muzzleDir, &spinVel, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
     }
     if (fabs(aimDelta.x * muzzleDir.x + aimDelta.y * muzzleDir.y + aimDelta.z * muzzleDir.z) >= coneCos) {
         aimDelta.x = levelTarget.pos.x - gPlayerMotion->pos.x;

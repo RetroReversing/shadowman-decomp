@@ -14,16 +14,16 @@ extern u8 D_0021790C[];
 extern f32 D_0020DEC0;
 extern u8 D_80030E8C[];
 extern u8 D_80030E98[];
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec3_6554C *stepHeightState;
-extern Ovr_6554C sweepState;
+extern Ovr_6554C gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern Obj_6554C effectMatrices;
+extern Obj_6554C animSlotIndices;
 extern u8 levelTarget[];
 extern u8 stepperSoundPos[];
 extern Mtx_6554C D_80075598;
-extern Vec3_6554C D_8007BB10;
+extern Vec3_6554C gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 
 static inline void rot_6554C(Vec3_6554C *out, Vec3_6554C *in, f32 (*m)[3]) {
@@ -46,10 +46,10 @@ void fireShotFromSlot(s32 slot) {
 
     switch (slot) {
     case 0:
-        transformPointByMatrix(&effectMatrices, 9, D_80030E8C, &pos);
+        transformPointByMatrix(&animSlotIndices, 9, D_80030E8C, &pos);
         break;
     case 1:
-        transformPointByMatrix(&effectMatrices, 0xD, D_80030E98, &pos);
+        transformPointByMatrix(&animSlotIndices, 0xD, D_80030E98, &pos);
         break;
     }
     speed = *(f32 *)0x20DEC0;
@@ -59,9 +59,9 @@ void fireShotFromSlot(s32 slot) {
     if (D_800752D0 != 0) {
         pos = *stepHeightState;
         addSlotMuzzleOffset(&pos.x, slot);
-        dir.x = D_8007BB10.x - pos.x;
-        dir.y = D_8007BB10.y - pos.y;
-        dir.z = D_8007BB10.z - pos.z;
+        dir.x = gProbeHitPos.x - pos.x;
+        dir.y = gProbeHitPos.y - pos.y;
+        dir.z = gProbeHitPos.z - pos.z;
     } else if (gPendingLockOnTargets[slot] != 0) {
         aimSlotAtLockOnTarget(slot, &dir, &pos);
         dir.x *= speed;
@@ -79,17 +79,17 @@ void fireShotFromSlot(s32 slot) {
             dir.z = z;
         }
     }
-    if (!(effectMatrices.ents[effectMatrices.idx].flags & 0x20)) {
+    if (!(animSlotIndices.ents[animSlotIndices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
-        if (D_800458F0 != 0) {
+        if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &pos, 1.0f);
         } else {
             sweepSegmentAgainstMesh(stepperSoundPos, &pos, 1.0f);
         }
-        if (sweepState.active != 0) {
-            pos.x = sweepState.pos.x;
-            pos.y = sweepState.pos.y;
-            pos.z = sweepState.pos.z;
+        if (gSweepState.active != 0) {
+            pos.x = gSweepState.pos.x;
+            pos.y = gSweepState.pos.y;
+            pos.z = gSweepState.pos.z;
         }
     }
     spawnEffectNode(&pos, &dir, D_0021790C, 0, 0, 0);

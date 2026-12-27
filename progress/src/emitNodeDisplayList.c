@@ -11,7 +11,7 @@ typedef struct EntF1FC {
     struct EntF1FC *next;
 } EntF1FC;
 typedef struct { u16 a; u16 idx; } ArgF1FC;
-extern EntF1FC D_80056A00[];
+extern EntF1FC effectSlotTable[];
 extern u32 D_80058E60;
 
 #define GCMD(pkt, a, b) { GfxF1FC *_g = (GfxF1FC *)(pkt); _g->w0 = (a); _g->w1 = (b); }
@@ -26,7 +26,7 @@ GfxF1FC *emitNodeDisplayList(GfxF1FC *gdl, ArgF1FC *args) {
     EntF1FC *node;
     s32 vtxIdx;
 
-    for (node = &D_80056A00[args->idx]; node != 0; node = node->next) {
+    for (node = &effectSlotTable[args->idx]; node != 0; node = node->next) {
         if (node->type == 1) {
             if (node->dl != 0) {
                 if (D_80058E60 != node->mtx) {

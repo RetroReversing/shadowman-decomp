@@ -15,7 +15,7 @@ extern char D_80031730[];
 extern char D_800317F0[];
 extern char D_80031840[];
 extern char D_80031878[];
-s32 func_8010EA2C(void);
+s32 isPlayerOutOfWeaponRange(void);
 s32 randomInt(void);
 void func_8010D6D8(void *, char *, u16 *);
 char *pickMotionEntry(void *, void *, u16);
@@ -35,7 +35,7 @@ void mtxMulPoint(f32, f32, f32, void *, void *);
     if (obj->unk1 == 0) {
         return D_800317F0;
     }
-    type = func_8010EA2C();
+    type = isPlayerOutOfWeaponRange();
     p = obj->weights;
     total = p->w[0] + p->w[1] + p->w[2];
     roll = randomInt() % total;

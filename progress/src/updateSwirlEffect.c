@@ -20,9 +20,9 @@ typedef struct {
 
 extern ParticleState95904 *gSwirlEffect;
 extern ParticleOrigin95904 levelTarget;
-extern u8 gSwirlColor[4];
+extern u8 gSwirlColors[4];
 extern u8 gSwirlTexture[], gSwirlTextureAlt[];
-extern s32 gFragTimeSteps[], currentLevel, glowTexture;
+extern s32 gFragTimeSteps[], currentLevel, gGlowEffectHandle;
 
 void *queuePointEffect(s32, s32, u16);
 void releaseSoundEntry(void *);
@@ -54,7 +54,7 @@ void updateSwirlEffect(void) {
     if (gSwirlEffect == NULL) {
         return;
     }
-    if ((glowTexture = effectGetHandle(0x17)) == 0) {
+    if ((gGlowEffectHandle = effectGetHandle(0x17)) == 0) {
         return;
     }
 
@@ -101,10 +101,10 @@ void updateSwirlEffect(void) {
                 point.x += levelTarget.origin.x;
                 point.y += levelTarget.origin.y + 48.0f;
                 point.z += levelTarget.origin.z;
-                if (glowTexture != 0) {
+                if (gGlowEffectHandle != 0) {
                     spriteAddBillboard(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
-                                  gSwirlColor[0], gSwirlColor[1], gSwirlColor[2], gSwirlColor[3],
-                                  glowTexture);
+                                  gSwirlColors[0], gSwirlColors[1], gSwirlColors[2], gSwirlColors[3],
+                                  gGlowEffectHandle);
                 }
                 i++;
             } while (i < 0x100);

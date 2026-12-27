@@ -12,8 +12,8 @@ void mtxMulPoint(f32, f32, f32, void *, void *);
 extern KindB gWeaponTable[];
 extern s32 gRotationMatrix;
 extern s32 gInputFlags;
-extern s16 D_80044EC6;
-extern s32 D_800458F0;
+extern s16 sweepContactsActive;
+extern s32 spawnTriggersDisabled;
 extern CamB *gPlayerMotion;
 extern ActB levelTarget;
 
@@ -68,13 +68,13 @@ extern ActB levelTarget;
             else rot.y += 45.0f;
           }
           setYRotationMatrix(rot.y);
-          if (D_800458F0 == 0) {
+          if (spawnTriggersDisabled == 0) {
             mtxRotateVec(&levelTarget.pos0C, &m28, &gRotationMatrix);
             mtxMulPoint(0.0f, 0.0f, -4.0f, &move, &gRotationMatrix);
             levelTarget.pos0C.x += move.x;
             levelTarget.pos0C.z += move.z;
             if (levelTarget.pos0C.y > 0.0f) levelTarget.pos0C.y = 0.0f;
-            if (D_80044EC6 == 0) {
+            if (sweepContactsActive == 0) {
               levelTarget.pos0C.z = 0.0f;
               levelTarget.pos0C.x = 0.0f;
             }

@@ -6,16 +6,16 @@ typedef s32 M2C_UNK32;
 typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
 void mtxMulPoint(f32, f32, f32, void *, void *);
-M2C_UNK func_80240418(f32 *, f32 *, f32, M2C_UNK);
+M2C_UNK sweepActiveObject(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK func_80273868();
 M2C_UNK func_80273898();
-f32 func_802738C8(CameraVec, f32, f32);
-M2C_UNK func_80273FB8(void);
-s32 func_80276148();
+f32 probeSweepGroundHeight(CameraVec, f32, f32);
+M2C_UNK resetPlayerMoveState(void);
+s32 getPlayerWeaponLevel();
 extern CameraProfile gWeaponTable[];
 extern s32 sweepStartOnlyMode;
 extern void *gPlayerMotion;
-extern M2C_UNK sweepState;
+extern M2C_UNK gSweepState;
 extern s32 sweepHitFlag;
 extern f32 D_8007AFE4;
 extern void *gPlayerActor;
@@ -49,8 +49,8 @@ typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; Camera
         } else {
             M2C_FIELD(gPlayerActor, u8 *, 0x3E) = 0x28;
         }
-        temp_fv1f = func_802738C8(((PtrRec_D_8006A4FC *) gPlayerMotion)->pos, arg0, arg2);
-        __base_D_8006A510 = &sweepState;
+        temp_fv1f = probeSweepGroundHeight(((PtrRec_D_8006A4FC *) gPlayerMotion)->pos, arg0, arg2);
+        __base_D_8006A510 = &gSweepState;
         if (M2C_FIELD(__base_D_8006A510, s32 *, 0x78) == 1) {
             if ((f32) M2C_FIELD(gPlayerActor, u8 *, 0x3E) == *(f32 *)0x2142B0) {
                 M2C_FIELD(gPlayerActor, f32 *, 0xD8) = (f32) M2C_FIELD(__base_D_8006A510, f32 *, 0x84);
@@ -77,14 +77,14 @@ typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; Camera
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->f14 = 0;
             ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = 0;
             if ((M2C_FIELD(gPlayerActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gPlayerActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000)) {
-                if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
+                if ((u32) (getPlayerWeaponLevel() & 0xFFFF) >= 6U) {
                     M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) lastNearestNode;
                     M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) lastNearestNode;
                     M2C_FIELD(gPlayerActor, s8 *, 0x4F) = 4;
                 }
                 M2C_FIELD(gPlayerActor, s32 *, 0x48) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x48) | 8);
                 M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x400000);
-                func_80273FB8();
+                resetPlayerMoveState();
             }
         } else {
             goto block_28;
@@ -104,7 +104,7 @@ block_28: {
         sp28[0] += sp18[0];
         sp28[1] += sp18[1];
         sp28[2] += sp18[2];
-        func_80240418(sp18, sp28, temp_fs0, 1);
+        sweepActiveObject(sp18, sp28, temp_fs0, 1);
         sweepStartOnlyMode = 0;
         hit = sweepHitFlag;
         if ((hit == 1) && (M2C_FIELD(gPlayerActor, u8 *, 0x40) != 0x24)) {
@@ -115,14 +115,14 @@ block_28: {
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->f14 = zero;
                 ((PtrRec_D_8006A4FC *) gPlayerMotion)->f10 = zero;
                 if ((M2C_FIELD(gPlayerActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gPlayerActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x20000)) {
-                    if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
+                    if ((u32) (getPlayerWeaponLevel() & 0xFFFF) >= 6U) {
                         M2C_FIELD(gPlayerActor, u16 *, 0x22) = (u16) lastNearestNode;
                         M2C_FIELD(gPlayerActor, u16 *, 0x18) = (u16) lastNearestNode;
                         M2C_FIELD(gPlayerActor, s8 *, 0x4F) = 4;
                     }
                     M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x400000);
                     M2C_FIELD(gPlayerActor, s8 *, 0x4C) = 5;
-                    func_80273FB8();
+                    resetPlayerMoveState();
                 }
             } else {
                 goto block_39;

@@ -35,14 +35,14 @@ typedef struct {
     Skin802D0B28 *unk6C;
 } Object802D0B28;
 
-void func_8022265C(void);
+void yieldToDispatchThread(void);
 void computeModelBounds(Model802D0B28 *, u8 *);
-void func_802315A0(Model802D0B28 *, Model802D0B28 *);
-void func_802339EC(void);
+void computeVertexBounds(Model802D0B28 *, Model802D0B28 *);
+void buildSkinNodeBoundsTable(void);
 Object802D0B28 *findModelBankObject(s32, s32);
 void loadEntityRecord(s32, s32, Model802D0B28 *, Skin802D0B28 *);
 s32 recycleEffectPointSlot(void);
-void func_802D1834(void);
+void waitPointBucketsIdle(void);
 extern volatile s32 D_800458D0;
 extern u16 D_800458E2;
 extern s32 D_8005E9C8;
@@ -51,9 +51,9 @@ extern Object802D0B28 *gActiveObject;
 extern Skin802D0B28 *activeSkin;
 extern s32 D_8005E9F8;
 extern s32 D_8005EA08;
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern Model802D0B28 *gSweepMesh;
-extern Entry802D0B28 *D_8007BEF0;
+extern Entry802D0B28 *gPointBucketTable;
 extern s32 D_8007BEF8[], D_8007BF00[], D_8007BF08[], D_8007BF10[], D_8007BF18[], D_8007BF28[], D_8007BF30[];
 
 /* Requests a model slot change for entry `slot` of the given bank. op 2 loads the
@@ -68,8 +68,8 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
 
     switch (op) {
     case 2:
-        if (D_8007BEF0[slot].a != NULL) {
-            state = D_8007BEF0[slot].a->unk3E;
+        if (gPointBucketTable[slot].a != NULL) {
+            state = gPointBucketTable[slot].a->unk3E;
             if (state < 3) {
                 if (state != 0) {
                     return modelSlotRequest(bank, slot, 0);
@@ -82,7 +82,7 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
             return 0;
         }
         gSweepMesh = NULL;
-        D_8005EA0C = slot;
+        activeModelSlot = slot;
         D_8005E9C8 = 0;
         D_8005EA08 = 0;
         D_8005E9F8 = 0;
@@ -90,21 +90,21 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
         activeSkin = gActiveObject->unk6C;
         return 1;
     case 0:
-        if (D_8007BEF0[slot].a != NULL) {
-            if (D_8007BEF0[slot].a->unk3E == 0) {
+        if (gPointBucketTable[slot].a != NULL) {
+            if (gPointBucketTable[slot].a->unk3E == 0) {
                 return 0;
             }
-            if (D_8007BEF0[slot].a->unk3E != 3) {
+            if (gPointBucketTable[slot].a->unk3E != 3) {
                 gActiveObject = findModelBankObject(bank, slot);
                 if (gActiveObject == NULL) {
                     gActiveObject = old;
                     return 0;
                 }
-                D_8005EA0C = slot;
+                activeModelSlot = slot;
                 activeSkin = gActiveObject->unk6C;
                 gSweepMesh = gActiveObject->unk64;
                 activeSkin->unk14 = gSweepMesh;
-                D_800458D0 = D_8007BEF0[slot].unk1C;
+                D_800458D0 = gPointBucketTable[slot].unk1C;
                 gSweepMesh->unk18 = D_8007BEF8[D_800458D0];
                 gSweepMesh->unk14 = D_8007BF00[D_800458D0];
                 gSweepMesh->unk1C = D_8007BF08[D_800458D0];
@@ -120,34 +120,34 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
                 D_8005E9DC = gSweepMesh->unk3A;
                 if (gSweepMesh->unk12 == 0) {
                     computeModelBounds(gSweepMesh, gSweepMesh->unkC);
-                    func_802315A0(gSweepMesh, gSweepMesh);
-                    func_802339EC();
+                    computeVertexBounds(gSweepMesh, gSweepMesh);
+                    buildSkinNodeBoundsTable();
                 }
                 return 1;
             }
         }
         return 0;
     case 1:
-        if (D_8007BEF0[slot].a == NULL) {
+        if (gPointBucketTable[slot].a == NULL) {
             return 0;
         }
-        switch (D_8007BEF0[slot].a->unk3E) {
+        switch (gPointBucketTable[slot].a->unk3E) {
         case 1:
         case 2:
             return modelSlotRequest(bank, slot, 0);
         case 3:
-            while (D_8007BEF0[slot].a->unk3E == 3) {
-                func_8022265C();
+            while (gPointBucketTable[slot].a->unk3E == 3) {
+                yieldToDispatchThread();
             }
             return modelSlotRequest(bank, slot, 0);
         }
-        func_802D1834();
+        waitPointBucketsIdle();
         gActiveObject = findModelBankObject(bank, slot);
         if (gActiveObject == NULL) {
             gActiveObject = old;
             return 0;
         }
-        D_8005EA0C = slot;
+        activeModelSlot = slot;
         activeSkin = gActiveObject->unk6C;
         gSweepMesh = gActiveObject->unk64;
         activeSkin->unk14 = gSweepMesh;
@@ -168,8 +168,8 @@ s32 modelSlotRequest(s32 bank, s32 slot, u8 op)
         gSweepMesh->unk3E = 2;
         if (gSweepMesh->unk12 == 0) {
             computeModelBounds(gSweepMesh, gSweepMesh->unkC);
-            func_802315A0(gSweepMesh, gSweepMesh);
-            func_802339EC();
+            computeVertexBounds(gSweepMesh, gSweepMesh);
+            buildSkinNodeBoundsTable();
         }
         return 1;
     }

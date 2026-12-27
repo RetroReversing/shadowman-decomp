@@ -3,9 +3,9 @@ extern void *jtbl_217CB0[];
 extern void *jtbl_217CE0[];
 void updateEffectAnchors(EffectNode *, s32, s32);
 void emitDecayingModelSparks(EffectNode *, s32, s32);
-void func_802B79C0(EffectNode *);
-void func_802B798C(EffectNode *);
-void func_802B79FC(EffectNode *);
+void allocEffectListBuffer(EffectNode *);
+void ensureTrailBuffer(EffectNode *);
+void initEffectTimerState(EffectNode *);
 void func_802B87E8(EffectNode *, s32, s32);
 void emitTrailSparks(EffectNode *, s32, s32);
 void spawnHitSparkEffects(EffectNode *, s32, s32);
@@ -49,16 +49,16 @@ void updateEffectList(void) {
                 }
                 goto *flagTable[kindIndex];
             a_1:
-                if (node->trailBuf == NULL) func_802B79C0(node);
+                if (node->trailBuf == NULL) allocEffectListBuffer(node);
                 func_802B87E8(node, node->unk_00, node->unk_08);
                 goto a_end;
             a_2:
-                if (node->trailBuf == NULL) func_802B798C(node);
+                if (node->trailBuf == NULL) ensureTrailBuffer(node);
                 emitTrailSparks(node, node->unk_00, node->unk_08);
                 *((u8 *)node + 0x16) = enabled;
                 goto a_end;
             a_3:
-                if (node->trailBuf == NULL) func_802B79FC(node);
+                if (node->trailBuf == NULL) initEffectTimerState(node);
                 goto a_end;
             a_4:
                 spawnHitSparkEffects(node, node->unk_00, node->unk_08);
@@ -79,7 +79,7 @@ void updateEffectList(void) {
                 func_802B87E8(node, node->unk_00, node->unk_08);
                 goto b_end;
             b_3:
-                if (node->trailBuf == NULL) func_802B79FC(node);
+                if (node->trailBuf == NULL) initEffectTimerState(node);
                 func_802B7A44(node, node->unk_00, node->unk_08);
                 goto b_end;
             b_def:

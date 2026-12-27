@@ -1,7 +1,7 @@
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void *spawnEffect(s32, s32, s32, f32, f32, s32);
-void releaseProjectile(void *);
+void releaseProjectileIfDone(void *);
 void updateCollisionOwner(void);
 
 typedef struct {
@@ -65,6 +65,6 @@ void updateTimedEmitter(Rec_func_802AD6AC_arg0 *emitter) {
         }
     }
     if (emitter->life <= 0.0f) {
-        releaseProjectile(emitter);
+        releaseProjectileIfDone(emitter);
     }
 }

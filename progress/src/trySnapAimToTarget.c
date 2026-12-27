@@ -14,14 +14,14 @@ typedef struct {
     u8 pad7C[0x14];
     Target5628 *target;
 } State5628;
-extern State5628 sweepState;
+extern State5628 gSweepState;
 extern s32 gInputFlags;
 extern Obj5628 levelTarget;
-extern u8 effectMatrices[];
-s32 func_802C4308(void);
+extern u8 animSlotIndices[];
+s32 levelTargetEffectFinished(void);
 void func_802C5290(void);
-void func_802C651C(void);
-void func_802BAAF8(Vec5628 *, Vec5628 *, f32);
+void startLevelTargetEffects(void);
+void sweepLevelTargetPath(Vec5628 *, Vec5628 *, f32);
 f32 getSweepObjectHeading(Target5628 *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 
@@ -33,8 +33,8 @@ static inline void rotateByMatrix(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
 
 /* Snaps the aim angle to the locked target when the target is in front of the sweep and close to the current angle; otherwise queues the miss effect. */
 void trySnapAimToTarget(void) {
-    if (func_802C4308() != 0 && !(gInputFlags & 4)) {
-        queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+    if (levelTargetEffectFinished() != 0 && !(gInputFlags & 4)) {
+        queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
@@ -43,7 +43,7 @@ void trySnapAimToTarget(void) {
         Vec5628 segEnd;
 
         func_802C5290();
-        func_802C651C();
+        startLevelTargetEffects();
         offset.x = -64.0f;
         offset.y = 0.0f;
         offset.z = 0.0f;
@@ -58,13 +58,13 @@ void trySnapAimToTarget(void) {
         segEnd.x += levelTarget.pos.x;
         segEnd.y += levelTarget.pos.y;
         segEnd.z += levelTarget.pos.z;
-        func_802BAAF8(&segStart, &segEnd, 1.0f);
-        if (sweepState.target == 0 || sweepState.unk78 == 0 || !(sweepState.target->flags & 8)) {
-            queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+        sweepLevelTargetPath(&segStart, &segEnd, 1.0f);
+        if (gSweepState.target == 0 || gSweepState.unk78 == 0 || !(gSweepState.target->flags & 8)) {
+            queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
-            f32 targetAngle = getSweepObjectHeading(sweepState.target);
+            f32 targetAngle = getSweepObjectHeading(gSweepState.target);
             f32 angleDiff = fabsf(targetAngle - levelTarget.angle);
 
             if (angleDiff > 360.0f) {
@@ -76,5 +76,5 @@ void trySnapAimToTarget(void) {
             }
         }
     }
-    queueEffectRequest(&levelTarget, effectMatrices, 0x35, 0xA, 0x1E, 2);
+    queueEffectRequest(&levelTarget, animSlotIndices, 0x35, 0xA, 0x1E, 2);
 }

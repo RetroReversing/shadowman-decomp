@@ -23,24 +23,24 @@ typedef struct {
 
 extern f32 sqrtf(f32, f32);
 extern f32 fabsf(f32);
-extern f64 func_8011B670(f64, f64);
-extern void func_8022B090(void);
+extern f64 atan2Double(f64, f64);
+extern void sendPulseRequest(void);
 extern s32 requestDmaSync(void *);
 extern void applyActorScale(void *);
-extern void func_8023CEE0(void *, void *);
-extern void func_80262ED8(void);
-extern s32 D_80030C74;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern void updateSkeletonPose(void *, void *);
+extern void updateActiveCamera(void);
+extern s32 slotPhase;
+extern s32 savedSlotValue;
+extern s32 slotBaseValue;
 extern f32 D_80044E9C;
 extern s32 D_80045678;
 extern s32 D_8004567C;
 extern V3 D_80045680;
 extern s8 D_80072D0C;
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 extern Obj802C1034 levelTarget;
 extern f32 D_8007BDA0;
-extern void *D_8007BE78;
+extern void *gStepperObj;
 extern u8 gMenuState[];
 
 static inline void mtxmul(V3 *out, f32 (*m)[3], V3 *v) {
@@ -64,7 +64,7 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
 
     actorId = trigger->id;
     if (actorId != D_8004567C) return;
-    if (D_80030E34 >= 3) return;
+    if (savedSlotValue >= 3) return;
     actor = trigger->obj;
     if (actorId == 0x27 && (actor->flags & 0x1000)) return;
     __base_D_80045680 = &D_80045680;
@@ -82,9 +82,9 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
     if (halfTurn < angleDiff) angleDiff -= halfTurn;
     if (angleDiff < D_80044E9C || halfTurn - D_80044E9C < angleDiff) {
         D_80045678 = 1;
-        D_8007BE78 = trigger;
+        gStepperObj = trigger;
         requestDmaSync(gMenuState);
-        func_8022B090();
+        sendPulseRequest();
         if (D_8004567C == 0x220) {
             target->rotY = actor->rotY - *(f32 *)0x218294;
             target->pos.x = actor->pos.x + offset.x;
@@ -93,16 +93,16 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
             target->pos.z = actor->pos.z + offset.z;
             return;
         }
-        prevMode = D_80030E34;
-        D_80030C74 = 1;
-        D_80030E34 = 5;
-        D_80030E3C = prevMode;
+        prevMode = savedSlotValue;
+        slotPhase = 1;
+        savedSlotValue = 5;
+        slotBaseValue = prevMode;
         if (D_8004567C == 0x221) {
             target->pos.x = actor->pos.x + offset.x;
             target->pos.z = actor->pos.z + offset.z;
             applyActorScale(target);
-            func_8023CEE0(target, effectMatrices);
-            D_80030E34 = 8;
+            updateSkeletonPose(target, animSlotIndices);
+            savedSlotValue = 8;
         } else {
             if (D_8004567C != 0x206) {
                 target->pos.x = actor->pos.x + offset.x;
@@ -110,11 +110,11 @@ void aimCameraAtActor(Arg802C1034 *trigger) {
             }
             delta.x = actor->x - target->pos.x;
             delta.z = actor->z - target->pos.z;
-            target->rotY = func_8011B670(delta.x, delta.z) * *(f64 *)0x218298;
+            target->rotY = atan2Double(delta.x, delta.z) * *(f64 *)0x218298;
             target->rotY = target->rotY + D_8007BDA0;
             applyActorScale(target);
-            func_8023CEE0(target, effectMatrices);
+            updateSkeletonPose(target, animSlotIndices);
         }
-        func_80262ED8();
+        updateActiveCamera();
     }
 }

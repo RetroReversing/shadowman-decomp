@@ -39,7 +39,7 @@ typedef s16 S_func_8011393C_arg1;
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
 f64 sqrt(f64);
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -125,11 +125,11 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
-f32 func_8023F2B0(f32, f32);
+f32 slerpWeightApprox(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 
-/* Screen transition state at D_80059848. */
+/* Screen transition state at gEffectMode. */
 typedef struct {
     u8 mode, requestedMode;
     u8 red, green, blue;

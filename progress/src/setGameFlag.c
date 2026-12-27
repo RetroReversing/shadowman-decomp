@@ -12,20 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075F30[];
+extern char gGameFlags[];
 
-void setGameFlag(s32 arg0) {
-    s32 *temp_a1;
-    s32 temp_a0;
-    s32 temp_v1;
-    s32 var_a0;
+/* Sets game flag flagId in the gGameFlags bit array. Each s32 word holds 32 flags. */
+void setGameFlag(s32 flagId) {
+    s32 *wordPtr;
+    s32 wordIndex;
+    s32 bitIndex;
+    s32 rounded;
 
-    var_a0 = arg0;
-    temp_v1 = var_a0;
-    if (temp_v1 < 0) {
-        var_a0 = temp_v1 + 0x1F;
+    rounded = flagId;
+    bitIndex = rounded;
+    if (bitIndex < 0) {
+        rounded = bitIndex + 0x1F;
     }
-    temp_a0 = var_a0 >> 5;
-    temp_a1 = (temp_a0 * 4) + D_80075F30;
-    *temp_a1 |= 1 << (temp_v1 - (temp_a0 << 5));
+    wordIndex = rounded >> 5;
+    wordPtr = (s32 *)(wordIndex * 4 + gGameFlags);
+    *wordPtr |= 1 << (bitIndex - (wordIndex << 5));
 }

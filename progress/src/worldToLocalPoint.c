@@ -12,15 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void worldToLocalPoint(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
+/* Transforms a world-space point into the local space of a transform: subtracts the
+ * transform's origin, then projects onto its three axes. */
+void worldToLocalPoint(void *worldPos, void *localPos, void *xform) {
+    f32 dx;
+    f32 dy;
+    f32 dz;
 
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0x24);
-    temp_ft0f = M2C_FIELD(arg0, f32 *, 4) - M2C_FIELD(arg2, f32 *, 0x28);
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 8) - M2C_FIELD(arg2, f32 *, 0x2C);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0xC)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x18)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 4)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x1C)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 8)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x14)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x20)));
+    dx = M2C_FIELD(worldPos, f32 *, 0) - M2C_FIELD(xform, f32 *, 0x24);
+    dy = M2C_FIELD(worldPos, f32 *, 4) - M2C_FIELD(xform, f32 *, 0x28);
+    dz = M2C_FIELD(worldPos, f32 *, 8) - M2C_FIELD(xform, f32 *, 0x2C);
+    M2C_FIELD(localPos, f32 *, 0) = (f32) ((dx * M2C_FIELD(xform, f32 *, 0)) + (dy * M2C_FIELD(xform, f32 *, 0xC)) + (dz * M2C_FIELD(xform, f32 *, 0x18)));
+    M2C_FIELD(localPos, f32 *, 4) = (f32) ((dx * M2C_FIELD(xform, f32 *, 4)) + (dy * M2C_FIELD(xform, f32 *, 0x10)) + (dz * M2C_FIELD(xform, f32 *, 0x1C)));
+    M2C_FIELD(localPos, f32 *, 8) = (f32) ((dx * M2C_FIELD(xform, f32 *, 8)) + (dy * M2C_FIELD(xform, f32 *, 0x14)) + (dz * M2C_FIELD(xform, f32 *, 0x20)));
 }

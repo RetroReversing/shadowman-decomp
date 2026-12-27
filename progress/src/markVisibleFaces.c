@@ -4,7 +4,7 @@ typedef struct { u16 v; s16 s, t; } Corner;
 typedef struct { u8 count; u8 flags; u8 pad2[4]; u16 first; u8 pad8[10]; } Face;
 typedef struct { u8 pad0[0x20]; Corner *corners; } XModel;
 extern SVtx *screenVerts;
-extern XVtx *regionClipFlags;
+extern XVtx *gVertClipFlags;
 
 /* True when the face's projected triangle winds counter-clockwise on screen, i.e. it faces the camera. */
 static inline s32 isFrontFacing(XModel *model, Face *face)
@@ -26,7 +26,7 @@ static inline s32 isOutsideClip(XModel *model, Face *face)
     Corner *c = &model->corners[face->first];
     s32 mask = 0xFF;
     s32 i;
-    for (i = 0; i < face->count; i++, c++) mask &= regionClipFlags[c->v].flags;
+    for (i = 0; i < face->count; i++, c++) mask &= gVertClipFlags[c->v].flags;
     return mask;
 }
 

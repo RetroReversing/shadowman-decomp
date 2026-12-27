@@ -31,17 +31,17 @@ typedef struct
 extern Actor *gPlayerActor;
 extern Camera *gPlayerMotion;
 extern f64 fabs(f64);
-f32 func_80236880(Vec *, Vec *);
-f32 func_802368F0(Vec *, Vec *);
+f32 headingBetween(Vec *, Vec *);
+f32 pitchBetween(Vec *, Vec *);
 void setPlayerState(u8);
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
-void func_80270E0C(f32);
-void func_80271F88(s32, s32);
-s32 func_80271FAC(s32, s32, s32);
-void func_8027F9B0(void);
+void addPlayerHeading(f32);
+void requestPlayerTargetChangeDefault(s32, s32);
+s32 requestPlayerTargetChange(s32, s32, s32);
+void scatterPlayerRandomly(void);
 static inline void turn(s32 side, s8 dir)
 {
-  func_80271FAC(side, -1, 50);
+  requestPlayerTargetChange(side, -1, 50);
   ACT->direction = dir;
 }
 /* Steers the camera toward the locked target: turns the player left or right and sets the camera pitch to face it. */
@@ -71,11 +71,11 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
   {
     if ((--ACT->timer) <= 0)
     {
-      func_80271F88(4, 0x96);
+      requestPlayerTargetChangeDefault(4, 0x96);
       CAM->pitch = 0.0f;
       setPlayerState(0x14);
       reset:
-      func_8027F9B0();
+      scatterPlayerRandomly();
 
     }
   }
@@ -87,8 +87,8 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    pitch = func_802368F0(&CAM->pos, &target);
+    yaw = headingBetween(&CAM->pos, &target);
+    pitch = pitchBetween(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }
@@ -115,15 +115,15 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
     }
   } else if (ACT->direction == 1) {
     if (ACT->phase == 1) {
-      func_80270E0C(-2.0f);
+      addPlayerHeading(-2.0f);
     } else {
-      func_80270E0C(-2.5f);
+      addPlayerHeading(-2.5f);
     }
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    pitch = func_802368F0(&CAM->pos, &target);
+    yaw = headingBetween(&CAM->pos, &target);
+    pitch = pitchBetween(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }
@@ -146,15 +146,15 @@ void turnCameraToTarget(s32 left, s32 center, s32 right)
     }
   } else if (ACT->direction == 3) {
     if (ACT->phase == 1) {
-      func_80270E0C(2.0f);
+      addPlayerHeading(2.0f);
     } else {
-      func_80270E0C(2.5f);
+      addPlayerHeading(2.5f);
     }
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    CAM->pitch = func_802368F0(&CAM->pos, &target);
+    yaw = headingBetween(&CAM->pos, &target);
+    CAM->pitch = pitchBetween(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }

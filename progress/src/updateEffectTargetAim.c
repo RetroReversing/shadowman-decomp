@@ -22,10 +22,10 @@ typedef struct
 } P2BCB58;
 f32 func_8011B7E0(f32, f32);
 s32 memsetBytes(void *, s32, s32);
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern s32 gFragTimeSteps[];
 extern E2BCB58 *D_8007555C;
-extern W2BCB58 effectMatrices;
+extern W2BCB58 animSlotIndices;
 extern P2BCB58 levelTarget;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
@@ -46,21 +46,21 @@ inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
   V2BCB58 *p;
   memsetBytes(&aimAngles, 0, 0xC);
   i = 5;
-  if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
+  if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (spawnTriggersDisabled != 0))
   {
-    e = inline_fn(&effectMatrices.ents[i]);
+    e = inline_fn(&animSlotIndices.ents[i]);
     if (e->f2C != 0.0f)
     {
       e->f2C = e->f2C - (e->f2C * (0.0625f));
-      e = inline_fn(&effectMatrices.ents[i]);
+      e = inline_fn(&animSlotIndices.ents[i]);
       if (__builtin_fabsf(e->f2C) < (0.05f))
       {
         e->f2C = 0.0f;
-        effectMatrices.ents[i].vel.x = 0.0f;
-        effectMatrices.ents[i].vel.y = 0.0f;
+        animSlotIndices.ents[i].vel.x = 0.0f;
+        animSlotIndices.ents[i].vel.y = 0.0f;
         do
         {
-          effectMatrices.ents[i].vel.z = 0.0f;
+          animSlotIndices.ents[i].vel.z = 0.0f;
         }
         while (0);
         p = D_8007BDF0;
@@ -107,8 +107,8 @@ inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
       for (j = 0; j < n; j++)
       {
         {
-          f32 f = effectMatrices.ents[i].f2C;
-          effectMatrices.ents[i].f2C = f + ((0.9f - f) * 0.0625f);
+          f32 f = animSlotIndices.ents[i].f2C;
+          animSlotIndices.ents[i].f2C = f + ((0.9f - f) * 0.0625f);
         }
       }
       D_8007555C[i].vel = aimAngles;

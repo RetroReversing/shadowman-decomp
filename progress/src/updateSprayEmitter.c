@@ -1,8 +1,8 @@
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-s32 func_8029BC3C(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
+s32 spawnEmitterParticle(f32 *, f32 *, f32, f32, f32, s32, f32, f32, s32);
 s32 makeDirectionMatrix(void *, f32 *);
-s32 releaseProjectile(void *);
+s32 releaseProjectileIfDone(void *);
 s32 updateCollisionOwner();
 typedef struct { f32 f0; f32 dt; } Clock;
 extern Clock D_8007DB88;
@@ -58,9 +58,9 @@ typedef struct
     out.y += emitter->pos.y;
     out.z += emitter->pos.z;
     dropLife = randomFloatUpTo(10.0f) + 10.0f;
-    func_8029BC3C(&out, &vel, 0.96f, dropLife, randomFloatUpTo(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
+    spawnEmitterParticle(&out, &vel, 0.96f, dropLife, randomFloatUpTo(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
   }
   emitter->f30 -= D_8007DB88.dt;
   if (emitter->f30 <= 0.0f) emitter->f30 = 0.0f;
-  if (emitter->f30 <= 0.0f) releaseProjectile(emitter);
+  if (emitter->f30 <= 0.0f) releaseProjectileIfDone(emitter);
 }

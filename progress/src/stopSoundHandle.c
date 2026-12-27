@@ -12,20 +12,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801088D4();                              /* extern */
-M2C_UNK func_80116EB0(M2C_UNK *, void *, M2C_UNK);  /* extern */
-extern M2C_UNK D_8004DF20;
+typedef struct {
+    s32 type;
+    s32 subtype;
+    s8 handle;
+} SoundRequest;
 
-void stopSoundHandle(s32 arg0) {
-    void *temp_v0;
+void *allocSoundRequest();                              /* extern */
+M2C_UNK osSendMesg(M2C_UNK *, void *, M2C_UNK);  /* extern */
+extern M2C_UNK soundRequestQueue;
 
-    if (arg0 != -1) {
+/* Asks the sound thread to stop a playing sound handle; handle -1 means no sound, so nothing is sent. */
+void stopSoundHandle(s32 handle) {
+    SoundRequest *request;
+
+    if (handle != -1) {
         do {
-            temp_v0 = func_801088D4();
-        } while (temp_v0 == NULL);
-        M2C_FIELD(temp_v0, s32 *, 0) = 5;
-        M2C_FIELD(temp_v0, s32 *, 4) = 2;
-        M2C_FIELD(temp_v0, s8 *, 8) = arg0;
-        func_80116EB0(&D_8004DF20, temp_v0, 1);
+            request = allocSoundRequest();
+        } while (request == NULL);
+        request->type = 5;
+        request->subtype = 2;
+        request->handle = handle;
+        osSendMesg(&soundRequestQueue, request, 1);
     }
 }

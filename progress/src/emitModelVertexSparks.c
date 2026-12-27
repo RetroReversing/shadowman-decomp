@@ -1,6 +1,6 @@
 typedef struct { u8 pad[0x3E]; s16 count; } S5A30;
-extern S5A30 effectMatrices;
-extern char effectSourcePoints[];
+extern S5A30 animSlotIndices;
+extern char splashVelocity[];
 s32 randomInt(void);
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix(void *, s32, void *, void *);
@@ -16,11 +16,11 @@ void emitModelVertexSparks(void) {
     f32 zero;
 
     i = 0;
-    if (Count5A30(&effectMatrices) > 0) {
+    if (Count5A30(&animSlotIndices) > 0) {
         do {
             s32 roll = randomInt();
             if ((roll % 10) >= 5) {
-                transformPointByMatrix(&effectMatrices, i, effectSourcePoints, pos);
+                transformPointByMatrix(&animSlotIndices, i, splashVelocity, pos);
                 zero = 0.0f;
                 vel[2] = zero;
                 vel[0] = zero;
@@ -35,6 +35,6 @@ void emitModelVertexSparks(void) {
                 }
             }
             i++;
-        } while (i < Count5A30(&effectMatrices));
+        } while (i < Count5A30(&animSlotIndices));
     }
 }

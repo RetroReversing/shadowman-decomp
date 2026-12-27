@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8004F088;
+M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK gContLockQueue;
 
 void releasePadReadLock(void) {
-    func_80116EB0(&D_8004F088, 0, 0);
+    osSendMesg(&gContLockQueue, 0, 0);
 }

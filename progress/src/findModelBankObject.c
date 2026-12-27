@@ -14,7 +14,7 @@ struct Link33 {
 extern Link33 **activeModelBank;
 extern Position33 gSweepOffset;
 
-void *findModelBankObject(s32 unused, s32 id)
+/* Walks the active model bank for an object whose id matches, copies its position into gSweepOffset, and returns it (or 0). */ void *findModelBankObject(s32 unused, s32 id)
 {
     Link33 *link = *activeModelBank;
     Object33 *object;

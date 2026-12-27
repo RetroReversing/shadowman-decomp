@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104F44();
+s32 readStreamByte();
 
-s16 readStreamS16(s32 arg0) {
-    s32 temp_s0;
+/* Reads a big-endian signed 16-bit value from the stream: the first byte is the high byte. */ s16 readStreamS16(s32 stream) {
+    s32 highByte;
 
-    temp_s0 = func_80104F44(arg0) & 0xFF;
-    return (s16) ((func_80104F44(arg0) & 0xFF) + (temp_s0 << 8));
+    highByte = readStreamByte(stream) & 0xFF;
+    return (s16) ((readStreamByte(stream) & 0xFF) + (highByte << 8));
 }

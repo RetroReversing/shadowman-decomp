@@ -9,21 +9,21 @@ typedef struct {
 typedef struct { u8 pad0[0x18]; V78B74 unk18; V78B74 unk24; } Q78B74;
 typedef struct { u8 pad0[0x134]; s32 unk134; s32 unk138; } G78B74;
 typedef struct { u8 unk0; u8 unk1; } B78B74;
-void func_8027003C(s32);
-void func_8027206C(s32, s32);
+void pushPlayerContext(s32);
+void stopPlayerEffect(s32, s32);
 s32 allocZeroedBlock(s32, s32, s32);
-s32 func_8010B5CC(s32, s32);
+s32 packPointerHalves(s32, s32);
 void setPlayerState(s32);
 void loadWeaponSlot(s32);
-void func_8027006C(void);
-extern G78B74 D_80045930;
+void popPlayerContext(void);
+extern G78B74 effectRequestSlots;
 extern P78B74 *gPlayerActor;
 extern B78B74 D_8007AFE0;
-extern O78B74 *D_8007B0C0;
+extern O78B74 *gFootMarker;
 extern s16 D_8004EC28;
 extern u8 D_8004EC84;
 extern s32 D_8007B018[];
-extern u8 D_800313F8[], D_8003188C[], D_800318E4[], D_8004ED60[], D_8004ECB8[], D_278900[];
+extern u8 D_800313F8[], D_8003188C[], D_800318E4[], packedWordsKind4[], D_8004ECB8[], D_278900[];
 extern Q78B74 *gPlayerMotion;
 extern V78B74 D_8007B0C8;
 extern V78B74 D_8007B0D8;
@@ -33,16 +33,16 @@ void initPlayerMotionState(s32 stateId) {
     O78B74 *motion;
     u32 block;
 
-    func_8027003C(stateId);
-    D_80045930.unk134 = stateId;
-    D_80045930.unk138 = gPlayerActor->unk10C;
+    pushPlayerContext(stateId);
+    effectRequestSlots.unk134 = stateId;
+    effectRequestSlots.unk138 = gPlayerActor->unk10C;
     D_8007AFE0.unk1 = 0;
-    func_8027206C(0xF, 0);
+    stopPlayerEffect(0xF, 0);
     gPlayerActor->unk44 |= 0x200208A;
     block = allocZeroedBlock(0x168, 2, 0);
     gPlayerActor->unk94 = block;
     gPlayerActor->unk92 = block >> 16;
-    D_8007B0C0 = motion = (O78B74 *)func_8010B5CC(gPlayerActor->unk94, gPlayerActor->unk92);
+    gFootMarker = motion = (O78B74 *)packPointerHalves(gPlayerActor->unk94, gPlayerActor->unk92);
     motion->unk0 = 4;
     D_8004EC28 = -1;
     D_8004EC84 = 0;
@@ -68,7 +68,7 @@ void initPlayerMotionState(s32 stateId) {
     { extern s16 D_2123D4; motion->unk78 = motion->unk7C; motion->unk6C = tbl[D_2123D4]; }
     motion->unk70 = D_8003188C;
     motion->unk130 = -1;
-    motion->unk3C = D_8004ED60;
+    motion->unk3C = packedWordsKind4;
     motion->unk44 = D_8004ECB8;
     motion->unk4A = 8;
     motion->unk4B = 0x32;
@@ -82,5 +82,5 @@ void initPlayerMotionState(s32 stateId) {
     D_8007B0C8 = gPlayerMotion->unk24;
     D_8007B0D8 = gPlayerMotion->unk18;
     motion->unk124 = D_278900;
-    func_8027006C();
+    popPlayerContext();
 }

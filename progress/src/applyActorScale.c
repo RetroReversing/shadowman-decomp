@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 buildObjectPoseMatrixAlt(s32, s32, s32);               /* extern */
 
-void applyActorScale(void *arg0) {
-    f32 temp_fv0f;
+/* Rebuilds the actor's pose matrix, then scales three of its fields by the actor scale at 0x30 when that scale is not 1.0. */ void applyActorScale(void *actor) {
+    f32 scale;
 
-    buildObjectPoseMatrixAlt(arg0 + 0x18, arg0 + 0x34, arg0 + 0x24);
-    temp_fv0f = (*(f32 *)((s8 *)arg0 + 0x30));
-    if (temp_fv0f != *(f32 *)0x2024B0) {
-        (*(f32 *)((s8 *)arg0 + 0x34)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x34)) * temp_fv0f);
-        (*(f32 *)((s8 *)arg0 + 0x44)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x44)) * ((*(f32 *)((s8 *)arg0 + 0x30))));
-        (*(f32 *)((s8 *)arg0 + 0x54)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x54)) * ((*(f32 *)((s8 *)arg0 + 0x30))));
+    buildObjectPoseMatrixAlt(actor + 0x18, actor + 0x34, actor + 0x24);
+    scale = (*(f32 *)((s8 *)actor + 0x30));
+    if (scale != *(f32 *)0x2024B0) {
+        (*(f32 *)((s8 *)actor + 0x34)) = (f32) ((*(f32 *)((s8 *)actor + 0x34)) * scale);
+        (*(f32 *)((s8 *)actor + 0x44)) = (f32) ((*(f32 *)((s8 *)actor + 0x44)) * ((*(f32 *)((s8 *)actor + 0x30))));
+        (*(f32 *)((s8 *)actor + 0x54)) = (f32) ((*(f32 *)((s8 *)actor + 0x54)) * ((*(f32 *)((s8 *)actor + 0x30))));
     }
 }

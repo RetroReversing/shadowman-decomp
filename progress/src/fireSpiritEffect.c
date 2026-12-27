@@ -3,9 +3,9 @@ typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent65B68;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65B68 *table; } Hdr65B68;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65B68;
 void memsetBytes(void *, s32, s32);
-s32 func_80108B30(void);
+s32 musicCueReached(void);
 s32 func_80109DB4(s32);
-s32 func_8022B114(s32, f32, f32, s32);
+s32 queueEffectMessage(s32, f32, f32, s32);
 void transformPointByMatrix(void *, s32, void *, void *);
 void sweepSegmentAgainstMesh(void *, void *, f32);
 void aimSlotAtLockOnTarget(s32, void *, void *);
@@ -18,16 +18,16 @@ extern char D_2179CC[];
 extern s8 D_80030E58;
 extern char D_80030EA8[];
 extern char D_80030EB4[];
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec65B68 *stepHeightState;
-extern Cam65B68 sweepState;
+extern Cam65B68 gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern Hdr65B68 effectMatrices;
+extern Hdr65B68 animSlotIndices;
 extern char levelTarget[];
 extern char stepperSoundPos[];
 extern f32 D_8007559C[3][3];
-extern Vec65B68 D_8007BB10;
+extern Vec65B68 gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 
 static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
@@ -52,11 +52,11 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     switch (shotIndex) {
     case 0:
         aimDir = baseA;
-        transformPointByMatrix(&effectMatrices, 9, D_80030EA8, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 9, D_80030EA8, &spawnPos);
         break;
     case 1:
         aimDir = baseB;
-        transformPointByMatrix(&effectMatrices, 0xD, D_80030EB4, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 0xD, D_80030EB4, &spawnPos);
         break;
     }
     launchSpeed = *(f32 *)0x20DEC8;
@@ -66,9 +66,9 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     if (D_800752D0 != 0) {
         spawnPos = *stepHeightState;
         addSlotMuzzleOffset(&spawnPos.x, shotIndex);
-        spawnVel.x = D_8007BB10.x - spawnPos.x;
-        spawnVel.y = D_8007BB10.y - spawnPos.y;
-        spawnVel.z = D_8007BB10.z - spawnPos.z;
+        spawnVel.x = gProbeHitPos.x - spawnPos.x;
+        spawnVel.y = gProbeHitPos.y - spawnPos.y;
+        spawnVel.z = gProbeHitPos.z - spawnPos.z;
     } else if (gPendingLockOnTargets[shotIndex] != 0) {
         aimSlotAtLockOnTarget(shotIndex, &spawnVel, &spawnPos);
         spawnVel.x *= launchSpeed;
@@ -77,17 +77,17 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     } else {
         rot65B68(&spawnVel, D_8007559C, &aimDir);
     }
-    if (!(effectMatrices.table[effectMatrices.idx].flags & 0x20)) {
+    if (!(animSlotIndices.table[animSlotIndices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
-        if (D_800458F0 != 0) {
+        if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &spawnPos, 1.0f);
         } else {
             sweepSegmentAgainstMesh(stepperSoundPos, &spawnPos, 1.0f);
         }
-        if (sweepState.active != 0) {
-            spawnPos.x = sweepState.x;
-            spawnPos.y = sweepState.y;
-            spawnPos.z = sweepState.z;
+        if (gSweepState.active != 0) {
+            spawnPos.x = gSweepState.x;
+            spawnPos.y = gSweepState.y;
+            spawnPos.z = gSweepState.z;
         }
     }
     if (spawnEffectNode(&spawnPos, &spawnVel, D_2179CC, 0, 0, 0) != 0) {
@@ -96,10 +96,10 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
         setSlotEffectFlag(shotIndex, 0);
         volume = *(f32 *)0x20DECC;
         D_80030E58 = 1;
-        func_8022B114(3, volume, volume, 0);
+        queueEffectMessage(3, volume, volume, 0);
         return;
     }
-    if (func_80108B30() == 0) {
+    if (musicCueReached() == 0) {
         func_80109DB4(1);
     }
     playSpiritSound(stepperSoundPos, 0x44);

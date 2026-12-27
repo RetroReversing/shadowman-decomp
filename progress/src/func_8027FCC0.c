@@ -16,20 +16,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023204C(f32, f32, f32);
+void findZoneAtPoint(f32, f32, f32);
 void updatePlayerDamage(void);
-void func_80270E0C(f32);
-void *func_802737A4(void);
-void func_80273E28(void);
+void addPlayerHeading(f32);
+void *getPlayerTarget(void);
+void integratePlayerMotion(void);
 void updatePlayerMoveSpeed(void);
 s32 selectPlayerState(s32, s32, s32, s32);
 s32 randomInt(void);
 void setPlayerState(u8);
-void func_80271F88(s32, s32);
-void func_802776D8(s32);
-s32 func_80277400(u8);
+void requestPlayerTargetChangeDefault(s32, s32);
+void turnPlayerToTarget(s32);
+s32 tryCompletePlayerTurn(u8);
 
-extern f32 D_8005E9E0[];
+extern f32 zoneFloorY[];
 extern void *gPlayerMotion;
 
 typedef struct {
@@ -56,7 +56,7 @@ typedef struct {
 } UpdateActor;
 
 extern UpdateActor *gPlayerActor;
-extern void *D_8007B120;
+extern void *gPlayerTarget;
 
 void func_8027FCC0(void) {
     UpdateActor *p8007AFF8;
@@ -77,15 +77,15 @@ void func_8027FCC0(void) {
 s32 __repair_result_mode;
 
     updatePlayerDamage();
-    D_8007B120 = func_802737A4();
-    if (D_8007B120 == NULL && gPlayerActor->scanTicks-- <= 0) {
+    gPlayerTarget = getPlayerTarget();
+    if (gPlayerTarget == NULL && gPlayerActor->scanTicks-- <= 0) {
         p8007AFF8 = gPlayerActor;
         p8007AFF8->scanTicks = 20;
         player_1 = gPlayerMotion;
-        func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
+        findZoneAtPoint(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
                       M2C_FIELD(player_1, f32 *, 0x2C));
         p8007AFF8 = gPlayerActor;
-        p8007AFF8->ceiling = D_8005E9E0[0] - 75.0f;
+        p8007AFF8->ceiling = zoneFloorY[0] - 75.0f;
         return;
     }
     player = gPlayerMotion;
@@ -101,19 +101,19 @@ s32 __repair_result_mode;
         return;
     case 2:
         gPlayerActor->cooldown = (f32)((randomInt() & 3) + 3);
-        if (D_8007B120 == NULL) {
-            func_80271F88(0, 0);
+        if (gPlayerTarget == NULL) {
+            requestPlayerTargetChangeDefault(0, 0);
         } else if (gPlayerActor->chaseTicks-- <= 0) {
             gPlayerActor->chaseTicks = randomInt() % 10 + 10;
             actor_1 = gPlayerActor;
-            player_2 = D_8007B120;
+            player_2 = gPlayerTarget;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
             actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
             actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);
-            func_802776D8(5);
+            turnPlayerToTarget(5);
             break;
         } else {
-            func_80271F88(1, 0);
+            requestPlayerTargetChangeDefault(1, 0);
         }
         if (--gPlayerActor->idleTicks <= 0) {
             gPlayerActor->idleTicks = 70;
@@ -141,18 +141,18 @@ s32 __repair_result_mode;
         actor_2 = gPlayerActor;
         actor_2->turn = 0;
         actor_2->turnsLeft = __repair_result_mode % 25 + 25;
-        func_80277400(25);
+        tryCompletePlayerTurn(25);
         break;
     case 3: case 15:
         if (gPlayerActor->cooldown-- <= 0.0f)
             setPlayerState(2);
-        func_80270E0C(25.0f);
+        addPlayerHeading(25.0f);
         M2C_FIELD(gPlayerMotion, f32 *, 0xC) = 0.0f;
         M2C_FIELD(gPlayerMotion, f32 *, 0x10) = 0.0f;
         M2C_FIELD(gPlayerMotion, f32 *, 0x14) = 0.0f;
         break;
     case 24:
-        func_80271F88(2, 0);
+        requestPlayerTargetChangeDefault(2, 0);
         if (gPlayerActor->pauseTicks-- <= 0)
             setPlayerState(2);
         break;
@@ -165,8 +165,8 @@ s32 __repair_result_mode;
         }
         break;
     case 20:
-        func_80271F88(1, 0);
-        func_80270E0C((f32)gPlayerActor->turn);
+        requestPlayerTargetChangeDefault(1, 0);
+        addPlayerHeading((f32)gPlayerActor->turn);
         actor_5 = gPlayerActor;
         if (actor_5->turnTicks-- <= 0) {
             actor_5->turn = actor_5->turn - actor_5->turn * 2;
@@ -176,8 +176,8 @@ s32 __repair_result_mode;
         break;
     case 23:
         gPlayerActor->chaseTicks = 0;
-        func_80271F88(1, 0);
-        func_80270E0C((f32)gPlayerActor->turn);
+        requestPlayerTargetChangeDefault(1, 0);
+        addPlayerHeading((f32)gPlayerActor->turn);
         actor_6 = gPlayerActor;
         if (actor_6->turnTicks-- <= 0) {
             actor_6->turn = actor_6->turn - actor_6->turn * 2;
@@ -186,16 +186,16 @@ s32 __repair_result_mode;
         }
         break;
     case 22:
-        func_80270E0C((f32)gPlayerActor->turn);
+        addPlayerHeading((f32)gPlayerActor->turn);
         if (gPlayerActor->turnTicks-- <= 0)
             setPlayerState(2);
         break;
     case 25:
         if (gPlayerActor->turn > 0)
-            func_80270E0C(1.0f);
+            addPlayerHeading(1.0f);
         else
-            func_80270E0C(-1.0f);
-        func_80271F88(1, 0);
+            addPlayerHeading(-1.0f);
+        requestPlayerTargetChangeDefault(1, 0);
         gPlayerActor->turn = randomInt() % 24 - 12;
         mode_1 = (randomInt() & 0xF) + 15;
         actor_7 = gPlayerActor;
@@ -205,6 +205,6 @@ s32 __repair_result_mode;
         break;
     }
     M2C_FIELD(gPlayerActor->animation, u16 *, 0x1C) |= 0x60;
-    func_80273E28();
+    integratePlayerMotion();
     updatePlayerMoveSpeed();
 }

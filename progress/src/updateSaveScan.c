@@ -39,15 +39,15 @@ typedef struct {
 } PReq;
 extern PMgr gMenuState;
 extern PReq saveRequest;
-extern u8 D_80046380[];
-extern u8 D_8005901C[];
+extern u8 saveRequestMsg[];
+extern u8 saveSendQueue[];
 extern s32 D_2D70A8[];
 s32 osRecvMesg(void *, void *, s32);
-s32 func_80116EB0(void *, void *, s32);
+s32 osSendMesg(void *, void *, s32);
 void memsetBytes(void *, s32, s32);
 s32 mapSaveStatus(s32);
 void formatSaveEntryName(void *, void *);
-u8 func_802DA654(void);
+u8 findUnusedSaveNameChar(void);
 
 /* Steps the save-file scan: asks the OS for the card status, then reads each of the 16 save entries into the menu list and reports done. */ s32 updateSaveScan(void)
 {
@@ -69,7 +69,7 @@ u8 func_802DA654(void);
       saveRequest.type = 1;
       saveRequest.unk5 = gMenuState.index;
       saveRequest.unk14 = &gMenuState.entries[gMenuState.index].state;
-      func_80116EB0(D_8005901C, D_80046380, 1);
+      osSendMesg(saveSendQueue, saveRequestMsg, 1);
       return 1;
     case 1:
       if (status == 6)
@@ -110,14 +110,14 @@ u8 func_802DA654(void);
         saveRequest.type = 2;
         saveRequest.unk10 = &gMenuState.unk400;
       }
-      func_80116EB0(D_8005901C, D_80046380, 1);
+      osSendMesg(saveSendQueue, saveRequestMsg, 1);
       return 1;
     case 2:
       if (status != 0)
         return status;
       gMenuState.mode = 3;
       gMenuState.unk3FC = gMenuState.unk400 / 256;
-      gMenuState.unk3EA = func_802DA654();
+      gMenuState.unk3EA = findUnusedSaveNameChar();
     case 3:
       return 0;
     default:

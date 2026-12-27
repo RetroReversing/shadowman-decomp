@@ -14,15 +14,15 @@ u8 image [ 4 ] ;
 u8 width , height ;
 }
 EffectTexture947 ;
-extern u8 effectMatrices [ ] ;
+extern u8 animSlotIndices [ ] ;
 extern s32 * D_80036AA8 [ ] ;
-extern EffectVector947 effectSourcePoints ;
-extern u8 effectColor [ ] ;
-extern EffectTexture947 * glowTexture [ ] ;
+extern EffectVector947 splashVelocity ;
+extern u8 gEffectColors [ ] ;
+extern EffectTexture947 * gGlowEffectHandle [ ] ;
 extern EffectVector947 * stepHeightState ;
 s32 randomInt ( void ) ;
 EffectVertex947 * allocTrailVertices ( s32 ) ;
-void func_8021E81C ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
+void allocEffectSlot ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
 void spriteAddBillboard ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
 void mtxFromAngles ( f32 * , f32 * ) ;
 void transformPointByMatrix ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
@@ -56,24 +56,24 @@ volatile f32 framePad ;
 s32 count ;
 float temp ;
 do {
-glowTexture [ 0 ] = effectGetHandle ( 0x1C ) ;
-if ( glowTexture [ 0 ] != NULL ) {
-transformPointByMatrix ( effectMatrices , * D_80036AA8 [ part ] , & effectSourcePoints , & origin ) ;
+gGlowEffectHandle [ 0 ] = effectGetHandle ( 0x1C ) ;
+if ( gGlowEffectHandle [ 0 ] != NULL ) {
+transformPointByMatrix ( animSlotIndices , * D_80036AA8 [ part ] , & splashVelocity , & origin ) ;
 count = 2 ;
 do {
 point = origin ;
 point . x += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
 point . y += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
 point . z += ( f32 ) ( randomInt ( ) % 32 - 16 ) ;
-texture_1 = glowTexture [ 0 ] ;
+texture_1 = gGlowEffectHandle [ 0 ] ;
 if ( texture_1 != NULL ) {
-spriteAddBillboard ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , texture_1 ) ;
+spriteAddBillboard ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , gEffectColors [ 0 ] , gEffectColors [ 1 ] , gEffectColors [ 2 ] , gEffectColors [ 3 ] , texture_1 ) ;
 }
 }
 while ( -- count > 0 ) ;
 }
-glowTexture [ 0 ] = effectGetHandle ( 2 ) ;
-if ( glowTexture [ 0 ] == NULL ) return ;
+gGlowEffectHandle [ 0 ] = effectGetHandle ( 2 ) ;
+if ( gGlowEffectHandle [ 0 ] == NULL ) return ;
 vertex = allocTrailVertices ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
@@ -115,7 +115,7 @@ end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
 end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
 z = rotated . z ;
 camera_z = camera -> z ;
-texture_2 = glowTexture [ 0 ] ;
+texture_2 = gGlowEffectHandle [ 0 ] ;
 z -= camera_z ;
 end -> z = ( s32 ) z ;
 }
@@ -148,7 +148,7 @@ end [ 0 ] . s = texture_2 -> width << 6 ;
 end [ 0 ] . t = texture_2 -> height << 6 ;
 end [ 0 ] . color = 0xFFFFFF80 ;
 if ( texture_2 != NULL ) {
-func_8021E81C ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
+allocEffectSlot ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
 }
 count -- ;
 vertex += 4 ;

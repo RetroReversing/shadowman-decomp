@@ -12,24 +12,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80239398();
-s32 func_80261408();
+void *appendToPointList();
+s32 getPointListTable();
 extern char D_10954C[];
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 
-void queueSpawnRecord(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Queues a spawn record on the active model's point list when spawnId is in range and spawnData is set, storing the spawn data, id, parameter and flags in the new record. */ void queueSpawnRecord(s32 spawnData, s16 spawnId, s16 spawnParam, s8 spawnFlags) {
+    void *record;
+    void *recordFields;
 
-    if (((u32) (arg1 & 0xFFFF) < 0x1FFU)) {
-        if ((arg0 != 0)) {
-            temp_v0 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), 0, 0, D_10954C, 0x10);
-            M2C_FIELD(temp_v0, s32 *, 8) = arg0;
-            temp_v0_2 = temp_v0 + 8;
-            M2C_FIELD(temp_v0_2, s16 *, 4) = 0;
-            M2C_FIELD(temp_v0_2, s16 *, 6) = arg2;
-            M2C_FIELD(temp_v0_2, s16 *, 0xC) = arg1;
-            M2C_FIELD(temp_v0_2, s8 *, 0xE) = arg3;
+    if (((u32) (spawnId & 0xFFFF) < 0x1FFU)) {
+        if ((spawnData != 0)) {
+            record = appendToPointList(*(s32 *)((activeModelSlot * 4) + getPointListTable()), 0, 0, D_10954C, 0x10);
+            M2C_FIELD(record, s32 *, 8) = spawnData;
+            recordFields = record + 8;
+            M2C_FIELD(recordFields, s16 *, 4) = 0;
+            M2C_FIELD(recordFields, s16 *, 6) = spawnParam;
+            M2C_FIELD(recordFields, s16 *, 0xC) = spawnId;
+            M2C_FIELD(recordFields, s8 *, 0xE) = spawnFlags;
         }
     }
 }

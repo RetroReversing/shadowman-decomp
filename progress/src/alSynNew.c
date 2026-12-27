@@ -3270,7 +3270,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_80113200(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *initSynFxSlot(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4027,7 +4027,7 @@ typedef struct {
 void    alLoadNew(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);
 Acmd    *alAdpcmPull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 Acmd    *alRaw16Pull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
-s32     func_80119E54(void *filter, s32 paramID, void *param);
+s32     loadFilterSetParam(void *filter, s32 paramID, void *param);
 
 typedef struct ALResampler_s {
     ALFilter            filter;
@@ -4092,7 +4092,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80112280(void *filter, s32 paramID, void *param);
+s32     mixBusAddSource(void *filter, s32 paramID, void *param);
 
 
 
@@ -4108,9 +4108,9 @@ void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32     func_80110C1C(void *filter, s32 paramID, void *param);
 
-void    func_8011124C(ALResampler *r, ALHeap *hp);
+void    initResampler(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32     func_80112470(void *f, s32 paramID, void *param);
+s32     resampleFilterSetParam(void *f, s32 paramID, void *param);
 
 typedef struct ALSave_s {
     ALFilter            filter;
@@ -4146,9 +4146,9 @@ typedef struct ALEnvMixer_s {
     s32                 motion;
 } ALEnvMixer;
 
-void    func_8011131C(ALEnvMixer *e, ALHeap *hp);
+void    initEnvmixer(ALEnvMixer *e, ALHeap *hp);
 Acmd    *alEnvmixerPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32     func_80111EF8(void *filter, s32 paramID, void *param);
+s32     handleSynthEvent(void *filter, s32 paramID, void *param);
 
 
  
@@ -4186,8 +4186,8 @@ typedef struct PVoice_s {
 
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -4232,8 +4232,8 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
 ALParam *__allocParam();
 void __freeParam(ALParam *param);
-void _collectPVoices(ALSynth *drvr);
-void _freePVoice(ALSynth *drvr, PVoice *pvoice);
+void collectPVoices(ALSynth *drvr);
+void freePVoice(ALSynth *drvr, PVoice *pvoice);
  
 
 
@@ -4291,12 +4291,12 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
          
 
 
-        func_80113200(drvr, 0, c, hp);
+        initSynFxSlot(drvr, 0, c, hp);
     } else
          
 
 
-    	func_80112280(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	mixBusAddSource(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
      
 
@@ -4315,13 +4315,13 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         pv->vvoice = 0;
 
         alLoadNew(&pv->decoder, drvr->dma, hp);
-        func_80119E54(&pv->decoder, AL_FILTER_SET_SOURCE, 0);
+        loadFilterSetParam(&pv->decoder, AL_FILTER_SET_SOURCE, 0);
 
-        func_8011124C(&pv->resampler, hp);
-        func_80112470(&pv->resampler, AL_FILTER_SET_SOURCE, &pv->decoder);
+        initResampler(&pv->resampler, hp);
+        resampleFilterSetParam(&pv->resampler, AL_FILTER_SET_SOURCE, &pv->decoder);
 
-        func_8011131C(&pv->envmixer, hp);
-        func_80111EF8(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
+        initEnvmixer(&pv->envmixer, hp);
+        handleSynthEvent(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
         func_80110C1C(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
 

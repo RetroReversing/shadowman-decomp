@@ -1,13 +1,13 @@
-s32 func_80108AAC(s32, s32, s32);
-s32 func_80108B30();
+s32 queueSoundWithPan(s32, s32, s32);
+s32 musicCueReached();
 s32 randomInt();
 s32 queueEffectRequest(void *, s32, s32, s32, s32, s32);
 s32 gameFlagIsSet(s32);
-s32 func_802D2180(void *);
+s32 updateFragmentVariant(void *);
 extern s32 D_80033CE0;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern void *gPlayerMotion;
-extern void *D_8007AF84;
+extern void *matrixBank;
 extern void *gPlayerActor;
 typedef struct {
   unsigned char pad_0[24];
@@ -27,11 +27,11 @@ typedef struct {
   s16 timer;
   s32 randomRoll;
   void *actor;
-  if (D_800458F0 == 1)
+  if (spawnTriggersDisabled == 1)
   {
-    func_802D2180(gPlayerMotion);
+    updateFragmentVariant(gPlayerMotion);
   }
-  if (D_800458F0 == 0)
+  if (spawnTriggersDisabled == 0)
   {
     if (D_80033CE0 != 0)
     {
@@ -43,7 +43,7 @@ typedef struct {
     ((__repair_record_D_8006A4FC *) gPlayerMotion)->field_1C = (groundY = *((f32 *) 0x214EC0));
     if (gameFlagIsSet(0x20) != 0)
     {
-      if ((*((s16 *) (((char *) D_8007AF84) + 4))) != 3)
+      if ((*((s16 *) (((char *) matrixBank) + 4))) != 3)
       {
         queueEffectRequest(gPlayerMotion, *((s32 *) (((char *) gPlayerActor) + 0x10C)), 3, 0, 0, 2);
       }
@@ -58,7 +58,7 @@ typedef struct {
     actor = gPlayerActor;
     if ((*((s16 *) (((char *) actor) + 0x9C))) > 0)
     {
-      if (func_80108B30() == 0)
+      if (musicCueReached() == 0)
       {
         timer = ((u16) (*((s16 *) (((char *) gPlayerActor) + 0x9C)))) - 1;
         *((s16 *) (((char *) gPlayerActor) + 0x9C)) = timer;
@@ -81,12 +81,12 @@ typedef struct {
             if (randomRoll == 1)
             {
               soundId = 7;
-              func_80108AAC(soundId, 0x3F, 0x7FFF);
+              queueSoundWithPan(soundId, 0x3F, 0x7FFF);
             }
           }
           else
           {
-            func_80108AAC(soundId, 0x3F, 0x7FFF);
+            queueSoundWithPan(soundId, 0x3F, 0x7FFF);
           }
         }
       }
@@ -106,9 +106,9 @@ typedef struct {
   if ((*((u16 *) (((char *) gPlayerActor) + 0x1C))) != 0)
   {
     *((u16 *) (((char *) gPlayerActor) + 0x1C)) = 0U;
-    if (func_80108B30() == 0)
+    if (musicCueReached() == 0)
     {
-      func_80108AAC(8, 0x3F, 0x7FFF);
+      queueSoundWithPan(8, 0x3F, 0x7FFF);
     }
   }
 }

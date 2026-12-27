@@ -1,32 +1,32 @@
-s32 func_802244AC(void *, s32);
-s32 func_802383C0(void);
-s32 func_802397D0(s32);
-s32 func_8023981C(s32);
-s32 func_802398C8(s32, void *, s32);
-s32 func_8023B83C(void *);
-extern s32 glowTexture;
+s32 drawObjectModel(void *, s32);
+s32 setupObjectLighting(void);
+s32 pushMatrixStack(s32);
+s32 popMatrixStack(s32);
+s32 concatTransforms(s32, void *, s32);
+s32 updateObjectAnchorPoint(void *);
+extern s32 gGlowEffectHandle;
 extern s32 stepHeightState;
 
-void renderObject(void *arg0) {
+/* Draws one object: sets up its lighting when flagged, pushes the step-height matrix, combines the object's transform into it, updates its anchor, latches its glow handle, draws the model in the layer its flag selects, then pops the matrix. */ void renderObject(void *obj) {
     s32 temp_a0;
     
-    s32 flag;
+    s32 layerBit;
 
-    if (*(u16 *)((char *)(*(void **)((char *)arg0 + 0x64)) + 0x3C) & 8) {
-        func_802383C0();
+    if (*(u16 *)((char *)(*(void **)((char *)obj + 0x64)) + 0x3C) & 8) {
+        setupObjectLighting();
     }
-    func_802397D0(stepHeightState + 0x3C);
+    pushMatrixStack(stepHeightState + 0x3C);
     temp_a0 = stepHeightState;
     temp_a0 += 0x3C;
-    func_802398C8(temp_a0, (char *)arg0 + 0x34, temp_a0);
-    func_8023B83C(arg0);
-    flag = *(u16 *)((char *)arg0 + 0x78) & 2;
-    temp_a0 = *(s32 *)((char *)arg0 + 0x80);
-    glowTexture = temp_a0;
-    if (flag) {
-        func_802244AC(arg0, 1);
+    concatTransforms(temp_a0, (char *)obj + 0x34, temp_a0);
+    updateObjectAnchorPoint(obj);
+    layerBit = *(u16 *)((char *)obj + 0x78) & 2;
+    temp_a0 = *(s32 *)((char *)obj + 0x80);
+    gGlowEffectHandle = temp_a0;
+    if (layerBit) {
+        drawObjectModel(obj, 1);
     } else {
-        func_802244AC(arg0, 0);
+        drawObjectModel(obj, 0);
     }
-    func_8023981C(stepHeightState + 0x3C);
+    popMatrixStack(stepHeightState + 0x3C);
 }

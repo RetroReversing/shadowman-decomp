@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playPositionalSound(M2C_UNK, s32, M2C_UNK);       /* extern */
-extern s32 D_8002DC88;
+extern s32 gFragState;
 
 void func_8024FF78(void *arg0) {
     playPositionalSound(-1, M2C_FIELD(arg0, s32 *, 8) + 0x24, 0);
-    D_8002DC88 = 1;
+    gFragState = 1;
 }

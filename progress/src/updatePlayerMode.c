@@ -39,15 +39,15 @@ s32 playPositionalSound(s16, Vec3 *, s32);
 s32 randomInt(void);
 void setPlayerState(u8);
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
-void func_80270E0C(f32);
+void addPlayerHeading(f32);
 void updatePlayerDamage(void);
-u8 func_80272144(f32, u8);
+u8 setPlayerStateIfInRange(f32, u8);
 void selectPlayerState(s32, s32, s32, s32);
-void func_802776D8(u8);
-u8 func_8029001C(void);
-void func_80290098(f32);
-void func_80290320(void);
-void func_8029045C(void);
+void turnPlayerToTarget(u8);
+u8 isLevelTargetBlocked(void);
+void advancePlayerMotion(f32);
+void scatterPlayerAroundBase(void);
+void startPlayerTurn(void);
 
 extern Player *gPlayerActor;
 extern Obj *gPlayerMotion;
@@ -81,7 +81,7 @@ extern Obj levelTarget;
         break;
     case 1:
         if (gPlayerActor->field38 == 1) {
-            if (func_80272144(1000.0f, 1) != 0 && func_8029001C() == 0) {
+            if (setPlayerStateIfInRange(1000.0f, 1) != 0 && isLevelTargetBlocked() == 0) {
                 setPlayerState(0x14);
             }
         } else {
@@ -100,7 +100,7 @@ extern Obj levelTarget;
             angle -= 360.0f;
         }
         gPlayerMotion->angle = angle;
-        func_802776D8(gPlayerActor->mode);
+        turnPlayerToTarget(gPlayerActor->mode);
         gPlayerActor->fieldAC = 0x32;
         gPlayerActor->fieldAA = 0xFA;
         gPlayerActor->fieldA0 = 0xC8;
@@ -110,7 +110,7 @@ extern Obj levelTarget;
     case 2:
         if (gPlayerActor->fieldAC != 0) {
             gPlayerActor->fieldAC--;
-            func_80270E0C((s8)gPlayerActor->field9C);
+            addPlayerHeading((s8)gPlayerActor->field9C);
         }
         if (gPlayerActor->fieldA4 != 0) {
             gPlayerActor->fieldA4--;
@@ -145,15 +145,15 @@ extern Obj levelTarget;
         if (sqDistanceWithin(gPlayerActor->home.x, gPlayerActor->home.y, gPlayerActor->home.z, gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z, 200.0f) != -1.0f || gPlayerActor->fieldA0 <= 0) {
             gPlayerActor->field38 = 0;
             if (gPlayerActor->field90 == 0) {
-                func_80290320();
+                scatterPlayerAroundBase();
             } else {
-                func_8029045C();
+                startPlayerTurn();
             }
         }
         if (gPlayerActor->field38 == 1) {
-            func_80290098(25.0f);
+            advancePlayerMotion(25.0f);
         } else {
-            func_80290098(17.0f);
+            advancePlayerMotion(17.0f);
         }
         gPlayerActor->field9A = 0;
         break;

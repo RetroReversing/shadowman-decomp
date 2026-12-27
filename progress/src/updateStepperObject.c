@@ -39,7 +39,7 @@ void updateStepperObject(Arg8024FB70 *ctx) {
         }
         break;
     case 4:
-        step = -(gFragVelocityScale * *(f32 *)0x203160);
+        step = -(gMotionStep * *(f32 *)0x203160);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;
@@ -58,7 +58,7 @@ void updateStepperObject(Arg8024FB70 *ctx) {
         }
         break;
     case 6:
-        step = -(gFragVelocityScale * 2.0f);
+        step = -(gMotionStep * 2.0f);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;

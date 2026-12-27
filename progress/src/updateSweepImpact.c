@@ -7,13 +7,13 @@ typedef struct { M0AED58 *unk0; M1AED58 *unk4; BAED58 *unk8; } AAED58;
 f32 func_8011B7E0(f32, f32);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8025DAB8(f32 *, void *);
+void buildRotationMatrixFromAngles(f32 *, void *);
 void spawnEffect(s32, VAED58 *, void *, f32, f32, s32);
-void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
+void spawnKeyedParticle(VAED58 *, void *, f32 *, void *, void *, void *, f32);
 void playTableSound(OAED58 *, s32);
 void runSweepHandler(OAED58 *, AAED58 *);
 void updateSweepHitState(void *, BAED58 *, OAED58 *);
-extern u8 effectSourcePoints[];
+extern u8 splashVelocity[];
 extern u8 D_80036DFC[];
 extern u8 D_8007BD5C;
 
@@ -51,14 +51,14 @@ void updateSweepImpact(OAED58 *obj, s32 phase, AAED58 *ctx) {
         ang[0] = func_8011B7E0(__builtin_sqrtf(n[0] * n[0] + n[2] * n[2]), -n[1]);
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
-        func_8025DAB8(ang, mtx);
-        func_8029C7DC(&obj->unk54, effectSourcePoints, ang, effectSourcePoints, effectSourcePoints, D_80036DFC, 16.0f);
+        buildRotationMatrixFromAngles(ang, mtx);
+        spawnKeyedParticle(&obj->unk54, splashVelocity, ang, splashVelocity, splashVelocity, D_80036DFC, 16.0f);
     }
     i = 0;
     spread = 75.0f;
     lifeStep = 0.15f;
     sizeBase = 2.0f;
-    spawnEffect(0x29, &obj->unk54, effectSourcePoints, 8.0f, randomFloatUpTo(lifeStep) + lifeStep, 1);
+    spawnEffect(0x29, &obj->unk54, splashVelocity, 8.0f, randomFloatUpTo(lifeStep) + lifeStep, 1);
     lifeBase = lifeStep;
     do {
         pos = obj->unk54;
@@ -66,7 +66,7 @@ void updateSweepImpact(OAED58 *obj, s32 phase, AAED58 *ctx) {
         pos.y += randomFloatRange(spread);
         pos.z += randomFloatRange(spread);
         lifeStep = randomFloatUpTo(4.0f) + sizeBase;
-        spawnEffect(0x29, &pos, effectSourcePoints, lifeStep, randomFloatUpTo(0.45f) + lifeBase, 1);
+        spawnEffect(0x29, &pos, splashVelocity, lifeStep, randomFloatUpTo(0.45f) + lifeBase, 1);
         i++;
     } while (i < 6);
 }

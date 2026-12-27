@@ -15,7 +15,7 @@ typedef struct {
     s8 unk73;
 } Rec802A3AD0;
 
-extern V3_802A3AD0 effectSourcePoints;
+extern V3_802A3AD0 splashVelocity;
 extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
@@ -41,7 +41,7 @@ Rec802A3AD0 *spawnPuff(s32 origin)
         zero = 0.0f;
         puff->unk2C = zero;
         puff->unk24 = zero;
-        puff->vel = effectSourcePoints;
+        puff->vel = splashVelocity;
         scratch = allocZeroed(0x9C, 2, 0);
         puff->unk44 = scratch;
         if (scratch != NULL) {

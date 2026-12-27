@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x3C]; s8 unk3C; u8 pad3D[3]; u8 unk40; u8 pad41[3]; s3
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x14]; f32 unk14; f32 unk18; u8 pad1C[0x14]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern f32 playerTurnDelta(void);
-extern void func_802776D8(s32);
+extern void turnPlayerToTarget(s32);
 extern void setPlayerAimLine(Vec, Vec, f32);
 extern Weapon gWeaponTable[];
 extern Camera *gPlayerMotion;
@@ -30,7 +30,7 @@ s32 updatePlayerAim(u8 stateArg, f32 aimDist) {
     turnDelta = playerTurnDelta();
     if (aimDist * aimDist < aimRangeSq) gPlayerSweepFraction = *(f32 *)0x213EEC;
     if (gPlayerSweepFraction > 0.0f || turnDelta < D_8007B008[1] || D_8007B010 < turnDelta) {
-        { func_802776D8(stateArg); }
+        { turnPlayerToTarget(stateArg); }
         gPlayerActor->unk6C = *(f32 *)0x213EF0;
         gPlayerActor->unk44 &= ~0x400;
         gPlayerActor->unk3C = 2;

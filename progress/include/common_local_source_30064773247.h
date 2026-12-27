@@ -38,7 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;

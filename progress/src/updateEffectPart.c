@@ -49,11 +49,11 @@ typedef struct
 } Info_9CD30;
 extern Timer_9CD30 pendingLevel;
 extern Info_9CD30 effectPartTexTable[];
-void func_802972BC(Obj_9CD30 *);
+void stepObjectWithSweep(Obj_9CD30 *);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, s32);
-void func_8025DAB8(Vec_9CD30 *, f32 (*)[3]);
-void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
+void buildRotationMatrixFromAngles(Vec_9CD30 *, f32 (*)[3]);
+void mtxMultiply3x3(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void drawEffectObject(Draw_9CD30 *, s32, s32, s32);
 
@@ -70,7 +70,7 @@ void updateEffectPart(Obj_9CD30 *obj)
   }
   if (obj->state == 0)
   {
-    func_802972BC(obj);
+    stepObjectWithSweep(obj);
     obj->vy -= pendingLevel.dt * (*((f32 *) 0x215C70));
   }
   else
@@ -110,7 +110,7 @@ void updateEffectPart(Obj_9CD30 *obj)
       d.alpha = alphaBits;
     }
     d.scale = obj->scale;
-    func_8025DAB8(&d.rot, d.mtx); } while (0);
+    buildRotationMatrixFromAngles(&d.rot, d.mtx); } while (0);
     if (obj->state != 2)
     {
       drawEffectObject(&d, 2, 4, -1);
@@ -125,7 +125,7 @@ void updateEffectPart(Obj_9CD30 *obj)
       m[0][0] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
       m[1][1] = *((f32 *) 0x215C84);
       m[2][2] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
-      func_80239974(d.mtx, m, d.mtx);
+      mtxMultiply3x3(d.mtx, m, d.mtx);
       d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
       func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
       drawEffectObject(&d, 6, 6, -1);

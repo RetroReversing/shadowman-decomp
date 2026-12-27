@@ -13,12 +13,12 @@ typedef struct
 } InputState;
 extern InputState gControllerState;
 extern u8 D_25D6EC[];
-extern u8 *D_80052778[];
-extern s32 D_800753E4[];
-extern u16 D_8006A4D0[];
-extern volatile f32 D_8002D410;
+extern u8 *gSpeechScriptBase[];
+extern s32 activeCameraMode[];
+extern u16 gCurrentRecord[];
+extern volatile f32 gLevelTargetMoveScale;
 extern volatile f32 D_8002D414;
-extern volatile f32 D_8002D418;
+extern volatile f32 gEffectTime;
 extern volatile f32 D_8002D41C;
 extern u32 gInputFlags;
 extern u32 gInputPressed;
@@ -29,17 +29,17 @@ extern u32 gInputPressed;
   s8 value;
   f32 zero;
   u32 previous;
-  if (D_800753E4[0] == 2)
+  if (activeCameraMode[0] == 2)
   {
-    index = D_80052778[0] == D_25D6EC;
+    index = gSpeechScriptBase[0] == D_25D6EC;
   }
   value = gControllerState.axes[(u8) index].y;
   if (value >= 31)
   {
-    volatile f32 *axis = &D_8002D418;
+    volatile f32 *axis = &gEffectTime;
     flags = 1;
     *axis = (value < 75) ? (((f32) value) - CF(0x2025bc)) : (CF(0x2025c0));
-    D_8002D418 *= CF(0x2025c4);
+    gEffectTime *= CF(0x2025c4);
   }
   value = gControllerState.axes[(u8) index].y;
   if (value < (-30))
@@ -52,10 +52,10 @@ extern u32 gInputPressed;
   value = gControllerState.axes[(u8) index].x;
   if (value < (-30))
   {
-    volatile f32 *axis = &D_8002D410;
+    volatile f32 *axis = &gLevelTargetMoveScale;
     flags |= 4;
     *axis = (value >= (-74)) ? (((f32) value) + CF(0x2025d4)) : (CF(0x2025d8));
-    D_8002D410 *= CF(0x2025dc);
+    gLevelTargetMoveScale *= CF(0x2025dc);
   }
   value = gControllerState.axes[(u8) index].x;
   if (value >= 31)
@@ -65,63 +65,63 @@ extern u32 gInputPressed;
     *axis = (value < 75) ? (((f32) value) - CF(0x2025e0)) : (CF(0x2025e4));
     D_8002D414 *= CF(0x2025e8);
   }
-  if ((D_8006A4D0[5] != 0) && (gControllerState.buttons[index] & D_8006A4D0[5]))
+  if ((gCurrentRecord[5] != 0) && (gControllerState.buttons[index] & gCurrentRecord[5]))
   {
     flags |= 0x8000;
   }
-  if ((D_8006A4D0[4] != 0) && (gControllerState.buttons[index] & D_8006A4D0[4]))
+  if ((gCurrentRecord[4] != 0) && (gControllerState.buttons[index] & gCurrentRecord[4]))
   {
     flags |= 0x40;
   }
-  if ((D_8006A4D0[6] != 0) && (gControllerState.buttons[index] & D_8006A4D0[6]))
+  if ((gCurrentRecord[6] != 0) && (gControllerState.buttons[index] & gCurrentRecord[6]))
   {
     flags |= 0x400;
   }
-  if ((D_8006A4D0[7] != 0) && (gControllerState.buttons[index] & D_8006A4D0[7]))
+  if ((gCurrentRecord[7] != 0) && (gControllerState.buttons[index] & gCurrentRecord[7]))
   {
     flags |= 0x2000;
   }
-  if ((D_8006A4D0[1] != 0) && (gControllerState.buttons[index] & D_8006A4D0[1]))
+  if ((gCurrentRecord[1] != 0) && (gControllerState.buttons[index] & gCurrentRecord[1]))
   {
     flags |= 0x20;
   }
-  if ((D_8006A4D0[2] != 0) && (gControllerState.buttons[index] & D_8006A4D0[2]))
+  if ((gCurrentRecord[2] != 0) && (gControllerState.buttons[index] & gCurrentRecord[2]))
   {
     flags |= 0x800000;
   }
-  if ((D_8006A4D0[3] != 0) && (gControllerState.buttons[index] & D_8006A4D0[3]))
+  if ((gCurrentRecord[3] != 0) && (gControllerState.buttons[index] & gCurrentRecord[3]))
   {
     flags |= 0x1000000;
   }
-  if ((D_8006A4D0[8] != 0) && (gControllerState.buttons[index] & D_8006A4D0[8]))
+  if ((gCurrentRecord[8] != 0) && (gControllerState.buttons[index] & gCurrentRecord[8]))
   {
     flags |= 0x100;
   }
-  if ((D_8006A4D0[9] != 0) && (gControllerState.buttons[index] & D_8006A4D0[9]))
+  if ((gCurrentRecord[9] != 0) && (gControllerState.buttons[index] & gCurrentRecord[9]))
   {
     flags |= 0x200;
   }
-  if ((D_8006A4D0[0] != 0) && (gControllerState.buttons[index] & D_8006A4D0[0]))
+  if ((gCurrentRecord[0] != 0) && (gControllerState.buttons[index] & gCurrentRecord[0]))
   {
     flags |= 0x80;
   }
-  if ((D_8006A4D0[12] != 0) && (gControllerState.buttons[index] & D_8006A4D0[12]))
+  if ((gCurrentRecord[12] != 0) && (gControllerState.buttons[index] & gCurrentRecord[12]))
   {
     flags |= 0x40000;
   }
-  if ((D_8006A4D0[13] != 0) && (gControllerState.buttons[index] & D_8006A4D0[13]))
+  if ((gCurrentRecord[13] != 0) && (gControllerState.buttons[index] & gCurrentRecord[13]))
   {
     flags |= 0x80000;
   }
-  if ((D_8006A4D0[10] != 0) && (gControllerState.buttons[index] & D_8006A4D0[10]))
+  if ((gCurrentRecord[10] != 0) && (gControllerState.buttons[index] & gCurrentRecord[10]))
   {
     flags |= 0x10000;
   }
-  if ((D_8006A4D0[11] != 0) && (gControllerState.buttons[index] & D_8006A4D0[11]))
+  if ((gCurrentRecord[11] != 0) && (gControllerState.buttons[index] & gCurrentRecord[11]))
   {
     flags |= 0x20000;
   }
-  if ((D_8006A4D0[14] != 0) && (gControllerState.buttons[index] & D_8006A4D0[14]))
+  if ((gCurrentRecord[14] != 0) && (gControllerState.buttons[index] & gCurrentRecord[14]))
   {
     flags |= 0x100000;
   }
@@ -129,13 +129,13 @@ extern u32 gInputPressed;
   {
     flags |= 0x4000;
   }
-  if (D_80052778[0] != D_25D6EC)
+  if (gSpeechScriptBase[0] != D_25D6EC)
   {
     zero = CF(0x2025EC);
     D_8002D41C = zero;
-    D_8002D418 = zero;
+    gEffectTime = zero;
     D_8002D414 = zero;
-    D_8002D410 = zero;
+    gLevelTargetMoveScale = zero;
   }
   previous = gInputFlags;
   gInputFlags = flags;

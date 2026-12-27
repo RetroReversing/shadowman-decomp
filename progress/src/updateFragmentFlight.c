@@ -34,9 +34,9 @@ s32 playPositionalSound(s32, void *, s32);
 s32 queuePointEffect(void *, s32, s32);
 s32 setGameFlag(s32);
 s32 gameFlagIsSet(s32);
-extern s32 D_80052768;
+extern s32 musicTime;
 extern s32 gFragTimeSteps[];
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 /* Moves a flying fragment: sets its launch direction from the source vector, accelerates it while in flight, then wraps its position inside the world bounds. */
 void updateFragmentFlight(Arg_D8FC *arg0) {
@@ -82,7 +82,7 @@ void updateFragmentFlight(Arg_D8FC *arg0) {
             setGameFlag(0x8F);
         sound:
             if (arg0->m14 == 0x168) {
-                if (D_80052768 >= 0x1F) {
+                if (musicTime >= 0x1F) {
                     playPositionalSound(0x1CB, &obj->m24, 0);
                 }
                 queuePointEffect(&obj->m24, 0x7F, 0x1CA);
@@ -115,9 +115,9 @@ void updateFragmentFlight(Arg_D8FC *arg0) {
         }
         break;
     case 3:
-        obj->pos.x += gFragVelocityScale * st->vel.x;
-        obj->pos.y += gFragVelocityScale * st->vel.y;
-        obj->pos.z += gFragVelocityScale * st->vel.z;
+        obj->pos.x += gMotionStep * st->vel.x;
+        obj->pos.y += gMotionStep * st->vel.y;
+        obj->pos.z += gMotionStep * st->vel.z;
         break;
     }
     coord = obj->pos.x;

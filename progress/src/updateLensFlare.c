@@ -38,11 +38,11 @@ typedef struct {
 
 extern s32 gFragTimeSteps[];
 extern FlareCamera *stepHeightState;
-extern s32 glowTexture;
-extern u32 D_8007BB20;
-extern FlareEntry *D_8007BAFC;
+extern s32 gGlowEffectHandle;
+extern u32 gLensFlareCount;
+extern FlareEntry *gLensFlareEntries;
 
-s32 func_80232BD8(FlareVec3 *, f32, s32);
+s32 isSphereInBoxList(FlareVec3 *, f32, s32);
 s32 effectGetHandle(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
@@ -62,16 +62,16 @@ out[2] = s;
 static inline void copy(f32 *out, f32 *in) { out[0] = in[0]; out[1] = in[1]; out[2] = in[2]; }
 static inline f32 lengthSq(f32 *v) { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
 static inline void add(f32 *v, f32 *s, FlareSource *source) {
-    D_8007BAFC[D_8007BB20].view.x = v[0];
-    D_8007BAFC[D_8007BB20].view.y = v[1];
-    D_8007BAFC[D_8007BB20].view.z = v[2];
-    D_8007BAFC[D_8007BB20].distanceSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-    D_8007BAFC[D_8007BB20].screen.x = s[0];
-    D_8007BAFC[D_8007BB20].screen.y = s[1];
-    D_8007BAFC[D_8007BB20].screen.z = s[2];
-    D_8007BAFC[D_8007BB20].weight = 1.0f;
-    D_8007BAFC[D_8007BB20].source = source;
-    D_8007BB20++;
+    gLensFlareEntries[gLensFlareCount].view.x = v[0];
+    gLensFlareEntries[gLensFlareCount].view.y = v[1];
+    gLensFlareEntries[gLensFlareCount].view.z = v[2];
+    gLensFlareEntries[gLensFlareCount].distanceSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    gLensFlareEntries[gLensFlareCount].screen.x = s[0];
+    gLensFlareEntries[gLensFlareCount].screen.y = s[1];
+    gLensFlareEntries[gLensFlareCount].screen.z = s[2];
+    gLensFlareEntries[gLensFlareCount].weight = 1.0f;
+    gLensFlareEntries[gLensFlareCount].source = source;
+    gLensFlareCount++;
 }
 /* Updates one lens flare: refreshes its visibility, fades its brightness, queues it for drawing
  * and adds a billboard when it is on screen. */
@@ -87,10 +87,10 @@ void updateLensFlare(FlareSource *source) {
     pos = source->pos;
     cameraPos = stepHeightState->pos;
     source->timer -= 1.0f;
-    if (D_8007BB20 < 50) {
+    if (gLensFlareCount < 50) {
         if (source->timer <= 0.0f) {
             source->timer = 8.0f;
-            source->visible = func_80232BD8(&pos, 170.0f, 7) != 0;
+            source->visible = isSphereInBoxList(&pos, 170.0f, 7) != 0;
         }
         if (source->brightness != 0.0f || source->visible != 0) {
             transform(&viewPos.x, &source->pos.x, stepHeightState->view);
@@ -113,8 +113,8 @@ void updateLensFlare(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        glowTexture = effectGetHandle(7);
-        if (glowTexture != 0) {
+        gGlowEffectHandle = effectGetHandle(7);
+        if (gGlowEffectHandle != 0) {
             pos.x -= stepHeightState->pos.x;
             pos.y -= stepHeightState->pos.y;
             pos.z -= stepHeightState->pos.z;
@@ -129,7 +129,7 @@ void updateLensFlare(FlareSource *source) {
                 spriteAddBillboard(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
                               source->size * source->brightness * 0.25f,
                               source->red, source->green, source->blue,
-                              alpha & 0xFF, glowTexture);
+                              alpha & 0xFF, gGlowEffectHandle);
             }
         }
     }

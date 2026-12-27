@@ -20,10 +20,10 @@ void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Textur
 s32 drawTexturedPolyStrip(void *, u32, s32, void *, void *);
 void transformPointByMatrix(void *, s32, Vec3f *, Vec3f *);
 s32 effectGetHandle(s32);
-extern Texture *glowTexture;
-extern Vec3f effectSourcePoints;
+extern Texture *gGlowEffectHandle;
+extern Vec3f splashVelocity;
 extern Texture D_80036B9C;
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 extern GameState pendingLevel;
 
 void func_802A2E54(Spark *arg0) {
@@ -45,7 +45,7 @@ void func_802A2E54(Spark *arg0) {
     f32 life;
     f32 alphaStep;
 
-    transformPointByMatrix(effectMatrices, arg0->bone, &effectSourcePoints, &pos);
+    transformPointByMatrix(animSlotIndices, arg0->bone, &splashVelocity, &pos);
     arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * pendingLevel.dt;
     arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * pendingLevel.dt;
     arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * pendingLevel.dt;
@@ -60,11 +60,11 @@ void func_802A2E54(Spark *arg0) {
     arg0->vel.y *= 0.85f / pendingLevel.dt;
     arg0->vel.z *= 0.85f / pendingLevel.dt;
     tex = (Texture *)effectGetHandle(0x17);
-    glowTexture = tex;
+    gGlowEffectHandle = tex;
     if (tex != NULL) {
         spriteAddBillboard(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
-    glowTexture = &D_80036B9C;
+    gGlowEffectHandle = &D_80036B9C;
     trail = arg0->trail;
     if (trail != NULL) {
         if (trail->head-- == 0) {
@@ -76,8 +76,8 @@ void func_802A2E54(Spark *arg0) {
             trail->count = 15;
         }
         if (trail->count >= 2) {
-            glowTexture = (Texture *)effectGetHandle(0x18);
-            if (glowTexture != NULL) {
+            gGlowEffectHandle = (Texture *)effectGetHandle(0x18);
+            if (gGlowEffectHandle != NULL) {
                 verts = allocTrailVertices(trail->count * 4);
                 if (verts != NULL) {
                     size = 6.0f;
@@ -140,22 +140,22 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         verts[count].b = 0x93;
                         verts[count].a = alpha0;
                         verts[count + 1].flag = 0;
-                        verts[count + 1].s = glowTexture->width << 6;
+                        verts[count + 1].s = gGlowEffectHandle->width << 6;
                         verts[count + 1].t = 0;
                         verts[count + 1].r = 0xE3;
                         verts[count + 1].g = 0x96;
                         verts[count + 1].b = 0x93;
                         verts[count + 1].a = alpha0;
                         verts[count + 2].flag = 0;
-                        verts[count + 2].s = glowTexture->width << 6;
-                        verts[count + 2].t = glowTexture->height << 6;
+                        verts[count + 2].s = gGlowEffectHandle->width << 6;
+                        verts[count + 2].t = gGlowEffectHandle->height << 6;
                         verts[count + 2].r = 0xE3;
                         verts[count + 2].g = 0x96;
                         verts[count + 2].b = 0x93;
                         verts[count + 2].a = alpha1;
                         verts[count + 3].flag = 0;
                         verts[count + 3].s = 0;
-                        verts[count + 3].t = glowTexture->height << 6;
+                        verts[count + 3].t = gGlowEffectHandle->height << 6;
                         verts[count + 3].r = 0xE3;
                         verts[count + 3].g = 0x96;
                         verts[count + 3].b = 0x93;
@@ -164,7 +164,7 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         alpha -= alphaStep;
                         alpha1 = alpha;
                     }
-                    drawTexturedPolyStrip(verts, count, 4, glowTexture, &arg0->pos);
+                    drawTexturedPolyStrip(verts, count, 4, gGlowEffectHandle, &arg0->pos);
                 }
             }
         }

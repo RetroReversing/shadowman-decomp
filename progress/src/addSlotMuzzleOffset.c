@@ -1,24 +1,24 @@
 extern void mtxRotateVec(f32 *, f32 *, s32);
 extern s32 stepHeightState;
 
-void addSlotMuzzleOffset(f32 *arg0, s32 arg1) {
-    f32 in[3];
-    f32 out[3];
+/* Rotates a fixed muzzle offset for the chosen barrel (0 or 1) by the current slot heading and adds it to pos. */ void addSlotMuzzleOffset(f32 *pos, s32 muzzle) {
+    f32 offset[3];
+    f32 rotated[3];
 
-    switch (arg1) {
+    switch (muzzle) {
     case 0:
-        in[0] = *(f32 *)0x20DED0;
-        in[1] = *(f32 *)0x20DED8;
-        in[2] = 0;
+        offset[0] = *(f32 *)0x20DED0;
+        offset[1] = *(f32 *)0x20DED8;
+        offset[2] = 0;
         break;
     case 1:
-        in[0] = *(f32 *)0x20DED4;
-        in[1] = *(f32 *)0x20DED8;
-        in[2] = 0;
+        offset[0] = *(f32 *)0x20DED4;
+        offset[1] = *(f32 *)0x20DED8;
+        offset[2] = 0;
         break;
     }
-    mtxRotateVec(in, out, stepHeightState + 0x3C);
-    arg0[0] += out[0];
-    arg0[1] += out[1];
-    arg0[2] += out[2];
+    mtxRotateVec(offset, rotated, stepHeightState + 0x3C);
+    pos[0] += rotated[0];
+    pos[1] += rotated[1];
+    pos[2] += rotated[2];
 }

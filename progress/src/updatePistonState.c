@@ -54,7 +54,7 @@ extern char stepperSoundPos[];
         }
         break;
     case 4:
-        obj->home.y -= piston->down * gFragVelocityScale;
+        obj->home.y -= piston->down * gMotionStep;
         if (obj->home.y <= piston->a.y) {
             obj->home.y = piston->a.y;
             piston->state = 5;
@@ -67,7 +67,7 @@ extern char stepperSoundPos[];
         break;
     case 6:
         if (vecDistance(stepperSoundPos, &piston->pos) > *(f32 *)0x203400) {
-            obj->home.y += piston->up * gFragVelocityScale;
+            obj->home.y += piston->up * gMotionStep;
             if (piston->b.y <= obj->home.y) {
                 obj->home.y = piston->b.y;
                 piston->state = 3;

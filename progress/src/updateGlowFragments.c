@@ -34,10 +34,10 @@ typedef struct ObjB {
     u8 flags;
 } ObjB;
 s32 findFreeFragSlot(void);
-extern s32 D_80069738;
+extern s32 gLightStamp;
 extern Glow *gFragPool;
-extern ObjB *D_8007BAF4;
-extern ObjA *D_8007BD64;
+extern ObjB *activeParticleList;
+extern ObjA *gObjectList;
 
 /* Updates the glow fragment for every flagged object (flag 1 in list A, flag 4 in list B), allocating a fragment from the pool the first time an object needs one. */
 void updateGlowFragments(void) {
@@ -49,8 +49,8 @@ void updateGlowFragments(void) {
     s32 slot;
   
 
-    D_80069738++;
-    objA = D_8007BD64;
+    gLightStamp++;
+    objA = gObjectList;
     if (objA != NULL) {
         do {
             nextObjA = objA->next;
@@ -67,7 +67,7 @@ void updateGlowFragments(void) {
                     glow->unk24 = 1000000.0f;
                     glow->unk28 = 1000000.0f;
                 }
-                glow->frame = D_80069738;
+                glow->frame = gLightStamp;
                 glow->type = 6;
                 glow->unk18 = 1.0f;
                 glow->x = objA->x;
@@ -85,7 +85,7 @@ void updateGlowFragments(void) {
             objA = nextObjA;
         } while (objA != NULL);
     }
-    objB = D_8007BAF4;
+    objB = activeParticleList;
     if (objB != NULL) {
         do {
             nextObjB = objB->next;
@@ -102,7 +102,7 @@ void updateGlowFragments(void) {
                     glow->unk24 = 1000000.0f;
                     glow->unk28 = 1000000.0f;
                 }
-                glow->frame = D_80069738;
+                glow->frame = gLightStamp;
                 glow->type = 6;
                 glow->unk18 = 1.0f;
                 glow->x = objB->x;

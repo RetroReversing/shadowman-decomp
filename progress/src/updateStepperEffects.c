@@ -6,8 +6,8 @@ typedef struct {
     s32 unk90;
 } S_D_8006A510;
 
-extern S_D_8006A510 sweepState;
-extern s32 gSlotObjects[];
+extern S_D_8006A510 gSweepState;
+extern s32 slotObjects[];
 extern s32 D_8002DBE8;
 extern s32 gFragDecaySteps;
 extern s32 gSweepMesh;
@@ -15,11 +15,11 @@ extern s32 gInputFlags;
 extern u8 D_80075598[];
 extern u8 stepperSoundPos[];
 extern u8 levelTarget[];
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 
 void queueEffectRequest();
 s32 checkStepperEffectClearance();
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 sweepLevelTargetPath(Vec3 *, Vec3 *, f32);
 f32 getSweepObjectHeading();
 f32 probeLevelTargetSweep();
 
@@ -75,8 +75,8 @@ void updateStepperEffects(void)
     targetPos[2] = temp_fv1f_2 + *(f32 *)(stepper + 0x2C);
     *(Vec3 *)velocity = *(Vec3 *)(matrixRow - 0x10);
     ((f32 *)velocity)[1] += velYInit;
-    sweepFraction = func_802BAAF8((Vec3 *)velocityPtr, (Vec3 *)targetPos, 1.0f);
-    sweep = &sweepState;
+    sweepFraction = sweepLevelTargetPath((Vec3 *)velocityPtr, (Vec3 *)targetPos, 1.0f);
+    sweep = &gSweepState;
     gSweepMesh = sweep->unk8C;
     if ((sweep->unk90 != 0) && (sweepFraction != startX)) {
         decayIter = 0;
@@ -86,7 +86,7 @@ void updateStepperEffects(void)
             decayLower = *(f32 *)0x21865C;
             decayRate = *(f32 *)0x218660;
             do {
-                diff = getSweepObjectHeading(sweepState.unk90);
+                diff = getSweepObjectHeading(gSweepState.unk90);
                 angle = *(f32 *)(stepper + 0x1C);
                 diff -= angle;
                 if (decayUpper < diff) {
@@ -102,19 +102,19 @@ void updateStepperEffects(void)
     }
     soundPos = stepperSoundPos;
     if (probeLevelTargetSweep(soundPos) == 0.0f) {
-        queueEffectRequest(soundPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(soundPos - 0x24, animSlotIndices, 0x1A, 0xA, 0x28, 2);
     }
     if (!(gInputFlags & 4)) {
-        queueEffectRequest(soundPos - 0x24, effectMatrices, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(soundPos - 0x24, animSlotIndices, 0x1A, 0xA, 0x28, 2);
     }
-    flagsTable = gSlotObjects;
+    flagsTable = slotObjects;
     if (flagsTable[2] != 0 && flagsTable[6] != 0) {
-        queueEffectRequest(soundPos - 0x24, effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(soundPos - 0x24, animSlotIndices, 0x12, 0xA, 0x28, 2);
     }
     if (flagsTable[2] != 0 || D_8002DBE8 != 0) {
-        queueEffectRequest(levelTarget, effectMatrices, 0x1A, 0xA, 0x28, 2);
+        queueEffectRequest(levelTarget, animSlotIndices, 0x1A, 0xA, 0x28, 2);
     }
     if (checkStepperEffectClearance() == 0) {
-        queueEffectRequest(levelTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(levelTarget, animSlotIndices, 0x12, 0xA, 0x28, 2);
     }
 }

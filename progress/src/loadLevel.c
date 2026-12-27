@@ -1,30 +1,30 @@
 s32 loadEntitySpawnList();
-s32 func_8010E86C();
-s32 func_8021DD0C();
-s32 func_80225CD0();
+s32 resetPointState();
+s32 getImageBankHandle();
+s32 resetStepHeightMesh();
 s32 func_80232DB0();
 s32 updateCameraFrame();
-s32 func_80239174();
+s32 pushPointNode();
 s32 func_802422FC();
-s32 func_802429C0();
-s32 func_80242A20();
-s32 func_80242B40();
+s32 initLevelSystems();
+s32 updateEventRefCounts();
+s32 loadLevelEvents();
 s32 loadLevelRecordBlob();
-s32 func_80260E74();
+s32 resetPointSystemState();
 s32 setupScreenLayers();
-s32 func_80268840();
-s32 func_80268B14(f32, f32, f32, u8);
+s32 setGlowEffect();
+s32 initLevelOverlay(f32, f32, f32, u8);
 s32 selectLevelAssets();
 s32 gameFlagIsSet();
-s32 func_80275578();
-s32 func_8029225C();
-s32 func_802D0850();
+s32 resetPathState();
+s32 loadLevelPaths();
+s32 debugPrintf();
 s32 modelSlotRequest();
 s32 func_802D1F54();
-s32 func_802D2C6C();
-void func_802566A8();
+s32 loadEventTable();
+void updateRoomCounterObjects();
 void func_80248D18();
-void func_80259A2C();
+void updateHeightSteppersByEvent();
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -45,10 +45,10 @@ typedef struct {
     s16 unk26;
     u8 pad28[0xC];
 } LevelInfo;
-extern const LevelInfo D_209890[];
+extern const LevelInfo gLevelInfo[];
 extern char D_209F38[];
 extern char D_2C0674[];
-extern s32 D_8002C0F0;
+extern s32 gDrawFlags;
 extern s32 activeTeam;
 extern s32 D_800305A0;
 extern s16 gFragTimeSteps;
@@ -62,61 +62,61 @@ extern s32 D_80075510;
 
 /* Loads level levelIndex: sets up its camera, models, effects and per-level tables from the LevelInfo row. */ void loadLevel(s32 levelIndex) {
     currentLevel = levelIndex;
-    D_8005E90C = func_8021DD0C(D_209890[levelIndex].unkC, D_209890[levelIndex].unk16);
-    func_80232DB0(D_209890[levelIndex].unkC, D_209890[levelIndex].unk14);
+    D_8005E90C = getImageBankHandle(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk16);
+    func_80232DB0(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk14);
     activeTeam = 0;
     setupScreenLayers();
     updateCameraFrame(D_80074F70);
-    if (D_209890[levelIndex].unk10 == -1) {
+    if (gLevelInfo[levelIndex].unk10 == -1) {
         D_800305A0 = 0;
     } else {
         D_800305A0 = 1;
-        func_80268840(D_209890[levelIndex].unkC, D_209890[levelIndex].unk10, D_209890[levelIndex].unk12);
+        setGlowEffect(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk10, gLevelInfo[levelIndex].unk12);
     }
-    D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
-    func_80268B14(236.0f, 160.0f, 64.0f, D_209890[levelIndex].unk9);
+    D_80075510 = pushPointNode(D_80074BF0, 0, 0, D_2C0674, 0x20);
+    initLevelOverlay(236.0f, 160.0f, 64.0f, gLevelInfo[levelIndex].unk9);
     gFragTimeSteps = 2;
-    if (D_209890[levelIndex].unk18 != -1) {
-        func_8029225C(D_209890[levelIndex].unkC, D_209890[levelIndex].unk18);
+    if (gLevelInfo[levelIndex].unk18 != -1) {
+        loadLevelPaths(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk18);
     }
-    func_80275578();
-    func_8010E86C();
-    func_80260E74();
-    func_802429C0();
+    resetPathState();
+    resetPointState();
+    resetPointSystemState();
+    initLevelSystems();
     selectLevelAssets();
-    if (D_209890[levelIndex].unk1A != -1 && (D_8002C0F0 & 0x20)) {
-        loadLevelRecordBlob(D_209890[levelIndex].unkC, D_209890[levelIndex].unk1A);
+    if (gLevelInfo[levelIndex].unk1A != -1 && (gDrawFlags & 0x20)) {
+        loadLevelRecordBlob(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk1A);
     }
-    func_802D0850(D_209F38);
-    if (D_209890[levelIndex].unk1C != -1) {
-        func_80242A20(D_209890[levelIndex].unkC, D_209890[levelIndex].unk1C, D_209890[levelIndex].unk1E);
+    debugPrintf(D_209F38);
+    if (gLevelInfo[levelIndex].unk1C != -1) {
+        updateEventRefCounts(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk1C, gLevelInfo[levelIndex].unk1E);
     }
-    if (D_209890[levelIndex].unk22 != -1) {
-        func_80242A20(D_209890[levelIndex].unkC, D_209890[levelIndex].unk22, D_209890[levelIndex].unk24);
+    if (gLevelInfo[levelIndex].unk22 != -1) {
+        updateEventRefCounts(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk22, gLevelInfo[levelIndex].unk24);
     }
-    if (D_209890[levelIndex].unk26 != -1) {
-        func_80242B40(D_209890[levelIndex].unkC, D_209890[levelIndex].unk26);
+    if (gLevelInfo[levelIndex].unk26 != -1) {
+        loadLevelEvents(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk26);
     }
-    if (D_209890[levelIndex].unk20 != -1) {
-        func_802D2C6C(D_209890[levelIndex].unkC, D_209890[levelIndex].unk20);
+    if (gLevelInfo[levelIndex].unk20 != -1) {
+        loadEventTable(gLevelInfo[levelIndex].unkC, gLevelInfo[levelIndex].unk20);
     }
     switch (currentLevel) {
     case 8:
-        func_802566A8();
+        updateRoomCounterObjects();
         break;
     case 1:
     case 17:
         func_80248D18(D_80072CB0);
     case 3:
     case 19:
-        func_80259A2C();
+        updateHeightSteppersByEvent();
         break;
     }
-    modelSlotRequest(activeModelBank, D_209890[levelIndex].unk4, 1);
-    activeTeam = D_209890[levelIndex].unk4;
+    modelSlotRequest(activeModelBank, gLevelInfo[levelIndex].unk4, 1);
+    activeTeam = gLevelInfo[levelIndex].unk4;
     loadEntitySpawnList();
     func_802D1F54();
-    func_80225CD0();
+    resetStepHeightMesh();
     switch (currentLevel) {
     case 0xC:
         if (gameFlagIsSet(0x63)) {

@@ -34,15 +34,15 @@ typedef struct {
 } DrawC8AC;
 typedef struct { u8 pad0[8]; s32 tex; u8 padC[4]; } TexEntC8AC;
 
-extern void func_802244AC(DrawC8AC *, s32);
-extern void func_802397D0(void *);
-extern void func_8023981C(void *);
-extern void func_802398C8(void *, f32 (*)[3], void *);
-extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
-extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
+extern void drawObjectModel(DrawC8AC *, s32);
+extern void pushMatrixStack(void *);
+extern void popMatrixStack(void *);
+extern void concatTransforms(void *, f32 (*)[3], void *);
+extern void mtxMultiply3x3(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
+extern void buildRotationMatrixFromAngles(V3C8AC *, f32 (*)[3]);
 extern s32 effectGetHandle(s32);
 extern ModelC8AC *func_802968C0(s32, s32);
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern TexEntC8AC effectPartTexTable[];
 extern u8 *stepHeightState;
 extern f32 pendingLevel[];
@@ -94,28 +94,28 @@ void updateGlowPartEffect(ObjC8AC *effect) {
                 alphaBits = (s32)(fade - fadeLimit) | 0x80000000;
             }
             drawState.alpha = alphaBits;
-            func_8025DAB8(&effect->rot, drawState.m);
+            buildRotationMatrixFromAngles(&effect->rot, drawState.m);
             for (idx = 0, cursor = (s32 *)partMatrix; idx < 12; idx++) {
                 *cursor++ = 0;
             }
             partMatrix[0][0] = particle->pos.x;
             partMatrix[1][1] = particle->pos.y;
             partMatrix[2][2] = particle->pos.z;
-            func_80239974(drawState.m, partMatrix, drawState.m);
+            mtxMultiply3x3(drawState.m, partMatrix, drawState.m);
             drawState.m[3][0] = effect->pos.x;
             drawState.m[3][1] = effect->pos.y;
             drawState.m[3][2] = effect->pos.z;
-            func_802397D0(stepHeightState + 0x3C);
-            func_802398C8(stepHeightState + 0x3C, drawState.m, stepHeightState + 0x3C);
+            pushMatrixStack(stepHeightState + 0x3C);
+            concatTransforms(stepHeightState + 0x3C, drawState.m, stepHeightState + 0x3C);
             vertCount = partModel->count;
             vert = partModel->verts;
             for (idx = 0; idx < vertCount; idx++) {
                 vert[4] = vert[5] = vert[6] = vert[7] = drawState.alpha;
                 vert += 8;
             }
-            glowTexture = drawState.tex;
-            func_802244AC(&drawState, 1);
-            func_8023981C(stepHeightState + 0x3C);
+            gGlowEffectHandle = drawState.tex;
+            drawObjectModel(&drawState, 1);
+            popMatrixStack(stepHeightState + 0x3C);
         }
     }
 }

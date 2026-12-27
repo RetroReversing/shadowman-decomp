@@ -65,19 +65,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80116750(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_801158C0();                                /* extern */
+M2C_UNK romAssertHook(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+s32 siIsBusy();                                /* extern */
 extern M2C_UNK D_001025A0;
 extern M2C_UNK D_001025A4;
 extern M2C_UNK D_A0000000;
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
-        func_80116750(&D_001025A0, &D_001025A4, 0x34);
+/* Writes one word to a PIF/SI address (in the 0xA0000000 uncached area) if the SI controller is idle; returns -1 when busy. Asserts the address is 4-byte aligned. */ s32 siWriteWordChecked(s32 pifAddr, s32 value) {
+    if (pifAddr & 3) {
+        romAssertHook(&D_001025A0, &D_001025A4, 0x34);
     }
-    if (func_801158C0() != 0) {
+    if (siIsBusy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(pifAddr | 0xA0000000U) = value;
     return 0;
 }

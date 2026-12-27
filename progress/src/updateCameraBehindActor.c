@@ -54,11 +54,11 @@ typedef struct
   u8 unk00[4];
   s16 anim;
 } Animation;
-extern Control D_80044EB0;
+extern Control sweepContacts;
 extern Entry gSweepContacts[];
-extern s32 D_80030E54;
+extern s32 lastImageBankFlags;
 extern s32 gSweepMesh;
-extern Animation effectMatrices;
+extern Animation animSlotIndices;
 extern Camera levelTarget;
 extern u8 stepperSoundPos[];
 extern Vec effectTargetTravel;
@@ -67,7 +67,7 @@ void func_80109DB4(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void spawnSurfaceEffect(f32, void *, s32, s32);
 void startEffectSlot(s32, s32);
-void func_802C0C1C(s32);
+void resetStepperSystem(s32);
 /* While this actor is the selected control target in mode 0, swings the camera behind it when it faces the right way, or plays the cue sound otherwise. */ void updateCameraBehindActor(Object *obj)
 {
   Vec offset;
@@ -115,7 +115,7 @@ void func_802C0C1C(s32);
   {
     return;
   }
-  control = &D_80044EB0;
+  control = &sweepContacts;
   if ((!control->active) || (!control->enabled))
   {
     return;
@@ -129,7 +129,7 @@ void func_802C0C1C(s32);
   {
     return;
   }
-  if (D_80030E54 & 1)
+  if (lastImageBankFlags & 1)
   {
     cam = &levelTarget;
     x = actor->pos.x - cam->pos.x;
@@ -157,7 +157,7 @@ void func_802C0C1C(s32);
     {
       return;
     }
-    func_802C0C1C(1);
+    resetStepperSystem(1);
     startEffectSlot(1, 9);
     startEffectSlot(1, 0xD);
     intDiff = (s32) (cam->yaw - actor->yaw);
@@ -196,7 +196,7 @@ void func_802C0C1C(s32);
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-queueEffectRequest(&levelTarget, &effectMatrices, 0x50, 0xA, 0, 2);
+queueEffectRequest(&levelTarget, &animSlotIndices, 0x50, 0xA, 0, 2);
 do {
 cam = &levelTarget;
 cam->yaw = actor->yaw - 180.0f;
@@ -217,7 +217,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-queueEffectRequest(&levelTarget, &effectMatrices, 0x50, 0xA, 0, 2);
+queueEffectRequest(&levelTarget, &animSlotIndices, 0x50, 0xA, 0, 2);
 cam = &levelTarget;
 do {
 cam->yaw = actor->yaw;
@@ -240,7 +240,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
   }
   else
   {
-    anim = &effectMatrices;
+    anim = &animSlotIndices;
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);

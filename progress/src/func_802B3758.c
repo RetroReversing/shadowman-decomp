@@ -53,16 +53,16 @@ typedef struct
 } Tex;
 void *allocTrailVertices(s32);
 void drawTexturedPolyStrip(void *, s32, s32, void *, void *);
-void func_80239A94(f32);
+void setBurstSpokeAngle(f32);
 void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, f32 *);
-f32 func_802A65D0(void *, f32, f32);
+f32 effectRampScale(void *, f32, f32);
 extern Vec D_2169F0;
-extern Tex *glowTexture;
+extern Tex *gGlowEffectHandle;
 extern s32 D_8002C844;
-extern f32 D_8002D3C0[9];
+extern f32 gBurstSpokeMatrix[9];
 extern Tex D_80036B9C;
 static inline void xform(Vec *out, Vec *in, f32 *m)
 {
@@ -127,7 +127,7 @@ void func_802B3758(Arg *arg0)
   {
     l1.f70 = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
   }
-  l1.f30 = func_802A65D0(arg0, 1.0f, 0.95f);
+  l1.f30 = effectRampScale(arg0, 1.0f, 0.95f);
   l1.f80 = effectGetHandle(D_8002C844);
   if (arg0->unk51 == 0)
   {
@@ -189,7 +189,7 @@ void func_802B3758(Arg *arg0)
   F.y = E.y / d;
   F.z = E.z / d;
   angStep = (arg0->unk8C - (arg0->unk8C - (arg0->unk98 * (arg0->unk68 * 3.0f)))) / d;
-  glowTexture = &D_80036B9C;
+  gGlowEffectHandle = &D_80036B9C;
   outer = 0.0f;
   step = (f32) count;
   for (i = 0; i < n; i++)
@@ -205,9 +205,9 @@ void func_802B3758(Arg *arg0)
     I.z -= arg0->unk54.z;
     G.x = 100.0f;
     xstep = G.x / d;
-    func_80239A94(outer);
+    setBurstSpokeAngle(outer);
     G.x -= xstep;
-    xform(&H, &G, D_8002D3C0);
+    xform(&H, &G, gBurstSpokeMatrix);
     xform(&C, &H, l1.m34);
     C.x += I.x;
     C.y += I.y;
@@ -227,8 +227,8 @@ void func_802B3758(Arg *arg0)
       verts[j * 4 + 1].ob[1] = B.y;
       verts[j * 4 + 1].ob[2] = B.z;
       inner += angStep;
-      func_80239A94(inner);
-      xform(&H, &G, D_8002D3C0);
+      setBurstSpokeAngle(inner);
+      xform(&H, &G, gBurstSpokeMatrix);
       I.x += F.x;
       I.y += F.y;
       I.z += F.z;
@@ -257,27 +257,27 @@ void func_802B3758(Arg *arg0)
       verts[nverts].flag = 0;
       verts[nverts].tc[0] = 0;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts].tc[1] = (s32) (uv * glowTexture->w) << 6;
+      verts[nverts].tc[1] = (s32) (uv * gGlowEffectHandle->w) << 6;
       verts[nverts].cn = c;
       verts[nverts + 1].flag = 0;
-      verts[nverts + 1].tc[0] = glowTexture->h << 6;
-      verts[nverts + 1].tc[1] = (s32) (uv * glowTexture->w) << 6;
+      verts[nverts + 1].tc[0] = gGlowEffectHandle->h << 6;
+      verts[nverts + 1].tc[1] = (s32) (uv * gGlowEffectHandle->w) << 6;
       verts[nverts + 1].cn = c;
       verts[nverts + 2].flag = 0;
       uv += uvStep;
-      verts[nverts + 2].tc[0] = glowTexture->h << 6;
+      verts[nverts + 2].tc[0] = gGlowEffectHandle->h << 6;
       colorAcc += colorStep;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts + 2].tc[1] = (s32) (uv * glowTexture->w) << 6;
+      verts[nverts + 2].tc[1] = (s32) (uv * gGlowEffectHandle->w) << 6;
       verts[nverts + 2].cn = c;
       verts[nverts + 3].flag = 0;
       verts[nverts + 3].tc[0] = 0;
-      verts[nverts + 3].tc[1] = (s32) (uv * glowTexture->w) << 6;
+      verts[nverts + 3].tc[1] = (s32) (uv * gGlowEffectHandle->w) << 6;
       verts[nverts + 3].cn = c;
     }
     if (nverts > 0)
     {
-      drawTexturedPolyStrip(verts, nverts, 4, glowTexture, &arg0->unk54);
+      drawTexturedPolyStrip(verts, nverts, 4, gGlowEffectHandle, &arg0->unk54);
     }
     outer += step;
   }

@@ -1,0 +1,56 @@
+/* adapted from similar verified C in osJamMesg in TWINE (matched), with its names changed by decompdecomp */
+/* identical to osJamMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+typedef void *OSMesg;
+typedef s32 OSPri;
+
+typedef struct OSThread_s {
+    struct OSThread_s *next;
+    OSPri priority;
+    struct OSThread_s **queue;
+    struct OSThread_s *tlnext;
+    u16 state;
+} OSThread;
+
+typedef struct OSMesgQueue_s {
+    OSThread *mtqueue;
+    OSThread *fullqueue;
+    s32 validCount;
+    s32 first;
+    s32 msgCount;
+    OSMesg *msg;
+} OSMesgQueue;
+
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
+extern void __osDispatchThread(OSThread *);
+
+/* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
+/* Jams a message into the front of a queue. If the queue is full and blockIfFull is 1, blocks the running thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */ s32 osJamMesg(OSMesgQueue *mq, OSMesg msg, s32 blockIfFull) {
+    register u32 saveMask;
+
+    saveMask = __osDisableInt();
+
+    while (mq->validCount >= mq->msgCount) {
+        if (blockIfFull == 1) {
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->fullqueue);
+        } else {
+            __osRestoreInt(saveMask);
+            return -1;
+        }
+    }
+
+    mq->first = (mq->first + mq->msgCount - 1) % mq->msgCount;
+    mq->msg[mq->first] = msg;
+    mq->validCount++;
+
+    if (mq->mtqueue->next != 0) {
+        __osDispatchThread(__osPopThread(&mq->mtqueue));
+    }
+
+    __osRestoreInt(saveMask);
+    return 0;
+}

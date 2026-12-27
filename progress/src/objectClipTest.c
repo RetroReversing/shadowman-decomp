@@ -54,48 +54,48 @@ inline static Vec3s *inline_fn(Vec3s *arg0)
   return arg0;
 }
 
+/* Tests an object's bounding sphere against the active camera's frustum.
+   Returns 1 if the sphere is fully outside, 2 if it straddles an edge, 4 if inside. */
 s32 objectClipTest(Obj *obj)
 {
-  s32 temp;
-  Camera * *D_8005EA2C_base;
-  Vec3f world;
-  Vec3f view;
-  ObjInfo *info = obj->info;
-  f32 r;
-  f32 rx;
-  f32 ry;
-  f32 ax;
-  f32 ay;
-  temp = info->radius;
-  xform(&world, &obj->mtx, inline_fn(&info->pos), &world.x);
-  r = temp;
-  D_8005EA2C_base = stepHeightState;
-  mtxMulPoint(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
-  if ((view.z + r) <= 0.0f)
+  s32 radiusInt;
+  Camera * *cameras;
+  Vec3f worldPos;
+  Vec3f viewPos;
+  ObjInfo *objInfo = obj->info;
+  f32 radius;
+  f32 halfWidth;
+  f32 halfHeight;
+  f32 absViewX;
+  f32 absViewY;
+  radiusInt = objInfo->radius;
+  xform(&worldPos, &obj->mtx, inline_fn(&objInfo->pos), &worldPos.x);
+  radius = radiusInt;
+  cameras = stepHeightState;
+  mtxMulPoint(worldPos.x - cameras[0]->pos.x, worldPos.y - cameras[0]->pos.y, worldPos.z - cameras[0]->pos.z, &viewPos, cameras[0]->rot);
+  if ((viewPos.z + radius) <= 0.0f)
   {
     return 1;
   }
-  rx = r * (*((f32 *) 0x202294));
-  ax = fabsf(view.x);
-  if (view.z < (ax - rx))
+  halfWidth = radius * (*((f32 *) 0x202294));
+  absViewX = fabsf(viewPos.x);
+  if (viewPos.z < (absViewX - halfWidth))
   {
     return 1;
   }
-  ry = rx * (stepHeightState[0]->fcc / stepHeightState[0]->fd0);
-  ay = fabsf(view.y);
-  if (view.z < (ay - ry))
+  halfHeight = halfWidth * (stepHeightState[0]->fcc / stepHeightState[0]->fd0);
+  absViewY = fabsf(viewPos.y);
+  if (viewPos.z < (absViewY - halfHeight))
   {
     return 1;
   }
-  if (view.z < (ax + rx))
+  if (viewPos.z < (absViewX + halfWidth))
   {
     return 2;
   }
-  if (view.z < (ay + ry))
+  if (viewPos.z < (absViewY + halfHeight))
   {
     return 2;
   }
   return 4;
 }
-
-

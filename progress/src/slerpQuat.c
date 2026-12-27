@@ -1,4 +1,4 @@
-f32 func_8023F2B0(f32, f32);
+f32 slerpWeightApprox(f32, f32);
 
 typedef struct { f32 x, y, z, w; } Quat8023F364;
 
@@ -41,8 +41,8 @@ void slerpQuat(Quat8023F364 *from, Quat8023F364 *to, Quat8023F364 *out, f32 t)
     }
     sin2 = one - dot * dot;
     if (sin2 > *(f32 *)0x2026A4) {
-        toWeight = func_8023F2B0(sin2, t);
-        fromWeight = func_8023F2B0(sin2, one - t);
+        toWeight = slerpWeightApprox(sin2, t);
+        fromWeight = slerpWeightApprox(sin2, one - t);
         norm = one / sqrtf(fromWeight * fromWeight + toWeight * toWeight + 2.0f * fromWeight * toWeight * dot);
         fromWeight *= norm;
         toWeight *= norm;

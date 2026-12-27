@@ -1,5 +1,5 @@
 f64 powDouble(f64, f64);
-extern u8 D_8002BF81[];
+extern u8 gCtypeTable[];
 extern const f64 D_00102AD0, D_00102AF8, D_00102B00, D_00102B08, D_00102B10, D_00102B28;
 
 /* Parses a decimal number from a string (like strtod): skips leading spaces, reads an
@@ -15,7 +15,7 @@ f64 strToDouble(u8 *str, u8 **endPtr)
 
   sign = *(f64 *) 0x102AD8;
   scale = *(f64 *) 0x102AE0;
-  while (D_8002BF81[*str] & 0x20)
+  while (gCtypeTable[*str] & 0x20)
   {
     str++;
   }
@@ -45,7 +45,7 @@ f64 strToDouble(u8 *str, u8 **endPtr)
       }
       break;
     }
-    if (!(D_8002BF81[*str] & 2))
+    if (!(gCtypeTable[*str] & 2))
     {
       break;
     }
@@ -90,7 +90,7 @@ f64 strToDouble(u8 *str, u8 **endPtr)
       str++;
       sign = *(f64 *) 0x102B20;
     }
-    while (*str && (D_8002BF81[*str] & 2))
+    while (*str && (gCtypeTable[*str] & 2))
     {
       scale *= D_00102B28;
       scale += (f64) (*str++ - '0');

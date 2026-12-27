@@ -91,7 +91,7 @@ void updateFragment(void *emitter)
           *((s32 *) (inline_fn(state) + 0x20)) = queuePointEffect(fragment + 0x24, 0x7F, 0xF4);
         }
       }
-      newHeight = (*((f32 *) (inline_fn(state) + 4))) + (2.0f * gFragVelocityScale);
+      newHeight = (*((f32 *) (inline_fn(state) + 4))) + (2.0f * gMotionStep);
       groundHeight = *((f32 *) 0x202EE4);
       *((f32 *) (inline_fn(state) + 4)) = newHeight;
       if (groundHeight < newHeight)
@@ -127,6 +127,6 @@ void updateFragment(void *emitter)
       *((f32 *) (inline_fn(fragment) + 0x2C)) = (f32) (delta[2] + (*((f32 *) (inline_fn(state) + 0x14))));
       return;
     }
-    *((f32 *) (inline_fn(state) + 4)) = (f32) (heightBefore + gFragVelocityScale);
+    *((f32 *) (inline_fn(state) + 4)) = (f32) (heightBefore + gMotionStep);
   }
 }

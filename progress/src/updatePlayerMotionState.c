@@ -30,15 +30,15 @@ typedef struct {
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } E81380;
 extern C81380 *gPlayerMotion;
 extern P81380 *gPlayerActor;
-extern E81380 D_209890[];
+extern E81380 gLevelInfo[];
 extern s32 currentLevel;
 extern u8 D_8007BDF8;
 extern s32 gFragDecaySteps;
-f32 func_80273A60(s32, s32, s32);
+f32 findPlayerFloorY(s32, s32, s32);
 void applyActorScale(void *);
 void updatePlayerDamage(void *);
-void func_80274468(void);
-void func_802744E8(void);
+void syncPlayerMotionMode(void);
+void onPlayerDecayEnd(void);
 void releaseSoundEntry(s8 *);
 s32 playPositionalSound(s16, s32, s32);
 void setPlayerState(u8);
@@ -57,12 +57,12 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
     s32 *counter;
 
     if (gPlayerActor->unk38 == 0x62) {
-        *(f32 *)&gPlayerMotion->unk28f = func_80273A60(gPlayerMotion->unk24, gPlayerMotion->unk28f, gPlayerMotion->unk2C) + *(f32 *)0x214B00;
+        *(f32 *)&gPlayerMotion->unk28f = findPlayerFloorY(gPlayerMotion->unk24, gPlayerMotion->unk28f, gPlayerMotion->unk2C) + *(f32 *)0x214B00;
         applyActorScale(gPlayerMotion);
         xform81380(&gPlayerMotion->pos, (s16 *)((u8 *)gPlayerMotion->unk64 + 0xC), gPlayerMotion->m);
     }
     motionOwner = gPlayerMotion->unk68;
-    if (D_209890[currentLevel].unk8 == 0 || D_8007BDF8 == 0) {
+    if (gLevelInfo[currentLevel].unk8 == 0 || D_8007BDF8 == 0) {
         motionOwner->unkC = 0;
         return;
     }
@@ -73,7 +73,7 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
         if (gPlayerActor->unk9C == 0) {
             gPlayerActor->unk9C = 1;
             gPlayerActor->unk44 |= 0x10000;
-            func_80274468();
+            syncPlayerMotionMode();
             releaseSoundEntry(gPlayerActor->unk108);
             gPlayerActor->unk108 = 0;
             playPositionalSound(0xEE, (s32)&gPlayerMotion->unk24, 0);
@@ -81,7 +81,7 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
         if (gPlayerActor->unkA0 != 0) {
             if (gFragDecaySteps >= gPlayerActor->unkA0) {
                 gPlayerActor->unkA0 = 0;
-                func_802744E8();
+                onPlayerDecayEnd();
             } else {
                 gPlayerActor->unkA0 -= gFragDecaySteps;
             }

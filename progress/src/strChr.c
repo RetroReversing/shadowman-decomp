@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *strChr(u8 *arg0, s32 arg1) {
-    s32 temp_a1;
-    u8 *var_v0;
-    u8 var_v1;
+/* Standard strchr: returns the first occurrence of ch in str, or NULL if absent. */ u8 *strChr(u8 *str, s32 ch) {
+    s32 target;
+    u8 *p;
+    u8 c;
 
-    var_v0 = arg0;
-    var_v1 = *var_v0;
-    temp_a1 = arg1 & 0xFF;
-    if (var_v1 != temp_a1) {
+    p = str;
+    c = *p;
+    target = ch & 0xFF;
+    if (c != target) {
 loop_1:
-        var_v0 += 1;
-        if (var_v1 == 0) {
+        p += 1;
+        if (c == 0) {
             return NULL;
         }
-        var_v1 = *var_v0;
-        if (var_v1 == temp_a1) {
+        c = *p;
+        if (c == target) {
             /* Duplicate return node #4. Try simplifying control flow for better match */
-            return var_v0;
+            return p;
         }
         do { goto loop_1; } while (0);
     }
-    return var_v0;
+    return p;
 }

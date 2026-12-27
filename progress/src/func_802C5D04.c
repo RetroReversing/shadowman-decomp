@@ -18,15 +18,15 @@ typedef struct {
 
 extern SwingVec D_218414, D_8007BE68;
 extern SwingActor levelTarget;
-extern u8 effectMatrices[];
+extern u8 animSlotIndices[];
 extern f32 D_8007559C[3][3];
-extern SwingState sweepState;
+extern SwingState gSweepState;
 extern s32 gInputFlags;
 
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_802BAAF8(SwingVec *, SwingVec *, f32);
+void sweepLevelTargetPath(SwingVec *, SwingVec *, f32);
 void launchLevelTarget(void);
-void func_802C651C(void);
+void startLevelTargetEffects(void);
 f32 getSweepObjectHeading(void *);
 f32 fabsf(f32);
 
@@ -70,10 +70,10 @@ void func_802C5D04(void) {
         swingOffset(&start, &levelTarget);
         v = levelTarget.position;
         v.y += height;
-        func_802BAAF8(&v, &start, 1.0f);
-        target_1 = sweepState.target;
-        if (target_1 && sweepState.active && (target_1[1] & 8)) {
-            queueEffectRequest(&levelTarget, effectMatrices, 0x34, 0xA, 0x1E, 2);
+        sweepLevelTargetPath(&v, &start, 1.0f);
+        target_1 = gSweepState.target;
+        if (target_1 && gSweepState.active && (target_1[1] & 8)) {
+            queueEffectRequest(&levelTarget, animSlotIndices, 0x34, 0xA, 0x1E, 2);
         }
     } else {
         if (gInputFlags & 4) {
@@ -86,9 +86,9 @@ void func_802C5D04(void) {
             v.z = 80.0f;
             swingRotate(&end, &v, levelTarget.matrix);
             swingOffset(&end, &levelTarget);
-            func_802BAAF8(&start, &end, 1.0f);
-            target_2 = sweepState.target;
-            if (target_2 && sweepState.active && (target_2[1] & 8)) {
+            sweepLevelTargetPath(&start, &end, 1.0f);
+            target_2 = gSweepState.target;
+            if (target_2 && gSweepState.active && (target_2[1] & 8)) {
                 angle_1 = fabsf(getSweepObjectHeading(target_2) - levelTarget.angle);
                 wrap_1 = 360.0f;
                 if (wrap_1 < angle_1) {
@@ -96,15 +96,15 @@ void func_802C5D04(void) {
                 }
                 if (angle_1 < 10.0f || 350.0f < angle_1) {
                     swingRotate(&D_8007BE68, &axis, levelTarget.matrix);
-                    queueEffectRequest(&levelTarget, effectMatrices, 0x9F, 0xA, 0x1E, 2);
+                    queueEffectRequest(&levelTarget, animSlotIndices, 0x9F, 0xA, 0x1E, 2);
                 }
             }
         }
         if (gInputFlags & 8) {
 v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);swingOffset(&start, &levelTarget);v.x = 64.0f;v.y = 0.0f;v.z = 80.0f;swingRotate(&end, &v, levelTarget.matrix);swingOffset(&end, &levelTarget);
-            func_802BAAF8(&start, &end, 1.0f);
-            target_3 = sweepState.target;
-            if (target_3 && sweepState.active && (target_3[1] & 8)) {
+            sweepLevelTargetPath(&start, &end, 1.0f);
+            target_3 = gSweepState.target;
+            if (target_3 && gSweepState.active && (target_3[1] & 8)) {
                 angle_2 = fabsf(getSweepObjectHeading(target_3) - levelTarget.angle);
                 wrap_2 = 360.0f;
                 if (wrap_2 < angle_2) {
@@ -112,12 +112,12 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);sw
                 }
                 if (angle_2 < 10.0f || 350.0f < angle_2) {
                     swingRotate(&D_8007BE68, &axis, levelTarget.matrix);
-                    queueEffectRequest(&levelTarget, effectMatrices, 0xA0, 0xA, 0x1E, 2);
+                    queueEffectRequest(&levelTarget, animSlotIndices, 0xA0, 0xA, 0x1E, 2);
                 }
             }
         }
         if (gInputFlags & 2) {
-            queueEffectRequest(&levelTarget, effectMatrices, 0xA1, 0xA, 0x1E, 2);
+            queueEffectRequest(&levelTarget, animSlotIndices, 0xA1, 0xA, 0x1E, 2);
         }
         v.x = 0.0f;
         v.y = 0.0f;
@@ -125,17 +125,17 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, levelTarget.matrix);sw
         swingRotate(&start, &v, levelTarget.matrix);
         swingOffset(&start, &levelTarget);
         v = levelTarget.position;
-        func_802BAAF8(&v, &start, 1.0f);
-        target_4 = sweepState.target;
-        if (!target_4 || !sweepState.active) {
+        sweepLevelTargetPath(&v, &start, 1.0f);
+        target_4 = gSweepState.target;
+        if (!target_4 || !gSweepState.active) {
             levelTarget.velocity.x = 0.0f;
             levelTarget.velocity.y = 0.0f;
             levelTarget.velocity.z = 0.0f;
-            queueEffectRequest(&levelTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(&levelTarget, animSlotIndices, 0x12, 0xA, 0x28, 2);
         } else {
             levelTarget.angle = getSweepObjectHeading(target_4);
         }
-        func_802C651C();
+        startLevelTargetEffects();
         launchLevelTarget();
     }
 }

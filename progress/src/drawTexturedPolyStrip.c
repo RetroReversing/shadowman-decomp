@@ -25,19 +25,19 @@ typedef struct { u8 type; u8 pad1[3]; u32 w : 8; u32 h : 8; u32 unk6 : 4; u32 ma
 typedef struct { u8 pad0[0x3C]; f32 rot[9]; LVec pos; } LCam;
 typedef struct { u8 b[16]; } LVtx;
 
-extern LGfx *D_8005387C;
-extern LGfx *D_80056998;
-extern LGfx *D_800569A4;
+extern LGfx *gfxDlMain;
+extern LGfx *gfxDlOverlay;
+extern LGfx *gfxDlPrimary;
 extern f32 D_80058EA8[4][4];
 extern LCam *stepHeightState;
-void func_8011365C(f32 (*)[4], void *);
+void mtxFloatToFixed(f32 (*)[4], void *);
 void *func_8021D4C0(void);
-void *allocGfxWords(s32);
+void *allocGfxCommands(s32);
 void releaseVertexScratch(void *);
-s32 func_802228F0(f32 *, f32 (*)[4]);
-void func_80225910(s32);
-void func_802259B0(s32);
-void func_80225A50(s32);
+s32 fillStepHeightProbe(f32 *, f32 (*)[4]);
+void emitPendingGeometryClear(s32);
+void flushPendingGeometryClear(s32);
+void emitGeometryClearCommand(s32);
 
 static inline void rotate(LVec *out, f32 *m, LVec *in)
 {
@@ -78,7 +78,7 @@ void drawTexturedPolyStrip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *off
     if (sides & 1) {
         cmds += polys;
     }
-    gfx = allocGfxWords((u16) cmds);
+    gfx = allocGfxCommands((u16) cmds);
     dl = gfx;
     if (gfx == NULL) {
         return;
@@ -96,15 +96,15 @@ void drawTexturedPolyStrip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *off
         stepHeightState->pos.x += delta.x;
         stepHeightState->pos.y += delta.y;
         stepHeightState->pos.z += delta.z;
-        if (func_802228F0(stepHeightState->rot, mf) == 0) {
+        if (fillStepHeightProbe(stepHeightState->rot, mf) == 0) {
             return;
         }
         stepHeightState->pos.x = saved.x;
         stepHeightState->pos.y = saved.y;
         stepHeightState->pos.z = saved.z;
-        func_8011365C(mf, mtx);
+        mtxFloatToFixed(mf, mtx);
     } else {
-        func_8011365C(D_80058EA8, mtx);
+        mtxFloatToFixed(D_80058EA8, mtx);
     }
     PKT(gfx++, 0xDA380000, mtx);
     if (tex->type == 1) {
@@ -151,16 +151,16 @@ void drawTexturedPolyStrip(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *off
     PKT(gfx++, 0xDF000000, 0);
     switch (tex->type) {
     case 0:
-        func_80225910(9);
-        PKT(D_8005387C++, 0xDE000000, dl);
+        emitPendingGeometryClear(9);
+        PKT(gfxDlMain++, 0xDE000000, dl);
         break;
     case 1:
-        func_802259B0(0x12);
-        PKT(D_80056998++, 0xDE000000, dl);
+        flushPendingGeometryClear(0x12);
+        PKT(gfxDlOverlay++, 0xDE000000, dl);
         break;
     case 2:
-        func_80225A50(0x24);
-        PKT(D_800569A4++, 0xDE000000, dl);
+        emitGeometryClearCommand(0x24);
+        PKT(gfxDlPrimary++, 0xDE000000, dl);
         break;
     }
 }

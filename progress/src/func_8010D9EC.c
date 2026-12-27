@@ -28,21 +28,21 @@ extern Player *gPlayerMotion;
 extern Player levelTarget;
 extern Glob *gPlayerActor;
 
-s32 func_8010BCF4(Actor *);
-void func_8010BD70(Actor *, s32);
+s32 updatePathNodeProgress(Actor *);
+void tryStartPlayerAnim(Actor *, s32);
 u8 updateWalkerSteering(Actor *);
-u8 func_8010BE98(Actor *, s32);
-void turnPlayerMotion(f32);
+u8 startPlayerAnimIfAllowed(Actor *, s32);
+void advancePlayerTurnAngle(f32);
 f32 sweepSegmentFiltered(Vec3 *, Vec3 *, f32);
-s16 func_8010D490(Vec3 *, s32, s32);
+s16 findClosestSweepableNode(Vec3 *, s32, s32);
 s16 findVisiblePathNode(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
-u8 func_8010D1B0(Actor *, f32);
-u8 func_8010D988(Actor *);
-u8 func_8010C5E8(Actor *, Vec3 *, s32);
+u8 steerPlayerToward(Actor *, f32);
+u8 checkPlayerLinkReady(Actor *);
+u8 steerActorToward(Actor *, Vec3 *, s32);
 void updatePlayerSteering(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
-void func_8010D13C(Actor *, u8 *, s32);
+void pushActorMotionNode(Actor *, u8 *, s32);
 void spawnSurfaceEffect(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
@@ -121,13 +121,13 @@ s32 __repair_phase_t;
     if (s->cur->dur < 0xFE) {
         s->timer += D_80052776;
     }
-    func_8010BCF4(a);
+    updatePathNodeProgress(a);
 
     for (;;) {
         Cmd *c;
         switch (s->cur->type) {
         case 2:
-            func_8010BD70(a, a->f68->b);
+            tryStartPlayerAnim(a, a->f68->b);
             a->f2C = -2;
             if (updateWalkerSteering(a)) s->flag = 1;
             break;
@@ -157,13 +157,13 @@ s32 __repair_phase_t;
                 break;
             }
             case 1:
-                turnPlayerMotion(a->f24);
+                advancePlayerTurnAngle(a->f24);
                 break;
             }
-            func_8010BD70(a, a->f68->b);
+            tryStartPlayerAnim(a, a->f68->b);
             break;
         case 5:
-            if (func_8010BE98(a, s->cur->arg)) s->flag = 1;
+            if (startPlayerAnimIfAllowed(a, s->cur->arg)) s->flag = 1;
             break;
         case 6:
             dbg = a->fn124(a);
@@ -188,12 +188,12 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D490(&gPlayerMotion->pos, a->f44, a->f48);
+                a->f2C = findClosestSweepableNode(&gPlayerMotion->pos, a->f44, a->f48);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->b);
+                tryStartPlayerAnim(a, a->f68->b);
                 if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
@@ -203,7 +203,7 @@ s32 __repair_phase_t;
             f32 n;
             if (f > 1.3f) f = 1.3f;
             else if (f < -1.3f) f = -1.3f;
-            turnPlayerMotion(f);
+            advancePlayerTurnAngle(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
                 f32 dx = levelTarget.pos.x - gPlayerMotion->pos.x;
@@ -240,8 +240,8 @@ s32 __repair_phase_t;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->a);
-                if (func_8010D1B0(a, (f32)s->cur->arg)) s->flag = 1;
+                tryStartPlayerAnim(a, a->f68->a);
+                if (steerPlayerToward(a, (f32)s->cur->arg)) s->flag = 1;
                 break;
             }
             break;
@@ -268,7 +268,7 @@ s32 __repair_phase_t;
                 break;
             case 1:
                 if (a->f2C == -1) s->flag = 1;
-                func_8010BD70(a, a->f68->b);
+                tryStartPlayerAnim(a, a->f68->b);
                 if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
@@ -278,10 +278,10 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 18:
-            if (func_8010D988(a)) s->flag = 1;
+            if (checkPlayerLinkReady(a)) s->flag = 1;
             break;
         case 20:
-            func_8010BD70(a, s->cur->arg);
+            tryStartPlayerAnim(a, s->cur->arg);
             s->flag = 1;
             break;
         case 19:
@@ -305,15 +305,15 @@ s32 __repair_phase_t;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->b);
+                tryStartPlayerAnim(a, a->f68->b);
                 a->f2C = -2;
                 if (updateWalkerSteering(a)) s->flag = 1;
                 break;
             }
             break;
         case 25:
-            func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &levelTarget.pos, gWeaponTable[gPlayerActor->f40].f10)) s->flag = 1;
+            tryStartPlayerAnim(a, a->f68->b);
+            if (steerActorToward(a, &levelTarget.pos, gWeaponTable[gPlayerActor->f40].f10)) s->flag = 1;
             break;
         case 26:
             next = s->base + s->cur->arg;
@@ -345,6 +345,6 @@ s32 __repair_phase_t;
         if (c->dur != 0xFE) break;
     }
     if (next != NULL) s->cur = next;
-    if (dbg != 0) func_8010D13C(a, a->fBC, dbg);
+    if (dbg != 0) pushActorMotionNode(a, a->fBC, dbg);
     return 1;
 }

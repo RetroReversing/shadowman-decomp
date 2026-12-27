@@ -38,7 +38,7 @@ extern u8 stepperSoundPos[];
         }
         break;
     case 4:
-        moveStep = -(gFragVelocityScale * *(f32 *)0x203134);
+        moveStep = -(gMotionStep * *(f32 *)0x203134);
         st->timer -= moveStep;
         if (st->timer >= st->limit) {
             moveStep += st->timer - st->limit;
@@ -58,7 +58,7 @@ extern u8 stepperSoundPos[];
         }
         break;
     case 6:
-        moveStep = -(gFragVelocityScale * 2.0f);
+        moveStep = -(gMotionStep * 2.0f);
         st->timer -= moveStep;
         if (st->timer >= st->limit) {
             moveStep += st->timer - st->limit;

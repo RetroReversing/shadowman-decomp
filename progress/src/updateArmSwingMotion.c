@@ -14,13 +14,13 @@ typedef struct {
 } Obj178;
 f64 sqrt(f64);
 f64 func_8011B5E0(f64);
-f64 func_8011B910(f64);
-f64 func_8011BDB0(f64);
+f64 approxCos(f64);
+f64 approxSin(f64);
 u32 randomInt(void);
 s32 playPositionalSound(s32, Vec178 *, s32);
 void spawnSparkParticle(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern const Vec178 D_2035C8;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 /* Animates the swinging arm parts from obj->phase: sets each part's pivot angle and height, and spawns sparks and sound effects at the swing extremes. */ void updateArmSwingMotion(Obj178 *obj) {
     Part178 *part;
@@ -34,17 +34,17 @@ extern f32 gFragVelocityScale;
     Vec178 pos2;
 
     part = obj->unk1C;
-    part->rot = func_8011BDB0(obj->phase) * 30.0;
+    part->rot = approxSin(obj->phase) * 30.0;
     angle = part->rot * 0.017453294f;
-    cosTerm = func_8011B910(angle) * 728.0;
-    sinTerm = func_8011BDB0(angle) * -728.0;
+    cosTerm = approxCos(angle) * 728.0;
+    sinTerm = approxSin(angle) * -728.0;
     yOffset = 728.0f;
     yOffset -= cosTerm;
     rot = func_8011B5E0(yOffset * 0.000921659f) * -57.29577791868204;
     obj->unk18->rot = rot;
     obj->unk18->pos.y = obj->unk1C->pos.y + sinTerm - (f32) sqrt(1177225.0f - (yOffset *= yOffset));
-    cosTerm = func_8011B910(angle) * 1016.0;
-    sinTerm = func_8011BDB0(angle) * 1016.0;
+    cosTerm = approxCos(angle) * 1016.0;
+    sinTerm = approxSin(angle) * 1016.0;
     obj->unk20->rot = obj->type >= 2 ? func_8011B5E0((843.0f - cosTerm) * 0.0010266941f) * -57.29577791868204
                                      : func_8011B5E0((843.0f - cosTerm) * 0.0010266941f) * 57.29577791868204;
     cosTerm = 1016.0f - cosTerm;
@@ -75,20 +75,20 @@ extern f32 gFragVelocityScale;
             pos.z = obj->type >= 2 ? r2 - 0x81A : r2 + 0x4E7;
             spawnSparkParticle(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomInt() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
-        if (obj->phase > 3.1415927f && obj->phase - obj->speed * gFragVelocityScale < 3.1415927f) {
+        if (obj->phase > 3.1415927f && obj->phase - obj->speed * gMotionStep < 3.1415927f) {
             pos.x = obj->unk14->pos.x;
             pos.y = 640.0f;
             pos.z = obj->unk14->pos.z;
             playPositionalSound(0x190, &pos, 0);
         }
     }
-    if (obj->phase - obj->speed * gFragVelocityScale < 0.0f) {
+    if (obj->phase - obj->speed * gMotionStep < 0.0f) {
         pos2.x = obj->unk18->pos.x;
         pos2.y = 1792.0f;
         pos2.z = obj->type >= 2 ? -2010.0f : 1319.0f;
         playPositionalSound(0x190, &pos2, 0);
     }
-    if (obj->phase > 4.712389f && obj->phase - obj->speed * gFragVelocityScale < 4.712389f) {
+    if (obj->phase > 4.712389f && obj->phase - obj->speed * gMotionStep < 4.712389f) {
         playPositionalSound(0x1A3, &obj->unk20->pos, 0);
     }
 }

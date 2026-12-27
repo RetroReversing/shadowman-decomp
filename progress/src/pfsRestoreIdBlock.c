@@ -1,3 +1,18 @@
+typedef struct PakFs {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 id[32];
+    u8 label[32];
+    s32 version;
+    s32 dirSize;
+    s32 inodeTable;
+    s32 minodeTable;
+    s32 dirTable;
+    s32 inodeStartPage;
+    u8 banks;
+    u8 activeBank;
+} PakFs;
 s32 contRamRead(s32, s32, u16, u16 *);
 s32 contRamWrite(s32, s32, u16, u16 *, s32);
 s32 pfsSelectBank(void *);
@@ -15,32 +30,33 @@ static inline void checksum_802DE618(u16 *data, u16 *sum, u16 *inv) {
     }
 }
 
-s32 pfsRestoreIdBlock(u8 *arg0, u16 *arg1) {
-    u16 ids[4];
+/* Finds a valid copy of the controller pak ID block among its four redundant pages (1, 3, 4, 6), then rewrites the other copies from it; returns 10 if no copy checks out. */
+s32 pfsRestoreIdBlock(PakFs *pfs, u16 *block) {
+    u16 copyPages[4];
     u16 sum;
     u16 inv;
-    s32 r;
+    s32 ret;
     s32 i;
     s32 j;
 
-    if (arg0[0x65] != 0) {
-        arg0[0x65] = 0;
-        r = pfsSelectBank(arg0);
-        if (r != 0) {
-            return r;
+    if (pfs->activeBank != 0) {
+        pfs->activeBank = 0;
+        ret = pfsSelectBank(pfs);
+        if (ret != 0) {
+            return ret;
         }
     }
-    ids[0] = 1;
-    ids[1] = 3;
-    ids[2] = 4;
-    ids[3] = 6;
+    copyPages[0] = 1;
+    copyPages[1] = 3;
+    copyPages[2] = 4;
+    copyPages[3] = 6;
     for (i = 1; i < 4; i++) {
-        r = contRamRead(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[i], arg1);
-        if (r != 0) {
-            return r;
+        ret = contRamRead((s32)pfs->queue, pfs->channel, copyPages[i], block);
+        if (ret != 0) {
+            return ret;
         }
-        checksum_802DE618(arg1, &sum, &inv);
-        if (arg1[14] == sum && arg1[15] == inv) {
+        checksum_802DE618(block, &sum, &inv);
+        if (block[14] == sum && block[15] == inv) {
             break;
         }
     }
@@ -49,9 +65,9 @@ s32 pfsRestoreIdBlock(u8 *arg0, u16 *arg1) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            r = contRamWrite(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[j], arg1, 1);
-            if (r != 0) {
-                return r;
+            ret = contRamWrite((s32)pfs->queue, pfs->channel, copyPages[j], block, 1);
+            if (ret != 0) {
+                return ret;
             }
         }
     }

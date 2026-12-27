@@ -42,10 +42,10 @@ extern const EntityType gWeaponTable[];
 extern u8 D_8007DB80;
 
 void setPlayerState(u8);
-void func_80274468(void);
-void func_80274574(s32);
-void func_80274A3C(Entity *);
-void func_802753F0(void);
+void syncPlayerMotionMode(void);
+void finishPlayerDecayIfReady(s32);
+void resetActorControlFlags(Entity *);
+void resetPlayerAttackState(void);
 s32 findSweepTableValue(s32);
 
 /* Applies one frame of damage to gPlayerActor: computes damage from effect and resistance, updates health and flags, and runs the hit or death reaction. */ void updatePlayerDamage(void) {
@@ -59,15 +59,15 @@ s32 findSweepTableValue(s32);
         return;
     }
     if (gPlayerActor->kind == 0x26 && gPlayerActor->unk38 == 2 && (gPlayerActor->flags & 0x10000000)) {
-        func_80274A3C(gPlayerActor);
+        resetActorControlFlags(gPlayerActor);
     }
     if (!(gPlayerActor->flags & 0x10000)) {
         if (gPlayerActor->kind != 8 && gPlayerActor->kind != 0x33) {
-            func_802753F0();
+            resetPlayerAttackState();
         }
         if (gPlayerActor->reaction == 0) {
             if (gPlayerActor->linked == NULL || (gPlayerActor->linked->effect &= 2) != 0) {
-                func_80274574(-1);
+                finishPlayerDecayIfReady(-1);
             }
         } else {
 damagePercent = 100 - gWeaponTable[gPlayerActor->kind].resistance; damage = gPlayerActor->effect * damagePercent * 0.01f; damage *= 0.8f;
@@ -121,7 +121,7 @@ damagePercent = 100 - gWeaponTable[gPlayerActor->kind].resistance; damage = gPla
                     gPlayerActor->unk54 = 0;
                     setPlayerState(0);
                     gPlayerActor->flags &= ~2;
-                    func_80274468();
+                    syncPlayerMotionMode();
                 }
                 gPlayerActor->health = 0;
             }

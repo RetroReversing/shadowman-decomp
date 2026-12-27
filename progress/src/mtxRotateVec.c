@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void mtxRotateVec(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
+/* Transforms the vec3 at src by the 3x3 matrix mtx (row-major, row vector times matrix) and writes the result to dst. */ void mtxRotateVec(void *src, void *dst, void *mtx) {
+    f32 z;
+    f32 y;
+    f32 x;
 
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft0f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 8);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0xC)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x18)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 4)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x1C)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 8)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x14)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x20)));
+    x = M2C_FIELD(src, f32 *, 0);
+    y = M2C_FIELD(src, f32 *, 4);
+    z = M2C_FIELD(src, f32 *, 8);
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((x * M2C_FIELD(mtx, f32 *, 0)) + (y * M2C_FIELD(mtx, f32 *, 0xC)) + (z * M2C_FIELD(mtx, f32 *, 0x18)));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((x * M2C_FIELD(mtx, f32 *, 4)) + (y * M2C_FIELD(mtx, f32 *, 0x10)) + (z * M2C_FIELD(mtx, f32 *, 0x1C)));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((x * M2C_FIELD(mtx, f32 *, 8)) + (y * M2C_FIELD(mtx, f32 *, 0x14)) + (z * M2C_FIELD(mtx, f32 *, 0x20)));
 }

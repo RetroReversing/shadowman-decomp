@@ -13,30 +13,30 @@ typedef s32 M2C_UNK32;
 #endif
 
 u16 objectClipTest(void *);                          /* extern */
-s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
-s32 func_80232BD8(void *, f32, M2C_UNK);            /* extern */
+s32 isStepCandidateValid(void *, f32, M2C_UNK);            /* extern */
+s32 isSphereInBoxList(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK resetSweepContacts();                            /* extern */
-M2C_UNK func_80234CE8(void *, s32);                 /* extern */
-M2C_UNK func_802397D0(void *);              /* extern */
-M2C_UNK func_8023981C(void *);                      /* extern */
+M2C_UNK querySweepContacts(void *, s32);                 /* extern */
+M2C_UNK pushMatrixStack(void *);              /* extern */
+M2C_UNK popMatrixStack(void *);                      /* extern */
 M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
 M2C_UNK setYRotationMatrix(f32);                         /* extern */
 M2C_UNK renderObject(void *);              /* extern */
 M2C_UNK updateObjectMotion(void *);                      /* extern */
 M2C_UNK applyActorScale(void *);                      /* extern */
-M2C_UNK func_8023CEE0(void *, void *);              /* extern */
+M2C_UNK updateSkeletonPose(void *, void *);              /* extern */
 M2C_UNK updateActorAnimSlots(void *, void *);              /* extern */
 M2C_UNK drawObjectIfVisible(void *, void *);              /* extern */
-M2C_UNK func_8023E7C4(void *, void *);              /* extern */
-M2C_UNK func_80246720(void *, void *);              /* extern */
-s32 func_80272100(u8);                              /* extern */
+M2C_UNK updateModelBoundsCenter(void *, void *);              /* extern */
+M2C_UNK runAnimEventSlots(void *, void *);              /* extern */
+s32 requestPlayerState(u8);                              /* extern */
 M2C_UNK playerBumpNearbyActors(void *);                      /* extern */
-s32 func_802734B0(void *);                          /* extern */
-M2C_UNK func_8027368C(void *);                      /* extern */
-u16 func_80276148(void);                             /* extern */
-M2C_UNK func_802763B4(s32);                         /* extern */
-M2C_UNK func_80277F10();                            /* extern */
-M2C_UNK func_80285B4C();                            /* extern */
+s32 isFriendlyActor(void *);                          /* extern */
+M2C_UNK movePointToZoneGroup(void *);                      /* extern */
+u16 getPlayerWeaponLevel(void);                             /* extern */
+M2C_UNK unloadModelSlotWithFallback(s32);                         /* extern */
+M2C_UNK drawLinkedObject();                            /* extern */
+M2C_UNK updatePlayerObject();                            /* extern */
 M2C_UNK buildGlowTrailQuad(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK updateChaseMotion(void *);
@@ -109,16 +109,16 @@ extern UpdateEntry D_00212078[];
 extern M2C_UNK gRotationMatrix;
 extern u8 D_80031211;
 extern u8 D_80052777;
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern s32 activeModelBank;
 extern Cam *gSweepMesh;
 extern Actor *gPlayerMotion;
 extern s32 gUpdateFlags;
-extern s8 D_800755D9;
-extern Link *D_8007AF84;
+extern s8 fallbackModelSlot;
+extern Link *matrixBank;
 extern f32 D_8007AFA8;
 extern Obj *D_8007AFAC;
-extern s16 D_8007AFB6;
+extern s16 gPlayerActiveState;
 extern s32 *D_8007AFDC;
 extern f32 D_8007AFE4;
 extern State *gPlayerActor;
@@ -159,8 +159,8 @@ void func_80276424(Obj *arg0) {
     st = a->state;
     idx = arg0->m14;
     gPlayerActor = st;
-    D_8007AF84 = st->m10C;
-    s6 = D_8005EA0C;
+    matrixBank = st->m10C;
+    s6 = activeModelSlot;
     s2 = NULL;
     if (gUpdateFlags & 1) {
         updateChaseMotion(arg0);
@@ -168,7 +168,7 @@ void func_80276424(Obj *arg0) {
             goto part2;
         }
         if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (gPlayerActor->m44 & 0x02000000)
-              || (func_802734B0(a) != 0 && func_802329F0(a, a->model->m12, 5) != 0))) {
+              || (isFriendlyActor(a) != 0 && isStepCandidateValid(a, a->model->m12, 5) != 0))) {
             goto end;
         }
         if (gPlayerActor->m44 & 0x100000) {
@@ -176,7 +176,7 @@ void func_80276424(Obj *arg0) {
             s2 = gPlayerActor->m114;
             s2[0x18] = (s32) a->mtx;
         }
-        D_8007AFB6 = gPlayerActor->m3B;
+        gPlayerActiveState = gPlayerActor->m3B;
         if (modelSlotRequest(activeModelBank, a->m71, 2) == 0) {
             goto end;
         }
@@ -185,13 +185,13 @@ void func_80276424(Obj *arg0) {
         } else {
             gPlayerActor->mE2 = gSweepMesh->m3E != 2;
         }
-        func_8027368C(arg0);
+        movePointToZoneGroup(arg0);
         D_8007AFAC = arg0;
         gPlayerActor->m44 &= ~0x20;
         playerBumpNearbyActors(gPlayerActor);
         if (gPlayerActor->m44 & 0x100000) {
             resetSweepContacts();
-            func_80234CE8(a->pos, *s2);
+            querySweepContacts(a->pos, *s2);
         }
         if (D_80031211 == 0) {
             if (!(gPlayerActor->m44 & 0x04000000)) {
@@ -206,8 +206,8 @@ void func_80276424(Obj *arg0) {
                         D_8007AFE4 = *(f32 *)0x2142A8;
                     }
                     gPlayerActor->m48 &= ~0x100000;
-                    if (a->m71 == D_800755D9 || (a->m78 |= 8) != 0
-                        || (gPlayerActor->m48 |= 0x100000, func_80276148() == 9)) {
+                    if (a->m71 == fallbackModelSlot || (a->m78 |= 8) != 0
+                        || (gPlayerActor->m48 |= 0x100000, getPlayerWeaponLevel() == 9)) {
                         fn();
                     }
                     gPlayerActor->m48 &= ~0x80000;
@@ -248,7 +248,7 @@ void func_80276424(Obj *arg0) {
             if (D_80031211 != 0) {
                 goto part2;
             }
-            func_80246720(gPlayerActor->m10C, a);
+            runAnimEventSlots(gPlayerActor->m10C, a);
             updateActorAnimSlots(a, gPlayerActor->m10C);
         }
         updateObjectMotion(a);
@@ -259,19 +259,19 @@ part2:
             goto end;
         }
         applyActorScale(a);
-        if (func_802734B0(a) == 0 && !(gPlayerActor->m44 & 0x02000000)) {
+        if (isFriendlyActor(a) == 0 && !(gPlayerActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;
-            func_802763B4((s16) s6);
+            unloadModelSlotWithFallback((s16) s6);
             return;
         }
         a->m7E |= 0x20;
         if (gPlayerActor->m10C != NULL && ((gPlayerActor->m10C->m1C & 0x20) || gPlayerActor->m40 == 0x15
                 || gPlayerActor->m40 == 2 || gPlayerActor->m40 == 0x3A || gPlayerActor->m40 == 0x3C
                 || gPlayerActor->m40 == 0x3B)) {
-            D_8007B09C = func_802329F0(a, a->model->m12, 5);
+            D_8007B09C = isStepCandidateValid(a, a->model->m12, 5);
         } else {
-            D_8007B09C = func_80232BD8(a, a->model->m12, 5);
+            D_8007B09C = isSphereInBoxList(a, a->model->m12, 5);
         }
         a->m78 = objectClipTest(a);
         if (a->pos[0] + a->pos[1] + a->pos[2] == 0.0f) {
@@ -290,27 +290,27 @@ part2:
             if (gPlayerActor->m44 & 0x10) {
                 goto end;
             }
-            func_802397D0(a->mtx);
+            pushMatrixStack(a->mtx);
             setYRotationMatrix(a->m1C);
             func_80239864(&gRotationMatrix, a->mtx);
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];
-            func_8023CEE0(a, gPlayerActor->m10C);
-            func_8023E7C4(gPlayerActor->m10C, a);
+            updateSkeletonPose(a, gPlayerActor->m10C);
+            updateModelBoundsCenter(gPlayerActor->m10C, a);
             XFORM2(a);
             drawObjectIfVisible(a, gPlayerActor->m10C);
             switch (gPlayerActor->m40) {
             case 0x1D:
-                func_80285B4C();
+                updatePlayerObject();
                 break;
             case 0x35:
-                func_80277F10();
+                drawLinkedObject();
                 break;
             }
-            func_8023981C(a->mtx);
+            popMatrixStack(a->mtx);
             gPlayerActor->m48 |= 2;
-            if (gPlayerActor->m3B == 0 && (func_80272100(gPlayerActor->m3B) & 0xFF) == 1) {
+            if (gPlayerActor->m3B == 0 && (requestPlayerState(gPlayerActor->m3B) & 0xFF) == 1) {
                 gPlayerActor->m44 |= 4;
             }
             p = gPlayerActor;
@@ -334,5 +334,5 @@ part2:
         }
     }
 end:
-    func_802763B4((s16) s6);
+    unloadModelSlotWithFallback((s16) s6);
 }

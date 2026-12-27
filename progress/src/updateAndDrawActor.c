@@ -38,7 +38,7 @@ typedef struct {
 } Actor;
 
 u16 objectClipTest(GameObj *);
-s32 func_80232BD8(GameObj *, f32, s32);
+s32 isSphereInBoxList(GameObj *, f32, s32);
 void buildRotationMatrix(f32 *, f32 (*)[3]);
 void renderObject(GameObj *);
 void updateObjectMotion(GameObj *);
@@ -123,7 +123,7 @@ extern u8 objectUpdatesPaused;
         clipResult = objectClipTest(obj);
         obj->unk78 = clipResult;
         if (!(clipResult & 1)) {
-            if (((s16)obj->flags & 0x8000) || func_80232BD8(obj, obj->model->unk12, 5) != 0) {
+            if (((s16)obj->flags & 0x8000) || isSphereInBoxList(obj, obj->model->unk12, 5) != 0) {
                 if ((u32)(type - 0xB0) < 0xB) {
                     updateActorSlotOrder(actor);
                 }

@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_202334;
 
-void buildFacePlane(void *arg0, void *arg1, void *arg2, void *arg3) {
-    u8 sp[0x60];
+/* Builds a plane (normal xyz and distance) through three points, and copies the sign-octant word triples for the normal's signs into the plane. */ void buildFacePlane(void *p0, void *p1, void *p2, void *plane) {
+    u8 octantTable[0x60];
     M2C_UNK *var_v0;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_ft2f;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    s32 var_a0;
-    void *temp_v1;
-    void *temp_v1_2;
+    f32 e2y;
+    f32 e2z;
+    f32 e1y;
+    f32 p0y;
+    f32 nx;
+    f32 p0z;
+    f32 e1x;
+    f32 nz;
+    f32 p0x;
+    f32 e2x;
+    f32 e1z;
+    f32 ny;
+    s32 signMask;
+    void *maskWords;
+    void *invMaskWords;
     void *var_v1;
 
     {
@@ -43,45 +43,45 @@ void buildFacePlane(void *arg0, void *arg1, void *arg2, void *arg3) {
         Words4 *src;
         Words4 *dst;
         Words4 *end;
-        dst = (Words4 *)sp;
+        dst = (Words4 *)octantTable;
         src = (Words4 *)&D_202334;
         end = src + 6;
         do {
             *dst++ = *src++;
         } while (src != end);
     }
-    temp_ft1f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft2f = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft1 = M2C_FIELD(arg1, f32 *, 4) - temp_ft1f;
-    temp_ft0f = M2C_FIELD(arg2, f32 *, 8) - temp_ft2f;
-    temp_ft0 = M2C_FIELD(arg2, f32 *, 4) - temp_ft1f;
-    temp_fv1f = M2C_FIELD(arg1, f32 *, 8) - temp_ft2f;
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0);
-    temp_fv1 = M2C_FIELD(arg2, f32 *, 0) - temp_fv0f;
-    temp_fv0 = M2C_FIELD(arg1, f32 *, 0) - temp_fv0f;
-    temp_ft2 = (temp_ft1 * temp_ft0f) - (temp_ft0 * temp_fv1f);
-    temp_fv1f_2 = (temp_fv1f * temp_fv1) - (temp_ft0f * temp_fv0);
-    temp_fv0_2 = (temp_fv0 * temp_ft0) - (temp_fv1 * temp_ft1);
-    var_a0 = 0;
-    M2C_FIELD(arg3, f32 *, 0) = temp_ft2;
-    M2C_FIELD(arg3, f32 *, 4) = temp_fv1f_2;
-    M2C_FIELD(arg3, f32 *, 8) = temp_fv0_2;
-    M2C_FIELD(arg3, f32 *, 0xC) = (f32) ((temp_fv0f * temp_ft2) + (temp_ft1f * temp_fv1f_2) + (temp_ft2f * temp_fv0_2));
-    if (temp_ft2 < 0.0f) {
-        var_a0 = 1;
+    p0y = M2C_FIELD(p0, f32 *, 4);
+    p0z = M2C_FIELD(p0, f32 *, 8);
+    e1y = M2C_FIELD(p1, f32 *, 4) - p0y;
+    e2z = M2C_FIELD(p2, f32 *, 8) - p0z;
+    e2y = M2C_FIELD(p2, f32 *, 4) - p0y;
+    e1z = M2C_FIELD(p1, f32 *, 8) - p0z;
+    p0x = M2C_FIELD(p0, f32 *, 0);
+    e2x = M2C_FIELD(p2, f32 *, 0) - p0x;
+    e1x = M2C_FIELD(p1, f32 *, 0) - p0x;
+    nx = (e1y * e2z) - (e2y * e1z);
+    ny = (e1z * e2x) - (e2z * e1x);
+    nz = (e1x * e2y) - (e2x * e1y);
+    signMask = 0;
+    M2C_FIELD(plane, f32 *, 0) = nx;
+    M2C_FIELD(plane, f32 *, 4) = ny;
+    M2C_FIELD(plane, f32 *, 8) = nz;
+    M2C_FIELD(plane, f32 *, 0xC) = (f32) ((p0x * nx) + (p0y * ny) + (p0z * nz));
+    if (nx < 0.0f) {
+        signMask = 1;
     }
-    if (temp_fv0_2 > 0.0f) {
-        var_a0 |= 2;
+    if (nz > 0.0f) {
+        signMask |= 2;
     }
-    if (temp_fv1f_2 < 0.0f) {
-        var_a0 |= 4;
+    if (ny < 0.0f) {
+        signMask |= 4;
     }
-    temp_v1 = sp + (var_a0 * 0xC);
-    M2C_FIELD(arg3, s32 *, 0x10) = (s32) M2C_FIELD(temp_v1, s32 *, 0);
-    M2C_FIELD(arg3, s32 *, 0x14) = (s32) M2C_FIELD(temp_v1, s32 *, 4);
-    M2C_FIELD(arg3, s32 *, 0x18) = (s32) M2C_FIELD(temp_v1, s32 *, 8);
-    temp_v1_2 = sp + ((~var_a0 & 7) * 0xC);
-    M2C_FIELD(arg3, s32 *, 0x1C) = (s32) M2C_FIELD(temp_v1_2, s32 *, 0);
-    M2C_FIELD(arg3, s32 *, 0x20) = (s32) M2C_FIELD(temp_v1_2, s32 *, 4);
-    M2C_FIELD(arg3, s32 *, 0x24) = (s32) M2C_FIELD(temp_v1_2, s32 *, 8);
+    maskWords = octantTable + (signMask * 0xC);
+    M2C_FIELD(plane, s32 *, 0x10) = (s32) M2C_FIELD(maskWords, s32 *, 0);
+    M2C_FIELD(plane, s32 *, 0x14) = (s32) M2C_FIELD(maskWords, s32 *, 4);
+    M2C_FIELD(plane, s32 *, 0x18) = (s32) M2C_FIELD(maskWords, s32 *, 8);
+    invMaskWords = octantTable + ((~signMask & 7) * 0xC);
+    M2C_FIELD(plane, s32 *, 0x1C) = (s32) M2C_FIELD(invMaskWords, s32 *, 0);
+    M2C_FIELD(plane, s32 *, 0x20) = (s32) M2C_FIELD(invMaskWords, s32 *, 4);
+    M2C_FIELD(plane, s32 *, 0x24) = (s32) M2C_FIELD(invMaskWords, s32 *, 8);
 }

@@ -38,17 +38,17 @@ extern s32 D_8004AE90;
 extern f32 D_8004DF10[];
 extern s32 *D_8001E598;
 s32 readWordAt(s32);
-s32 getBlobEntryWord(s32 *, s32);
-s32 func_80106874(s32);
+s32 getBlobEntrySize(s32 *, s32);
+s32 requestStreamBuffer(s32);
 void func_80106848(s32, s32);
-void func_80118370(s32, s32);
+void osInvalDCache(s32, s32);
 void setCurrentSndVoice(void *, s16);
 s32 func_8011B5BC(void);
 void func_8011B5CC(void);
-s32 func_8011B460(s32, s32, void *);
+s32 startAdpcmStream(s32, s32, void *);
 s32 sndVoiceBusy(void *);
 void releaseSndVoice(void *, s16);
-s32 func_8010F020(void *, void *);
+s32 allocSndVoice(void *, void *);
 void alSndpSetPitch(void *, f32);
 void alSndpSetVol(void *, s16);
 void alSndpSetPan(void *, u8);
@@ -107,15 +107,15 @@ void musicPlayerUpdate(void)
       gMusicState.fadeTime = -1;
       gMusicState.requestedVolume = requested;
     }
-      length = getBlobEntryWord(&D_8004AE90, index);
+      length = getBlobEntrySize(&D_8004AE90, index);
       temp = D_8004AE90 + (index * 12);
       temp = readWordAt(temp);
       offset = temp;
       offset += D_8004AE90;
-      newStream = func_80106874(gMusicState.stream);
+      newStream = requestStreamBuffer(gMusicState.stream);
       gMusicState.stream = newStream;
       func_80106848(newStream, offset + 8);
-      func_80118370(gMusicState.stream, length);
+      osInvalDCache(gMusicState.stream, length);
       gMusicState.state = 4;
       break;
 
@@ -191,7 +191,7 @@ void musicPlayerUpdate(void)
       }
       if (gMusicState.repeats != 0)
       {
-        func_8011B460(gMusicState.stream, 0x5622, result);
+        startAdpcmStream(gMusicState.stream, 0x5622, result);
         alSndpPlay(player);
         gMusicState.state = 1;
       }
@@ -217,8 +217,8 @@ void musicPlayerUpdate(void)
       D_8004DAC0.type = 2;
       D_8004DAC0.unk0C = 0;
       D_8004DAC0.stream = stream_4;
-      D_8001E598[1] = func_8011B460(stream_4, 0x5622, result);
-      gMusicState.sound = func_8010F020(player, &D_8001E598);
+      D_8001E598[1] = startAdpcmStream(stream_4, 0x5622, result);
+      gMusicState.sound = allocSndVoice(player, &D_8001E598);
       if (gMusicState.sound >= 0)
     {
       setCurrentSndVoice(player, gMusicState.sound);

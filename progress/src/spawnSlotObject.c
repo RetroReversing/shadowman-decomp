@@ -5,14 +5,14 @@ typedef struct { u8 pad0[8]; Ent *ent; u8 padC[4]; void *func; s16 id; } Obj;
 typedef struct { Obj *obj; s32 id; s32 unk8; s32 unkC; } Rec;
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x14]; } Info;
 typedef struct { u8 pad0[0x2C]; u8 flags[4]; } S8007DB78;
-extern Rec gSlotObjects[];
+extern Rec slotObjects[];
 extern const Info gSlotPlacements[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
 extern u8 stepperSoundPos[];
 extern S8007DB78 pendingLevel;
 Obj *func_8026A828();
-void func_802393D4(void *arg0, void **arg1);
+void moveNodeToBucket(void *arg0, void **arg1);
 void loadSlotEffectParams(s32 arg0, s32 arg1);
 void setSlotEffectFlag(s32 a, s32 b);
 
@@ -21,12 +21,12 @@ void spawnSlotObject(s32 placementId, s32 slot) {
     Ent *ent;
     f32 yaw;
 
-    gSlotObjects[slot].obj = func_8026A828(stepperSoundPos, stepperSoundPos - 0xC, placementId, 0, slot);
-    func_802393D4(gSlotObjects[slot].obj, D_80075510);
-    gSlotObjects[slot].obj->func = D_002473F0;
-    gSlotObjects[slot].obj->id = slot;
-    gSlotObjects[slot].id = placementId;
-    ent = gSlotObjects[slot].obj->ent;
+    slotObjects[slot].obj = func_8026A828(stepperSoundPos, stepperSoundPos - 0xC, placementId, 0, slot);
+    moveNodeToBucket(slotObjects[slot].obj, D_80075510);
+    slotObjects[slot].obj->func = D_002473F0;
+    slotObjects[slot].obj->id = slot;
+    slotObjects[slot].id = placementId;
+    ent = slotObjects[slot].obj->ent;
     ent->model->flags &= ~4;
     if (slot == 1) {
         ent->rot.x = 180.0f; ent->rot.y = 0.0f; ent->rot.z = 0.0f; ent->pos.x = gSlotPlacements[placementId].x; ent->pos.y = -gSlotPlacements[placementId].y; ent->pos.z = -gSlotPlacements[placementId].z;

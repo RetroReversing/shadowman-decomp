@@ -1,13 +1,14 @@
-extern s32 D_8007BD48;
+extern s32 gImpactState;
 
-void runSweepHandler(s32 arg0, void *arg1) {
-    void (*temp_a1)(void *);
+/* Runs the sweep's handler from its target object, after recording impactState, unless the sweep's kind is 0x10. */
+void runSweepHandler(s32 impactState, void *sweep) {
+    void (*handler)(void *);
 
-    temp_a1 = *(void (**)(void *))((s8 *)*(void **)((s8 *)arg1 + 0xC) + 0x20);
-    if (temp_a1 != NULL) {
-        D_8007BD48 = arg0;
-        if (*(s16 *)((s8 *)arg1 + 0x16) != 0x10) {
-            temp_a1(arg1);
+    handler = *(void (**)(void *))((s8 *)*(void **)((s8 *)sweep + 0xC) + 0x20);
+    if (handler != NULL) {
+        gImpactState = impactState;
+        if (*(s16 *)((s8 *)sweep + 0x16) != 0x10) {
+            handler(sweep);
         }
     }
 }

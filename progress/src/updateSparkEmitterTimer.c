@@ -7,10 +7,10 @@ typedef struct { V45 pos; u8 padC[0xC]; V45 vel; } Obj45;
 typedef struct { V45 pos; u8 padC[0x48]; f32 timer; } Self45;
 s32 randomInt(void);
 f32 randomFloatRange(f32);
-Obj45 *func_802A16D4(void *, void *, f32, void *);
-Part45 *func_802AAD2C(void *, void *, s32, void *, s32);
+Obj45 *allocSplashParticle(void *, void *, f32, void *);
+Part45 *spawnTrackedEffect(void *, void *, s32, void *, s32);
 extern s32 D_21782C;
-extern s32 effectSourcePoints;
+extern s32 splashVelocity;
 extern f32 D_8007DB88[];
 extern V45 D_2158D0;
 
@@ -29,7 +29,7 @@ void updateSparkEmitterTimer(Self45 *emitter) {
         emitter->timer = 0.0f;
     }
     if ((randomInt() % 10) >= 7) {
-        part = func_802AAD2C(emitter, &effectSourcePoints, 0, &D_21782C, 0);
+        part = spawnTrackedEffect(emitter, &splashVelocity, 0, &D_21782C, 0);
         if (part != NULL) {
             range = *(f32 *)0x216158;
             yVal = *(f32 *)0x21615C;
@@ -49,7 +49,7 @@ void updateSparkEmitterTimer(Self45 *emitter) {
         }
         if ((randomInt() % 10) >= 5) {
             range = *(f32 *)0x216168;
-            obj = func_802A16D4(&effectSourcePoints, &effectSourcePoints, range, scratch);
+            obj = allocSplashParticle(&splashVelocity, &splashVelocity, range, scratch);
             if (obj != NULL) {
                 obj->pos.x = emitter->pos.x + randomFloatRange(range);
                 obj->pos.z = emitter->pos.z + randomFloatRange(range);

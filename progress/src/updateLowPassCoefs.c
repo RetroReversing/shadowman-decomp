@@ -1274,8 +1274,8 @@ typedef struct PVoice_s {
 } PVoice;
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
-void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            freePVoice(ALSynth *drvr, PVoice *pvoice);
+void            collectPVoices(ALSynth *drvr);
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 void            updateLowPassCoefs (ALLowPass *lp);
@@ -1761,21 +1761,24 @@ void alResampleNew(ALResampler *r, ALHeap *hp);
 void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
-void updateLowPassCoefs (ALLowPass *lp)
+/* Recomputes the low-pass filter from its cutoff: sets the gain, clears the first eight taps, and fills the rest with powers of the cutoff ratio. */ void updateLowPassCoefs(ALLowPass *lp)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    s32 index;
+    s32 scaledCutoff;
+    s16 cutoffCoef;
+    f64 cutoffRatio;
+    f64 tapCoef;
+
+    scaledCutoff = lp->fc * 16384;
+    cutoffCoef = scaledCutoff >> 15;
+    lp->fgain = 16384 - cutoffCoef;
     lp->first = 1;
-    for (i=0; i<8; i++)
-	lp->fcvec.fccoef[i] = 0;
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
-    for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+    for (index = 0; index < 8; index++)
+        lp->fcvec.fccoef[index] = 0;
+    lp->fcvec.fccoef[index++] = cutoffCoef;
+    tapCoef = cutoffRatio = (f64)cutoffCoef / 16384;
+    for (; index < 16; index++) {
+        tapCoef *= cutoffRatio;
+        lp->fcvec.fccoef[index] = (s16)(tapCoef * 16384);
     }
 }

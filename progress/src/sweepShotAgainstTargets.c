@@ -64,8 +64,8 @@ typedef struct
 extern L6D *currentOwnerType;
 extern A6D *currentOwner;
 extern f32 D_8007DB88[];
-extern s32 D_800458F0;
-extern G6D effectMatrices;
+extern s32 spawnTriggersDisabled;
+extern G6D animSlotIndices;
 extern C6D levelTarget;
 extern u32 collisionEntryCount;
 extern E6D collisionEntries[];
@@ -82,7 +82,7 @@ s32 segmentHitsSphere(V6D *, V6D *, f32, V6D *, f32);
   A6D *owner = currentOwner;
   C6D *target = &levelTarget;
   u32 matrixIndex;
-  if ((currentOwnerType->items[shot->id].flags & 2) && ((currentOwnerType->unk0 != 0x1E) || (D_800458F0 == 0)))
+  if ((currentOwnerType->items[shot->id].flags & 2) && ((currentOwnerType->unk0 != 0x1E) || (spawnTriggersDisabled == 0)))
   {
     { segEnd = owner->pos;
     segStart = segEnd;
@@ -95,9 +95,9 @@ s32 segmentHitsSphere(V6D *, V6D *, f32, V6D *, f32);
     }
     if (segmentHitsSphere(&segStart, &segEnd, owner->radius, &target->pos, target->obj->size))
     {
-      P6D *matrix = effectMatrices.items;
+      P6D *matrix = animSlotIndices.items;
       matrixIndex = 0;
-      if (effectMatrices.count != 0)
+      if (animSlotIndices.count != 0)
       {
         f32 matrixRadius = *((f32 *) 0x2162F4);
         do
@@ -120,7 +120,7 @@ s32 segmentHitsSphere(V6D *, V6D *, f32, V6D *, f32);
           matrixIndex++;
           matrix++;
         }
-        while (matrixIndex < effectMatrices.count);
+        while (matrixIndex < animSlotIndices.count);
       }
     }        dead_count_1++;
         dead_count_2++;

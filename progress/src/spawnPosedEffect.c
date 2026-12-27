@@ -1,0 +1,52 @@
+typedef struct { f32 x, y, z; } Vec;
+typedef struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    Vec v18;
+    Vec v24;
+    s32 unk30;
+    Vec v34;
+    u8 pad40[0x24];
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
+    u8 pad70;
+    u8 unk71;
+    u8 pad72[8];
+    s16 unk7A;
+    s16 pad7C;
+    s16 unk7E;
+    s32 unk80;
+    s32 unk84;
+} Obj;
+extern s32 activeModelSlot;
+void appendToPointList(s32, Obj *, s32, s32, s32);
+void buildObjectPoseMatrix(Vec *, Vec *, Vec *);
+Obj *allocEffectObject(void);
+s32 *getPointListTable(void);
+
+/* Spawns an effect object at position with the given angles, zeroes its state, sets its kind and model slot, and links it into the active model's point list. */ void spawnPosedEffect(Vec *position, Vec *angles, s32 listType, s16 kind) {
+    Obj *effect = allocEffectObject();
+    effect->v24.x = position->x;
+    effect->v24.y = position->y;
+    effect->v24.z = position->z;
+    effect->v18.x = angles->x;
+    effect->v18.y = angles->y;
+    effect->v18.z = angles->z;
+    effect->unkC = 0;
+    effect->unk10 = 0;
+    effect->unk14 = 0;
+    effect->unk64 = 0;
+    effect->unk80 = 0;
+    effect->unk84 = 0;
+    effect->unk68 = 0;
+    effect->unk6C = 0;
+    effect->unk30 = 0;
+    effect->unk7E = 0;
+    effect->unk7A = kind;
+    effect->unk71 = activeModelSlot;
+    buildObjectPoseMatrix(&effect->v18, &effect->v34, &effect->v24);
+    appendToPointList(getPointListTable()[activeModelSlot], effect, listType, 0, 0x2000);
+}

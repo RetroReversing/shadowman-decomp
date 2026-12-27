@@ -58,7 +58,7 @@ typedef struct
   u8 pad[0x24];
   ParticleVec position;
 } ParticleTarget;
-extern ParticleTexture *glowTexture;
+extern ParticleTexture *gGlowEffectHandle;
 extern ParticleTarget levelTarget;
 extern ParticleClock pendingLevel;
 void *allocZeroed(s32, s32, s32);
@@ -69,9 +69,9 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void buildRotationMatrix(void *, void *);
 ParticleTexture *effectGetHandle(s32);
-void func_8029B6C4(void *, void *);
+void emitSparkParticle(void *, void *);
 
-void updateGlowParticle(Particle *p, Particle *parent)
+/* Updates one spark particle: spins or homes it toward the level target depending on its state, records its trail, occasionally emits a spark, and draws the glow sprite plus the fading trail strip. */ /* Advances one glow particle by the frame delta (position, velocity, size, fade timer, animation frame) and draws it as a billboard using the current glow texture frame. */ void updateGlowParticle(Particle *p, Particle *parent)
 {
   ParticleColor colors[4];
   ParticleVec position;
@@ -180,7 +180,7 @@ void updateGlowParticle(Particle *p, Particle *parent)
     position.x = p->position.x + parent->position.x;
     position.y = p->position.y + parent->position.y;
     position.z = p->position.z + parent->position.z;
-    func_8029B6C4(&position, &direction);
+    emitSparkParticle(&position, &direction);
   }
   position = p->position;
   if (p->state == 0)
@@ -206,7 +206,7 @@ void updateGlowParticle(Particle *p, Particle *parent)
   }
 
   texture = effectGetHandle(0x17);
-  glowTexture = texture;
+  gGlowEffectHandle = texture;
   if (texture != NULL)
   {
     spriteAddBillboard(position.x, position.y, position.z, scale, scale, 1.0f,
@@ -230,8 +230,8 @@ void updateGlowParticle(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      glowTexture = effectGetHandle(0x18);
-      if (glowTexture != NULL)
+      gGlowEffectHandle = effectGetHandle(0x18);
+      if (gGlowEffectHandle != NULL)
       {
         vertexCount = 0;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
@@ -276,22 +276,22 @@ void updateGlowParticle(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].s = glowTexture->width << 6;
+          vertices[i + 1].s = gGlowEffectHandle->width << 6;
           vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
-          vertices[i + 2].s = glowTexture->width << 6;
-          vertices[i + 2].t = glowTexture->height << 6;
+          vertices[i + 2].s = gGlowEffectHandle->width << 6;
+          vertices[i + 2].t = gGlowEffectHandle->height << 6;
           vertices[i + 2].rgba = rgba;
           vertices[i + 3].flag = 0;
           vertices[i + 3].s = 0;
-          vertices[i + 3].t = glowTexture->height << 6;
+          vertices[i + 3].t = gGlowEffectHandle->height << 6;
           vertices[i + 3].rgba = rgba;
           shade = (u32) fade;
           fade -= fadeStep;
         }
 
-        drawTexturedPolyStrip(vertices, vertexCount, 4, glowTexture, p);
+        drawTexturedPolyStrip(vertices, vertexCount, 4, gGlowEffectHandle, p);
       }
     }
   }

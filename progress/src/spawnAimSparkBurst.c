@@ -1,10 +1,10 @@
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x1C]; f32 f1C; u8 pad20[4]; V3 pos; u8 pad30[4]; u8 rot[4]; } Obj;
 s32 randomInt();
-f32 func_80236880(V3 *, V3 *);
+f32 headingBetween(V3 *, V3 *);
 void mtxMulPoint(f32, f32, f32, V3 *, void *);
-void func_80270E0C(f32);
-void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
+void addPlayerHeading(f32);
+void spawnParticleEffect(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void spawnEffectNode(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *gPlayerMotion;
@@ -25,7 +25,7 @@ void spawnAimSparkBurst(f32 sparkX, f32 sparkDrop, f32 sparkZ) {
     s32 randA;
     s32 randB;
 
-    func_80270E0C(*(f32 *)0x2144D8);
+    addPlayerHeading(*(f32 *)0x2144D8);
     *(s32 *)&spinRot.x = 0;
     *(s32 *)&spinRot.z = 0;
     spinRot.y = gPlayerMotion->f1C - *(f32 *)0x2144DC;
@@ -37,13 +37,13 @@ void spawnAimSparkBurst(f32 sparkX, f32 sparkDrop, f32 sparkZ) {
     zeroVel.x = zero;
     zeroVel.y = zero;
     zeroVel.z = zero;
-    func_802A1A98(&origin, &zeroVel, &spinRot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
+    spawnParticleEffect(&origin, &zeroVel, &spinRot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
     targetPos.x = levelTarget.pos.x;
     targetPos.y = levelTarget.pos.y;
     targetPos.z = levelTarget.pos.z;
     randomInt();
     randomInt();
-    aimAngle = gPlayerMotion->f1C - func_80236880(&targetPos, &gPlayerMotion->pos);
+    aimAngle = gPlayerMotion->f1C - headingBetween(&targetPos, &gPlayerMotion->pos);
     if (aimAngle < zero) {
         aimAngle += *(f32 *)0x2144E4;
     }
@@ -63,5 +63,5 @@ void spawnAimSparkBurst(f32 sparkX, f32 sparkDrop, f32 sparkZ) {
         mtxMulPoint(0.0f, 0.0f, -200.0f, &endPoint, gPlayerMotion->rot);
     } } while (0); } while (0);
     spawnEffectNode(&origin, &endPoint, D_217B6C, 0, 1, gPlayerActor[0x40]);
-    func_80270E0C(*(f32 *)0x2144F8);
+    addPlayerHeading(*(f32 *)0x2144F8);
 }

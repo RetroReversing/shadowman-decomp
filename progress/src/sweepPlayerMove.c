@@ -28,10 +28,10 @@ extern Actor *gPlayerMotion;
 extern Ent *gPlayerActor;
 extern const Row gWeaponTable[];
 extern s32 gFragDecaySteps;
-void func_8023988C(void *);
+void resetIdentityTransform(void *);
 void resetSweepContacts(void *);
-void func_80234CE8(Vec3 *, f32);
-void func_8023641C(Vec3 *, f32);
+void querySweepContacts(Vec3 *, f32);
+void runSweepProbe(Vec3 *, f32);
 void runSweepMove(Trace *, f32);
 
 /* Moves the player by a velocity step, sweeping against the level: on a hit it slides along the surface and adjusts the timer, otherwise it advances and decays the timer. */ s32 sweepPlayerMove(void *arg0, Act *act, Vec3 *vel) {
@@ -44,7 +44,7 @@ void runSweepMove(Trace *, f32);
     f32 radius;
 
     prevPos = gPlayerMotion->pos;
-    func_8023988C(matrix);
+    resetIdentityTransform(matrix);
     stepVec.x = vel->x * 0.5f;
     stepVec.y = vel->y * 0.5f;
     stepVec.z = vel->z * 0.5f;
@@ -73,8 +73,8 @@ void runSweepMove(Trace *, f32);
     sweepParams.unk14 = 4;
     trace.params = &sweepParams;
     resetSweepContacts(gPlayerMotion->list);
-    func_80234CE8(&endPos, radius);
-    func_8023641C(&endPos, radius);
+    querySweepContacts(&endPos, radius);
+    runSweepProbe(&endPos, radius);
     runSweepMove(&trace, 1.0f);
     if (trace.hit == 0) {
         gPlayerMotion->pos.x += vel->x;

@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
 f32 sweepSegmentFiltered(f32 *, f32 *, f32);           /* extern */
-s32 func_802727A0();
-s32 func_80273800();
-s32 func_802776D8();
+s32 setWeaponFireDelay();
+s32 getWeaponLevel();
+s32 turnPlayerToTarget();
 extern char gWeaponTable[];
 extern void *gPlayerMotion;
 extern char levelTarget[];
@@ -43,7 +43,7 @@ char *__repair_addr;
 
     if (M2C_FIELD(gPlayerActor, u8 *, 0xE2) != 1) {
         if ((M2C_FIELD(gPlayerActor, s16 *, 0x20) == -1) && (M2C_FIELD(gPlayerActor, s8 *, 0x14) <= 0) && !(M2C_FIELD(gPlayerActor, s32 *, 0x44) & 0x01000000)) {
-            if (func_80273800(gPlayerActor) & 0xFFFF) {
+            if (getWeaponLevel(gPlayerActor) & 0xFFFF) {
                 __base_D_212078 = gWeaponTable;
                 temp_v0 = (M2C_FIELD(gPlayerActor, u8 *, 0x40) * 0x6C) + __base_D_212078;
                 temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x14);
@@ -51,7 +51,7 @@ char *__repair_addr;
                 if ((temp_fv0 * temp_fv0) < temp_fv0f) {
                     temp_fv0_2 = M2C_FIELD(temp_v0, f32 *, 0x18);
                     if (temp_fv0f < (temp_fv0_2 * temp_fv0_2)) {
-                        func_802727A0(gPlayerActor);
+                        setWeaponFireDelay(gPlayerActor);
                         target = levelTarget;
                         from[0] = M2C_FIELD(target, f32 *, 0x24);
                         from[1] = M2C_FIELD(target, f32 *, 0x28) + *(f32 *)0x213FE8;
@@ -69,7 +69,7 @@ char *__repair_addr;
                             temp_copy = (f32) M2C_FIELD(target, f32 *, 0x2C);
                             M2C_FIELD(gPlayerActor, s32 *, 0x44) |= 0x40;
                             M2C_FIELD(gPlayerActor, f32 *, 0x78) = temp_copy;
-                            func_802776D8(arg0 & 0xFF);
+                            turnPlayerToTarget(arg0 & 0xFF);
                             return 1;
                         }
                         goto block_9;

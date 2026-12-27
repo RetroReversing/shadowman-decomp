@@ -2,23 +2,23 @@ typedef struct { u8 pad0[0x3B]; u8 unk3B; u8 pad3C[0x38]; f32 unk74; u8 pad78[0x
 typedef struct { u8 pad0[0x10]; f32 unk10; u8 pad14[0x14]; f32 unk28; } C80;
 extern C80 *gPlayerMotion;
 extern P80 *gPlayerActor;
-extern s32 D_8007B120;
+extern s32 gPlayerTarget;
 extern f32 D_8007B124;
 s32 randomInt();
-f32 func_80271E98(f32, u8);
+f32 sweepPlayerDropSegment(f32, u8);
 
 /* Sets the player's move speed each frame: it reads the motion height and, while the flagged state is active, keeps the speed up or down depending on how far the player is from that height; otherwise a timer re-rolls a random speed. */
 void updatePlayerMoveSpeed(void) {
     f32 motionY = gPlayerMotion->unk28;
 
     D_8007B124 = motionY;
-    if (D_8007B120 != 0 && *(f64 *)0x214A08 < __builtin_fabs(gPlayerActor->unk74 - motionY)) {
+    if (gPlayerTarget != 0 && *(f64 *)0x214A08 < __builtin_fabs(gPlayerActor->unk74 - motionY)) {
         gPlayerActor->speed = *(f32 *)0x214A10;
         if (motionY < gPlayerActor->unk74) {
             gPlayerActor->speed = *(f32 *)0x214A28;
         }
     } else if (gPlayerActor->timer-- < 0) {
-        if (D_8007B120 == 0) {
+        if (gPlayerTarget == 0) {
             f32 base = *(f32 *)0x214A14;
             f32 lim;
             f32 v;
@@ -27,7 +27,7 @@ void updatePlayerMoveSpeed(void) {
                 gPlayerActor->speed = *(f32 *)0x214A18;
             }
             lim = *(f32 *)0x214A1C;
-            v = func_80271E98(lim, gPlayerActor->unk3B);
+            v = sweepPlayerDropSegment(lim, gPlayerActor->unk3B);
             if (v != base) {
                 gPlayerActor->timer = randomInt() % 25 + 0x37;
                 if (v > 0.0f && v < lim) {

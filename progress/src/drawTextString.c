@@ -1,29 +1,42 @@
+typedef struct {
+    u8 r, g, b, a;
+} TextColor;
+
+#define SCREEN_WIDTH 0x140U
+
 s32 getTextWidth();
-s32 func_802217EC(u8 *, s16, s16, u8, f32, f32, f32, f32, s32, s32, s32, s32);
-typedef struct { u8 r, g, b, a; } Col1CE8;
-void drawTextString(u8 *arg0, u8 *arg1, s32 x, s16 y, u8 flags, Col1CE8 col, f32 fa, f32 fb)
+s32 drawFontGlyph(u8 *, s16, s16, u8, f32, f32, f32, f32, s32, s32, s32, s32);
+
+/* Draws a 0-terminated string at (x, y) using the font's glyphs. flags & 1 centers
+   the text, flags & 2 right-aligns it; 0x0A starts a new line. */
+void drawTextString(u8 *font, u8 *text, s32 x, s16 y, u8 flags, TextColor color, f32 scaleX, f32 scaleY)
 {
-  s32 startX = x;
-  u8 c;
-  f32 g0;
-  f32 g1;
-  if (flags & 1) {
-    { s16 w = getTextWidth(arg0, arg1); x = (0x140U - w) / 2; }
-  } else if (flags & 2) {
-    x -= getTextWidth(arg0, arg1);
-  }
-  c = *arg1++; g0 = 160.0f; g1 = 120.0f; while (c != 0) { if (c == 0xA) {
-      if (flags & 1) {
-        { s16 w = getTextWidth(arg0, arg1); x = (0x140U - w) / 2; }
-      } else if (flags & 2) {
-        x = startX - getTextWidth(arg0, arg1);
-      } else {
-        x = startX;
-      }
-      y += *arg0 & 0x7F;
-    } else {
-      x += func_802217EC(arg0, x, y, c - 0x20, fa, fb, g0, g1, col.r, col.g, col.b, col.a);
+    s32 startX = x;
+    u8 ch;
+    f32 originX;
+    f32 originY;
+
+    if (flags & 1) {
+        { s16 textWidth = getTextWidth(font, text); x = (SCREEN_WIDTH - textWidth) / 2; }
+    } else if (flags & 2) {
+        x -= getTextWidth(font, text);
     }
-    c = *arg1++;
-  }
+    ch = *text++;
+    originX = 160.0f;
+    originY = 120.0f;
+    while (ch != 0) {
+        if (ch == 0xA) {
+            if (flags & 1) {
+                { s16 textWidth = getTextWidth(font, text); x = (SCREEN_WIDTH - textWidth) / 2; }
+            } else if (flags & 2) {
+                x = startX - getTextWidth(font, text);
+            } else {
+                x = startX;
+            }
+            y += *font & 0x7F;
+        } else {
+            x += drawFontGlyph(font, x, y, ch - 0x20, scaleX, scaleY, originX, originY, color.r, color.g, color.b, color.a);
+        }
+        ch = *text++;
+    }
 }

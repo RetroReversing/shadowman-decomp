@@ -58,8 +58,8 @@ typedef struct {
 
 extern s32 gFragDecaySteps;
 void sampleKeyTrack(AnimTrack *, f32, AnimVec *);
-void func_8023B83C(u8 *);
-void func_80246834(void *, void *);
+void updateObjectAnchorPoint(u8 *);
+void fireAnimCueEvents(void *, void *);
 
 #define SAMPLE_MOTION(m) \
     (m)->previous = (m)->position; \
@@ -78,9 +78,9 @@ void func_80246834(void *, void *);
     f32 end;
 
     if (config->flags & 1) {
-        entity->drift.x += config->drift.x * gFragVelocityScale;
-        entity->drift.y += config->drift.y * gFragVelocityScale;
-        entity->drift.z += config->drift.z * gFragVelocityScale;
+        entity->drift.x += config->drift.x * gMotionStep;
+        entity->drift.y += config->drift.y * gMotionStep;
+        entity->drift.z += config->drift.z * gMotionStep;
     }
     if (config->flags & 2) {
         if (state->frameMode != 0) {
@@ -123,7 +123,7 @@ void func_80246834(void *, void *);
         config->frames[state->frame].model->flags = entity->model->flags;
         entity->model = config->frames[state->frame].model;
         entity->frameValue = config->frames[state->frame].value;
-        func_8023B83C((u8 *)entity);
+        updateObjectAnchorPoint((u8 *)entity);
     }
     if (config->flags & 4) {
         entry = &config->tracks[state->trackIndex];
@@ -146,7 +146,7 @@ void func_80246834(void *, void *);
                 motion->delta.z = 0.0f;
                 break;
             case 2:
-                motion->time += gFragVelocityScale * motion->speed;
+                motion->time += gMotionStep * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end <= motion->time) {
                     motion->time = end;
@@ -155,7 +155,7 @@ void func_80246834(void *, void *);
                 }
                 goto sample;
             case 1:
-                motion->time += gFragVelocityScale * motion->speed;
+                motion->time += gMotionStep * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end < motion->time) {
                     motion->time = 0.0f;
@@ -166,5 +166,5 @@ sample:
                 break;
         }
     }
-    func_80246834(state, entity);
+    fireAnimCueEvents(state, entity);
 }

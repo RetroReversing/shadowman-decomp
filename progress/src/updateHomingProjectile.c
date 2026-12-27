@@ -5,14 +5,14 @@ s32 quatClampW(void *, f32);
 s32 quatFromVectors(void *, void *, void *);
 s32 vec3Normalize(void *);
 s32 spawnEffect(s32, s32, s32, f32, f32, s32);
-s32 releaseProjectile(void *);
+s32 releaseProjectileIfDone(void *);
 s32 playTableSound(void *, s32);
 s32 updateCollisionOwner();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
 extern D75568_t levelTarget;
-extern Vec3 effectSourcePoints;
+extern Vec3 splashVelocity;
 extern f32 effectAmountRate;
 typedef struct {
     char pad0[0x2C];
@@ -62,13 +62,13 @@ typedef struct {
         hitPos.x -= r->v6C.x * 2.0f;
         hitPos.y -= r->v6C.y * 2.0f;
         hitPos.z -= r->v6C.z * 2.0f;
-        spawnEffect(0x46, (s32)&hitPos, (s32)&effectSourcePoints, 8.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
+        spawnEffect(0x46, (s32)&hitPos, (s32)&splashVelocity, 8.0f, randomFloatUpTo(0.15f) + 0.15f, 1);
         for (burstIndex = 0; burstIndex < 3; burstIndex++) {
             burstPos = hitPos;
             burstPos.x += randomFloatRange(75.0f);
             burstPos.y += randomFloatRange(75.0f);
             burstPos.z += randomFloatRange(75.0f);
-            spawnEffect(0x46, (s32)&burstPos, (s32)&effectSourcePoints, randomFloatUpTo(4.0f) + 2.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
+            spawnEffect(0x46, (s32)&burstPos, (s32)&splashVelocity, randomFloatUpTo(4.0f) + 2.0f, randomFloatUpTo(0.45f) + 0.15f, 1);
         }
         r->m51++;
     }
@@ -78,13 +78,13 @@ typedef struct {
     }
     if (r->m30 <= 0.0f) {
         if (r->m51 == 0) {
-r->v84 = effectSourcePoints;
+r->v84 = splashVelocity;
 r->m51++;
 r->m2C = 20.0f;
 r->m30 = 20.0f;
             playTableSound(r, 0x2D);
         } else {
-            releaseProjectile(r);
+            releaseProjectileIfDone(r);
         }
     }
 }

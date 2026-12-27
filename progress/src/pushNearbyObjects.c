@@ -1,29 +1,29 @@
-f32 func_8023B800();
-s32 func_802759FC();
+f32 distanceSquared3d();
+s32 startPathNodeTravel();
 extern s32 gPointGroupTable;
 
-s32 pushNearbyObjects(void *arg0, f32 arg1) {
-    void *temp_s2;
-    s32 var_s3;
-    void *var_s0;
-    void *temp_s1;
+/* Starts path travel for every object in the source's point group that lies within the squared radius, using the source's node index; returns whether any object was pushed. */ s32 pushNearbyObjects(void *source, f32 radiusSq) {
+    void *sourcePos;
+    s32 found;
+    void *entry;
+    void *target;
 
-    var_s0 = *(s32 *)*(s32 *)(((*(s8 *)((char *)(arg0) + 0x71)) * 4) + gPointGroupTable);
-    var_s3 = 0;
-    if (var_s0 != NULL) {
-        temp_s2 = (void *)((char *)arg0 + 0x24);
+    entry = *(s32 *)*(s32 *)(((*(s8 *)((char *)(source) + 0x71)) * 4) + gPointGroupTable);
+    found = 0;
+    if (entry != NULL) {
+        sourcePos = (void *)((char *)source + 0x24);
 loop_2:
-        if ((*(void **)((char *)var_s0 + 0)) != NULL) {
-            temp_s1 = (*(void **)((char *)var_s0 + 8));
-            if (func_8023B800(temp_s1 + 0x24, temp_s2) < arg1) {
-                func_802759FC(temp_s1, temp_s2, (*(s16 *)((char *)arg0 + 0x7C)));
-                var_s3 = 1;
+        if ((*(void **)((char *)entry + 0)) != NULL) {
+            target = (*(void **)((char *)entry + 8));
+            if (distanceSquared3d(target + 0x24, sourcePos) < radiusSq) {
+                startPathNodeTravel(target, sourcePos, (*(s16 *)((char *)source + 0x7C)));
+                found = 1;
             }
-            var_s0 = (*(void **)((char *)var_s0 + 0));
-            if (var_s0 != NULL) {
+            entry = (*(void **)((char *)entry + 0));
+            if (entry != NULL) {
                 goto loop_2;
             }
         }
     }
-    return var_s3;
+    return found;
 }

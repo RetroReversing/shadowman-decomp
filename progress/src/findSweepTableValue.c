@@ -1,10 +1,18 @@
-typedef struct { s32 key; s32 val; s32 pad[4]; } E802BA1A0;
-extern E802BA1A0 D_80036E30[];
-s32 findSweepTableValue(s32 arg0) {
+typedef struct {
+    s32 key;
+    s32 value;
+    s32 pad[4];
+} SweepResponseEntry;
+
+extern SweepResponseEntry sweepResponseTable[];
+
+/* Returns the sweep response value for a key, or -1 if the key is not in the table. */
+s32 findSweepTableValue(s32 key) {
     s32 i;
-    for (i = 0; D_80036E30[i].key != -1; i++) {
-        if (D_80036E30[i].key == arg0) {
-            return D_80036E30[i].val;
+
+    for (i = 0; sweepResponseTable[i].key != -1; i++) {
+        if (sweepResponseTable[i].key == key) {
+            return sweepResponseTable[i].value;
         }
     }
     return -1;

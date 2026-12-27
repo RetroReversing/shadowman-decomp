@@ -40,15 +40,15 @@ extern Vec50 D_8002DCC8[];
 extern Entity50 levelTarget;
 extern Vec50 D_80074F70;
 extern State50 *D_80072D10;
-extern s32 currentLevel, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
-extern s8 D_80075F21;
-extern struct { s32 mode, area; } D_800458F0;
+extern s32 currentLevel, D_800305A4, D_8002D4B0, slotPhase, savedSlotValue, slotBaseValue;
+extern s8 levelTargetMode;
+extern struct { s32 mode, area; } spawnTriggersDisabled;
 extern s32 gFragDecaySteps;
 extern void *D_80072C48;
-extern void func_80262ED8(void);
-extern void func_80250C2C(Entity50 *, State50 *);
-extern void func_80250D5C(Entity50 *, State50 *);
-extern void func_802D2B40(s32);
+extern void updateActiveCamera(void);
+extern void fillAimTargets(Entity50 *, State50 *);
+extern void addOriginOffsetToSlots(Entity50 *, State50 *);
+extern void loadLevelEntry(s32);
 extern s32 playPositionalSound(s16, Vec50 *, s32);
 extern void *queuePointEffect(Vec50 *, s32, u16);
 extern void releaseSoundEntry(void *);
@@ -82,14 +82,14 @@ f32 __repair_phase_min;
 
     if (index == -1)
         return;
-    if (D_800458F0.mode == 1 && D_800458F0.area != table.entries[index].area &&
-        D_800458F0.area != table.entries[index].alternate)
+    if (spawnTriggersDisabled.mode == 1 && spawnTriggersDisabled.area != table.entries[index].area &&
+        spawnTriggersDisabled.area != table.entries[index].alternate)
         return;
 
     if (state->state == 0) {
         D_80072D10 = state;
         if (D_800305A4 == table.entries[index].level &&
-            D_80075F21 == table.entries[index].area) {
+            levelTargetMode == table.entries[index].area) {
             state->state = 3;
             state->timer = 0;
         } else {
@@ -101,20 +101,20 @@ f32 __repair_phase_min;
     case 1:
         index = entity->selected;
         if (index == state->state) {
-            if (D_80030E34 < 3) {
-                D_80030C74 = index;
-                D_80030E3C = D_80030E34;
-                D_80030E34 = 5;
-                func_80262ED8();
+            if (savedSlotValue < 3) {
+                slotPhase = index;
+                slotBaseValue = savedSlotValue;
+                savedSlotValue = 5;
+                updateActiveCamera();
             }
             if (D_8002D4B0 == 2) {
                 state->timer = 20;
                 state->state = 4;
-                if (D_80030E34 < 3) {
-                    D_80030C74 = index;
-                    D_80030E3C = D_80030E34;
-                    D_80030E34 = 5;
-                    func_80262ED8();
+                if (savedSlotValue < 3) {
+                    slotPhase = index;
+                    slotBaseValue = savedSlotValue;
+                    savedSlotValue = 5;
+                    updateActiveCamera();
                 }
                 *selection = index;
                 playPositionalSound(0x188, &entity->position, 0);
@@ -124,18 +124,18 @@ f32 __repair_phase_min;
     case 4:
         state->timer -= gFragDecaySteps;
         if (state->timer <= 0) {
-            func_80250C2C(entity, state);
+            fillAimTargets(entity, state);
             state->state = 2;
             state->saved = D_8002DCC8[index];
-            func_802D2B40(0);
+            loadLevelEntry(0);
             entity->selected = 0;
             playPositionalSound(0x186, &entity->position, 0);
             D_80072C48 = queuePointEffect(&entity->position, 0x7F, 0x185);
         }
         return;
     case 2:
-        if (D_80030E34 == 5)
-            D_80030E34 = D_80030E3C;
+        if (savedSlotValue == 5)
+            savedSlotValue = slotBaseValue;
         i = 0;
         if (gFragDecaySteps > 0) {
             min = *(f32 *)0x20324C;
@@ -159,7 +159,7 @@ f32 __repair_phase_min;
         break;
     case 3:
         if (state->timer == 0) {
-            func_80250C2C(entity, state);
+            fillAimTargets(entity, state);
             mode = currentLevel;
             state->saved = entity->position;
             switch (mode) {
@@ -215,7 +215,7 @@ f32 __repair_phase_min;
         if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
             __builtin_fabs((f64)entity->velocity.x) < epsilon) {
             entity->position = state->saved;
-            func_80250D5C(entity, state);
+            addOriginOffsetToSlots(entity, state);
             for (i = 7; i >= 0; i--)
                 state->slots[i] = 0;
             state->state = 1;
@@ -228,5 +228,5 @@ f32 __repair_phase_min;
     default:
         return;
     }
-    func_80250D5C(entity, state);
+    addOriginOffsetToSlots(entity, state);
 }

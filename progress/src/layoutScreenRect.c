@@ -2,7 +2,7 @@ extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
 extern u16 gfxClipWidth;
 extern u16 gfxClipHeight;
-void func_8023988C(void *);
+void resetIdentityTransform(void *);
 typedef struct {
   u8 pad_0[0x3C];
   u8 unk3C[0x30];
@@ -19,20 +19,22 @@ typedef struct {
   f32 w;
   f32 h;
 } Rec80233E50;
-void layoutScreenRect(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
+
+/* Fills a screen rectangle from source-space corners, scaled to the clip size. Centre x/y are the midpoints, x0..y1 are the edges with a half-size extent, then the two sub-blocks are reset. */
+void layoutScreenRect(Rec80233E50 *p, f32 srcX0, f32 srcY0, f32 srcX1, f32 srcY1, f32 unkD8Value, f32 unkF8Value)
 {
   f32 sx = (f32) D_8002C0F8 / (f32) gfxClipWidth;
   f32 sy = (f32) D_8002C0FC / (f32) gfxClipHeight;
-  p->w = (bx - ax) * sx;
-  p->h = (by - ay) * sy;
-  p->x = ax * sx + p->w * *(f32 *) 0x2022F0;
-  p->y = ay * sy + p->h * *(f32 *) 0x2022F0;
+  p->w = (srcX1 - srcX0) * sx;
+  p->h = (srcY1 - srcY0) * sy;
+  p->x = srcX0 * sx + p->w * *(f32 *) 0x2022F0;
+  p->y = srcY0 * sy + p->h * *(f32 *) 0x2022F0;
   p->x0 = p->x - p->w * *(f32 *) 0x2022F0;
   p->x1 = p->x + p->w * *(f32 *) 0x2022F0;
   p->y0 = p->y - p->h * *(f32 *) 0x2022F0;
   p->y1 = p->y + p->h * *(f32 *) 0x2022F0;
-  p->unkD8 = d;
-  p->unkF8 = e;
-  func_8023988C(p->unk3C);
-  func_8023988C(p->unk6C);
+  p->unkD8 = unkD8Value;
+  p->unkF8 = unkF8Value;
+  resetIdentityTransform(p->unk3C);
+  resetIdentityTransform(p->unk6C);
 }

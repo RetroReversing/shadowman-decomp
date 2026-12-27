@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3_802BC4F0;
 typedef struct { u8 pad0[0x20]; Vec3_802BC4F0 v; f32 f; } Entry_802BC4F0;
 typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; Entry_802BC4F0 *entries; } Obj_802BC4F0;
 extern s32 gFragDecaySteps;
-extern s32 D_800755F8;
+extern s32 gLevelTargetReady;
 f32 fabsf(f32);
 void memsetBytes(Vec3_802BC4F0 *, s32, s32);
 f32 func_8011B7E0(f32, f32);
@@ -30,7 +30,7 @@ f32 func_8011B7E0(f32, f32);
     } else {
         if ((arg3 == NULL) || ((arg2->flags & 0x100) != 0)) {
             ang.y = arg4->y;
-            if (((arg2->flags & 0x100) != 0) && (D_800755F8 != 0)) {
+            if (((arg2->flags & 0x100) != 0) && (gLevelTargetReady != 0)) {
                 ang.x = arg4->x - *(f32 *)0x218038;
             } else {
                 ang.x = arg4->x;

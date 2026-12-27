@@ -36,10 +36,10 @@ typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 Vtx802A12A8 *allocTrailVertices(s32);
-void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
+void drawParticleQuad(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *effectGetHandle(s32);
-void func_80297174(Particle802A12A8 *, f32);
-extern Tex802A12A8 *glowTexture;
+void decayVectorOverTime(Particle802A12A8 *, f32);
+extern Tex802A12A8 *gGlowEffectHandle;
 extern Clock802A12A8 pendingLevel;
 
 /* Advances one particle (fade in, move, spin, drag) and writes its textured quad for drawing. */
@@ -74,10 +74,10 @@ void updateParticle(Particle802A12A8 *p)
     p->rotY += p->spinY * pendingLevel.delta;
     p->rotZ += p->spinZ * pendingLevel.delta;
     p->spinX *= 0.98f;
-    func_80297174(p, p->drag);
+    decayVectorOverTime(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
-    glowTexture = effectGetHandle(p->texture);
-    if (glowTexture != NULL) {
+    gGlowEffectHandle = effectGetHandle(p->texture);
+    if (gGlowEffectHandle != NULL) {
         u32 fadeAlpha = p->life / p->duration * 130.0f;
 
         alpha = fadeAlpha;
@@ -111,22 +111,22 @@ void updateParticle(Particle802A12A8 *p)
                 frame = p->frame;
                 color = (r << 24) + (g << 16) + (b << 8) + (u8)*&alpha;
                 v[0].flag = 0;
-                v[0].s = glowTexture[frame].width << 6;
+                v[0].s = gGlowEffectHandle[frame].width << 6;
                 v[0].t = 0;
                 v[0].color = color;
                 v[1].flag = 0;
-                v[1].s = glowTexture[frame].width << 6;
-                v[1].t = glowTexture[frame].height << 6;
+                v[1].s = gGlowEffectHandle[frame].width << 6;
+                v[1].t = gGlowEffectHandle[frame].height << 6;
                 v[1].color = color;
                 v[2].flag = 0;
                 v[2].s = 0;
-                v[2].t = glowTexture[frame].height << 6;
+                v[2].t = gGlowEffectHandle[frame].height << 6;
                 v[2].color = color;
                 v[3].flag = 0;
                 v[3].t = 0;
                 v[3].s = 0;
                 v[3].color = color;
-                func_8022E6D0(v, frame, 6, p);
+                drawParticleQuad(v, frame, 6, p);
             }
         }
     }

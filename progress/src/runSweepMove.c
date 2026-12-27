@@ -51,7 +51,7 @@ extern s32 sweepHitProbe;
 extern u16 D_80061982;
 extern SweepMesh *gSweepMesh;
 extern void mtxMulPoint(f32, f32, f32, void *, void *);
-extern void transformVecByMatrix(f32, f32, f32, void *, void *);
+extern void transformDirByMatrix(f32, f32, f32, void *, void *);
 extern s32 sweepSphereAgainstMeshes(SweepVec *, SweepVec *, s32, s32);
 extern void computeSweepSurfaceFrame(SweepHit *);
 extern void func_802CB820(void);
@@ -153,16 +153,16 @@ void runSweepMove(Sweep *sweep, f32 bounce) {
             gSweepMesh = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
-                transformVecByMatrix(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
+                transformDirByMatrix(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
                               D_80061968 - transform->origin.z, &rotated, transform->matrix);
                 D_80061960 = rotated.x;
                 D_80061964 = rotated.y;
                 D_80061968 = rotated.z;
-                transformVecByMatrix(dx, dy, dz, &rotated, D_8005EA60->matrix);
+                transformDirByMatrix(dx, dy, dz, &rotated, D_8005EA60->matrix);
                 dx = rotated.x;
                 dy = rotated.y;
                 dz = rotated.z;
-                transformVecByMatrix(vx, vy, vz, &rotated, D_8005EA60->matrix);
+                transformDirByMatrix(vx, vy, vz, &rotated, D_8005EA60->matrix);
                 vx = rotated.x;
                 vy = rotated.y;
                 vz = rotated.z;

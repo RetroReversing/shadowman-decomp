@@ -16,16 +16,16 @@ f32 cosRadians(f32);                             /* extern */
 f32 sinRadians(f32);                             /* extern */
 extern M2C_UNK gRotationMatrix;
 
-void setYRotationMatrix(f32 arg0) {
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv0;
+/* Fills gRotationMatrix (row-major 3x3) with a rotation about the Y axis; degrees are converted to radians by pi/180. */ void setYRotationMatrix(f32 degrees) {
+    f32 radians;
+    f32 sine;
+    f32 cosine;
 
-    temp_fs0 = arg0 * *(f32 *)0x202498;
-    temp_fs0_2 = sinRadians(temp_fs0);
-    temp_fv0 = cosRadians(temp_fs0);
-    M2C_FIELD(&gRotationMatrix, f32 *, 0) = temp_fv0;
-    M2C_FIELD(&gRotationMatrix, f32 *, 0x18) = (f32) -temp_fs0_2;
-    M2C_FIELD(&gRotationMatrix, f32 *, 8) = temp_fs0_2;
-    M2C_FIELD(&gRotationMatrix, f32 *, 0x20) = temp_fv0;
+    radians = degrees * *(f32 *)0x202498;
+    sine = sinRadians(radians);
+    cosine = cosRadians(radians);
+    M2C_FIELD(&gRotationMatrix, f32 *, 0) = cosine;
+    M2C_FIELD(&gRotationMatrix, f32 *, 0x18) = (f32) -sine;
+    M2C_FIELD(&gRotationMatrix, f32 *, 8) = sine;
+    M2C_FIELD(&gRotationMatrix, f32 *, 0x20) = cosine;
 }

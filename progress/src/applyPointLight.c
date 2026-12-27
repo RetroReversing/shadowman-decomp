@@ -76,8 +76,8 @@ extern LitMap *activeSkin;
 extern LitColor *D_8005E9F8;
 extern Vec3f gSweepOffset;
 extern LitWorld *gSweepMesh;
-extern LitSave savedShades[];
-extern u32 savedShadeCount;
+extern LitSave gSavedVtxColors[];
+extern u32 gSavedVtxColorCount;
 inline static float inline_fn(f32 arg0, f32 arg1)
 {
   return arg0 * arg1;
@@ -176,15 +176,15 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
       r = inline_fn(falloff, light->r);
       g = inline_fn(falloff, light->g);
       b = inline_fn(falloff, light->b);
-      if (savedShadeCount >= 4000)
+      if (gSavedVtxColorCount >= 4000)
       {
         return;
       }
       if (c->used == 0)
       {
-        savedShades[savedShadeCount].color = c;
-        savedShades[savedShadeCount].saved = *((s32 *) (&c->r));
-        savedShadeCount++;
+        gSavedVtxColors[gSavedVtxColorCount].color = c;
+        gSavedVtxColors[gSavedVtxColorCount].saved = *((s32 *) (&c->r));
+        gSavedVtxColorCount++;
         c->used = 1;
       }
       r += c->r;

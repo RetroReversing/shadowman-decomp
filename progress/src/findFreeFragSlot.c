@@ -1,22 +1,22 @@
 extern u32 fragPoolCount;
 extern char *gFragPool;
 
-s32 findFreeFragSlot(void) {
-    u32 i = 0;
-    u32 n;
-    char *p;
-    s32 neg;
+/* Returns the index of the first fragment pool slot whose first halfword is -1 (free), or -1 if none is free. */ s32 findFreeFragSlot(void) {
+    u32 index = 0;
+    u32 count;
+    char *slot;
+    s32 freeKey;
     if (fragPoolCount != 0) {
-        neg = -1;
-        n = fragPoolCount;
-        p = gFragPool;
+        freeKey = -1;
+        count = fragPoolCount;
+        slot = gFragPool;
         do {
-            if (*(s16 *)p == neg) {
-                return i;
+            if (*(s16 *)slot == freeKey) {
+                return index;
             }
-            i++;
-            p += 0x5C;
-        } while (i < n);
+            index++;
+            slot += 0x5C;
+        } while (index < count);
     }
     return -1;
 }

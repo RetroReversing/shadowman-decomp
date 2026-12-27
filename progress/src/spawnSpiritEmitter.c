@@ -13,16 +13,16 @@ extern char D_21784C[];
 extern u8 spiritEmitterActive[];
 extern Vec65858 D_80036B84;
 extern Vec65858 D_80036B90;
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec65858 *stepHeightState;
-extern Cam65858 sweepState;
+extern Cam65858 gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern Hdr65858 effectMatrices;
+extern Hdr65858 animSlotIndices;
 extern char levelTarget[];
 extern char stepperSoundPos[];
 extern f32 D_8007559C[3][3];
-extern Vec65858 D_8007BB10;
+extern Vec65858 gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 
 static inline void rot65858(Vec65858 *out, f32 (*m)[3], Vec65858 *in) {
@@ -43,11 +43,11 @@ static inline void rot65858(Vec65858 *out, f32 (*m)[3], Vec65858 *in) {
     switch (emitterIndex) {
     case 0:
         aimDir = D_80036B84;
-        transformPointByMatrix(&effectMatrices, 9, &aimDir, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 9, &aimDir, &spawnPos);
         break;
     case 1:
         aimDir = D_80036B90;
-        transformPointByMatrix(&effectMatrices, 0xD, &aimDir, &spawnPos);
+        transformPointByMatrix(&animSlotIndices, 0xD, &aimDir, &spawnPos);
         break;
     }
     aimSpeed = *(f32 *)0x20DEC4;
@@ -57,9 +57,9 @@ static inline void rot65858(Vec65858 *out, f32 (*m)[3], Vec65858 *in) {
     if (D_800752D0 != 0) {
         spawnPos = *stepHeightState;
         addSlotMuzzleOffset(&spawnPos.x, emitterIndex);
-        spawnVel.x = D_8007BB10.x - spawnPos.x;
-        spawnVel.y = D_8007BB10.y - spawnPos.y;
-        spawnVel.z = D_8007BB10.z - spawnPos.z;
+        spawnVel.x = gProbeHitPos.x - spawnPos.x;
+        spawnVel.y = gProbeHitPos.y - spawnPos.y;
+        spawnVel.z = gProbeHitPos.z - spawnPos.z;
     } else if (gPendingLockOnTargets[emitterIndex] != 0) {
         aimSlotAtLockOnTarget(emitterIndex, &spawnVel, &spawnPos);
         spawnVel.x *= aimSpeed;
@@ -68,17 +68,17 @@ static inline void rot65858(Vec65858 *out, f32 (*m)[3], Vec65858 *in) {
     } else {
         rot65858(&spawnVel, D_8007559C, &aimDir);
     }
-    if (!(effectMatrices.table[effectMatrices.idx].flags & 0x20)) {
+    if (!(animSlotIndices.table[animSlotIndices.idx].flags & 0x20)) {
         sweepFilterFlags = 3;
-        if (D_800458F0 != 0) {
+        if (spawnTriggersDisabled != 0) {
             sweepSegmentAgainstMesh(levelTarget, &spawnPos, 1.0f);
         } else {
             sweepSegmentAgainstMesh(stepperSoundPos, &spawnPos, 1.0f);
         }
-        if (sweepState.active != 0) {
-            spawnPos.x = sweepState.x;
-            spawnPos.y = sweepState.y;
-            spawnPos.z = sweepState.z;
+        if (gSweepState.active != 0) {
+            spawnPos.x = gSweepState.x;
+            spawnPos.y = gSweepState.y;
+            spawnPos.z = gSweepState.z;
         }
     }
     if (spawnEffectNode(&spawnPos, &spawnVel, D_21784C, 0, 0, 0) == 0) {

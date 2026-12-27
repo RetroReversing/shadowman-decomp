@@ -9,7 +9,7 @@ extern s32 activeTeam;
 extern V3 D_8002DFD8[];
 extern char D_8002E008[];
 extern void *activeSkin;
-extern s32 D_80069738;
+extern s32 gLightStamp;
 extern s32 gFragPool;
 
 /* Keeps up to three fragment trail pieces following the object: the object drops and resets its trail, and while it is in the drift state the pieces are placed at its position and recycled from the fragment pool. */
@@ -35,7 +35,7 @@ void updateTrailFragments(Actor *emitter) {
         }
         break;
     case 2:
-        obj->pos.z += gFragVelocityScale * *(f32 *)0x203914;
+        obj->pos.z += gMotionStep * *(f32 *)0x203914;
         if (*(f32 *)0x203918 < obj->pos.z - data->saved.z) {
             obj->f7A = 0;
             data->state = 1;
@@ -74,7 +74,7 @@ void updateTrailFragments(Actor *emitter) {
                 }
             }
             if (rec != NULL) {
-                rec->f30 = D_80069738 + 1;
+                rec->f30 = gLightStamp + 1;
             }
             i++;
         } while (i < 3);

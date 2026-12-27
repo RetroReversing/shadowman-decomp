@@ -16,15 +16,15 @@ typedef struct { u8 pad0[0x7A]; s16 unk7A; u8 pad7C[8]; S80242BDC *unk84; S80242
 struct O80242BDC { u8 pad0[8]; s32 unk8; M80242BDC *model; E80242BDC *ent; u8 pad14[0x3C]; };
 typedef struct { s32 flags; s32 state; u8 pad[0x54]; } R80242BDC;
 typedef struct { u8 pad[0x24]; V3_80242BDC pos; } P80242BDC;
-extern s32 D_8002D480;
+extern s32 gLoadedEventCount;
 extern s32 D_8002D484;
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern O80242BDC D_8006A9D8[];
-extern R80242BDC D_800707A8[];
+extern R80242BDC gEventRecordPool[];
 extern P80242BDC levelTarget;
 extern u8 stepperSoundPos[];
 s32 pointInZoneBox(f32, f32, f32, void *);
-f32 func_80236970(void *, V3_80242BDC *, s32);
+f32 vecDistSqWithin(void *, V3_80242BDC *, s32);
 void func_802457C8(O80242BDC *);
 
 /* True when a trigger is armed: its flag 0x80 is set, or its model's linked entry has the 0xD9 marker. */
@@ -59,14 +59,14 @@ void updateTriggerZones(void) {
             continue;
         }
         m->unk84->unk14 = 0;
-        if (e->zone != D_8005EA0C) {
+        if (e->zone != activeModelSlot) {
             continue;
         }
         if (e->flags & 1) {
             pos.x = e->pos.x;
             pos.y = e->pos.y;
             pos.z = e->pos.z;
-            inside = func_80236970(stepperSoundPos, &pos, e->unk34);
+            inside = vecDistSqWithin(stepperSoundPos, &pos, e->unk34);
         } else {
             inside = pointInZoneBox(levelTarget.pos.x, levelTarget.pos.y - *(f32 *)0x2027F0, levelTarget.pos.z, e->box);
         }
@@ -103,8 +103,8 @@ void updateTriggerZones(void) {
     }
     {
         s32 rIdx;
-        for (rIdx = 0; rIdx < D_8002D480; rIdx++) {
-            R80242BDC *r = &D_800707A8[rIdx];
+        for (rIdx = 0; rIdx < gLoadedEventCount; rIdx++) {
+            R80242BDC *r = &gEventRecordPool[rIdx];
             if (r->flags & 0x80) {
                 r->state = (r->flags & 0x20) ? 0 : 2;
             }

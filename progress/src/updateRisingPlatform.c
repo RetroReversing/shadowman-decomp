@@ -8,7 +8,7 @@ s16 objectClipTest(Obj *);
 void mtxMulPoint(f32, f32, f32, V3 *, void *);
 void setGameFlag(s32);
 s32 gameFlagIsSet(s32);
-void func_8026E4CC(Obj *, s32);
+void recordObjImpact(Obj *, s32);
 extern s32 currentLevel;
 
 /* Drives a platform through its rise: starts the rise on level 4 once flag 0x44 is set, moves it 16 steps, then clips it. */
@@ -25,7 +25,7 @@ void updateRisingPlatform(Actor *actor) {
     motion = platform->data;
     platform->f7E &= 0xFFFE;
     if (motion->state == 0 && currentLevel == 4 && gameFlagIsSet(0x44) != 0) {
-        func_8026E4CC(platform, platform->f7A);
+        recordObjImpact(platform, platform->f7A);
         tmp = platform->info->h12 * 2;
         mtxMulPoint(0.0f, 0.0f, tmp, &stepOffset, platform->rot);
         platform->pos.x += stepOffset.x;
@@ -41,7 +41,7 @@ void updateRisingPlatform(Actor *actor) {
                 platform->f7A = tmp;
                 break;
             case 0:
-                func_8026E4CC(platform, 1);
+                recordObjImpact(platform, 1);
                 riseSpan = platform->info->h12 * 2;
                 motion->step = riseSpan / 16;
                 motion->count = 0;

@@ -16,7 +16,7 @@ s32 randomInt();                                /* extern */
 M2C_UNK setPlayerState(s32);                         /* extern */
 f32 playerTurnDelta();                                /* extern */
 M2C_UNK updatePlayerHeading();                            /* extern */
-M2C_UNK func_8027ABF0();                            /* extern */
+M2C_UNK checkPlayerTurnAround();                            /* extern */
 extern void *gPlayerMotion;
 extern void *gPlayerActor;
 
@@ -34,7 +34,7 @@ extern void *gPlayerActor;
             counter = M2C_FIELD(gPlayerActor, u16 *, 0x9E) - 1;
             M2C_FIELD(gPlayerActor, u16 *, 0x9E) = counter;
             if ((counter << 0x10) <= 0) {
-                func_8027ABF0();
+                checkPlayerTurnAround();
             }
         }
         M2C_FIELD(gPlayerActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214484;

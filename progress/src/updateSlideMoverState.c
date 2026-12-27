@@ -17,7 +17,7 @@ void mtxMulPoint(f32, f32, f32, void *, void *);
 M2C_UNK pushNearbyObjects(void *, f32);
 extern s32 gSlideSoundHandle;
 extern void *stepHeightState;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 #define sp18 (*(f32 *)(sp + 0x0))
 #define sp1C (*(f32 *)(sp + 0x4))
@@ -58,7 +58,7 @@ typedef struct { int value; } __repair_field_0;
         return;
     case 4:
         targetDist = M2C_FIELD(slideState, s32 *, 0x20);
-        stepDist = (s32) -(gFragVelocityScale * *(f32 *)0x20337C);
+        stepDist = (s32) -(gMotionStep * *(f32 *)0x20337C);
         newDist = M2C_FIELD(slideState, s32 *, 0x1C) - stepDist;
         M2C_FIELD(slideState, s32 *, 0x1C) = newDist;
         if (newDist >= targetDist) {

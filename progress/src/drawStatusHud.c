@@ -15,22 +15,22 @@ typedef struct
   u8 pad[0x14];
   s32 flags;
 } S_D_80030E40;
-void func_801186D0(char *, char *, ...);
+void formatToBuffer(char *, char *, ...);
 void queueSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void drawTextString(void *, char *, s32, s32, s32, Color, f32, f32);
-void func_80227D60(u8);
-f32 func_8022A308(void *, s16);
-unsigned char func_8022A358(void *, s16, f32 *, f32 *);
-char *func_8025FD6C(s32);
+void resetOverlayState(u8);
+f32 getHudFadeScale(void *, s16);
+unsigned char getActorDisplayScale(void *, s16, f32 *, f32 *);
+char *getLevelSelectName(s32);
 extern u8 D_100F80[];
 extern u8 D_101760[];
 extern Color D_2013D8;
 extern char D_2013DC[];
 extern char D_2013E0[];
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 gSpriteScaleX;
+extern f32 spriteScrollScale;
 extern S_D_80030610 D_80030610[];
-extern S_D_80030E40 D_80030E40;
+extern S_D_80030E40 gTargetEffectState;
 extern s32 *D_80059644;
 extern s32 currentLevel;
 extern u16 D_80075F48;
@@ -60,7 +60,7 @@ inline static const f32 inline_fn()
   f32 f;
   f32 lim;
   f32 y;
-  state = &D_80030E40;
+  state = &gTargetEffectState;
   color = D_2013D8;
   count = 0;
   if (state->flags & 4)
@@ -80,8 +80,8 @@ inline static const f32 inline_fn()
   {
     icons[count++] = 0;
   }
-  func_8022A358(arg0, arg0->unk38, &sx, &sy);
-  f = func_8022A308(arg0, arg0->unk38) * (*((const f32 *) 0x2013E4));
+  getActorDisplayScale(arg0, arg0->unk38, &sx, &sy);
+  f = getHudFadeScale(arg0, arg0->unk38) * (*((const f32 *) 0x2013E4));
   lim = *((const f32 *) 0x2013E8);
   {
     u32 t;
@@ -100,7 +100,7 @@ inline static const f32 inline_fn()
     x = 30;
     for (count--; count >= 0; count--)
     {
-      queueSprite(*((const f32 *) 0x2013EC), x, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[icons[count]] + 32, D_80059644[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
+      queueSprite(*((const f32 *) 0x2013EC), x, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 32, 32, D_80059644[icons[count]] + 32, D_80059644[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
       x += 36;
     }
 
@@ -108,7 +108,7 @@ inline static const f32 inline_fn()
   if (currentLevel != 0x15)
   {
     y = inline_fn();
-    queueSprite(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 34, D_80059644[4] + 32, D_80059644[4], 0, 0, color.r, color.g, color.b, color.a);
+    queueSprite(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 32, 34, D_80059644[4] + 32, D_80059644[4], 0, 0, color.r, color.g, color.b, color.a);
     do { idx = ((s16 *) (&currentLevel))[1];
     if (idx > (16 - 1))
     {
@@ -116,18 +116,18 @@ inline static const f32 inline_fn()
     }
     tab1 = D_80030610;
     ;
-    func_801186D0(buf, D_2013DC, (tab1 + idx)->unk1);
+    formatToBuffer(buf, D_2013DC, (tab1 + idx)->unk1);
     drawTextString(D_101760, buf, 155, 50, 0, color, sx, sy);
-    queueSprite(*((const f32 *) 0x2013F8), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
-    func_801186D0(buf, D_2013DC, (tab1 + idx)->unk0);
+    queueSprite(*((const f32 *) 0x2013F8), y, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
+    formatToBuffer(buf, D_2013DC, (tab1 + idx)->unk0);
     drawTextString(D_101760, buf, 155, 70, 0, color, sx, sy);
-    func_801186D0(buf, D_2013DC, D_80075F48);
+    formatToBuffer(buf, D_2013DC, D_80075F48);
     drawTextString(D_101760, buf, 185, 50, 0, color, sx, sy);
-    queueSprite(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a);
+    queueSprite(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, gSpriteScaleX, spriteScrollScale, 32, 32, D_80059644[5] + 32, D_80059644[5], 0, 0, color.r, color.g, color.b, color.a);
     drawTextString(D_101760, D_2013E0, 185, 70, 0, color, sx, sy);
   }
-  drawTextString(D_100F80, func_8025FD6C(currentLevel), 160, 20, 1, color, sx, sy);
-  func_80227D60(color.a);
+  drawTextString(D_100F80, getLevelSelectName(currentLevel), 160, 20, 1, color, sx, sy);
+  resetOverlayState(color.a);
 }
 
 

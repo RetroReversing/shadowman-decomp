@@ -1,8 +1,8 @@
 extern char gMenuState[];
 s32 requestDmaSync(void *);
 
-s32 mapSaveStatus(s32 arg0) {
-    switch (arg0) {
+/* Maps a save operation code to its status value, checking the DMA sync result for the two operations that touch the menu state. */ s32 mapSaveStatus(s32 saveOp) {
+    switch (saveOp) {
     case 2:
         if (requestDmaSync(gMenuState) != 0) {
             return 7;

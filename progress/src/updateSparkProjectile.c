@@ -1,8 +1,8 @@
 u32 randomInt(void);
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
-void releaseProjectile(void *);
+void emitParticle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
+void releaseProjectileIfDone(void *);
 void updateCollisionOwner(void *);
 extern f32 effectAmountRate;
 typedef struct { f32 x, y, z; } Vec3_ACB44;
@@ -48,7 +48,7 @@ typedef struct {
       vel[1] = randomFloatRange(velocitySpread);
       vel[2] = randomFloatRange(velocitySpread);
       sparkSize = randomFloatUpTo(spreadBase) + spreadBase;
-      func_8029B9F8(pos, vel, 0.98f, sparkSize, *(f32 *)0x216634, 4, (f32)(((s32)randomInt() % 7) + 1), 2);
+      emitParticle(pos, vel, 0.98f, sparkSize, *(f32 *)0x216634, 4, (f32)(((s32)randomInt() % 7) + 1), 2);
     }
     if (projectile->field_30 <= 0.0f && (projectile->field_50 & 4)) {
       f32 v = (f32)(((s32)randomInt() % 128) + 0x80);
@@ -58,9 +58,9 @@ typedef struct {
       return;
     }
     if (projectile->field_30 <= 0.0f) {
-      releaseProjectile(projectile);
+      releaseProjectileIfDone(projectile);
     }
   } else if (projectile->field_30 <= 0.0f) {
-    releaseProjectile(projectile);
+    releaseProjectileIfDone(projectile);
   }
 }

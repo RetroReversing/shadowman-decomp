@@ -12,11 +12,11 @@ void mtxMulPoint(f32, f32, s32, V3_77B4 *, void *);
 s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void sweepSegmentAgainstMesh(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
-extern Cfg_77B4 D_80044EB0;
-extern St_77B4 sweepState;
-extern u8 *D_8006A5A0;
+extern Cfg_77B4 sweepContacts;
+extern St_77B4 gSweepState;
+extern u8 *gSurfaceHit;
 extern s32 sweepFilterFlags;
-extern s32 effectMatrices;
+extern s32 animSlotIndices;
 extern Obj_77B4 levelTarget;
 
 /* Sweeps the level target's aim line for obstacles: a segment from the target's muzzle
@@ -30,7 +30,7 @@ void updateLevelTargetSweep(void)
     V3_77B4 offsetLocal;
     V3_77B4 offsetWorld;
     f32 radius;
-    Cfg_77B4 *cfg = &D_80044EB0;
+    Cfg_77B4 *cfg = &sweepContacts;
     St_77B4 *sweep;
     f32 (*mat)[3] = levelTarget.m;
 
@@ -43,7 +43,7 @@ void updateLevelTargetSweep(void)
     radius = *(f32 *)0x218558;
     sweepFilterFlags = 0x13;
     sweepSegmentAgainstMesh(&top, &bottom, radius);
-    sweep = &sweepState;
+    sweep = &gSweepState;
     if (sweep->flag == 0) {
         offsetLocal = D_218548;
         offsetWorld.x = offsetLocal.x * mat[0][0] + offsetLocal.y * mat[0][1] + offsetLocal.z * mat[0][2];
@@ -59,11 +59,11 @@ void updateLevelTargetSweep(void)
         sweepSegmentAgainstMesh(&top, &bottom, radius);
     }
     if (sweep->flag == 0) {
-        queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
     }
     if (sweep->flag != 0) {
-        if (!(D_8006A5A0[1] & 0x22)) {
-            queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+        if (!(gSurfaceHit[1] & 0x22)) {
+            queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
         }
     }
 }

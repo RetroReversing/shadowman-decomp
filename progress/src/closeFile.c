@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeBlock(void *);                      /* extern */
+M2C_UNK freeSlotById(void *);                      /* extern */
 
-s32 closeFile(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) & 2) {
-        freeBlock(M2C_FIELD(arg0, void **, 0x1C));
-        freeBlock(M2C_FIELD(arg0, void **, 0x20));
-        freeBlock(M2C_FIELD(arg0, void **, 0x28));
-        freeBlock(M2C_FIELD(arg0, void **, 0x14));
-        freeBlock(arg0);
+/* Closes a file handle: if it is loaded (flag 2 at +0xC), frees its four buffers and the handle block; otherwise just clears the flags. Returns 0. */ s32 closeFile(void *file) {
+    if (M2C_FIELD(file, s32 *, 0xC) & 2) {
+        freeSlotById(M2C_FIELD(file, void **, 0x1C));
+        freeSlotById(M2C_FIELD(file, void **, 0x20));
+        freeSlotById(M2C_FIELD(file, void **, 0x28));
+        freeSlotById(M2C_FIELD(file, void **, 0x14));
+        freeSlotById(file);
     } else {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        M2C_FIELD(file, s32 *, 0xC) = 0;
     }
     return 0;
 }

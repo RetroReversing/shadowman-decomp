@@ -20,11 +20,11 @@ typedef struct {
     u8 unk28;
 } S3;
 
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern s32 stepperSoundPos;
 
 f32 vecDistance(V3 *, V3 *);
-f32 func_80236880(void *, void *);
+f32 headingBetween(void *, void *);
 s32 playPositionalSound(s16, s32, s32);
 s32 pushNearbyObjects(void *, f32);
 f32 fabsf(f32);
@@ -83,7 +83,7 @@ case0:
         goto sw_end;
     }
     sndPos = &frag->unk24;
-    bearing = func_80236880(&stepperSoundPos, sndPos) - fragState->unk4;
+    bearing = headingBetween(&stepperSoundPos, sndPos) - fragState->unk4;
     if (bearing < 0.0f) {
         bearing += K_202DB8;
     }
@@ -113,13 +113,13 @@ case1:
                 do { do { playPositionalSound(0x164, (s32)&frag->unk24, 0); } while (0); } while (0);
                 fragState->state = 1;
             }
-            frag->unk1C = frag->unk1C + gFragVelocityScale * K_202DD0;
+            frag->unk1C = frag->unk1C + gMotionStep * K_202DD0;
             goto sw_end;
         }
     } else {
         gapDown = frag->unk1C - fragState->unk4;
         if (K_202DD4 < gapDown) {
-            frag->unk1C = frag->unk1C - gFragVelocityScale * K_202DD8;
+            frag->unk1C = frag->unk1C - gMotionStep * K_202DD8;
             goto sw_end;
         }
     }
@@ -148,9 +148,9 @@ case3:
         goto sw_end;
     }
     if (0.0f < gapTarget) {
-        frag->unk1C = frag->unk1C - gFragVelocityScale * K_202DE4;
+        frag->unk1C = frag->unk1C - gMotionStep * K_202DE4;
     } else {
-        frag->unk1C = frag->unk1C + gFragVelocityScale * K_202DE8;
+        frag->unk1C = frag->unk1C + gMotionStep * K_202DE8;
     }
     goto sw_end;
 

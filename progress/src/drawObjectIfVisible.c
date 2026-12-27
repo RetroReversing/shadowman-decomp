@@ -42,19 +42,19 @@ typedef struct {
     f32 mtx[12];
 } View8023E2AC;
 
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern View8023E2AC *stepHeightState;
 extern Model8023E2AC *gSweepMesh;
 extern u8 levelTarget[];
 
 void emitObjectDisplayLists(void *, s32);
-void func_802383C0(u8 *);
-void func_802397D0(f32 *);
-void func_8023981C(f32 *);
-void func_802398C8(f32 *, void *, void *);
+void setupObjectLighting(u8 *);
+void pushMatrixStack(f32 *);
+void popMatrixStack(f32 *);
+void concatTransforms(f32 *, void *, void *);
 s32 transformRegionVerts(u16, void *, u16, s16 *);
-void func_8023EB4C(void *, void *);
-void func_802BD278(void);
+void skinModelVertices(void *, void *);
+void updateRegionCollapseIfActive(void);
 
 /* Draws one object if it is on screen: transforms each part's bounds by the view matrix, and when some part is inside the view, emits its display lists. */
 void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
@@ -70,8 +70,8 @@ void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
 
     gSweepMesh = obj->model;
     info = inst->info;
-    if ((glowTexture = obj->visible) != 0) {
-        func_802397D0(stepHeightState->mtx);
+    if ((gGlowEffectHandle = obj->visible) != 0) {
+        pushMatrixStack(stepHeightState->mtx);
         for (partIdx = 0; partIdx < 12; partIdx++) {
             stepHeightState->mtx[partIdx] *= *(f32 *) 0x202628;
         }
@@ -80,30 +80,30 @@ void drawObjectIfVisible(Obj8023E2AC *obj, Inst8023E2AC *inst) {
         instMtx = inst->matrices;
         clipFlag = 0;
         for (partIdx = 0; partIdx < info->count; partIdx++, part++, instMtx += 0x40) {
-            do { func_802398C8(stepHeightState->mtx, instMtx, boundsMtx);
+            do { concatTransforms(stepHeightState->mtx, instMtx, boundsMtx);
             clipMask &= transformRegionVerts(part->verts, boundsMtx, part->num, &clipFlag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
                 for (childIdx = 0; childIdx < part->childCount; childIdx++, child++) {
-                    func_802398C8(stepHeightState->mtx, child->mtx, boundsMtx);
+                    concatTransforms(stepHeightState->mtx, child->mtx, boundsMtx);
                     clipMask &= transformRegionVerts(child->verts, boundsMtx, child->num, &clipFlag);
                 }
             } } while (0);
         }
         if (obj == (Obj8023E2AC *) levelTarget) {
-            func_802BD278();
+            updateRegionCollapseIfActive();
         }
-        func_8023981C(stepHeightState->mtx);
+        popMatrixStack(stepHeightState->mtx);
         if (clipMask == 0) {
             clipMask = obj->flags;
             if (clipFlag == 0 && (clipMask & 2)) {
                 clipMask &= 0xFFFD;
             }
             if (inst->extra != 0) {
-                func_8023EB4C(gSweepMesh, inst);
+                skinModelVertices(gSweepMesh, inst);
             }
             if (gSweepMesh->flags & 8) {
-                func_802383C0((u8 *) obj);
+                setupObjectLighting((u8 *) obj);
             }
             emitObjectDisplayLists(obj, (clipMask >> 1) & 1);
         }

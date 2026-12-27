@@ -2,12 +2,12 @@ typedef union { struct { u8 bank; u8 page; } b; u16 ipage; } PfsPage;
 typedef struct { PfsPage page[128]; } PfsInode;
 typedef struct { u32 game_code; u16 company_code; PfsPage start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } PfsDirEntry;
 typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x52]; u16 dir_table; u8 pad60[4]; u8 banks; u8 activebank; } PfsState;
-s32 func_802DECCC(PfsState *);
+s32 pfsVerifyRamBlock(PfsState *);
 s32 pfsSelectBank(PfsState *);
-s32 func_802DE1B0(PfsState *, u16, u32, u8 *, u8 *, s32 *);
+s32 findPfsFile(PfsState *, u16, u32, u8 *, u8 *, s32 *);
 s32 contRamRead(s32, s32, u16, u8 *);
 s32 pfsSyncIndexTable(PfsState *, PfsInode *, u8, u8);
-s32 func_802DC87C(PfsState *, PfsInode *, u8, u16 *, u8, PfsPage *, s32);
+s32 walkPfsBlockChain(PfsState *, PfsInode *, u8, u16 *, u8, PfsPage *, s32);
 s32 contRamWrite(s32, s32, u16, u8 *, s32);
 
 /* Deletes the file matching company_code, game_code and names: frees its page chain, then clears its directory entry. */
@@ -29,7 +29,7 @@ s32 pfsDeleteFile(PfsState *pfs, u16 company_code, u32 game_code, u8 *game_name,
     if (!(pfs->status & 1)) {
         return 5;
     }
-    if (func_802DECCC(pfs) == 2) {
+    if (pfsVerifyRamBlock(pfs) == 2) {
         return 2;
     }
     if (pfs->activebank != 0) {
@@ -38,7 +38,7 @@ s32 pfsDeleteFile(PfsState *pfs, u16 company_code, u32 game_code, u8 *game_name,
             return ret;
         }
     }
-    if ((ret = func_802DE1B0(pfs, company_code, game_code, game_name, ext_name, &fileNo)) != 0) {
+    if ((ret = findPfsFile(pfs, company_code, game_code, game_name, ext_name, &fileNo)) != 0) {
         return ret;
     }
     if (fileNo == -1) {
@@ -52,7 +52,7 @@ s32 pfsDeleteFile(PfsState *pfs, u16 company_code, u32 game_code, u8 *game_name,
         if ((ret = pfsSyncIndexTable(pfs, &inode, 0, bank)) != 0) {
             return ret;
         }
-        if ((ret = func_802DC87C(pfs, &inode, startPage, &sum, bank, &lastPage, 1)) != 0) {
+        if ((ret = walkPfsBlockChain(pfs, &inode, startPage, &sum, bank, &lastPage, 1)) != 0) {
             return ret;
         }
         if ((ret = pfsSyncIndexTable(pfs, &inode, 1, bank)) != 0) {

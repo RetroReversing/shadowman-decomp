@@ -64,8 +64,8 @@ void drawEffectObject(void *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
-extern Tex802B *glowTexture;
+f32 effectRampScale(void *, f32, f32);
+extern Tex802B *gGlowEffectHandle;
 extern s32 D_8002C804;
 extern Tex802B D_80036B9C;
 extern Vec3f_802B *stepHeightState;
@@ -102,13 +102,13 @@ void func_802B1F74(Obj802B *arg0)
         fx.unk68 = 0;
         fx.unk70 = 0xFF;
         fx.unk1C = *(f32 *)0x2169B0;
-        fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
+        fx.unk30 = effectRampScale(arg0, 1.0f, 0.95f);
         makeDirectionMatrix(arg0->unk6C, fx.unk34);
         drawEffectObject(&fx, 2, 0x46, -1);
     }
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {
-        glowTexture = &D_80036B9C;
+        gGlowEffectHandle = &D_80036B9C;
         verts = allocTrailVertices((trail->count - 1) * 4);
         if (verts != NULL) {
             idx = trail->start;
@@ -190,7 +190,7 @@ void func_802B1F74(Obj802B *arg0)
                 if (i == 0) {
                     verts[0].flag = 0;
                     verts[0].tc[0] = 0;
-                    verts[0].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[0].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[0].cn[0] = 0;
                     verts[0].cn[1] = 0;
                     verts[0].cn[2] = 0;
@@ -198,8 +198,8 @@ void func_802B1F74(Obj802B *arg0)
                     {
                     Vtx802B *second = verts + 1;
                     second->flag = 0;
-                    second->tc[0] = glowTexture->m34 << 6;
-                    second->tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    second->tc[0] = gGlowEffectHandle->m34 << 6;
+                    second->tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     second->cn[0] = 0;
                     second->cn[1] = 0;
                     second->cn[2] = 0;
@@ -208,14 +208,14 @@ void func_802B1F74(Obj802B *arg0)
                 } else {
                     verts[i].flag = 0;
                     verts[i].tc[0] = 0;
-                    verts[i].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i].cn[0] = 0;
                     verts[i].cn[1] = r;
                     verts[i].cn[2] = g;
                     verts[i].cn[3] = b;
                     verts[i + 1].flag = 0;
-                    verts[i + 1].tc[0] = glowTexture->m34 << 6;
-                    verts[i + 1].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i + 1].tc[0] = gGlowEffectHandle->m34 << 6;
+                    verts[i + 1].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i + 1].cn[0] = 0;
                     verts[i + 1].cn[1] = r;
                     verts[i + 1].cn[2] = g;
@@ -223,30 +223,30 @@ void func_802B1F74(Obj802B *arg0)
                 }
                 if (i == trail->count - 2) {
                     verts[i + 2].flag = 0;
-                    verts[i + 2].tc[0] = glowTexture->m34 << 6;
-                    verts[i + 2].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i + 2].tc[0] = gGlowEffectHandle->m34 << 6;
+                    verts[i + 2].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i + 2].cn[0] = 0;
                     verts[i + 2].cn[1] = 0;
                     verts[i + 2].cn[2] = 0;
                     verts[i + 2].cn[3] = b;
                     verts[i + 3].flag = 0;
                     verts[i + 3].tc[0] = 0;
-                    verts[i + 3].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i + 3].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i + 3].cn[0] = 0;
                     verts[i + 3].cn[1] = 0;
                     verts[i + 3].cn[2] = 0;
                     verts[i + 3].cn[3] = b;
                 } else {
                     verts[i + 2].flag = 0;
-                    verts[i + 2].tc[0] = glowTexture->m34 << 6;
-                    verts[i + 2].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i + 2].tc[0] = gGlowEffectHandle->m34 << 6;
+                    verts[i + 2].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i + 2].cn[0] = 0;
                     verts[i + 2].cn[1] = r;
                     verts[i + 2].cn[2] = g;
                     verts[i + 2].cn[3] = b;
                     verts[i + 3].flag = 0;
                     verts[i + 3].tc[0] = 0;
-                    verts[i + 3].tc[1] = (s32)(f * glowTexture->m35) << 6;
+                    verts[i + 3].tc[1] = (s32)(f * gGlowEffectHandle->m35) << 6;
                     verts[i + 3].cn[0] = 0;
                     verts[i + 3].cn[1] = r;
                     verts[i + 3].cn[2] = g;
@@ -257,7 +257,7 @@ void func_802B1F74(Obj802B *arg0)
                 f += step;
             }
             }
-            drawTexturedPolyStrip(verts, nv, 4, glowTexture, &arg0->pos);
+            drawTexturedPolyStrip(verts, nv, 4, gGlowEffectHandle, &arg0->pos);
         }
     }
 }

@@ -45,26 +45,26 @@ extern s16 D_80036410[];
 s32 playPositionalSound(s16, Vec3_D6A0 *, s32);
 s32 randomInt(void);
 void applyActorScale(Actor_D6A0 *);
-s32 func_8026F8FC(void);
+s32 tryPlayerSweepShot(void);
 void setPlayerState(u8);
-void func_80270E0C(f32);
-f32 func_802712B0(f32, f32);
-s32 func_80271F88(s32, s32);
-s32 func_8027206C(s32, s32);
-s32 func_80272100(s32);
-f32 func_80272214(f32);
+void addPlayerHeading(f32);
+f32 angleDistance(f32, f32);
+s32 requestPlayerTargetChangeDefault(s32, s32);
+s32 stopPlayerEffect(s32, s32);
+s32 requestPlayerState(s32);
+f32 pickPlayerRangeOrDefault(f32);
 f32 playerTurnDelta(void);
-void func_80274A90(s32, s16 *, s32);
-void func_802776D8(s32);
-s32 func_8028DD98(s32, f32);
-void func_8028E114(s32);
-void func_8028E3E8(f32, f32, f32, f32);
+void setPlayerStateWithEffect(s32, s16 *, s32);
+void turnPlayerToTarget(s32);
+s32 drawPlayerAimLineToTarget(s32, f32);
+void updatePlayerStateTimer(s32);
+void integratePlayerThrust(f32, f32, f32, f32);
 void loadWeaponSlot(u8);
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void updatePlayerDamage(void);
 s32 selectPlayerState(s32, s32, s32, s32);
-void func_8028DEC0(void);
-void func_8028DFC0(void);
+void resetPlayerToRandomNode(void);
+void updatePlayerPathTarget(void);
 
 #define WRAP(a) if (a < 0.0f) { a += 360.0f; } if (a > 360.0f) { a -= 360.0f; }
 
@@ -79,7 +79,7 @@ void func_8028D6A0(void)
         return;
     }
     gPlayerActor->flags &= ~0x40;
-    if (!(u8)func_8026F8FC()) {
+    if (!(u8)tryPlayerSweepShot()) {
         return;
     }
     gPlayerActor->timer -= D_80052776;
@@ -91,8 +91,8 @@ void func_8028D6A0(void)
     applyActorScale(gPlayerMotion);
     dist = gPlayerActor->dist;
     if (gPlayerActor->state >= 2 && gPlayerActor->state != 21) {
-        D_8007B250 = func_80272214(4000.0f);
-        if ((u8)func_8028DD98(gPlayerActor->state, dist) == 1 && gPlayerActor->unk14 <= 0) {
+        D_8007B250 = pickPlayerRangeOrDefault(4000.0f);
+        if ((u8)drawPlayerAimLineToTarget(gPlayerActor->state, dist) == 1 && gPlayerActor->unk14 <= 0) {
             gPlayerActor->unk14 = 0x1E;
             setPlayerState(6);
         }
@@ -102,13 +102,13 @@ void func_8028D6A0(void)
             if (a > 170.0f && a < 190.0f) {
                 gPlayerActor->turn *= 0.75f;
             }
-            func_80270E0C(gPlayerActor->turn);
+            addPlayerHeading(gPlayerActor->turn);
         } else {
             gPlayerActor->unkD0 = 5.0f;
             if (gPlayerActor->turn != 0) {
                 turn = fabs(gPlayerActor->turn);
-                if (turn < func_802712B0(gPlayerMotion->yaw, gPlayerActor->unk2C)) {
-                    func_80270E0C(gPlayerActor->turn);
+                if (turn < angleDistance(gPlayerMotion->yaw, gPlayerActor->unk2C)) {
+                    addPlayerHeading(gPlayerActor->turn);
                     if (gPlayerActor->unk96 == 1) {
                         gPlayerActor->unkD0 = 10.0f;
                     } else {
@@ -117,7 +117,7 @@ void func_8028D6A0(void)
                 }
             }
         }
-        func_8028E3E8(gPlayerActor->unkC8, gPlayerActor->unkCC, gPlayerActor->unkD0, 0.9f);
+        integratePlayerThrust(gPlayerActor->unkC8, gPlayerActor->unkCC, gPlayerActor->unkD0, 0.9f);
         gPlayerActor->yaw = gPlayerMotion->yaw;
     }
     switch (gPlayerActor->state) {
@@ -127,11 +127,11 @@ void func_8028D6A0(void)
     case 1:
         gPlayerActor->flags |= 0x10000;
         gPlayerActor->flags &= ~0x08000000;
-        func_80272100(21);
+        requestPlayerState(21);
         return;
     case 2:
-        func_80271F88(12, 0x4B);
-        func_8028E114(21);
+        requestPlayerTargetChangeDefault(12, 0x4B);
+        updatePlayerStateTimer(21);
         break;
     case 21:
         loadWeaponSlot(0x25);
@@ -139,7 +139,7 @@ void func_8028D6A0(void)
         break;
     case 20:
         gPlayerActor->unkC4 = 15.0f;
-        func_8028DFC0();
+        updatePlayerPathTarget();
         gPlayerActor->unk92 = 0;
         gPlayerActor->unkD0 = 5.0f;
         gPlayerActor->target.x = gPlayerActor->home.x;
@@ -177,29 +177,29 @@ void func_8028D6A0(void)
             WRAP(a)
             if (a < 160.0f || a > 200.0f) {
                 gPlayerActor->flags &= ~0x40;
-                func_802776D8(gPlayerActor->state);
+                turnPlayerToTarget(gPlayerActor->state);
             }
         } else {
             gPlayerActor->turn = 0;
             gPlayerActor->unk9E = 1;
             gPlayerActor->flags &= ~0x40;
-            func_802776D8(gPlayerActor->state);
+            turnPlayerToTarget(gPlayerActor->state);
         }
         gPlayerActor->flags &= ~0x10000;
         gPlayerActor->flags |= 0x08000000;
         setPlayerState(2);
         break;
     case 12:
-        func_80274A90(2, D_80036410, 2);
-        func_8028DEC0();
+        setPlayerStateWithEffect(2, D_80036410, 2);
+        resetPlayerToRandomNode();
         break;
     case 6:
-        func_8027206C(10, 0x64);
+        stopPlayerEffect(10, 0x64);
         setPlayerState(10);
         break;
     case 10:
-        if ((u8)func_80272100(2) == 1) {
-            func_8027206C(12, 0x4B);
+        if ((u8)requestPlayerState(2) == 1) {
+            stopPlayerEffect(12, 0x4B);
         }
         break;
     }

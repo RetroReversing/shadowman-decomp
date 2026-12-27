@@ -1,7 +1,7 @@
 s16 findNearestPathNode();
 extern s32 pathGoalNode;
 extern s32 pathPendingGoal;
-extern s32 pathNodes;
+extern s32 pathNodeArray;
 extern s32 gPlayerMotion;
 typedef struct 
 {
@@ -30,13 +30,13 @@ typedef struct
         {
           {
             {
-              rec->m30 = *((f32 *) (4 + (((char *) pathNodes) + (node * 0x34))));
+              rec->m30 = *((f32 *) (4 + (((char *) pathNodeArray) + (node * 0x34))));
             }
           }
         }
       }
-      rec->m34 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 8));
-      rec->m38 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 0xC));
+      rec->m34 = *((f32 *) ((((char *) pathNodeArray) + (rec->m2A * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodeArray) + (rec->m2A * 0x34)) + 0xC));
       return 1;
     }
     rec->m2C = goalNode;
@@ -48,18 +48,18 @@ typedef struct
     if (rec->m28 == rec->m2C)
     {
       rec->m2A = rec->m2C;
-      rec->m30 = *((f32 *) ((((char *) pathNodes) + (goal * 0x34)) + 4));
-      rec->m34 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 8));
-      rec->m38 = *((f32 *) ((((char *) pathNodes) + (rec->m2A * 0x34)) + 0xC));
+      rec->m30 = *((f32 *) ((((char *) pathNodeArray) + (goal * 0x34)) + 4));
+      rec->m34 = *((f32 *) ((((char *) pathNodeArray) + (rec->m2A * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodeArray) + (rec->m2A * 0x34)) + 0xC));
       return 2;
     }
     node = requestPathNextNode(rec->m28, goal);
     rec->m2A = node;
     if (((u32) node) <= getPathSearchDepth())
     {
-      rec->m30 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 4));
-      rec->m34 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 8));
-      rec->m38 = *((f32 *) ((((char *) pathNodes) + (node * 0x34)) + 0xC));
+      rec->m30 = *((f32 *) ((((char *) pathNodeArray) + (node * 0x34)) + 4));
+      rec->m34 = *((f32 *) ((((char *) pathNodeArray) + (node * 0x34)) + 8));
+      rec->m38 = *((f32 *) ((((char *) pathNodeArray) + (node * 0x34)) + 0xC));
       return 3;
     }
     return 0;

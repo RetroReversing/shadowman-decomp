@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 extern void *gPlayerActor;
 
-void setPlayerState(u8 arg0) {
-    void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &gPlayerActor;
-    if (!(M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & 0x10000000)) {
-        if (M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B) != (arg0 & 0xFF)) {
-            M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x3E) = 0;
-            M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x3D) = 0x28;
+/* Switches the player actor to a new state unless the lock flag 0x10000000 is set. A real change resets the state timers, and the player's 0x400 flag is cleared. */ void setPlayerState(u8 state) {
+    void **playerBase;
+    playerBase = &gPlayerActor;
+    if (!(M2C_FIELD((*playerBase), s32 *, 0x44) & 0x10000000)) {
+        if (M2C_FIELD((*playerBase), u8 *, 0x3B) != (state & 0xFF)) {
+            M2C_FIELD((*playerBase), s8 *, 0x3E) = 0;
+            M2C_FIELD((*playerBase), s8 *, 0x3D) = 0x28;
         }
-        M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B) = arg0;
-        M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x6C) = (f32) *(f32 *)0x213F40;
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & ~0x400);
+        M2C_FIELD((*playerBase), u8 *, 0x3B) = state;
+        M2C_FIELD((*playerBase), f32 *, 0x6C) = (f32) *(f32 *)0x213F40;
+        M2C_FIELD((*playerBase), s32 *, 0x44) = (s32) (M2C_FIELD((*playerBase), s32 *, 0x44) & ~0x400);
     }
 }

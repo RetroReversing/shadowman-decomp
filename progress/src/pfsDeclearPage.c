@@ -1,5 +1,5 @@
 /* Claims free pages in the controller pak file table for one file, links them into a chain and returns the first page. */
-s32 func_802DC5C0(u8 *, s32, s32, u8);
+s32 writePfsBlockRun(u8 *, s32, s32, u8);
 
 s32 pfsDeclearPage(u8 *pfs, u16 *fat, s32 pagesNeeded, s32 *firstPageOut, u8 bank, s32 *pagesUsedOut, s32 *lastPageOut) {
     u8 buf[0x20];
@@ -44,7 +44,7 @@ s32 pfsDeclearPage(u8 *pfs, u16 *fat, s32 pagesNeeded, s32 *firstPageOut, u8 ban
                 u8 *p = (u8 *)(fat + prevPage);
                 p[0] = bank;
                 p[1] = i;
-                result = func_802DC5C0(pfs, prevPage, (s32)buf, bank & 0xFF);
+                result = writePfsBlockRun(pfs, prevPage, (s32)buf, bank & 0xFF);
                 if (result != 0) {
                     return result;
                 }
@@ -61,7 +61,7 @@ s32 pfsDeclearPage(u8 *pfs, u16 *fat, s32 pagesNeeded, s32 *firstPageOut, u8 ban
         u16 *q = fat + prevPage;
         *q = 1;
     }
-    result = func_802DC5C0(pfs, prevPage, (s32)buf, bank);
+    result = writePfsBlockRun(pfs, prevPage, (s32)buf, bank);
     *lastPageOut = 0;
     return result;
 }

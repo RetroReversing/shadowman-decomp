@@ -35,35 +35,35 @@ typedef struct
   u8 pad0[4];
   f32 matrix[3][3];
 } Matrix662B4;
-extern s32 func_80108B30(void);
+extern s32 musicCueReached(void);
 extern s32 queuePointEffect(s32, s32, s16);
 extern s16 D_216C08;
 extern void func_80109DB4();
 extern void memsetBytes(void *, s32, s32);
-extern void func_8022B114(s32, f32, f32, f32);
+extern void queueEffectMessage(s32, f32, f32, f32);
 extern void buildObjectPoseMatrixAlt(Vec662B4 *, f32 (*)[3], f32 *);
 extern void transformPointByMatrix(void *, s32, void *, void *);
 extern f32 sweepSegmentAgainstMesh(void *, void *, f32);
 extern void aimSlotAtLockOnTarget(s32, void *, void *);
 extern void addSlotMuzzleOffset(f32 *, s32);
-extern s32 func_80268AF8(s32);
+extern s32 getOverlayStateWord(s32);
 extern void loadSlotEffectParams(s32, s8);
 extern void setSlotEffectFlag(s32, s8);
 extern s32 spawnEffectNode(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
 extern void playSpiritSound(void *, s32);
 extern char D_21798C[];
-extern s32 D_800458F0;
+extern s32 spawnTriggersDisabled;
 extern Vec662B4 *stepHeightState;
-extern Camera662B4 sweepState;
+extern Camera662B4 gSweepState;
 extern s32 sweepFilterFlags;
 extern s32 D_800752D0;
-extern s32 D_80075508[];
-extern Model662B4 effectMatrices;
+extern s32 stepperSoundA[];
+extern Model662B4 animSlotIndices;
 extern Object662B4 levelTarget;
 extern char stepperSoundPos[];
 extern Matrix662B4 D_80075598;
-extern s32 D_800755F8;
-extern Vec662B4 D_8007BB10;
+extern s32 gLevelTargetReady;
+extern Vec662B4 gProbeHitPos;
 extern s32 gPendingLockOnTargets[];
 extern u8 pendingLevel[];
 /* Per-frame spirit emitter for effect slot arg0: aims a velocity from the effect frame or the stepper/camera target, spawns the spirit particle, and starts or stops its looping sound. */ void updateSpiritEmitter(s32 arg0)
@@ -86,12 +86,12 @@ extern u8 pendingLevel[];
   {
     case 0:
       dir = first;
-      transformPointByMatrix(&effectMatrices, 9, &dir, &pos);
+      transformPointByMatrix(&animSlotIndices, 9, &dir, &pos);
       break;
 
     case 1:
       dir = second;
-      transformPointByMatrix(&effectMatrices, 13, &dir, &pos);
+      transformPointByMatrix(&animSlotIndices, 13, &dir, &pos);
       break;
 
   }
@@ -107,9 +107,9 @@ extern u8 pendingLevel[];
     f32 z;
     pos = *stepHeightState;
     addSlotMuzzleOffset(&pos.x, arg0);
-    x = D_8007BB10.x - pos.x;
-    y = D_8007BB10.y - pos.y;
-    z = D_8007BB10.z - pos.z;
+    x = gProbeHitPos.x - pos.x;
+    y = gProbeHitPos.y - pos.y;
+    z = gProbeHitPos.z - pos.z;
     vel.x = x;
     vel.y = y;
     vel.z = z;
@@ -131,7 +131,7 @@ extern u8 pendingLevel[];
   else
   {
     op = &origin;
-    if (D_800755F8 == 0)
+    if (gLevelTargetReady == 0)
   {
     Vec662B4 *in = &dir;
     m = D_80075598.matrix;
@@ -151,10 +151,10 @@ extern u8 pendingLevel[];
     vel.z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
   }
   }
-  if (!(effectMatrices.entries[effectMatrices.index].flags & 0x20))
+  if (!(animSlotIndices.entries[animSlotIndices.index].flags & 0x20))
   {
     sweepFilterFlags = 3;
-    if (D_800458F0 != 0)
+    if (spawnTriggersDisabled != 0)
     {
       sweepSegmentAgainstMesh(&levelTarget, &pos, 1.0f);
     }
@@ -162,11 +162,11 @@ extern u8 pendingLevel[];
     {
       sweepSegmentAgainstMesh(stepperSoundPos, &pos, 1.0f);
     }
-    if (sweepState.active != 0)
+    if (gSweepState.active != 0)
     {
-      pos.x = sweepState.position.x;
-      pos.y = sweepState.position.y;
-      pos.z = sweepState.position.z;
+      pos.x = gSweepState.position.x;
+      pos.y = gSweepState.position.y;
+      pos.z = gSweepState.position.z;
     }
   }
   result = spawnEffectNode(&pos, &vel, D_21798C, 0, 0, 0);
@@ -176,11 +176,11 @@ extern u8 pendingLevel[];
   }
   if (result != 0)
   {
- do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = queuePointEffect((s32) stepperSoundPos, 0x7F, D_216C08); } loadSlotEffectParams(arg0, 1); } while (0);
+ do { if ((stepperSoundA[arg0]) == 0) { stepperSoundA[arg0] = queuePointEffect((s32) stepperSoundPos, 0x7F, D_216C08); } loadSlotEffectParams(arg0, 1); } while (0);
     setSlotEffectFlag(arg0, -1);
-    func_8022B114(3, 2.0f, 1.0f, 0.0f);
+    queueEffectMessage(3, 2.0f, 1.0f, 0.0f);
   }
-  if ((func_80268AF8(7) == 0) && (func_80108B30() == 0))
+  if ((getOverlayStateWord(7) == 0) && (musicCueReached() == 0))
   {
     func_80109DB4(1);
   }

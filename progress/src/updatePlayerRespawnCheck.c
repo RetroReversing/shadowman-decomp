@@ -8,7 +8,7 @@ extern ObjL levelTarget;
 extern PlL *gPlayerActor;
 extern s32 gPlayerRespawnTimer;
 s32 randomInt(void);
-void func_80271F88(s32, s32);
+void requestPlayerTargetChangeDefault(s32, s32);
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 void playPositionalSound(s32, void *, s32);
 void setPlayerState(s32);
@@ -18,7 +18,7 @@ s16 func_802721D8(s32);
     if (gPlayerActor->unkA2 == 0) {
         if (gPlayerActor->unk10C->unk4 != 5) {
             gPlayerActor->unkA2 = (randomInt() & 0x3F) + 0x3F;
-            func_80271F88(5, 0x64);
+            requestPlayerTargetChangeDefault(5, 0x64);
         }
     } else {
         gPlayerActor->unkA2--;
@@ -28,12 +28,12 @@ s16 func_802721D8(s32);
                           gPlayerMotion->pos.x, gPlayerMotion->pos.y, gPlayerMotion->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {
             playPositionalSound(0x62, &gPlayerMotion->pos, 0);
-            func_80271F88(1, 0x64);
+            requestPlayerTargetChangeDefault(1, 0x64);
             gPlayerActor->unk92 = 2;
             setPlayerState(3);
         } else if ((s16)(func_802721D8(0xFF) % 200) == 0) {
             playPositionalSound(0x62, &gPlayerMotion->pos, 0);
-            func_80271F88(1, 0x64);
+            requestPlayerTargetChangeDefault(1, 0x64);
             { PlL *p = gPlayerActor; p->unk51 = 3; p->unk92 = 2; }
             gPlayerActor->unk44 &= ~1;
             setPlayerState(3);

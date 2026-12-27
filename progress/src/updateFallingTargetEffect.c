@@ -31,7 +31,7 @@ extern Time_8029D2F8 pendingLevel;
 extern Step_8029D2F8 D_8007DB88;
 extern Cam_8029D2F8 levelTarget;
 extern s32 D_8002C6C4;
-void func_80260AAC();
+void playStepperSound();
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void func_8025DCDC(u8, s32, s32, s32);
@@ -49,7 +49,7 @@ void updateFallingTargetEffect(Obj_8029D2F8 *obj)
         delta.y = obj->pos.y - levelTarget.pos.y;
         delta.z = obj->pos.z - levelTarget.pos.z;
         if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < *(f32 *)0x215CB8) {
-            func_80260AAC();
+            playStepperSound();
             obj->state++;
         }
     } else {

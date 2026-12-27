@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 poolAlloc(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
-    u32 temp_a1;
-    u32 temp_v1;
-    u32 var_a3;
+/* Bump-allocates count * elemSize bytes (rounded up to 16) from the pool; returns the block start, or 0 if the pool is full. */ u32 poolAlloc(s32 arg0, s32 arg1, void *pool, s32 count, s32 elemSize) {
+    u32 start;
+    u32 end;
+    u32 result;
 
-    temp_a1 = M2C_FIELD(arg2, u32 *, 4);
-    temp_v1 = temp_a1 + (((arg3 * arg4) + 0xF) & ~0xF);
-    var_a3 = 0;
-    if ((u32) (M2C_FIELD(arg2, s32 *, 0) + M2C_FIELD(arg2, s32 *, 8)) >= temp_v1) {
-        var_a3 = temp_a1;
-        M2C_FIELD(arg2, u32 *, 4) = temp_v1;
+    start = M2C_FIELD(pool, u32 *, 4);
+    end = start + (((count * elemSize) + 0xF) & ~0xF);
+    result = 0;
+    if ((u32) (M2C_FIELD(pool, s32 *, 0) + M2C_FIELD(pool, s32 *, 8)) >= end) {
+        result = start;
+        M2C_FIELD(pool, u32 *, 4) = end;
     }
-    return var_a3;
+    return result;
 }

@@ -49,11 +49,11 @@ typedef struct {
 
 extern char D_00102360[];
 extern char D_00102364[];
-void func_80116750(char *, char *, s32);
+void romAssertHook(char *, char *, s32);
 Acmd *saveReverbBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *loadReverbBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *buildReverbDelayCmds(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *func_80112F9C(void *lp, s32 buff, s32 count, Acmd *p);
+Acmd *writeTextureDisplayList(void *lp, s32 buff, s32 count, Acmd *p);
 
 /* Builds the RSP command list for one reverb pass: runs the source filter,
  * then each all-pass/comb section of the delay network, and finally moves
@@ -68,7 +68,7 @@ Acmd *runReverbFilter(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, A
     ALDelay *delay;
 
     if (!sourceFilter) {
-        func_80116750(D_00102360, D_00102364, 0x4B);
+        romAssertHook(D_00102360, D_00102364, 0x4B);
     }
     cmd = (*sourceFilter->handler)(sourceFilter, outp, outCount, sampleOffset, p);
 
@@ -108,7 +108,7 @@ Acmd *runReverbFilter(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, A
             cmd = saveReverbBuffer(fx, inPtr, bufA, outCount, cmd);
         }
         if (delay->lp) {
-            cmd = func_80112F9C(delay->lp, bufB, outCount, cmd);
+            cmd = writeTextureDisplayList(delay->lp, bufB, outCount, cmd);
         }
         if (!delay->rs) {
             cmd = saveReverbBuffer(fx, outPtr, bufB, outCount, cmd);

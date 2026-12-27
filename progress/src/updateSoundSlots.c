@@ -19,9 +19,9 @@ typedef struct {
 
 extern SndState D_8004DAEC;
 extern SndGlob gMusicState;
-extern volatile s8 D_8004DAD4;
+extern volatile s8 soundFreeSlots;
 extern f32 D_8004DF10;
-extern u8 D_8004DF20[];
+extern u8 soundRequestQueue[];
 void musicPlayerUpdate(void);
 void setCurrentSndVoice(void *, s16);
 s32 sndVoiceBusy(void *);
@@ -31,9 +31,9 @@ void alSndpPlay(void *);
 void alSndpStop(void *);
 s32 osRecvMesg(void *, void *, s32);
 void sndMarkSlotsStopping(void *);
-void func_8010830C(void *);
-void func_80108568(void *, void *);
-s32 func_801084D0(void *, void *, s32);
+void copyMusicRequest(void *);
+void stopSoundSlotByKey(void *, void *);
+s32 findOrStartSoundSlot(void *, void *, s32);
 s32 sndStartVoiceInSlot(void *, void *, s32, s8);
 
 /* Per-frame sound driver update: advances the music player, updates each of the 16 voice
@@ -58,7 +58,7 @@ void updateSoundSlots(void) {
             if (sndVoiceBusy(snd) == 0) {
                 releaseSndVoice(snd, slot->id);
                 slot->active = 0;
-                D_8004DAD4++;
+                soundFreeSlots++;
             }
             break;
         case 6:
@@ -74,7 +74,7 @@ void updateSoundSlots(void) {
                 } else {
                     releaseSndVoice(snd, slot->id);
                     slot->active = 0;
-                    D_8004DAD4++;
+                    soundFreeSlots++;
                 }
             }
             break;
@@ -84,7 +84,7 @@ void updateSoundSlots(void) {
             if (state == 0) {
                 releaseSndVoice(snd, slot->id);
                 slot->active = 0;
-                D_8004DAD4++;
+                soundFreeSlots++;
             } else {
                 if (state != 2) {
                     alSndpStop(snd);
@@ -99,7 +99,7 @@ void updateSoundSlots(void) {
             break;
         }
     }
-    while (osRecvMesg(D_8004DF20, &msg, 0) != -1) {
+    while (osRecvMesg(soundRequestQueue, &msg, 0) != -1) {
         switch (*msg) {
         case 0:
             sndMarkSlotsStopping(snd);
@@ -108,13 +108,13 @@ void updateSoundSlots(void) {
             gMusicState.unk8 = msg;
             break;
         case 4:
-            func_8010830C(msg);
+            copyMusicRequest(msg);
             break;
         case 5:
-            func_80108568(snd, msg);
+            stopSoundSlotByKey(snd, msg);
             break;
         case 6:
-            freeIndex = func_801084D0(snd, msg, freeIndex);
+            freeIndex = findOrStartSoundSlot(snd, msg, freeIndex);
             break;
         case 2:
             freeIndex = sndStartVoiceInSlot(snd, msg, freeIndex, 1);

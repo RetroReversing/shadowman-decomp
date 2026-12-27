@@ -5,10 +5,10 @@ typedef struct {
     s32 unk0; Vec3 fwd; Vec3 side; s32 pad1C; f32 speed; s32 pad24;
     s16 cur; s16 next; s16 goal; s16 pad2E; Vec3 dest;
 } Walker;
-void turnPlayerMotion(f32);
+void advancePlayerTurnAngle(f32);
 s32 updateWalkerPath(void *, s32);
 s16 findNearestPathNode(Vec3 *, f32);
-extern Node *pathNodes;
+extern Node *pathNodeArray;
 extern Actor *gPlayerMotion;
 extern Vec3 stepperSoundPos;
 extern s16 lastNearestNode;
@@ -32,7 +32,7 @@ extern s16 lastNearestNode;
     if (walker->cur == walker->goal) {
         return 1;
     }
-    nextNode = (Node *)(walker->next * sizeof(Node) + (s32)pathNodes);
+    nextNode = (Node *)(walker->next * sizeof(Node) + (s32)pathNodeArray);
     dx = nextNode->pos.x - gPlayerMotion->pos.x;
     dy = nextNode->pos.y - gPlayerMotion->pos.y;
     dz = nextNode->pos.z - gPlayerMotion->pos.z;
@@ -70,9 +70,9 @@ extern s16 lastNearestNode;
         dot = walker->side.x * dirToDest.x + walker->side.z * dirToDest.z;
         up.x = up.y = up.z = 0.0f;
         if (dot > 0.02f) {
-            turnPlayerMotion(turn);
+            advancePlayerTurnAngle(turn);
         } else if (dot < -0.02f) {
-            turnPlayerMotion(-turn);
+            advancePlayerTurnAngle(-turn);
         }
     }
     return 0;

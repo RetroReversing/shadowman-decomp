@@ -10,7 +10,7 @@ f32 sweepSegmentAgainstMesh(Vec3f *, Vec3f *, f32);
 s32 initObjectOnSweepSurface(Obj *, s32);
 s32 modelSlotRequest(s32, s32, s32);
 extern s32 activeTeam;
-extern Vec3f effectSourcePoints;
+extern Vec3f splashVelocity;
 extern s32 D_80036C90;
 extern s32 activeModelBank;
 extern s32 gSweepMesh;
@@ -20,7 +20,7 @@ extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern Vec3f D_8007DB88;
-extern T_8006A510 sweepState;
+extern T_8006A510 gSweepState;
 extern T_8007DB78 pendingLevel;
 
 /* Moves an object by its velocity, sweeping its path against the level mesh. On a hit
@@ -49,16 +49,16 @@ s32 updateSweptObject(Obj *obj, f32 bounce)
         }
         sweepFilterFlags = 1;
         sweepSegmentAgainstMesh(&startPos, &endPos, 4.0f);
-        if (sweepState.f78 == 1) {
-            obj->pos.x = sweepState.f80.x;
-            obj->pos.y = sweepState.f80.y;
-            obj->pos.z = sweepState.f80.z;
-            if (endPos.y <= sweepState.f80.y) {
-                obj->vel = effectSourcePoints;
+        if (gSweepState.f78 == 1) {
+            obj->pos.x = gSweepState.f80.x;
+            obj->pos.y = gSweepState.f80.y;
+            obj->pos.z = gSweepState.f80.z;
+            if (endPos.y <= gSweepState.f80.y) {
+                obj->vel = splashVelocity;
                 return 0;
             }
-            gSweepMesh = sweepState.f8C;
-            computeSweepSurfaceFrame(sweepState.f90);
+            gSweepMesh = gSweepState.f8C;
+            computeSweepSurfaceFrame(gSweepState.f90);
             frameCos = D_8005EA44;
             vel = obj->vel;
             frameY = D_8005EA40;

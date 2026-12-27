@@ -1,17 +1,17 @@
 s32 effectGetFrameCount(s32);
 void *allocParticle(s32, s32, s32 *);
 extern s32 D_80036C78;
-void *spawnEffect(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5)
+/* Allocates a particle and starts effect effectId on it: stores the effect id, its frame count, scale, rate and flags, and clears its timer. */ void *spawnEffect(s32 effectId, s32 particleKind, s32 particleArg, f32 scale, f32 rate, s32 flags)
 {
-  f32 temp_fv0;
-  void *temp_v0;
-  temp_v0 = allocParticle(arg1, arg2, &D_80036C78);
-  if (temp_v0 != NULL)
+  f32 frameCount;
+  void *particle;
+  particle = allocParticle(particleKind, particleArg, &D_80036C78);
+  if (particle != NULL)
   {
-    *((s32 *) (((char *) temp_v0) + 0x6C)) = arg0;
-    temp_fv0 = (f32) effectGetFrameCount(arg0);
- do { *((f32 *) (((char *) temp_v0) + 0x50)) = temp_fv0; *((f32 *) (((char *) temp_v0) + 0x54)) = temp_fv0; *((s32 *) (((char *) temp_v0) + 0x58)) = 0; *((f32 *) (((char *) temp_v0) + 0x4C)) = arg3; *((s8 *) (((char *) temp_v0) + 0x72)) = (s8) arg5; } while (0);
-    *((f32 *) (((char *) temp_v0) + 0x5C)) = arg4;
+    *((s32 *) (((char *) particle) + 0x6C)) = effectId;
+    frameCount = (f32) effectGetFrameCount(effectId);
+ do { *((f32 *) (((char *) particle) + 0x50)) = frameCount; *((f32 *) (((char *) particle) + 0x54)) = frameCount; *((s32 *) (((char *) particle) + 0x58)) = 0; *((f32 *) (((char *) particle) + 0x4C)) = scale; *((s8 *) (((char *) particle) + 0x72)) = (s8) flags; } while (0);
+    *((f32 *) (((char *) particle) + 0x5C)) = rate;
   }
-  return temp_v0;
+  return particle;
 }

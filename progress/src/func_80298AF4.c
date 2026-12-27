@@ -20,8 +20,8 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 f32 vec3Normalize(Vec3f *);
 s32 effectGetHandle(s32);
-void func_8029B6C4(Vec3f *, Vec3f *);
-extern Texture *glowTexture;
+void emitSparkParticle(Vec3f *, Vec3f *);
+extern Texture *gGlowEffectHandle;
 extern Vec3f *stepHeightState;
 extern GameState pendingLevel;
 
@@ -61,14 +61,14 @@ void func_80298AF4(Spark *arg0) {
         pos.x = arg0->pos.x + randomFloatRange(3.0f);
         pos.y = arg0->pos.y + randomFloatRange(3.0f);
         pos.z = arg0->pos.z + randomFloatRange(3.0f);
-        func_8029B6C4(&pos, &vel);
+        emitSparkParticle(&pos, &vel);
     }
     arg0->life -= pendingLevel.dt;
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }
     tex = (Texture *)effectGetHandle(0x17);
-    glowTexture = tex;
+    gGlowEffectHandle = tex;
     if (tex != NULL) {
         spriteAddBillboard(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
@@ -84,8 +84,8 @@ void func_80298AF4(Spark *arg0) {
         }
         trail->points[0] = arg0->pos;
         if (trail->count >= 2) {
-            glowTexture = (Texture *)effectGetHandle(0x18);
-            if (glowTexture != NULL) {
+            gGlowEffectHandle = (Texture *)effectGetHandle(0x18);
+            if (gGlowEffectHandle != NULL) {
                 verts = allocTrailVertices((trail->count - 1) * 4);
                 if (verts != NULL) {
                     p0 = p1 = trail->points[0];
@@ -123,19 +123,19 @@ void func_80298AF4(Spark *arg0) {
                         verts[i].t = 0;
                         verts[i].color = 0xE39693FF;
                         verts[i + 1].flag = 0;
-                        verts[i + 1].s = (s32)(f32)glowTexture->width << 6;
+                        verts[i + 1].s = (s32)(f32)gGlowEffectHandle->width << 6;
                         verts[i + 1].t = 0;
                         verts[i + 1].color = 0xE39693FF;
                         verts[i + 2].flag = 0;
-                        verts[i + 2].s = (s32)(f32)glowTexture->width << 6;
-                        verts[i + 2].t = (s32)(f32)glowTexture->height << 6;
+                        verts[i + 2].s = (s32)(f32)gGlowEffectHandle->width << 6;
+                        verts[i + 2].t = (s32)(f32)gGlowEffectHandle->height << 6;
                         verts[i + 2].color = 0xE39693FF;
                         verts[i + 3].flag = 0;
                         verts[i + 3].s = 0;
-                        verts[i + 3].t = (s32)(f32)glowTexture->height << 6;
+                        verts[i + 3].t = (s32)(f32)gGlowEffectHandle->height << 6;
                         verts[i + 3].color = 0xE39693FF;
                     }
-                    drawTexturedPolyStrip(verts, count, 4, glowTexture, NULL);
+                    drawTexturedPolyStrip(verts, count, 4, gGlowEffectHandle, NULL);
                 }
             }
         }

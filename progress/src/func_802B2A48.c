@@ -44,19 +44,19 @@ typedef struct {
 } RibbonDraw;
 
 extern RibbonVec D_2169F0;
-extern RibbonMat D_8002D3C0;
-extern RibbonTexture *glowTexture;
+extern RibbonMat gBurstSpokeMatrix;
+extern RibbonTexture *gGlowEffectHandle;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *allocTrailVertices(s32);
 void drawTexturedPolyStrip(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
-void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
-void func_80239A94(f32);
+void initGlowVertex(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
+void setBurstSpokeAngle(f32);
 void drawEffectObject(RibbonDraw *, s32, s32, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void makeDirectionMatrix(RibbonVec *, RibbonMat *);
-f32 func_802A65D0(Ribbon *, f32, f32);
+f32 effectRampScale(Ribbon *, f32, f32);
 
 static inline void transform_ribbon_vec(RibbonVec *out, RibbonVec *in, RibbonMat *mat)
 {
@@ -87,7 +87,7 @@ void func_802B2A48(Ribbon *ribbon)
         draw.unk6C = 0;
         draw.unk68 = 0;
         draw.alpha = (u32)(ribbon->length * 255.0f / ribbon->extent);
-        draw.scale = func_802A65D0(ribbon, 0.5f, 0.95f);
+        draw.scale = effectRampScale(ribbon, 0.5f, 0.95f);
         makeDirectionMatrix(&ribbon->rotation, &draw.matrix);
         drawEffectObject(&draw, 2, 6, -1);
         draw.rotation.z = 0.0f;
@@ -97,7 +97,7 @@ void func_802B2A48(Ribbon *ribbon)
         return;
     radial = D_2169F0;
     data = ribbon->data;
-    glowTexture = D_80036B9C;
+    gGlowEffectHandle = D_80036B9C;
     if (data->count < 3)
         return;
 
@@ -122,7 +122,7 @@ void func_802B2A48(Ribbon *ribbon)
         if (vertices == NULL)
             return;
         alpha = draw.alpha;
-        func_80239A94(phase);
+        setBurstSpokeAngle(phase);
         angle = phase;
         t = 0.0f;
         radial.x = 0.0f;
@@ -132,7 +132,7 @@ void func_802B2A48(Ribbon *ribbon)
 
             radial.x += radialStep;
             if (row == 0) {
-                transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+                transform_ribbon_vec(&transformed, &radial, &gBurstSpokeMatrix);
                 makeDirectionMatrix(&data->path->angles[0], &draw.matrix);
                 transform_ribbon_vec(&seg[0], &transformed, &draw.matrix);
                 seg[0].x += data->path->points[0].x - ribbon->pos.x;
@@ -142,8 +142,8 @@ void func_802B2A48(Ribbon *ribbon)
                 seg[0] = seg[1];
             }
             angle += 360 / count;
-            func_80239A94(angle);
-            transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+            setBurstSpokeAngle(angle);
+            transform_ribbon_vec(&transformed, &radial, &gBurstSpokeMatrix);
             makeDirectionMatrix(&data->path->angles[row + 1], &draw.matrix);
             transform_ribbon_vec(&seg[1], &transformed, &draw.matrix);
             seg[1].x += data->path->points[row + 1].x - ribbon->pos.x;
@@ -163,8 +163,8 @@ void func_802B2A48(Ribbon *ribbon)
 r1 = red;
 g1 = green;
 b1 = blue;
-            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, glowTexture + 3);
-            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, glowTexture + 3);
+            initGlowVertex(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, gGlowEffectHandle + 3);
+            initGlowVertex(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, gGlowEffectHandle + 3);
 alpha -= alphaStep;
 red -= redStep;
 green -= greenStep;
@@ -174,11 +174,11 @@ blue -= blueStep;
             top2 = bottom2;
             top2.y += 2.0f;
             bottom2.y -= 2.0f;
-            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, glowTexture + 3);
-            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, glowTexture + 3);
+            initGlowVertex(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, gGlowEffectHandle + 3);
+            initGlowVertex(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, gGlowEffectHandle + 3);
         }
         if (vertexCount > 0) {
-            drawTexturedPolyStrip(vertices, vertexCount, 4, glowTexture, &ribbon->pos);
+            drawTexturedPolyStrip(vertices, vertexCount, 4, gGlowEffectHandle, &ribbon->pos);
         }
         phase += phaseStep;
     }

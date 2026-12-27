@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026E374(s32);                         /* extern */
+M2C_UNK chooseLevelEntry(s32);                         /* extern */
 extern s32 chosenLevelIndex;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 
 void func_802601CC(void) {
-    D_800753E4 = 0;
-    func_8026E374(chosenLevelIndex);
+    activeCameraMode = 0;
+    chooseLevelEntry(chosenLevelIndex);
 }

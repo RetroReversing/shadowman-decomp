@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 streamRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    u32 temp_lo;
-    u32 var_s0;
+/* Reads itemSize * itemCount bytes from a stream into dest, one byte at a time, and returns itemCount. */ s32 streamRead(s32 dest, s32 itemSize, s32 itemCount, s32 stream) {
+    u32 total;
+    u32 i;
 
-    var_s0 = 0;
-    temp_lo = arg1 * arg2;
-    if (temp_lo != 0) {
+    i = 0;
+    total = itemSize * itemCount;
+    if (total != 0) {
         do {
-            *(s8 *)(arg0 + var_s0) = func_80104F44(arg3);
-            var_s0 += 1;
-        } while (var_s0 < (arg1 * arg2));
+            *(s8 *)(dest + i) = readStreamByte(stream);
+            i += 1;
+        } while (i < (itemSize * itemCount));
     }
-    return arg2;
+    return itemCount;
 }

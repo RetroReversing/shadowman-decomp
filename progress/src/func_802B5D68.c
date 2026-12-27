@@ -50,21 +50,21 @@ typedef struct
   s16 t;
   u32 color;
 } TrailVertex;
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 extern s32 D_8002C844;
-extern f32 D_8002D3C0[3][4];
+extern f32 gBurstSpokeMatrix[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *allocTrailVertices(s32);
 extern void drawTexturedPolyStrip(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomFloatRange(f32);
-extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
-extern void func_80239A94(f32);
+extern void concatTransforms(TrailMatrix *, f32 (*)[4], TrailMatrix *);
+extern void setBurstSpokeAngle(f32);
 extern void drawEffectObject(TrailRender *, s32, s32, s32);
 extern u8 *effectGetHandle(s32);
 extern s32 effectSampleTexture(s32, s32);
 extern void makeDirectionMatrix(TrailVec *, TrailMatrix *);
-extern f32 func_802A65D0(TrailObject *, f32, f32);
+extern f32 effectRampScale(TrailObject *, f32, f32);
 
 #define SET_POS0(b, a) { (b)->x = (a).x; (b)->y = (a).y; (b)->z = (a).z; }
 #define SET_POS(vp, a) { p = (vp); p->x = (a).x; p->y = (a).y; p->z = (a).z; }
@@ -119,7 +119,7 @@ void func_802B5D68(TrailObject *obj)
   render.field6C = 0;
   render.field68 = 0;
   render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
-  render.opacity = func_802A65D0(obj, 1.0f, 0.95f);
+  render.opacity = effectRampScale(obj, 1.0f, 0.95f);
   makeDirectionMatrix(&obj->direction, &render.basis);
   render.resource = effectGetHandle(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
@@ -131,8 +131,8 @@ void func_802B5D68(TrailObject *obj)
   {
     render.offset.x = render.offset.y = render.offset.z = 0.0f;
   }
-  glowTexture = effectGetHandle(12);
-  if (glowTexture == NULL)
+  gGlowEffectHandle = effectGetHandle(12);
+  if (gGlowEffectHandle == NULL)
   {
     return;
   }
@@ -147,8 +147,8 @@ void func_802B5D68(TrailObject *obj)
   step.x = delta.x * 0.03125f;
   step.y = delta.y * 0.03125f;
   step.z = delta.z * 0.03125f;
-  func_80239A94(obj->angle + 90.0f);
-  func_802398C8(&render.basis, D_8002D3C0, &render.basis);
+  setBurstSpokeAngle(obj->angle + 90.0f);
+  concatTransforms(&render.basis, gBurstSpokeMatrix, &render.basis);
   side[0].x = D_80036E0C.x * render.basis.m[0][0] + D_80036E0C.y * render.basis.m[0][1] + D_80036E0C.z * render.basis.m[0][2];
   side[0].y = D_80036E0C.x * render.basis.m[1][0] + D_80036E0C.y * render.basis.m[1][1] + D_80036E0C.z * render.basis.m[1][2];
   side[0].z = D_80036E0C.x * render.basis.m[2][0] + D_80036E0C.y * render.basis.m[2][1] + D_80036E0C.z * render.basis.m[2][2];
@@ -220,7 +220,7 @@ loop1:
   do
   {
     color = (alpha & 0xFF) + 0xB40AFF00;
-    texture = glowTexture;
+    texture = gGlowEffectHandle;
     SET_ATTR0(0, texture[0x35]);
     SET_ATTR(&v[1], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[4], 0, texture[0x35]);
@@ -229,7 +229,7 @@ loop1:
     fraction += slope;
     next = (u32)accumulator;
     alpha = next;
-    texture = glowTexture;
+    texture = gGlowEffectHandle;
     SET_ATTR(&v[2], texture[0x34] << 6, texture[0x35]);
     SET_ATTR(&v[3], 0, texture[0x35]);
     SET_ATTR(&v[6], texture[0x34] << 6, texture[0x35]);
@@ -237,7 +237,7 @@ loop1:
     k += 0x80;
   } while (k < 0xF80);
 #undef v
-  drawTexturedPolyStrip(vertices, count, 4, glowTexture + 0x30, &obj->start);
+  drawTexturedPolyStrip(vertices, count, 4, gGlowEffectHandle + 0x30, &obj->start);
   side[0].x *= 15.0f;
   side[0].y *= 15.0f;
   side[0].z *= 15.0f;
@@ -314,7 +314,7 @@ loop3:
     do
     {
       color4 = (alpha & 0xFF) + 0xB40AFF00;
-      texture4 = glowTexture;
+      texture4 = gGlowEffectHandle;
       SET_ATTR0Q(0, texture4[0x45]);
       SET_ATTR(&v[1], texture4[0x44] << 6, texture4[0x45]);
       accumulator += increment;
@@ -326,6 +326,6 @@ loop3:
       k += 0x40;
     } while (k < 0x600);
 #undef v
-    drawTexturedPolyStrip(vertices, count, 4, glowTexture + 0x30, &obj->start);
+    drawTexturedPolyStrip(vertices, count, 4, gGlowEffectHandle + 0x30, &obj->start);
   }
 }

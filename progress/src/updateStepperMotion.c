@@ -9,9 +9,9 @@ extern void *D_8002E0A4;
 extern s32 currentLevel;
 extern s32 stepperSoundPos;
 extern A536 *triggeredStepper;
-void func_802534E0(A536 *, B536 *);
-void *func_8023904C(void);
-void *func_80239174(void *, B536 *, s32, s32, s32);
+void computeActorBounds(A536 *, B536 *);
+void *allocPointNodePair(void);
+void *pushPointNode(void *, B536 *, s32, s32, s32);
 s32 playPositionalSound(s16 arg0, s32 arg1, s32 arg2);
 s32 pointInZoneBox(f32, f32, f32, B536 *);
 
@@ -22,11 +22,11 @@ void updateStepperMotion(A536 *stepper) {
 
     switch (data->state) {
     case 0:
-        func_802534E0(stepper, &data->box);
+        computeActorBounds(stepper, &data->box);
         if (D_8002E0A4 == 0) {
-            D_8002E0A4 = func_8023904C();
+            D_8002E0A4 = allocPointNodePair();
         }
-        func_80239174(D_8002E0A4, &data->box, 0, 0, 0);
+        pushPointNode(D_8002E0A4, &data->box, 0, 0, 0);
         data->pos = obj->pos;
         data->state = 1;
         break;
@@ -63,24 +63,24 @@ void updateStepperMotion(A536 *stepper) {
         }
         break;
     case 3:
-        obj->pos.y += gFragVelocityScale;
-        data->box.maxY += gFragVelocityScale;
+        obj->pos.y += gMotionStep;
+        data->box.maxY += gMotionStep;
         if (obj->pos.y > data->t) {
             obj->pos.y = data->t;
             data->state = 1;
-            func_802534E0(stepper, &data->box);
+            computeActorBounds(stepper, &data->box);
         }
         if (pointInZoneBox(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
             triggeredStepper = stepper;
         }
         break;
     case 4:
-        obj->pos.y -= gFragVelocityScale;
-        data->box.maxY -= gFragVelocityScale;
+        obj->pos.y -= gMotionStep;
+        data->box.maxY -= gMotionStep;
         if (obj->pos.y < data->t) {
             obj->pos.y = data->t;
             data->state = 1;
-            func_802534E0(stepper, &data->box);
+            computeActorBounds(stepper, &data->box);
         }
         if (pointInZoneBox(levelTarget.x, levelTarget.y - *(f32 *)0x203394, levelTarget.z, &data->box)) {
             triggeredStepper = stepper;

@@ -1,28 +1,28 @@
 void memsetBytes(s32, s32, s32);
-s32 func_8022FBA0(s32);
-s32 func_8022FCBC(s32, s32);
+s32 evictOldestCacheEntry(s32);
+s32 findCacheBlock(s32, s32);
 s32 defragmentCacheSlots();
-extern u16 D_8002D260;
-s32 allocCacheBlock(s32 arg0) {
-  u32 i;
-  s32 r;
-  s32 seed;
-  u16 t;
-  t = D_8002D260 + 1;
-  D_8002D260 = t;
-  if ((u32)(t & 0xFFFF) >= 0x7FFFU) D_8002D260 = 0;
-  i = 1;
-  seed = D_8002D260 | 0x8000;
+extern u16 cacheSeedCounter;
+/* Allocates a zeroed cache block of arg0 bytes, evicting old entries and defragmenting between up to 100 attempts; returns 0 when none fits. */ s32 allocCacheBlock(s32 arg0) {
+  u32 attempt;
+  s32 block;
+  s32 tag;
+  u16 nextCounter;
+  nextCounter = cacheSeedCounter + 1;
+  cacheSeedCounter = nextCounter;
+  if ((u32)(nextCounter & 0xFFFF) >= 0x7FFFU) cacheSeedCounter = 0;
+  attempt = 1;
+  tag = cacheSeedCounter | 0x8000;
   do {
-    r = func_8022FCBC(arg0, seed);
-    if (r != 0) {
-      memsetBytes(r, 0, arg0);
-      return r;
+    block = findCacheBlock(arg0, tag);
+    if (block != 0) {
+      memsetBytes(block, 0, arg0);
+      return block;
     }
-    if (i < 0x32U) func_8022FBA0(0);
-    else func_8022FBA0(1);
-    i++;
+    if (attempt < 0x32U) evictOldestCacheEntry(0);
+    else evictOldestCacheEntry(1);
+    attempt++;
     defragmentCacheSlots();
-  } while (i < 0x64U);
+  } while (attempt < 0x64U);
   return 0;
 }

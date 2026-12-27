@@ -15,7 +15,7 @@ typedef struct {
     s8 unk_73;
 } Obj_8029D040;
 extern Timer_8029D040 pendingLevel;
-extern s32 glowTexture;
+extern s32 gGlowEffectHandle;
 extern u8 D_8007BAB0[];
 s32 effectGetHandle(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -44,8 +44,8 @@ void updateFadingGlowPart(Obj_8029D040 *obj) {
     obj->z += obj->vz * pendingLevel.dt;
     obj->vy -= pendingLevel.dt * *(f32 *)0x215C90;
     obj->unk_4C += *(f32 *)0x215C94;
-    glowTexture = effectGetHandle(obj->unk_6C);
-    if (glowTexture != 0) {
+    gGlowEffectHandle = effectGetHandle(obj->unk_6C);
+    if (gGlowEffectHandle != 0) {
         {
             f32 x = obj->unk_54 / obj->unk_50 * *(f32 *)0x215C98;
             f32 limit = *(f32 *)0x215C9C;
@@ -58,11 +58,11 @@ void updateFadingGlowPart(Obj_8029D040 *obj) {
             alpha = t;
         }
         D_8007BAB0[3] = ((u8 *)&alpha)[3];
-        if (glowTexture != 0) {
+        if (gGlowEffectHandle != 0) {
             spriteAddBillboard(obj->x, obj->y, obj->z, obj->unk_4C * *(f32 *)0x215CA8,
                           obj->unk_4C * *(f32 *)0x215CA8, *(f32 *)0x215CA0,
                           D_8007BAB0[0], D_8007BAB0[1], D_8007BAB0[2], D_8007BAB0[3],
-                          glowTexture + ({
+                          gGlowEffectHandle + ({
                               f32 y = obj->unk_58;
                               f32 lim = *(f32 *)0x215CA4;
                               u32 u;

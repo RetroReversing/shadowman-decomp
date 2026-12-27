@@ -1,9 +1,9 @@
 f32 randomFloatUpTo(f32);
 s32 vec3Normalize(f32 *);
 s32 spawnSparkle(void *, f32 *, f32, f32, s32);
-s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
+s32 spawnSizedParticle(void *, f32, f32, s32, s32, s32);
 s32 updateCollisionOwner(void *);
-s32 func_802AE7D0(void *);
+s32 releaseSparkParticle(void *);
 extern struct 
 {
   char pad[0x14];
@@ -167,7 +167,7 @@ typedef struct
     var_a3 = var_a3_2 & 0xFF;
     var_a2 = (((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * (*((f32 *) 0x2166EC));
     ;
-    func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, var_v1 & 0xFF, 0);
+    spawnSizedParticle(var_a0, 2.0f, var_a2, var_a3, var_v1 & 0xFF, 0);
   }
   else
   {
@@ -177,7 +177,7 @@ typedef struct
     do
     {
       {
-        func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, 0xF7, 0);
+        spawnSizedParticle(var_a0, 2.0f, var_a2, var_a3, 0xF7, 0);
       }
     }
     while (0);
@@ -212,6 +212,6 @@ typedef struct
   }
   if (((Rec_func_802ADE84_arg0 *) arg0)->m30 <= 0.0f)
   {
-    func_802AE7D0(arg0);
+    releaseSparkParticle(arg0);
   }
 }

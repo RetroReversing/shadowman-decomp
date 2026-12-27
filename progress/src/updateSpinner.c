@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; f32 angle; u8 pad20[4]; u8 pos[0x48]; Spin_80251
 typedef struct { u8 pad0[8]; Obj_80251958 *obj; } Task_80251958;
 void *queuePointEffect(void *, s32, s32);
 void releaseSoundEntry(void *);
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 
 /* Spinner state machine: a trigger starts it turning in the chosen direction with a sound, then its speed decays until it stops. */
 void updateSpinner(Task_80251958 *task) {
@@ -31,9 +31,9 @@ f32 __repair_phase_full;
         spinner->sound = queuePointEffect(obj->pos, 0x7F, 0x192);
     case 2:
         if (spinner->dir) {
-            obj->angle += spinner->speed * gFragVelocityScale;
+            obj->angle += spinner->speed * gMotionStep;
         } else {
-            obj->angle -= spinner->speed * gFragVelocityScale;
+            obj->angle -= spinner->speed * gMotionStep;
         }
         angle = obj->angle;
         fullTurn = *(f32 *)0x20329C;
@@ -50,9 +50,9 @@ f32 __repair_phase_full;
         break;
     case 3:
         if (spinner->dir) {
-            obj->angle += spinner->speed * gFragVelocityScale;
+            obj->angle += spinner->speed * gMotionStep;
         } else {
-            obj->angle -= spinner->speed * gFragVelocityScale;
+            obj->angle -= spinner->speed * gMotionStep;
         }
         angle = obj->angle;
         __repair_phase_full = *(f32 *)0x2032A0;

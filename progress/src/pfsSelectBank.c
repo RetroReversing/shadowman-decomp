@@ -1,12 +1,28 @@
-typedef struct { s32 f0; s32 f4; s32 f8; char pad[0x59]; u8 f65; } A;
-s32 contRamWrite(s32, s32, s32, u8 *, s32);
+typedef struct {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 id[32];
+    u8 label[32];
+    s32 version;
+    s32 dirSize;
+    s32 inodeTable;
+    s32 minodeTable;
+    s32 dirTable;
+    s32 inodeStartPage;
+    u8 banks;
+    u8 activeBank;
+} Pfs802DD030;
 
-void pfsSelectBank(A *arg0) {
+s32 contRamWrite(void *, s32, s32, u8 *, s32);
+
+/* Fills a 32-byte buffer with the active bank number and writes it to the pak's bank-select block. */
+void pfsSelectBank(Pfs802DD030 *pfs) {
     u8 buf[32];
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        buf[i] = arg0->f65;
+        buf[i] = pfs->activeBank;
     }
-    contRamWrite(arg0->f4, arg0->f8, 0x400, buf, 0);
+    contRamWrite(pfs->queue, pfs->channel, 0x400, buf, 0);
 }

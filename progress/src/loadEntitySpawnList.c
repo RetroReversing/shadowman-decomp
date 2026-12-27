@@ -7,7 +7,7 @@ u32 randomInt(void);
 s32 readStreamU8();
 s16 readStreamS16();
 s32 readStreamU32();
-extern u32 D_8005EA0C;
+extern u32 activeModelSlot;
 extern s32 D_8004DF44;
 extern s32 entityStream;
 
@@ -26,11 +26,11 @@ void loadEntitySpawnList(void) {
         seekStream(entityStream, D_8004DF44, 0);
         remaining = readStreamU32(entityStream);
         readStreamU32(entityStream);
-        slot = &D_8005EA0C;
+        slot = &activeModelSlot;
         savedSlot = ((u8 *)slot)[3];
         pos = allocZeroedBlock(remaining * 12, 2, 0);
         while (--remaining != -1) {
-            D_8005EA0C = readStreamU8(entityStream);
+            activeModelSlot = readStreamU8(entityStream);
             pos->x = readStreamU32(entityStream);
             pos->y = readStreamU32(entityStream);
             pos->z = readStreamU32(entityStream);
@@ -54,6 +54,6 @@ void loadEntitySpawnList(void) {
             }
             pos++;
         }
-        D_8005EA0C = savedSlot;
+        activeModelSlot = savedSlot;
     }
 }

@@ -3,9 +3,9 @@ typedef struct { u8 pad0[0x1C]; f32 homeAngle; u8 pad20[4]; f32 pos[3]; u8 pad30
 typedef struct { u8 pad0[0x14]; f32 targetAngle; u8 pad18[0x10]; u8 kind; } StepperInfo;
 typedef struct { u8 pad0[8]; Stepper *stepper; StepperInfo *info; u8 pad10[4]; s16 eventId; } StepperEvent;
 s32 playPositionalSound(s32, void *, s32);
-f32 func_80236880(void *, void *);
+f32 headingBetween(void *, void *);
 s32 gameFlagIsSet(s32);
-extern s32 D_8005EA0C;
+extern s32 activeModelSlot;
 extern s32 currentLevel;
 extern s32 stepperSoundPos;
 extern u8 D_8007AFE0;
@@ -21,7 +21,7 @@ void startStepperMove(StepperEvent *arg0) {
     f32 diff;
 
     s->angle = (s32)info->targetAngle;
-    if (s->state == 0 && (!((currentLevel == 0x13 || currentLevel == 3) && D_8005EA0C == 0x10) || D_8007AFE0 == 0)) {
+    if (s->state == 0 && (!((currentLevel == 0x13 || currentLevel == 3) && activeModelSlot == 0x10) || D_8007AFE0 == 0)) {
         s->base = obj->homeAngle;
         s->state = 2;
         if (arg0->eventId != 0x170) {
@@ -45,7 +45,7 @@ void startStepperMove(StepperEvent *arg0) {
             }
             playPositionalSound(sound, obj->pos, 0);
         }
-        diff = func_80236880(&stepperSoundPos, obj->pos) - s->base;
+        diff = headingBetween(&stepperSoundPos, obj->pos) - s->base;
         if (diff < 0.0f) {
             diff += *(f32 *)0x2030F4;
         }

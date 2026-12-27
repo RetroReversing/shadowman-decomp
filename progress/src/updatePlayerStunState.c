@@ -5,12 +5,12 @@ extern P45 *gPlayerMotion;
 f32 sqDistanceWithin(f32, f32, f32, f32, f32, f32, f32);
 s32 playPositionalSound();
 u32 randomInt(void);
-void func_80270E0C(f32);
+void addPlayerHeading(f32);
 void updatePlayerDamage(void);
 s32 selectPlayerState(s32, s32, s32, s32);
-void func_80284744(void);
-void func_80284A00(void);
-void func_80284B3C(void);
+void applyPlayerMotionOffset(void);
+void scatterPlayerNearBase(void);
+void recoverPlayerFromStun(void);
 
 /* Per-frame player stun state: while stunned it shakes the player at a random side, then counts down and, once the timer ends, picks the next player state. */ void updatePlayerStunState(void) {
     updatePlayerDamage();
@@ -34,7 +34,7 @@ void func_80284B3C(void);
             }
         }
         if (gPlayerActor->a4 > 0) {
-            func_80270E0C(gPlayerActor->a6);
+            addPlayerHeading(gPlayerActor->a6);
             if (--gPlayerActor->a4 <= 0) {
                 gPlayerActor->a0 = 0;
                 gPlayerActor->a2 = (randomInt() & 0x1F) + 0x1F;
@@ -47,11 +47,11 @@ void func_80284B3C(void);
             break;
         }
         if (gPlayerActor->u90 == 0) {
-            func_80284A00();
+            scatterPlayerNearBase();
         } else {
-            func_80284B3C();
+            recoverPlayerFromStun();
         }
         break;
     }
-    func_80284744();
+    applyPlayerMotionOffset();
 }

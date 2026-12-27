@@ -1,38 +1,38 @@
-extern u8 D_8002BF81[];
-extern u8 D_8002C0C0[];
+extern u8 gCtypeTable[];
+extern u8 gDigitChars[];
 u8 *strChr(u8 *, s32);
-u32 strToUnsignedLong(u8 *s, u8 **end, s32 base)
+/* Parses an unsigned integer from str in the given base (0 = auto-detect 0x/0 prefixes), like strtoul; stores the end pointer if end is non-NULL. */ u32 strToUnsignedLong(u8 *str, u8 **end, s32 base)
 {
-  u32 result;
-  u8 d;
-  u8 *p;
-  while (D_8002BF81[*s] & 0x20)
+  u32 value;
+  u8 digit;
+  u8 *found;
+  while (gCtypeTable[*str] & 0x20)
   {
-    s++;
+    str++;
   }
 
-  if ((*s) == 0)
+  if ((*str) == 0)
   {
     return 0;
   }
-  if ((*s) == '+')
+  if ((*str) == '+')
   {
-    s++;
+    str++;
   }
-  if ((*s) == '-')
+  if ((*str) == '-')
   {
     return 0;
   }
-  result = 0;
+  value = 0;
   if (base == 0)
   {
-    if ((*s) == '0')
+    if ((*str) == '0')
     {
-      s++;
-      if (((*s) == 'x') || ((*s) == 'X'))
+      str++;
+      if (((*str) == 'x') || ((*str) == 'X'))
       {
         base = 16;
-        s++;
+        str++;
       }
       else
       {
@@ -44,40 +44,40 @@ u32 strToUnsignedLong(u8 *s, u8 **end, s32 base)
       base = 10;
     }
   }
-  while ((*s) != 0)
+  while ((*str) != 0)
   {
-    if (!(D_8002BF81[*s] & 0xE))
+    if (!(gCtypeTable[*str] & 0xE))
     {
       break;
     }
-    d = *(s++);
-    if ((d >= 'A') && (d <= 'Z'))
+    digit = *(str++);
+    if ((digit >= 'A') && (digit <= 'Z'))
     {
-      d += 0x20;
+      digit += 0x20;
     }
-    p = strChr(D_8002C0C0, d);
-    if (p == NULL)
+    found = strChr(gDigitChars, digit);
+    if (found == NULL)
     {
-      s--;
+      str--;
       break;
     }
-    d = p - D_8002C0C0;
-    if (d >= base)
+    digit = found - gDigitChars;
+    if (digit >= base)
     {
-      s--;
+      str--;
       break;
     }
-    if ((((u32) (~d)) / base) < result)
+    if ((((u32) (~digit)) / base) < value)
     {
       return -1;
     }
-    result = (base * result); result += d;
+    value = (base * value); value += digit;
   }
 
   if (end != NULL)
   {
-    *end = s;
+    *end = str;
   }
-  return result;
+  return value;
 }
 

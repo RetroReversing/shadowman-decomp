@@ -53,7 +53,7 @@ extern u8 D_8002DC50, objectUpdatesPaused;
 extern u32 D_8002D4B0;
 extern void *D_8003001C[], *D_80030030[];
 extern s32 D_80072C20;
-extern u8 effectMatrices[], levelTarget[], stepperSoundPos[];
+extern u8 animSlotIndices[], levelTarget[], stepperSoundPos[];
 
 s32 playPositionalSound(s16, s32, s32);
 void stopSoundHandle(s32);
@@ -61,13 +61,13 @@ void sampleKeyTrack(void *, f32, Vec48D18 *);
 void computeModelBounds(void *, void *);
 void applyActorScale(Actor48D18 *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80247600(Object48D18 *);
-void func_80248C84(void);
+void armShotStepScale(Object48D18 *);
+void playIdleChirp(void);
 s32 gameFlagIsSet(s32);
-s32 func_8026E698(void *);
-void func_8026E82C(void *, s32);
+s32 findFragmentImpact(void *);
+void updateFragmentImpact(void *, s32);
 void resetLevelRuntime(void);
-void func_802D2B40(s32);
+void loadLevelEntry(s32);
 
 #define ACTOR_POS(actor) ((u8 *)(actor) + 0x24)
 
@@ -86,7 +86,7 @@ static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player, 
     player->mode = 2;
     sampleKeyTrack(player->track, player->time, &player->position);
     player->previous = player->position;
-    func_80247600(object);
+    armShotStepScale(object);
 }
 
 void func_80248D18(Object48D18 *object) {
@@ -151,11 +151,11 @@ modeZero:
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0])) + 1) < 2U) {
+        if ((u32)(findFragmentImpact(ACTOR_POS(state->actors[0])) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
-            func_8026E82C(ACTOR_POS(state->actors[0]), 0);
+            updateFragmentImpact(ACTOR_POS(state->actors[0]), 0);
             state->owner = actor;
         } else {
             player->time = endTime48D18();
@@ -182,7 +182,7 @@ modeOne:
             if (D_8002D4B0 - 1 < 2U) {
                 playPositionalSound(0x156, (s32)stepperSoundPos, 0);
             }
-            func_80248C84();
+            playIdleChirp();
             actor->trigger = 0;
             return;
         }
@@ -196,7 +196,7 @@ modeOne:
             handle = playPositionalSound(0x160, (s32)position_1, 1);
             selection = 0; 
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            updateFragmentImpact(ACTOR_POS(state->actors[0]), selection);
             break;
             }
             if (state->actors[0]->player->mode == 0) {
@@ -214,7 +214,7 @@ modeOne:
                 handle = playPositionalSound(0x160, (s32)position_2, 1);
                 selection = 1;
                 D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            updateFragmentImpact(ACTOR_POS(state->actors[0]), selection);
             break;
             }
             if (state->actors[1]->player->mode == 0) {
@@ -225,26 +225,26 @@ modeOne:
 
         case 3:
             startTrack48D18(state, player, trigger, D_8003001C[0], object);
-            func_802D2B40(5);
+            loadLevelEntry(5);
             position_3 = ACTOR_POS(actor);
             D_8002DC50 = trigger;
             playPositionalSound(0x162, (s32)position_3, 0);
             handle = playPositionalSound(0x160, (s32)position_3, 1);
             selection = 1;
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            updateFragmentImpact(ACTOR_POS(state->actors[0]), selection);
             break;
 
         case 4:
             startTrack48D18(state, player, 0, D_80030030[0], object);
-            func_802D2B40(6);
+            loadLevelEntry(6);
             __repair_phase_position = ACTOR_POS(actor);
             D_8002DC50 = trigger; 
             playPositionalSound(0x162, (s32)__repair_phase_position, 0);
             handle = playPositionalSound(0x160, (s32)__repair_phase_position, 1);
             selection = 0; 
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            updateFragmentImpact(ACTOR_POS(state->actors[0]), selection);
             break;
         }
         actor->trigger = 0;
@@ -256,7 +256,7 @@ modeTwo:
             if ((u32)(other_2->player->mode - 1) < 2U) {
                 other_2->player->mode = 3;
                 playPositionalSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
-                queueEffectRequest(levelTarget, effectMatrices, 0, 10, 40, 2);
+                queueEffectRequest(levelTarget, animSlotIndices, 0, 10, 40, 2);
             }
         }
         if (endTime48D18() <= player->time) {

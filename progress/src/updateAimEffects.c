@@ -19,27 +19,27 @@ typedef struct {
 } C7ABC_Vec;
 
 extern s32 gInputFlags;
-extern u8 gSlotObjects[];
-extern u8 D_80030E40[];
-extern u8 D_80044EB0[];
+extern u8 slotObjects[];
+extern u8 gTargetEffectState[];
+extern u8 sweepContacts[];
 extern s32 sweepHitFlag;
 extern s32 sweepFilterFlags;
-extern C7ABC_State effectMatrices;
+extern C7ABC_State animSlotIndices;
 extern u8 levelTarget[];
 extern u8 stepperSoundPos[];
 extern f32 D_8007559C[][3];
-extern s32 D_800755F8;
+extern s32 gLevelTargetReady;
 
-s32 func_80108B30(void);
+s32 musicCueReached(void);
 void func_80109DB4(s32);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void sweepSegmentAgainstMesh(void *, C7ABC_Vec *, f32);
-void func_80268E6C(s32, s32);
+void dispatchSlotHandler(s32, s32);
 void spawnEffectInstance(f32, C7ABC_State *, s32, s32);
 void startEffectSlot(s32, s32);
 void updateLevelTargetSweep(void);
-s32 func_802C7A50(void);
-s32 func_802C7FF4(void);
+s32 isBlockingContactClear(void);
+s32 isAimPathClear(void);
 f32 sweepLevelTargetHeight(void *);
 f32 probeAimClearance(void *);
 
@@ -60,44 +60,44 @@ f32 probeAimClearance(void *);
 
     horiz = (s32)sweepLevelTargetHeight(stepperSoundPos);
     vert = (s32)probeAimClearance(stepperSoundPos);
-    inputFlags = gSlotObjects;
+    inputFlags = slotObjects;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
         vert = 0;
     playerActor = stepperSoundPos - 0x24;
-    if (*(f32 *)(playerActor + 0x10) < 0.0f && D_800755F8 != 0)
-        queueEffectRequest(playerActor, &effectMatrices, 0x2B, 0xA, 0x32, 2);
+    if (*(f32 *)(playerActor + 0x10) < 0.0f && gLevelTargetReady != 0)
+        queueEffectRequest(playerActor, &animSlotIndices, 0x2B, 0xA, 0x32, 2);
 
-    if (effectMatrices.duration >= 0x10) {
+    if (animSlotIndices.duration >= 0x10) {
         if (horiz == 0 && vert == 0) {
-            queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+            queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
             return;
         }
-        state = effectMatrices.state;
+        state = animSlotIndices.state;
         if (state == 0x17) {
             if (horiz == 0) {
-                queueEffectRequest(levelTarget, &effectMatrices, 0x19, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x19, animSlotIndices.frame, 0x28, 2);
             } else if (vert == 0) {
-                queueEffectRequest(levelTarget, &effectMatrices, 0x18, effectMatrices.frame, 0x28, 2);
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x18, animSlotIndices.frame, 0x28, 2);
             }
         } else if (state == 0x18) {
             if (horiz == 0) {
-                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         } else if (state == 0x19) {
             if (vert == 0) {
-                queueEffectRequest(levelTarget, &effectMatrices, 0x12, 0xA, 0x28, 2);
+                queueEffectRequest(levelTarget, &animSlotIndices, 0x12, 0xA, 0x28, 2);
                 return;
             }
         }
         updateLevelTargetSweep();
-        entryTable = D_80044EB0;
+        entryTable = sweepContacts;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
             i = 0;
-            loopFlags = D_80030E40;
-            loopAnim = &effectMatrices;
+            loopFlags = gTargetEffectState;
+            loopAnim = &animSlotIndices;
             entry = entryTable + 0x108;
             pitch = 30.0f;
             blend = 15.0f;
@@ -113,9 +113,9 @@ f32 probeAimClearance(void *);
                         startEffectSlot(1, 7);
                         startEffectSlot(1, 0xB);
                     } else {
-                        if (func_80108B30() == 0) {
+                        if (musicCueReached() == 0) {
                             func_80109DB4(0);
-                            func_80268E6C(1, -1000);
+                            dispatchSlotHandler(1, -1000);
                         }
                         spawnEffectInstance(pitch, loopAnim, 9, 0);
                         spawnEffectInstance(pitch, loopAnim, 0xD, 0);
@@ -137,7 +137,7 @@ f32 probeAimClearance(void *);
     }
 
     if (gInputFlags & 1) {
-        exitAnim = &effectMatrices;
+        exitAnim = &animSlotIndices;
         if (exitAnim->duration >= 2) {
             C7ABC_Vec *v = &input;
             matrix = D_8007559C;
@@ -156,10 +156,10 @@ f32 probeAimClearance(void *);
             output.z += *(f32 *)(actor + 0x2C);
             sweepSegmentAgainstMesh((u8 *)matrix - 0x10, &output, 1.0f);
             if (sweepHitFlag == 0) {
-                if (func_802C7FF4() && func_802C7A50())
+                if (isAimPathClear() && isBlockingContactClear())
                     queueEffectRequest(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
-            } else if (func_802C7FF4() && func_802C7A50()) {
-                exitFlags = gSlotObjects;
+            } else if (isAimPathClear() && isBlockingContactClear()) {
+                exitFlags = slotObjects;
                 if (*(s32 *)(exitFlags + 8) != 0)
                     queueEffectRequest(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
                 else if (*(s32 *)(exitFlags + 0x18) != 0)

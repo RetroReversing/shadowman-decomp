@@ -1,6 +1,6 @@
 void func_8010D6D8(void *, s32 *, u16 *);
 s32 *pickMotionEntry(void *, s32 *, u16);
-s32 func_8010EA2C();
+s32 isPlayerOutOfWeaponRange();
 s32 randomInt();
 extern s32 D_80033208;
 extern s32 D_80033270;
@@ -17,7 +17,7 @@ extern void *gPlayerMotion;
 extern f32 D_80075590;
 extern void *gPlayerWeaponState;
 
-/* Picks the entry list for an actor's animation roll: the kind comes from func_8010EA2C, the weights come from the actor's table at +0x120, and the entries are queued into a list. */
+/* Picks the entry list for an actor's animation roll: the kind comes from isPlayerOutOfWeaponRange, the weights come from the actor's table at +0x120, and the entries are queued into a list. */
 s32 *chooseWeightedAnimEntry(void *actor) {
     s32 entries[0x50 / sizeof(s32)];
     u16 entryCount;
@@ -47,7 +47,7 @@ s32 *chooseWeightedAnimEntry(void *actor) {
         }
         return &D_800336BC;
     }
-    kind = func_8010EA2C();
+    kind = isPlayerOutOfWeaponRange();
     weights = (*(void **)((s8 *)actor + 0x120));
     weightSumA = *(u8 *)((s8 *)weights + 0);
     sep_temp_a0_2 = weightSumA + (*(u8 *)((s8 *)weights + 1)); weightSumA = sep_temp_a0_2;

@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002C250;
-extern s32 D_800569B8;
+extern s32 gGfxBufferRemaining;
+extern s32 gGfxBufferPos;
 
 void releaseVertexScratch(s32 arg0) {
     s32 temp_v1;
 
-    temp_v1 = D_800569B8;
-    D_800569B8 = arg0;
-    D_8002C250 += (s32) (temp_v1 - arg0) >> 3;
+    temp_v1 = gGfxBufferPos;
+    gGfxBufferPos = arg0;
+    gGfxBufferRemaining += (s32) (temp_v1 - arg0) >> 3;
 }

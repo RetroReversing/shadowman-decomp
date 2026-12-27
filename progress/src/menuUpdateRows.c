@@ -40,13 +40,13 @@ extern MenuList *D_8007E074;
 extern s32 gMenuNavFlags;
 extern char D_2D6E08[], D_2D6E10[], D_2D6E24[], D_2D6E28[];
 
-void func_802D980C(MenuOwner *);
-void func_802D95CC(MenuOwner *, s32);
+void showSaveScanStatus(MenuOwner *);
+void updateMenuRowItem(MenuOwner *, s32);
 void handleSaveSlotAction(MenuOwner *);
 void runTextPageHook(MenuOwner *);
 s32 menuListCount(MenuList *);
 MenuItem *menuListItemAt(MenuList *, s32);
-s32 func_801186D0(s32, const char *, ...);
+s32 formatToBuffer(s32, const char *, ...);
 
 /* Per-frame update for a scrollable option menu: handles the option-row toggles and
    button presses, scrolls the visible window of rows, and refreshes each visible
@@ -55,7 +55,7 @@ void menuUpdateRows(MenuOwner *owner) {
     s32 selection;
     MenuItem *item;
 
-    func_802D980C(owner);
+    showSaveScanStatus(owner);
     if (owner->menu == NULL) {
         return;
     }
@@ -85,17 +85,17 @@ void menuUpdateRows(MenuOwner *owner) {
             if (selection == gMenuState.option0) {
                 if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
-                    func_802D95CC(owner, 0);
+                    updateMenuRowItem(owner, 0);
                 }
             } else if (selection == gMenuState.option2) {
                 if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
-                    func_802D95CC(owner, 2);
+                    updateMenuRowItem(owner, 2);
                 }
             } else if (selection == gMenuState.option1) {
                 if (!(menuListItemAt(owner->menu, selection)->flags & 0x80)) {
                     gMenuState.selected = selection;
-                    func_802D95CC(owner, 1);
+                    updateMenuRowItem(owner, 1);
                 }
             } else if (selection == gMenuState.cancel) {
                 runTextPageHook(owner);
@@ -143,9 +143,9 @@ void menuUpdateRows(MenuOwner *owner) {
                 break;
             }
             if (gMenuState.rows[selection].used) {
-                func_801186D0(item->text[pendingLevel.language], D_2D6E08, selection + 1, gMenuState.rows[selection].name);
+                formatToBuffer(item->text[pendingLevel.language], D_2D6E08, selection + 1, gMenuState.rows[selection].name);
             } else {
-                func_801186D0(item->text[pendingLevel.language], D_2D6E10, selection + 1, gMenuState.rows[selection].name,
+                formatToBuffer(item->text[pendingLevel.language], D_2D6E10, selection + 1, gMenuState.rows[selection].name,
                               gMenuState.rows[selection].count, gMenuState.rows[selection].count == 1 ? D_2D6E24 : D_2D6E28);
             }
             item = item->next;

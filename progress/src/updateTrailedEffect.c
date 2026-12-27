@@ -18,7 +18,7 @@ typedef struct { f32 unk0; f32 delta; } G802AE960;
 extern G802AE960 D_8007DB88;
 f32 randomFloatUpTo(f32);
 void updateCollisionOwner(E802AE960 *);
-void func_8029FB2C(V802AE960 *, f32, f32, s32, s32, s32);
+void spawnSizedParticle(V802AE960 *, f32, f32, s32, s32, s32);
 void spawnSparkle(V802AE960 *, V802AE960 *, f32, f32, s32);
 
 /* Advances one trailed effect: counts down its timer, spawns sparkles, shifts its position trail, and calls its done hook at zero. */
@@ -33,7 +33,7 @@ void updateTrailedEffect(E802AE960 *effect) {
         effect->timer = 0.0f;
     }
     updateCollisionOwner(effect);
-    func_8029FB2C(&effect->pos, 2.0f, 500.0f, 0xFF, 0xF7, 0);
+    spawnSizedParticle(&effect->pos, 2.0f, 500.0f, 0xFF, 0xF7, 0);
     if (*(f32 *)0x216750 < randomFloatUpTo(*(f32 *)0x21674C)) {
         sparkVel = effect->vel;
         sparkVel.x *= *(f32 *)0x216754;

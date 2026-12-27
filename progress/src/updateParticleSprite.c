@@ -18,9 +18,9 @@ typedef struct {
 typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 pendingLevel;
-extern E_BCE4 *glowTexture;
+extern E_BCE4 *gGlowEffectHandle;
 E_BCE4 *effectGetHandle(s32);
-void func_80297174(void *, s32);
+void decayVectorOverTime(void *, s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 static inline u32 ftou_a(f32 f)
@@ -55,7 +55,7 @@ void updateParticleSprite(P_BCE4 *particle) {
     particle->x += particle->vx * pendingLevel.dt;
     particle->y += particle->vy * pendingLevel.dt;
     particle->z += particle->vz * pendingLevel.dt;
-    func_80297174(particle, particle->unk5C);
+    decayVectorOverTime(particle, particle->unk5C);
     if (!(particle->flags & 1)) {
         particle->vy -= pendingLevel.dt * *(f32 *)0x215BC8;
     }
@@ -64,17 +64,17 @@ void updateParticleSprite(P_BCE4 *particle) {
     if (particle->life <= 0.0f) {
         particle->life = 0.0f;
     }
-    glowTexture = effectGetHandle(particle->type);
-    if (glowTexture != NULL) {
+    gGlowEffectHandle = effectGetHandle(particle->type);
+    if (gGlowEffectHandle != NULL) {
         alpha = ftou_a(particle->life / particle->maxLife * particle->unk10);
         for (i = 0; i < 4; i++) {
             rgba[i][0] = rgba[i][1] = rgba[i][2] = rgba[i][3] = alpha;
         }
         frameIndex = ftou_b(particle->frame);
-        if (glowTexture != NULL) {
+        if (gGlowEffectHandle != NULL) {
             spriteAddBillboard(particle->x, particle->y, particle->z, particle->size, particle->size, *(f32 *)0x215BD4,
                           rgba[0][0], rgba[0][1], rgba[0][2], rgba[0][3],
-                          &glowTexture[frameIndex]);
+                          &gGlowEffectHandle[frameIndex]);
         }
     }
 }

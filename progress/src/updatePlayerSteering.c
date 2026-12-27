@@ -3,7 +3,7 @@
 typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr,type_ptr,offset) (*(type_ptr)((s8*)(expr)+(offset)))
 #endif
-void turnPlayerMotion(f32); void func_8010BD70(void*,u16); f32 func_80236880(void*,M2C_UNK*); void mtxMulPoint(f32,f32,s32,void*,void*);
+void advancePlayerTurnAngle(f32); void tryStartPlayerAnim(void*,u16); f32 headingBetween(void*,M2C_UNK*); void mtxMulPoint(f32,f32,s32,void*,void*);
 extern M2C_UNK gFragTimeSteps; extern void *gPlayerMotion; extern M2C_UNK stepperSoundPos; extern void *gPlayerActor;
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0x4]; f32 f1C; } PtrRec_D_8006A4FC;
 
@@ -12,15 +12,15 @@ void updatePlayerSteering(void *steer, void *command, s32 mode) {
  f32 delta[3]; f32 damping,posZ,frameTime,turnRate,clampedRate; s16 currentIndex; u8 limit; void *actorState,*node;
  switch(mode) {
  case 3:
-  ((PtrRec_D_8006A4FC *) gPlayerMotion)->f1C=func_80236880((char*)gPlayerMotion+0x24,&stepperSoundPos);
+  ((PtrRec_D_8006A4FC *) gPlayerMotion)->f1C=headingBetween((char*)gPlayerMotion+0x24,&stepperSoundPos);
   M2C_FIELD(steer,s8*,0x10)=1; return;
  case 0:
   turnRate=M2C_FIELD(command,f32*,0x1C)**(f32*)0x101FF8*(f32)M2C_FIELD(command,u8*,0x4B);
   limit=M2C_FIELD(command,u8*,0x4A); clampedRate=(f32)limit;
   if((clampedRate<turnRate)||(clampedRate=(f32)-(s32)limit,turnRate<clampedRate)) turnRate=clampedRate;
-  turnPlayerMotion(turnRate);
+  advancePlayerTurnAngle(turnRate);
   if(fabs((f64)M2C_FIELD(command,f32*,0x1C)) < (f64)M2C_FIELD(command,u8*,0x4C)) { M2C_FIELD(steer,s8*,0x10)=1; return; }
-  func_8010BD70(command,M2C_FIELD(M2C_FIELD(command,void**,0x68),u16*,4));
+  tryStartPlayerAnim(command,M2C_FIELD(M2C_FIELD(command,void**,0x68),u16*,4));
   actorState=M2C_FIELD(gPlayerActor,void**,0x10C); currentIndex=M2C_FIELD(actorState,s16*,4);
   if(currentIndex==M2C_FIELD(M2C_FIELD(command,void**,0x68),u16*,4)) {
    node=(char*)(currentIndex*0x38)+M2C_FIELD(actorState,s32*,0x30); damping=M2C_FIELD(node,f32*,0x24);

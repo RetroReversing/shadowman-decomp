@@ -35,13 +35,13 @@ typedef struct {
 } Tex;
 
 extern D_8007DB78_t pendingLevel;
-extern Tex *glowTexture;
+extern Tex *gGlowEffectHandle;
 extern Vec3 *stepHeightState;
 
 Tex *effectGetHandle(s32);
 Vtx *allocTrailVertices(s32);
-void func_8025DAB8(void *, f32 (*)[3]);
-void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
+void buildRotationMatrixFromAngles(void *, f32 (*)[3]);
+void allocEffectSlot(Vtx *, s32, s32, s32, s32, void *);
 
 /* Advances a glow particle (position, growth, frame), then builds its camera-facing quad and submits it with the current animation frame's texture. */ void updateGlowQuadParticle(Arg0 *particle) {
     Vec3 corners[4];
@@ -63,15 +63,15 @@ void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
         particle->frame = lifeLeft;
         particle->f54 = 0;
     }
-    glowTexture = effectGetHandle(particle->texId);
-    if (glowTexture == NULL) {
+    gGlowEffectHandle = effectGetHandle(particle->texId);
+    if (gGlowEffectHandle == NULL) {
         return;
     }
     quadVerts = allocTrailVertices(4);
     if (quadVerts == NULL) {
         return;
     }
-    func_8025DAB8(particle->rot, rotMatrix);
+    buildRotationMatrixFromAngles(particle->rot, rotMatrix);
     corners[0].z = corners[1].z = -particle->size;
     corners[2].z = corners[3].z = particle->size;
     corners[0].x = corners[3].x = -particle->size;
@@ -90,23 +90,23 @@ void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
     quadVerts[0].tc[0] = 0;
     quadVerts[0].color = -0x80;
     quadVerts[1].flag = 0;
-    quadVerts[1].tc[0] = glowTexture->w << 6;
+    quadVerts[1].tc[0] = gGlowEffectHandle->w << 6;
     quadVerts[1].tc[1] = 0;
     quadVerts[1].color = -0x80;
     quadVerts[2].flag = 0;
-    quadVerts[2].tc[0] = glowTexture->w << 6;
-    quadVerts[2].tc[1] = glowTexture->h << 6;
+    quadVerts[2].tc[0] = gGlowEffectHandle->w << 6;
+    quadVerts[2].tc[1] = gGlowEffectHandle->h << 6;
     quadVerts[2].color = -0x80;
     quadVerts[3].flag = 0;
     quadVerts[3].tc[0] = 0;
-    quadVerts[3].tc[1] = glowTexture->h << 6;
+    quadVerts[3].tc[1] = gGlowEffectHandle->h << 6;
     quadVerts[3].color = -0x80;
     if (!(*(f32 *)0x215A90 <= particle->frame)) {
         frameIndex = (s32)particle->frame;
     } else {
         frameIndex = (s32)(particle->frame - *(f32 *)0x215A90) | 0x80000000;
     }
-    if (glowTexture != NULL) {
-        func_8021E81C(quadVerts, 0, 0, 4, 0, (u8 *)glowTexture + frameIndex * 16);
+    if (gGlowEffectHandle != NULL) {
+        allocEffectSlot(quadVerts, 0, 0, 4, 0, (u8 *)gGlowEffectHandle + frameIndex * 16);
     }
 }

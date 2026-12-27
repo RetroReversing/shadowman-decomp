@@ -1,30 +1,32 @@
 f32 cosRadians(f32);
 f32 sinRadians(f32);
 
-void buildObjectPoseMatrix(f32 *arg0, f32 *arg1, f32 *arg2) {
-    f32 k;
-    f32 a, b;
-    f32 s0, s0f, c0, c0f, s1, s1f, c1, c1f;
+/* Builds a 3x4 pose matrix from two rotation angles in degrees (angles[0] about X, angles[1] about Y) and copies the translation into the last column. */
+void buildObjectPoseMatrix(f32 *angles, f32 *matrix, f32 *translation) {
+    f32 degToRad;
+    f32 angleX, angleY;
+    f32 radX, radY;
+    f32 sinX, cosX, sinY, cosY;
 
-    a = arg0[0];
-    k = *(f32 *)0x2024CC;
-    s0 = a * k;
-    b = arg0[1];
-    s0f = b * k;
-    c0f = sinRadians(s0);
-    s1 = cosRadians(s0);
-    c1 = sinRadians(s0f);
-    s1f = cosRadians(s0f);
-    arg1[4] = s1;
-    arg1[0] = s1f;
-    *(s32 *)&arg1[1] = 0;
-    arg1[2] = c1;
-    arg1[7] = c0f;
-    arg1[3] = c0f * c1;
-    arg1[5] = -c0f * s1f;
-    arg1[6] = -s1 * c1;
-    arg1[8] = s1 * s1f;
-    arg1[9] = arg2[0];
-    arg1[10] = arg2[1];
-    arg1[11] = arg2[2];
+    angleX = angles[0];
+    degToRad = *(f32 *)0x2024CC;
+    radX = angleX * degToRad;
+    angleY = angles[1];
+    radY = angleY * degToRad;
+    sinX = sinRadians(radX);
+    cosX = cosRadians(radX);
+    sinY = sinRadians(radY);
+    cosY = cosRadians(radY);
+    matrix[4] = cosX;
+    matrix[0] = cosY;
+    *(s32 *)&matrix[1] = 0;
+    matrix[2] = sinY;
+    matrix[7] = sinX;
+    matrix[3] = sinX * sinY;
+    matrix[5] = -sinX * cosY;
+    matrix[6] = -cosX * sinY;
+    matrix[8] = cosX * cosY;
+    matrix[9] = translation[0];
+    matrix[10] = translation[1];
+    matrix[11] = translation[2];
 }

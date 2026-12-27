@@ -31,9 +31,9 @@ extern Shade *D_8005E9F8;
 extern s32 activeModelBank;
 extern Vec gSweepOffset;
 extern Model *gSweepMesh;
-extern SavedShade savedShades[];
-extern u32 savedShadeCount;
-extern s8 D_800755D9;
+extern SavedShade gSavedVtxColors[];
+extern u32 gSavedVtxColorCount;
+extern s8 fallbackModelSlot;
 
 /* Adds a spotlight's cone falloff to the corner shades of every room it reaches,
    saving each shade's original colour the first time it is lit. */
@@ -45,7 +45,7 @@ void addSpotLightToRooms(Spot *spot)
     f32 distSq, range, along, falloffSlope, lightScale, innerRadius, invRange;
     s32 roomsLeft;
 
-    if (!modelSlotRequest(activeModelBank, D_800755D9, 0)) return;
+    if (!modelSlotRequest(activeModelBank, fallbackModelSlot, 0)) return;
     vertLight = allocVertexScratch(gSweepMesh->numVerts);
     if (vertLight == NULL) return;
     room = activeSkin->rooms;
@@ -115,11 +115,11 @@ void addSpotLightToRooms(Spot *spot)
                     if (atten) {
                         Shade *shade = &D_8005E9F8[corner->c];
                         s32 chan;
-                        if (savedShadeCount >= 4000) return;
+                        if (gSavedVtxColorCount >= 4000) return;
                         if (!shade->lit) {
-                            savedShades[savedShadeCount].shade = shade;
-                            savedShades[savedShadeCount].color = *(s32 *)&shade->r;
-                            savedShadeCount++;
+                            gSavedVtxColors[gSavedVtxColorCount].shade = shade;
+                            gSavedVtxColors[gSavedVtxColorCount].color = *(s32 *)&shade->r;
+                            gSavedVtxColorCount++;
                             shade->lit = 1;
                         }
                         chan = shade->r + atten;

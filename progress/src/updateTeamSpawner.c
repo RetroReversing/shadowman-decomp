@@ -4,25 +4,25 @@ typedef struct { s32 flags; s32 unk4; } F43B08;
 typedef struct { u8 pad0[4]; s32 unk4; s32 state; C43B08 *config; F43B08 *flags; u8 pad14[4]; s32 unk18; u8 pad1C[0x1C]; s32 unk38; } A43B08;
 typedef struct { u8 pad0[0x16]; s16 unk16; } P43B08;
 extern u8 gMenuState[];
-extern s32 D_80045C40;
+extern s32 targetDistanceBand;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 extern s32 activeModelBank;
 extern s32 activeTeam;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
 extern s32 gFragDecaySteps;
-extern s8 D_800755D9;
+extern s8 fallbackModelSlot;
 extern s32 D_80075B20;
 extern s32 D_8002D48C;
 s32 requestDmaSync(s32);
-void func_8022B090(void);
-s32 func_80245684(A43B08 *);
+void sendPulseRequest(void);
+s32 tickStepperTimer(A43B08 *);
 void mtxMulPoint(f32, f32, f32, void *, void *);
 void modelSlotRequest(s32, s32, s32);
 void func_80263020(void *, void *, void *);
-void func_80245614(A43B08 *);
+void finishStepperState(A43B08 *);
 
 /* Spawner state machine: when ready, places the team's model ahead of its config point and waits out its timer before finishing. */
 s32 updateTeamSpawner(A43B08 *spawner) {
@@ -34,10 +34,10 @@ s32 updateTeamSpawner(A43B08 *spawner) {
         break;
     case 1:
         requestDmaSync((s32)gMenuState);
-        func_8022B090();
-        if (func_80245684(spawner)) {
+        sendPulseRequest();
+        if (tickStepperTimer(spawner)) {
             if (flags->flags & 0x40) {
-                D_80045C40 = 0;
+                targetDistanceBand = 0;
                 D_80075510->unk16 = 1;
             }
             spawner->unk38 = spawner->unk18;
@@ -45,7 +45,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
             D_80070798.x += config->unk58.x;
             D_80070798.y += config->unk58.y;
             D_80070798.z += config->unk58.z;
-            D_800753E4 = 3;
+            activeCameraMode = 3;
             activeTeam = config->team;
             modelSlotRequest(activeModelBank, activeTeam, 1);
             func_80263020(D_800751C8, config->unk24, &D_80070798);
@@ -59,13 +59,13 @@ s32 updateTeamSpawner(A43B08 *spawner) {
             spawner->unk38 -= gFragDecaySteps;
         }
         if (spawner->unk38 < 0 || D_8002D488 == 2) {
-            D_800753E4 = 0;
+            activeCameraMode = 0;
             D_80075510->unk16 = 2;
             D_8002D488 = 0;
             {
                 s32 next;
                 do {
-                    next = D_800755D9;
+                    next = fallbackModelSlot;
                     spawner->state = 3;
                 } while (0);
                 activeTeam = next;
@@ -78,7 +78,7 @@ s32 updateTeamSpawner(A43B08 *spawner) {
                 spawner->flags->unk4 = 0;
             }
         }
-        func_80245614(spawner);
+        finishStepperState(spawner);
         D_80075510->unk16 = 2;
         D_8002D488 = 0;
         if (!(spawner->unk4 & 1)) {

@@ -19,11 +19,11 @@ typedef struct { u8 pad0[0x78]; s32 hit; u8 pad7C[0x1C]; Model_BD98 *model; } Tr
 typedef struct { u8 pad0[0x22]; s16 unk22; } Anim_BD98;
 typedef struct { f32 x, y; } Pair_BD98;
 
-extern World_BD98 D_80044EB0;
+extern World_BD98 sweepContacts;
 extern s32 D_80044E90;
-extern Mode_BD98 gSlotObjects;
-extern Trace_BD98 sweepState;
-extern Anim_BD98 effectMatrices;
+extern Mode_BD98 slotObjects;
+extern Trace_BD98 gSweepState;
+extern Anim_BD98 animSlotIndices;
 extern Actor_BD98 levelTarget;
 extern f32 levelTargetDistance;
 extern Vec3_BD98 effectTargetTravel;
@@ -49,11 +49,11 @@ double sqrt(double);
     f32 angle;
     f32 yaw;
 
-    if (!D_80044EB0.list.enabled || !D_80044EB0.list.count || D_80044E90) {
+    if (!sweepContacts.list.enabled || !sweepContacts.list.count || D_80044E90) {
         return;
     }
     player = &levelTarget;
-    list = &D_80044EB0.list;
+    list = &sweepContacts.list;
     for (i = 0; i < 5; i++) {
         if (!list->slots[i].active) {
             return;
@@ -67,14 +67,14 @@ double sqrt(double);
             player->motion.x = 0;
             player->motion.y = 0;
             player->motion.z = 0;
-            if (gSlotObjects.unk8 == 0) {
-                if (gSlotObjects.unk18 == 0) {
-                    queueEffectRequest(player, &effectMatrices, 0x53, 0xA, 0x19, 2);
+            if (slotObjects.unk8 == 0) {
+                if (slotObjects.unk18 == 0) {
+                    queueEffectRequest(player, &animSlotIndices, 0x53, 0xA, 0x19, 2);
                 } else {
-                    queueEffectRequest(player, &effectMatrices, 0x55, 0xA, 0x19, 2);
+                    queueEffectRequest(player, &animSlotIndices, 0x55, 0xA, 0x19, 2);
                 }
-            } else if (gSlotObjects.unk18 == 0) {
-                queueEffectRequest(player, &effectMatrices, 0x54, 0xA, 0x19, 2);
+            } else if (slotObjects.unk18 == 0) {
+                queueEffectRequest(player, &animSlotIndices, 0x54, 0xA, 0x19, 2);
             }
             dist = sqrt(SQ(player->position.x - actor->position.x) + SQ(player->position.y - actor->position.y) + SQ(player->position.z - actor->position.z));
             yaw = actor->yaw;
@@ -117,28 +117,28 @@ double sqrt(double);
                 }
                 if (SQ(effectTargetTravel.x) + SQ(effectTargetTravel.z) > 250000.0f) {
                     followActor = NULL;
-                    queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);
-                    effectMatrices.unk22 = 0x4A;
+                    queueEffectRequest(player, &animSlotIndices, 0x12, 0xA, 0x19, 2);
+                    animSlotIndices.unk22 = 0x4A;
                     player->position = oldPos;
                     player->motion = oldMotion;
                     return;
                 }
             }
             sweepSegmentFiltered(&oldPos, &levelTarget.position, 1.0f);
-            if (sweepState.hit) {
+            if (gSweepState.hit) {
                 followActor = NULL;
-                queueEffectRequest(&levelTarget, &effectMatrices, 0x12, 0xA, 0x19, 2);
-                effectMatrices.unk22 = 0x4A;
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0x12, 0xA, 0x19, 2);
+                animSlotIndices.unk22 = 0x4A;
                 levelTarget.position = oldPos;
                 return;
             }
             testPos = levelTarget.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
             sweepSegmentFiltered(&levelTarget.position, &testPos, 5.0f);
-            if (!sweepState.hit || sweepState.model != followActor->model) {
+            if (!gSweepState.hit || gSweepState.model != followActor->model) {
                 followActor = NULL;
-                queueEffectRequest(player, &effectMatrices, 0x12, 0xA, 0x19, 2);
-                effectMatrices.unk22 = 0x4A;
+                queueEffectRequest(player, &animSlotIndices, 0x12, 0xA, 0x19, 2);
+                animSlotIndices.unk22 = 0x4A;
                 levelTarget.position = oldPos;
             }
             return;

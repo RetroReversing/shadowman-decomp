@@ -28,15 +28,15 @@ typedef struct {
 
 void func_80106490(void *, s32, s32);
 void func_801062CC(void *, void *, s32);
-void func_80107120(void);
+void initDmaThreads(void);
 void listAppend(void *, void *);
 void tlbSetEntry(s32, s32, s32, s32, s32, s32);
-void func_80116EB0(void *, void *, s32);
-void func_80118370(u32, u32);
-void func_80118410(u32, u32);
+void osSendMesg(void *, void *, s32);
+void osInvalDCache(u32, u32);
+void osInvalICache(u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void osWritebackDCacheAll(void);
-extern u32 D_80000318;
+extern u32 osMemSize;
 extern Mgr gDmaManager;
 extern u8 D_B1DEFBE0[];
 extern u8 D_B1ECF9D0[];
@@ -67,16 +67,16 @@ extern u8 D_B1ECF9D0[];
     gDmaManager.unk160C = gDmaManager.buf;
     gDmaManager.unk1604 = 0;
     gDmaManager.unk15FC = 0;
-    if (D_80000318 > 0x5FFFFF) {
+    if (osMemSize > 0x5FFFFF) {
         func_801062CC(D_B1DEFBE0, (void *)0x80600000, gDmaManager.unk1602 << 12);
         tlbSetEntry(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
         gDmaManager.unk1614 = 1;
     }
     osWritebackDCacheAll();
-    func_80118370(0x80000000, 0x800000);
-    func_80118410(0x80000000, 0x800000);
+    osInvalDCache(0x80000000, 0x800000);
+    osInvalICache(0x80000000, 0x800000);
     for (i = 0; i < 8; i++) {
-        func_80116EB0(gDmaManager.q1, &gDmaManager.entries[i], 1);
+        osSendMesg(gDmaManager.q1, &gDmaManager.entries[i], 1);
     }
-    func_80107120();
+    initDmaThreads();
 }

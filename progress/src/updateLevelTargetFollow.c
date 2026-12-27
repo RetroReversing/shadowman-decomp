@@ -11,7 +11,7 @@ extern f32 levelTargetDistance;
 extern s32 D_80044E90;
 extern Actor *followActor;
 extern s32 D_24D44C;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern Camera levelTarget;
 extern f32 effectHeight;
 extern View D_800453D8;
@@ -33,12 +33,12 @@ static inline Vec3 makeVec(f32 x, f32 y, f32 z) { Vec3 r; r.x = x; r.y = y; r.z 
     D_80044E90 = 1;
     anim = followActor->track->anim;
     if (anim->kind == &D_24D44C) {
-        effectHeight += anim->move.y * gFragVelocityScale;
-        levelTarget.rot.y += anim->move.y * gFragVelocityScale;
+        effectHeight += anim->move.y * gMotionStep;
+        levelTarget.rot.y += anim->move.y * gMotionStep;
         rot = followActor->rot;
-        rot.x += anim->move.x * gFragVelocityScale;
-        rot.y += anim->move.y * gFragVelocityScale;
-        rot.z += anim->move.z * gFragVelocityScale;
+        rot.x += anim->move.x * gMotionStep;
+        rot.y += anim->move.y * gMotionStep;
+        rot.z += anim->move.z * gMotionStep;
         buildRotationMatrix(&rot, &mtx.r);
         dir.z = levelTargetDistance;
         mulVec(&out, &mtx.r, &dir);

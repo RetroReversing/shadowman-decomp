@@ -1,43 +1,43 @@
 typedef struct { f32 x, y, z; } Vec1504;
 
-s32 segmentHitsSphere(Vec1504 *a, Vec1504 *b, f32 r1, Vec1504 *p, f32 r2) {
-    f32 dist;
+/* Returns 1 if the segment from segStart to segEnd, thickened by segRadius, touches the sphere at center with sphereRadius. */ s32 segmentHitsSphere(Vec1504 *segStart, Vec1504 *segEnd, f32 segRadius, Vec1504 *center, f32 sphereRadius) {
+    f32 radiusSumSq;
     f32 abx, aby, abz;
     f32 dx, dy, dz;
-    f32 len;
-    f32 t;
+    f32 segLenSq;
+    f32 segParam;
 
-    dist = r2 + r1;
-    dist *= dist;
-    aby = b->y - a->y;
-    abz = b->z - a->z;
-    dy = p->y - b->y;
-    dz = p->z - b->z;
-    dx = p->x - b->x;
-    abx = b->x - a->x;
-    len = abx * abx + aby * aby + abz * abz;
-    if (dx * dx + dy * dy + dz * dz < dist) {
+    radiusSumSq = sphereRadius + segRadius;
+    radiusSumSq *= radiusSumSq;
+    aby = segEnd->y - segStart->y;
+    abz = segEnd->z - segStart->z;
+    dy = center->y - segEnd->y;
+    dz = center->z - segEnd->z;
+    dx = center->x - segEnd->x;
+    abx = segEnd->x - segStart->x;
+    segLenSq = abx * abx + aby * aby + abz * abz;
+    if (dx * dx + dy * dy + dz * dz < radiusSumSq) {
         return 1;
     }
-    dx = p->x - a->x;
-    dy = p->y - a->y;
-    dz = p->z - a->z;
-    if (dx * dx + dy * dy + dz * dz < dist) {
+    dx = center->x - segStart->x;
+    dy = center->y - segStart->y;
+    dz = center->z - segStart->z;
+    if (dx * dx + dy * dy + dz * dz < radiusSumSq) {
         return 1;
     }
-    if (len == 0.0f) {
-        t = dx * abx + dy * aby + dz * abz;
+    if (segLenSq == 0.0f) {
+        segParam = dx * abx + dy * aby + dz * abz;
     } else {
-        t = (dx * abx + dy * aby + dz * abz) / len;
+        segParam = (dx * abx + dy * aby + dz * abz) / segLenSq;
     }
-    if (t < 0.0f || t > *(f32 *)0x20279C) {
+    if (segParam < 0.0f || segParam > *(f32 *)0x20279C) {
         return 0;
     }
-    dx = a->x + abx * t;
-    dy = a->y + aby * t;
-    dz = a->z + abz * t;
-    dx = p->x - dx;
-    dy = p->y - dy;
-    dz = p->z - dz;
-    return dx * dx + dy * dy + dz * dz < dist;
+    dx = segStart->x + abx * segParam;
+    dy = segStart->y + aby * segParam;
+    dz = segStart->z + abz * segParam;
+    dx = center->x - dx;
+    dy = center->y - dy;
+    dz = center->z - dz;
+    return dx * dx + dy * dy + dz * dz < radiusSumSq;
 }

@@ -9,11 +9,11 @@ typedef struct { f32 m[3][3]; u8 pad[12]; } FragRotation;
 extern s32 gFragDecaySteps;
 extern s32 gFragTimer, gUpdateFlags;
 extern s32 gFragTimeSteps[];
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern FragVec gFragVelocities[];
 extern FragRotation gFragRotations[];
 void updateAndDrawActor(void *);
-void func_8025BF10(void *);
+void releaseEntityObject(void *);
 
 /* Per-frame update of shattered mesh fragments: pushes each face's vertices along its
    velocity, spins each face about its centroid, decays the velocity, and ends the
@@ -35,9 +35,9 @@ void updateShatterFragments(FragObject *obj) {
             faceIndices = &model->mesh->indices[face->index];
             for (vertIdx = 0; vertIdx < face->count; vertIdx++) {
                 if (faceNum < 128) {
-                    verts[faceIndices[vertIdx].vertex].x += gFragVelocities[faceNum].x * gFragVelocityScale;
-                    verts[faceIndices[vertIdx].vertex].y += gFragVelocities[faceNum].y * gFragVelocityScale;
-                    verts[faceIndices[vertIdx].vertex].z += gFragVelocities[faceNum].z * gFragVelocityScale;
+                    verts[faceIndices[vertIdx].vertex].x += gFragVelocities[faceNum].x * gMotionStep;
+                    verts[faceIndices[vertIdx].vertex].y += gFragVelocities[faceNum].y * gMotionStep;
+                    verts[faceIndices[vertIdx].vertex].z += gFragVelocities[faceNum].z * gMotionStep;
                 }
             }
             if (faceNum < 128) {
@@ -75,7 +75,7 @@ void updateShatterFragments(FragObject *obj) {
         gFragTimer -= gFragTimeSteps[1];
         if (gFragTimer <= 0) {
             gFragTimer = 0;
-            func_8025BF10(obj);
+            releaseEntityObject(obj);
         }
     }
 }

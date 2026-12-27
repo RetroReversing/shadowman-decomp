@@ -4,7 +4,7 @@ typedef struct { s32 f0; s32 f4; u8 b8; u8 b9; u8 pad[2]; } Ent12;
 s16 lookupCodeByName(u8 *, s8 *);
 void setGameFlag(s32);
 s32 allGameFlagsMatch(s32);
-extern Ent12 D_218D74[];
+extern Ent12 gEffectTargetFlagSets[];
 extern s8 D_219FE0[];
 extern Str47 D_21A060;
 extern Row20 D_21A15C[];
@@ -43,18 +43,18 @@ extern u8 pendingLevel[];
         D_8007C32A = lookupCodeByName(D_8007C340, D_219FE0);
         return 1;
     }
-    while (D_218D74[entryIdx].f0 != 0) {
-        if (allGameFlagsMatch(D_218D74[entryIdx].f0) != 0) {
+    while (gEffectTargetFlagSets[entryIdx].f0 != 0) {
+        if (allGameFlagsMatch(gEffectTargetFlagSets[entryIdx].f0) != 0) {
             if (entryIdx == D_80045C38) {
                 return 0;
             }
             D_80045C38 = entryIdx;
-            if (D_218D74[entryIdx].f4 != 0) {
-                setGameFlag(D_218D74[entryIdx].f4);
+            if (gEffectTargetFlagSets[entryIdx].f4 != 0) {
+                setGameFlag(gEffectTargetFlagSets[entryIdx].f4);
             }
             {
-                u8 c0 = D_218D74[entryIdx].b8;
-                u8 c1 = D_218D74[entryIdx].b9;
+                u8 c0 = gEffectTargetFlagSets[entryIdx].b8;
+                u8 c1 = gEffectTargetFlagSets[entryIdx].b9;
                 codeChars[0] = c0;
                 codeChars[1] = c1;
             }

@@ -1,9 +1,9 @@
 s32 randomInt();
-s32 func_8024727C();
+s32 updateSlotObject();
 s32 func_8025DCDC();
-s32 func_8025DD44();
-s32 func_8026B72C();
-s32 func_8026B75C();
+s32 fillEffectEntryValues();
+s32 getSlotEffectState();
+s32 updateSlotScroll();
 s32 effectGetHandle();
 
 typedef struct { u8 type; s32 id; s32 frame; u8 opaque; u8 fixed; u8 alpha; u8 bank; u8 spin; } EffectPart;
@@ -53,7 +53,7 @@ void spawnEffectSetParts(EffectSpawn *effect) {
     if (pendingLevel.set[slot] == -1) {
         return;
     }
-    set = &effectSetTable[pendingLevel.set[slot]][func_8026B72C(slot)];
+    set = &effectSetTable[pendingLevel.set[slot]][getSlotEffectState(slot)];
     if (set == NULL) {
         return;
     }
@@ -88,7 +88,7 @@ void spawnEffectSetParts(EffectSpawn *effect) {
         }
         if (part->opaque == 1) {
             func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8025DD44(obj->model);
+            fillEffectEntryValues(obj->model);
             obj->model->flags &= ~8;
         } else {
             obj->model->flags |= 8;
@@ -118,10 +118,10 @@ void spawnEffectSetParts(EffectSpawn *effect) {
         if (part->spin & 4) {
             obj->rz = randomInt() % 360;
         }
-        func_8026B75C(slot, obj, i);
+        updateSlotScroll(slot, obj, i);
         if (part->type == 3) {
             obj->tex += part->bank * 0x10;
         }
-        func_8024727C(obj, effect->slot);
+        updateSlotObject(obj, effect->slot);
     }
 }

@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 randomInt();                                /* extern */
 
-f32 randomFloatUpTo(f32 arg0) {
-    return (f32) (randomInt() & 0x7FFF) * *(f32 *)0x202148 * arg0;
+/* Returns a random float in [0, limit): the low 15 bits of randomInt() scaled by a constant, then by limit. */
+f32 randomFloatUpTo(f32 limit) {
+    return (f32) (randomInt() & 0x7FFF) * *(f32 *)0x202148 * limit;
 }

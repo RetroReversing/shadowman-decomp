@@ -7,16 +7,16 @@ typedef struct {
 } FftTables;
 
 extern s16 D_80028830;
-extern f32 D_800506D0[];
-extern f32 D_800508D0[];
-extern f32 D_80050AD0[];
-extern f32 D_80050CD0[];
-extern f32 D_80050ED0[];
+extern f32 fftCosTable[];
+extern f32 fftSinTable[];
+extern f32 fftCosPlusSinTable[];
+extern f32 fftSinMinusCosTable[];
+extern f32 fftZeroTable[];
 extern FftTables *D_800510D0;
-void func_8011A8C4(void);
-FftTables *func_8011AA2C(s32);
-s32 func_8011ABB4(f32 *out, s16 *arg1);
-void func_8011ACD8(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm);
+void buildFftTwiddles(void);
+FftTables *initFftTables(s32);
+s32 scaleFftBands(f32 *out, s16 *arg1);
+void fftButterflyPasses(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm);
 
 static inline void reorder(Complex *dst, f32 *src)
 {
@@ -65,24 +65,24 @@ void fftFrameToPcm(s16 *pcmOut, u8 *frameIn)
     s16 i;
 
     if (D_80028830 == 0) {
-        func_8011A8C4();
-        D_800510D0 = func_8011AA2C(0x80);
+        buildFftTwiddles();
+        D_800510D0 = initFftTables(0x80);
         D_80028830 = 1;
     }
     gain = 23170.475f;
-    func_8011ABB4(samples, (s16 *)(frameIn + 0x18));
+    scaleFftBands(samples, (s16 *)(frameIn + 0x18));
     reorder((Complex *)spectrum, samples);
-    twiddle((Complex *)spectrum, D_800506D0, D_800508D0);
+    twiddle((Complex *)spectrum, fftCosTable, fftSinTable);
     {
         f32 *work = spectrum;
 
-        func_8011ACD8(work, D_800510D0->n, -1, D_800510D0->w1, D_800510D0->w2, D_800510D0->perm);
-        twiddle((Complex *)spectrum, D_80050AD0, D_80050CD0);
+        fftButterflyPasses(work, D_800510D0->n, -1, D_800510D0->w1, D_800510D0->w2, D_800510D0->perm);
+        twiddle((Complex *)spectrum, fftCosPlusSinTable, fftSinMinusCosTable);
     }
     for (i = 0; i < 0x80; i++) {
-        re = D_80050ED0[i] * D_800506D0[i] + spectrum[i * 2 + 1] * D_800508D0[i];
-        im = D_80050ED0[i] * D_800508D0[i] - spectrum[i * 2 + 1] * D_800506D0[i];
-        D_80050ED0[i] = spectrum[i * 2];
+        re = fftZeroTable[i] * fftCosTable[i] + spectrum[i * 2 + 1] * fftSinTable[i];
+        im = fftZeroTable[i] * fftSinTable[i] - spectrum[i * 2 + 1] * fftCosTable[i];
+        fftZeroTable[i] = spectrum[i * 2];
         pcmOut[i * 2] = clip(gain * re);
         pcmOut[0xFF - i * 2] = clip(gain * im);
     }

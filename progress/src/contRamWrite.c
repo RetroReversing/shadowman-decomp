@@ -9,13 +9,13 @@ typedef struct {
     u8 datacrc;
     u8 end;
 } RamFmt115120;
-extern u8 D_8004EE30;
-extern u32 D_8007E680[];
-void func_80115764(void);
-void func_80115340(s32, u16, u8 *);
+extern u8 joybusTableInitialized;
+extern u32 pifRam[];
+void waitContLock(void);
+void buildContRamWriteCmd(s32, u16, u8 *);
 s32 __osSiRawStartDma(s32, void *);
 s32 osRecvMesg(void *, void *, s32);
-u8 func_80115528(u8 *);
+u8 controllerPakCrc(u8 *);
 s32 pfsCheckChannelStatus(void *, s32);
 void releasePadReadLock(void);
 
@@ -30,15 +30,15 @@ s32 contRamWrite(void *msgQueue, s32 channel, u16 address, u8 *buffer, s32 force
     if (forceWrite != 1 && address < 7 && address != 0) {
         return 0;
     }
-    func_80115764();
-    D_8004EE30 = 3;
-    func_80115340(channel, address, buffer);
-    __osSiRawStartDma(1, D_8007E680);
+    waitContLock();
+    joybusTableInitialized = 3;
+    buildContRamWriteCmd(channel, address, buffer);
+    __osSiRawStartDma(1, pifRam);
     osRecvMesg(msgQueue, NULL, 1);
     do {
-        __osSiRawStartDma(0, D_8007E680);
+        __osSiRawStartDma(0, pifRam);
         osRecvMesg(msgQueue, NULL, 1);
-        cmdPtr = (u8 *)D_8007E680;
+        cmdPtr = (u8 *)pifRam;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 cmdPtr++;
@@ -47,7 +47,7 @@ s32 contRamWrite(void *msgQueue, s32 channel, u16 address, u8 *buffer, s32 force
         reply = *(RamFmt115120 *)cmdPtr;
         result = (reply.rxsize & 0xC0) >> 4;
         if (result == 0) {
-            if (func_80115528(buffer) != reply.datacrc) {
+            if (controllerPakCrc(buffer) != reply.datacrc) {
                 result = pfsCheckChannelStatus(msgQueue, channel);
                 if (result != 0) {
                     break;

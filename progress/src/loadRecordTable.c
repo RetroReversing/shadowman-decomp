@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *allocZeroedBlock();
-s32 func_80104C50();
+s32 initRncDecoder();
 s32 closeFile();
 s32 streamRead();
 s32 readStreamU32();
@@ -35,7 +35,7 @@ typedef struct { unsigned short field_0; unsigned char pad_2[2]; void * field_4;
 
     
     header = allocZeroedBlock(0xC, 2, 0);
-    stream = func_80104C50(M2C_FIELD(loader, s32 *, 0x10), M2C_FIELD(loader, s16 *, 0x14));
+    stream = initRncDecoder(M2C_FIELD(loader, s32 *, 0x10), M2C_FIELD(loader, s16 *, 0x14));
     readStreamU32((i = 0, stream));
     streamRead(&count, 2, 1, stream);
     ((__repair_record_temp_s4*)header)->field_0 = count;

@@ -40,13 +40,13 @@ typedef struct {
 } MotionSound;
 
 extern MotionSound motionSoundTable[];
-extern s32 D_80052768;
+extern s32 musicTime;
 extern s32 gFragDecaySteps;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 s32 playPositionalSound(s16, void *, s32);
 void *queuePointEffect(void *, s32, s16);
 void releaseSoundEntry(void *);
-void func_8026E4CC(void *, s32);
+void recordObjImpact(void *, s32);
 
 /* Advances a moving platform's motion script. The phases are: 0 idle setup, 1 waiting
    for the trigger, 2 ramping up speed, 3 cruising, 4 ramping down. Each phase keeps
@@ -92,7 +92,7 @@ void motionEventUpdate(MotionEvent *event)
             motion->ramp = 0;
             actor->trigger = 0;
             if (event->id == 0x168) {
-                if (D_80052768 >= 0x1F) {
+                if (musicTime >= 0x1F) {
                     playPositionalSound(0x1CB, actor->soundSource, 0);
                 }
                 queuePointEffect(actor->soundSource, 0x7F, 0x1CA);
@@ -120,15 +120,15 @@ void motionEventUpdate(MotionEvent *event)
         }
         break;
     case 3:
-        actor->position.x += gFragVelocityScale * motion->velocity.x;
-        actor->position.y += gFragVelocityScale * motion->velocity.y;
-        actor->position.z += gFragVelocityScale * motion->velocity.z;
+        actor->position.x += gMotionStep * motion->velocity.x;
+        actor->position.y += gMotionStep * motion->velocity.y;
+        actor->position.z += gMotionStep * motion->velocity.z;
         if (actor->trigger == 1) {
             motion->phase = 4;
             motion->ramp = 300;
             actor->trigger = 0;
             if (event->id == 0x173) {
-                func_8026E4CC(actor, 0x7F);
+                recordObjImpact(actor, 0x7F);
             }
             if (motion->sound != NULL) {
                 releaseSoundEntry(motion->sound);

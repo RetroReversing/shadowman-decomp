@@ -2,7 +2,7 @@ s32 playPositionalSound(s32, void *, s32);
 s32 randomInt();
 f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
-s32 func_8025BF10(void *);
+s32 releaseEntityObject(void *);
 s32 spawnEffectParticle(s32, s32, f32 *, f32 *, f32 *, f32 *, f32, f32);
 extern s32 D_80075510;
 struct Words3
@@ -79,6 +79,6 @@ void spawnSparkBurst(void *obj)
   }
   if (obj != D_80075510)
   {
-    func_8025BF10(obj);
+    releaseEntityObject(obj);
   }
 }

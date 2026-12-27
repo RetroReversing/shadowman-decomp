@@ -14,7 +14,7 @@ typedef struct {
 } CtlState;
 
 void getLookAngles(f32 *, f32 *, f32 *);
-void func_802399E4(f32);
+void setPitchMatrixAngle(f32);
 void mtxRotateVec(void *, void *, void *);
 extern f32 D_8002D2E0[];
 extern f32 D_8002D2F0[];
@@ -64,7 +64,7 @@ void cameraUpdate(void *camera)
             D_8002D314 = 0.0f;
             return;
         }
-        func_802399E4(gFragVelocityScale);
+        setPitchMatrixAngle(gMotionStep);
         xform(rotated, D_8005EA20, D_8002D360);
         D_8005EA20[0] = rotated[0];
         D_8005EA20[1] = rotated[1];
@@ -128,14 +128,14 @@ void cameraUpdate(void *camera)
         }
     } else {
         if (D_800590B0 & 8) {
-            cam->vel[2] += D_8002D300[D_8002D310] * gFragVelocityScale;
+            cam->vel[2] += D_8002D300[D_8002D310] * gMotionStep;
         } else if (D_800590B0 & 4) {
-            cam->vel[2] -= D_8002D300[D_8002D310] * gFragVelocityScale;
+            cam->vel[2] -= D_8002D300[D_8002D310] * gMotionStep;
         }
         if (D_800590B0 & 2) {
-            cam->vel[0] -= D_8002D300[D_8002D310] * gFragVelocityScale;
+            cam->vel[0] -= D_8002D300[D_8002D310] * gMotionStep;
         } else if (D_800590B0 & 1) {
-            cam->vel[0] += D_8002D300[D_8002D310] * gFragVelocityScale;
+            cam->vel[0] += D_8002D300[D_8002D310] * gMotionStep;
         }
         stick = gControllerState.stickX;
         if ((stick < 0 ? -stick : stick) >= 31) {

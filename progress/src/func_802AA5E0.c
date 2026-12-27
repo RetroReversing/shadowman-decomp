@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseProjectile();                            /* extern */
+M2C_UNK releaseProjectileIfDone();                            /* extern */
 
 void func_802AA5E0(void *arg0) {
     f32 __repair_fzero = 0.0f;
 
     M2C_FIELD(arg0, f32 *, 0x2C) = __repair_fzero;
     M2C_FIELD(arg0, f32 *, 0x30) = __repair_fzero;
-    releaseProjectile();
+    releaseProjectileIfDone();
 }

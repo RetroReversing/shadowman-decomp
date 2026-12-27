@@ -42,7 +42,7 @@ extern s32 liftHeightDefault;
 extern SfxPair liftSfxTable[];
 extern s32 liftSoundHandle;
 extern s32 currentLevel;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 void updateLiftObject(LiftArg *liftArg)
 {
   LiftObj *lift;
@@ -86,7 +86,7 @@ void updateLiftObject(LiftArg *liftArg)
         break;
 
       case 2:
-        lift->pos.y -= gFragVelocityScale * (*((f32 *) 0x203324));
+        lift->pos.y -= gMotionStep * (*((f32 *) 0x203324));
         if (lift->pos.y < liftState->target)
       {
         lift->pos.y = liftState->target;
@@ -113,7 +113,7 @@ void updateLiftObject(LiftArg *liftArg)
         break;
 
       case 2:
-        lift->pos.y += gFragVelocityScale * (*((f32 *) 0x203328));
+        lift->pos.y += gMotionStep * (*((f32 *) 0x203328));
         if (liftState->target < lift->pos.y)
       {
         lift->pos.y = liftState->target;
@@ -125,7 +125,7 @@ void updateLiftObject(LiftArg *liftArg)
         break;
 
       case 4:
-        lift->pos.y -= gFragVelocityScale * (*((f32 *) 0x20332C));
+        lift->pos.y -= gMotionStep * (*((f32 *) 0x20332C));
         if (lift->pos.y < liftState->target)
       {
         lift->pos.y = liftState->target;

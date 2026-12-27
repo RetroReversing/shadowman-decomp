@@ -17,7 +17,7 @@ typedef struct {
 } Camera;
 void updateStepHeightFootprint(void);
 void mtxFromAngles(f32 *, f32 *);
-void func_80239D9C(f32 *, f32 *);
+void buildEulerRotationMatrix(f32 *, f32 *);
 extern Camera *stepHeightState;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -48,7 +48,7 @@ void updateCameraFrame(Camera *cam)
     cam->aspect = cam->halfWidth / cam->halfHeight;
     cam->invAspect = 1.0f / cam->aspect;
     stepHeightState = cam;
-    func_80239D9C(cam->angles, cam->view);
+    buildEulerRotationMatrix(cam->angles, cam->view);
     mtxFromAngles(cam->angles, cam->inverse);
     xform((f32 *)&work, (f32 *)&cam->pos, cam->view);
     cam->viewPos.x = -work.x;

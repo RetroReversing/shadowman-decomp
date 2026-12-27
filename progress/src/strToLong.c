@@ -1,5 +1,5 @@
 u8 *strChr(u8 *, s32);
-extern u8 D_8002BF81[];
+extern u8 gCtypeTable[];
 extern u8 D_8002C090[];
 /* Parses a signed long from a string, skipping whitespace and an optional sign, with radix auto-detection when base is 0; stores the end pointer if requested and clamps on overflow. */ s32 strToLong(u8 *str, u8 **endPtr, s32 radix)
 {
@@ -8,7 +8,7 @@ extern u8 D_8002C090[];
   s32 ch;
   char digit;
   u8 *digitPtr;
-  while (D_8002BF81[*str] & 0x20)
+  while (gCtypeTable[*str] & 0x20)
   {
     str++;
   }
@@ -50,7 +50,7 @@ extern u8 D_8002C090[];
   while ((*str) != 0)
   {
     ch = *str;
-    if (!(D_8002BF81[ch] & 0xE))
+    if (!(gCtypeTable[ch] & 0xE))
     {
       break;
     }

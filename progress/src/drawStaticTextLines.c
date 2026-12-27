@@ -14,8 +14,8 @@ extern u8 *D_8002D180[];
 extern TextSettings pendingLevel;
 void drawWrappedText(u8 *, s32, s16, s16, u8, TextColor, f32, f32, s16);
 void drawTextString(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
-f32 func_8022A308(void *, s16);
-void func_8022A358(void *, s16, f32 *, f32 *);
+f32 getHudFadeScale(void *, s16);
+void getActorDisplayScale(void *, s16, f32 *, f32 *);
 
 /* Draws a linked list of text lines for one window, fading their alpha when useFade is set. */
 void drawStaticTextLines(void *window, TextLine *line, s16 useFade) {
@@ -28,8 +28,8 @@ void drawStaticTextLines(void *window, TextLine *line, s16 useFade) {
     u8 *font;
 
     if (line != NULL) {
-        func_8022A358(window, useFade, &originX, &originY);
-        fade = func_8022A308(window, useFade);
+        getActorDisplayScale(window, useFade, &originX, &originY);
+        fade = getHudFadeScale(window, useFade);
         penX = line->x;
         penY = line->y;
         limit = *(f32 *)0x201E44;

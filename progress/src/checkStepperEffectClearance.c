@@ -6,16 +6,16 @@ typedef struct { PtrObj *p; MatrixObj *obj; EntryInfo *info; } Slot;
 typedef struct { u8 pad00[0x16]; s16 n; u8 pad18[4]; Slot s[5]; u8 pad58[0xB0]; } Group;
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
-extern Group D_80044EB0[2];
-extern Rec30E40 D_80030E40;
-extern char effectMatrices[];
+extern Group sweepContacts[2];
+extern Rec30E40 gTargetEffectState;
+extern char animSlotIndices[];
 extern char levelTarget[];
 extern PtrObj *gSweepMesh;
-extern s32 D_800755F8;
-s32 func_80108B30(void);
+extern s32 gLevelTargetReady;
+s32 musicCueReached(void);
 s32 func_80109DB4(s32);
 s32 queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_80268E6C(s32, s32);
+void dispatchSlotHandler(s32, s32);
 s32 spawnEffectInstance(f32, void *, s32, s32);
 s32 startEffectSlot(s32, s32);
 s32 checkStepperEffectClearance(void)
@@ -30,33 +30,33 @@ s32 checkStepperEffectClearance(void)
   f32 localX, localY, localZ;
   Group *group;
 
-  if (D_800755F8 != 0) {
+  if (gLevelTargetReady != 0) {
     return 0;
   }
-  if (D_80044EB0[0].n != 0) {
+  if (sweepContacts[0].n != 0) {
     for (slotIndex = 0; slotIndex < 5; slotIndex++) {
-      if (D_80044EB0[0].s[slotIndex].p == (PtrObj *) -1) {
+      if (sweepContacts[0].s[slotIndex].p == (PtrObj *) -1) {
         break;
       }
-      slotInfo = D_80044EB0[0].s[slotIndex].info;
+      slotInfo = sweepContacts[0].s[slotIndex].info;
       if (slotInfo == NULL) {
         break;
       }
-      gSweepMesh = D_80044EB0[0].s[slotIndex].p;
+      gSweepMesh = sweepContacts[0].s[slotIndex].p;
       meshPoint = &gSweepMesh->f1C[slotInfo->index];
-      if (D_80044EB0[0].s[slotIndex].obj != NULL) {
-        if (D_80044EB0[0].s[slotIndex].obj->f88 == 0) {
+      if (sweepContacts[0].s[slotIndex].obj != NULL) {
+        if (sweepContacts[0].s[slotIndex].obj->f88 == 0) {
           if (meshPoint->y < -0.8f) {
             return 0;
           }
         } else {
-          gSweepMesh = D_80044EB0[0].s[slotIndex].p;
+          gSweepMesh = sweepContacts[0].s[slotIndex].p;
           meshPoint = &gSweepMesh->f1C[slotInfo->index];
           if (meshPoint != NULL) {
             localX = meshPoint->x;
             localY = meshPoint->y;
             localZ = meshPoint->z;
-            matrix = D_80044EB0[0].s[slotIndex].obj->m[0];
+            matrix = sweepContacts[0].s[slotIndex].obj->m[0];
             v = &worldPoint.x;
             worldPoint.x = localX * matrix[0] + localY * matrix[1] + localZ * matrix[2];
             v[1] = localX * matrix[3] + localY * matrix[4] + localZ * matrix[5];
@@ -69,8 +69,8 @@ s32 checkStepperEffectClearance(void)
       }
     }
   }
-  if (D_80044EB0[1].n != 0) {
-  group = &D_80044EB0[1];
+  if (sweepContacts[1].n != 0) {
+  group = &sweepContacts[1];
     for (slotIndex = 0; slotIndex < 5; slotIndex++) {
       if (group->s[slotIndex].p == (PtrObj *) -1) {
         return 1;
@@ -80,21 +80,21 @@ s32 checkStepperEffectClearance(void)
         return 1;
       }
       if (slotInfo->flags & 0x20) {
-        if (D_80030E40.f14 & 1) {
+        if (gTargetEffectState.f14 & 1) {
           startEffectSlot(1, 9);
           startEffectSlot(1, 0xD);
           startEffectSlot(1, 7);
           startEffectSlot(1, 0xB);
         } else {
-          if (func_80108B30() == 0) {
-            func_80268E6C(1, -1000);
+          if (musicCueReached() == 0) {
+            dispatchSlotHandler(1, -1000);
             func_80109DB4(0);
           }
-          spawnEffectInstance(30.0f, effectMatrices, 9, 0);
-          spawnEffectInstance(30.0f, effectMatrices, 0xD, 0);
-          spawnEffectInstance(15.0f, effectMatrices, 7, 0);
-          spawnEffectInstance(15.0f, effectMatrices, 0xB, 0);
-          queueEffectRequest(levelTarget, effectMatrices, 0x12, 0xA, 0x28, 2);
+          spawnEffectInstance(30.0f, animSlotIndices, 9, 0);
+          spawnEffectInstance(30.0f, animSlotIndices, 0xD, 0);
+          spawnEffectInstance(15.0f, animSlotIndices, 7, 0);
+          spawnEffectInstance(15.0f, animSlotIndices, 0xB, 0);
+          queueEffectRequest(levelTarget, animSlotIndices, 0x12, 0xA, 0x28, 2);
           return 1;
         }
       }

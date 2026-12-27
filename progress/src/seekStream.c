@@ -1,15 +1,15 @@
-s32 seekStream(s32 *arg0, s32 arg1, s32 arg2)
+/* Moves a stream's read position: whence 0 sets it to offset, 1 adds offset, and 2 sets it and the stream's second cursor (index 2) to offset. */ s32 seekStream(s32 *stream, s32 offset, s32 whence)
 {
-    switch (arg2) {
+    switch (whence) {
     case 0:
-        arg0[1] = arg1;
+        stream[1] = offset;
         break;
     case 1:
-        arg0[1] += arg1;
+        stream[1] += offset;
         break;
     case 2:
-        arg0[2] = arg1;
-        arg0[1] = arg1;
+        stream[2] = offset;
+        stream[1] = offset;
         break;
     }
     return 0;

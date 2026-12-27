@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x28]; f32 bounce; u8 pad2C[7]; u8 flags; u8 pad34[0x1C
 typedef struct { u8 pad0[8]; EffectType *types; } EffectBank;
 typedef struct { u8 pad0[0x44]; s32 type; u8 pad48[8]; u8 flags; u8 pad51[3]; Vec3f pos; u8 pad60[0xC]; Vec3f vel; } Effect;
 typedef struct { s32 unk0; s32 mesh; s32 face; Vec3f pos; u8 pad18[8]; f32 fraction; } Hit;
-extern Vec3f effectSourcePoints;
+extern Vec3f splashVelocity;
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
@@ -27,7 +27,7 @@ void bounceEffectOnSweepHit(Effect *effect, Hit *hit)
 
     if (!(currentOwnerType->types[effect->type].flags & 2)) {
         effect->pos = hit->pos;
-        effect->vel = effectSourcePoints;
+        effect->vel = splashVelocity;
     }
     if (currentOwnerType->types[effect->type].flags & 2) {
         to = effect->pos;

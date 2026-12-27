@@ -1,5 +1,5 @@
-extern void func_802427E8(void);
-extern void func_802428D8(void);
+extern void emitOverlayDisplayLists(void);
+extern void emitOverlayStateResetDl(void);
 extern void updateSwirlEffect(void);
 extern void updateSwirlPhases(void);
 extern void updateSpiritMeshes(void);
@@ -23,9 +23,9 @@ struct Obj96D8C {
 extern s32 activeTeam;
 extern Type96D8C D_80036C00, D_80036C08, D_80036C10, D_80036C20, D_80036D40, D_80036D48, D_80036D50, D_80036D58;
 extern s32 activeZoneIds[];
-extern s32 D_80075F50;
+extern s32 gLastQuantizedValue;
 extern s32 D_8007BADC;
-extern Obj96D8C *D_8007BAF4;
+extern Obj96D8C *activeParticleList;
 extern u8 pendingLevel[];
 
 /* Runs the per-frame update and draw of every live object, skipping objects that belong to other levels unless their type is listed as level-independent. */ void updateAndDrawObjects(void) {
@@ -35,12 +35,12 @@ extern u8 pendingLevel[];
     s32 isActive;
 
     updateSpiritMeshes();
-    func_802428D8();
+    emitOverlayStateResetDl();
     D_8007BADC = 0;
-    if (D_80075F50 & 0x800) {
+    if (gLastQuantizedValue & 0x800) {
         emitModelVertexSparks();
     }
-    for (obj = D_8007BAF4; obj != NULL; obj = next) {
+    for (obj = activeParticleList; obj != NULL; obj = next) {
         next = obj->next;
         isActive = 1;
         if (obj->type != NULL) {
@@ -73,5 +73,5 @@ extern u8 pendingLevel[];
     }
     updateSwirlEffect();
     updateSwirlPhases();
-    func_802427E8();
+    emitOverlayDisplayLists();
 }

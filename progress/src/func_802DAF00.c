@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80075F50;
+extern s32 gLastQuantizedValue;
 extern M2C_UNK pendingLevel;
 
 void func_802DAF00(void) {
@@ -20,5 +20,5 @@ void func_802DAF00(void) {
     __base_D_8007DB78 = &pendingLevel;
     M2C_FIELD(__base_D_8007DB78, s8 *, 0x8C) = 1;
     M2C_FIELD(__base_D_8007DB78, s8 *, 0x8D) = 1;
-    D_80075F50 = 0;
+    gLastQuantizedValue = 0;
 }

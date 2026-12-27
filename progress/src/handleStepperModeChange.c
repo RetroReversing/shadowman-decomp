@@ -51,8 +51,8 @@ typedef struct {
 s32 gameFlagIsSet(s32);
 void applyActorScale(void *);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
-void func_8027363C(void *, s32);
-void func_80273BCC(void);
+void moveNodeToGroup(void *, s32);
+void updatePlayerFloorFlag(void);
 
 extern Vec3 D_2142E8;
 extern Vec3 D_2142F4;
@@ -98,7 +98,7 @@ void handleStepperModeChange(Arg0 *request) {
         applyActorScale(gStepperMotion);
         gPlayerMotion = gStepperMotion;
         gPlayerActor = gStepperActor;
-        func_80273BCC();
+        updatePlayerFloorFlag();
         motion = gStepperMotion;
         motion->f64->fC = 0;
         motion->f64->fE = 0;
@@ -132,7 +132,7 @@ void handleStepperModeChange(Arg0 *request) {
         gStepperActor->fA6 = 0x8C;
         gStepperActor->f9A = 2;
         if (gStepperMotion->f71 != 8) {
-            func_8027363C(gStepperMotion->f88, 8);
+            moveNodeToGroup(gStepperMotion->f88, 8);
         }
         break;
     }

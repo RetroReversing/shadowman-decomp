@@ -49,7 +49,7 @@ typedef struct {
 
 extern Vec5724C D_203750;
 extern RoomList5724C D_20375C;
-extern s32 activeTeam, D_800753E4, gFragDecaySteps;
+extern s32 activeTeam, activeCameraMode, gFragDecaySteps;
 extern u32 stepperMode;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **gPointBuckets;
@@ -61,8 +61,8 @@ extern Vec5724C D_800751C8, stepperSoundPos;
 s32 playPositionalSound(s16, s32, s32);
 s32 queuePointEffect(Vec5724C *, s32, s32);
 void releaseSoundEntry(s32);
-void func_80257138(Node5724C *, s32);
-void func_802571C0(Node5724C *);
+void moveNodeToPointBucket(Node5724C *, s32);
+void updateObjectSkinZone(Node5724C *);
 void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
 
 #define F5724C(addr) (*(f32 *)(addr))
@@ -193,7 +193,7 @@ set_destination:
             s32 i;
             s32 room;
             do { do { i = 0; } while (0); } while (0);
-            D_800753E4 = 3;
+            activeCameraMode = 3;
             room = obj->room;
             D_80075510->status = 1;
             activeTeam = room;
@@ -240,14 +240,14 @@ set_destination:
             if (state->direction == 0) {
                 if (obj->pos.z < -8000.0f) {
                     obj->renderZ = obj->pos.z = -8000.0f;
-                    func_80257138(self, 0xE);
-                    func_80257138(state->partner, 0xE);
+                    moveNodeToPointBucket(self, 0xE);
+                    moveNodeToPointBucket(state->partner, 0xE);
                 }
             } else {
                 if (obj->pos.z > -11700.0f) {
                     obj->renderZ = obj->pos.z = -11700.0f;
-                    func_80257138(self, 0xE);
-                    func_80257138(state->partner, 0xE);
+                    moveNodeToPointBucket(self, 0xE);
+                    moveNodeToPointBucket(state->partner, 0xE);
                 }
             }
         }
@@ -268,13 +268,13 @@ set_destination:
                 }
 
                 obj->renderZ = obj->pos.z = obj->pos.z + state->speed;
-                func_802571C0(self);
-                func_802571C0(state->partner);
+                updateObjectSkinZone(self);
+                updateObjectSkinZone(state->partner);
 
                 if (__builtin_fabs((f64)(obj->pos.z - state->targetZ)) < 4.0) {
                     other->active = 0;
                     if (state->changeRoom == 1) {
-                        D_800753E4 = 0;
+                        activeCameraMode = 0;
                         D_80074F70.current = levelTarget.pos;
                         D_80074F70.previous = D_80074F70.current;
                         D_80075510->status = 2;

@@ -1,17 +1,17 @@
 extern s32 pathGoalNode;
 extern s32 pathPendingGoal;
-extern s16 func_802922C0(s16);
+extern s16 findCheapestPathNeighbor(s16);
 
-s16 requestPathNextNode(s16 arg0, s16 arg1) {
-    if (pathGoalNode != arg1) {
+/* Returns the next node toward goalNode from fromNode. If goalNode is not the active goal, it becomes the pending goal and -1 is returned. */ s16 requestPathNextNode(s16 fromNode, s16 goalNode) {
+    if (pathGoalNode != goalNode) {
         if (pathPendingGoal == -1) {
-            pathPendingGoal = arg1;
+            pathPendingGoal = goalNode;
         }
         return -1;
     }
-    if (arg0 >= 0)
+    if (fromNode >= 0)
     {
-    return func_802922C0(arg0);
+    return findCheapestPathNeighbor(fromNode);
     }
     return -1;
 }

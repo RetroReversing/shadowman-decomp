@@ -19,27 +19,27 @@ typedef struct {
     u8 *unkC;
 } Arg;
 
-s32 func_80108AAC();
-s32 func_80108B30();
+s32 queueSoundWithPan();
+s32 musicCueReached();
 s32 playPositionalSound();
 s32 applyActorScale();
-s32 func_8023CEE0();
+s32 updateSkeletonPose();
 s32 queueEffectRequest();
-s32 func_80246F50();
+s32 setSlotPlacement();
 s32 *spawnObjectFromDef();
-s32 func_80262ED8();
-s32 func_80268AF8();
-s32 func_80268E6C();
+s32 updateActiveCamera();
+s32 getOverlayStateWord();
+s32 dispatchSlotHandler();
 s32 setGameFlag();
 s32 gameFlagIsSet();
-s32 func_802A2C1C();
-s32 func_802C0C1C();
+s32 spawnParticleWithLimits();
+s32 resetStepperSystem();
 extern u8 D_203AEC[];
 extern s32 gInputPressed;
-extern s32 D_80030C74;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
-extern Actor effectMatrices;
+extern s32 slotPhase;
+extern s32 savedSlotValue;
+extern s32 slotBaseValue;
+extern Actor animSlotIndices;
 extern Actor levelTarget;
 extern s32 D_80075AA4;
 extern u8 D_8007DB9B;
@@ -103,11 +103,11 @@ extern u8 D_8007DB9B;
     dy = actor->unk28 - anchor->unk28;
     dz = actor->unk2C - anchor->unk2C;
     distSq = (dx * dx + dy * dy) + dz * dz;
-    if (func_80108B30() != 0) {
+    if (musicCueReached() != 0) {
         return;
     }
     if ((gInputPressed & 0x400) && (D_8007DB9B == 0)) {
-        if (func_80268AF8(0) == 0x2710) {
+        if (getOverlayStateWord(0) == 0x2710) {
             return;
         }
         flagIdx = (u16)actor->unk7A;
@@ -116,22 +116,22 @@ extern u8 D_8007DB9B;
         }
         if (distSq < K_202ECC) {
             if (gameFlagIsSet((s16)flagIdx + 0x22) != 0) {
-                func_80108AAC(0x55, 0x3F, 0x7FFF);
-            } else if (func_80268AF8(8) >= 0x64) {
+                queueSoundWithPan(0x55, 0x3F, 0x7FFF);
+            } else if (getOverlayStateWord(8) >= 0x64) {
                 pushOffset[0] = 0.0f;
                 pushOffset[1] = 0.0f;
                 pushOffset[2] = K_202ED0;
                 setGameFlag(actor->unk7A + 0x22);
-                func_80268E6C(8, -0x64);
-                func_80268E6C(0, 0x3E8);
-                func_80268E6C(1, 0x2710);
-                func_802A2C1C(&actor->unk24);
-                func_802C0C1C(1);
-                func_80108AAC(0x54, 0x3F, 0x7FFF);
+                dispatchSlotHandler(8, -0x64);
+                dispatchSlotHandler(0, 0x3E8);
+                dispatchSlotHandler(1, 0x2710);
+                spawnParticleWithLimits(&actor->unk24);
+                resetStepperSystem(1);
+                queueSoundWithPan(0x54, 0x3F, 0x7FFF);
                 playPositionalSound(0x17A, &anchor->unk24, 0);
-                D_80030C74 = 1;
-                D_80030E3C = D_80030E34;
-                D_80030E34 = 5;
+                slotPhase = 1;
+                slotBaseValue = savedSlotValue;
+                savedSlotValue = 5;
                 mtx = actor->unk34;
                 worldX = (pushOffset[0] * mtx[0]) + (pushOffset[1] * mtx[1]) + (pushOffset[2] * mtx[2]);
                 localOffset[0] = worldX;
@@ -142,19 +142,19 @@ extern u8 D_8007DB9B;
                 anchor->unk2C = actor->unk2C + localOffset[2];
                 anchor->unk1C = actor->unk1C;
                 applyActorScale(&levelTarget);
-                func_8023CEE0(&levelTarget, &effectMatrices);
-                func_80262ED8();
-                queueEffectRequest(&levelTarget, &effectMatrices, 0x7E, 0xA, 0x28, 2);
-                func_80246F50(5, 0);
+                updateSkeletonPose(&levelTarget, &animSlotIndices);
+                updateActiveCamera();
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0x7E, 0xA, 0x28, 2);
+                setSlotPlacement(5, 0);
             } else {
-                func_80108AAC(0x53, 0x3F, 0x7FFF);
+                queueSoundWithPan(0x53, 0x3F, 0x7FFF);
             }
         }
     }
     if (distSq < K_202ED4) {
         D_80075AA4 += 1;
         if (gameFlagIsSet(0x28) == 0) {
-            func_80108AAC(0x52, 0x3F, 0x7FFF);
+            queueSoundWithPan(0x52, 0x3F, 0x7FFF);
             setGameFlag(0x28);
         }
     }

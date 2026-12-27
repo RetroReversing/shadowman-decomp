@@ -44,7 +44,7 @@ extern s32 gFragDecaySteps;
 extern Room258170 *activeSkin;
 extern s32 activeModelBank;
 s32 modelSlotRequest(s32, s32, s32);
-void func_8026E4CC(Actor258170 *, s32);
+void recordObjImpact(Actor258170 *, s32);
 
 /* Lift platform state machine: waits for its trigger, then eases its height toward the target height and moves its collision box with it until it arrives. */ void updateLiftState(Event258170 *ev) {
     Actor258170 *actor = ev->actor;
@@ -82,7 +82,7 @@ box = activeSkin->boxes; i = 0; if (activeSkin->numBoxes > 0) do { if ((*box).ty
     }
     case 1:
         if (actor->timer == 1) {
-            func_8026E4CC(actor, 0x7F);
+            recordObjImpact(actor, 0x7F);
             lift->offset = 0.0f;
             lift->speed = 0.0f;
             lift->state = 2;

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK allocGfxWords(s32);                         /* extern */
-extern s32 D_800569B8;
+M2C_UNK allocGfxCommands(s32);                         /* extern */
+extern s32 gGfxBufferPos;
 
-void allocTrailVertices(s32 arg0) {
-    if (D_800569B8 & 0xF) {
-        allocGfxWords(1);
+/* Reserves display-list words for a trail's vertices (two words each), first padding to 16-byte alignment when the global cursor is misaligned. */ void allocTrailVertices(s32 vertexCount) {
+    if (gGfxBufferPos & 0xF) {
+        allocGfxCommands(1);
     }
-    allocGfxWords(arg0 * 2);
+    allocGfxCommands(vertexCount * 2);
 }

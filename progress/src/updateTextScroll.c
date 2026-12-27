@@ -8,18 +8,18 @@ typedef struct {
 typedef struct { u8 h; } Font;
 
 void drawCenteredText(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
-u8 *func_80228CA0(u8 *arg0, u8 *arg1);
+u8 *copyTextSkipNewlines(u8 *arg0, u8 *arg1);
 void setEffectMode(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4);
 s32 func_8022DEA0(void);
-void func_8022F360(void);
-void func_8022FE7C(s32);
+void resetLevelStreamSlots(void);
+void releaseCacheSlotsByOwner(s32);
 extern s32 D_2286E8;
 extern u16 gfxClipHeight;
-extern s8 D_8002C1BC;
+extern s8 gDrainFramesRequested;
 extern Font *D_8002D180[];
-extern s32 *D_80052778;
+extern s32 *gSpeechScriptBase;
 extern Rec670 gTextScroll;
-extern f32 gFragVelocityScale;
+extern f32 gMotionStep;
 extern s32 cameraState;
 
 /* Scrolls the credits text up one step, draws each visible line, and runs the end-of-text sequence when the text has finished. */ void updateTextScroll(void)
@@ -30,18 +30,18 @@ extern s32 cameraState;
     s32 fontIndex;
 
     text = gTextScroll.f4;
-    gTextScroll.f8 -= gFragVelocityScale * 0.25f;
+    gTextScroll.f8 -= gMotionStep * 0.25f;
     lineY = gTextScroll.f8 + gTextScroll.fC;
     if (*text == 0) {
         if (gTextScroll.f10 != 0) {
             if (!(func_8022DEA0() & 0xFF)) {
-                func_8022F360();
+                resetLevelStreamSlots();
                 if (cameraState != 0) {
-                    func_8022FE7C(cameraState);
+                    releaseCacheSlotsByOwner(cameraState);
                     cameraState = 0;
                 }
-                D_8002C1BC = 1;
-                D_80052778 = &D_2286E8;
+                gDrainFramesRequested = 1;
+                gSpeechScriptBase = &D_2286E8;
             }
         } else {
             setEffectMode(0, 0xF0, 0, 0, 0);
@@ -55,7 +55,7 @@ extern s32 cameraState;
         } else {
             fontIndex = 0;
         }
-        text = func_80228CA0(lineBuf, text);
+        text = copyTextSkipNewlines(lineBuf, text);
         drawCenteredText((s32)D_8002D180[fontIndex], lineBuf, (s16)(s32)lineY, 0xFF, 0xFF, 0xFF, 0xFF);
         lineY += (f32)(D_8002D180[fontIndex]->h & 0x7F);
         if (lineY <= 0.0f) {

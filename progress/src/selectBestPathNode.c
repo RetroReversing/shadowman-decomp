@@ -24,13 +24,13 @@ typedef struct
   u8 pad[0x78];
   s32 hit;
 } Col918;
-extern Ent918 *pathNodes;
+extern Ent918 *pathNodeArray;
 extern Obj918 *gPlayerMotion;
 extern Obj918 levelTarget;
-extern Col918 sweepState;
+extern Col918 gSweepState;
 extern State918 *gPlayerActor;
 extern s16 D_8007B270[];
-s32 func_80240418(f32 *, f32 *, f32, s32);
+s32 sweepActiveObject(f32 *, f32 *, f32, s32);
 
 /* Picks the path node nearest the player that can be reached by a clear sweep, and stores it as the actor's best node. */
 void selectBestPathNode(void)
@@ -60,14 +60,14 @@ void selectBestPathNode(void)
         playerPos[0] = gPlayerMotion->x;
         playerPos[1] = gPlayerMotion->y;
         playerPos[2] = gPlayerMotion->z;
-        nodePos[0] = pathNodes[nodeId].x;
-        nodePos[1] = pathNodes[nodeId].y + nodeYOffset;
-        nodePos[2] = pathNodes[nodeId].z;
+        nodePos[0] = pathNodeArray[nodeId].x;
+        nodePos[1] = pathNodeArray[nodeId].y + nodeYOffset;
+        nodePos[2] = pathNodeArray[nodeId].z;
         planarDist = __builtin_fabsf(playerPos[0] - nodePos[0]) + __builtin_fabsf(playerPos[2] - nodePos[2]);
         if (planarDist < bestDist)
         {
-          func_80240418(playerPos, nodePos, sweepRadius, 3);
-          if (sweepState.hit == 1)
+          sweepActiveObject(playerPos, nodePos, sweepRadius, 3);
+          if (gSweepState.hit == 1)
           {
             playerPos[0] = levelTarget.x;
             playerPos[1] = levelTarget.y;
@@ -75,11 +75,11 @@ void selectBestPathNode(void)
             if (1)
             {
             }
-            nodePos[0] = pathNodes[nodeId].x;
-            nodePos[1] = pathNodes[nodeId].y + nodeYOffset;
-            nodePos[2] = pathNodes[nodeId].z;
-            func_80240418(playerPos, nodePos, sweepRadius, 3);
- do { if (sweepState.hit == 1) { bestDist = planarDist; gPlayerActor->best = nodeId; } } while (0);
+            nodePos[0] = pathNodeArray[nodeId].x;
+            nodePos[1] = pathNodeArray[nodeId].y + nodeYOffset;
+            nodePos[2] = pathNodeArray[nodeId].z;
+            sweepActiveObject(playerPos, nodePos, sweepRadius, 3);
+ do { if (gSweepState.hit == 1) { bestDist = planarDist; gPlayerActor->best = nodeId; } } while (0);
           }
         }
         do

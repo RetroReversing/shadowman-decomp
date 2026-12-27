@@ -9,9 +9,9 @@ f32 randomFloatRange(f32);
 f32 randomFloatUpTo(f32);
 void transformPointByMatrix();
 P_3898 *spawnPuff();
-void func_802A5110();
-extern char effectSourcePoints[];
-extern S_80075518 effectMatrices;
+void spawnStepperSpark();
+extern char splashVelocity[];
+extern S_80075518 animSlotIndices;
 extern char stepperSoundPos[];
 
 /* Starts the stepper effect mode once, then each frame spawns dust puffs and sparks at random points on the emitter's matrices. */
@@ -37,22 +37,22 @@ void emitStepperEffects(A_3898 *emitter) {
             }
         }
         matrixIndex = 0;
-        if (effectMatrices.count != 0) {
+        if (animSlotIndices.count != 0) {
             f32 posSpread = *(f32 *)0x2160EC;
             f32 velSpread = *(f32 *)0x2160F0;
             do {
                 if ((s32)randomInt() % 10 >= 6) {
-                    transformPointByMatrix(&effectMatrices, matrixIndex, effectSourcePoints, &pos);
+                    transformPointByMatrix(&animSlotIndices, matrixIndex, splashVelocity, &pos);
                     pos.x += randomFloatRange(posSpread);
                     pos.y += randomFloatRange(posSpread);
                     pos.z += randomFloatRange(posSpread);
                     vel.x = randomFloatRange(velSpread);
                     vel.z = randomFloatRange(velSpread);
                     vel.y = randomFloatUpTo(*(f32 *)0x2160F4);
-                    func_802A5110(&pos, &vel);
+                    spawnStepperSpark(&pos, &vel);
                 }
                 matrixIndex++;
-            } while (matrixIndex < effectMatrices.count);
+            } while (matrixIndex < animSlotIndices.count);
         }
     }
 }

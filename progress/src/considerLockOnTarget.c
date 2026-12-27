@@ -27,15 +27,15 @@ extern View1EB4 *stepHeightState;
 extern s32 D_800752D0;
 extern u16 gEffectFlags;
 extern Camera1EB4 D_80075568;
-extern s32 D_800755F8;
+extern s32 gLevelTargetReady;
 extern Actor1EB4 *gPendingLockOnTargets[];
 extern s32 D_8007BDFC;
 extern s32 D_8007BE18;
 extern f32 D_8007BE74;
 extern f32 D_8007BEB4;
-s32 func_80232B4C(Actor1EB4 *);
+s32 isPositionVisibleToTeam(Actor1EB4 *);
 void getLookAngles(Vec1EB4 *, Actor1EB4 *, f32 *);
-s32 func_80240418(Vec1EB4 *, Actor1EB4 *, f32, s32);
+s32 sweepActiveObject(Vec1EB4 *, Actor1EB4 *, f32, s32);
 #define NORM(a) while ((a) < 0.0f) (a) += 360.0f; while ((a) > 360.0f) (a) -= 360.0f;
 
 /* Scores one lock-on candidate (player or object entry) against the camera aim and keeps it if it is the best target so far. */
@@ -95,7 +95,7 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
         if (D_800752D0 == 0) {
             angles[0] += D_80075568.pitch;
             NORM(angles[0])
-            if (D_800755F8 != 0 && (gEffectFlags & 0x100)) {
+            if (gLevelTargetReady != 0 && (gEffectFlags & 0x100)) {
                 angles[0] -= 90.0f;
                 NORM(angles[0])
                 if (!(angles[0] > 335.0f || angles[0] < 25.0f)) {
@@ -111,7 +111,7 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
                 return;
             }
         }
-        if (dist != 0.0f && func_80232B4C(actor) != 0) {
+        if (dist != 0.0f && isPositionVisibleToTeam(actor) != 0) {
             if (yawOffset > 180.0f) {
                 yawOffset -= 360.0f;
             }
@@ -130,13 +130,13 @@ void considerLockOnTarget(Entry1EB4 *entry, Actor1EB4 *actor) {
                     } else {
                         D_8007BE18++;
                     }
-                    if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
+                    if (sweepActiveObject(&D_80075568.pos, actor, 1.0f, 1) == 0) {
                         D_8007BE74 = dist;
                         gPendingLockOnTargets[D_8004588C] = actor;
                     }
                 } else {
                     D_8007BDFC++;
-                    if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
+                    if (sweepActiveObject(&D_80075568.pos, actor, 1.0f, 1) == 0) {
                         D_8007BE74 = dist;
                         gPendingLockOnTargets[D_8004588C] = actor;
                     }

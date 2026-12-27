@@ -14,35 +14,35 @@ s32 memsetBytes();
 f32 randomFloatUpTo(f32);
 s32 transformPointByMatrix();
 s32 spawnEffect(s32, s32 *, s32 *, f32, f32, s32);
-void emitModelSparkles(s32 arg0, void *arg1)
+/* Emits a jittered spark effect for each point of the model's point list, placing each spark by its transformed point. */ void emitModelSparkles(s32 arg0, void *arg1)
 {
-  char sp18[0x10];
-  char sp28[0x10];
-  f32 sp38[3];
-  f32 temp_fs0;
-  f32 temp_fs0f;
-  f32 temp_fs1;
-  f32 temp_fs1f;
-  u32 var_s0;
-  void *temp_s1;
-  memsetBytes(sp28, 0, 0xC);
-  temp_s1 = *((void **) (((char *) arg1) + 0x10C));
-  if (temp_s1 != NULL)
+  char sparkPos[0x10];
+  char zeroOffset[0x10];
+  f32 sparkVel[3];
+  f32 speed;
+  f32 baseSize;
+  f32 baseSpeed;
+  f32 baseY;
+  u32 i;
+  void *model;
+  memsetBytes(zeroOffset, 0, 0xC);
+  model = *((void **) (((char *) arg1) + 0x10C));
+  if (model != NULL)
   {
-    sp38[0] = 0;
-    sp38[2] = 0;
-    var_s0 = 0;
-    if ((*((s16 *) (((char *) temp_s1) + 0x3E))) != 0)
+    sparkVel[0] = 0;
+    sparkVel[2] = 0;
+    i = 0;
+    if ((*((s16 *) (((char *) model) + 0x3E))) != 0)
     {
-      temp_fs1f = *((f32 *) 0x217E84);
-      temp_fs1 = *((f32 *) 0x217E88);
-      temp_fs0f = *((f32 *) 0x217E8C);
+      baseY = *((f32 *) 0x217E84);
+      baseSpeed = *((f32 *) 0x217E88);
+      baseSize = *((f32 *) 0x217E8C);
       do
       {
- do { transformPointByMatrix(temp_s1, var_s0, sp28, sp18); var_s0 += 1; sp38[1] = randomFloatUpTo(*((f32 *) 0x217E90)) + temp_fs1f; temp_fs0 = randomFloatUpTo(*((f32 *) 0x217E94)) + temp_fs1; } while (0);
-        do { spawnEffect(0x2B, sp18, sp38, temp_fs0, randomFloatUpTo(*((f32 *) 0x217E98)) + temp_fs0f, 1); } while (0);
+ do { transformPointByMatrix(model, i, zeroOffset, sparkPos); i += 1; sparkVel[1] = randomFloatUpTo(*((f32 *) 0x217E90)) + baseY; speed = randomFloatUpTo(*((f32 *) 0x217E94)) + baseSpeed; } while (0);
+        do { spawnEffect(0x2B, sparkPos, sparkVel, speed, randomFloatUpTo(*((f32 *) 0x217E98)) + baseSize, 1); } while (0);
       }
-      while (var_s0 < ((u32) (*((s16 *) (((char *) temp_s1) + 0x3E)))));
+      while (i < ((u32) (*((s16 *) (((char *) model) + 0x3E)))));
     }
   }
 }

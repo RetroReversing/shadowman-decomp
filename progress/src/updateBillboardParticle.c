@@ -1,6 +1,6 @@
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
 extern Time99DE0 pendingLevel;
-extern u8 *glowTexture;
+extern u8 *gGlowEffectHandle;
 extern u8 D_80036B28[];
 u8 *effectGetHandle(s32);
 void spriteAddBillboard(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
@@ -39,8 +39,8 @@ void updateBillboardParticle(P99DE0 *particle) {
         particle->frame = lastFrame;
         particle->age = 0.0f;
     }
-    glowTexture = effectGetHandle(particle->effectId);
-    if (glowTexture != 0) {
+    gGlowEffectHandle = effectGetHandle(particle->effectId);
+    if (gGlowEffectHandle != 0) {
         if (particle->flags & 2) {
             *(s32 *)&alpha.w = (particle->age / particle->lifetime) * *(f32 *)0x215A80;
         } else {
@@ -52,10 +52,10 @@ void updateBillboardParticle(P99DE0 *particle) {
         } else {
             size = 16;
         }
-        if (glowTexture != 0) {
+        if (gGlowEffectHandle != 0) {
             spriteAddBillboard(particle->x, particle->y, particle->z, size, *(f32 *)0x215A84, particle->size,
                           D_80036B28[0], D_80036B28[1], D_80036B28[2], alpha.b[3],
-                          glowTexture + (idx << 4));
+                          gGlowEffectHandle + (idx << 4));
         }
     }
 }

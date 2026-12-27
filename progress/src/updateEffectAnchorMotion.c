@@ -8,10 +8,10 @@ typedef struct {
 } S_D_80075518;
 
 extern s32 gInputFlags;
-extern f32 D_8002D410;
+extern f32 gLevelTargetMoveScale;
 extern f32 D_8002D414;
-extern f32 gFragVelocityScale;
-extern S_D_80075518 effectMatrices;
+extern f32 gMotionStep;
+extern S_D_80075518 animSlotIndices;
 extern s32 levelTarget;
 void func_802C392C(void);
 
@@ -28,38 +28,38 @@ void updateEffectAnchorMotion(f32 frameTime) {
     }
     if (inputFlags & 4) {
         target = (u8 *)&levelTarget;
-        FLD(target, 0x1C) -= ((2.0f * gFragVelocityScale) * frameTime) * D_8002D410;
-        if (effectMatrices.mode == 4) {
+        FLD(target, 0x1C) -= ((2.0f * gMotionStep) * frameTime) * gLevelTargetMoveScale;
+        if (animSlotIndices.mode == 4) {
             blend = *(f32 *)0x2183EC;
-            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(effectMatrices.obj, 0x1C)) * blend;
+            FLD(animSlotIndices.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(animSlotIndices.obj, 0x1C)) * blend;
             goal = *(f32 *)0x2183F0;
-            FLD(effectMatrices.obj, 0xA8) += (goal - FLD(effectMatrices.obj, 0xA8)) * blend;
-            FLD(effectMatrices.obj, 0x78) += (goal - FLD(effectMatrices.obj, 0x78)) * blend;
-            goal -= FLD(effectMatrices.obj, 0x48);
+            FLD(animSlotIndices.obj, 0xA8) += (goal - FLD(animSlotIndices.obj, 0xA8)) * blend;
+            FLD(animSlotIndices.obj, 0x78) += (goal - FLD(animSlotIndices.obj, 0x78)) * blend;
+            goal -= FLD(animSlotIndices.obj, 0x48);
             goal *= blend;
-            FLD(effectMatrices.obj, 0x48) += goal;
-            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(effectMatrices.obj, 0x108)) * blend;
+            FLD(animSlotIndices.obj, 0x48) += goal;
+            FLD(animSlotIndices.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(animSlotIndices.obj, 0x108)) * blend;
         }
     } else if (inputFlags & 8) {
         target = (u8 *)&levelTarget;
-        FLD(target, 0x1C) += ((2.0f * gFragVelocityScale) * frameTime) * D_8002D414;
-        if (effectMatrices.mode == 4) {
+        FLD(target, 0x1C) += ((2.0f * gMotionStep) * frameTime) * D_8002D414;
+        if (animSlotIndices.mode == 4) {
             blend = *(f32 *)0x2183FC;
-            FLD(effectMatrices.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(effectMatrices.obj, 0x1C)) * blend;
+            FLD(animSlotIndices.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(animSlotIndices.obj, 0x1C)) * blend;
             goal = *(f32 *)0x218400;
-            FLD(effectMatrices.obj, 0xA8) += (goal - FLD(effectMatrices.obj, 0xA8)) * blend;
-            FLD(effectMatrices.obj, 0x78) += (goal - FLD(effectMatrices.obj, 0x78)) * blend;
-            goal -= FLD(effectMatrices.obj, 0x48);
+            FLD(animSlotIndices.obj, 0xA8) += (goal - FLD(animSlotIndices.obj, 0xA8)) * blend;
+            FLD(animSlotIndices.obj, 0x78) += (goal - FLD(animSlotIndices.obj, 0x78)) * blend;
+            goal -= FLD(animSlotIndices.obj, 0x48);
             goal *= blend;
-            FLD(effectMatrices.obj, 0x48) += goal;
-            FLD(effectMatrices.obj, 0x108) += (*(f32 *)0x218404 - FLD(effectMatrices.obj, 0x108)) * blend;
+            FLD(animSlotIndices.obj, 0x48) += goal;
+            FLD(animSlotIndices.obj, 0x108) += (*(f32 *)0x218404 - FLD(animSlotIndices.obj, 0x108)) * blend;
         }
     } else {
         goal = *(f32 *)0x218408;
-        FLD(effectMatrices.obj, 0x1C) += (-FLD(effectMatrices.obj, 0x1C)) * goal;
-        FLD(effectMatrices.obj, 0xA8) += (-FLD(effectMatrices.obj, 0xA8)) * goal;
-        FLD(effectMatrices.obj, 0x78) += (-FLD(effectMatrices.obj, 0x78)) * goal;
-        FLD(effectMatrices.obj, 0x48) += (-FLD(effectMatrices.obj, 0x48)) * goal;
-        FLD(effectMatrices.obj, 0x108) += (-FLD(effectMatrices.obj, 0x108)) * goal;
+        FLD(animSlotIndices.obj, 0x1C) += (-FLD(animSlotIndices.obj, 0x1C)) * goal;
+        FLD(animSlotIndices.obj, 0xA8) += (-FLD(animSlotIndices.obj, 0xA8)) * goal;
+        FLD(animSlotIndices.obj, 0x78) += (-FLD(animSlotIndices.obj, 0x78)) * goal;
+        FLD(animSlotIndices.obj, 0x48) += (-FLD(animSlotIndices.obj, 0x48)) * goal;
+        FLD(animSlotIndices.obj, 0x108) += (-FLD(animSlotIndices.obj, 0x108)) * goal;
     }
 }

@@ -49,11 +49,11 @@ extern Object51EAC **gPointBuckets;
 extern Vec51EAC D_8002DCF8[];
 extern Vec51EAC D_8002DD28[];
 extern Vec51EAC D_8002DD70[];
-extern s8 D_80075F21;
+extern s8 levelTargetMode;
 extern u8 D_8007DC04;
-extern f32 gFragVelocityScale;
-extern Light51EAC *func_8029F644(Vec51EAC *, f32, u8, u8, u8, s32);
-extern void func_802D2B40(s32);
+extern f32 gMotionStep;
+extern Light51EAC *allocColoredParticle(Vec51EAC *, f32, u8, u8, u8, s32);
+extern void loadLevelEntry(s32);
 extern s32 randomInt(void);
 extern void spawnSparkParticle(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
@@ -110,7 +110,7 @@ void updateSwitchPairActor(Object51EAC *object)
         state->switches[1]->enabled = 0;
       }
     }
-    else if ((D_80075F21 == 3) || (D_80075F21 < 0))
+    else if ((levelTargetMode == 3) || (levelTargetMode < 0))
     {
       state->switches[0]->enabled = 0;
       state->switches[1]->enabled = 1;
@@ -129,7 +129,7 @@ void updateSwitchPairActor(Object51EAC *object)
         pos.x = actor->pos.x + D_8002DCF8[i].x;
         pos.y = actor->pos.y + D_8002DCF8[i].y;
         pos.z = actor->pos.z + D_8002DCF8[i].z;
-        light = func_8029F644(&pos, 750.0f, 255, 255, 255, 0);
+        light = allocColoredParticle(&pos, 750.0f, 255, 255, 255, 0);
         state->lights[i] = light;
         if (light != NULL)
         {
@@ -152,7 +152,7 @@ void updateSwitchPairActor(Object51EAC *object)
     pos.x = actor->pos.x + D_8002DCF8[i].x;
     pos.y = actor->pos.y + D_8002DCF8[i].y;
     pos.z = actor->pos.z + D_8002DCF8[i].z;
-    light = func_8029F644(&pos, 750.0f, 255, 255, 255, 0);
+    light = allocColoredParticle(&pos, 750.0f, 255, 255, 255, 0);
     state->lights[i] = light;
     if (light != NULL)
     {
@@ -173,7 +173,7 @@ void updateSwitchPairActor(Object51EAC *object)
     {
       soundId = 5;
     }
-    func_802D2B40(soundId);
+    loadLevelEntry(soundId);
     state->state = 2;
   }
   break;
@@ -188,7 +188,7 @@ void updateSwitchPairActor(Object51EAC *object)
   break;
 
   case 2:
-  actor->pos.z += gFragVelocityScale * 20.0f;
+  actor->pos.z += gMotionStep * 20.0f;
   break;
 
   case 4:
@@ -207,7 +207,7 @@ void updateSwitchPairActor(Object51EAC *object)
   break;
 
   case 7:
-  actor->pos.z += gFragVelocityScale * 30.0f;
+  actor->pos.z += gMotionStep * 30.0f;
 
   }
   for (i = 0; i < 4; i++)

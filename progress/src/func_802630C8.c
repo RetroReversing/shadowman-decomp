@@ -20,9 +20,9 @@ typedef struct {
 
 f32 fabsf(f32);
 void resetSweepContacts(void);
-s32 func_80234CE8(f32 *, f32);
+s32 querySweepContacts(f32 *, f32);
 void runSweepMove(CameraView *, f32);
-s32 func_8023641C(f32 *, f32);
+s32 runSweepProbe(f32 *, f32);
 void getLookAngles(f32 *, f32 *, f32 *);
 void setYRotationMatrix(f32);
 extern s32 D_8002D320;
@@ -33,27 +33,27 @@ extern s32 D_8002D488;
 extern s32 D_8002DC40;
 extern f32 D_80030C6C;
 extern f32 cameraLerpDivisor;
-extern s32 D_80030C74;
+extern s32 slotPhase;
 extern s32 D_80030C78;
 extern CameraView D_80030CD4;
 extern CameraFov *D_80030D00;
 extern CameraMode layerVectors[];
-extern s32 D_80030E34;
+extern s32 savedSlotValue;
 extern s32 D_80030E38;
 extern s32 D_80044FB8;
-extern f32 D_80045440;
-extern s32 D_800458F0;
+extern f32 gRegionCollapseRadius;
+extern s32 spawnTriggersDisabled;
 extern Camera D_80075078;
 extern f32 D_800751A4;
 extern s32 D_800752D0;
-extern s32 D_800753E4;
+extern s32 activeCameraMode;
 extern CameraState *D_80075510;
-extern CameraSubject effectMatrices;
+extern CameraSubject animSlotIndices;
 extern CameraObject *cameraTargets;
 extern CameraPlayer levelTarget;
 extern f32 D_80075580;
 extern f32 lockOnAimYaw;
-extern s32 D_800755F8;
+extern s32 gLevelTargetReady;
 
 static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
     f32 x = in->x;
@@ -77,15 +77,15 @@ void func_802630C8(Camera *arg0) {
     f32 ad;
     f32 r;
 
-    if (effectMatrices.flags & 8) {
+    if (animSlotIndices.flags & 8) {
         return;
     }
-    if ((gInputPressed & 0x8000) && !(gInputFlags & 0x01800020) && !(effectMatrices.flags & 0x400) && (D_800458F0 == 0) &&
-        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (effectMatrices.id != 0x76) && (effectMatrices.id != 0x77) &&
-        (effectMatrices.id != 0x78) && (D_80075510->unk16 != 1)) {
+    if ((gInputPressed & 0x8000) && !(gInputFlags & 0x01800020) && !(animSlotIndices.flags & 0x400) && (spawnTriggersDisabled == 0) &&
+        (gRegionCollapseRadius == -1.0f) && (D_8002D488 == 0) && (animSlotIndices.id != 0x76) && (animSlotIndices.id != 0x77) &&
+        (animSlotIndices.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
-        D_800753E4 = 6;
+        activeCameraMode = 6;
         D_800752D0 = 1;
         D_800751A4 = levelTarget.angle;
         setYRotationMatrix(D_800751A4);
@@ -101,10 +101,10 @@ void func_802630C8(Camera *arg0) {
         D_80075078.rot2.z = 0.0f;
     }
     if (D_800752D0 == 0) {
-        if (D_80030E34 == 3) {
-            D_80030E34 = D_80030E38;
+        if (savedSlotValue == 3) {
+            savedSlotValue = D_80030E38;
         }
-        D_80030E38 = D_80030E34;
+        D_80030E38 = savedSlotValue;
         if (gInputPressed & 0x40000) {
             D_80030C78++;
             if (D_80030C78 >= 6) {
@@ -117,62 +117,62 @@ void func_802630C8(Camera *arg0) {
                 D_80030C78 = 5;
             }
         }
-        if ((gInputPressed & 0x10000) && (D_80030E34 > 0)) {
-            D_80030E34--;
+        if ((gInputPressed & 0x10000) && (savedSlotValue > 0)) {
+            savedSlotValue--;
         }
-        if ((gInputPressed & 0x20000) && (D_80030E34 < 2)) {
-            D_80030E34++;
+        if ((gInputPressed & 0x20000) && (savedSlotValue < 2)) {
+            savedSlotValue++;
         }
         if (gInputPressed & 0x100000) {
             D_80030C78 = 0;
-            D_80030E34 = 1;
+            savedSlotValue = 1;
         }
-        if (D_80030E34 < 3) {
+        if (savedSlotValue < 3) {
             setYRotationMatrix(lockOnAimYaw + D_80030C78 * 60);
         } else {
             setYRotationMatrix(lockOnAimYaw);
         }
     }
-    if ((D_80044FB8 != 0) || (effectMatrices.flags & 0x200) || (effectMatrices.mode == 0x40)) {
+    if ((D_80044FB8 != 0) || (animSlotIndices.flags & 0x200) || (animSlotIndices.mode == 0x40)) {
         sp20 = levelTarget.pos;
         sp20.y = cameraTargets->height;
         D_80030D00->unk10 = 10.0f;
     } else {
         sp20 = levelTarget.pos;
-        sp20.y = effectMatrices.object->height;
+        sp20.y = animSlotIndices.object->height;
         D_80030D00->unk10 = 24.0f;
     }
-    sp40 = layerVectors[D_80030E34].offset;
+    sp40 = layerVectors[savedSlotValue].offset;
     if (D_8002DC40 != 0) {
         D_8002DC40 = 0;
         sp40.z *= 0.5f;
     }
-    if ((D_800755F8 != 0) && (D_80030E34 == 0)) {
+    if ((gLevelTargetReady != 0) && (savedSlotValue == 0)) {
         r = D_80075580;
         if (90.0f < r) {
             r = 90.0f;
         }
         sp40.z -= r;
     }
-    if ((effectMatrices.flags & 0x400) && (D_80030E34 == 2)) {
+    if ((animSlotIndices.flags & 0x400) && (savedSlotValue == 2)) {
         sp40.z -= 50.0f;
         sp40.x -= 50.0f;
     }
-    if ((D_80030E34 == 0) && ((effectMatrices.id == 0x14) || (effectMatrices.id == 0x64))) {
+    if ((savedSlotValue == 0) && ((animSlotIndices.id == 0x14) || (animSlotIndices.id == 0x64))) {
         sp40.z -= 100.0f;
     }
     func_802630C8_xform(&sp40, sp10);
-    if (effectMatrices.flags & 0x400) {
+    if (animSlotIndices.flags & 0x400) {
         sp10[1] = 0.0f;
     }
     resetSweepContacts();
     D_8002D320 = 1;
-    range = layerVectors[D_80030E34].range;
+    range = layerVectors[savedSlotValue].range;
     sp30[0] = sp20.x + sp10[0] * 0.5f;
     sp30[1] = sp20.y + sp10[1] * 0.5f;
     sp30[2] = sp20.z + sp10[2] * 0.5f;
-    func_80234CE8(sp30, range);
-    func_8023641C(sp30, range);
+    querySweepContacts(sp30, range);
+    runSweepProbe(sp30, range);
     D_8002D320 = 0;
     D_80030CD4.pos.x = sp20.x;
     D_80030CD4.pos.y = sp20.y;
@@ -184,11 +184,11 @@ void func_802630C8(Camera *arg0) {
     arg0->target.x = D_80030CD4.out.x;
     arg0->target.y = D_80030CD4.out.y;
     arg0->target.z = D_80030CD4.out.z;
-    if (D_80030C74 != 0) {
+    if (slotPhase != 0) {
         posRate = rotRate = 1.0f;
-    } else if (gFragVelocityScale != 0.0f) {
-        posRate = cameraLerpDivisor / gFragVelocityScale;
-        rotRate = D_80030C6C / gFragVelocityScale;
+    } else if (gMotionStep != 0.0f) {
+        posRate = cameraLerpDivisor / gMotionStep;
+        rotRate = D_80030C6C / gMotionStep;
     } else {
         posRate = cameraLerpDivisor;
         rotRate = D_80030C6C;
@@ -196,7 +196,7 @@ void func_802630C8(Camera *arg0) {
     arg0->pos.x += (arg0->target.x - arg0->pos.x) / posRate;
     arg0->pos.y += (arg0->target.y - arg0->pos.y) / posRate;
     arg0->pos.z += (arg0->target.z - arg0->pos.z) / posRate;
-    func_802630C8_xform(&layerVectors[D_80030E34].focus, sp10);
+    func_802630C8_xform(&layerVectors[savedSlotValue].focus, sp10);
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
@@ -245,7 +245,7 @@ void func_802630C8(Camera *arg0) {
             arg0->rot.y = arg0->rot.y - ad / rotRate;
         }
     }
-    if ((D_80030E34 == 3) && (D_800752D0 == 0) &&
+    if ((savedSlotValue == 3) && (D_800752D0 == 0) &&
         (fabsf(arg0->pos.x - arg0->target.x) + fabsf(arg0->pos.y - arg0->target.y) + fabsf(arg0->pos.z - arg0->target.z) < 75.0f)) {
         D_800752D0 = 1;
     }

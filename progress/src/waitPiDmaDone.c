@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80116EB0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_8001E5A8;
-extern M2C_UNK D_8004DF20;
+extern M2C_UNK soundRequestQueue;
 
 void waitPiDmaDone(void) {
-    func_80116EB0(&D_8004DF20, &D_8001E5A8, 1);
+    osSendMesg(&soundRequestQueue, &D_8001E5A8, 1);
 }

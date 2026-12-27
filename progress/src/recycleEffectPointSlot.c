@@ -31,33 +31,33 @@ typedef struct
   s8 unk71;
 } G;
 extern s32 activeTeam;
-extern s32 gPointBucketLast;
+extern s32 gPointBucketLastIndex;
 extern volatile s32 D_800458D0;
 extern volatile s32 D_800458D4;
 extern G levelTarget;
-extern E *D_8007BEF0;
+extern E *gPointBucketTable;
 
 /* Finds a point-effect slot to reuse: first a slot whose effect has finished, then a slot not used by the active team; it clears that slot and returns its id, or the last id when none is free. */
 s32 recycleEffectPointSlot(void)
 {
   s32 i;
   D_800458D4 = D_800458D0 ^ 1;
-  for (i = 0; i <= gPointBucketLast; i++)
+  for (i = 0; i <= gPointBucketLastIndex; i++)
   {
-    if ((D_8007BEF0[i].a != 0) && (D_8007BEF0[i].a->unk3E == 1))
+    if ((gPointBucketTable[i].a != 0) && (gPointBucketTable[i].a->unk3E == 1))
     {
-      s32 oldId = D_8007BEF0[i].unk1C;
-      (*(A *volatile *)&D_8007BEF0[i].a)->unk18 = 0;
-      D_8007BEF0[i].a->unk14 = 0;
-      D_8007BEF0[i].a->unk1C = 0;
-      D_8007BEF0[i].a->unk20 = 0;
-      D_8007BEF0[i].a->unk24 = 0;
-      D_8007BEF0[i].a->unk28 = 0;
-      D_8007BEF0[i].b->unk10 = 0;
-      D_8007BEF0[i].b->unk1C = 0;
+      s32 oldId = gPointBucketTable[i].unk1C;
+      (*(A *volatile *)&gPointBucketTable[i].a)->unk18 = 0;
+      gPointBucketTable[i].a->unk14 = 0;
+      gPointBucketTable[i].a->unk1C = 0;
+      gPointBucketTable[i].a->unk20 = 0;
+      gPointBucketTable[i].a->unk24 = 0;
+      gPointBucketTable[i].a->unk28 = 0;
+      gPointBucketTable[i].b->unk10 = 0;
+      gPointBucketTable[i].b->unk1C = 0;
       D_800458D4 = oldId;
-      D_8007BEF0[i].a->unk3E = 0;
-      D_8007BEF0[i].unk1C = -1;
+      gPointBucketTable[i].a->unk3E = 0;
+      gPointBucketTable[i].unk1C = -1;
       D_800458D0 = D_800458D4;
       return D_800458D4;
     }
@@ -70,22 +70,22 @@ s32 recycleEffectPointSlot(void)
       {
         {
           {
-            for (armIndex = 0; armIndex <= gPointBucketLast; armIndex++)
+            for (armIndex = 0; armIndex <= gPointBucketLastIndex; armIndex++)
             {
-              if (((D_8007BEF0[armIndex].a != 0) && ((-1) != D_8007BEF0[armIndex].unk1C)) && (levelTarget.unk71 != armIndex))
+              if (((gPointBucketTable[armIndex].a != 0) && ((-1) != gPointBucketTable[armIndex].unk1C)) && (levelTarget.unk71 != armIndex))
               {
-                s32 oldId = D_8007BEF0[armIndex].unk1C;
-                (*(A *volatile *)&D_8007BEF0[armIndex].a)->unk18 = 0;
-                D_8007BEF0[armIndex].a->unk14 = 0;
-                D_8007BEF0[armIndex].a->unk1C = 0;
-                D_8007BEF0[armIndex].a->unk20 = 0;
-                D_8007BEF0[armIndex].a->unk24 = 0;
-                D_8007BEF0[armIndex].a->unk28 = 0;
-                D_8007BEF0[armIndex].b->unk10 = 0;
-                D_8007BEF0[armIndex].b->unk1C = 0;
+                s32 oldId = gPointBucketTable[armIndex].unk1C;
+                (*(A *volatile *)&gPointBucketTable[armIndex].a)->unk18 = 0;
+                gPointBucketTable[armIndex].a->unk14 = 0;
+                gPointBucketTable[armIndex].a->unk1C = 0;
+                gPointBucketTable[armIndex].a->unk20 = 0;
+                gPointBucketTable[armIndex].a->unk24 = 0;
+                gPointBucketTable[armIndex].a->unk28 = 0;
+                gPointBucketTable[armIndex].b->unk10 = 0;
+                gPointBucketTable[armIndex].b->unk1C = 0;
                 D_800458D4 = oldId;
-                D_8007BEF0[armIndex].a->unk3E = 0;
-                D_8007BEF0[armIndex].unk1C = -1;
+                gPointBucketTable[armIndex].a->unk3E = 0;
+                gPointBucketTable[armIndex].unk1C = -1;
                 D_800458D0 = D_800458D4;
                 return D_800458D4;
               }
@@ -98,22 +98,22 @@ s32 recycleEffectPointSlot(void)
   }
   else
   {
-    for (i = 0; i <= gPointBucketLast; i++)
+    for (i = 0; i <= gPointBucketLastIndex; i++)
     {
-      if (((D_8007BEF0[i].a != 0) && (D_8007BEF0[i].unk1C != (-1))) && (activeTeam != i))
+      if (((gPointBucketTable[i].a != 0) && (gPointBucketTable[i].unk1C != (-1))) && (activeTeam != i))
       {
-        s32 oldId = D_8007BEF0[i].unk1C;
-        D_8007BEF0[i].a->unk18 = 0;
-        D_8007BEF0[i].a->unk14 = 0;
-        D_8007BEF0[i].a->unk1C = 0;
-        D_8007BEF0[i].a->unk20 = 0;
-        D_8007BEF0[i].a->unk24 = 0;
-        D_8007BEF0[i].a->unk28 = 0;
-        D_8007BEF0[i].b->unk10 = 0;
-        D_8007BEF0[i].b->unk1C = 0;
+        s32 oldId = gPointBucketTable[i].unk1C;
+        gPointBucketTable[i].a->unk18 = 0;
+        gPointBucketTable[i].a->unk14 = 0;
+        gPointBucketTable[i].a->unk1C = 0;
+        gPointBucketTable[i].a->unk20 = 0;
+        gPointBucketTable[i].a->unk24 = 0;
+        gPointBucketTable[i].a->unk28 = 0;
+        gPointBucketTable[i].b->unk10 = 0;
+        gPointBucketTable[i].b->unk1C = 0;
         D_800458D4 = oldId;
-        D_8007BEF0[i].a->unk3E = 0;
-        D_8007BEF0[i].unk1C = -1;
+        gPointBucketTable[i].a->unk3E = 0;
+        gPointBucketTable[i].unk1C = -1;
         D_800458D0 = D_800458D4;
         return D_800458D4;
       }
@@ -121,7 +121,7 @@ s32 recycleEffectPointSlot(void)
 
   }
   D_800458D0 = D_800458D4;
-  for (i = 0; i <= gPointBucketLast; i++)
+  for (i = 0; i <= gPointBucketLastIndex; i++)
   {
   }
 

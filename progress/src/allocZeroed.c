@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 s32 heapAlloc();
 s32 memsetBytes();
 
-s32 allocZeroed(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r;
+/* Allocates size bytes from the heap (pool and tag passed through) and zeroes them; returns 0 for a zero size. */ s32 allocZeroed(s32 size, s32 pool, s32 tag) {
+    s32 block;
 
-    if (arg0 == 0) {
+    if (size == 0) {
         return 0;
     }
-    r = heapAlloc(arg0, arg1, arg2, 0);
-    memsetBytes(r, 0, arg0);
-    return r;
+    block = heapAlloc(size, pool, tag, 0);
+    memsetBytes(block, 0, size);
+    return block;
 }

@@ -12,15 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104F44();
+s32 readStreamByte();
 
+/* Reads a big-endian u32 from the stream, one byte at a time, most significant byte first. */
 s32 readStreamU32(s32 arg0) {
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_s2;
+    s32 byte3;
+    s32 byte2;
+    s32 byte1;
 
-    temp_s2 = func_80104F44() & 0xFF;
-    temp_s1 = func_80104F44(arg0) & 0xFF;
-    temp_s0 = func_80104F44(arg0) & 0xFF;
-    return (func_80104F44(arg0) & 0xFF) + (temp_s0 << 8) + (temp_s1 << 0x10) + (temp_s2 << 0x18);
+    byte3 = readStreamByte() & 0xFF;
+    byte2 = readStreamByte(arg0) & 0xFF;
+    byte1 = readStreamByte(arg0) & 0xFF;
+    return (readStreamByte(arg0) & 0xFF) + (byte1 << 8) + (byte2 << 0x10) + (byte3 << 0x18);
 }

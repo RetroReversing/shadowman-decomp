@@ -17,24 +17,24 @@ typedef struct { u8 pad[0x78]; s32 x78; u8 pad7C[0x10]; Mdl *x8C; Idx *x90; } Pl
 
 #define K(a) (*(f32 *)(a))
 
-void func_80265348(void);
-void func_802CC680(void);
+void updateEffectFloorHeight(void);
+void queueAnchorEffects(void);
 void queueEffectRequest(void *, void *, s32, s32, s32, s32);
 void updateEffectAnchorMotion(f32);
-void func_802BAAF8(V3 *, V3 *, f32);
+void sweepLevelTargetPath(V3 *, V3 *, f32);
 f32 fabsf(f32);
-extern s16 D_80044EC6;
+extern s16 sweepContactsActive;
 extern Obj levelTarget;
-extern Cam effectMatrices;
+extern Cam animSlotIndices;
 extern s32 gInputFlags;
 extern s32 gInputPressed;
-extern Flags gSlotObjects;
+extern Flags slotObjects;
 extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
-extern f32 effectParticleIds;
-extern Player sweepState;
+extern f32 effectFloorY;
+extern Player gSweepState;
 extern Mdl *gSweepMesh;
-extern s32 D_80030E40;
+extern s32 gTargetEffectState;
 extern s32 D_800458B0;
 extern s32 D_80044E90;
 
@@ -54,17 +54,17 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     s32 inputFlags;
 
     levelTarget.x18 = 0;
-    if (D_80044EC6 == 0) func_80265348();
-    func_802CC680();
-    if (!(gInputFlags & 1)) queueEffectRequest(&levelTarget, &effectMatrices, 0x23, 0xA, 0x8C, 2);
-    if (gSlotObjects.x8 != 0) {
-        if (gSlotObjects.x18 != 0) {
+    if (sweepContactsActive == 0) updateEffectFloorHeight();
+    queueAnchorEffects();
+    if (!(gInputFlags & 1)) queueEffectRequest(&levelTarget, &animSlotIndices, 0x23, 0xA, 0x8C, 2);
+    if (slotObjects.x8 != 0) {
+        if (slotObjects.x18 != 0) {
             updateEffectAnchorMotion(K(0x218774));
             D_8003ACE8 = K(0x218778);
         } else {
             goto common;
         }
-    } else if (gSlotObjects.x18 != 0) {
+    } else if (slotObjects.x18 != 0) {
     common:
         inputFlags = gInputFlags;
         if (D_8002DBD8 != 0) {
@@ -98,33 +98,33 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     zero = aimLocal.x;
     aimLocal.z = levelTarget.x2C;
     aimLocal.x = levelTarget.x24;
-    aimLocal.y = aimWorld.y = effectParticleIds + K(0x2187AC);
+    aimLocal.y = aimWorld.y = effectFloorY + K(0x2187AC);
     aimWorld.x += aimLocal.x;
     aimWorld.z += aimLocal.z;
-    func_802BAAF8(&aimLocal, &aimWorld, aimRadius);
-    sweep = &sweepState;
+    sweepLevelTargetPath(&aimLocal, &aimWorld, aimRadius);
+    sweep = &gSweepState;
     if (sweep->x78 != 0) {
         gSweepMesh = sweep->x8C;
         if (fabsf(((Ent16 *)((u8 *)sweep->x8C->x1C + (sweep->x90->x8 << 4)))->y) < K(0x2187B0)) {
             aimWorld.y += K(0x2187B4);
             aimLocal.y += K(0x2187B4);
-            func_802BAAF8(&aimLocal, &aimWorld, aimRadius);
+            sweepLevelTargetPath(&aimLocal, &aimWorld, aimRadius);
             if (sweep->x78 == 0) {
-                u8 *camera = effectMatrices.x30;
+                u8 *camera = animSlotIndices.x30;
                 f32 distance = K(0x2187B8);
-                D_80030E40 = 0;
+                gTargetEffectState = 0;
                 levelTarget.xC = zero;
                 levelTarget.x10 = zero;
                 levelTarget.x14 = zero;
                 *(f32 *)(camera + 0x410) = zero;
-                *(f32 *)(effectMatrices.x30 + 0x3D8) = distance;
-                queueEffectRequest(&levelTarget, &effectMatrices, 0x11, 0xA, 0, 2);
+                *(f32 *)(animSlotIndices.x30 + 0x3D8) = distance;
+                queueEffectRequest(&levelTarget, &animSlotIndices, 0x11, 0xA, 0, 2);
                 D_800458B0 = 0;
                 D_80044E90 = 0;
                 levelTarget.x10 *= K(0x2187BC);
             }
         }
     }
-    if (gInputPressed & 0x80) queueEffectRequest(&levelTarget, &effectMatrices, 0x28, 0xA, 0, 2);
+    if (gInputPressed & 0x80) queueEffectRequest(&levelTarget, &animSlotIndices, 0x28, 0xA, 0, 2);
 }
 
