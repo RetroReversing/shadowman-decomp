@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798349386.611805,
- "revision": 52316,
+ "saved_at": 1798350296.2046452,
+ "revision": 52323,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -3994,7 +3994,7 @@
   },
   "31944688:2150134800": {
    "vram": 2150134800,
-   "function": "func_80287410",
+   "function": "tickPlayerFragmentVariant",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4264,7 +4264,7 @@
   },
   "32044992:2150235104": {
    "vram": 2150235104,
-   "function": "func_8029FBE0",
+   "function": "decayEffectAmount",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -4654,7 +4654,7 @@
   },
   "32140248:2150330360": {
    "vram": 2150330360,
-   "function": "func_802B6FF8",
+   "function": "decrementEffectAmount",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -12045,7 +12045,7 @@
   "memBlockAppend": {
    "vram": 2148548620,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "func_8010403C": {
    "vram": 2148548668,
@@ -12505,13 +12505,12 @@
   "listAppend": {
    "vram": 2148561908,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_80107424": {
+  "listPrepend": {
    "vram": 2148561956,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_008024/func_80107424.c"
+   "readable": true
   },
   "releasePageEntry": {
    "vram": 2148562004,
@@ -13124,8 +13123,7 @@
   "alUnlink": {
    "vram": 2148593504,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_80103060_00FB60/alUnlink.c"
+   "readable": true
   },
   "alLink": {
    "vram": 2148593552,
@@ -15141,7 +15139,7 @@
   "menuListItemAt": {
    "vram": 2149751512,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "runTextNodeCallbacks": {
    "vram": 2149751560,
@@ -17086,7 +17084,7 @@
   "tickStepperTimer": {
    "vram": 2149865092,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "angleDifferenceDeg": {
    "vram": 2149865140,
@@ -17279,7 +17277,7 @@
   "maybeStartTargetSpin": {
    "vram": 2149873940,
    "matched_by": "codex-gpt-6-luna-low-1",
-   "readable": false
+   "readable": true
   },
   "updateTargetSpinObject": {
    "vram": 2149873992,
@@ -20763,10 +20761,10 @@
    "matched_by": "manual-be4dfca703c64453",
    "readable": true
   },
-  "func_80287410": {
+  "tickPlayerFragmentVariant": {
    "vram": 2150134800,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "recordEffectRequestSlot": {
    "vram": 2150134848,
@@ -21768,11 +21766,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_8029FBE0": {
+  "decayEffectAmount": {
    "vram": 2150235104,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_802947B4_1E8F70C/func_8029FBE0.c"
+   "readable": false
   },
   "updateLensFlares": {
    "vram": 2150235152,
@@ -22727,10 +22724,10 @@
    "matched_by": "claude-sonnet-5-5-4",
    "readable": true
   },
-  "func_802B19DC": {
+  "playAnchoredTableSound": {
    "vram": 2150308316,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "drawObjectSplashSecondary": {
    "vram": 2150308364,
@@ -22924,11 +22921,10 @@
    "matched_by": "claude-haiku-low-3",
    "readable": true
   },
-  "func_802B6FF8": {
+  "decrementEffectAmount": {
    "vram": 2150330360,
    "matched_by": "autopilot",
-   "readable": false,
-   "build": "src/code_802947B4_1EA6BD8/func_802B6FF8.c"
+   "readable": true
   },
   "updateOwnerTeamPoints": {
    "vram": 2150330408,
@@ -23872,7 +23868,7 @@
   "resetSlotPhaseIfSaved": {
    "vram": 2150402584,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "spawnStepperKindEffect": {
    "vram": 2150402632,
@@ -26289,7 +26285,7 @@
    "status": "open"
   },
   {
-   "name": "func_80107424",
+   "name": "listPrepend",
    "vram": 2148561956,
    "size": 48,
    "status": "open"
@@ -36686,7 +36682,7 @@
    "status": "open"
   },
   {
-   "name": "func_80287410",
+   "name": "tickPlayerFragmentVariant",
    "vram": 2150134800,
    "size": 48,
    "status": "open"
@@ -37887,7 +37883,7 @@
    "status": "open"
   },
   {
-   "name": "func_8029FBE0",
+   "name": "decayEffectAmount",
    "vram": 2150235104,
    "size": 48,
    "status": "open"
@@ -39027,7 +39023,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B19DC",
+   "name": "playAnchoredTableSound",
    "vram": 2150308316,
    "size": 48,
    "status": "open"
@@ -39261,7 +39257,7 @@
    "status": "open"
   },
   {
-   "name": "func_802B6FF8",
+   "name": "decrementEffectAmount",
    "vram": 2150330360,
    "size": 48,
    "status": "open"
@@ -46797,6 +46793,12 @@
   {
    "name": "listAppend",
    "address": 2148561908,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "listPrepend",
+   "address": 2148561956,
    "size": 48,
    "kind": "func"
   },
@@ -55424,6 +55426,12 @@
    "kind": "func"
   },
   {
+   "name": "tickPlayerFragmentVariant",
+   "address": 2150134800,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "recordEffectRequestSlot",
    "address": 2150134848,
    "size": 68,
@@ -56528,6 +56536,12 @@
    "kind": "func"
   },
   {
+   "name": "decayEffectAmount",
+   "address": 2150235104,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "updateLensFlares",
    "address": 2150235152,
    "size": 280,
@@ -57554,6 +57568,12 @@
    "kind": "func"
   },
   {
+   "name": "playAnchoredTableSound",
+   "address": 2150308316,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "drawObjectSplashSecondary",
    "address": 2150308364,
    "size": 200,
@@ -57731,6 +57751,12 @@
    "name": "scaleVec3ByEffectAmount",
    "address": 2150330276,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "decrementEffectAmount",
+   "address": 2150330360,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -61262,7 +61288,7 @@
   },
   {
    "address": 2147768560,
-   "type": "s32[2]",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -62167,7 +62193,7 @@
   },
   {
    "address": 2147919100,
-   "type": "struct S *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -63242,6 +63268,7 @@
   "alSndpSetPitch": "audio",
   "alSynAddPlayer": "audio",
   "alSynStopVoice": "audio",
+  "alUnlink": "audio",
   "allGameFlagsMatch": "world",
   "allocAndLoadBlobEntry": "world/cache",
   "allocBlobPages": "objects",
@@ -63450,9 +63477,10 @@
   "decodeAdpcmBlock": "audio",
   "decodeRncChunk": "decompress",
   "decrementBlockCacheRefs": "world/cache",
+  "decrementEffectAmount": "effects",
   "destroyProjectile": "effects/projectiles",
   "dispatchPendingTextWindow": "effects/text",
-  "dispatchSlotHandler": "effects/sprites",
+  "dispatchSlotHandler": "effects",
   "dispatchStepperState": "effects/stepper",
   "dispatchSweepEvent": "effects/sweep",
   "dispatchSweepHitEvent": "effects/sweep",
@@ -63787,6 +63815,8 @@
   "levelToGameFlag": "world",
   "linkEffectNode": "effects/sprites",
   "linkPointNode": "world/points",
+  "listAppend": "world/cache",
+  "listPrepend": "world/cache",
   "listRemove": "os",
   "loadActiveSkinModel": "effects/fragments",
   "loadBlobChunk": "world/cache",
@@ -63838,10 +63868,13 @@
   "markSecondSlotReady": "effects/target",
   "markSpiritTextLogged": "effects/text",
   "maybeSetPlayerState": "world/player",
+  "maybeStartTargetSpin": "effects/target",
   "maybeTurnPlayerToTarget": "world/player",
   "measureLine": "effects/fragments",
   "measureTextLine": "effects",
   "measureTextWidth": "effects/text",
+  "memBlockAppend": "os",
+  "menuListItemAt": "menu",
   "microsecondsToSamples": "audio",
   "mirrorImageBankRows": "gfx",
   "mirrorImageRows": "gfx",
@@ -63914,6 +63947,7 @@
   "pickSweepSoundId": "audio",
   "pickValueOneInThree": "audio",
   "pitchBetween": "effects/camera",
+  "playAnchoredTableSound": "effects",
   "playCurrentStepperSound": "audio",
   "playDefaultSound": "audio",
   "playEffectZoneSound": "effects/sweep",
@@ -64234,6 +64268,7 @@
   "resetPointSystemState": "world/points",
   "resetRenderState": "effects",
   "resetSceneFogState": "effects/stepper",
+  "resetSlotPhaseIfSaved": "objects/slots",
   "resetSpiritCamera": "effects/camera",
   "resetSplashRecord": "effects/particles",
   "resetSplashStates": "effects/splash",

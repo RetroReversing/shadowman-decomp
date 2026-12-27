@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void listAppend(void *arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_v0;
+/* Appends node to the end of a list that has a head at +0 and a tail at +4, using +0 and +4 as the node's next and prev links. */ void listAppend(void *list, M2C_UNK *node) {
+    M2C_UNK *tail;
 
-    M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(arg1, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(arg0, M2C_UNK **, 4);
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 4);
-    if (temp_v0 != NULL) {
-        *temp_v0 = arg1;
+    M2C_FIELD(node, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(node, M2C_UNK **, 4) = (M2C_UNK *) M2C_FIELD(list, M2C_UNK **, 4);
+    tail = M2C_FIELD(list, M2C_UNK **, 4);
+    if (tail != NULL) {
+        *tail = node;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 4) = arg1;
-    if (M2C_FIELD(arg0, M2C_UNK **, 0) == NULL) {
-        M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
+    M2C_FIELD(list, M2C_UNK **, 4) = node;
+    if (M2C_FIELD(list, M2C_UNK **, 0) == NULL) {
+        M2C_FIELD(list, M2C_UNK **, 0) = node;
     }
 }

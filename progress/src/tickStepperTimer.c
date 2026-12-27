@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gFragTimeSteps;
 
-s32 tickStepperTimer(void *arg0) {
-    s32 temp_v1;
-    s32 var_a1;
+/* Subtracts the frame step from the stepper timer at +0x34; when it goes negative, reloads it from +0x30 and returns 1. */ s32 tickStepperTimer(void *stepper) {
+    s32 remaining;
+    s32 expired;
 
-    var_a1 = 0;
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34) - M2C_FIELD(&gFragTimeSteps, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x34) = temp_v1;
-    if (temp_v1 < 0) {
-        var_a1 = 1;
-        M2C_FIELD(arg0, s32 *, 0x34) = (s32) M2C_FIELD(arg0, s32 *, 0x30);
+    expired = 0;
+    remaining = M2C_FIELD(stepper, s32 *, 0x34) - M2C_FIELD(&gFragTimeSteps, s32 *, 4);
+    M2C_FIELD(stepper, s32 *, 0x34) = remaining;
+    if (remaining < 0) {
+        expired = 1;
+        M2C_FIELD(stepper, s32 *, 0x34) = (s32) M2C_FIELD(stepper, s32 *, 0x30);
     }
-    return var_a1;
+    return expired;
 }

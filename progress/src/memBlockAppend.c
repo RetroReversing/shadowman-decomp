@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void memBlockAppend(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK *var_a1;
-    M2C_UNK *var_v0;
+/* Appends a memory block to the end of a singly linked list starting at listHead. */ void memBlockAppend(M2C_UNK *block, M2C_UNK *listHead) {
+    M2C_UNK *node;
+    M2C_UNK *last;
 
-    var_a1 = arg1;
-    var_v0 = NULL;
-    if (var_a1 != NULL) {
+    node = listHead;
+    last = NULL;
+    if (node != NULL) {
         do {
-            var_v0 = var_a1;
-            var_a1 = *var_v0;
-        } while (var_a1 != NULL);
+            last = node;
+            node = *last;
+        } while (node != NULL);
     }
-    if (var_v0 != NULL) {
-        *var_v0 = arg0;
-        M2C_FIELD(arg0, M2C_UNK **, 4) = var_v0;
+    if (last != NULL) {
+        *last = block;
+        M2C_FIELD(block, M2C_UNK **, 4) = last;
     }
 }

@@ -12,25 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *menuListItemAt(void *arg0, s32 arg1) {
-    s32 var_a1;
-    void *var_v0;
+/* Returns the menu item at the given index by following the item links from the menu's first item, or NULL if the list ends first. */ void *menuListItemAt(void *menu, s32 index) {
+    s32 remaining;
+    void *item;
 
-    var_v0 = M2C_FIELD(arg0, void **, 4);
-    if (var_v0 != NULL) {
-        var_a1 = arg1 - 1;
+    item = M2C_FIELD(menu, void **, 4);
+    if (item != NULL) {
+        remaining = index - 1;
 loop_2:
-        if (var_a1 > 0) {
-            var_v0 = M2C_FIELD(var_v0, void **, 0x34);
-            var_a1 -= 1;
-            if (var_v0 == NULL) {
+        if (remaining > 0) {
+            item = M2C_FIELD(item, void **, 0x34);
+            remaining -= 1;
+            if (item == NULL) {
                 goto block_4;
             }
             goto loop_2;
         }
     } else {
 block_4:
-        var_v0 = NULL;
+        item = NULL;
     }
-    return var_v0;
+    return item;
 }

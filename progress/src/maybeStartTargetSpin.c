@@ -1,1 +1,13 @@
-extern int startTargetSpin(s32,void*);extern s32 sweepDrawGroup;void maybeStartTargetSpin(void*arg0){char*a1=*(char**)((char*)arg0+8);s32 a0; a0=*(s32*)(a1+0x6c); if(sweepDrawGroup==0)startTargetSpin(a0+4,a1+0x24);}
+extern void startTargetSpin(void *spinRate, void *pivot);
+extern s32 sweepDrawGroup;
+
+/* Starts the target spin for an entity's target, unless a sweep draw group is active. */
+void maybeStartTargetSpin(char *entity) {
+    char *target = *(char **)(entity + 8);
+    s32 spinRate;
+
+    spinRate = *(s32 *)(target + 0x6c);
+    if (sweepDrawGroup == 0) {
+        startTargetSpin((void *)(spinRate + 4), target + 0x24);
+    }
+}

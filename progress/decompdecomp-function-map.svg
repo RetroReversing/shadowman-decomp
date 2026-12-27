@@ -332,7 +332,7 @@
 <g><title>listAppend: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80107424: {&#x27;matched&#x27;: 1}</title>
+<g><title>listPrepend: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="170" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>releasePageEntry: {&#x27;matched&#x27;: 1}</title>
@@ -5177,7 +5177,7 @@
 <g><title>enterTurretMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80287410: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickPlayerFragmentVariant: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>recordEffectRequestSlot: {&#x27;matched&#x27;: 1}</title>
@@ -5774,7 +5774,7 @@
 <g><title>spawnSizedParticle: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8029FBE0: {&#x27;matched&#x27;: 1}</title>
+<g><title>decayEffectAmount: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateLensFlares: {&#x27;matched&#x27;: 1}</title>
@@ -6344,7 +6344,7 @@
 <g><title>drawAttachedEffectAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802B19DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>playAnchoredTableSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawObjectSplashSecondary: {&#x27;matched&#x27;: 1}</title>
@@ -6461,7 +6461,7 @@
 <g><title>scaleVec3ByEffectAmount: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802B6FF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>decrementEffectAmount: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateOwnerTeamPoints: {&#x27;matched&#x27;: 1}</title>

@@ -16,7 +16,7 @@ extern s32 slotPhase;
 extern s32 savedSlotValue;
 extern s32 slotBaseValue;
 
-void resetSlotPhaseIfSaved(void) {
+/* If the saved slot value has reached 3, sets the slot phase to 2 and restores the saved slot value to the base value. */ void resetSlotPhaseIfSaved(void) {
     if (savedSlotValue >= 3) {
         slotPhase = 2;
         savedSlotValue = slotBaseValue;

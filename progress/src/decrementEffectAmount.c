@@ -12,12 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK updateFragmentVariant(s32);                         /* extern */
-extern s32 spawnTriggersDisabled;
-extern s32 gPlayerMotion;
+extern M2C_UNK D_8007DB88;
 
-void func_80287410(void) {
-    if (spawnTriggersDisabled != 0) {
-        updateFragmentVariant(gPlayerMotion);
+/* Subtracts the per-frame effectAmountRate from effect->amount (offset 0x30), clamping at zero. */ void decrementEffectAmount(void *effect) {
+    f32 newAmount;
+
+    newAmount = M2C_FIELD(effect, f32 *, 0x30) - M2C_FIELD(&D_8007DB88, f32 *, 4);
+    M2C_FIELD(effect, f32 *, 0x30) = newAmount;
+    if (newAmount <= 0.0f) {
+        M2C_FIELD(effect, f32 *, 0x30) = 0.0f;
     }
 }

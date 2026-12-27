@@ -1,6 +1,6 @@
 s32 func_80106EB4();
 s32 listAppend(s32 *, s32);
-s32 func_80107424(s32 *, s32);
+s32 listPrepend(s32 *, s32);
 s32 mapObjectPages(s16, s32, u8, u8 *);
 s32 osSendMesg(s32 *, void *, s32);
 s32 __osDispatchThread(void *);
@@ -20,7 +20,7 @@ void finishObjectPageRequest(void *req) {
         osInvalICache((u16)*(s16 *)((char *)req + 0xE) << 12, 0x1000);
         goto L_shared;
     }
-    func_80107424(&D_8004C798, *(s32 *)((char *)req + 0x10));
+    listPrepend(&D_8004C798, *(s32 *)((char *)req + 0x10));
 L_shared:
     *(s16 *)((char *)*(void **)((char *)req + 0x14) + 0x12) = 2;
     __osDispatchThread(*(void **)((char *)req + 0x14));
