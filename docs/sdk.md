@@ -44,7 +44,7 @@ None recognised.
 | `0x80110060` | `alSynFreeVoice` | `alSynFreeVoice` | libultra | Releases a physical voice back to the synthesizer's free pool. | Its name |
 | `0x80110430` | [alSynStopVoice](../src/code_80103060_011030/alSynStopVoice.c "[[alSynStopVoice]]") | `alSynStopVoice` | libultra | Stops a synthesizer voice. | Its name |
 | `0x80110938` | [\_\_allocParam](../src/code_80103060_011538/__allocParam.c "[[__allocParam]]") | `__allocParam` | libultra | Takes a parameter-update record from the synthesizer's free list for scheduling voice changes. | Its name |
-| `0x8011097C` | [\_freePVoice](../src/code_80103060_01157C/_freePVoice.c "[[_freePVoice]]") | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
+| `0x8011097C` | `_freePVoice` | `_freePVoice` | naudio | Synthesizer helper: returns a physical voice to the free list. | Its name |
 | `0x801109BC` | `_collectPVoices` | `_collectPVoices` | naudio | Synthesizer helper: returns physical voices whose release has finished to the free list. | Its name |
 | `0x801110E4` | [alLoadNew](../src/code_80103060_011CE4/alLoadNew.c "[[alLoadNew]]") | `alLoadNew` | naudio | Initialises a sample loader for ADPCM or raw samples. | Its name |
 | `0x80111194` | [alMainBusNew](../src/code_80103060_011D94/alMainBusNew.c "[[alMainBusNew]]") | `alMainBusNew` | naudio | Initialises the main bus, which mixes dry voices and effect returns. | Its name |
