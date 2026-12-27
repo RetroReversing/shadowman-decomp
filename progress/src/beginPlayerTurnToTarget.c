@@ -12,14 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK finishSpiritCollectParticle(void *);                      /* extern */
-extern void *spiritCollectParticle;
-extern s8 objectUpdatesPaused;
+M2C_UNK turnPlayerToTarget(s32);                         /* extern */
+extern void *gPlayerActor;
 
-void func_802A3868(void) {
-    if (spiritCollectParticle != NULL) {
-        objectUpdatesPaused = 0;
-        M2C_FIELD(spiritCollectParticle, s32 *, 0x54) = 0;
-        finishSpiritCollectParticle(spiritCollectParticle);
-    }
+/* Marks the player actor as turning (flag 0x40) and turns it toward the given target. */
+void beginPlayerTurnToTarget(s32 targetId) {
+    M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x40);
+    turnPlayerToTarget(targetId & 0xFF);
 }

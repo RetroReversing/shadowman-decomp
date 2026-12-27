@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK readWordAt(s32);                         /* extern */
 
-void getBlobEntrySize(s32 *arg0, s32 arg1) {
-    readWordAt(*arg0 + (arg1 * 0xC) + 4);
+/* Reads the size word (offset 4) of entry index in a 12-byte blob table whose base is stored at *tablePtr. */ void getBlobEntrySize(s32 *tablePtr, s32 index) {
+    readWordAt(*tablePtr + (index * 0xC) + 4);
 }

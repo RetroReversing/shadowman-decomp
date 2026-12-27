@@ -12,11 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK handleObjImpact();                            /* extern */
-extern s32 D_8007338C;
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
+s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
-void func_8024AB48(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 0x14) == D_8007338C) {
-        handleObjImpact();
+/* Sets game flag 0xA3 if it is not set yet; returns 1 when it was newly set, otherwise 0. */ s32 trySetGameFlagA3(void) {
+
+    if (gameFlagIsSet(0xA3) == 0) {
+        setGameFlag(0xA3);
+        return 1;
     }
+    return 0;
 }

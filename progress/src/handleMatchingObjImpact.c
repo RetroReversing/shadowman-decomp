@@ -12,18 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK particleSlotTable;
+M2C_UNK handleObjImpact();                            /* extern */
+extern s32 D_8007338C;
 
-void func_80260510(void) {
-    M2C_UNK *var_v1;
-    u32 var_a0;
-
-    var_a0 = 0;
-    var_v1 = &particleSlotTable;
-    do {
-        M2C_FIELD(var_v1, s32 *, 4) = 0;
-        M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {
-        var_a0 += 1;} while (0);
-        var_v1 += 2;
-    } while (var_a0 < 0x14U);
+/* Handles an impact on an object only when its type matches the global D_8007338C. */
+void handleMatchingObjImpact(void *obj) {
+    if (M2C_FIELD(obj, s16 *, 0x14) == D_8007338C) {
+        handleObjImpact();
+    }
 }

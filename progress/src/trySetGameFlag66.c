@@ -12,13 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK resetRenderState();                            /* extern */
-M2C_UNK func_80260510();                            /* extern */
-M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_209FA4;
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
+s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
-void func_8025C5AC(void) {
-    debugPrintf(&D_209FA4);
-    resetRenderState();
-    func_80260510();
+/* Sets game flag 0x66 the first time it is called; returns 1 only on that first call. */
+s32 trySetGameFlag66(void) {
+
+    if (gameFlagIsSet(0x66) == 0) {
+        setGameFlag(0x66);
+        return 1;
+    }
+    return 0;
 }

@@ -12,14 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
-s32 gameFlagIsSet(M2C_UNK);                         /* extern */
+M2C_UNK parseTextEntries(s32);                         /* extern */
 
-s32 func_802D3998(void) {
-
-    if (gameFlagIsSet(0x6F) == 0) {
-        setGameFlag(0x6F);
-        return 1;
-    }
-    return 0;
+void *parseTextEntryHeader(const void *arg0) {
+    parseTextEntries(M2C_FIELD(arg0, const s32 *, 4));
+    return arg0 + 8;
 }

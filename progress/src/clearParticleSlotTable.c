@@ -12,10 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK turnPlayerToTarget(s32);                         /* extern */
-extern void *gPlayerActor;
+extern M2C_UNK particleSlotTable;
 
-void func_80285564(s32 arg0) {
-    M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x40);
-    turnPlayerToTarget(arg0 & 0xFF);
+void clearParticleSlotTable(void) {
+    M2C_UNK *var_v1;
+    u32 var_a0;
+
+    var_a0 = 0;
+    var_v1 = &particleSlotTable;
+    do {
+        M2C_FIELD(var_v1, s32 *, 4) = 0;
+        M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {
+        var_a0 += 1;} while (0);
+        var_v1 += 2;
+    } while (var_a0 < 0x14U);
 }

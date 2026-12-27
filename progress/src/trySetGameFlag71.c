@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
-s32 func_802D39C8(void) {
+/* Sets game flag 0x71 the first time it is called and returns 1; later calls return 0. */ s32 trySetGameFlag71(void) {
 
     if (gameFlagIsSet(0x71) == 0) {
         setGameFlag(0x71);

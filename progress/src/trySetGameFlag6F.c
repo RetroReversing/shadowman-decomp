@@ -12,11 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setSlotPlacement(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK visitTeamPointNodes(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_2CEBA4;
+M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
+s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
-void func_802CECE4(void) {
-    setSlotPlacement(-1, 0);
-    visitTeamPointNodes(2, &D_2CEBA4);
+/* Sets game flag 0x6F if it is not set yet; returns 1 when it was newly set, otherwise 0. */ s32 trySetGameFlag6F(void) {
+
+    if (gameFlagIsSet(0x6F) == 0) {
+        setGameFlag(0x6F);
+        return 1;
+    }
+    return 0;
 }

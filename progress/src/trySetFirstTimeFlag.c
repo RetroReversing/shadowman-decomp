@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK setGameFlag(M2C_UNK);                     /* extern */
 s32 gameFlagIsSet(M2C_UNK);                         /* extern */
 
-s32 func_802D3968(void) {
+/* Sets game flag 0x9D the first time it is called and returns 1; returns 0 once the flag is already set. */ s32 trySetFirstTimeFlag(void) {
 
-    if (gameFlagIsSet(0x66) == 0) {
-        setGameFlag(0x66);
+    if (gameFlagIsSet(0x9D) == 0) {
+        setGameFlag(0x9D);
         return 1;
     }
     return 0;

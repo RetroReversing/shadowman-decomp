@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK func_80108D10();                            /* extern */
 M2C_UNK setEffectMode(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK releaseCacheSlotsByOwner(s32);                         /* extern */
-M2C_UNK func_8025C5AC();                            /* extern */
-M2C_UNK func_8025C5DC();                            /* extern */
+M2C_UNK resetRenderAndParticles();                            /* extern */
+M2C_UNK initGameEffects();                            /* extern */
 M2C_UNK initGameSecondaryServices();                            /* extern */
 M2C_UNK prepareLevelTransition();                            /* extern */
 M2C_UNK resetLevelSceneState();                            /* extern */
@@ -73,9 +73,9 @@ extern f32 D_8007DB90;
     D_8004DF40 = 0;
     D_8007B0F8 = 0;
     D_8001FDF2 = 0;
-    func_8025C5AC();
+    resetRenderAndParticles();
     initEffectRequestSlots();
-    func_8025C5DC();
+    initGameEffects();
     prepareLevelTransition();
     resetEffectDefaults();
     startPendingLevel();

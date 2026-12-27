@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK releaseAllBlobSlots();                            /* extern */
-M2C_UNK resetSplashStates();                            /* extern */
+M2C_UNK resetRenderState();                            /* extern */
+M2C_UNK clearParticleSlotTable();                            /* extern */
 M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_209FCC;
+extern M2C_UNK D_209FA4;
 
-void func_8025C5DC(void) {
-    debugPrintf(&D_209FCC);
-    releaseAllBlobSlots();
-    resetSplashStates();
+/* Logs the primary services init step, then resets render state and clears the particle slot table. */ void resetRenderAndParticles(void) {
+    debugPrintf(&D_209FA4);
+    resetRenderState();
+    clearParticleSlotTable();
 }

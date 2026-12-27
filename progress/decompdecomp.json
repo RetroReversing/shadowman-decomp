@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798350296.2046452,
- "revision": 52323,
+ "saved_at": 1798351898.683723,
+ "revision": 52335,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -999,7 +999,7 @@
   },
   "31785200:2149975312": {
    "vram": 2149975312,
-   "function": "func_80260510",
+   "function": "clearParticleSlotTable",
    "toolchain": "sn-n64-272-0004",
    "flags": [
     "-G0",
@@ -1068,7 +1068,7 @@
   },
   "31936836:2150126948": {
    "vram": 2150126948,
-   "function": "func_80285564",
+   "function": "beginPlayerTurnToTarget",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -1267,7 +1267,7 @@
   },
   "32060488:2150250600": {
    "vram": 2150250600,
-   "function": "func_802A3868",
+   "function": "endSpiritCollectEffect",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -1643,7 +1643,7 @@
   },
   "31696680:2149886792": {
    "vram": 2149886792,
-   "function": "func_8024AB48",
+   "function": "handleMatchingObjImpact",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -1670,7 +1670,7 @@
   },
   "31768972:2149959084": {
    "vram": 2149959084,
-   "function": "func_8025C5AC",
+   "function": "resetRenderAndParticles",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -1685,7 +1685,7 @@
   },
   "31769020:2149959132": {
    "vram": 2149959132,
-   "function": "func_8025C5DC",
+   "function": "initGameEffects",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -1901,7 +1901,7 @@
   },
   "32259680:2150449792": {
    "vram": 2150449792,
-   "function": "func_802D4280",
+   "function": "parseTextEntryHeader",
    "toolchain": "gcc-2.8.1-pm-sn-as",
    "flags": [
     "-G0",
@@ -5134,7 +5134,7 @@
   },
   "32237764:2150427876": {
    "vram": 2150427876,
-   "function": "func_802CECE4",
+   "function": "resetSlotAndVisitTeamPoints",
    "toolchain": "sn-n64-281",
    "flags": [
     "-G0",
@@ -12165,7 +12165,7 @@
   "getBlobEntrySize": {
    "vram": 2148551616,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "allocAndLoadBlobEntry": {
    "vram": 2148551664,
@@ -17420,10 +17420,10 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": true
   },
-  "func_8024AB48": {
+  "handleMatchingObjImpact": {
    "vram": 2149886792,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateObjectSoundState": {
    "vram": 2149886840,
@@ -18235,15 +18235,15 @@
    "best_score": 100,
    "best_by": "opencode-hy4-flash-free-18"
   },
-  "func_8025C5AC": {
+  "resetRenderAndParticles": {
    "vram": 2149959084,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
-  "func_8025C5DC": {
+  "initGameEffects": {
    "vram": 2149959132,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initGameSecondaryServices": {
    "vram": 2149959180,
@@ -18510,7 +18510,7 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80260510": {
+  "clearParticleSlotTable": {
    "vram": 2149975312,
    "matched_by": "autopilot",
    "readable": false
@@ -19326,11 +19326,10 @@
    "matched_by": "codex-gpt-6.3-astra-high-43",
    "readable": true
   },
-  "func_8026CB44": {
+  "setRippleEntryValues": {
    "vram": 2150026052,
    "matched_by": "",
-   "readable": false,
-   "build": "src/code_8026C95C_1E5C724/func_8026CB44.c"
+   "readable": false
   },
   "updateRippleVertices": {
    "vram": 2150026100,
@@ -20458,7 +20457,7 @@
   "triggerPlayerEvent": {
    "vram": 2150109108,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "resetPlayerEffectState": {
    "vram": 2150109156,
@@ -20661,10 +20660,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_80285564": {
+  "beginPlayerTurnToTarget": {
    "vram": 2150126948,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "respawnPlayerActor": {
    "vram": 2150126996,
@@ -21769,7 +21768,7 @@
   "decayEffectAmount": {
    "vram": 2150235104,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateLensFlares": {
    "vram": 2150235152,
@@ -21966,10 +21965,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_802A3868": {
+  "endSpiritCollectEffect": {
    "vram": 2150250600,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "emitStepperEffects": {
    "vram": 2150250648,
@@ -24294,10 +24293,10 @@
    "matched_by": "claude-sonnet-5-5-low-1",
    "readable": true
   },
-  "func_802CECE4": {
+  "resetSlotAndVisitTeamPoints": {
    "vram": 2150427876,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "queueTargetPressScaleEffect": {
    "vram": 2150427924,
@@ -24656,10 +24655,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_802D38D4": {
+  "trySetGameFlagA3": {
    "vram": 2150447316,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_802D3904": {
    "vram": 2150447364,
@@ -24672,35 +24671,35 @@
    "matched_by": "you",
    "readable": false
   },
-  "func_802D3938": {
+  "trySetFirstTimeFlag": {
    "vram": 2150447416,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "func_802D3968": {
+  "trySetGameFlag66": {
    "vram": 2150447464,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "func_802D3998": {
+  "trySetGameFlag6F": {
    "vram": 2150447512,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
-  "func_802D39C8": {
+  "trySetGameFlag71": {
    "vram": 2150447560,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "trySetSpawnTriggerFlag": {
    "vram": 2150447608,
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_802D3A48": {
+  "trySetGameFlag7F": {
    "vram": 2150447688,
    "matched_by": "",
-   "readable": false
+   "readable": true
   },
   "func_802D3A78": {
    "vram": 2150447736,
@@ -24780,7 +24779,7 @@
    "matched_by": "manual-16ed0c85d4994f6d",
    "readable": true
   },
-  "func_802D4280": {
+  "parseTextEntryHeader": {
    "vram": 2150449792,
    "matched_by": "autopilot",
    "readable": false
@@ -32659,7 +32658,7 @@
    "status": "open"
   },
   {
-   "name": "func_8024AB48",
+   "name": "handleMatchingObjImpact",
    "vram": 2149886792,
    "size": 48,
    "status": "open"
@@ -33639,13 +33638,13 @@
    "gone": true
   },
   {
-   "name": "func_8025C5AC",
+   "name": "resetRenderAndParticles",
    "vram": 2149959084,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_8025C5DC",
+   "name": "initGameEffects",
    "vram": 2149959132,
    "size": 48,
    "status": "open"
@@ -33969,7 +33968,7 @@
    "status": "open"
   },
   {
-   "name": "func_80260510",
+   "name": "clearParticleSlotTable",
    "vram": 2149975312,
    "size": 44,
    "status": "open"
@@ -34948,7 +34947,7 @@
    "status": "open"
   },
   {
-   "name": "func_8026CB44",
+   "name": "setRippleEntryValues",
    "vram": 2150026052,
    "size": 48,
    "status": "open"
@@ -36561,7 +36560,7 @@
    "status": "open"
   },
   {
-   "name": "func_80285564",
+   "name": "beginPlayerTurnToTarget",
    "vram": 2150126948,
    "size": 48,
    "status": "open"
@@ -38123,7 +38122,7 @@
    "status": "open"
   },
   {
-   "name": "func_802A3868",
+   "name": "endSpiritCollectEffect",
    "vram": 2150250600,
    "size": 48,
    "status": "open"
@@ -40883,7 +40882,7 @@
    "status": "open"
   },
   {
-   "name": "func_802CECE4",
+   "name": "resetSlotAndVisitTeamPoints",
    "vram": 2150427876,
    "size": 48,
    "status": "open"
@@ -41316,7 +41315,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D38D4",
+   "name": "trySetGameFlagA3",
    "vram": 2150447316,
    "size": 48,
    "status": "open"
@@ -41334,25 +41333,25 @@
    "status": "open"
   },
   {
-   "name": "func_802D3938",
+   "name": "trySetFirstTimeFlag",
    "vram": 2150447416,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_802D3968",
+   "name": "trySetGameFlag66",
    "vram": 2150447464,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_802D3998",
+   "name": "trySetGameFlag6F",
    "vram": 2150447512,
    "size": 48,
    "status": "open"
   },
   {
-   "name": "func_802D39C8",
+   "name": "trySetGameFlag71",
    "vram": 2150447560,
    "size": 48,
    "status": "open"
@@ -41364,7 +41363,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D3A48",
+   "name": "trySetGameFlag7F",
    "vram": 2150447688,
    "size": 48,
    "status": "open"
@@ -41460,7 +41459,7 @@
    "status": "open"
   },
   {
-   "name": "func_802D4280",
+   "name": "parseTextEntryHeader",
    "vram": 2150449792,
    "size": 48,
    "status": "open"
@@ -52036,6 +52035,12 @@
    "kind": "func"
   },
   {
+   "name": "handleMatchingObjImpact",
+   "address": 2149886792,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "updateObjectSoundState",
    "address": 2149886840,
    "size": 360,
@@ -52918,6 +52923,18 @@
    "kind": "func"
   },
   {
+   "name": "resetRenderAndParticles",
+   "address": 2149959084,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "initGameEffects",
+   "address": 2149959132,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "initGameSecondaryServices",
    "address": 2149959180,
    "size": 72,
@@ -53197,6 +53214,12 @@
    "name": "releaseSlotObjects",
    "address": 2149975200,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "clearParticleSlotTable",
+   "address": 2149975312,
+   "size": 44,
    "kind": "func"
   },
   {
@@ -53977,6 +54000,12 @@
    "name": "emitRippleEffect",
    "address": 2150025564,
    "size": 488,
+   "kind": "func"
+  },
+  {
+   "name": "setRippleEntryValues",
+   "address": 2150026052,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -55333,6 +55362,12 @@
    "name": "checkPlayerWeaponRange",
    "address": 2150126864,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": "beginPlayerTurnToTarget",
+   "address": 2150126948,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -56767,6 +56802,12 @@
    "name": "finishSpiritCollectParticle",
    "address": 2150250524,
    "size": 76,
+   "kind": "func"
+  },
+  {
+   "name": "endSpiritCollectEffect",
+   "address": 2150250600,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -59098,6 +59139,12 @@
    "kind": "func"
   },
   {
+   "name": "resetSlotAndVisitTeamPoints",
+   "address": 2150427876,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "queueTargetPressScaleEffect",
    "address": 2150427924,
    "size": 88,
@@ -59404,9 +59451,45 @@
    "kind": "func"
   },
   {
+   "name": "trySetGameFlagA3",
+   "address": 2150447316,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "trySetFirstTimeFlag",
+   "address": 2150447416,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "trySetGameFlag66",
+   "address": 2150447464,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "trySetGameFlag6F",
+   "address": 2150447512,
+   "size": 48,
+   "kind": "func"
+  },
+  {
+   "name": "trySetGameFlag71",
+   "address": 2150447560,
+   "size": 48,
+   "kind": "func"
+  },
+  {
    "name": "trySetSpawnTriggerFlag",
    "address": 2150447608,
    "size": 80,
+   "kind": "func"
+  },
+  {
+   "name": "trySetGameFlag7F",
+   "address": 2150447688,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -59479,6 +59562,12 @@
    "name": "execCameraCommand",
    "address": 2150449240,
    "size": 552,
+   "kind": "func"
+  },
+  {
+   "name": "parseTextEntryHeader",
+   "address": 2150449792,
+   "size": 48,
    "kind": "func"
   },
   {
@@ -63465,6 +63554,7 @@
   "createThread": "os",
   "cubeOverlapsBox": "world",
   "cullBoxAgainstStepPlanes": "world",
+  "decayEffectAmount": "effects/particles",
   "decayEffectLevel": "effects/particles",
   "decayFragmentSlot": "effects/fragments",
   "decayPlayerAimEntries": "objects",
@@ -63566,6 +63656,7 @@
   "emitSweepSpark": "effects/sweep",
   "emitTargetBoneEffect": "effects/target",
   "endPlayerEffect": "world/player",
+  "endSpiritCollectEffect": "effects/particles",
   "enqueueAudioTaskNode": "audio",
   "ensureTrailBuffer": "effects",
   "enterPlayerStunState": "objects",
@@ -63688,6 +63779,7 @@
   "handleFragmentImpact": "effects/fragments",
   "handleFragmentObjectHit": "objects",
   "handleLevelTargetInput": "effects/target",
+  "handleMatchingObjImpact": "world",
   "handleObjImpact": "effects/sweep",
   "handlePendingSaveScreen": "save",
   "handleRequestSoundCue": "effects",
@@ -63732,6 +63824,7 @@
   "initFragmentPool": "effects/fragments",
   "initFrameBufferWords": "gfx",
   "initFrameTaskBuffers": "os",
+  "initGameEffects": "effects",
   "initGameSecondaryServices": "world",
   "initGameSystems": "os",
   "initGfxTaskQueue": "gfx",
@@ -64266,8 +64359,10 @@
   "resetPointLevelState": "world/points",
   "resetPointState": "world/points",
   "resetPointSystemState": "world/points",
+  "resetRenderAndParticles": "world",
   "resetRenderState": "effects",
   "resetSceneFogState": "effects/stepper",
+  "resetSlotAndVisitTeamPoints": "world/points",
   "resetSlotPhaseIfSaved": "objects/slots",
   "resetSpiritCamera": "effects/camera",
   "resetSplashRecord": "effects/particles",
@@ -64625,6 +64720,7 @@
   "tickCutsceneFlags": "effects",
   "tickCutsceneTimer": "audio",
   "tickDripEmitter": "effects",
+  "tickPlayerFragmentVariant": "effects/fragments",
   "tickPlayerRandomAction": "objects",
   "tickProjectileLifetime": "effects/projectiles",
   "tickSoundEmitter": "audio",
@@ -64632,6 +64728,7 @@
   "tickSplashEmitter": "effects",
   "tickStepperState": "effects/stepper",
   "tickStepperStateMachine": "effects/stepper",
+  "tickStepperTimer": "effects/stepper",
   "timeToSampleCount": "audio",
   "togglePlayerAimLine": "world",
   "trackedObjectHasStatus": "world",
@@ -64648,6 +64745,7 @@
   "triggerFragmentHit": "objects",
   "triggerLevelTargetEffect": "effects/target",
   "triggerNearbyFragmentHits": "effects/fragments",
+  "triggerPlayerEvent": "effects/target",
   "triggerStepperArrival": "effects/stepper",
   "triggerStepperPickup": "effects/stepper",
   "triggerSurfaceEffect": "effects",
@@ -64661,6 +64759,12 @@
   "tryPlayerTargetChangeOnFlag": "world/player",
   "tryPlayerTurnAction": "objects",
   "tryPlayerWeaponShot": "effects/target",
+  "trySetFirstTimeFlag": "effects/target",
+  "trySetGameFlag66": "world",
+  "trySetGameFlag6F": "effects/target",
+  "trySetGameFlag71": "effects/target",
+  "trySetGameFlag7F": "world",
+  "trySetGameFlagA3": "effects/target",
   "trySetPlayerState": "world/player",
   "trySetPlayerStateInRange": "world/player",
   "trySetSpawnTriggerFlag": "effects/target",

@@ -6,7 +6,7 @@ extern s32 setPlayerState(s32);
 extern s32 stopPlayerEffect(s32, s32);
 extern f32 playerTurnDelta(void);
 extern s32 triggerPlayerEvent(s32);
-extern s32 func_80285564(s32);
+extern s32 beginPlayerTurnToTarget(s32);
 extern CamR levelTarget;
 extern PathR *gPlayerActor;
 

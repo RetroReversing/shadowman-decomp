@@ -4,7 +4,7 @@ s32 pushMatrixStack();
 s32 popMatrixStack();
 s32 concatTransforms();
 s32 applyActorScale();
-s32 func_8026CB44();
+s32 setRippleEntryValues();
 s32 effectGetHandle();
 void *effectSampleTexture(s32, f32);
 s32 drawEffectGlowBillboard();
@@ -77,7 +77,7 @@ void updateActorGlowEffect(s8 *arg0) {
         if (fx.sp90 == 0 || fx.sp74 == NULL) {
             return;
         }
-        func_8026CB44(fx.sp10, 0);
+        setRippleEntryValues(fx.sp10, 0);
         texture = fx.sp74;
         pixels = *(u8 **)(texture + 0x28);
         idx = 0;

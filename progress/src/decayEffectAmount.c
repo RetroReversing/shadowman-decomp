@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8007DB88;
 
-void decayEffectAmount(void *arg0) {
-    f32 temp_fv0;
+/* Lowers the effect amount of an object by the global effect rate, clamping it at zero. */
+void decayEffectAmount(void *obj) {
+    f32 remaining;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(&D_8007DB88, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x54) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
+    remaining = M2C_FIELD(obj, f32 *, 0x54) - M2C_FIELD(&D_8007DB88, f32 *, 4);
+    M2C_FIELD(obj, f32 *, 0x54) = remaining;
+    if (remaining <= 0.0f) {
+        M2C_FIELD(obj, f32 *, 0x54) = 0.0f;
     }
 }

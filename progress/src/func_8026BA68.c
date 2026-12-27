@@ -79,7 +79,7 @@ void resetSpiritCamera();
 void loadSlotEffectParams();
 void playSpiritSound();
 void animateWaterVertices(void *, f32, u8);
-void func_8026CB44();
+void setRippleEntryValues();
 void pushMatrixStack();
 void applyActorScale();
 void concatTransforms();
@@ -303,7 +303,7 @@ void func_8026BA68(s32 arg0) {
             model.unk80 = effectGetHandle(0x13);
             model.unk64 = effectSampleTexture(0xA, 0);
             animateWaterVertices(&model, (f32)gFrameCounter, ((u8 *)&color)[3]);
-            func_8026CB44(&model, 0);
+            setRippleEntryValues(&model, 0);
             pushMatrixStack(stepHeightState + 0x3C);
             applyActorScale(&model);
             concatTransforms(model.mtx, mtx, model.mtx);
@@ -316,7 +316,7 @@ void func_8026BA68(s32 arg0) {
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
             animateWaterVertices(&model, (f32)gFrameCounter + 100.0f, ((u8 *)&color)[3]);
-            func_8026CB44(&model, 0);
+            setRippleEntryValues(&model, 0);
             pushMatrixStack(stepHeightState + 0x3C);
             applyActorScale(&model);
             concatTransforms(model.mtx, mtx, model.mtx);
@@ -330,7 +330,7 @@ void func_8026BA68(s32 arg0) {
             mtx[8] = 1.2f;
             animateWaterVertices(&model, (f32)gFrameCounter + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = effectGetHandle(7);
-            func_8026CB44(&model, 2);
+            setRippleEntryValues(&model, 2);
             pushMatrixStack(stepHeightState + 0x3C);
             applyActorScale(&model);
             concatTransforms(model.mtx, mtx, model.mtx);

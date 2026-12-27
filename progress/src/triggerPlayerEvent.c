@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK turnPlayerToTarget(s32);                         /* extern */
 extern void *gPlayerActor;
 
-void triggerPlayerEvent(s32 arg0) {
+/* Marks the player actor with flag 0x40 and turns the player toward the given target. */ void triggerPlayerEvent(s32 target) {
     M2C_FIELD(gPlayerActor, s32 *, 0x44) = (s32) (M2C_FIELD(gPlayerActor, s32 *, 0x44) | 0x40);
-    turnPlayerToTarget(arg0 & 0xFF);
+    turnPlayerToTarget(target & 0xFF);
 }

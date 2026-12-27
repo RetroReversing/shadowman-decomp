@@ -210,7 +210,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_stepFacePlanes` | 10 | 40 bytes | 0 | 3: [clipBoxToStepPlanes](../progress/src/clipBoxToStepPlanes.c "[[clipBoxToStepPlanes]]"), `func_802327B4`, [buildFacePlane](../progress/src/buildFacePlane.c "[[buildFacePlane]]") |
 | `S_func_8024727C_arg0` | 10 | 132 bytes | 0 | 3: `func_8024727C`, [spawnEffectSetParts](../progress/src/spawnEffectSetParts.c "[[spawnEffectSetParts]]"), `func_8026B75C` |
 | `S_func_80250C2C_arg1` | 9 | 148 bytes | 0 | 3: `func_80250C2C`, `func_80250DC4`, [func\_80250E38](../src/code_8021D4C0_1E40A18/func_80250E38.c "[[func_80250E38]]") |
-| `S_func_802A381C_arg0` | 9 | 116 bytes | 0 | 3: `func_802A376C`, `func_802A381C`, [func\_802A3868](../src/code_802947B4_1E933FC/func_802A3868.c "[[func_802A3868]]") |
+| `S_func_802A381C_arg0` | 9 | 116 bytes | 0 | 3: `func_802A376C`, `func_802A381C`, `func_802A3868` |
 | `S_func_802B3330_arg0` | 9 | 104 bytes | 0 | 3: `func_802B3330`, `func_802B4194`, `func_802B5A60` |
 | `S_D_8004DAE0` | 8 | 928 bytes | 0 | 3: [audioInit](../progress/src/audioInit.c "[[audioInit]]"), `func_80108908`, `func_8010F160` |
 | `S_paletteCycles` | 8 | 12 bytes | 0 | 3: `func_80241DC0`, `func_80241EAC`, [updatePaletteCycles](../progress/src/updatePaletteCycles.c "[[updatePaletteCycles]]") |
@@ -221,7 +221,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_spawnEffectNode_arg2` | 7 | 24 bytes | 0 | 3: [spawnEffectNode](../progress/src/spawnEffectNode.c "[[spawnEffectNode]]"), `func_802A6334`, `func_802A6650` |
 | `S_D_80061990` | 6 | 24 bytes | 0 | 3: [func\_80236570](../src/code_8021D4C0_1E26150/func_80236570.c "[[func_80236570]]"), `func_802365B8`, `func_802366D0` |
 | `S_requestActorSoundNode_arg2` | 6 | 48 bytes | 0 | 3: [func\_802B87E8](../src/code_802947B4_1EA83C8/func_802B87E8.c "[[func_802B87E8]]"), [spawnHitSparkEffects](../progress/src/spawnHitSparkEffects.c "[[spawnHitSparkEffects]]"), [emitBurstSparks](../progress/src/emitBurstSparks.c "[[emitBurstSparks]]") |
-| `S_listAppend_arg1` | 5 | 12 bytes | 0 | 3: [listAppend](../progress/src/listAppend.c "[[listAppend]]"), [func\_80107424](../src/code_80103060_008024/func_80107424.c "[[func_80107424]]"), [mapObjectPages](../progress/src/mapObjectPages.c "[[mapObjectPages]]") |
+| `S_listAppend_arg1` | 5 | 12 bytes | 0 | 3: [listAppend](../progress/src/listAppend.c "[[listAppend]]"), `func_80107424`, [mapObjectPages](../progress/src/mapObjectPages.c "[[mapObjectPages]]") |
 | `S_D_8004E130` | 5 | 20 bytes | 0 | 3: [audioManagerInit](../progress/src/audioManagerInit.c "[[audioManagerInit]]"), `func_8010B17C`, `func_8010B354` |
 | `S_alSaveNew_arg0` | 5 | 28 bytes | 0 | 3: `func_80110784`, [alSaveNew](../src/code_80103060_011ED8/alSaveNew.c "[[alSaveNew]]"), `func_801131C0` |
 | `S_effectColor` | 4 | 4 bytes | 0 | 3: `func_80292DC0`, [func\_802947B4](../src/code_802947B4/func_802947B4.c "[[func_802947B4]]"), [effectDrawSwirl](../progress/src/effectDrawSwirl.c "[[effectDrawSwirl]]") |
@@ -241,7 +241,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80075B40` | 2 | 4 bytes | 0 | 3: `func_80246F50`, `func_8026A800`, [func\_8026A828](../progress/src/func_8026A828.c "[[func_8026A828]]") |
 | `S_func_8024F654_arg0` | 2 | 128 bytes | 0 | 3: `func_8024F654`, `func_8024F6D4`, `func_8024F780` |
 | `S_D_80074C3A` | 2 | 2 bytes | 0 | 3: [updateMenuCursor](../progress/src/updateMenuCursor.c "[[updateMenuCursor]]"), [resetLevelEntryState](../progress/src/resetLevelEntryState.c "[[resetLevelEntryState]]"), [resetSceneState](../progress/src/resetSceneState.c "[[resetSceneState]]") |
-| `S_D_80074C50` | 2 | 8 bytes | 0 | 3: [func\_80260510](../src/code_80255E40/func_80260510.c "[[func_80260510]]"), `func_80260850`, [collectSpirit](../progress/src/collectSpirit.c "[[collectSpirit]]") |
+| `S_D_80074C50` | 2 | 8 bytes | 0 | 3: `func_80260510`, `func_80260850`, [collectSpirit](../progress/src/collectSpirit.c "[[collectSpirit]]") |
 | `S_func_8026DC18_arg1` | 2 | 46 bytes | 0 | 3: `func_8026DC18`, `func_8026DF44`, `func_8026DFDC` |
 | `S_func_8027368C_arg0` | 2 | 22 bytes | 0 | 3: `func_8027368C`, [func\_80276424](../src/code_8026C95C_1E66004/func_80276424.c "[[func_80276424]]"), [updateChaseMotion](../progress/src/updateChaseMotion.c "[[updateChaseMotion]]") |
 | `S_D_002177EC` | 2 | 812 bytes | 0 | 3: `func_802A7D38`, [updateEffectParticle](../progress/src/updateEffectParticle.c "[[updateEffectParticle]]"), [func\_802BA180](../src/code_802B9794/func_802BA180.c "[[func_802BA180]]") |
@@ -361,7 +361,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_801046A0_arg1` | 2 | 16 bytes | 0 | 2: `func_801046A0`, [unpInit](../progress/src/unpInit.c "[[unpInit]]") |
 | `S_D_8004AE10` | 2 | 8 bytes | 0 | 2: `func_80104A5C`, `func_80106930` |
 | `S_D_8004AE90` | 2 | 8 bytes | 0 | 2: `func_80104A5C`, [musicPlayerUpdate](../progress/src/musicPlayerUpdate.c "[[musicPlayerUpdate]]") |
-| `S_D_8004C798` | 2 | 8 bytes | 0 | 2: [listAppend](../progress/src/listAppend.c "[[listAppend]]"), [func\_80107424](../src/code_80103060_008024/func_80107424.c "[[func_80107424]]") |
+| `S_D_8004C798` | 2 | 8 bytes | 0 | 2: [listAppend](../progress/src/listAppend.c "[[listAppend]]"), `func_80107424` |
 | `S_D_8001E598` | 2 | 14 bytes | 0 | 2: [musicPlayerUpdate](../progress/src/musicPlayerUpdate.c "[[musicPlayerUpdate]]"), `func_8010F020` |
 | `S_D_80031460` | 2 | 12 bytes | 0 | 2: `func_8010D13C`, [func\_8010D9EC](../progress/src/func_8010D9EC.c "[[func_8010D9EC]]") |
 | `S_D_800313F8` | 2 | 4 bytes | 0 | 2: [func\_8010D9EC](../progress/src/func_8010D9EC.c "[[func_8010D9EC]]"), [func\_80278130](../src/code_8026C95C_1E67D10/func_80278130.c "[[func_80278130]]") |
@@ -378,7 +378,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_802473F0_arg0` | 2 | 22 bytes | 0 | 2: `func_802473F0`, [spawnEffectSetParts](../progress/src/spawnEffectSetParts.c "[[spawnEffectSetParts]]") |
 | `S_func_80247948_arg0` | 2 | 16 bytes | 0 | 2: `func_80247948`, `func_8024E094` |
 | `S_onTargetHit_arg0` | 2 | 20 bytes | 0 | 2: [onTargetHit](../progress/src/onTargetHit.c "[[onTargetHit]]"), [checkTargetHit](../progress/src/checkTargetHit.c "[[checkTargetHit]]") |
-| `S_func_8024AB48_arg0` | 2 | 22 bytes | 0 | 2: [func\_8024AB48](../src/code_8021D4C0_1E3A728/func_8024AB48.c "[[func_8024AB48]]"), `func_8024E834` |
+| `S_func_8024AB48_arg0` | 2 | 22 bytes | 0 | 2: `func_8024AB48`, `func_8024E834` |
 | `S_updateStepper_arg0` | 2 | 22 bytes | 0 | 2: [updateStepper](../progress/src/updateStepper.c "[[updateStepper]]"), `func_8025A340` |
 | `S_liftSfxTable` | 2 | 8 bytes | 0 | 2: [updateLiftObject](../progress/src/updateLiftObject.c "[[updateLiftObject]]"), [stepLiftPlatform](../progress/src/stepLiftPlatform.c "[[stepLiftPlatform]]") |
 | `S_D_80073348` | 2 | 8 bytes | 0 | 2: [func\_8025349C](../src/code_8021D4C0_1E4307C/func_8025349C.c "[[func_8025349C]]"), [func\_802534B0](../src/code_8021D4C0_1E43090/func_802534B0.c "[[func_802534B0]]") |

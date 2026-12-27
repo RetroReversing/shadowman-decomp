@@ -31,7 +31,7 @@ s8 *memsetBytes(s8 *, s8, s32);
 s32 effectGetHandle(s32);
 s32 effectSampleTexture(s32, f32);
 void updateRippleVertices(Handle *, u8, s32, s32, f32);
-void func_8026CB44(Handle *, u16);
+void setRippleEntryValues(Handle *, u16);
 void pushMatrixStack(void *);
 void mtxFromAngles(Work *, Mtx34 *);
 void concatTransforms(void *, void *, void *);
@@ -74,7 +74,7 @@ extern u8 *cameraTargets;
     arg8 = effectSampleTexture(effectId, (f32) d);
   }
   { s32 a = arg9; s32 b = arg10; f32 f = arg11; work.anim = arg8; updateRippleVertices(&handle, alpha, a, b, f); }
-  func_8026CB44(&handle, flags);
+  setRippleEntryValues(&handle, flags);
   scale.m[0][0] = scaleXYZ[0];
   scale.m[1][1] = scaleXYZ[1];
   scale.m[2][2] = scaleXYZ[2];

@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK parseTextEntries(s32);                         /* extern */
+M2C_UNK releaseAllBlobSlots();                            /* extern */
+M2C_UNK resetSplashStates();                            /* extern */
+M2C_UNK debugPrintf(M2C_UNK *);                   /* extern */
+extern M2C_UNK D_209FCC;
 
-void *func_802D4280(const void *arg0) {
-    parseTextEntries(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+/* Logs the effects init banner, then releases all blob slots and resets splash states. */ void initGameEffects(void) {
+    debugPrintf(&D_209FCC);
+    releaseAllBlobSlots();
+    resetSplashStates();
 }
